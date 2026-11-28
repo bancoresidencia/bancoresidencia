@@ -24,11 +24,17 @@ const CORRECAO_DIR = path.resolve('data/images_para_correcao');
 const UPLOADS_DIR = path.join(CORRECAO_DIR, 'uploads');
 const WEB_CANDIDATES_DIR = path.join(CORRECAO_DIR, 'web_candidates');
 const WEB_CANDIDATES_JSON = path.join(CORRECAO_DIR, 'web_candidates.json');
+const OPTION_ISSUES_JSON = path.join(CORRECAO_DIR, 'option_image_issues.json');
+const OPTION_CANDIDATES_JSON = path.join(CORRECAO_DIR, 'option_candidates.json');
+const OPTION_CANDIDATES_DIR = path.join(CORRECAO_DIR, 'option_candidates');
+const OPTION_UPLOADS_DIR = path.join(CORRECAO_DIR, 'option_uploads');
 const MANIFEST_PATH = path.join(CORRECAO_DIR, 'manifest.json');
 const STATE_JSON_PATH = path.resolve('data/supabase_tables/image_triage_state.json');
 
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 fs.mkdirSync(WEB_CANDIDATES_DIR, { recursive: true });
+fs.mkdirSync(OPTION_CANDIDATES_DIR, { recursive: true });
+fs.mkdirSync(OPTION_UPLOADS_DIR, { recursive: true });
 
 const env = {};
 if (fs.existsSync('.env.local')) {
@@ -231,6 +237,10 @@ function buildLocalImageIndex() {
           if (stripped && !LOCAL_IMAGE_INDEX.has(stripped)) {
             LOCAL_IMAGE_INDEX.set(stripped, fullPath);
           }
+          const optMatch = entry.name.match(/([A-Z0-9-]+_opt_[A-Z])\.(?:webp|png|jpe?g|gif|bmp)$/i);
+          if (optMatch && !LOCAL_IMAGE_INDEX.has(optMatch[1].toUpperCase())) {
+            LOCAL_IMAGE_INDEX.set(optMatch[1].toUpperCase(), fullPath);
+          }
         }
       }
     };
@@ -286,7 +296,33 @@ function getMimeType(filePath) {
 function loadWebCandidates() {
   try {
     if (fs.existsSync(WEB_CANDIDATES_JSON)) return JSON.parse(fs.readFileSync(WEB_CANDIDATES_JSON, 'utf8')).items || {};
-  } catch {}
+  } catch { }
+  return {};
+}
+
+function loadOptionIssues() {
+  try {
+    if (fs.existsSync(OPTION_ISSUES_JSON)) return JSON.parse(fs.readFileSync(OPTION_ISSUES_JSON, 'utf8'));
+  } catch { }
+  return { summary: { total: 0 }, items: [] };
+}
+
+function saveOptionIssues(data) {
+  data.updated_at = new Date().toISOString();
+  const byStatus = {};
+  const byType = {};
+  for (const it of data.items || []) {
+    byStatus[it.triage_status] = (byStatus[it.triage_status] || 0) + 1;
+    for (const t of it.issue_types || []) byType[t] = (byType[t] || 0) + 1;
+  }
+  data.summary = { total: (data.items || []).length, by_triage_status: byStatus, by_issue_type: byType };
+  fs.writeFileSync(OPTION_ISSUES_JSON, JSON.stringify(data, null, 2));
+}
+
+function loadOptionCandidates() {
+  try {
+    if (fs.existsSync(OPTION_CANDIDATES_JSON)) return JSON.parse(fs.readFileSync(OPTION_CANDIDATES_JSON, 'utf8')).items || {};
+  } catch { }
   return {};
 }
 
@@ -381,7 +417,7 @@ function sendJson(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
-function extractOptionImages(opt) {
+function extractOptionImages(opt, code) {
   const urls = [];
   const pushUrl = u => {
     if (!u || typeof u !== 'string') return;
@@ -397,15 +433,28 @@ function extractOptionImages(opt) {
     const urlMatches = [...txt.matchAll(/((?:https?:\/\/|\/storage\/|\/images\/)[^\s"'<>]+?\.(?:webp|png|jpe?g|gif|bmp)(?:\?[^\s"'<>]*)?)/gi)];
     for (const m of urlMatches) pushUrl(m[1]);
   }
+  const optLetter = String(opt?.letter || '').trim().toUpperCase();
   return urls.map(u => {
-    const localPath = resolveLocalImageForUrl(u);
+    let localPath = resolveLocalImageForUrl(u);
+    let cacheKey = u;
+    if (!localPath && code && optLetter) {
+      const byCodeOpt = LOCAL_IMAGE_INDEX.get(`${String(code).trim()}_OPT_${optLetter}`.toUpperCase());
+      if (byCodeOpt) {
+        localPath = byCodeOpt;
+        cacheKey = path.basename(byCodeOpt);
+      }
+    }
     let display_url = u;
+    let is_blocked = false;
     if (localPath) {
-      display_url = `/local-cache?url=${encodeURIComponent(u)}`;
+      display_url = `/local-cache?url=${encodeURIComponent(cacheKey)}`;
+    } else if (/medevo\.com\.br/i.test(u)) {
+      display_url = '';
+      is_blocked = true;
     } else if (u.startsWith('/storage/questoes/')) {
       display_url = `${SUPABASE_URL}/storage/v1/object/public/questoes/${u.slice('/storage/questoes/'.length)}`;
     }
-    return { original_url: u, display_url, is_local: Boolean(localPath) };
+    return { original_url: u, display_url, is_local: Boolean(localPath), is_blocked };
   });
 }
 
@@ -417,11 +466,13 @@ function getStats() {
        OR NOT EXISTS (SELECT 1 FROM image_triage_items m WHERE m.question_id = i.question_id AND m.source_table != 'questions')
     GROUP BY i.status
   `).all();
-  const counts = { pendente: 0, aprovada: 0, para_correcao: 0, total: 0 };
+  const counts = { pendente: 0, aprovada: 0, para_correcao: 0, alt_images: 0, total: 0 };
   for (const r of byStatus) {
     counts[r.status] = r.c;
     counts.total += r.c;
   }
+  const optIssues = loadOptionIssues();
+  counts.alt_images = (optIssues.items || []).length;
   const byTable = db.prepare(`
     SELECT i.source_table, i.status, COUNT(*) as c
     FROM image_triage_items i
@@ -451,6 +502,91 @@ function listItems(params) {
   const page = Math.max(1, parseInt(params.get('page') || '1', 10));
   const limit = Math.min(50, Math.max(1, parseInt(params.get('limit') || '50', 10)));
   const offset = (page - 1) * limit;
+
+  if (tab === 'alt_images') {
+    const optIssues = loadOptionIssues();
+    const optCands = loadOptionCandidates();
+    let filtered = (optIssues.items || []).filter(it => {
+      if (table && it.source_table !== table) return false;
+      if (specialty && it.especialidade !== specialty) return false;
+      if (year && Number(it.year) !== parseInt(year, 10)) return false;
+      if (q) {
+        const ql = q.toLowerCase();
+        const hay = `${it.code || ''} ${it.question_id || ''} ${it.institution || ''} ${it.statement || ''}`.toLowerCase();
+        if (!hay.includes(ql)) return false;
+      }
+      if (rescue === 'rescued' || rescue === 'not_rescued') {
+        const candOpts = optCands[it.key]?.options || {};
+        const hasAny = (it.affected_options || []).some(ao => Boolean(candOpts[ao.letter]?.local_filename));
+        if (rescue === 'rescued' && !hasAny) return false;
+        if (rescue === 'not_rescued' && hasAny) return false;
+      } else if (rescue === 'aprovada' || rescue === 'para_correcao' || rescue === 'pendente' || rescue === 'nao_triada') {
+        if (it.triage_status !== rescue) return false;
+      }
+      return true;
+    });
+    const totalCount = filtered.length;
+    const sliced = filtered.slice(offset, offset + limit).map(it => {
+      const candOpts = optCands[it.key]?.options || {};
+      const safeKey = String(it.key || '').replace(/[^a-zA-Z0-9._-]/g, '_');
+      const uploadedOpts = {};
+      for (const ao of it.affected_options || []) {
+        const fn = `${safeKey}_opt_${ao.letter}.webp`;
+        if (fs.existsSync(path.join(OPTION_UPLOADS_DIR, fn))) uploadedOpts[ao.letter] = fn;
+      }
+      const parsedOptions = (it.options || []).map(o => ({
+        ...o,
+        resolved_images: extractOptionImages(o, it.code)
+      }));
+      const imgs = Array.isArray(it.images) ? it.images : [];
+      return {
+        key: it.key,
+        ssot_id: it.ssot_id,
+        source_table: it.source_table,
+        question_id: it.question_id,
+        code: it.code,
+        institution: it.institution,
+        banca: it.banca,
+        year: it.year,
+        especialidade: it.especialidade,
+        tema: it.tema,
+        statement: it.statement,
+        options: parsedOptions,
+        correct_answer: it.correct_answer,
+        commentary_tier: it.commentary_tier,
+        images: imgs,
+        original_images: imgs,
+        approved_images: [],
+        resolved_media: imgs.map(u => {
+          const localPath = resolveLocalImageForUrl(u);
+          const isBlocked = !localPath && /medevo\.com\.br/i.test(u);
+          return {
+            original_url: u,
+            display_url: localPath ? `/local-cache?url=${encodeURIComponent(u)}` : (isBlocked ? '' : u),
+            is_local: Boolean(localPath),
+            is_blocked: isBlocked,
+            is_pre_hygiene: false
+          };
+        }),
+        status: it.triage_status,
+        notes: '',
+        option_issue: {
+          triage_status: it.triage_status,
+          issue_types: it.issue_types || [],
+          affected_options: it.affected_options || [],
+          candidates: candOpts,
+          uploads: uploadedOpts
+        }
+      };
+    });
+    return {
+      items: sliced,
+      total: totalCount,
+      page,
+      limit,
+      totalPages: Math.max(1, Math.ceil(totalCount / limit))
+    };
+  }
 
   const where = [];
   const args = [];
@@ -539,16 +675,18 @@ function listItems(params) {
       }))
       : activeImgs.map(u => {
         const localPath = resolveLocalImageForUrl(u);
+        const isBlocked = !localPath && /medevo\.com\.br/i.test(u);
         return {
           original_url: u,
-          display_url: localPath ? `/local-cache?url=${encodeURIComponent(u)}` : u,
+          display_url: localPath ? `/local-cache?url=${encodeURIComponent(u)}` : (isBlocked ? '' : u),
           is_local: Boolean(localPath),
+          is_blocked: isBlocked,
           is_pre_hygiene: false
         };
       });
     const parsedOptions = parseJsonSafe(r.options, []).map(o => ({
       ...o,
-      resolved_images: extractOptionImages(o)
+      resolved_images: extractOptionImages(o, r.code)
     }));
     return {
       source_table: r.source_table,
@@ -792,8 +930,11 @@ async function handleUploadFix(body) {
 }
 
 async function handleHomologate(body) {
-  const { source_table, question_id, notes = '' } = body;
+  const { source_table, question_id, notes = '', correct_answer = '' } = body;
   if (!source_table || !question_id) throw new Error('source_table e question_id são obrigatórios');
+  const cleanAnswer = /^[A-E]$/i.test(String(correct_answer || '').trim())
+    ? String(correct_answer).trim().toUpperCase()
+    : '';
 
   const row = db.prepare('SELECT code, banca, institution, year FROM image_triage_questions WHERE source_table = ? AND question_id = ?').get(source_table, question_id);
   if (!row) throw new Error('Questão não encontrada na base local');
@@ -819,19 +960,29 @@ async function handleHomologate(body) {
   const publicUrl = pub.publicUrl;
   const newImages = [publicUrl];
 
+  const updatePayload = cleanAnswer ? { images: newImages, correct_answer: cleanAnswer } : { images: newImages };
   const { error: dbErr } = await supabase
     .from(source_table)
-    .update({ images: newImages })
+    .update(updatePayload)
     .eq('id', question_id);
   if (dbErr) throw new Error(`Falha ao vincular imagem em ${source_table}: ${dbErr.message}`);
 
   if (source_table !== 'questions') {
-    await supabase.from('questions').update({ images: newImages }).eq('id', question_id);
+    await supabase.from('questions').update(updatePayload).eq('id', question_id);
   }
 
   const now = new Date().toISOString();
-  db.prepare('UPDATE image_triage_questions SET images = ? WHERE question_id = ?')
-    .run(JSON.stringify(newImages), question_id);
+  if (cleanAnswer) {
+    db.prepare('UPDATE image_triage_questions SET images = ?, correct_answer = ? WHERE question_id = ?')
+      .run(JSON.stringify(newImages), cleanAnswer, question_id);
+    if (row.code) {
+      db.prepare('UPDATE questions_curated_staging SET correct_answer = ? WHERE code = ?')
+        .run(cleanAnswer, row.code);
+    }
+  } else {
+    db.prepare('UPDATE image_triage_questions SET images = ? WHERE question_id = ?')
+      .run(JSON.stringify(newImages), question_id);
+  }
 
   db.prepare(`
     UPDATE image_triage_items
@@ -861,6 +1012,111 @@ async function handleHomologate(body) {
   });
 
   return { ok: true, status: 'aprovada', public_url: publicUrl };
+}
+
+async function handleUploadOptionFix(body) {
+  const { key, letter, dataUrl } = body;
+  if (!key || !letter || !dataUrl) throw new Error('key, letter e dataUrl são obrigatórios');
+  const match = String(dataUrl).match(/^data:([^;]+);base64,(.+)$/);
+  if (!match) throw new Error('Formato de imagem inválido');
+  const inputBuffer = Buffer.from(match[2], 'base64');
+  const safeKey = String(key).replace(/[^a-zA-Z0-9._-]/g, '_');
+  const lt = String(letter).toUpperCase().trim();
+  const safeName = `${safeKey}_opt_${lt}.webp`;
+  const outPath = path.join(OPTION_UPLOADS_DIR, safeName);
+  const webpInfo = await sharp(inputBuffer).webp({ quality: 90, effort: 6, smartSubsample: true }).toFile(outPath);
+  return {
+    ok: true,
+    letter: lt,
+    preview_url: `/local-option-fix/${encodeURIComponent(safeName)}?t=${Date.now()}`,
+    width: webpInfo.width,
+    height: webpInfo.height
+  };
+}
+
+async function handleHomologateOption(body) {
+  const { key, ssot_id, source_table, question_id, letter, use_candidate = false } = body;
+  if (!key || !letter) throw new Error('key e letter são obrigatórios');
+  const lt = String(letter).toUpperCase().trim();
+  const safeKey = String(key).replace(/[^a-zA-Z0-9._-]/g, '_');
+
+  let localPath = path.join(OPTION_UPLOADS_DIR, `${safeKey}_opt_${lt}.webp`);
+  if (use_candidate) {
+    const optCands = loadOptionCandidates();
+    const candFn = optCands[key]?.options?.[lt]?.local_filename;
+    if (!candFn) throw new Error(`Candidata web da alternativa ${lt} não encontrada`);
+    const candPath = path.join(OPTION_CANDIDATES_DIR, candFn);
+    if (!fs.existsSync(candPath)) throw new Error('Arquivo da candidata web não encontrado no disco');
+    fs.copyFileSync(candPath, localPath);
+  }
+  if (!fs.existsSync(localPath)) {
+    throw new Error(`Faça o upload da imagem da alternativa ${lt} antes de homologar`);
+  }
+
+  const issuesData = loadOptionIssues();
+  const issueItem = (issuesData.items || []).find(it => it.key === key);
+  const bancaSlug = slugify(issueItem?.banca || issueItem?.institution || 'geral');
+  const yearStr = String(issueItem?.year || 'sem-ano');
+  const qid = question_id || issueItem?.question_id || safeKey;
+  const srcTable = source_table || issueItem?.source_table || 'questions';
+  const storagePath = `homologadas/${bancaSlug}/${yearStr}/${qid}_opt_${lt}.webp`;
+
+  const fileBuffer = fs.readFileSync(localPath);
+  const { error: upErr } = await supabase.storage
+    .from('questoes')
+    .upload(storagePath, fileBuffer, { contentType: 'image/webp', upsert: true });
+  if (upErr) throw new Error(`Falha no upload ao Storage: ${upErr.message}`);
+
+  const { data: pub } = supabase.storage.from('questoes').getPublicUrl(storagePath);
+  const publicUrl = pub.publicUrl;
+
+  const currentOpts = parseJsonSafe(issueItem?.options, []);
+  const updatedOpts = currentOpts.map(o => {
+    if (!o || String(o.letter || '').toUpperCase().trim() !== lt) return o;
+    const cleanTxt = String(o.text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const isPurePlaceholder = /^(?:\[\s*(?:ver\s+)?(?:imagem|figura)[^\]]*\]|\(?\s*(?:ver\s+)?(?:a\s+)?(?:imagem|figura)(?:\s+(?:abaixo|acima|\d+|[a-e]))?\s*\)?\.?|https?:\/\/.*medevo.*)$/i.test(cleanTxt);
+    return {
+      ...o,
+      text: isPurePlaceholder || !cleanTxt ? publicUrl : o.text,
+      images: [publicUrl]
+    };
+  });
+
+  const SUPABASE_TABLES = new Set([
+    'questions',
+    'questions_expansion_direto',
+    'questions_expansion_r_plus',
+    'questions_expansion_revalida',
+    'questions_expansion_titulo_especialista'
+  ]);
+  if (SUPABASE_TABLES.has(srcTable) && qid) {
+    const { error: dbErr } = await supabase.from(srcTable).update({ options: updatedOpts }).eq('id', qid);
+    if (dbErr) throw new Error(`Falha ao atualizar options em ${srcTable}: ${dbErr.message}`);
+    if (srcTable !== 'questions') {
+      await supabase.from('questions').update({ options: updatedOpts }).eq('id', qid);
+    }
+  }
+
+  const optsJsonStr = JSON.stringify(updatedOpts);
+  if (ssot_id || issueItem?.ssot_id) {
+    db.prepare('UPDATE questions_curated_staging SET options = ? WHERE id = ?').run(optsJsonStr, ssot_id || issueItem.ssot_id);
+  } else if (issueItem?.code) {
+    db.prepare('UPDATE questions_curated_staging SET options = ? WHERE code = ?').run(optsJsonStr, issueItem.code);
+  }
+  if (qid) {
+    db.prepare('UPDATE image_triage_questions SET options = ? WHERE question_id = ?').run(optsJsonStr, qid);
+  }
+
+  if (issueItem) {
+    issueItem.options = updatedOpts;
+    issueItem.affected_options = (issueItem.affected_options || []).filter(ao => ao.letter !== lt);
+    if (issueItem.affected_options.length === 0) {
+      issuesData.items = (issuesData.items || []).filter(it => it.key !== key);
+    }
+    saveOptionIssues(issuesData);
+  }
+
+  return { ok: true, letter: lt, public_url: publicUrl, remaining_options: issueItem?.affected_options?.length || 0 };
 }
 
 async function handleRevert(body) {
@@ -1238,6 +1494,9 @@ const HTML_UI = `<!DOCTYPE html>
       <button class="tab-btn" data-tab="para_correcao" onclick="setTab('para_correcao')">
         Para Correção <span class="badge b-fix" id="cnt-para_correcao">0</span>
       </button>
+      <button class="tab-btn" data-tab="alt_images" onclick="setTab('alt_images')">
+        Alt. c/ Imagem <span class="badge" style="background:rgba(168,85,247,0.18);color:#d8b4fe" id="cnt-alt_images">0</span>
+      </button>
     </div>
   </div>
   <div class="bulk-bar" id="bulk-bar">
@@ -1262,9 +1521,12 @@ const HTML_UI = `<!DOCTYPE html>
     </select>
     <input id="f-year" type="number" placeholder="Ano (ex: 2025)" oninput="debouncedLoad()" />
     <select id="f-rescue" onchange="resetAndLoad()">
-      <option value="">Resgate Web: Todos</option>
+      <option value="">Resgate / Status: Todos</option>
       <option value="rescued">🌐 Resgatadas</option>
       <option value="not_rescued">⏳ Não Resgatadas</option>
+      <option value="aprovada">✅ Triagem: Aprovada</option>
+      <option value="para_correcao">🛠️ Triagem: Para Correção</option>
+      <option value="nao_triada">⚪ Não Triadas</option>
     </select>
   </div>
 
@@ -1334,6 +1596,8 @@ async function loadStats() {
   document.getElementById('cnt-pendente').textContent = data.counts.pendente;
   document.getElementById('cnt-aprovada').textContent = data.counts.aprovada;
   document.getElementById('cnt-para_correcao').textContent = data.counts.para_correcao;
+  const altEl = document.getElementById('cnt-alt_images');
+  if (altEl) altEl.textContent = data.counts.alt_images || 0;
 
   const tSel = document.getElementById('f-table');
   if (tSel.options.length === 1) {
@@ -1386,16 +1650,47 @@ function renderCard(item) {
     ? item.resolved_media
     : ((item.images && item.images.length) ? item.images : (item.original_images || [])).map(u => ({ original_url: u, display_url: u, is_local: false }));
   const previewLocal = item.local_fix?.local_webp_filename ? ('/local-fix/' + encodeURIComponent(item.local_fix.local_webp_filename) + '?t=' + Date.now()) : '';
+  const optIssue = item.option_issue || null;
+  const affectedSet = new Set((optIssue?.affected_options || []).map(a => a.letter));
   const optsHtml = (item.options || []).map(o => {
     const lt = String(o.letter || '').toUpperCase();
     const isOk = lt && lt === String(item.correct_answer || '').toUpperCase();
     const optImgs = (o.resolved_images || []).map(im =>
       '<div class="opt-img-card">' +
-        '<img src="' + esc(im.display_url) + '" onclick="event.stopPropagation();this.classList.toggle(\\'zoomed\\')" onerror="this.alt=\\'❌ Imagem quebrada: ' + esc(im.original_url) + '\\'" />' +
-        '<span class="url-line">' + (im.is_local ? '📁 Local · ' : '🌐 Remota · ') + esc(im.original_url) + '</span>' +
+        (im.is_blocked || !im.display_url
+          ? '<div class="url-line" style="color:#fca5a5">🚫 Requisição externa bloqueada (sem cópia local): ' + esc(im.original_url) + '</div>'
+          : '<img src="' + esc(im.display_url) + '" onclick="event.stopPropagation();this.classList.toggle(\\'zoomed\\')" onerror="this.alt=\\'❌ Imagem quebrada: ' + esc(im.original_url) + '\\'" />' +
+            '<span class="url-line">' + (im.is_local ? '📁 Local · ' : '🌐 Remota · ') + esc(im.original_url) + '</span>') +
       '</div>'
     ).join('');
-    return '<div class="opt ' + (isOk ? 'correct' : '') + '"><b>' + esc(lt) + ')</b> ' + esc(o.text || '') + (optImgs ? '<div class="opt-imgs">' + optImgs + '</div>' : '') + '</div>';
+    let optFixHtml = '';
+    if (state.tab === 'alt_images' && (affectedSet.has(lt) || affectedSet.size === 0)) {
+      const optCand = optIssue?.candidates?.[lt];
+      const optUpFn = optIssue?.uploads?.[lt];
+      const optDomId = esc(key + '__' + lt);
+      optFixHtml = '<div style="margin-top:6px;padding:8px;border:1px dashed rgba(168,85,247,0.45);border-radius:8px;background:rgba(168,85,247,0.06);display:flex;flex-direction:column;gap:6px" onclick="event.stopPropagation()">' +
+        (optCand?.local_filename
+          ? '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+              '<img src="/option-candidate/' + encodeURIComponent(optCand.local_filename) + '" style="max-height:90px;border-radius:6px;border:1px solid #22c55e" onclick="this.classList.toggle(\\'zoomed\\')" />' +
+              '<button class="btn btn-approve" style="padding:5px 10px;font-size:12px" onclick="homologateOption(\\'' + esc(key) + '\\',\\'' + esc(item.ssot_id || '') + '\\',\\'' + esc(item.source_table) + '\\',\\'' + esc(item.question_id) + '\\',\\'' + esc(lt) + '\\',true)">✅ Usar Resgatada Alt. ' + esc(lt) + '</button>' +
+            '</div>'
+          : '') +
+        '<div class="dropzone" style="padding:8px;font-size:12px" tabindex="0" ' +
+          'ondragover="event.preventDefault();this.classList.add(\\'dragover\\')" ' +
+          'ondragleave="this.classList.remove(\\'dragover\\')" ' +
+          'ondrop="handleOptDrop(event,\\'' + esc(key) + '\\',\\'' + esc(lt) + '\\')" ' +
+          'onpaste="handleOptPaste(event,\\'' + esc(key) + '\\',\\'' + esc(lt) + '\\')" ' +
+          'onclick="document.getElementById(\\'opt-file-' + optDomId + '\\').click()">' +
+          '📤 Alt. ' + esc(lt) + ': clique, arraste ou cole (Ctrl+V) a imagem' +
+          '<input id="opt-file-' + optDomId + '" type="file" accept="image/*" style="display:none" onchange="handleOptFileInput(this,\\'' + esc(key) + '\\',\\'' + esc(lt) + '\\')" />' +
+        '</div>' +
+        '<div id="opt-prev-' + optDomId + '">' +
+          (optUpFn ? '<img src="/local-option-fix/' + encodeURIComponent(optUpFn) + '?t=' + Date.now() + '" style="max-height:90px;border-radius:6px" />' : '') +
+        '</div>' +
+        '<button class="btn btn-homologate" style="padding:5px 10px;font-size:12px;align-self:flex-start" onclick="homologateOption(\\'' + esc(key) + '\\',\\'' + esc(item.ssot_id || '') + '\\',\\'' + esc(item.source_table) + '\\',\\'' + esc(item.question_id) + '\\',\\'' + esc(lt) + '\\',false)">🚀 Homologar Alt. ' + esc(lt) + ' no Supabase</button>' +
+      '</div>';
+    }
+    return '<div class="opt ' + (isOk ? 'correct' : '') + '"><b>' + esc(lt) + ')</b> ' + esc(o.text || '') + (optImgs ? '<div class="opt-imgs">' + optImgs + '</div>' : '') + optFixHtml + '</div>';
   }).join('');
 
   const mediaHtml = mediaList.map((m, idx) => {
@@ -1452,6 +1747,14 @@ function renderCard(item) {
     '</div>' +
     '<div id="fix-preview-' + esc(key) + '">' +
       (previewLocal ? '<div class="img-wrap"><img src="' + previewLocal + '" /></div><div class="url-line">✅ WebP local pronto para homologação (' + (item.local_fix.width || '?') + 'x' + (item.local_fix.height || '?') + ')</div>' : '') +
+    '</div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,0.02)" onclick="event.stopPropagation()">' +
+      '<label style="font-size:12px;color:var(--muted);font-weight:600">🎯 Alternativa Correta:</label>' +
+      '<select id="ans-sel-' + esc(key) + '" style="width:auto;min-width:160px;padding:5px 8px;font-size:12px">' +
+        '<option value="">' + (item.correct_answer ? 'Manter atual (' + esc(item.correct_answer) + ')' : 'Selecionar gabarito (opcional)') + '</option>' +
+        ['A', 'B', 'C', 'D', 'E'].map(lt => '<option value="' + lt + '"' + (String(item.correct_answer || '').toUpperCase() === lt ? ' selected' : '') + '>' + lt + '</option>').join('') +
+      '</select>' +
+      '<button class="btn btn-homologate" style="padding:6px 12px;font-size:12px;margin-left:auto" onclick="homologateItem(\\'' + esc(item.source_table) + '\\',\\'' + esc(item.question_id) + '\\')">🚀 Homologar para o Supabase</button>' +
     '</div>'
   ) : '';
 
@@ -1462,6 +1765,18 @@ function renderCard(item) {
     : '<button class="btn btn-approve" onclick="approveItem(\\'' + esc(item.source_table) + '\\',\\'' + esc(item.question_id) + '\\')">✅ Aprovada</button>' +
       '<button class="btn btn-reject" onclick="rejectItem(\\'' + esc(item.source_table) + '\\',\\'' + esc(item.question_id) + '\\')">🛠️ Para Correção (Remover do Supabase)</button>';
 
+  const statusBadge = state.tab === 'alt_images' && optIssue
+    ? '<span class="tag" style="background:' +
+        (optIssue.triage_status === 'aprovada' ? 'rgba(34,197,94,0.2);color:#86efac' :
+         optIssue.triage_status === 'para_correcao' ? 'rgba(239,68,68,0.2);color:#fca5a5' :
+         'rgba(148,163,184,0.2);color:#cbd5e1') + '">' +
+        (optIssue.triage_status === 'aprovada' ? '✅ Aprovada' :
+         optIssue.triage_status === 'para_correcao' ? '🛠️ Para Correção' :
+         optIssue.triage_status === 'pendente' ? '⏳ Pendente' : '⚪ Não Triada') +
+      '</span>' +
+      '<span class="tag" style="background:rgba(168,85,247,0.18);color:#d8b4fe">' + esc((optIssue.issue_types || []).join(', ')) + '</span>'
+    : '';
+
   return '<div class="card ' + (isSel ? 'selected' : '') + '" id="card-' + esc(key) + '" onclick="onCardClick(event,\\'' + esc(item.source_table) + '\\',\\'' + esc(item.question_id) + '\\')">' +
     '<div class="card-head">' +
       '<div class="meta-tags" style="align-items:center">' +
@@ -1469,6 +1784,7 @@ function renderCard(item) {
         '<span class="tag">' + esc(item.source_table) + '</span>' +
         '<span class="tag">' + esc(item.especialidade || 'Sem espec.') + '</span>' +
         '<span class="tag">' + esc(item.institution || item.banca || '') + ' ' + esc(item.year || '') + '</span>' +
+        statusBadge +
       '</div>' +
       '<span class="tag">Comentário: ' + esc(item.commentary_tier || 'n/a') + '</span>' +
     '</div>' +
@@ -1586,29 +1902,80 @@ function handlePaste(ev, st, qid) {
   }
 }
 
+async function uploadOptionBlob(file, key, letter) {
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const res = await fetch('/api/triage/upload-option-fix', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key, letter, dataUrl: reader.result })
+    });
+    const data = await res.json();
+    if (!res.ok) return showToast(data.error || 'Erro no upload da alternativa', false);
+    const prev = document.getElementById('opt-prev-' + key + '__' + letter);
+    if (prev) prev.innerHTML = '<img src="' + data.preview_url + '" style="max-height:90px;border-radius:6px" />';
+    showToast('Alt. ' + letter + ' convertida p/ WebP (' + data.width + 'x' + data.height + ')');
+  };
+  reader.readAsDataURL(file);
+}
+function handleOptFileInput(input, key, letter) {
+  if (input.files && input.files[0]) uploadOptionBlob(input.files[0], key, letter);
+}
+function handleOptDrop(ev, key, letter) {
+  ev.preventDefault();
+  ev.currentTarget.classList.remove('dragover');
+  if (ev.dataTransfer.files && ev.dataTransfer.files[0]) uploadOptionBlob(ev.dataTransfer.files[0], key, letter);
+}
+function handleOptPaste(ev, key, letter) {
+  const items = ev.clipboardData?.items || [];
+  for (const it of items) {
+    if (it.type.startsWith('image/')) {
+      const f = it.getAsFile();
+      if (f) uploadOptionBlob(f, key, letter);
+      break;
+    }
+  }
+}
+async function homologateOption(key, ssot_id, source_table, question_id, letter, use_candidate) {
+  const res = await fetch('/api/triage/homologate-option', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ key, ssot_id, source_table, question_id, letter, use_candidate })
+  });
+  const data = await res.json();
+  if (!res.ok) return showToast(data.error || 'Erro ao homologar alternativa', false);
+  showToast('✅ Alternativa ' + letter + ' homologada!');
+  loadStats();
+  loadData();
+}
+
 async function homologateItem(source_table, question_id) {
   const key = source_table + '__' + question_id;
   const notes = document.getElementById('notes-' + key)?.value || '';
+  const correct_answer = document.getElementById('ans-sel-' + key)?.value || '';
   const res = await fetch('/api/triage/homologate', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ source_table, question_id, notes })
+    body: JSON.stringify({ source_table, question_id, notes, correct_answer })
   });
   const data = await res.json();
   if (!res.ok) return showToast(data.error || 'Erro ao homologar', false);
   showToast('Homologada! Enviada ao Supabase e liberada para comentários.');
+  loadStats();
   loadData();
 }
 
 async function useWebCandidate(source_table, question_id) {
   const key = source_table + '__' + question_id;
   const notes = document.getElementById('notes-' + key)?.value || '';
+  const correct_answer = document.getElementById('ans-sel-' + key)?.value || '';
   const res = await fetch('/api/triage/use-candidate', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ source_table, question_id, notes })
+    body: JSON.stringify({ source_table, question_id, notes, correct_answer })
   });
   const data = await res.json();
   if (!res.ok) return showToast(data.error || 'Erro ao usar candidata web', false);
   showToast('✅ Imagem resgatada homologada no Supabase!');
+  loadStats();
   loadData();
 }
 
@@ -1940,6 +2307,30 @@ const server = http.createServer(async (req, res) => {
       fs.createReadStream(filePath).pipe(res);
       return;
     }
+    if (req.method === 'GET' && url.pathname.startsWith('/option-candidate/')) {
+      const fileName = path.basename(decodeURIComponent(url.pathname.slice('/option-candidate/'.length)));
+      const filePath = path.join(OPTION_CANDIDATES_DIR, fileName);
+      if (!fs.existsSync(filePath)) {
+        res.writeHead(404);
+        res.end('Not found');
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': 'no-store' });
+      fs.createReadStream(filePath).pipe(res);
+      return;
+    }
+    if (req.method === 'GET' && url.pathname.startsWith('/local-option-fix/')) {
+      const fileName = path.basename(decodeURIComponent(url.pathname.slice('/local-option-fix/'.length)));
+      const filePath = path.join(OPTION_UPLOADS_DIR, fileName);
+      if (!fs.existsSync(filePath)) {
+        res.writeHead(404);
+        res.end('Not found');
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': 'no-store' });
+      fs.createReadStream(filePath).pipe(res);
+      return;
+    }
     if (req.method === 'GET' && url.pathname === '/api/triage/stats') {
       return sendJson(res, 200, getStats());
     }
@@ -1963,16 +2354,22 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/triage/upload-fix') {
       return sendJson(res, 200, await handleUploadFix(await readBody(req)));
     }
+    if (req.method === 'POST' && url.pathname === '/api/triage/upload-option-fix') {
+      return sendJson(res, 200, await handleUploadOptionFix(await readBody(req)));
+    }
+    if (req.method === 'POST' && url.pathname === '/api/triage/homologate-option') {
+      return sendJson(res, 200, await handleHomologateOption(await readBody(req)));
+    }
     if (req.method === 'POST' && url.pathname === '/api/triage/homologate') {
       return sendJson(res, 200, await handleHomologate(await readBody(req)));
     }
     if (req.method === 'POST' && url.pathname === '/api/triage/use-candidate') {
-      const { source_table, question_id, notes = '' } = await readBody(req);
+      const { source_table, question_id, notes = '', correct_answer = '' } = await readBody(req);
       const key = `${source_table}__${question_id}`;
       const srcPath = path.join(WEB_CANDIDATES_DIR, `${key}.webp`);
       if (!fs.existsSync(srcPath)) throw new Error('Candidata web não encontrada no disco');
       fs.copyFileSync(srcPath, path.join(UPLOADS_DIR, `${key}.webp`));
-      return sendJson(res, 200, await handleHomologate({ source_table, question_id, notes }));
+      return sendJson(res, 200, await handleHomologate({ source_table, question_id, notes, correct_answer }));
     }
     if (req.method === 'POST' && url.pathname === '/api/triage/revert') {
       return sendJson(res, 200, await handleRevert(await readBody(req)));

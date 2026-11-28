@@ -239,7 +239,7 @@ export const QuestoesView: React.FC = () => {
             setBancoMode('resolucao');
           }
         })
-        .catch(() => {});
+        .catch(() => { });
       return () => controller.abort();
     }
   }, [searchParams, setActiveListId]);
@@ -646,22 +646,27 @@ export const QuestoesView: React.FC = () => {
   // Resposta da questão com verificação de limites
   const handleAnswer = (
     questionId: string,
-    selectedLetter: 'A' | 'B' | 'C' | 'D' | 'E',
+    selectedLetter: 'A' | 'B' | 'C' | 'D' | 'E' | '',
     isCorrect: boolean,
     extraMetadata?: Partial<UserAnswerItem>
   ) => {
-    if (!canSolveQuestion()) {
-      openUpgradeModal(null, true);
-      return;
+    const isAlreadyAnsweredInSession = Boolean(sessionAnswers[questionId]);
+    if (!isAlreadyAnsweredInSession) {
+      if (!canSolveQuestion()) {
+        openUpgradeModal(null, true);
+        return;
+      }
+      incrementDailyCount();
     }
-    incrementDailyCount();
 
     const q = supabaseQuestions.find((item) => item.id === questionId);
     const isAnulada = Boolean(q?.isAnulada || q?.correctAnswer === 'ANULADA');
     const finalIsCorrect = isAnulada ? true : isCorrect;
 
-    // Registra acerto/erro na sessão de estudo do relógio em tempo real
-    recordQuestionAnswer(finalIsCorrect);
+    // Registra acerto/erro na sessão de estudo do relógio em tempo real (apenas na primeira submissão da sessão ou autoavaliação objetiva)
+    if (!isAlreadyAnsweredInSession) {
+      recordQuestionAnswer(finalIsCorrect);
+    }
 
     recordAnswer(questionId, selectedLetter, finalIsCorrect, {
       difficulty: q?.difficulty || 'Médio',
@@ -980,11 +985,10 @@ export const QuestoesView: React.FC = () => {
 
   return (
     <div
-      className={`max-w-7xl mx-auto animate-in fade-in duration-200 px-2.5 sm:px-6 lg:px-8 ${
-        bancoMode === 'filtros'
+      className={`max-w-7xl mx-auto animate-in fade-in duration-200 px-2.5 sm:px-6 lg:px-8 ${bancoMode === 'filtros'
           ? 'pt-2.5 sm:pt-3 pb-44 sm:pb-32 lg:pb-[74px] lg:h-[calc(100dvh-4rem)] lg:overflow-hidden flex flex-col'
           : 'py-3 sm:py-6 lg:py-8 space-y-3.5 sm:space-y-4'
-      }`}
+        }`}
     >
       {/* Transição Elegante com Tela de Carregamento para Sessão de Questões */}
       <QuestionSessionTransition
@@ -1287,8 +1291,8 @@ export const QuestoesView: React.FC = () => {
                           : 'Riscar texto selecionado (Tachado) [S]. Clique para ativar modo risco.'
                       }
                       className={`flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] border rounded-xl transition-all cursor-pointer shadow-xs group shrink-0 touch-manipulation ${isStrikethroughActive
-                          ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-700/60 text-rose-600 dark:text-rose-400 font-bold ring-2 ring-rose-400/40'
-                          : 'bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                        ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-700/60 text-rose-600 dark:text-rose-400 font-bold ring-2 ring-rose-400/40'
+                        : 'bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
                         }`}
                     >
                       <Strikethrough className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
@@ -1306,14 +1310,14 @@ export const QuestoesView: React.FC = () => {
                           setIsTopFontSizeMenuOpen((prev) => !prev);
                         }}
                         title={`Tamanho da fonte: ${fontSize === 'xs'
-                            ? 'Muito Compacta (A--)'
-                            : fontSize === 'sm'
-                              ? 'Compacta (A-)'
-                              : fontSize === 'base'
-                                ? 'Padrão (A)'
-                                : fontSize === 'lg'
-                                  ? 'Grande (A+)'
-                                  : 'Muito Grande (A++)'
+                          ? 'Muito Compacta (A--)'
+                          : fontSize === 'sm'
+                            ? 'Compacta (A-)'
+                            : fontSize === 'base'
+                              ? 'Padrão (A)'
+                              : fontSize === 'lg'
+                                ? 'Grande (A+)'
+                                : 'Muito Grande (A++)'
                           }. Clique para alternar.`}
                         className="flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl transition-all cursor-pointer shadow-xs group touch-manipulation"
                       >
@@ -1338,8 +1342,8 @@ export const QuestoesView: React.FC = () => {
                             toggleBookmark(currentQuestion.id);
                           }}
                           className={`p-2 sm:p-1.5 rounded-xl border border-transparent hover:border-slate-200 dark:hover:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer touch-manipulation ${bookmarkedQuestionIds[currentQuestion.id]
-                              ? 'text-amber-500'
-                              : 'text-slate-400 hover:text-amber-500'
+                            ? 'text-amber-500'
+                            : 'text-slate-400 hover:text-amber-500'
                             }`}
                           title={
                             bookmarkedQuestionIds[currentQuestion.id]
@@ -1349,8 +1353,8 @@ export const QuestoesView: React.FC = () => {
                         >
                           <Bookmark
                             className={`w-4 h-4 transition-transform ${bookmarkedQuestionIds[currentQuestion.id]
-                                ? 'fill-amber-500 text-amber-500 scale-110'
-                                : ''
+                              ? 'fill-amber-500 text-amber-500 scale-110'
+                              : ''
                               }`}
                           />
                         </button>
@@ -1365,15 +1369,15 @@ export const QuestoesView: React.FC = () => {
                             setIsReportDrawerOpen(true);
                           }}
                           className={`p-2 sm:p-1.5 rounded-xl border border-transparent hover:border-slate-200 dark:hover:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer touch-manipulation ${reportedQuestionIds[currentQuestion.id]
-                              ? 'text-amber-500 fill-amber-500'
-                              : 'text-slate-400 hover:text-amber-500'
+                            ? 'text-amber-500 fill-amber-500'
+                            : 'text-slate-400 hover:text-amber-500'
                             }`}
                           title="Reportar erro na questão (R)"
                         >
                           <Flag
                             className={`w-4 h-4 ${reportedQuestionIds[currentQuestion.id]
-                                ? 'fill-amber-500'
-                                : ''
+                              ? 'fill-amber-500'
+                              : ''
                               }`}
                           />
                         </button>
@@ -1386,11 +1390,10 @@ export const QuestoesView: React.FC = () => {
                         type="button"
                         onClick={() => handleToggleViewLayout('paginated')}
                         title="Modo Paginado (1 questão por vez)"
-                        className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
-                          viewLayout === 'paginated'
+                        className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${viewLayout === 'paginated'
                             ? 'bg-white dark:bg-zinc-700 text-slate-900 dark:text-white shadow-2xs'
                             : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
-                        }`}
+                          }`}
                       >
                         <FileText className="w-3.5 h-3.5" />
                         <span className="hidden sm:inline">Paginado</span>
@@ -1399,11 +1402,10 @@ export const QuestoesView: React.FC = () => {
                         type="button"
                         onClick={() => handleToggleViewLayout('scroll')}
                         title="Modo Rolamento Contínuo (Scroll da lista completa)"
-                        className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
-                          viewLayout === 'scroll'
+                        className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${viewLayout === 'scroll'
                             ? 'bg-white dark:bg-zinc-700 text-slate-900 dark:text-white shadow-2xs'
                             : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
-                        }`}
+                          }`}
                       >
                         <ListOrdered className="w-3.5 h-3.5" />
                         <span className="hidden sm:inline">Rolamento</span>
@@ -1477,8 +1479,8 @@ export const QuestoesView: React.FC = () => {
                             borderColor: isSelected ? c.borderHex : 'transparent'
                           }}
                           className={`w-7 h-7 sm:w-6 sm:h-6 rounded-full transition-all cursor-pointer flex items-center justify-center border shrink-0 touch-manipulation ${isSelected
-                              ? 'ring-2 ring-blue-500/60 shadow-xs scale-105'
-                              : 'opacity-90 hover:opacity-100 hover:scale-110 active:scale-95'
+                            ? 'ring-2 ring-blue-500/60 shadow-xs scale-105'
+                            : 'opacity-90 hover:opacity-100 hover:scale-110 active:scale-95'
                             }`}
                         >
                           {isSelected && <Check className="w-3.5 h-3.5 text-black stroke-[3]" />}
@@ -1512,8 +1514,8 @@ export const QuestoesView: React.FC = () => {
                           }}
                           title={f.title}
                           className={`px-3 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer shrink-0 touch-manipulation ${isSelected
-                              ? 'bg-[var(--primary-color,#2563eb)] text-[var(--primary-contrast,#ffffff)] shadow-xs scale-105'
-                              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+                            ? 'bg-[var(--primary-color,#2563eb)] text-[var(--primary-contrast,#ffffff)] shadow-xs scale-105'
+                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
                             }`}
                         >
                           {f.label}
@@ -1568,19 +1570,21 @@ export const QuestoesView: React.FC = () => {
                               }
                             }}
                             className={`relative w-8 h-8 sm:w-9 sm:h-9 rounded-full font-sans font-black text-sm sm:text-[15px] flex items-center justify-center shrink-0 transition-all cursor-pointer ${isCurrent
-                                ? 'text-white shadow-md ring-2 ring-offset-1 ring-blue-500/40'
-                                : isAnsweredInSession
-                                  ? isCorrectInSession
+                              ? 'text-white shadow-md ring-2 ring-offset-1 ring-blue-500/40'
+                              : isAnsweredInSession
+                                ? sessionAns?.isWritten && !sessionAns?.selfEvaluated
+                                  ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-300 dark:border-blue-700/60'
+                                  : isCorrectInSession
                                     ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-700/60'
                                     : 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-300 dark:border-rose-700/60'
-                                  : hasHistoricalAnswer
-                                    ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/20'
-                                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                                : hasHistoricalAnswer
+                                  ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/20'
+                                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                               }`}
                             style={isCurrent ? { backgroundColor: accentConfig.primaryHex } : undefined}
                             title={`Questão ${idx + 1}${isAnsweredInSession
-                                ? isCorrectInSession ? ' (Correta nesta sessão)' : ' (Incorreta nesta sessão)'
-                                : hasHistoricalAnswer ? ' (Já resolvida anteriormente - clique para refazer)' : ''
+                              ? isCorrectInSession ? ' (Correta nesta sessão)' : ' (Incorreta nesta sessão)'
+                              : hasHistoricalAnswer ? ' (Já resolvida anteriormente - clique para refazer)' : ''
                               }`}
                           >
                             <span>{idx + 1}</span>
@@ -1641,7 +1645,10 @@ export const QuestoesView: React.FC = () => {
                             ? {
                               letter: userAnswers[q.id].letter,
                               isCorrect: userAnswers[q.id].isCorrect,
-                              timestamp: userAnswers[q.id].timestamp
+                              timestamp: userAnswers[q.id].timestamp,
+                              isWritten: userAnswers[q.id].isWritten,
+                              writtenAnswer: userAnswers[q.id].writtenAnswer,
+                              selfEvaluated: userAnswers[q.id].selfEvaluated
                             }
                             : undefined
                         }
@@ -1677,7 +1684,10 @@ export const QuestoesView: React.FC = () => {
                         ? {
                           letter: userAnswers[currentQuestion.id].letter,
                           isCorrect: userAnswers[currentQuestion.id].isCorrect,
-                          timestamp: userAnswers[currentQuestion.id].timestamp
+                          timestamp: userAnswers[currentQuestion.id].timestamp,
+                          isWritten: userAnswers[currentQuestion.id].isWritten,
+                          writtenAnswer: userAnswers[currentQuestion.id].writtenAnswer,
+                          selfEvaluated: userAnswers[currentQuestion.id].selfEvaluated
                         }
                         : undefined
                     }

@@ -67,12 +67,12 @@ function DemoSession({ owner }: { owner: string }) {
 
   const handleAnswer = (
     questionId: string,
-    selectedLetter: 'A' | 'B' | 'C' | 'D' | 'E',
+    selectedLetter: 'A' | 'B' | 'C' | 'D' | 'E' | '',
     isCorrect: boolean
   ) => {
     setSessionAnswers((prev) => ({
       ...prev,
-      [questionId]: { letter: selectedLetter, isCorrect }
+      [questionId]: { letter: (selectedLetter || 'A') as 'A' | 'B' | 'C' | 'D' | 'E', isCorrect }
     }));
   };
 
@@ -136,23 +136,21 @@ function DemoSession({ owner }: { owner: string }) {
                         setCurrentIndex(idx);
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      className={`relative w-8 h-8 sm:w-9 sm:h-9 rounded-full font-sans font-black text-xs sm:text-sm flex items-center justify-center shrink-0 transition-all cursor-pointer ${
-                        isCurrent
+                      className={`relative w-8 h-8 sm:w-9 sm:h-9 rounded-full font-sans font-black text-xs sm:text-sm flex items-center justify-center shrink-0 transition-all cursor-pointer ${isCurrent
                           ? 'text-white shadow-md ring-2 ring-offset-2 ring-blue-500/40'
                           : isAnsweredInSession
                             ? isCorrectInSession
                               ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-700/60'
                               : 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-300 dark:border-rose-700/60'
                             : 'text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700'
-                      }`}
+                        }`}
                       style={isCurrent ? { backgroundColor: accentConfig.primaryHex } : undefined}
-                      title={`Questão ${idx + 1}${
-                        isAnsweredInSession
+                      title={`Questão ${idx + 1}${isAnsweredInSession
                           ? isCorrectInSession
                             ? ' (Acertou)'
                             : ' (Errou)'
                           : ''
-                      }`}
+                        }`}
                     >
                       <span>{idx + 1}</span>
                     </button>
@@ -184,9 +182,9 @@ function DemoSession({ owner }: { owner: string }) {
             onNextQuestion={
               currentIndex < total - 1
                 ? () => {
-                    setCurrentIndex((prev) => prev + 1);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }
+                  setCurrentIndex((prev) => prev + 1);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
                 : undefined
             }
             hidePlanBadge={true}

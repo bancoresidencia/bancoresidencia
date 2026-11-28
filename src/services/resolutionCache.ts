@@ -4,7 +4,7 @@ import { supabase } from '@/lib/supabase';
 export interface QuestionResolution {
   questionId: string;
   code?: string;
-  correctAnswer: 'A' | 'B' | 'C' | 'D' | 'E' | 'ANULADA' | '';
+  correctAnswer: 'A' | 'B' | 'C' | 'D' | 'E' | 'ANULADA' | '' | (string & {});
   isAnulada: boolean;
   commentary: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

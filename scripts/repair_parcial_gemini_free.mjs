@@ -187,36 +187,61 @@ function injectBlocksIntoCommentary(existingComm, armadilha, takeHome) {
   return `${base}\n\n${additions.join('\n\n')}\n\nReferências:\n• Em atualização`;
 }
 
+const sessionSkipIds = new Set();
+
 async function fetchPrioritizedBatch(limit) {
   const p1 = [], p2 = [], p3 = [];
   let lastId = null;
 
-  while (p1.length < limit) {
+  while (p1.length < limit && (p1.length + p2.length + p3.length) < limit * 2) {
     let data = null;
-    for (let att = 1; att <= 4; att++) {
+    for (let att = 1; att <= 3; att++) {
       let q = supabase
         .from('questions_direto')
         .select('id,code,institution,banca,year,especialidade,tema,type,correct_answer,is_anulada,has_gabarito,commentary_tier,statement,options,commentary,images')
         .eq('commentary_tier', 'comentada_parcial')
+        .eq('has_gabarito', true)
         .order('id', { ascending: true })
-        .limit(200);
+        .limit(100);
       if (lastId) q = q.gt('id', lastId);
       const res = await q;
       if (!res.error) { data = res.data; break; }
-      await new Promise(r => setTimeout(r, 1500 * att));
+      await new Promise(r => setTimeout(r, 1200 * att));
     }
-    if (!data || data.length === 0) break;
+    if (!data) {
+      // Fallback sem ORDER BY id (imune a statement timeout do Postgres)
+      const fb = await supabase
+        .from('questions_direto')
+        .select('id,code,institution,banca,year,especialidade,tema,type,correct_answer,is_anulada,has_gabarito,commentary_tier,statement,options,commentary,images')
+        .eq('commentary_tier', 'comentada_parcial')
+        .eq('has_gabarito', true)
+        .limit(Math.max(limit * 3, 150));
+      if (!fb.error && fb.data) {
+        for (const r of fb.data) {
+          if (sessionSkipIds.has(r.id)) continue;
+          const cls = classifyParcial(r);
+          if (!cls) { sessionSkipIds.add(r.id); continue; }
+          const item = { ...r, _cls: cls };
+          if (cls.phase === 1) p1.push(item);
+          else if (cls.phase === 2 && p2.length < limit) p2.push(item);
+          else if (cls.phase === 3 && p3.length < limit) p3.push(item);
+        }
+      }
+      break;
+    }
+    if (data.length === 0) break;
     lastId = data[data.length - 1].id;
 
     for (const r of data) {
+      if (sessionSkipIds.has(r.id)) continue;
       const cls = classifyParcial(r);
-      if (!cls) continue;
+      if (!cls) { sessionSkipIds.add(r.id); continue; }
       const item = { ...r, _cls: cls };
       if (cls.phase === 1) p1.push(item);
       else if (cls.phase === 2 && p2.length < limit) p2.push(item);
       else if (cls.phase === 3 && p3.length < limit) p3.push(item);
     }
-    if (data.length < 200) break;
+    if (data.length < 100) break;
     if (p1.length >= limit) break;
   }
 
@@ -335,8 +360,16 @@ async function main() {
 
   let cycle = 1;
   while (true) {
-    const res = await runCycle(cycle++, db, sqliteUpd);
-    if (!LOOP_MODE || res.done) break;
+    try {
+      const res = await runCycle(cycle++, db, sqliteUpd);
+      if (!LOOP_MODE) break;
+      if (res.done) {
+        console.log(`💤 Fila vazia no momento; aguardando ${INTERVAL_MIN} min por novos gabaritos homologados...`);
+      }
+    } catch (err) {
+      console.error(`⚠️ Erro no ciclo #${cycle - 1}: ${err.message}`);
+      if (!LOOP_MODE) break;
+    }
     console.log(`⏳ Aguardando ${INTERVAL_MIN} min antes do próximo lote gratuito...`);
     await new Promise(r => setTimeout(r, INTERVAL_MIN * 60 * 1000));
   }

@@ -22,7 +22,7 @@ function saveCandidatesManifest(data) {
   fs.writeFileSync(MANIFEST_PATH, JSON.stringify(data, null, 2), 'utf8');
 }
 
-function normalizeText(str) {
+export function normalizeText(str) {
   return String(str || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -32,7 +32,7 @@ function normalizeText(str) {
     .trim();
 }
 
-function firstNWords(statement, n) {
+export function firstNWords(statement, n) {
   return String(statement || '')
     .replace(/!\[[^\]]*\]\([^)]+\)/g, ' ')
     .replace(/\s+/g, ' ')
@@ -43,7 +43,7 @@ function firstNWords(statement, n) {
     .join(' ');
 }
 
-function extractTargetedKeywords(statement, wordCount) {
+export function extractTargetedKeywords(statement, wordCount) {
   const stop = new Set(['para', 'como', 'mais', 'pelo', 'pela', 'pelos', 'pelas', 'com', 'uma', 'uns', 'umas', 'dos', 'das', 'que', 'por', 'apos', 'após', 'entre', 'sobre', 'paciente', 'anos', 'meses', 'dias', 'apresenta', 'refere', 'queixa', 'procura', 'pronto', 'atendimento', 'exame', 'fisico', 'abaixo', 'quadro', 'clinico', 'sexo', 'masculino', 'feminino', 'idade']);
   const words = normalizeText(firstNWords(statement, wordCount))
     .split(' ')
@@ -56,7 +56,7 @@ function extractTargetedKeywords(statement, wordCount) {
   return unique.join(' ');
 }
 
-function scorePageMatch(pageText, statement, options, wordCount) {
+export function scorePageMatch(pageText, statement, options, wordCount) {
   const normPage = normalizeText(pageText);
   if (normPage.length < 80) return { ok: false, stmtRatio: 0, matchedOptions: 0, totalTextOptions: 0 };
 
@@ -112,7 +112,7 @@ async function searchDuckDuckGo(page, query) {
   return { blocked: false, links };
 }
 
-async function searchBing(page, query) {
+export async function searchBing(page, query) {
   try {
     const url = `https://www.bing.com/search?q=${encodeURIComponent(query)}&cc=BR&setlang=pt-BR`;
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 });
@@ -147,9 +147,27 @@ async function searchBing(page, query) {
   }
 }
 
-async function extractCorrectAnswerFromPage(page, options) {
+export async function extractCorrectAnswerFromPage(page, options) {
+  const clicked = await page.evaluate(() => {
+    const btns = Array.from(document.querySelectorAll('button, a'));
+    for (const b of btns) {
+      const t = (b.innerText || '').trim();
+      if (/\b(ver resposta|ver gabarito|mostrar resposta|mostrar gabarito|exibir resposta|ver solu[cç][aã]o)\b/i.test(t) && t.length < 45) {
+        b.click();
+        return true;
+      }
+    }
+    return false;
+  }).catch(() => false);
+  if (clicked) await page.waitForTimeout(2400);
   const raw = await page.evaluate(() => {
     const out = { domText: '', pageText: document.body?.innerText || '' };
+    const medCheck = Array.from(document.querySelectorAll('[class*="bg-emerald-500"]'))
+      .find(el => (el.innerText || '').trim().toLowerCase() === 'check' && el.parentElement);
+    if (medCheck && medCheck.parentElement) {
+      out.domText = (medCheck.parentElement.innerText || '').replace(/^check\s*/i, '').trim();
+      return out;
+    }
     const selectors = [
       '[data-correct="true"]', '.correct-answer', '.is-correct', '.alternativa-correta',
       '.gabarito-correto', '.answer-correct', '.option.correct'
@@ -168,24 +186,28 @@ async function extractCorrectAnswerFromPage(page, options) {
   const matchOptionByText = (candidateText) => {
     const nc = norm(candidateText);
     if (!nc || nc.length < 4) return null;
-    let best = null;
-    let bestScore = 0;
+    const scored = [];
     for (const o of options || []) {
       const ot = norm(o?.text || '');
       if (!ot || ot.length < 4) continue;
-      if (nc.includes(ot) || ot.includes(nc)) {
-        return o;
+      if ((nc.includes(ot) && nc.length <= Math.max(ot.length * 2.5, ot.length + 60)) ||
+          (ot.includes(nc) && nc.length >= Math.min(12, Math.floor(ot.length * 0.5)))) {
+        scored.push({ o, score: 1 });
+        continue;
       }
       const toks = ot.split(' ').filter(w => w.length >= 3);
       if (toks.length === 0) continue;
       const hits = toks.filter(t => nc.includes(t)).length;
       const ratio = hits / toks.length;
-      if (ratio >= 0.7 && ratio > bestScore) {
-        bestScore = ratio;
-        best = o;
+      if (ratio >= 0.72) {
+        scored.push({ o, score: ratio });
       }
     }
-    return best;
+    if (scored.length === 0) return null;
+    scored.sort((a, b) => b.score - a.score);
+    if (scored.length > 1 && scored[0].score === scored[1].score && scored[0].score < 1) return null;
+    if (scored.length > 1 && scored[0].score === 1 && scored[1].score === 1) return null;
+    return scored[0].o;
   };
 
   if (raw.domText) {
@@ -194,22 +216,20 @@ async function extractCorrectAnswerFromPage(page, options) {
     return { web_answer_text: raw.domText.slice(0, 220), matched_letter: null };
   }
 
-  // Fallback textual: procura "Gabarito: X" / "Alternativa correta: X" e extrai o texto da alternativa X na página
+  // Fallback textual: procura "Gabarito: X" / "Alternativa correta: X" e valida pelo texto da alternativa X (nunca só pela letra)
   const gMatch = raw.pageText.match(/(?:gabarito(?:\s+oficial)?|resposta\s+correta|alternativa\s+correta)\s*[:\-–]?\s*(?:alternativa|letra)?\s*\b([A-E])\b(?:\s*[:\)\-–]\s*([^\n]{5,180}))?/i);
   if (gMatch) {
     const inlineText = (gMatch[2] || '').trim();
     if (inlineText) {
       const mOpt = matchOptionByText(inlineText);
       if (mOpt) return { web_answer_text: mOpt.text, matched_letter: mOpt.letter };
-      return { web_answer_text: inlineText, matched_letter: gMatch[1].toUpperCase() };
     }
     const letter = gMatch[1].toUpperCase();
-    const lineRegex = new RegExp(`(?:^|\\n)\\s*${letter}[\\)\\.\\-:\\s]+([^\\n]{5,200})`, 'i');
+    const lineRegex = new RegExp(`(?:^|\\n)\\s*${letter}(?:[\\)\\.\\-:\\s]+|\\s*\\n\\s*)([^\\n]{5,220})`, 'i');
     const lineMatch = raw.pageText.match(lineRegex);
     if (lineMatch && lineMatch[1]) {
       const mOpt = matchOptionByText(lineMatch[1]);
       if (mOpt) return { web_answer_text: mOpt.text, matched_letter: mOpt.letter };
-      return { web_answer_text: lineMatch[1].trim(), matched_letter: letter };
     }
   }
   return { web_answer_text: null, matched_letter: null };
@@ -223,7 +243,7 @@ async function extractBestImageFromPage(page, snippetWords) {
     for (const img of imgs) {
       const src = img.currentSrc || img.src || img.getAttribute('data-src') || '';
       if (!src || src.startsWith('data:image/svg')) continue;
-      if (/logo|avatar|icon|favicon|banner|promo|header|cover|og-image|ads|whatsapp|instagram|facebook|youtube|play-store/i.test(src)) continue;
+      if (/logo|avatar|icon|favicon|banner|promo|header|cover|og-image|ads|whatsapp|instagram|facebook|youtube|play-store|\/api\/images\/website\/|\/assets\/|signature\.webp|r1_direct_access/i.test(src)) continue;
       const rect = img.getBoundingClientRect();
       const natW = img.naturalWidth || rect.width || 0;
       const natH = img.naturalHeight || rect.height || 0;

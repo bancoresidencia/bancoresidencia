@@ -44,7 +44,7 @@ import {
 
 interface StudentDataContextType {
   userAnswers: Record<string, UserAnswerItem>;
-  sessionAnswers: Record<string, { letter: 'A' | 'B' | 'C' | 'D' | 'E'; isCorrect: boolean }>;
+  sessionAnswers: Record<string, { letter: 'A' | 'B' | 'C' | 'D' | 'E' | ''; isCorrect: boolean; isWritten?: boolean; selfEvaluated?: boolean }>;
   stats: UserStats;
   pendingErrorsCount: number;
   dailyGoal: number;
@@ -76,7 +76,7 @@ interface StudentDataContextType {
   handleResetPerformanceFilters: () => void;
   recordAnswer: (
     questionId: string,
-    selectedLetter: 'A' | 'B' | 'C' | 'D' | 'E',
+    selectedLetter: 'A' | 'B' | 'C' | 'D' | 'E' | '',
     isCorrect: boolean,
     metadata?: Partial<UserAnswerItem>
   ) => void;
@@ -109,7 +109,7 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
   }, [userAnswers]);
 
   const [sessionAnswers, setSessionAnswers] = useState<
-    Record<string, { letter: 'A' | 'B' | 'C' | 'D' | 'E'; isCorrect: boolean }>
+    Record<string, { letter: 'A' | 'B' | 'C' | 'D' | 'E' | ''; isCorrect: boolean; isWritten?: boolean; selfEvaluated?: boolean }>
   >({});
 
   // Sincronização e Reconciliação SWR com o Supabase (com paginação de 1.000 em 1.000 registros)
@@ -133,7 +133,7 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
           const { data, error } = await supabase
             .from('user_answers')
             .select(
-              'question_id, selected_option, is_correct, answered_at, specialty, tema, foco, subfoco, difficulty, banca, year, status_retrial, error_reason, student_notes, attempts'
+              'question_id, selected_option, written_answer, is_correct, answered_at, specialty, tema, foco, subfoco, difficulty, banca, year, status_retrial, error_reason, student_notes, attempts'
             )
             .eq('user_id', userId)
             .order('answered_at', { ascending: true })
@@ -157,6 +157,7 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
           const row = rawRow as {
             question_id?: string;
             selected_option?: string;
+            written_answer?: string | null;
             is_correct?: boolean;
             answered_at?: string;
             specialty?: string | null;
@@ -173,20 +174,31 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
           };
           const qid = row.question_id;
           if (!qid) continue;
-          if (row.selected_option === '') continue; // A written response has no graded alternative.
+          const hasWritten = typeof row.written_answer === 'string' && row.written_answer.trim().length > 0;
+          if (!row.selected_option && !hasWritten) continue;
 
           const local = merged[qid];
           const remoteTime = row.answered_at ? new Date(row.answered_at).getTime() : Date.now();
-          const remoteLetter = (row.selected_option as 'A' | 'B' | 'C' | 'D' | 'E') || 'A';
-          const remoteAttempts = Array.isArray(row.attempts) && row.attempts.length > 0
-            ? row.attempts
-            : [{ letter: remoteLetter, isCorrect: Boolean(row.is_correct), timestamp: remoteTime }];
+          const remoteLetter = (['A', 'B', 'C', 'D', 'E'].includes((row.selected_option || '').toUpperCase())
+            ? (row.selected_option || '').toUpperCase()
+            : '') as 'A' | 'B' | 'C' | 'D' | 'E' | '';
+          const remoteIsWritten = hasWritten && !remoteLetter;
+          const remoteAttempts = remoteIsWritten
+            ? []
+            : Array.isArray(row.attempts) && row.attempts.length > 0
+              ? row.attempts
+              : remoteLetter
+                ? [{ letter: remoteLetter as 'A' | 'B' | 'C' | 'D' | 'E', isCorrect: Boolean(row.is_correct), timestamp: remoteTime }]
+                : [];
 
           if (!local) {
             merged[qid] = {
               letter: remoteLetter,
               isCorrect: Boolean(row.is_correct),
               timestamp: remoteTime,
+              isWritten: remoteIsWritten,
+              writtenAnswer: row.written_answer || undefined,
+              selfEvaluated: remoteIsWritten ? Boolean(row.is_correct) : undefined,
               difficulty: row.difficulty || 'Médio',
               isAnulada: false,
               specialty: row.specialty || undefined,
@@ -197,7 +209,7 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
               year: row.year || undefined,
               errorReason: row.error_reason || undefined,
               studentNotes: row.student_notes || undefined,
-              statusRetrial: row.status_retrial || (!row.is_correct ? 'pendente' : undefined),
+              statusRetrial: remoteIsWritten ? undefined : (row.status_retrial || (!row.is_correct ? 'pendente' : undefined)),
               attempts: remoteAttempts
             };
             hasChanges = true;
@@ -259,7 +271,7 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
           remoteRows.map((r) => (r as { question_id?: string }).question_id).filter(Boolean)
         );
         for (const [qid, ans] of Object.entries(merged)) {
-          if (!remoteIds.has(qid)) {
+          if (!remoteIds.has(qid) && !ans.isWritten && ans.letter) {
             missingOnRemote.push({ ...ans, questionId: qid });
           }
         }
@@ -656,29 +668,32 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
   // Contagem de erros pendentes
   const pendingErrorsCount = useMemo(() => {
     return Object.values(userAnswers).filter(
-      (a) => !a.isCorrect && a.statusRetrial !== 'recuperado'
+      (a) => !a.isCorrect && !(a.isWritten && !a.selfEvaluated) && a.statusRetrial !== 'recuperado'
     ).length;
   }, [userAnswers]);
 
   // Cálculo de estatísticas agregadas (TRI, acurácia, histórico)
   const stats: UserStats = useMemo(() => {
     const totalAnswered = Object.keys(userAnswers).length;
-    const totalCorrect = Object.values(userAnswers).filter((a) => a.isCorrect).length;
-    const totalIncorrect = totalAnswered - totalCorrect;
-    const accuracyRate = totalAnswered > 0 ? (totalCorrect / totalAnswered) * 100 : 0;
+    const gradedAnswers = Object.values(userAnswers).filter((a) => !a.isWritten || a.selfEvaluated);
+    const totalCorrect = gradedAnswers.filter((a) => a.isCorrect).length;
+    const totalIncorrect = Math.max(0, gradedAnswers.length - totalCorrect);
+    const accuracyRate = gradedAnswers.length > 0 ? (totalCorrect / gradedAnswers.length) * 100 : 0;
 
-    const userAttemptsList: UserAttempt[] = Object.entries(userAnswers).map(([qid, a]) => ({
-      question_id: qid,
-      difficulty: a.difficulty,
-      correct: a.isCorrect,
-      user_id: user?.id || 'current-user',
-      timestamp: a.timestamp,
-      selectedLetter: a.letter,
-      specialty: a.specialty,
-      tema: a.tema,
-      foco: a.foco,
-      subfoco: a.subfoco
-    }));
+    const userAttemptsList: UserAttempt[] = Object.entries(userAnswers)
+      .filter(([, a]) => !a.isWritten && a.letter !== '')
+      .map(([qid, a]) => ({
+        question_id: qid,
+        difficulty: a.difficulty,
+        correct: a.isCorrect,
+        user_id: user?.id || 'current-user',
+        timestamp: a.timestamp,
+        selectedLetter: a.letter as 'A' | 'B' | 'C' | 'D' | 'E',
+        specialty: a.specialty,
+        tema: a.tema,
+        foco: a.foco,
+        subfoco: a.subfoco
+      }));
 
     const percentileInfo = calculatePercentile({
       totalAnswered,
@@ -813,32 +828,40 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const recordAnswer = useCallback(
     (
       questionId: string,
-      selectedLetter: 'A' | 'B' | 'C' | 'D' | 'E',
+      selectedLetter: 'A' | 'B' | 'C' | 'D' | 'E' | '',
       isCorrect: boolean,
       metadata?: Partial<UserAnswerItem>
     ) => {
       const answerTimestamp = (metadata as any)?.serverAnsweredAt ? new Date((metadata as any).serverAnsweredAt).getTime() : Date.now();
       const previousAnswer = userAnswersRef.current[questionId];
       const previousAttempts = previousAnswer?.attempts || [];
+      const isWritten = Boolean(metadata?.isWritten || !selectedLetter);
 
-      const newAttempt = {
-        letter: selectedLetter,
-        isCorrect,
-        timestamp: answerTimestamp
-      };
+      const newAttempt = selectedLetter
+        ? {
+          letter: selectedLetter,
+          isCorrect,
+          timestamp: answerTimestamp
+        }
+        : null;
 
       const hadPreviousError = previousAttempts.some((a) => !a.isCorrect) || (previousAnswer && !previousAnswer.isCorrect);
       let statusRetrial: 'pendente' | 'recuperado' | undefined = undefined;
-      if (!isCorrect) {
-        statusRetrial = 'pendente';
-      } else if (hadPreviousError) {
-        statusRetrial = 'recuperado';
+      if (!isWritten) {
+        if (!isCorrect) {
+          statusRetrial = 'pendente';
+        } else if (hadPreviousError) {
+          statusRetrial = 'recuperado';
+        }
       }
 
       const answerObj: UserAnswerItem = {
         letter: selectedLetter,
         isCorrect,
         timestamp: answerTimestamp,
+        isWritten,
+        writtenAnswer: metadata?.writtenAnswer ?? previousAnswer?.writtenAnswer,
+        selfEvaluated: metadata?.selfEvaluated ?? previousAnswer?.selfEvaluated,
         difficulty: metadata?.difficulty || previousAnswer?.difficulty || 'Médio',
         isAnulada: Boolean(metadata?.isAnulada || previousAnswer?.isAnulada),
         specialty: metadata?.specialty || previousAnswer?.specialty,
@@ -853,7 +876,7 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
         errorReason: metadata?.errorReason ?? previousAnswer?.errorReason,
         studentNotes: metadata?.studentNotes ?? previousAnswer?.studentNotes,
         statusRetrial,
-        attempts: [...previousAttempts, newAttempt]
+        attempts: newAttempt ? [...previousAttempts, newAttempt] : previousAttempts
       };
 
       setUserAnswers((prev) => {
@@ -874,11 +897,16 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
       setSessionAnswers((prev) => ({
         ...prev,
-        [questionId]: { letter: selectedLetter, isCorrect }
+        [questionId]: {
+          letter: selectedLetter,
+          isCorrect,
+          isWritten,
+          selfEvaluated: answerObj.selfEvaluated
+        }
       }));
 
       // Sincroniza em segundo plano com o Supabase com todos os metadados clínicos (se não sincronizado via solve)
-      if (user?.id && !metadata?.syncedRemotely) {
+      if (user?.id && !metadata?.syncedRemotely && !isWritten && selectedLetter) {
         const supabase = createClient();
         supabase
           .from('user_answers')

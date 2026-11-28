@@ -15,6 +15,7 @@ import {
   getOrFetchCachedQuestion,
   resolveAuthenticatedUser
 } from '@/lib/serverQuestionCache';
+import { isDiscursiveQuestionType, normalizeOfficialAnswerKey } from '@/utils/discursiveResolution';
 
 export const dynamic = 'force-dynamic';
 
@@ -128,11 +129,13 @@ export async function POST(req: NextRequest) {
 
     const {
       questionId, selectedOption, isPrefetch = false, studentNotes, errorReason,
-      attemptId, writtenAnswer, readResolution, reviewed
+      attemptId, writtenAnswer, readResolution, reviewed, selfEvaluatedCorrect
     } = body as Record<string, unknown>;
     const readOnly = readResolution === true;
     const written = typeof writtenAnswer === 'string' ? writtenAnswer.trim() : null;
+    const selfEvalCorrect = typeof selfEvaluatedCorrect === 'boolean' ? selfEvaluatedCorrect : null;
     if ((writtenAnswer !== undefined && (!written || written.length > 12000))
+      || (selfEvaluatedCorrect !== undefined && typeof selfEvaluatedCorrect !== 'boolean')
       || (attemptId !== undefined && (typeof attemptId !== 'string' || !UUID_REGEX.test(attemptId)))
       || (isPrefetch && (readOnly || written !== null))) {
       return NextResponse.json({ success: false, error: 'Resposta ou tentativa inválida.' }, { status: 400 });
@@ -164,10 +167,10 @@ export async function POST(req: NextRequest) {
         : Promise.resolve(false),
       authenticatedUser
         ? supabaseAdmin
-            .from('profiles')
-            .select('role, subscription_plan, subscription_status, subscription_expires_at')
-            .eq('id', authenticatedUser.id)
-            .maybeSingle()
+          .from('profiles')
+          .select('role, subscription_plan, subscription_status, subscription_expires_at')
+          .eq('id', authenticatedUser.id)
+          .maybeSingle()
         : Promise.resolve({ data: null }),
       getOrFetchCachedQuestion(supabaseAdmin, questionId, now)
     ]);
@@ -212,30 +215,37 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const isWrittenQuestion = ['dissertativa', 'discursiva'].includes(row.type.trim().toLowerCase());
+    const isWrittenQuestion = isDiscursiveQuestionType(row.type);
     if (!readOnly && !isPrefetch && isWrittenQuestion !== (written !== null)) {
       return NextResponse.json({ success: false, error: 'Informe a resposta no formato da questão.' }, { status: 400 });
     }
 
     let savedWrittenAnswer: string | null = null;
+    let savedIsCorrect: boolean | null = null;
     if (readOnly) {
       const guestCookie = parseAndVerifyGuestQuotaCookie(req.cookies.get('br_guest_quota')?.value);
       if (authenticatedUser) {
         const { data: answer, error } = await supabaseAdmin.from('user_answers')
-          .select('written_answer').eq('user_id', authenticatedUser.id).eq('question_id', row.id).maybeSingle();
+          .select('written_answer, is_correct').eq('user_id', authenticatedUser.id).eq('question_id', row.id).maybeSingle();
         if (error) return NextResponse.json({ success: false, error: 'Não foi possível carregar a resposta.' }, { status: 503 });
         if (!answer || (isWrittenQuestion && !answer.written_answer)) {
           return NextResponse.json({ success: false, error: 'Nenhuma resposta registrada.' }, { status: 404 });
         }
         savedWrittenAnswer = answer.written_answer;
+        savedIsCorrect = typeof answer.is_correct === 'boolean' ? answer.is_correct : null;
       } else if (!guestCookie.questionIds.has(row.id)) {
         return NextResponse.json({ success: false, error: 'Nenhuma resposta registrada.' }, { status: 404 });
       }
     }
 
     const isAnulada = Boolean(row.is_anulada || row.correct_answer === 'ANULADA');
-    const goldAnswer = (row.correct_answer || (isAnulada ? 'ANULADA' : '')).trim().toUpperCase();
-    const isCorrect = written === null && (isAnulada || (Boolean(goldAnswer) && studentChoice === goldAnswer));
+    const goldAnswer = normalizeOfficialAnswerKey(row.correct_answer, {
+      isDiscursive: isWrittenQuestion,
+      isAnulada
+    });
+    const isCorrect = isWrittenQuestion
+      ? (isAnulada || (readOnly ? savedIsCorrect === true : selfEvalCorrect === true))
+      : (isAnulada || (Boolean(goldAnswer) && studentChoice === goldAnswer));
 
     // Cota diária estrita de 10 questões/dia para visitantes (Dual-Layer: Cookie HMAC + IP no Supabase)
     if (!authenticatedUser && !readOnly) {
@@ -285,7 +295,7 @@ export async function POST(req: NextRequest) {
         success: true,
         isPrefetch: true,
         questionId: row.id,
-        correctAnswer: row.correct_answer || (isAnulada ? 'ANULADA' : ''),
+        correctAnswer: goldAnswer,
         isAnulada,
         isCorrect,
         commentary: formatted.commentary,

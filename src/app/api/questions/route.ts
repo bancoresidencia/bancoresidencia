@@ -70,7 +70,7 @@ interface QuestionDbRow {
   is_anulada?: boolean;
   statement: string;
   options?: { letter: 'A' | 'B' | 'C' | 'D' | 'E'; text: string }[];
-  correct_answer?: 'A' | 'B' | 'C' | 'D' | 'E';
+  correct_answer?: string;
   commentary?: string;
   images?: string[];
 }
@@ -153,11 +153,11 @@ async function queryStudyQuestions(req: NextRequest, body: StudyQuestionRequest)
       auth: { persistSession: false, autoRefreshToken: false }
     })
     : token && url && publicKey
-    ? createPublicSupabaseClient(url, publicKey, {
-      global: { headers: { Authorization: `Bearer ${token}` } },
-      auth: { persistSession: false, autoRefreshToken: false }
-    })
-    : await createSupabaseServerClient();
+      ? createPublicSupabaseClient(url, publicKey, {
+        global: { headers: { Authorization: `Bearer ${token}` } },
+        auth: { persistSession: false, autoRefreshToken: false }
+      })
+      : await createSupabaseServerClient();
 
   const executeRpc = async (): Promise<{ payload?: unknown; errorCode?: string }> => {
     const [{ data, error }, student] = await Promise.all([

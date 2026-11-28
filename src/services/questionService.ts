@@ -246,7 +246,7 @@ interface QuestionDbRow {
   is_anulada?: boolean;
   statement: string;
   options?: { letter?: 'A' | 'B' | 'C' | 'D' | 'E'; text?: string }[];
-  correct_answer?: 'A' | 'B' | 'C' | 'D' | 'E';
+  correct_answer?: string;
   commentary?: string;
   images?: string[];
 }

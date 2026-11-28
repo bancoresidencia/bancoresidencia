@@ -15,7 +15,7 @@ if (
   solveCode.includes('if (isPrefetch && !isUnlimitedPlan)') &&
   solveCode.includes('if (isPrefetch && authenticatedUser)') &&
   solveCode.includes('isPrefetch: true,') &&
-  solveCode.includes('correctAnswer: row.correct_answer')
+  (solveCode.includes('correctAnswer: goldAnswer') || solveCode.includes('correctAnswer: row.correct_answer'))
 ) {
   console.log('✅ [PASS] 1. Fast-Path de Prefetch blindado implementado em /api/questions/solve');
   console.log('   └── Exclusivo para Pro/Premium/Admin autenticados; bloqueia scraping anônimo de gabaritos');

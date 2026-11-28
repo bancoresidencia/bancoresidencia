@@ -14,6 +14,7 @@ import {
   resolveAuthenticatedUser,
   setCachedQuestion
 } from '@/lib/serverQuestionCache';
+import { isDiscursiveQuestionType, normalizeOfficialAnswerKey } from '@/utils/discursiveResolution';
 
 export const dynamic = 'force-dynamic';
 
@@ -198,7 +199,7 @@ export async function POST(req: NextRequest) {
       {
         questionId: string;
         code: string;
-        correctAnswer: 'A' | 'B' | 'C' | 'D' | 'E' | 'ANULADA' | '';
+        correctAnswer: string;
         isAnulada: boolean;
         commentary: string;
         options: unknown[];
@@ -206,17 +207,17 @@ export async function POST(req: NextRequest) {
     > = {};
 
     const userIdForWatermark = authenticatedUser.id;
-    const validLetters = new Set(['A', 'B', 'C', 'D', 'E', 'ANULADA']);
 
     rows.forEach((row) => {
       // Aquece o cache compartilhado para que /api/questions/solve não releia a questão do banco
       setCachedQuestion(row, now);
 
       const isAnulada = Boolean(row.is_anulada || row.correct_answer === 'ANULADA');
-      const rawAnswer = (row.correct_answer || (isAnulada ? 'ANULADA' : '')).trim().toUpperCase();
-      const correctAnswer = validLetters.has(rawAnswer)
-        ? (rawAnswer as 'A' | 'B' | 'C' | 'D' | 'E' | 'ANULADA')
-        : (isAnulada ? 'ANULADA' : '');
+      const correctAnswer = normalizeOfficialAnswerKey(row.correct_answer, {
+        isDiscursive: isDiscursiveQuestionType(row.type),
+        isAnulada,
+        objectiveOnlyValidTokens: true
+      });
 
       const formatted = formatWatermarkedResolution(
         row.commentary || '',

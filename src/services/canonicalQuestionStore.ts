@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { isDiscursiveQuestionType, normalizeOfficialAnswerKey } from '@/utils/discursiveResolution';
 
 export const CANONICAL_QUESTION_TABLES = [
   'questions_direto',
@@ -208,10 +209,14 @@ export async function updateCanonicalQuestion<T extends { id: string }>(
   };
 
   if ('correct_answer' in payload || 'is_anulada' in payload) {
-    const normAns =
-      typeof payload.correct_answer === 'string' ? payload.correct_answer.trim().toUpperCase() : '';
-    const isAnul = payload.is_anulada === true || normAns === 'ANULADA';
-    canonicalPayload.has_gabarito = Boolean(isAnul || VALID_ANSWER_TOKENS.has(normAns));
+    const rawAns = typeof payload.correct_answer === 'string' ? payload.correct_answer : '';
+    const isDiscursive = isDiscursiveQuestionType(typeof payload.type === 'string' ? payload.type : null);
+    const normalized = normalizeOfficialAnswerKey(rawAns, {
+      isDiscursive,
+      isAnulada: payload.is_anulada === true,
+      objectiveOnlyValidTokens: !isDiscursive
+    });
+    canonicalPayload.has_gabarito = Boolean(normalized);
   }
 
   const updatedRows: T[] = [];

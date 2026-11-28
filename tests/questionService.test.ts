@@ -6,6 +6,7 @@ import {
   isPrivilegedRole
 } from '../src/utils/security.ts';
 import { sanitizeMedicalText, unpackStructuredCommentary } from '../src/utils/textSanitizer.ts';
+import { isDiscursiveQuestionType, normalizeOfficialAnswerKey } from '../src/utils/discursiveResolution.ts';
 
 console.log('=== INICIANDO TESTES UNITÁRIOS DE SEGURANÇA E VALIDAÇÃO ===\n');
 
@@ -213,6 +214,33 @@ const unpackedOpts = unpacked.options as Array<{ letter: string; explanation?: s
 assert.strictEqual(unpackedOpts[0].explanation, 'Alternativa incorreta: Leishmania é protozoário.');
 assert.strictEqual(unpackedOpts[1].explanation, 'Alternativa correta: Sífilis desencadeia RJH.');
 console.log('    ✓ Comentário JSON legado desempacotado em síntese limpa + justificativas A-E.');
+
+// 15. Teste de Normalização de Gabarito Textual em Questões Discursivas
+console.log('[15] Teste de normalização de gabarito textual discursivo...');
+assert.strictEqual(isDiscursiveQuestionType('Dissertativa'), true);
+assert.strictEqual(isDiscursiveQuestionType('Discursiva'), true);
+assert.strictEqual(isDiscursiveQuestionType('Múltipla escolha'), false);
+assert.strictEqual(
+  normalizeOfficialAnswerKey('  Coledocolitíase ou litíase da via biliar. ', { isDiscursive: true }),
+  'Coledocolitíase ou litíase da via biliar.',
+  'Gabarito textual discursivo deve preservar caixa e acentuação originais'
+);
+assert.strictEqual(
+  normalizeOfficialAnswerKey('DISSERTATIVA', { isDiscursive: true }),
+  '',
+  'Placeholder legado DISSERTATIVA deve ser tratado como vazio'
+);
+assert.strictEqual(
+  normalizeOfficialAnswerKey('anulada', { isDiscursive: true, isAnulada: true }),
+  'ANULADA',
+  'Questão discursiva anulada deve retornar ANULADA'
+);
+assert.strictEqual(
+  normalizeOfficialAnswerKey('b', { isDiscursive: false, objectiveOnlyValidTokens: true }),
+  'B',
+  'Questão objetiva deve normalizar letra A-E para maiúscula'
+);
+console.log('    ✓ Gabarito textual discursivo preservado sem perda de caixa e placeholders neutralizados.');
 
 console.log('\n✅ TODOS OS TESTES DE SEGURANÇA E AUDITORIA FORAM APROVADOS COM SUCESSO!\n');
 

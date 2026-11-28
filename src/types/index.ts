@@ -114,7 +114,7 @@ export interface Question {
   isAnulada: boolean;
   statement: string;
   options: QuestionOption[];
-  correctAnswer: 'A' | 'B' | 'C' | 'D' | 'E' | '' | 'ANULADA';
+  correctAnswer: 'A' | 'B' | 'C' | 'D' | 'E' | '' | 'ANULADA' | (string & {});
   commentary: string;
   mainErrorReason?: string;
   takeHomeMessage?: string;
@@ -205,9 +205,12 @@ export interface AttemptRecord {
 }
 
 export interface UserAnswerItem {
-  letter: 'A' | 'B' | 'C' | 'D' | 'E';
+  letter: 'A' | 'B' | 'C' | 'D' | 'E' | '';
   isCorrect: boolean;
   timestamp: number;
+  isWritten?: boolean;
+  writtenAnswer?: string;
+  selfEvaluated?: boolean;
   difficulty: 'Fácil' | 'Médio' | 'Difícil' | 'Desconhecido';
   isAnulada: boolean;
   specialty?: string;
