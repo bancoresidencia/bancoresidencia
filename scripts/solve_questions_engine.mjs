@@ -68,6 +68,10 @@ if (fs.existsSync(CATALOG_PATH)) {
   } catch { }
 }
 
+function hasMarkdownBold(str) {
+  return /\*\*[^*\n]{2,}\*\*/.test(String(str || ''));
+}
+
 /**
  * Filtra termos/menções comerciais indevidas e tags HTML incompatíveis com o Selo Absoluto
  */
@@ -219,12 +223,14 @@ export function getSpecialtyGuideline(specialty, tema) {
   return 'Você é um Preceptor Médico de elite (Residência Médica / Revalida Brasil). Micro-diretrizes: priorize os achados clínicos do enunciado para definir diagnóstico e conduta segundo diretrizes brasileiras vigentes (MS, SBC, SBP, FEBRASGO, CBC, ATLS) sem depender apenas de etiquetas genéricas.';
 }
 
-// Modelos prioritários ativos no plano gratuito (testados ao vivo em 200 OK; 3.5-flash* removidos do front-line por 429)
+// Modelos em rotação no plano gratuito (3.1 + 3.5 + latest + 3.8)
 export const AVAILABLE_MODELS = [
   'gemini-3.1-flash-lite',
   'gemini-3.1-flash-lite-preview',
-  'gemini-3.8-flash',
-  'gemini-flash-lite-latest'
+  'gemini-3.5-flash-lite',
+  'gemini-flash-lite-latest',
+  'gemini-3.5-flash',
+  'gemini-3.8-flash'
 ];
 
 const exhaustedPairs = new Set();
@@ -290,11 +296,11 @@ export async function solveQuestionDeep(question, specialtyOverride = null, mode
   const isDiscursiva = (question.options || []).length === 0 || /(discurs|dissert|aberta)/i.test(String(question.type || ''));
   const optLetters = isDiscursiva ? 'Questão discursiva (sem alternativas)' : (question.options || []).map(o => o.letter).join(', ');
   const optionsSchemaExample = isDiscursiva
-    ? '    "_discursiva": "Critério de pontuação e resposta esperada padrão-ouro"'
+    ? '    "_discursiva": "Critério de pontuação e resposta esperada com termo central em **negrito**"'
     : (question.options || [])
       .map(o => o.letter === goldAnswer
-        ? `    "${o.letter}": "Conceito padrão-ouro em **negrito**"`
-        : `    "${o.letter}": "Erro em **negrito** e correção (máx 120 carac)"`)
+        ? `    "${o.letter}": "Justificativa direta com conduta ou conceito padrão-ouro em **negrito**"`
+        : `    "${o.letter}": "Justificativa direta destacando apenas o conceito incorreto em **negrito** seguido da correção (100-140 carac)"`)
       .join(',\n');
 
   // Extração e montagem de imagens para visão multimodal
@@ -365,18 +371,19 @@ Fundamente tecnicamente por que a alternativa ${goldAnswer} é a correta e apont
 ${visualInstruction}
 REGRAS OBRIGATÓRIAS:
 1. Justificativas das Opções (${optLetters}):
-   - Letra correta (${goldAnswer}): Destaque o conceito padrão-ouro ou conduta mandatória em **negrito**.
-   - Distratores incorretos: Seja conciso (1 a 2 frases curtas, 100-120 caracteres). Destaque em **negrito** o trecho ou conceito errôneo e indique a correção médica.
-   - Sem metarretórica: Vá direto ao raciocínio, sem "A alternativa está correta/incorreta".
+   - Letra correta (${goldAnswer}): destaque obrigatoriamente o conceito padrão-ouro ou conduta mandatória em **negrito** (nunca negrite a frase inteira).
+   - Distratores incorretos: seja conciso (1 a 2 frases curtas, 100-140 caracteres). Destaque obrigatoriamente o conceito errôneo em **negrito** seguido da correção médica objetiva. Não comece com "Erro em".
+   - Sem metarretórica: vá direto ao raciocínio, sem "A alternativa está correta/incorreta".
 2. Comentário Final:
 ${finalCommentaryInstruction.trim()}
 3. Principal Motivo do Erro (analisa os distratores):
-   - Identifique com precisão a armadilha ("pegadinha") ou confusão comum induzida pelos distratores da questão que leva o aluno ao erro, destacando em **negrito** o ponto de confusão.
+   - Identifique a armadilha ("pegadinha") ou confusão comum induzida pelos distratores, destacando obrigatoriamente o ponto de confusão em **negrito**.
 4. Take-Home Message (principal ponto):
-   - Síntese da pérola clínica central e conceito-chave para memorização rápida da questão (1 a 2 frases densas), destacando em **negrito** o ponto principal.
-5. Evolução de Diretrizes:
+   - Síntese da pérola clínica central (1 a 2 frases densas), destacando obrigatoriamente o ponto principal em **negrito**.
+5. Negrito obrigatório em TODOS os blocos: todas as justificativas de alternativas, o Comentário Final, o Principal Motivo de Erro e a Take-Home Message devem conter termos-chave marcados com **...**.
+6. Evolução de Diretrizes:
    - Preencha APENAS se houve mudança real na conduta ou classificação histórica desde o ano da prova até hoje. Se a diretriz permanecer inalterada, retorne string vazia "".
-6. Sem nomes de cursinhos ou marcas comerciais.
+7. Sem nomes de cursinhos ou marcas comerciais.
 
 Responda ESTRITAMENTE em formato JSON com o seguinte schema:
 {
@@ -539,20 +546,28 @@ ${optionsSchemaExample}
       const mainErrorReason = sanitizeText(parsed.mainErrorReason || '');
       const takeHomeMessage = sanitizeText(parsed.takeHomeMessage || '');
 
-      // Quality Gate Selo Absoluto: recusa respostas incompletas para não gerar comentada_parcial
-      if (!finalCommentary || finalCommentary.length < 120 || !mainErrorReason || !takeHomeMessage) {
+      // Quality Gate Selo Absoluto: recusa respostas incompletas ou sem negrito obrigatório
+      const allOptsHaveBold = (question.options || []).every(opt => {
+        const exp = String(optionExplanations[opt.letter] || '').trim();
+        return exp.length >= 20 && hasMarkdownBold(exp);
+      });
+      if (
+        !finalCommentary || finalCommentary.length < 120 ||
+        !mainErrorReason || !takeHomeMessage ||
+        !hasMarkdownBold(finalCommentary) || !hasMarkdownBold(mainErrorReason) || !hasMarkdownBold(takeHomeMessage) ||
+        !allOptsHaveBold
+      ) {
         if (attempt < 15) {
           await new Promise(r => setTimeout(r, 800));
           continue;
         }
-        throw new Error('Saída da IA incompleta (faltando corpo >=120 chars, Principal Erro ou Take-Home Message)');
+        if (!finalCommentary || finalCommentary.length < 120 || !mainErrorReason || !takeHomeMessage) {
+          throw new Error('Saída da IA incompleta (faltando corpo >=120 chars, Principal Erro ou Take-Home Message)');
+        }
       }
 
-      // Evolução de Diretrizes: se inalterada (vazia), injeta deterministicamente sem gastar tokens do LLM
-      let guidelineEvolution = sanitizeText(parsed.guidelineEvolution || '').trim();
-      if (!guidelineEvolution) {
-        guidelineEvolution = 'Não houveram atualizações recentes nas diretrizes em relação ao tema da questão.';
-      }
+      // Evolução de Diretrizes: omitida do comentário final quando inalterada
+      const guidelineEvolution = sanitizeText(parsed.guidelineEvolution || '').trim();
 
       // Referências: preenchimento local sem gastar tokens do LLM (conforme solicitado pelo usuário)
       const references = ['Em atualização'];
@@ -627,6 +642,206 @@ ${optionsSchemaExample}
         await new Promise(r => setTimeout(r, 1200));
       } else {
         console.error(`❌ Falha na questão ${question.id}: ${err.message}`);
+        return null;
+      }
+    }
+  }
+  return null;
+}
+
+/**
+ * Modo Cirúrgico (--only-options / Estratégia A2):
+ * Preserva integralmente o commentary Padrão Ouro existente (3 pilares textuais)
+ * e gera EXCLUSIVAMENTE as justificativas por alternativa (options[].explanation)
+ * com Quality Gate rígido N/N.
+ */
+export async function solveOptionExplanationsOnly(question, specialtyOverride = null, modelOverride = null, forcePaid = false) {
+  const shouldUsePaid = Boolean(PAID_KEY) && (forcePaid || process.argv.includes('--paid'));
+  const opts = Array.isArray(question.options) ? question.options : [];
+  if (opts.length < 2) {
+    throw new Error(`Questão ${question.id} possui menos de 2 alternativas; não elegível para --only-options.`);
+  }
+
+  const isAnuladaInit = Boolean(question.is_anulada || question.isAnulada);
+  const goldAnswer = (question.correctAnswer || question.correct_answer || (isAnuladaInit ? 'ANULADA' : '')).toUpperCase().trim();
+  if (!goldAnswer) {
+    throw new Error(`Questão ${question.id} não possui gabarito oficial definido.`);
+  }
+
+  const existingCommentary = String(question.commentary || '').trim();
+  if (existingCommentary.length < 120) {
+    throw new Error(`Questão ${question.id} não possui comentário base >= 120 chars para ancoragem.`);
+  }
+
+  const formattedOptions = opts.map(opt => `${opt.letter}) ${opt.text}`).join('\n');
+  const optLetters = opts.map(o => o.letter).join(', ');
+  const optionsSchemaExample = opts
+    .map(o => o.letter === goldAnswer
+      ? `    "${o.letter}": "Justificativa direta com conduta ou conceito padrão-ouro em **negrito**"`
+      : `    "${o.letter}": "Justificativa direta destacando apenas o conceito incorreto em **negrito** seguido da correção (100-140 carac)"`)
+    .join(',\n');
+
+  const roleInstruction = getSpecialtyGuideline(specialtyOverride || question.especialidade || question.specialty, question.tema);
+
+  // Carrega imagens caso existam
+  const images = [];
+  if (question.imageUrl) images.push(question.imageUrl);
+  if (question.image_url) images.push(question.image_url);
+  if (Array.isArray(question.images)) question.images.forEach(i => i && images.push(i));
+  const imageParts = [];
+  for (const imgUrl of Array.from(new Set(images.filter(Boolean)))) {
+    const part = await fetchImagePart(imgUrl);
+    if (part) imageParts.push(part);
+  }
+
+  const prompt = `${roleInstruction}
+Sua tarefa é gerar EXCLUSIVAMENTE as justificativas individuais de cada alternativa (${optLetters}) mantendo 100% de coerência clínica com o gabarito oficial e com o comentário Padrão Ouro já aprovado abaixo.
+
+Dados da Questão:
+- Instituição/Banca: ${question.institution || question.banca || 'Oficial'} (${question.year || 2024})
+- Especialidade/Tema: ${question.especialidade || 'Clínica'} - ${question.tema || 'Geral'}
+
+Enunciado:
+${question.statement || ''}
+
+Alternativas:
+${formattedOptions}
+
+🔒 GABARITO OFICIAL IMUTÁVEL: ${goldAnswer}.
+
+📖 COMENTÁRIO PADRÃO OURO JÁ APROVADO (use como referência clínica vinculante, sem contradizê-lo):
+${existingCommentary}
+
+REGRAS OBRIGATÓRIAS:
+1. Preencha TODAS as letras (${optLetters}).
+2. Alternativa correta (${goldAnswer}): destaque obrigatoriamente o conceito padrão-ouro ou conduta mandatória em **negrito** (1 a 2 frases diretas, 80-150 caracteres; não negrite a frase inteira).
+3. Distratores incorretos: aponte o conceito errôneo em **negrito** seguido da correção médica objetiva (1 a 2 frases diretas, 90-150 caracteres; não comece com "Erro em").
+4. OBRIGATÓRIO: TODAS as alternativas (${optLetters}) devem conter pelo menos um termo-chave em **negrito** (**...**).
+5. Sem metarretórica ("A alternativa está correta/incorreta", "Esta opção..."). Vá direto ao ponto clínico.
+6. Proibido usar tags HTML (<p>, <br>, <b>, <u>) e proibido citar nomes de cursinhos.
+
+Responda ESTRITAMENTE em JSON válido no formato:
+{
+  "optionExplanations": {
+${optionsSchemaExample}
+  }
+}`;
+
+  const contents = [{ parts: [{ text: prompt }, ...imageParts] }];
+  const PLACEHOLDER_CHECK = /(comentario em elaboracao|em construcao|aguardando revisao|placeholder|lorem ipsum|todo:|fixme|\bnull\b|nao informado|alternativa incorreta\. esta afirmativa diverge)/i;
+
+  for (let attempt = 1; attempt <= 25; attempt++) {
+    let activeKey, keyIdx, activeModel;
+    if (shouldUsePaid) {
+      activeKey = PAID_KEY;
+      keyIdx = 'PAGA';
+      activeModel = modelOverride || 'gemini-3.1-flash-lite';
+    } else {
+      const pair = getNextPair();
+      if (!pair) throw new Error('Todas as chaves gratuitas esgotaram suas cotas disponíveis.');
+      activeKey = pair.key;
+      keyIdx = pair.keyIdx;
+      activeModel = modelOverride || pair.model;
+    }
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${activeModel}:generateContent?key=${activeKey}`;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 20000);
+
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents,
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.1,
+            maxOutputTokens: 900
+          }
+        }),
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+
+      if (!res.ok) {
+        const errText = await res.text();
+        if (res.status === 401) {
+          if (!shouldUsePaid) markPairExhausted(keyIdx, activeModel, '401');
+          continue;
+        }
+        if (res.status === 429) {
+          if (shouldUsePaid) {
+            await new Promise(r => setTimeout(r, 5000));
+            continue;
+          }
+          markPairExhausted(keyIdx, activeModel, 'rate limit 429');
+          const totalSlots = API_KEYS.length * AVAILABLE_MODELS.length;
+          if (exhaustedPairs.size >= totalSlots) {
+            await new Promise(r => setTimeout(r, 15000));
+            exhaustedPairs.clear();
+          } else {
+            await new Promise(r => setTimeout(r, Math.min(attempt * 800, 3000)));
+          }
+          continue;
+        }
+        if (res.status >= 500) {
+          if (!shouldUsePaid) markPairExhausted(keyIdx, activeModel, `HTTP ${res.status}`);
+          await new Promise(r => setTimeout(r, 600));
+          continue;
+        }
+        throw new Error(`HTTP ${res.status}: ${errText.slice(0, 150)}`);
+      }
+
+      const json = await res.json();
+      const usageMetadata = json.usageMetadata || null;
+      const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) throw new Error('Resposta vazia da API');
+
+      let clean = rawText.trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+      const firstB = clean.indexOf('{');
+      const lastB = clean.lastIndexOf('}');
+      if (firstB !== -1 && lastB !== -1 && lastB > firstB) clean = clean.slice(firstB, lastB + 1);
+
+      const parsed = JSON.parse(clean);
+      const rawExplMap = parsed.optionExplanations || {};
+      const normalizedMap = {};
+      for (const [k, v] of Object.entries(rawExplMap)) {
+        normalizedMap[String(k).trim().toUpperCase()] = sanitizeText(v);
+      }
+
+      // Quality Gate rígido N/N: exige explicação válida >= 25 chars + negrito obrigatório em TODAS as letras
+      let allValid = true;
+      const updatedOptions = opts.map(opt => {
+        const letter = String(opt.letter || '').trim().toUpperCase();
+        const exp = (normalizedMap[letter] || '').trim();
+        if (exp.length < 25 || !hasMarkdownBold(exp) || PLACEHOLDER_CHECK.test(exp)) {
+          allValid = false;
+        }
+        return { ...opt, explanation: exp };
+      });
+
+      if (!allValid) {
+        if (attempt < 15) {
+          await new Promise(r => setTimeout(r, 600));
+          continue;
+        }
+        throw new Error('Quality Gate N/N reprovou justificativa ausente, curta, genérica ou sem **negrito**');
+      }
+
+      return {
+        ...question,
+        options: updatedOptions,
+        usageMetadata,
+        modelUsed: activeModel
+      };
+    } catch (err) {
+      clearTimeout(timeoutId);
+      if (err.name === 'AbortError') continue;
+      if (attempt < 12) {
+        await new Promise(r => setTimeout(r, 1000));
+      } else {
+        console.error(`❌ Falha cirúrgica na questão ${question.id}: ${err.message}`);
         return null;
       }
     }

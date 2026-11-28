@@ -1,10 +1,19 @@
 import fs from 'fs';
 
-const data = JSON.parse(fs.readFileSync('data/cruzamento_ultimas_provas_audit.json', 'utf8'));
-console.log('Hubs:', Object.keys(data.hubs));
-console.log('Resumo:', data.resumoTotal);
-console.log('\nMatches SES-GO encontrados:');
-for (const m of data.hubs['SES-GO'].detalhes) {
-  console.log(`- ${m.code} (${m.year} ${m.especialidade}) -> Q#${m.qNum} GB=${m.gabaritoOficial} (Stmt: ${(m.stmtSim*100).toFixed(1)}%, Opt: ${(m.optSim*100).toFixed(1)}%)`);
-  console.log(`  Enunciado: ${m.statementSnippet}...`);
+const audit = JSON.parse(fs.readFileSync('data/base_132k_mascot_watermark_audit.json', 'utf8'));
+
+console.log('=== 10 CONFIRMED ===');
+for (const c of audit.confirmed) {
+  console.log(`${c.id} | ${c.institution} ${c.year} | ${c.origin} | comb=${c.combined} full=${c.full} cross=${c.crossScore} | ${c.url}`);
+}
+
+console.log('\n=== NON-SANAR SUSPECTS ===');
+const nonSanarSuspect = audit.suspect.filter(s => s.origin !== 'sanar');
+for (const s of nonSanarSuspect) {
+  console.log(`${s.id} | ${s.institution} ${s.year} | ${s.origin} | comb=${s.combined} full=${s.full} cross=${s.crossScore} | ${s.url}`);
+}
+
+console.log('\n=== ERRORS / MISSING ===');
+for (const e of audit.errors) {
+  console.log(`${e.id} | ${e.origin} | ${e.status} | ${e.url}`);
 }

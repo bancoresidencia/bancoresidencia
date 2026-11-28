@@ -2,7 +2,8 @@ import fs from 'fs';
 import path from 'path';
 import { DatabaseSync } from 'node:sqlite';
 import { createClient } from '@supabase/supabase-js';
-import { API_KEYS, solveQuestionDeep } from './solve_questions_engine.mjs';
+import { API_KEYS, solveQuestionDeep, solveOptionExplanationsOnly } from './solve_questions_engine.mjs';
+import { loadApprovedImageSet, isImageApprovedForCommentary } from './image_triage_guard.mjs';
 
 // 1. Carrega variáveis de ambiente
 const envPath = path.resolve('.env.local');
@@ -42,10 +43,18 @@ const INITIAL_SPECIALTY = argSpec ? argSpec.split('=')[1] : null;
 const argTable = process.argv.find(a => a.startsWith('--table='));
 const TARGET_TABLE = argTable ? argTable.split('=')[1] : 'questions_direto';
 const ALLOW_IMAGES = process.argv.includes('--with-images');
+const ONLY_OPTIONS = process.argv.includes('--only-options');
+const PREVIEW_LOG = process.argv.includes('--preview');
+const argLimit = process.argv.find(a => a.startsWith('--limit='));
+const LIMIT = argLimit ? parseInt(argLimit.split('=')[1], 10) : Infinity;
 
-let activeChain = [...PRIORITY_CHAIN];
-if (INITIAL_SPECIALTY && PRIORITY_CHAIN.includes(INITIAL_SPECIALTY)) {
-  activeChain = PRIORITY_CHAIN.slice(PRIORITY_CHAIN.indexOf(INITIAL_SPECIALTY));
+const SINGLE_SPECIALTY = process.argv.includes('--single');
+const SMALLEST_FIRST = process.argv.includes('--smallest-first');
+
+const SMALLEST_ORDER = ['Ginecologia', 'Obstetrícia', 'Pediatria', 'Clínica Médica', 'Medicina Preventiva e Social', 'Cirurgia Geral'];
+let activeChain = SMALLEST_FIRST ? [...SMALLEST_ORDER] : [...PRIORITY_CHAIN];
+if (INITIAL_SPECIALTY && activeChain.includes(INITIAL_SPECIALTY)) {
+  activeChain = SINGLE_SPECIALTY ? [INITIAL_SPECIALTY] : activeChain.slice(activeChain.indexOf(INITIAL_SPECIALTY));
 }
 
 const argWorkers = process.argv.find(a => a.startsWith('--workers='));
@@ -64,6 +73,7 @@ let cachedPendingBySpec = null;
 async function preloadAllPendingFromSupabase() {
   if (cachedPendingBySpec) return cachedPendingBySpec;
   console.log(`🔍 Mapeando pendências reais (Selo Absoluto) em Supabase ${TARGET_TABLE} (UUIDs + pdr_*)...`);
+  const approvedImageSet = await loadApprovedImageSet(supabase, TARGET_TABLE);
   const map = new Map();
   // Shards lexicais cobrem 100% dos UUIDs (0-9, a-f) E todos os prefixos pdr_* / exp_*
   const shards = [
@@ -82,9 +92,12 @@ async function preloadAllPendingFromSupabase() {
       let first = true;
 
       while (true) {
+        const selectCols = ONLY_OPTIONS
+          ? 'id, especialidade, has_gabarito, commentary_tier, type, options, images, correct_answer, is_anulada, year'
+          : 'id, especialidade, has_gabarito, commentary_tier, images, correct_answer, is_anulada, year';
         let q = supabase
           .from(TARGET_TABLE)
-          .select('id, especialidade, has_gabarito, commentary_tier, commentary, images, correct_answer, is_anulada, year')
+          .select(selectCols)
           .order('id', { ascending: true })
           .limit(1000);
         q = (first && sh.gte !== null) ? q.gte('id', lastId) : q.gt('id', lastId);
@@ -102,10 +115,19 @@ async function preloadAllPendingFromSupabase() {
 
         for (const r of data) {
           if (!r.has_gabarito) continue;
-          // Critério oficial Selo Absoluto: pula apenas questões já seladas como 'padrao_ouro'
-          if (r.commentary_tier === 'padrao_ouro') continue;
+          if (ONLY_OPTIONS) {
+            if (r.commentary_tier !== 'padrao_ouro') continue;
+            const opts = Array.isArray(r.options) ? r.options : [];
+            const isDisc = opts.length < 2 || /(discurs|dissert|aberta)/i.test(String(r.type || ''));
+            if (isDisc) continue;
+            const validExpl = opts.filter(o => String(o?.explanation || '').trim().length >= 15).length;
+            if (validExpl > 0) continue;
+          } else {
+            // Critério oficial Selo Absoluto: pula apenas questões já seladas como 'padrao_ouro'
+            if (r.commentary_tier === 'padrao_ouro') continue;
+          }
           const hasImg = Array.isArray(r.images) && r.images.length > 0;
-          if (hasImg && !ALLOW_IMAGES) continue;
+          if (hasImg && !isImageApprovedForCommentary(approvedImageSet, r)) continue;
           const ans = (r.correct_answer || '').toUpperCase().trim();
           const hasValidAns = ['A', 'B', 'C', 'D', 'E'].includes(ans) || Boolean(r.is_anulada);
           if (!hasValidAns) continue;
@@ -129,8 +151,9 @@ async function preloadAllPendingFromSupabase() {
 
 async function fetchPendingDirectFromSupabase(specialtyName) {
   const map = await preloadAllPendingFromSupabase();
-  const ids = (map.get(specialtyName) || []).map(x => x.id);
+  let ids = (map.get(specialtyName) || []).map(x => x.id);
   if (ids.length === 0) return [];
+  if (LIMIT < ids.length) ids = ids.slice(0, LIMIT);
 
   // Hidrata os campos completos em lotes de 150 IDs (instantâneo por PK)
   const fullRows = [];
@@ -184,6 +207,7 @@ async function runSpecialty(specialtyName, chainIndex, totalChain) {
   let processedCount = 0;
   let successCount = 0;
   let errorCount = 0;
+  let consecutiveErrors = 0;
   let totalTokens = 0;
   const startTime = Date.now();
   const recentHistory = [];
@@ -248,15 +272,74 @@ async function runSpecialty(specialtyName, chainIndex, totalChain) {
     };
 
     try {
-      const res = await solveQuestionDeep(qObj, q.especialidade, null, false);
-      if (!res || !res.commentary) throw new Error('Retorno nulo ou inválido do modelo.');
+      const res = ONLY_OPTIONS
+        ? await solveOptionExplanationsOnly(qObj, q.especialidade, null, false)
+        : await solveQuestionDeep(qObj, q.especialidade, null, false);
+      if (!res || (!ONLY_OPTIONS && !res.commentary)) throw new Error('Retorno nulo ou inválido do modelo.');
 
-      const cleanCommentary = sanitizePostgres(res.commentary);
       const cleanedOptions = (res.options || []).map(o => ({
         ...o,
         text: sanitizePostgres(o.text),
         explanation: sanitizePostgres(o.explanation)
       }));
+
+      if (ONLY_OPTIONS) {
+        // Atualização cirúrgica: grava SOMENTE options, preservando commentary intacto
+        const { data: updRows, error: supError } = await supabase
+          .from(TARGET_TABLE)
+          .update({ options: cleanedOptions })
+          .eq('id', q.id)
+          .select('id, commentary_tier');
+
+        if (supError || !updRows || updRows.length === 0) {
+          throw new Error(supError?.message || `0 linhas atualizadas em ${TARGET_TABLE}`);
+        }
+
+        for (let retry = 0; retry < 5; retry++) {
+          try {
+            db.prepare(`
+              UPDATE questions_curated_staging
+              SET options = ?
+              WHERE id = ? OR id = ? OR id = ?
+            `).run(JSON.stringify(cleanedOptions), q.id, `questions_${q.id}`, `questions_expansion_direto_${q.id}`);
+            break;
+          } catch {
+            await new Promise(r => setTimeout(r, 200 * (retry + 1)));
+          }
+        }
+
+        const pTok = res.usageMetadata?.promptTokenCount || 0;
+        const cTok = res.usageMetadata?.candidatesTokenCount || 0;
+        const totTok = res.usageMetadata?.totalTokenCount || (pTok + cTok);
+        totalTokens += totTok;
+        processedCount++;
+        successCount++;
+        consecutiveErrors = 0;
+        const duration = ((Date.now() - startQ) / 1000).toFixed(2);
+        console.log(`[${processedCount}/${totalToProcess}] ${q.code || q.id} (${q.year || '?'}) | ⚡ ${duration}s | 🎯 ${totTok} tok (in:${pTok} out:${cTok}) | tier=${updRows[0].commentary_tier}`);
+
+        if (PREVIEW_LOG) {
+          console.log(`\n--- PREVIEW ${q.code || q.id} | Gabarito: ${qObj.correctAnswer} | Modelo: ${res.modelUsed} ---`);
+          console.log(`Enunciado: ${String(q.statement || '').slice(0, 220)}${(q.statement || '').length > 220 ? '...' : ''}`);
+          for (const opt of cleanedOptions) {
+            console.log(`  [${opt.letter}] ${opt.text}\n      ↳ ${opt.explanation}`);
+          }
+          console.log(`  [Comentário preservado intacto (${String(q.commentary || '').length} chars)]\n`);
+        }
+
+        recentHistory.push({
+          code: q.code || q.id,
+          tema: `${q.especialidade} - ${q.tema || 'Geral'}`,
+          duration,
+          tokens: totTok,
+          status: 'OK_ONLY_OPTIONS',
+          timestamp: new Date().toLocaleTimeString('pt-BR')
+        });
+        updateState();
+        return;
+      }
+
+      const cleanCommentary = sanitizePostgres(res.commentary);
 
       // 1. Atualiza tabela real do site verificando .select('id') (trigger Postgres sela commentary_tier automaticamente)
       const { data: updRows, error: supError } = await supabase
@@ -305,6 +388,7 @@ async function runSpecialty(specialtyName, chainIndex, totalChain) {
     } catch (err) {
       processedCount++;
       errorCount++;
+      consecutiveErrors++;
       console.error(`❌ [${processedCount}/${totalToProcess}] Falha em ${q.code || q.id}: ${err.message}`);
       recentHistory.push({
         code: q.code || q.id,
@@ -315,6 +399,11 @@ async function runSpecialty(specialtyName, chainIndex, totalChain) {
         timestamp: new Date().toLocaleTimeString('pt-BR')
       });
       updateState();
+      if (consecutiveErrors >= 12) {
+        console.error('\n🛑 Circuit-breaker acionado (12 falhas seguidas — provável cota diária RPD esgotada em todas as chaves/modelos). Encerrando com segurança para retomar após o reset.');
+        updateState(null, 'STOPPED');
+        process.exit(2);
+      }
     }
   }
 

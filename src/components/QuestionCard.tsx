@@ -2420,7 +2420,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                   >
                     <div className="flex items-center gap-2 text-amber-800 dark:text-amber-400 font-bold text-xs sm:text-sm">
                       <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                      <span>Principal Motivo de Erro (Armadilha da Questão)</span>
+                      <span>Armadilha da Questão</span>
                     </div>
                     <div className="flex items-center gap-1.5 text-[11px] text-amber-700 dark:text-amber-400 font-medium">
                       <span>{openTopics['error'] ? 'Ocultar' : 'Ver Detalhes'}</span>
