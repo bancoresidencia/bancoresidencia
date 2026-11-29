@@ -25,7 +25,9 @@ export async function POST(req: NextRequest) {
 
     // Padronização do segredo: MERCADO_PAGO_WEBHOOK_SECRET é a variável oficial canônica
     const webhookSecret = process.env.MERCADO_PAGO_WEBHOOK_SECRET || process.env.MERCADOPAGO_WEBHOOK_SECRET;
-    if (!process.env.MERCADO_PAGO_WEBHOOK_SECRET && process.env.MERCADOPAGO_WEBHOOK_SECRET) {
+    if (!webhookSecret) {
+      console.error('[MercadoPago Webhook] MERCADO_PAGO_WEBHOOK_SECRET não configurada no ambiente (fail-closed 401).');
+    } else if (!process.env.MERCADO_PAGO_WEBHOOK_SECRET && process.env.MERCADOPAGO_WEBHOOK_SECRET) {
       if (process.env.NODE_ENV !== 'test') {
         console.warn('[MercadoPago Webhook] Aviso: MERCADOPAGO_WEBHOOK_SECRET está depreciada. Padronize para MERCADO_PAGO_WEBHOOK_SECRET no ambiente.');
       }

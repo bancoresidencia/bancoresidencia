@@ -31,6 +31,12 @@ import {
 } from '../src/utils/securityTickets.ts';
 import { verifyPaymentWebhook } from '../src/utils/paymentWebhookSignature.ts';
 import {
+  isValidBrazilianCpf,
+  isValidBrazilianCnpj,
+  validateCheckoutIdentification,
+  sanitizeMeliSessionId
+} from '../src/utils/checkoutSecurity.ts';
+import {
   isPrivateOrReservedIp,
   validateIcalUrlFormat,
   validateExternalImageUrl
@@ -53,7 +59,7 @@ console.log('🛡️  SUÍTE DE TESTES DE SEGURANÇA — SIMULAÇÃO REAL DE ATA
 console.log('================================================================\n');
 
 let passedTests = 0;
-const totalTests = 39;
+const totalTests = 41;
 
 // ------------------------------------------------------------------------------
 // ATAQUE 1: Scraping e Forja de Parâmetro includeGabarito=true por Anônimo
@@ -1466,6 +1472,102 @@ console.log('[ATAQUE 39] Auditoria da Migração de Revogação de RPCs Internas
   );
 
   console.log('   ✓ ATAQUE NEUTRALIZADO: Migração SQL de blindagem das 9 RPCs internas e tabela rate_limit_counters validada.\n');
+  passedTests++;
+}
+
+// ------------------------------------------------------------------------------
+// ATAQUE 40 (F3-01 & F3-03): Card Testing e Sinais Antifraude no Checkout Mercado Pago
+// ------------------------------------------------------------------------------
+console.log('[ATAQUE 40] Blindagem Anti-Card-Testing e Sinais Antifraude (X-Meli-Session-Id + additional_info)');
+{
+  const processPaymentSrc = fs.readFileSync(
+    path.join(process.cwd(), 'src/app/api/checkout/process-payment/route.ts'),
+    'utf8'
+  );
+  const couponSrc = fs.readFileSync(
+    path.join(process.cwd(), 'src/app/api/checkout/coupon/route.ts'),
+    'utf8'
+  );
+  const mpCheckoutSrc = fs.readFileSync(
+    path.join(process.cwd(), 'src/components/MercadoPagoCheckout.tsx'),
+    'utf8'
+  );
+
+  // 1. Rate limiting dual (user + IP) no process-payment e por usuário no coupon
+  assert.ok(processPaymentSrc.includes("'checkout_user'"), 'process-payment deve limitar tentativas por user.id');
+  assert.ok(processPaymentSrc.includes("'checkout_ip'"), 'process-payment deve limitar tentativas por IP');
+  assert.ok(couponSrc.includes("'coupon_user'"), 'coupon route deve limitar brute-force de cupons por usuário');
+
+  // 2. Sinais antifraude do Mercado Pago
+  assert.ok(processPaymentSrc.includes('meliSessionId'), 'process-payment deve encaminhar meliSessionId (X-Meli-Session-Id)');
+  assert.ok(processPaymentSrc.includes('additional_info'), 'process-payment deve enviar additional_info antifraude');
+  assert.ok(processPaymentSrc.includes('registration_date'), 'additional_info.payer deve enviar registration_date');
+  assert.ok(processPaymentSrc.includes("statement_descriptor: 'HIPPOCAMPUS'"), 'deve configurar statement_descriptor');
+  assert.ok(mpCheckoutSrc.includes('mercadopago.com/v2/security.js'), 'Checkout deve carregar script antifraude security.js');
+
+  // 3. Sanitização de deviceSessionId contra header injection / CRLF
+  assert.strictEqual(sanitizeMeliSessionId('mp-session-abc_1234567890'), 'mp-session-abc_1234567890');
+  assert.strictEqual(sanitizeMeliSessionId('abc\r\nX-Injected: 1'), undefined);
+  assert.strictEqual(sanitizeMeliSessionId('short'), undefined);
+  assert.strictEqual(sanitizeMeliSessionId('<script>alert(1)</script>'), undefined);
+
+  console.log('   ✓ ATAQUE NEUTRALIZADO: Rate limit anti-card-testing e sinais antifraude do Mercado Pago verificados.\n');
+  passedTests++;
+}
+
+// ------------------------------------------------------------------------------
+// ATAQUE 41 (F3-02): Fraude com CPF/CNPJ Falso ou Sequência Repetida no Checkout
+// ------------------------------------------------------------------------------
+console.log('[ATAQUE 41] Validação Rigorosa de Dígitos Verificadores de CPF/CNPJ no Checkout');
+{
+  const fakeCpfs = [
+    '00000000000',
+    '11111111111',
+    '22222222222',
+    '99999999999',
+    '12345678900',
+    '52998224720',
+    '123456789',
+    'abc.def.ghi-jk',
+    ''
+  ];
+  for (const fake of fakeCpfs) {
+    assert.strictEqual(isValidBrazilianCpf(fake), false, `CPF falso deveria ser rejeitado: ${fake}`);
+    assert.strictEqual(
+      validateCheckoutIdentification({ type: 'CPF', number: fake }, { isPix: true }).valid,
+      false,
+      `PIX com CPF falso deveria falhar: ${fake}`
+    );
+    assert.strictEqual(
+      validateCheckoutIdentification({ type: 'CPF', number: fake }, { isPix: false }).valid,
+      false,
+      `Cartão com CPF falso deveria falhar: ${fake}`
+    );
+  }
+
+  // CPFs matematicamente válidos (com e sem máscara) devem ser aceitos
+  assert.strictEqual(isValidBrazilianCpf('52998224725'), true);
+  assert.strictEqual(isValidBrazilianCpf('529.982.247-25'), true);
+  assert.strictEqual(isValidBrazilianCpf('111.444.777-35'), true);
+  assert.strictEqual(
+    validateCheckoutIdentification({ type: 'CPF', number: '529.982.247-25' }, { isPix: true }).number,
+    '52998224725'
+  );
+
+  // CNPJ válido no cartão aceito; CNPJ falso rejeitado; tipo desconhecido rejeitado
+  assert.strictEqual(isValidBrazilianCnpj('11.222.333/0001-81'), true);
+  assert.strictEqual(isValidBrazilianCnpj('11.222.333/0001-82'), false);
+  assert.strictEqual(isValidBrazilianCnpj('00.000.000/0000-00'), false);
+  assert.strictEqual(
+    validateCheckoutIdentification({ type: 'CNPJ', number: '11.222.333/0001-81' }, { isPix: false }).valid,
+    true
+  );
+  assert.strictEqual(
+    validateCheckoutIdentification({ type: 'PASSPORT', number: '12345678909' }, { isPix: false }).valid,
+    false
+  );
+
+  console.log('   ✓ ATAQUE NEUTRALIZADO: CPFs/CNPJs falsos e sequências repetidas bloqueados no servidor e no frontend.\n');
   passedTests++;
 }
 

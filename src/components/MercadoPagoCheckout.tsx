@@ -26,6 +26,15 @@ import { useCheckoutTracker } from './useCheckoutTracker';
 import { CheckoutCardForm } from './CheckoutCardForm';
 import { initMercadoPago } from '@mercadopago/sdk-react';
 import type { ICardPaymentFormData, ICardPaymentBrickPayer } from '@mercadopago/sdk-react/esm/bricks/cardPayment/type';
+import { isValidBrazilianCpf } from '@/utils/checkoutSecurity';
+
+function getMeliDeviceSessionId(): string | undefined {
+  if (typeof window === 'undefined') return undefined;
+  const win = window as unknown as { MP_DEVICE_SESSION_ID?: unknown };
+  return typeof win.MP_DEVICE_SESSION_ID === 'string' && win.MP_DEVICE_SESSION_ID.trim()
+    ? win.MP_DEVICE_SESSION_ID.trim()
+    : undefined;
+}
 
 
 interface MercadoPagoCheckoutProps {
@@ -80,7 +89,7 @@ const PaymentForm: React.FC<MercadoPagoCheckoutProps> = ({
     useCheckoutTracker(plan.id, paymentMethod, appliedReferral?.code || '', setPaymentMethod, setErrorMessage);
   const mpPublicKey = process.env.NEXT_PUBLIC_MERCADO_PAGO_PUBLIC_KEY;
 
-  // Inicializa o Mercado Pago SDK no cliente
+  // Inicializa o Mercado Pago SDK e o coletor antifraude (device_id) no cliente
   useEffect(() => {
     if (mpPublicKey && typeof window !== 'undefined') {
       try {
@@ -88,14 +97,23 @@ const PaymentForm: React.FC<MercadoPagoCheckoutProps> = ({
       } catch (e) {
         console.warn('Erro ao inicializar SDK Mercado Pago:', e);
       }
+
+      if (!document.querySelector('script[data-mp-security="checkout"]')) {
+        const script = document.createElement('script');
+        script.src = 'https://www.mercadopago.com/v2/security.js';
+        script.async = true;
+        script.setAttribute('view', 'checkout');
+        script.setAttribute('data-mp-security', 'checkout');
+        document.head.appendChild(script);
+      }
     }
   }, [mpPublicKey]);
 
   // Gerar PIX
   const handleGeneratePix = async (cpf: string) => {
     const rawCpf = cpf.replace(/\D/g, '');
-    if (rawCpf.length !== 11) {
-      setErrorMessage('Por favor, informe um CPF válido com 11 dígitos para emissão do PIX.');
+    if (!isValidBrazilianCpf(rawCpf)) {
+      setErrorMessage('Por favor, informe um CPF válido (com dígitos verificadores reais) para emissão do PIX.');
       return;
     }
 
@@ -104,6 +122,7 @@ const PaymentForm: React.FC<MercadoPagoCheckoutProps> = ({
 
     try {
       const clientRequestId = requestId();
+      const deviceSessionId = getMeliDeviceSessionId();
 
       const response = await fetch('/api/checkout/process-payment', {
         method: 'POST',
@@ -112,6 +131,7 @@ const PaymentForm: React.FC<MercadoPagoCheckoutProps> = ({
           planId: plan.id,
           couponCode: appliedReferral?.code || undefined,
           clientRequestId,
+          deviceSessionId,
           paymentData: {
             payment_method_id: 'pix',
             payer: {
@@ -151,6 +171,7 @@ const PaymentForm: React.FC<MercadoPagoCheckoutProps> = ({
     setErrorMessage(null);
 
     try {
+      const deviceSessionId = getMeliDeviceSessionId();
       const response = await fetch('/api/checkout/process-payment', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -158,6 +179,7 @@ const PaymentForm: React.FC<MercadoPagoCheckoutProps> = ({
           planId: plan.id,
           couponCode: appliedReferral?.code || undefined,
           clientRequestId: requestId(),
+          deviceSessionId,
           paymentData: {
             payment_method_id: cardFormData.payment_method_id,
             token: cardFormData.token,

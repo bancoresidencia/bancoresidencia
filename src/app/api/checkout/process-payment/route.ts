@@ -7,6 +7,15 @@ import { getEffectivePlan } from '@/services/planPricingService';
 import { normalizeReferralCode } from '@/config/ambassadorConfig';
 import { validateBackendReferralCoupon } from '@/services/ambassadorService';
 import { synchronizePayment } from '@/services/paymentFulfillmentService';
+import { isRateLimited } from '@/lib/rateLimiter';
+import { extractTrustedClientIp } from '@/utils/security';
+import {
+  CHECKOUT_RATE_LIMIT_IP_MAX,
+  CHECKOUT_RATE_LIMIT_USER_MAX,
+  CHECKOUT_RATE_LIMIT_WINDOW_S,
+  sanitizeMeliSessionId,
+  validateCheckoutIdentification
+} from '@/utils/checkoutSecurity';
 
 import { checkoutOrderId } from '@/utils/checkoutOrderId';
 
@@ -20,6 +29,22 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: 'Usuário não autenticado. Faça login para continuar.' },
         { status: 401 }
+      );
+    }
+
+    // 1.1 Blindagem anti-card-testing: rate limiting persistente por usuário e por IP
+    const clientIp = extractTrustedClientIp(req);
+    const [userLimited, ipLimited] = await Promise.all([
+      isRateLimited('checkout_user', user.id, CHECKOUT_RATE_LIMIT_USER_MAX, CHECKOUT_RATE_LIMIT_WINDOW_S),
+      isRateLimited('checkout_ip', clientIp, CHECKOUT_RATE_LIMIT_IP_MAX, CHECKOUT_RATE_LIMIT_WINDOW_S),
+    ]);
+    if (userLimited || ipLimited) {
+      return NextResponse.json(
+        {
+          error: 'Muitas tentativas de pagamento em pouco tempo. Por segurança, aguarde alguns minutos antes de tentar novamente.',
+          success: false
+        },
+        { status: 429, headers: { 'Retry-After': '120' } }
       );
     }
 
@@ -79,10 +104,34 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Atualize a página para iniciar o pagamento.' }, { status: 400 });
     }
     const installments = Number(paymentData.installments ?? 1);
-    if (!Number.isInteger(installments) || installments < 1 || installments > selectedPlan.maxInstallments ||
-        (!isPix && typeof paymentData.token !== 'string') || (isPix && !/^\d{11}$/.test(paymentData.payer?.identification?.number || ''))) {
+    if (
+      !Number.isInteger(installments) ||
+      installments < 1 ||
+      installments > selectedPlan.maxInstallments ||
+      (!isPix && typeof paymentData.token !== 'string')
+    ) {
       return NextResponse.json({ error: 'Confira os dados do pagamento.' }, { status: 400 });
     }
+
+    // 2.1 Validação rigorosa de CPF/CNPJ (dígitos verificadores reais + bloqueio de sequências repetidas)
+    const idValidation = validateCheckoutIdentification(paymentData.payer?.identification, { isPix });
+    if (!idValidation.valid || !idValidation.type || !idValidation.number) {
+      return NextResponse.json(
+        { success: false, resetAttempt: true, error: idValidation.error || 'CPF/CNPJ inválido.' },
+        { status: 400 }
+      );
+    }
+
+    const meliSessionId = sanitizeMeliSessionId(body.deviceSessionId || req.headers.get('x-meli-session-id'));
+    const payerFirstName =
+      paymentData.payer?.first_name ||
+      (user.user_metadata?.name as string | undefined)?.split(' ')[0] ||
+      'Dr(a).';
+    const payerLastName =
+      paymentData.payer?.last_name ||
+      (user.user_metadata?.name as string | undefined)?.split(' ').slice(1).join(' ') ||
+      'Residente';
+
     const orderId = checkoutOrderId(user.id, body.clientRequestId);
     const idempotencyKey = orderId;
     const payerEmail = paymentData.payer?.email || user.email;
@@ -100,6 +149,7 @@ export async function POST(req: NextRequest) {
       body: {
         external_reference: orderId,
         transaction_amount: amount,
+        statement_descriptor: 'HIPPOCAMPUS',
         description: validatedCoupon
           ? `Hippocampus — ${selectedPlan.name} (Cupom: ${validatedCoupon})`
           : `Hippocampus — ${selectedPlan.name}`,
@@ -109,12 +159,30 @@ export async function POST(req: NextRequest) {
         issuer_id: paymentData.issuer_id ? Number(paymentData.issuer_id) : undefined,
         payer: {
           email: payerEmail,
-          first_name: paymentData.payer?.first_name || (user.user_metadata?.name as string | undefined)?.split(' ')[0] || 'Dr(a).',
-          last_name: paymentData.payer?.last_name || (user.user_metadata?.name as string | undefined)?.split(' ').slice(1).join(' ') || 'Residente',
-          identification: paymentData.payer?.identification ? {
-            type: paymentData.payer.identification.type || 'CPF',
-            number: String(paymentData.payer.identification.number).replace(/\D/g, '')
-          } : undefined
+          first_name: payerFirstName,
+          last_name: payerLastName,
+          identification: {
+            type: idValidation.type,
+            number: idValidation.number
+          }
+        },
+        additional_info: {
+          ip_address: clientIp !== 'unknown-ip' ? clientIp : undefined,
+          items: [
+            {
+              id: selectedPlan.id,
+              title: selectedPlan.name,
+              description: `Assinatura ${selectedPlan.name} — Hippocampus Residência Médica`,
+              category_id: 'learnings',
+              quantity: 1,
+              unit_price: amount
+            }
+          ],
+          payer: {
+            first_name: payerFirstName,
+            last_name: payerLastName,
+            registration_date: user.created_at
+          }
         },
         metadata: {
           user_id: user.id,
@@ -128,7 +196,8 @@ export async function POST(req: NextRequest) {
         }
       },
       requestOptions: {
-        idempotencyKey
+        idempotencyKey,
+        ...(meliSessionId ? { meliSessionId } : {})
       }
     };
 

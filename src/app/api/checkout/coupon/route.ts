@@ -1,11 +1,19 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { validateBackendReferralCoupon } from '@/services/ambassadorService';
+import { isRateLimited } from '@/lib/rateLimiter';
+import { COUPON_RATE_LIMIT_USER_MAX, COUPON_RATE_LIMIT_WINDOW_S } from '@/utils/checkoutSecurity';
 
 export async function POST(request: Request) {
   try {
     const { data: { user } } = await (await createClient()).auth.getUser();
     if (!user) return NextResponse.json({ message: 'Entre na sua conta para aplicar um cupom.' }, { status: 401 });
+    if (await isRateLimited('coupon_user', user.id, COUPON_RATE_LIMIT_USER_MAX, COUPON_RATE_LIMIT_WINDOW_S)) {
+      return NextResponse.json(
+        { message: 'Muitas consultas de cupom em pouco tempo. Aguarde um instante.' },
+        { status: 429, headers: { 'Retry-After': '60' } }
+      );
+    }
     const { code } = await request.json();
     if (typeof code !== 'string' || code.length > 20) return NextResponse.json({ message: 'Código inválido.' }, { status: 400 });
     const result = await validateBackendReferralCoupon(code, user.id, user.user_metadata?.name);
