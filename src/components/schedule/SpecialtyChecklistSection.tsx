@@ -41,7 +41,7 @@ const SpecialtyChecklistSectionComponent: React.FC<SpecialtyChecklistSectionProp
     specialtyGroup.progressPercent === 100 && specialtyGroup.totalFoci > 0;
 
   return (
-    <div className="rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 overflow-hidden shadow-xs transition-shadow">
+    <div className="rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#121215] overflow-hidden transition-shadow">
       {/* 1. Cabeçalho Mestre da Especialidade */}
       <div
         role="button"
@@ -106,7 +106,7 @@ const SpecialtyChecklistSectionComponent: React.FC<SpecialtyChecklistSectionProp
 
       {/* 2. Lista Sanfonada de Temas e Focos */}
       {isExpanded && (
-        <div className="p-2 sm:p-3 space-y-1 bg-white dark:bg-zinc-900 border-t border-zinc-100 dark:border-zinc-800/60">
+        <div className="p-2 sm:p-3 space-y-1 bg-white dark:bg-[#121215] border-t border-zinc-100 dark:border-zinc-800/60">
           {specialtyGroup.temas.map((temaGroup) => {
             const temaKey = `${specialtyGroup.especialidade}::${temaGroup.tema}`;
             const isTemaExpanded = expandedTemaKeys.has(temaKey);

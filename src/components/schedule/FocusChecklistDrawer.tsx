@@ -256,7 +256,7 @@ export const FocusChecklistDrawer: React.FC<FocusChecklistDrawerProps> = ({
   };
 
   return (
-    <div className="h-full flex flex-col bg-white dark:bg-zinc-900 overflow-hidden">
+    <div className="h-full flex flex-col bg-white dark:bg-[#121215] overflow-hidden">
       {/* 1. Cabeçalho Compacto do Checklist com Controles de Expansão */}
       <FocusChecklistHeader
         currentInstitution={currentInstitution}
@@ -280,7 +280,7 @@ export const FocusChecklistDrawer: React.FC<FocusChecklistDrawerProps> = ({
       />
 
       {/* 2. Lista Sanfonada Hierárquica (Especialidade -> Tema -> Foco) */}
-      <div className="flex-1 overflow-y-auto p-2.5 sm:p-3.5 space-y-3 bg-zinc-50/50 dark:bg-zinc-950/40">
+      <div className="flex-1 overflow-y-auto p-2.5 sm:p-3.5 space-y-3 bg-zinc-50/50 dark:bg-[#09090b]/40">
         {filteredHierarchy.length === 0 ? (
           <div className="py-12 text-center text-zinc-400 dark:text-zinc-500 space-y-1.5">
             <p className="text-xs font-semibold">Nenhum conteúdo encontrado com os filtros atuais.</p>

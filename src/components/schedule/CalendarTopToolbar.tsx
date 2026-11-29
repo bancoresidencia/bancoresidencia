@@ -68,48 +68,45 @@ export const CalendarTopToolbar: React.FC<CalendarTopToolbarProps> = ({
         </div>
 
         <h2 className="text-base sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-          {monthName} <span className="font-mono text-zinc-400 font-normal">{year}</span>
+          {monthName} <span className="font-sans tabular-nums text-zinc-400 font-medium">{year}</span>
         </h2>
       </div>
 
       {/* Modos de Visão & Ações Rápidas */}
       <div className="flex items-center gap-2">
         {/* Seletor de Visão (Mês, Semana, Lista) */}
-        <div className="flex items-center bg-zinc-100 dark:bg-zinc-800/80 p-1 rounded-xl text-xs font-medium">
+        <div className="flex items-center bg-zinc-100 dark:bg-[#18181b] p-1 rounded-xl text-xs font-medium">
           <button
             type="button"
             onClick={() => onViewModeChange('month')}
-            className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all ${
-              viewMode === 'month'
-                ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-bold shadow-2xs'
+            className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'month'
+                ? 'bg-white dark:bg-[#121215] text-[var(--primary-color)] font-bold shadow-2xs'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
-            }`}
+              }`}
           >
-            <CalendarIcon className="w-3.5 h-3.5" />
+            <CalendarIcon className="w-3.5 h-3.5" strokeWidth={1.75} />
             <span className="hidden sm:inline">Mês</span>
           </button>
           <button
             type="button"
             onClick={() => onViewModeChange('week')}
-            className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all ${
-              viewMode === 'week'
-                ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-bold shadow-2xs'
+            className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'week'
+                ? 'bg-white dark:bg-[#121215] text-[var(--primary-color)] font-bold shadow-2xs'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
-            }`}
+              }`}
           >
-            <CalendarDays className="w-3.5 h-3.5" />
+            <CalendarDays className="w-3.5 h-3.5" strokeWidth={1.75} />
             <span className="hidden sm:inline">Semana</span>
           </button>
           <button
             type="button"
             onClick={() => onViewModeChange('list')}
-            className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all ${
-              viewMode === 'list'
-                ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-bold shadow-2xs'
+            className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'list'
+                ? 'bg-white dark:bg-[#121215] text-[var(--primary-color)] font-bold shadow-2xs'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
-            }`}
+              }`}
           >
-            <ListOrdered className="w-3.5 h-3.5" />
+            <ListOrdered className="w-3.5 h-3.5" strokeWidth={1.75} />
             <span className="hidden sm:inline">Lista</span>
           </button>
         </div>
@@ -119,9 +116,9 @@ export const CalendarTopToolbar: React.FC<CalendarTopToolbarProps> = ({
           <button
             type="button"
             onClick={onOpenChecklist}
-            className="px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors flex items-center gap-1.5 shadow-2xs"
+            className="px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#18181b] transition-colors flex items-center gap-1.5 cursor-pointer"
           >
-            <Layers className="w-3.5 h-3.5 text-zinc-400" />
+            <Layers className="w-3.5 h-3.5 text-zinc-400" strokeWidth={1.75} />
             <span>Checklist</span>
           </button>
         )}
@@ -133,7 +130,7 @@ export const CalendarTopToolbar: React.FC<CalendarTopToolbarProps> = ({
             onClick={onOpenAutoGenerator}
             className="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-contrast)] transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
           >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <SlidersHorizontal className="w-3.5 h-3.5" strokeWidth={1.75} />
             <span className="hidden md:inline">Montar Automático</span>
           </button>
         )}

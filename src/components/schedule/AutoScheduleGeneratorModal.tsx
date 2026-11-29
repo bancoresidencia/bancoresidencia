@@ -86,7 +86,7 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
   };
 
   return (
-    <div 
+    <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150"
       onClick={onClose}
     >
@@ -135,7 +135,7 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
             >
               {institutions.slice(0, 40).map((inst) => (
                 <option key={inst.key} value={inst.sigla}>
-                  {inst.sigla} — {inst.nome} {inst.popular ? '★' : ''}
+                  {inst.sigla} — {inst.nome}
                 </option>
               ))}
             </select>
@@ -180,15 +180,14 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
               {/* Opção 1: Ciclos em Escadinha */}
               <div
                 onClick={() => setStrategy('spiral_cycle')}
-                className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
-                  strategy === 'spiral_cycle'
+                className={`p-3.5 rounded-xl border cursor-pointer transition-all ${strategy === 'spiral_cycle'
                     ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)] ring-1 ring-[var(--accent-border)]'
                     : 'bg-zinc-50/50 dark:bg-zinc-900/40 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300'
-                }`}
+                  }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                    <span className="text-[var(--primary-color)] font-mono">01.</span>
+                    <span className="text-[var(--primary-color)] font-sans tabular-nums">01.</span>
                     Ciclos em Escadinha (Recomendado)
                   </span>
                   {strategy === 'spiral_cycle' && (
@@ -205,15 +204,14 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
               {/* Opção 2: Proporcional Clássico */}
               <div
                 onClick={() => setStrategy('proportional_classic')}
-                className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
-                  strategy === 'proportional_classic'
+                className={`p-3.5 rounded-xl border cursor-pointer transition-all ${strategy === 'proportional_classic'
                     ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)] ring-1 ring-[var(--accent-border)]'
                     : 'bg-zinc-50/50 dark:bg-zinc-900/40 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300'
-                }`}
+                  }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                    <span className="text-[var(--primary-color)] font-mono">02.</span>
+                    <span className="text-[var(--primary-color)] font-sans tabular-nums">02.</span>
                     Proporcional Clássico por Especialidade
                   </span>
                   {strategy === 'proportional_classic' && (
@@ -230,15 +228,14 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
               {/* Opção 3: Sequencial por Tema */}
               <div
                 onClick={() => setStrategy('sequential_theme')}
-                className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
-                  strategy === 'sequential_theme'
+                className={`p-3.5 rounded-xl border cursor-pointer transition-all ${strategy === 'sequential_theme'
                     ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)] ring-1 ring-[var(--accent-border)]'
                     : 'bg-zinc-50/50 dark:bg-zinc-900/40 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300'
-                }`}
+                  }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                    <span className="text-[var(--primary-color)] font-mono">03.</span>
+                    <span className="text-[var(--primary-color)] font-sans tabular-nums">03.</span>
                     Sequencial por Tema (Imersão Total)
                   </span>
                   {strategy === 'sequential_theme' && (
@@ -275,11 +272,10 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
                     key={d.day}
                     type="button"
                     onClick={() => toggleDay(d.day)}
-                    className={`py-2 text-xs font-bold rounded-xl border transition-all ${
-                      isActive
+                    className={`py-2 text-xs font-bold rounded-xl border transition-all ${isActive
                         ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 border-transparent shadow-xs'
                         : 'bg-zinc-50 dark:bg-zinc-900/60 text-zinc-500 border-zinc-200 dark:border-zinc-800'
-                    }`}
+                      }`}
                   >
                     {d.label}
                   </button>

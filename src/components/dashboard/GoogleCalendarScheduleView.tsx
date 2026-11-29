@@ -2,23 +2,18 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import {
-  Calendar,
   CalendarPlus,
   ChevronLeft,
   ChevronRight,
-  Clock,
-  Layers,
   Plus,
-  Check,
   X,
   Filter,
-  CheckCircle2,
   BookOpen
 } from 'lucide-react';
 import { DailyScheduleSlot, CalendarViewMode, TimelineFilter } from './scheduleTypes';
 import { MonthlyStudyCalendarView } from './MonthlyStudyCalendarView';
+import { DayTimelineGrid } from './DayTimelineGrid';
 import { useStudyTimer, getLocalDateStr } from '@/context/StudyTimerContext';
-import { StudySession } from '@/types/studyTimer';
 
 // Ícone Oficial do Google
 const GoogleIcon = ({ className = "w-3.5 h-3.5" }: { className?: string }) => (
@@ -116,26 +111,30 @@ export const GoogleCalendarScheduleView: React.FC<GoogleCalendarScheduleViewProp
   const [currentDate, setCurrentDate] = useState<Date>(() => new Date());
   const [nowDate, setNowDate] = useState<Date>(() => new Date());
 
-  // Atualiza o relógio em tempo real a cada 30 segundos para movimentar a linha de transição de horário (pausado quando em background)
+  // Atualiza o relógio em tempo real a cada 30 segundos e ao retornar para a aba
   useEffect(() => {
-    const timer = setInterval(() => {
+    const syncNow = () => {
       if (typeof document !== 'undefined' && document.hidden) return;
       setNowDate(new Date());
-    }, 30000);
-    return () => clearInterval(timer);
+    };
+    const timer = setInterval(syncNow, 30000);
+    document.addEventListener('visibilitychange', syncNow);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', syncNow);
+    };
   }, []);
 
   const currentMinutesNow = nowDate.getHours() * 60 + nowDate.getMinutes();
 
   // Verifica se a data atual selecionada é hoje
   const isSelectedDateToday = useMemo(() => {
-    const today = new Date();
     return (
-      currentDate.getDate() === today.getDate() &&
-      currentDate.getMonth() === today.getMonth() &&
-      currentDate.getFullYear() === today.getFullYear()
+      currentDate.getDate() === nowDate.getDate() &&
+      currentDate.getMonth() === nowDate.getMonth() &&
+      currentDate.getFullYear() === nowDate.getFullYear()
     );
-  }, [currentDate]);
+  }, [currentDate, nowDate]);
 
   // Filtragem dos eventos conforme as duas categorizações independentes
   const filteredEvents = useMemo(() => {
@@ -316,15 +315,6 @@ export const GoogleCalendarScheduleView: React.FC<GoogleCalendarScheduleViewProp
     };
   };
 
-  // Horas da grade diária (06:00 às 23:00)
-  const DAY_HOURS = useMemo(() => {
-    const list: number[] = [];
-    for (let h = 6; h <= 23; h++) {
-      list.push(h);
-    }
-    return list;
-  }, []);
-
   return (
     <div className="space-y-4">
       {/* ── TOOLBAR SUPERIOR ESTILO GOOGLE AGENDA ── */}
@@ -465,17 +455,13 @@ export const GoogleCalendarScheduleView: React.FC<GoogleCalendarScheduleViewProp
 
       {/* ── CORPO PRINCIPAL DO CALENDÁRIO CONFORME A VISÃO SELECIONADA ── */}
       {viewMode === 'dia' && (
-        <DayView
+        <DayTimelineGrid
           filteredEvents={filteredEvents}
-          DAY_HOURS={DAY_HOURS}
           nowDate={nowDate}
           currentDate={currentDate}
-          allSessions={allSessions}
-          onDeleteSession={deleteSession}
           currentMinutesNow={currentMinutesNow}
           isSelectedDateToday={isSelectedDateToday}
           getEventStyle={getEventStyle}
-          cleanEventDescription={cleanEventDescription}
           isHospitalOrDutyEvent={isHospitalOrDutyEvent}
           onExportSlotToGoogle={onExportSlotToGoogle}
           exportingSlotId={exportingSlotId}
@@ -483,10 +469,6 @@ export const GoogleCalendarScheduleView: React.FC<GoogleCalendarScheduleViewProp
           onRemoveTask={onRemoveTask}
           onAction={onAction}
           primaryAccentHex={primaryAccentHex}
-          onOpenAiCommand={onOpenAiCommand}
-          onOpenAddManual={onOpenAddManual}
-          onOpenCreateTask={onOpenCreateTask}
-          onOpenAddDrawer={() => setIsAddDrawerOpen(true)}
         />
       )}
 
@@ -639,324 +621,6 @@ export const GoogleCalendarScheduleView: React.FC<GoogleCalendarScheduleViewProp
           </div>
         </div>
       )}
-    </div>
-  );
-};
-
-// ── COMPONENTE: VISUALIZAÇÃO DIA (COM LINHA DE TRANSIÇÃO DO HORÁRIO GOOGLE CALENDAR) ──
-interface DayViewProps {
-  onOpenAddDrawer?: () => void;
-  filteredEvents: DailyScheduleSlot[];
-  DAY_HOURS: number[];
-  nowDate: Date;
-  currentDate: Date;
-  allSessions?: StudySession[];
-  onDeleteSession?: (sessionId: string) => void;
-  currentMinutesNow: number;
-  isSelectedDateToday: boolean;
-  getEventStyle: (slot: DailyScheduleSlot) => { cardBg: string; badgeBg: string; dotColor: string };
-  cleanEventDescription: (desc?: string) => string;
-  isHospitalOrDutyEvent: (slot: DailyScheduleSlot) => boolean;
-  onExportSlotToGoogle?: (slot: DailyScheduleSlot) => void | Promise<void>;
-  exportingSlotId?: string | null;
-  exportedSlotIds?: Record<string, boolean>;
-  onRemoveTask: (taskId: string) => void;
-  onAction?: (action: string, slot: DailyScheduleSlot) => void;
-  primaryAccentHex: string;
-  onOpenAiCommand: () => void;
-  onOpenAddManual: () => void;
-  onOpenCreateTask?: () => void;
-}
-
-const DayView: React.FC<DayViewProps> = ({
-  filteredEvents,
-  DAY_HOURS,
-  nowDate,
-  currentDate,
-  allSessions = [],
-  onDeleteSession,
-  currentMinutesNow,
-  isSelectedDateToday,
-  getEventStyle,
-  cleanEventDescription,
-  isHospitalOrDutyEvent,
-  onExportSlotToGoogle,
-  exportingSlotId,
-  exportedSlotIds = {},
-  onRemoveTask,
-  onAction,
-  primaryAccentHex,
-  onOpenAiCommand,
-  onOpenAddManual,
-  onOpenCreateTask,
-  onOpenAddDrawer
-}) => {
-  // Sessões Realizadas no Cronômetro para o Dia Selecionado (respeitando o fuso local do estudante)
-  const selectedDateStr = useMemo(() => {
-    return getLocalDateStr(currentDate);
-  }, [currentDate]);
-
-  const dayRealizedSessions = useMemo(() => {
-    return allSessions.filter((s) => s.startTime && getLocalDateStr(s.startTime) === selectedDateStr);
-  }, [allSessions, selectedDateStr]);
-
-  const dayTotalRealizedSec = useMemo(() => {
-    return dayRealizedSessions.reduce((acc, s) => acc + (s.durationSeconds || 0), 0);
-  }, [dayRealizedSessions]);
-
-  // Filtra os eventos da agenda estritamente para o dia atualmente selecionado
-  const dayFilteredEvents = useMemo(() => {
-    return filteredEvents.filter((s) => {
-      const slotDate = s.date || (s.startTime && s.startTime.includes('-') ? s.startTime.split('T')[0] : getLocalDateStr(new Date()));
-      return slotDate === selectedDateStr;
-    });
-  }, [filteredEvents, selectedDateStr]);
-
-  // Cálculo da posição da Linha de Transição do Horário (Current Time Indicator)
-  // Grade vai de 06:00 (360m) a 24:00 (1440m)
-  const startDayMinutes = 6 * 60; // 360
-  const endDayMinutes = 24 * 60;  // 1440
-  const totalGridMinutes = endDayMinutes - startDayMinutes; // 1080 min
-
-  const isCurrentTimeInDayRange = currentMinutesNow >= startDayMinutes && currentMinutesNow <= endDayMinutes;
-  const timePercentage = Math.min(100, Math.max(0, ((currentMinutesNow - startDayMinutes) / totalGridMinutes) * 100));
-
-  const formattedCurrentTime = useMemo(() => {
-    const h = String(nowDate.getHours()).padStart(2, '0');
-    const m = String(nowDate.getMinutes()).padStart(2, '0');
-    return `${h}:${m}`;
-  }, [nowDate]);
-
-  // Se não houver eventos ou sessões na grade para o dia selecionado
-  if (dayFilteredEvents.length === 0) {
-    return (
-      <div className="p-8 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30 text-center space-y-3">
-        <div className="w-12 h-12 rounded-2xl bg-[var(--accent-subtle)] text-[var(--primary-color)] flex items-center justify-center mx-auto shadow-2xs">
-          <Calendar className="w-6 h-6" />
-        </div>
-        <div className="max-w-md mx-auto space-y-1">
-          <h5 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-            Nenhum compromisso marcado para este dia
-          </h5>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            Seu cronograma está livre! Adicione uma atividade usando o botão + ou sincronize sua conta do Google Agenda.
-          </p>
-        </div>
-        <div className="pt-2 flex items-center justify-center gap-2 flex-wrap">
-          {onOpenAddDrawer ? (
-            <button
-              type="button"
-              onClick={onOpenAddDrawer}
-              className="px-4 py-2 rounded-xl text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98]"
-              style={{ backgroundColor: primaryAccentHex }}
-            >
-              <Plus className="w-4 h-4 stroke-[2.8]" />
-              <span>Adicionar Bloco ou Tarefa</span>
-            </button>
-          ) : (
-            <>
-              {onOpenCreateTask && (
-                <button
-                  type="button"
-                  onClick={onOpenCreateTask}
-                  className="px-3.5 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-bold flex items-center gap-1.5 shadow-2xs cursor-pointer transition-all"
-                >
-                  <CalendarPlus className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>Criar Tarefa</span>
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={onOpenAddManual}
-                className="px-3.5 py-2 rounded-xl text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs cursor-pointer transition-all"
-                style={{ backgroundColor: primaryAccentHex }}
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>+ Novo Bloco</span>
-              </button>
-            </>
-          )}
-          <button
-            type="button"
-            onClick={onOpenAiCommand}
-            className="px-3.5 py-2 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--primary-color)] text-xs font-bold flex items-center gap-1.5 shadow-2xs cursor-pointer transition-all"
-          >
-            <Layers className="w-3.5 h-3.5" />
-            <span>Mentor IA</span>
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-4">
-      {/* Grade de Horários com a Linha de Transição */}
-      {dayFilteredEvents.length > 0 ? (
-        <div className="relative rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0c1017] p-3 sm:p-5 overflow-hidden">
-          <div className="space-y-3">
-            {dayFilteredEvents.map((slot, idx) => {
-              const style = getEventStyle(slot);
-              const isHospital = isHospitalOrDutyEvent(slot);
-              const isUserAdded = slot.source === 'plataforma';
-              const isCurrentActive =
-                isSelectedDateToday &&
-                currentMinutesNow >= slot.startMinutes &&
-                currentMinutesNow < slot.endMinutes;
-              const isPast = isSelectedDateToday && slot.endMinutes <= currentMinutesNow;
-
-              return (
-                <React.Fragment key={slot.id || idx}>
-                  {/* Card do Bloco estilo Google Agenda (empilhado no mobile para não esmagar o título) */}
-                  <div
-                    className={`p-3.5 sm:p-4 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 ${style.cardBg} ${isCurrentActive
-                      ? 'ring-2 ring-[var(--primary-color)]/30 shadow-md'
-                      : isPast
-                        ? 'opacity-70'
-                        : 'shadow-2xs'
-                      }`}
-                  >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="w-10 h-10 rounded-xl bg-white dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 flex flex-col items-center justify-center shrink-0 shadow-2xs">
-                        <span className="font-mono text-[10px] font-bold text-zinc-500">
-                          {slot.startTime.split(':')[0]}h
-                        </span>
-                        <span className="w-1.5 h-1.5 rounded-full mt-0.5" style={{ backgroundColor: primaryAccentHex }} />
-                      </div>
-
-                      <div className="min-w-0 space-y-1">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-mono text-xs font-bold text-zinc-800 dark:text-zinc-200">
-                            {slot.startTime} – {slot.endTime}
-                          </span>
-
-                          {/* Badge "AGORA" se o bloco estiver em andamento */}
-                          {isCurrentActive && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                              Agora ({slot.endMinutes - currentMinutesNow}m restantes)
-                            </span>
-                          )}
-
-                          {/* Badges de Categoria: Distinção Clara entre Obrigação vs Sessão de Estudo */}
-                          {slot.isStudySession ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]">
-                              <Clock className="w-2.5 h-2.5" />
-                              Sessão de Estudo
-                            </span>
-                          ) : slot.isCalendarTask ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-zinc-200/60 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-300/40 dark:border-zinc-700">
-                              Obrigação
-                            </span>
-                          ) : (
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${style.badgeBg}`}>
-                              {isHospital
-                                ? 'Plantão / Internato'
-                                : slot.category === 'flashcard'
-                                  ? 'Flashcards FSRS'
-                                  : slot.category === 'simulado'
-                                    ? 'Simulado Blitz'
-                                    : slot.category === 'revisao'
-                                      ? 'Caderno de Erros'
-                                      : 'Treino TRI'}
-                            </span>
-                          )}
-
-                          {/* Quantidade de Questões em Destaque */}
-                          {slot.questionsCount !== undefined && slot.questionsCount > 0 && (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)] font-mono">
-                              {slot.questionsCount}Q ({slot.correctCount || 0} acertos)
-                            </span>
-                          )}
-
-                          {slot.source === 'google' && (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                              <Check className="w-2.5 h-2.5" />
-                              Google Agenda
-                            </span>
-                          )}
-
-                          {slot.isAiSuggested && (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
-                              <Layers className="w-2.5 h-2.5" />
-                              Sugerido por IA
-                            </span>
-                          )}
-                        </div>
-
-                        <h5 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
-                          {slot.title}
-                        </h5>
-                      </div>
-                    </div>
-
-                    {/* Ações do Bloco */}
-                    <div className="shrink-0 flex items-center justify-end gap-1.5 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-zinc-200/60 dark:border-zinc-800/60">
-                      {slot.action && onAction && (
-                        <button
-                          type="button"
-                          onClick={() => onAction(slot.action!, slot)}
-                          className="px-3 py-1.5 rounded-xl text-white text-xs font-bold cursor-pointer transition-opacity hover:opacity-95 shadow-2xs"
-                          style={{ backgroundColor: primaryAccentHex }}
-                        >
-                          {slot.action === 'treinar' && 'Treinar'}
-                          {slot.action === 'flashcards' && 'Revisar FSRS'}
-                          {slot.action === 'caderno_erros' && 'Abrir Erros'}
-                          {slot.action === 'simulado' && 'Simulado'}
-                        </button>
-                      )}
-
-                      {slot.source === 'plataforma' && onExportSlotToGoogle && (
-                        exportedSlotIds[slot.id] ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-emerald-500/30 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">
-                            <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                            <span>Salvo</span>
-                          </span>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => onExportSlotToGoogle(slot)}
-                            disabled={exportingSlotId === slot.id}
-                            className="px-2 py-1.5 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--primary-color)] hover:bg-[var(--accent-subtle)] text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer disabled:opacity-50"
-                            title="Salvar no Google Agenda"
-                          >
-                            <GoogleIcon className="w-3 h-3" />
-                            <span className="hidden sm:inline">+ Google</span>
-                          </button>
-                        )
-                      )}
-
-                      {onRemoveTask && (
-                        <button
-                          type="button"
-                          onClick={() => onRemoveTask(slot.id)}
-                          className="p-1.5 rounded-lg text-zinc-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
-                          title={slot.source === 'google' ? "Excluir do Google Agenda" : "Remover do cronograma"}
-                        >
-                          <X className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </React.Fragment>
-              );
-            })}
-          </div>
-
-          {/* ── LINHA QUE MOSTRA A TRANSIÇÃO DO HORÁRIO (GOOGLE CALENDAR CURRENT TIME INDICATOR) ── */}
-          {isSelectedDateToday && isCurrentTimeInDayRange && (
-            <div className="mt-4 pt-3 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center gap-2 text-xs">
-              <div className="flex items-center gap-1 text-red-500 font-mono font-bold">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping" />
-                <span className="w-2.5 h-2.5 rounded-full bg-red-500 -ml-3.5" />
-                <span>Linha de Transição Atual: {formattedCurrentTime}</span>
-              </div>
-              <div className="h-[2px] bg-red-500 flex-1 rounded-full shadow-2xs" />
-              <span className="text-[10px] text-zinc-400 font-mono">Google Calendar Live Sync</span>
-            </div>
-          )}
-        </div>
-      ) : null}
     </div>
   );
 };

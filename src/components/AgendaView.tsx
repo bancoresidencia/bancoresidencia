@@ -1587,26 +1587,18 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
 
           {/* Banner Compacto de Bloco em Andamento (Aparece apenas quando houver atividade ao vivo) */}
           {isCurrentActive && activeSlot && (
-            <div className="p-3.5 rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-subtle)] flex items-center justify-between gap-3">
+            <div className="p-3.5 rounded-2xl bg-white dark:bg-[#121215] shadow-xs">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary-color)]">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--primary-color)]">
                     Em Andamento Agora
                   </span>
                 </div>
-                <h4 className="text-xs font-bold text-zinc-900 dark:text-zinc-100 truncate mt-0.5">
+                <h4 className="font-sans text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate mt-1">
                   {activeSlot.title}
                 </h4>
               </div>
-              <button
-                type="button"
-                onClick={() => onNavigateToBanco ? onNavigateToBanco('Clínica Médica') : router.push('/questoes')}
-                className="px-3 py-1.5 rounded-xl text-white text-xs font-bold shrink-0 cursor-pointer transition-all hover:opacity-95 shadow-2xs"
-                style={{ backgroundColor: accentConfig.primaryHex }}
-              >
-                Continuar
-              </button>
             </div>
           )}
         </div>

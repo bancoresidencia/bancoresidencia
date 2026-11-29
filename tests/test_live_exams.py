@@ -6,14 +6,16 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from live_exams.catalog import canonicalize_institution, expected_min_for
+from live_exams.catalog import canonicalize_institution, expected_min_for, is_acronym_of
 from live_exams.classifier import TaxonomyIndex, assess_complexity
 from live_exams.collector import detect_booklet_label, detect_rplus_program
 from live_exams.commentary import produce_commentaries
 from live_exams.db import get_conn
 from live_exams.publisher import publish_staged
 from live_exams.radar import (
+    NOISE_HEADLINE_RE,
     detect_modalidades,
+    detect_unified_exam,
     extract_exam_year_self_defined,
     extract_labeled_dates,
     parse_pt_date,
@@ -48,6 +50,10 @@ class TestLiveExamsEngine(unittest.TestCase):
         self.assertEqual(detect_modalidades("Edital R1 + R+ 2027"), ["Acesso Direto", "R+"])
         self.assertEqual(detect_modalidades("Revalida INEP 2026"), ["Revalida"])
         self.assertEqual(expected_min_for("USP-SP", "Acesso Direto"), 80)
+        self.assertTrue(is_acronym_of("HEVV", "Hospital Evangélico de Vila Velha"))
+        self.assertEqual(detect_unified_exam("Feevale", "A seleção usa Prova objetiva AMRIGS 22/11/2026"), "AMRIGS")
+        self.assertIsNone(detect_unified_exam("AMRIGS", "Prova objetiva AMRIGS 22/11/2026"))
+        self.assertIsNotNone(NOISE_HEADLINE_RE.search("Lula sanciona lei do Enamed 2026"))
 
     def test_booklet_and_rplus_program_detection(self) -> None:
         self.assertEqual(detect_booklet_label("USP_2027_Caderno_A_Objetiva.pdf"), "CADERNO_A")

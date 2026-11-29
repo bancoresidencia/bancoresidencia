@@ -60,28 +60,25 @@ export const CalendarDayCell: React.FC<CalendarDayCellProps> = ({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`group/cell relative min-h-[110px] sm:min-h-[135px] p-2 flex flex-col border border-[var(--card-border,#e4e4e7)]/70 dark:border-zinc-800/60 transition-all duration-150 ${
-        isCurrentMonth
+      className={`group/cell relative min-h-[110px] sm:min-h-[135px] p-2 flex flex-col border border-[var(--card-border,#e4e4e7)]/70 dark:border-zinc-800/70 transition-all duration-150 ${isCurrentMonth
           ? isAllowedDay
-            ? 'bg-white dark:bg-[#0c0c0e]'
-            : 'bg-zinc-50/50 dark:bg-zinc-950/40 text-zinc-400'
-          : 'bg-zinc-100/40 dark:bg-zinc-950/70 text-zinc-400/60'
-      } ${
-        isDragOver
+            ? 'bg-white dark:bg-[#121215]'
+            : 'bg-zinc-50/50 dark:bg-[#18181b]/45 text-zinc-400'
+          : 'bg-zinc-100/40 dark:bg-[#09090b]/60 text-zinc-400/60'
+        } ${isDragOver
           ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)] ring-2 ring-[var(--accent-border)]'
           : ''
-      }`}
+        }`}
     >
       {/* Topo da Célula: Número do Dia & Botão + */}
       <div className="flex items-center justify-between mb-1.5 shrink-0">
         <span
-          className={`text-xs font-mono font-semibold flex items-center justify-center ${
-            isToday
-              ? 'w-6 h-6 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-xs'
+          className={`text-xs font-sans tabular-nums font-semibold flex items-center justify-center ${isToday
+              ? 'w-6 h-6 rounded-full bg-[var(--primary-color)] text-[var(--primary-contrast)]'
               : isCurrentMonth
                 ? 'text-zinc-800 dark:text-zinc-200'
                 : 'text-zinc-400 dark:text-zinc-600'
-          }`}
+            }`}
         >
           {dayNumber}
         </span>
@@ -89,7 +86,7 @@ export const CalendarDayCell: React.FC<CalendarDayCellProps> = ({
         {/* Quantidade de Focos / Botão Adicionar */}
         <div className="flex items-center gap-1">
           {items.length > 0 && (
-            <span className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500 font-medium">
+            <span className="text-[10px] font-sans tabular-nums text-zinc-400 dark:text-zinc-500 font-medium">
               {items.length} {items.length === 1 ? 'foco' : 'focos'}
             </span>
           )}

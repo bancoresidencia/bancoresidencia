@@ -1,10 +1,12 @@
-'use client';
+﻿'use client';
 
 import React, { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { ArrowLeft, ArrowRight, ChevronDown, RefreshCw, Trophy, Layers, Target } from 'lucide-react';
+import { ArrowLeft, ArrowRight, RefreshCw, Trophy, Target } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { Select } from '@/components/ui/Select';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs';
 import { CandidateIdentityCard } from '@/components/ranking/CandidateIdentityCard';
@@ -18,9 +20,9 @@ const integer = new Intl.NumberFormat('pt-BR');
 const dateTime = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 
 const tabLabels: Record<RankingTab, string> = {
-  official: '🏆 Oficial (≥500)',
-  provisional: '🎯 Provisório (100–499)',
-  xp: '⚡ Ranking de XP',
+  official: 'Oficial (≥500)',
+  provisional: 'Provisório (100–499)',
+  xp: 'Ranking de XP',
 };
 
 const scopeNotes: Record<RankingTab, string> = {
@@ -145,36 +147,27 @@ export function OfficialRanking({
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Cabeçalho da Página */}
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="flex size-10 items-center justify-center rounded-2xl border border-zinc-200/80 bg-zinc-50 text-[var(--primary-color)] shadow-2xs dark:border-zinc-800 dark:bg-[#121215]">
-            <Trophy className="size-5" />
-          </div>
-          <div>
-            <h1 className="font-heading text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-2xl">
-              Ranking Nacional de Candidatos
-            </h1>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              Classificação psicométrica oficial por Teoria de Resposta ao Item (TRI 2PL)
-            </p>
-          </div>
-        </div>
-
-        <Button
-          ref={refreshButton}
-          variant="outline"
-          size="sm"
-          className="min-h-9 gap-1.5 px-3 motion-reduce:transition-none"
-          aria-label="Atualizar ranking"
-          aria-disabled={loading}
-          onClick={() => {
-            if (!loading) onRefresh();
-          }}
-        >
-          <RefreshCw className={`size-3.5 ${loading ? 'motion-safe:animate-spin' : ''}`} aria-hidden="true" />
-          <span className="hidden sm:inline">Atualizar</span>
-        </Button>
-      </header>
+      <PageHeader
+        title="Ranking Nacional de Candidatos"
+        subtitle="Classificação psicométrica oficial por Teoria de Resposta ao Item (TRI 2PL)"
+        icon={<Trophy className="size-5" strokeWidth={1.75} />}
+        actions={
+          <Button
+            ref={refreshButton}
+            variant="outline"
+            size="sm"
+            className="min-h-9 gap-1.5 px-3 motion-reduce:transition-none"
+            aria-label="Atualizar ranking"
+            aria-disabled={loading}
+            onClick={() => {
+              if (!loading) onRefresh();
+            }}
+          >
+            <RefreshCw className={`size-3.5 ${loading ? 'motion-safe:animate-spin' : ''}`} aria-hidden="true" />
+            <span className="hidden sm:inline">Atualizar</span>
+          </Button>
+        }
+      />
 
       {/* Hero Card do Estudante no Padrão Bento */}
       {summary ? (
@@ -250,26 +243,22 @@ export function OfficialRanking({
             ))}
           </TabsList>
 
-          {/* Seletor de Modalidade Estilizado */}
-          <div className="relative inline-flex min-w-0 items-center sm:max-w-64">
-            <Layers className="pointer-events-none absolute left-3 size-3.5 text-zinc-400" aria-hidden="true" />
-            <select
-              value={modalidade}
-              onChange={(event) =>
-                onModalityChange(RANKING_MODALITIES.find((option) => option === event.target.value) ?? '')
-              }
-              aria-label="Filtrar por modalidade"
-              className="min-h-9.5 w-full appearance-none rounded-xl border border-zinc-200/90 bg-white py-1.5 pr-8 pl-8.5 text-xs font-medium text-zinc-800 shadow-2xs outline-none transition-colors hover:border-zinc-300 focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-200"
-            >
-              <option value="">Todas as modalidades</option>
-              {RANKING_MODALITIES.map((option) => (
-                <option value={option} key={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="pointer-events-none absolute right-2.5 size-3.5 text-zinc-400" aria-hidden="true" />
-          </div>
+          <Select
+            value={modalidade}
+            onChange={(event) =>
+              onModalityChange(RANKING_MODALITIES.find((option) => option === event.target.value) ?? '')
+            }
+            aria-label="Filtrar por modalidade"
+            containerClassName="sm:max-w-64"
+            className="py-1.5 text-xs"
+          >
+            <option value="">Todas as modalidades</option>
+            {RANKING_MODALITIES.map((option) => (
+              <option value={option} key={option}>
+                {option}
+              </option>
+            ))}
+          </Select>
         </div>
 
         <p className="sr-only" role="status">
@@ -336,3 +325,4 @@ export function OfficialRanking({
     </div>
   );
 }
+

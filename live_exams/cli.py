@@ -52,9 +52,8 @@ def build_status_report(staging_path: Path | None = None) -> dict[str, Any]:
                    existing_count, data_aplicacao_prova, data_gabarito_preliminar,
                    data_gabarito_definitivo, collection_status, official_exam_url
             FROM exam_targets
-            WHERE collection_status IN ('due_preliminar', 'due_definitivo', 'manual_needed')
-            ORDER BY CASE WHEN gap_type = 'missing' THEN 0 ELSE 1 END, data_aplicacao_prova DESC
-            LIMIT 30
+            WHERE gap_type = 'missing_applied'
+            ORDER BY data_aplicacao_prova DESC, institution_canonical ASC
             """
         )
     ]
@@ -65,7 +64,7 @@ def build_status_report(staging_path: Path | None = None) -> dict[str, Any]:
             SELECT institution_canonical, exam_year, modalidade, data_aplicacao_prova,
                    data_gabarito_preliminar, data_gabarito_definitivo, official_exam_url
             FROM exam_targets
-            WHERE collection_status = 'scheduled' AND data_aplicacao_prova IS NOT NULL
+            WHERE gap_type = 'scheduled_future' AND data_aplicacao_prova IS NOT NULL
             ORDER BY data_aplicacao_prova ASC
             LIMIT 25
             """

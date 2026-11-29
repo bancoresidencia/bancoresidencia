@@ -36,16 +36,15 @@ export const CalendarListView: React.FC<CalendarListViewProps> = ({
       {days.map((day) => (
         <div
           key={day.dateStr}
-          className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0c0c0e] space-y-3"
+          className="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] space-y-3"
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span
-                className={`text-xs font-bold font-mono px-2 py-0.5 rounded-md ${
-                  day.isToday
-                    ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
-                    : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
-                }`}
+                className={`text-xs font-bold font-sans tabular-nums px-2 py-0.5 rounded-md ${day.isToday
+                    ? 'bg-[var(--primary-color)] text-[var(--primary-contrast)]'
+                    : 'bg-zinc-100 dark:bg-[#18181b] text-zinc-700 dark:text-zinc-300'
+                  }`}
               >
                 {day.dayNumber} {day.monthLabel}
               </span>

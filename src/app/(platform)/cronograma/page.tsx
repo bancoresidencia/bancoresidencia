@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
+import { CalendarRange } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useStudentData } from '@/context/StudentDataContext';
 import {
@@ -26,7 +27,7 @@ import { FocusChecklistDrawer } from '@/components/schedule/FocusChecklistDrawer
 import { AutoScheduleGeneratorModal } from '@/components/schedule/AutoScheduleGeneratorModal';
 import { AddDayScheduleContentModal } from '@/components/schedule/AddDayScheduleContentModal';
 import { ScheduleAnalyticsHeader } from '@/components/schedule/ScheduleAnalyticsHeader';
-import { DeferredSkeleton } from '@/components/ui';
+import { DeferredSkeleton, PageContainer, PageHeader } from '@/components/ui';
 import { CronogramaSkeleton } from '@/components/layout/PlatformTabSkeletons';
 import { readLocalScheduleCache } from '@/utils/studyScheduleStorage';
 
@@ -209,16 +210,26 @@ export default function CronogramaPage() {
 
   if (isLoading) {
     return (
-      <div className="px-4 sm:px-6 py-4 sm:py-5 max-w-[1600px] mx-auto">
+      <PageContainer width="wide">
         <DeferredSkeleton delayMs={150}>
           <CronogramaSkeleton />
         </DeferredSkeleton>
-      </div>
+      </PageContainer>
     );
   }
 
   return (
-    <div className="px-4 sm:px-6 py-4 sm:py-5 max-w-[1600px] mx-auto space-y-4 animate-in fade-in duration-150">
+    <PageContainer width="wide" className="animate-in fade-in duration-150">
+      <PageHeader
+        title="Cronograma"
+        subtitle={
+          schedule?.targetExam
+            ? `Planejamento direcionado para ${schedule.targetExam}`
+            : 'Organize focos, revisões espaçadas e metas de estudo no calendário.'
+        }
+        icon={<CalendarRange className="w-5 h-5" strokeWidth={1.75} />}
+      />
+
       {/* 1. Painel de Acompanhamento / Métricas Analíticas */}
       <ScheduleAnalyticsHeader
         items={items}
@@ -229,26 +240,24 @@ export default function CronogramaPage() {
 
       {/* 2. Barra de Acesso e Alternância Mobile */}
       <div className="flex items-center justify-between gap-3 lg:hidden">
-        <div className="flex items-center bg-zinc-100 dark:bg-zinc-800/80 p-1 rounded-xl text-xs font-semibold w-full shadow-2xs">
+        <div className="flex items-center bg-zinc-100 dark:bg-[#18181b] p-1 rounded-xl text-xs font-semibold w-full">
           <button
             type="button"
             onClick={() => setActiveTabMobile('calendar')}
-            className={`flex-1 py-2 text-center rounded-lg transition-all ${
-              activeTabMobile === 'calendar'
-                ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-2xs font-bold'
+            className={`flex-1 py-2 text-center rounded-lg transition-all cursor-pointer ${activeTabMobile === 'calendar'
+                ? 'bg-white dark:bg-[#121215] text-zinc-900 dark:text-zinc-100 shadow-2xs font-bold'
                 : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
-            }`}
+              }`}
           >
             Calendário Completo
           </button>
           <button
             type="button"
             onClick={() => setActiveTabMobile('checklist')}
-            className={`flex-1 py-2 text-center rounded-lg transition-all ${
-              activeTabMobile === 'checklist'
-                ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-2xs font-bold'
+            className={`flex-1 py-2 text-center rounded-lg transition-all cursor-pointer ${activeTabMobile === 'checklist'
+                ? 'bg-white dark:bg-[#121215] text-zinc-900 dark:text-zinc-100 shadow-2xs font-bold'
                 : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
-            }`}
+              }`}
           >
             Checklist de Conteúdos
           </button>
@@ -259,9 +268,8 @@ export default function CronogramaPage() {
       <div className="flex items-start gap-4 lg:h-[calc(100vh-190px)] min-h-[580px] relative">
         {/* Painel do Calendário (Ocupa o centro em Desktop) */}
         <div
-          className={`flex-1 h-full w-full ${
-            activeTabMobile === 'calendar' ? 'block' : 'hidden lg:block'
-          }`}
+          className={`flex-1 h-full w-full ${activeTabMobile === 'calendar' ? 'block' : 'hidden lg:block'
+            }`}
         >
           <StudyScheduleCalendar
             schedule={schedule}
@@ -280,13 +288,12 @@ export default function CronogramaPage() {
 
         {/* Gaveta / Split View do Checklist */}
         <div
-          className={`h-full border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-xl lg:shadow-xs transition-all duration-200 ${
-            activeTabMobile === 'checklist'
+          className={`h-full border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-xl lg:shadow-xs transition-all duration-200 ${activeTabMobile === 'checklist'
               ? 'w-full block'
               : isChecklistDrawerOpen
                 ? 'w-full lg:w-[460px] xl:w-[500px] block'
                 : 'hidden'
-          }`}
+            }`}
         >
           <FocusChecklistDrawer
             scheduleId={schedule?.id}
@@ -321,6 +328,6 @@ export default function CronogramaPage() {
           onConfirmAdd={handleConfirmQuickAdd}
         />
       )}
-    </div>
+    </PageContainer>
   );
 }

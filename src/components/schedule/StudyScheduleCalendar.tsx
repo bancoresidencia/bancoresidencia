@@ -213,7 +213,7 @@ export const StudyScheduleCalendar: React.FC<StudyScheduleCalendarProps> = ({
   }, [currentDate, itemsByDate, allowedDaysSet, todayStr]);
 
   return (
-    <div className="flex flex-col h-full bg-[var(--bg-card,#ffffff)] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 rounded-2xl border border-[var(--card-border,#e4e4e7)] dark:border-zinc-800 shadow-xs overflow-hidden select-none">
+    <div className="flex flex-col h-full bg-white dark:bg-[#121215] text-zinc-900 dark:text-zinc-100 rounded-2xl border border-[var(--card-border,#e4e4e7)] dark:border-zinc-800 shadow-xs overflow-hidden select-none">
       {/* 1. Barra de Controles e Navegação */}
       <CalendarTopToolbar
         monthName={MONTH_NAMES[month]}
@@ -232,7 +232,7 @@ export const StudyScheduleCalendar: React.FC<StudyScheduleCalendarProps> = ({
         {/* MODO MÊS AMPLO */}
         {viewMode === 'month' && (
           <div className="flex flex-col h-full min-w-[650px] sm:min-w-0">
-            <div className="grid grid-cols-7 border-b border-[var(--card-border,#e4e4e7)] dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/40 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 text-center py-2.5">
+            <div className="grid grid-cols-7 border-b border-[var(--card-border,#e4e4e7)] dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#18181b]/60 ds-overline text-zinc-500 dark:text-zinc-400 text-center py-2.5">
               {WEEKDAY_SHORT.map((day) => (
                 <div key={day}>{day}</div>
               ))}
@@ -266,16 +266,15 @@ export const StudyScheduleCalendar: React.FC<StudyScheduleCalendarProps> = ({
             {weekDays.map((col) => (
               <div
                 key={col.dateStr}
-                className={`flex flex-col p-3 space-y-2.5 ${
-                  col.isToday ? 'bg-[var(--accent-subtle)]' : 'bg-transparent'
-                }`}
+                className={`flex flex-col p-3 space-y-2.5 ${col.isToday ? 'bg-[var(--accent-subtle)]' : 'bg-transparent'
+                  }`}
               >
                 <div className="flex items-center justify-between pb-2 border-b border-zinc-200/60 dark:border-zinc-800/60">
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-zinc-400 block">
+                    <span className="text-[10px] uppercase font-bold tracking-[0.06em] text-zinc-400 block">
                       {col.weekdayLabel}
                     </span>
-                    <span className="text-base font-bold font-mono text-zinc-800 dark:text-zinc-200">
+                    <span className="text-base font-bold font-sans tabular-nums text-zinc-800 dark:text-zinc-200">
                       {col.dayNumber}
                     </span>
                   </div>

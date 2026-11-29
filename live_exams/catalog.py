@@ -54,6 +54,11 @@ CANONICAL_ALIASES: dict[str, str] = {
     "scm bh": "SCMBH",
     "santa casa bh": "SCMBH",
     "santa casa de belo horizonte": "SCMBH",
+    "santa casa de misericordia de belo horizonte": "SCMBH",
+    "scm rp": "Santa Casa - RP",
+    "santa casa rp": "Santa Casa - RP",
+    "santa casa de ribeirao preto": "Santa Casa - RP",
+    "santa casa de misericordia de ribeirao preto": "Santa Casa - RP",
     "puccamp": "PUC-CAMPINAS",
     "ses pernambuco": "SES-PE",
     "iscml": "Santa Casa - LIMEIRA",
@@ -64,6 +69,55 @@ CANONICAL_ALIASES: dict[str, str] = {
     "einstein": "HIAE",
     "albert einstein": "HIAE",
     "hospital israelita albert einstein": "HIAE",
+    "hevv": "HEVV",
+    "hospital evangelico de vila velha": "HEVV",
+    "hsja": "HSJA",
+    "hospital sao jose do avai": "HSJA",
+    "hvc": "Hospital Vera Cruz",
+    "hospital vera cruz": "Hospital Vera Cruz",
+    "hospital vera cruz de campinas": "Hospital Vera Cruz",
+    "habm": "HABM",
+    "hospital bezerra de menezes": "HABM",
+    "hospital dr adolfo bezerra de menezes": "HABM",
+    "hospital asmigo": "Hospital ASMIGO",
+    "asmigo": "Hospital ASMIGO",
+    "amil": "Amil",
+    "amil rede total care": "Amil",
+    "sms sjrp": "SMS-SJRP",
+    "sao jose do rio preto": "SMS-SJRP",
+    "sms jp": "SMS-JP",
+    "sms joao pessoa": "SMS-JP",
+    "secretaria municipal de saude de joao pessoa": "SMS-JP",
+    "sms vitoria": "SMS-Vitória",
+    "secretaria municipal de saude de vitoria": "SMS-Vitória",
+    "hospital plantadores de cana": "Hospital Plantadores de Cana",
+    "hospital dos plantadores de cana": "Hospital Plantadores de Cana",
+    "vitoria apart": "Vitória Apart Hospital",
+    "vitoria apart hospital": "Vitória Apart Hospital",
+    "faculdade de medicina de jundiai": "FMJ",
+    "faculdade de medicina de sao jose do rio preto": "FAMERP",
+    "centro universitario fmabc": "FMABC",
+    "centro universitario fmabc e sms pmsbc": "FMABC",
+    "hospital das clinicas da faculdade de medicina de ribeirao preto": "USP-RP",
+    "universidade estadual de campinas": "UNICAMP",
+    "universidade federal de sao paulo": "UNIFESP",
+    "associacao medica do rio grande do sul": "AMRIGS",
+    "amrigs associacao medica do rio grande do sul": "AMRIGS",
+    "processo seletivo unificado de minas gerais": "PSU-MG",
+    "processo seletivo unificado de alagoas": "PSU-AL",
+    "processo seletivo unificado de goias": "PSU-GO",
+    "hospital pequeno principe": "HPP",
+    "pequeno principe": "HPP",
+    "hpp": "HPP",
+    "iog": "IOG",
+    "instituto de olhos de goiania": "IOG",
+    "fbhc": "FBHC",
+    "fundacao de beneficencia hospital de cirurgia": "FBHC",
+    "pucpr": "PUC-PR",
+    "pucsp": "PUC-SP",
+    "unicesumar": "UniCesumar",
+    "uninove": "UNINOVE",
+    "universidade nove de julho": "UNINOVE",
     "sirio libanes": "Hospital Sírio-Libanês",
     "hospital sirio libanes": "Hospital Sírio-Libanês",
     "sirio-libanes": "Hospital Sírio-Libanês",
@@ -171,6 +225,20 @@ def normalize_key(text: str) -> str:
 
 def slugify(text: str) -> str:
     return normalize_key(text).replace(" ", "-") or "desconhecida"
+
+
+def is_acronym_of(short_name: str, long_name: str) -> bool:
+    """Return True if short_name (e.g. 'HEVV' or 'HSJA') is an acronym of long_name."""
+    a = re.sub(r"[^a-z]", "", normalize_key(short_name))
+    if not (2 <= len(a) <= 7):
+        return False
+    stop = {"de", "da", "do", "dos", "das", "e", "em", "dr", "dra", "prof"}
+    words = [w for w in normalize_key(long_name).split() if w and w not in stop]
+    if len(words) < 2:
+        return False
+    initials_all = "".join(w[0] for w in words)
+    initials_raw = "".join(w[0] for w in normalize_key(long_name).split() if w)
+    return a == initials_all or a == initials_raw or initials_all.startswith(a) and len(a) >= 3
 
 
 def canonicalize_institution(raw_name: str, known_map: dict[str, str] | None = None) -> str:

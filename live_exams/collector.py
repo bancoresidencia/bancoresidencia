@@ -81,18 +81,28 @@ def detect_rplus_program(text: str) -> str:
     return ""
 
 
+NON_EXAM_PDF_RE = re.compile(
+    r"\b(local\s+de\s+prova|cartao|resultado|classificacao|edital|manual|comunicado|"
+    r"horario|horarios|datas\s+e\s+horarios|recurso|recursos|regimento|aprovado|aprovados|"
+    r"condicoes\s+especiais|normas|instrucoes|orientacoes|calendario|cronograma|"
+    r"homologacao|inscritos|deferidos|indeferidos|convocacao|isencao|bibliografia|"
+    r"retificacao\s+do\s+edital|errata|anexo|relacao\s+candidato|concorrencia|sala|ensalamento)\b",
+    re.IGNORECASE,
+)
+
+
 def classify_pdf_link(url: str, anchor_text: str) -> str | None:
     """Return doc_type ('caderno_prova' | 'gabarito_definitivo' | 'gabarito_preliminar' | 'edital') or None."""
     blob = strip_accents(f"{anchor_text} {urllib.parse.unquote(url)}").lower()
-    if "gabarito" in blob:
-        if any(k in blob for k in ("definitivo", "final", "pos-recurso", "pos recurso", "oficial", "retificado")):
+    blob_spaced = re.sub(r"[_\-/.]+", " ", blob)
+    if "gabarito" in blob_spaced:
+        if any(k in blob_spaced for k in ("definitivo", "final", "pos recurso", "oficial", "retificado")):
             return "gabarito_definitivo"
         return "gabarito_preliminar"
-    if any(k in blob for k in ("caderno", "prova", "objetiva", "questoes", "exame")):
-        if not any(k in blob for k in ("local de prova", "cartao", "resultado", "classificacao", "edital", "manual")):
-            return "caderno_prova"
-    if "edital" in blob:
-        return "edital"
+    if NON_EXAM_PDF_RE.search(blob_spaced):
+        return None
+    if re.search(r"\b(caderno|prova|provas|objetiva|questoes|exame)\b", blob_spaced):
+        return "caderno_prova"
     return None
 
 
@@ -475,6 +485,22 @@ def stage_extracted_exam(
     exam_sha = sha256_bytes(exam_pdf.read_bytes())
     img_dir = IMAGES_WEBP_DIR / f"{slugify(inst)}_{yr}_{slugify(booklet)}"
     extracted = extract_questions_from_pdf(exam_pdf, img_dir, f"{slugify(inst)}_{yr}_{slugify(booklet)}")
+
+    # Strict Quality Gate: reject administrative PDFs (comunicados, regimentos) that aren't real exam booklets
+    valid_mcq = sum(1 for q in extracted if len(q.get("options") or []) >= 2)
+    if len(extracted) < 15 or (valid_mcq < 10 and len(extracted) < 20):
+        conn.close()
+        return {
+            "target_key": target_key,
+            "booklet": booklet,
+            "programa_rplus": prog,
+            "extracted_questions": 0,
+            "inserted_staged": 0,
+            "updated_to_definitivo": 0,
+            "gabarito_linked": 0,
+            "anuladas": 0,
+            "gabarito_status": "rejected_non_exam_pdf",
+        }
 
     gab_map: dict[int, dict[str, Any]] = {}
     if gabarito_pdf and gabarito_pdf.exists():

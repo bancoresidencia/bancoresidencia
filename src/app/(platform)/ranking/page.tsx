@@ -1,8 +1,10 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 import { Trophy } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
+import { PageContainer } from '@/components/ui/PageContainer';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { OfficialRanking } from '@/components/OfficialRanking';
 import { useAuth } from '@/context/AuthContext';
 import { useStudentData } from '@/context/StudentDataContext';
@@ -11,7 +13,6 @@ import { RANKING_PERCENTILE_EVENT, rankingPercentileStorageKey } from '@/utils/r
 
 const PAGE_SIZE = 25;
 const MAX_CACHED_SCOPES = 8;
-const PAGE_CLASS = 'mx-auto w-full min-w-0 max-w-6xl p-4 pb-24 sm:p-6 lg:p-8';
 
 interface Selection {
   tab: RankingTab;
@@ -115,31 +116,20 @@ export default function RankingPage() {
   const { user, isLoading } = useAuth();
 
   return (
-    <div className={PAGE_CLASS}>
+    <PageContainer>
       {user ? (
         <StudentRanking key={user.id} userId={user.id} />
       ) : (
-        <Card className="rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-[#121215]">
-          <div className="flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-2xl border border-zinc-200/80 bg-zinc-50 text-[var(--primary-color)] shadow-2xs dark:border-zinc-800 dark:bg-[#121215]">
-              <Trophy className="size-5" />
-            </div>
-            <div>
-              <h1 className="font-heading text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-2xl">
-                Ranking Nacional de Candidatos
-              </h1>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Classificação psicométrica oficial por Teoria de Resposta ao Item (TRI 2PL)
-              </p>
-            </div>
-          </div>
-          <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400" role="status">
+        <Card className="space-y-4">
+          <PageHeader title="Ranking Nacional de Candidatos" subtitle="Classificação psicométrica oficial por Teoria de Resposta ao Item (TRI 2PL)" icon={<Trophy className="size-5" strokeWidth={1.75} />} />
+          <p className="text-sm text-[var(--fg-muted)]" role="status">
             {isLoading
               ? 'Carregando ranking…'
               : 'Faça login na plataforma para consultar sua posição consolidada e a classificação nacional.'}
           </p>
         </Card>
       )}
-    </div>
+    </PageContainer>
   );
 }
+

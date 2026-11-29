@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Search, CheckCircle2, X, ChevronsDown, ChevronsUp } from 'lucide-react';
+import { Search, CheckCircle2, X, ChevronsDown, ChevronsUp, Flame } from 'lucide-react';
 import { TargetInstitutionOption } from '@/types/studySchedule';
 import { SPECIALTY_COLORS } from '@/services/examIncidenceService';
 
@@ -47,17 +47,17 @@ export const FocusChecklistHeader: React.FC<FocusChecklistHeaderProps> = ({
   areAllExpanded
 }) => {
   return (
-    <div className="p-3 sm:p-3.5 border-b border-[var(--card-border,#e4e4e7)] dark:border-zinc-800 space-y-2.5 shrink-0 bg-white dark:bg-zinc-900">
+    <div className="p-3 sm:p-3.5 border-b border-[var(--card-border,#e4e4e7)] dark:border-zinc-800 space-y-2.5 shrink-0 bg-white dark:bg-[#121215]">
       {/* 1. Título + Contador Compacto + Seletor de Prova */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <div className="w-5 h-5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-3.5 h-3.5" />
+            <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.75} />
           </div>
           <h2 className="text-xs sm:text-sm font-bold tracking-tight text-zinc-900 dark:text-zinc-100 truncate">
             Checklist de Conteúdos
           </h2>
-          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 font-semibold shrink-0">
+          <span className="text-[10px] font-sans tabular-nums px-1.5 py-0.5 rounded-md bg-zinc-100 dark:bg-[#18181b] text-zinc-600 dark:text-zinc-300 font-semibold shrink-0">
             {stats.studied}/{stats.total} • {stats.percent}%
           </span>
         </div>
@@ -95,7 +95,7 @@ export const FocusChecklistHeader: React.FC<FocusChecklistHeaderProps> = ({
           >
             {availableInstitutions.slice(0, 30).map((inst) => (
               <option key={inst.key} value={inst.sigla}>
-                {inst.sigla} {inst.popular ? '★' : ''}
+                {inst.sigla}
               </option>
             ))}
           </select>
@@ -142,9 +142,9 @@ export const FocusChecklistHeader: React.FC<FocusChecklistHeaderProps> = ({
             key={st}
             type="button"
             onClick={() => onStatusFilterChange(st)}
-            className={`px-2 py-0.5 rounded-md text-[10px] font-semibold whitespace-nowrap transition-all ${statusFilter === st
-              ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-2xs'
-              : 'bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/80'
+            className={`px-2 py-0.5 rounded-md text-[10px] font-semibold whitespace-nowrap transition-all cursor-pointer ${statusFilter === st
+              ? 'bg-[var(--primary-color)] text-[var(--primary-contrast)]'
+              : 'bg-zinc-100 dark:bg-[#18181b] text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/80 dark:hover:bg-zinc-800'
               }`}
           >
             {st === 'all' && 'Todos'}
@@ -158,12 +158,13 @@ export const FocusChecklistHeader: React.FC<FocusChecklistHeaderProps> = ({
         <button
           type="button"
           onClick={() => onIncidenceFilterChange(incidenceFilter === 'extreme_only' ? 'all' : 'extreme_only')}
-          className={`px-2 py-0.5 rounded-md text-[10px] font-bold whitespace-nowrap flex items-center gap-1 border transition-all ${incidenceFilter === 'extreme_only'
-            ? 'bg-red-500/15 text-red-600 dark:text-red-400 border-red-500/30'
-            : 'bg-zinc-100 dark:bg-zinc-800/80 text-zinc-500 border-transparent hover:bg-zinc-200/80'
+          className={`px-2 py-0.5 rounded-md text-[10px] font-semibold whitespace-nowrap flex items-center gap-1 transition-all cursor-pointer ${incidenceFilter === 'extreme_only'
+            ? 'bg-red-500/15 text-red-600 dark:text-red-400'
+            : 'bg-zinc-100 dark:bg-[#18181b] text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/80 dark:hover:bg-zinc-800'
             }`}
         >
-          <span>🔥🔥🔥🔥 Top</span>
+          <Flame className="w-3 h-3" strokeWidth={1.75} />
+          <span>Alta Incidência</span>
         </button>
 
         <span className="w-px h-3 bg-zinc-200 dark:bg-zinc-700 mx-0.5 shrink-0" />
@@ -172,8 +173,8 @@ export const FocusChecklistHeader: React.FC<FocusChecklistHeaderProps> = ({
         <button
           type="button"
           onClick={() => onSpecialtyChange('all')}
-          className={`px-2 py-0.5 rounded-md text-[10px] font-semibold whitespace-nowrap transition-all ${selectedSpecialty === 'all'
-            ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-2xs'
+          className={`px-2 py-0.5 rounded-md text-[10px] font-semibold whitespace-nowrap transition-all cursor-pointer ${selectedSpecialty === 'all'
+            ? 'bg-[var(--primary-color)] text-[var(--primary-contrast)]'
             : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100'
             }`}
         >

@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import concurrent.futures
 import json
 import re
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +19,7 @@ from .catalog import (
     UF_TO_REGION,
     canonicalize_institution,
     expected_min_for,
+    is_acronym_of,
     load_known_institution_map,
     normalize_key,
     slugify,
@@ -43,6 +45,7 @@ PT_MONTHS = {
 
 OFFICIAL_HOST_EXCLUDES = (
     "estrategia.com",
+    "estrategiaeducacional.com.br",
     "medway.com.br",
     "medevo.com.br",
     "instagram.com",
@@ -60,19 +63,38 @@ OFFICIAL_HOST_EXCLUDES = (
 )
 
 RELEVANT_POST_RE = re.compile(
-    r"\b(edital|editais|gabarito|prova|resid[êe]ncia\s+m[ée]dica|revalida|enare|enamed|psu|sus[- ]|r\+|acesso\s+direto|processo\s+seletivo)\b",
+    r"\b(edital|editais|gabarito|prova|resid[êe]ncia\s+m[ée]dica|revalida|enare|enamed|psu|sus[- ]|acesso\s+direto|processo\s+seletivo)\b|(?<!\w)r\+(?!\w)",
     re.IGNORECASE,
 )
 
+# Reject non-exam journalism / political / general articles on Estrategia MED
+NOISE_HEADLINE_RE = re.compile(
+    r"\b(lei\s+do\s+enamed|lula\s+sanciona|senado\s+aprova|c[âa]mara\s+aprova|oab\s+da\s+medicina|"
+    r"concorr[êe]ncia|nota[s]?\s+de\s+corte|escolha\s+de\s+vagas|banca\s+definida|confirmada\s+na\s+organiza|"
+    r"entenda\s+como\s+funciona|calend[áa]rio\s+de\s+provas|principais\s+editais|o\s+que\s+muda|"
+    r"bolsa\s+de\s+resid|guia\s+definitivo|tudo\s+sobre|mais\s+concorrid|melhores\s+hospitais|"
+    r"recurso[s]?\s+para|como\s+estudar|dicas\s+para|ranking|vagas\s+remanescentes\s+do\s+enare|"
+    r"t[íi]tulo\s+de\s+especialista|medcurso|curso\s+de\s+medicina|faculdades?\s+de\s+medicina)\b",
+    re.IGNORECASE,
+)
 
-def http_get_text(url: str, timeout: int = 25) -> str:
+UNIFIED_EXAM_PATTERNS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\b(exame\s+amrigs|prova\s+objetiva\s+amrigs|prova\s+da\s+amrigs|sele[çc][ãa]o\s+amrigs|classifica[çc][ãa]o\s+amrigs|combina\s+exame\s+amrigs)\b", re.I), "AMRIGS"),
+    (re.compile(r"\b(usar[áa]\s+(?:a\s+)?nota\s+do\s+(?:enare|enamed)|notas?\s+do\s+(?:enare|enamed)|sele[çc][ãa]o\s+(?:via|pelo)\s+(?:enare|enamed)|ades[ãa]o\s+ao\s+(?:enare|enamed)|utilizar[áa]\s+(?:o\s+)?(?:enare|enamed)|por\s+meio\s+do\s+(?:enare|enamed))\b", re.I), "ENARE"),
+    (re.compile(r"\b(exame\s+(?:da\s+)?amp|prova\s+(?:objetiva\s+)?da\s+amp|sele[çc][ãa]o\s+via\s+amp)\b", re.I), "AMP"),
+    (re.compile(r"\b(integrado\s+ao\s+psu[- ]?mg|via\s+psu[- ]?mg|participa\s+do\s+psu[- ]?mg)\b", re.I), "PSU-MG"),
+]
+
+UNIFIED_HOSTS = {"AMRIGS", "ENARE", "AMP", "PSU-MG", "PSU-GO", "PSU-CE", "PSU-AL", "SUS-SP", "SUS-BA"}
+
+
+def http_get_text(url: str, timeout: int = 22) -> str:
     req = urllib.request.Request(url, headers=HTTP_HEADERS)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
 
 def parse_pt_date(text: str | None) -> str | None:
-    """Parse Brazilian date strings (dd/mm/yyyy, yyyy-mm-dd, '11 de dez. de 2026') -> YYYY-MM-DD."""
     if not text:
         return None
     s = str(text).strip()
@@ -97,13 +119,11 @@ def parse_pt_date(text: str | None) -> str | None:
         y = int(m_ext.group(3))
         if mon and 1 <= d <= 31:
             return f"{y:04d}-{mon:02d}-{d:02d}"
-
     return None
 
 
 def extract_exam_year_self_defined(title: str, fallback_text: str = "") -> int | None:
     """Rule #1: Adopt the exam year exactly as self-defined by the institution/edital."""
-    # Look for explicit "2026/2027" -> 2027, or standalone "2027" / "2026" in title first
     for txt in (title or "", fallback_text or ""):
         m_slash = re.search(r"\b202\d/(202[6-9])\b", txt)
         if m_slash:
@@ -134,14 +154,19 @@ def detect_modalidades(text: str, residency_type: int | None = None, title: str 
     return [m for m in ALLOWED_MODALIDADES if m in mods]
 
 
+def detect_unified_exam(institution_canonical: str, text: str) -> str | None:
+    """Return unified exam host ('AMRIGS', 'ENARE', 'AMP', 'PSU-MG') if this institution delegates its exam."""
+    if institution_canonical in UNIFIED_HOSTS:
+        return None
+    for rx, host in UNIFIED_EXAM_PATTERNS:
+        if rx.search(text or ""):
+            return host
+    return None
+
+
 def extract_labeled_dates(text: str) -> dict[str, str | None]:
-    """Extract exam date, preliminary key date, and definitive key date from article text."""
     clean = re.sub(r"\s+", " ", text or "")
-    out: dict[str, str | None] = {
-        "prova": None,
-        "preliminar": None,
-        "definitivo": None,
-    }
+    out: dict[str, str | None] = {"prova": None, "preliminar": None, "definitivo": None}
     patterns = {
         "definitivo": [
             r"gabarito\s+(?:definitivo|final|p[óo]s[- ]?recursos?)[^.\n]{0,90}?(\d{1,2}/\d{1,2}/20\d{2}|\d{1,2}\s+de\s+[a-zçãéó]+\.?\s+de\s+20\d{2})",
@@ -166,7 +191,6 @@ def extract_labeled_dates(text: str) -> dict[str, str | None]:
 
 
 def extract_official_links(soup: BeautifulSoup) -> tuple[str | None, str | None]:
-    """Extract (official_edital_url, official_exam_url) ignoring news/social domains."""
     edital_url: str | None = None
     exam_url: str | None = None
     for a in soup.find_all("a", href=True):
@@ -191,7 +215,6 @@ def extract_official_links(soup: BeautifulSoup) -> tuple[str | None, str | None]
 
 
 def scrape_medway(known_map: dict[str, str], since_date: str) -> list[dict[str, Any]]:
-    """Parse Medway Radar Concursos e Editais via __NEXT_DATA__ structured payload."""
     html = http_get_text(RADAR_URLS["medway"])
     m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
     if not m:
@@ -212,7 +235,6 @@ def scrape_medway(known_map: dict[str, str], since_date: str) -> list[dict[str, 
         insc_start = parse_pt_date(c.get("inscriptions_start"))
         insc_end = parse_pt_date(c.get("inscriptions_end"))
 
-        # Keep contests relevant to July 2026 -> current/future cycle
         relevant_by_date = any(d and d >= since_date for d in (test_date, ans_date, insc_start, insc_end))
         relevant_by_year = isinstance(year, int) and year >= 2027
         if not (relevant_by_date or relevant_by_year):
@@ -221,17 +243,13 @@ def scrape_medway(known_map: dict[str, str], since_date: str) -> list[dict[str, 
         raw_name = (c.get("name") or "").strip()
         subtitle = (c.get("subtitle") or "").strip()
         canon = canonicalize_institution(raw_name or subtitle, known_map)
-        mods = detect_modalidades(f"{raw_name} {subtitle}", c.get("residency_type"))
+        mods = detect_modalidades(f"{raw_name} {subtitle}", c.get("residency_type"), title=raw_name)
         uf = (c.get("state") or {}).get("uf") if isinstance(c.get("state"), dict) else None
-        banca = None
         ec = c.get("evaluation_committee")
-        if isinstance(ec, dict):
-            banca = ec.get("name")
-        elif isinstance(ec, str):
-            banca = ec
-
+        banca = ec.get("name") if isinstance(ec, dict) else (ec if isinstance(ec, str) else None)
         inst_obj = c.get("institution") if isinstance(c.get("institution"), dict) else {}
         official_url = inst_obj.get("site") or inst_obj.get("url") or c.get("notice_url")
+
         def_date = None
         for st in (c.get("stages") or []):
             if isinstance(st, dict):
@@ -259,11 +277,7 @@ def scrape_medway(known_map: dict[str, str], since_date: str) -> list[dict[str, 
                 "data_aplicacao_prova": test_date,
                 "data_gabarito_preliminar": ans_date,
                 "data_gabarito_definitivo": def_date,
-                "raw_metadata": {
-                    "medway_id": c.get("id"),
-                    "specialities_count": len(c.get("specialities") or []),
-                    "city": c.get("city"),
-                },
+                "raw_metadata": {"medway_id": c.get("id"), "city": c.get("city"), "uses_unified_exam": None},
             }
         )
     return results
@@ -272,28 +286,26 @@ def scrape_medway(known_map: dict[str, str], since_date: str) -> list[dict[str, 
 def scrape_estrategia(
     known_map: dict[str, str],
     since_date: str,
-    max_pages: int = 8,
+    max_pages: int = 10,
 ) -> list[dict[str, Any]]:
-    """Fetch Estrategia MED news articles via WordPress REST API from since_date onward."""
     results: list[dict[str, Any]] = []
     after_iso = f"{since_date}T00:00:00"
 
     for page in range(1, max_pages + 1):
         qs = urllib.parse.urlencode(
             {
-                "categories": 300,  # Noticias
+                "categories": 300,
                 "per_page": 100,
                 "page": page,
                 "after": after_iso,
-                "_fields": "id,date,link,title,content,excerpt",
+                "_fields": "id,date,link,title,content",
             }
         )
         url = f"{RADAR_URLS['estrategia_api']}?{qs}"
         try:
-            raw = http_get_text(url, timeout=25)
-            posts = json.loads(raw)
+            posts = json.loads(http_get_text(url, timeout=25))
         except urllib.error.HTTPError as exc:
-            if exc.code == 400:  # Past last page in WP REST API
+            if exc.code == 400:
                 break
             raise
         if not posts:
@@ -302,42 +314,47 @@ def scrape_estrategia(
         for p in posts:
             title_html = (p.get("title") or {}).get("rendered") or ""
             title = BeautifulSoup(title_html, "html.parser").get_text(" ", strip=True)
-            if not RELEVANT_POST_RE.search(title):
-                continue
-            if "título de especialista" in title.lower():
+            if not RELEVANT_POST_RE.search(title) or NOISE_HEADLINE_RE.search(title):
                 continue
 
             content_html = (p.get("content") or {}).get("rendered") or ""
             soup = BeautifulSoup(content_html, "html.parser")
             plain = soup.get_text(" ", strip=True)
 
-            exam_year = extract_exam_year_self_defined(title, plain[:600])
-            if not exam_year or exam_year < 2026:
+            exam_year = extract_exam_year_self_defined(title, plain[:500])
+            if not exam_year or exam_year < 2026 or exam_year > 2027:
                 continue
 
-            # Extract clean institution name from Estrategia news headline
+            # Extract clean institution name from Estrategia headline
             title_head = re.split(r"[:–—|;]", title)[0]
-            # Strip leading promotional clauses like "Com 20 vagas em MFC, ..."
-            title_head = re.sub(r"^(com\s+\d+[^,]{0,60},\s*|confira\s+o\s+|veja\s+o\s+|saiu\s+o\s+)", "", title_head, flags=re.IGNORECASE)
-            # Split before headline action verbs ("HRPP convoca...", "HEAA oferta...", "UESPI publica...")
+            title_head = re.sub(
+                r"^(?:com\s+\d+[^,]{0,60},\s*|confira\s+o\s+|veja\s+o\s+|saiu\s+o\s+)",
+                "",
+                title_head,
+                flags=re.IGNORECASE,
+            )
             title_head = re.split(
-                r"\b(abre|abriu|divulga|divulgou|publica|publicou|republica|oferta|oferece|convoca|seleciona|re[úu]ne|lan[çc]a|libera|anuncia|encerra|prorroga|realiza|recebe|aplica|tem|ter[áa]|est[áa]|entra|passa|suspende|retifica|disponibiliza)\b",
+                r"\b(?:abre|abriu|divulga|divulgou|publica|publicou|republica|oferta|oferece|convoca|seleciona|re[úu]ne|lan[çc]a|libera|anuncia|encerra|prorroga|realiza|recebe|aplica|define|inicia|tem|ter[áa]|est[áa]|entra|passa|suspende|retifica|disponibiliza|usar[áa])\b",
                 title_head,
                 maxsplit=1,
                 flags=re.IGNORECASE,
             )[0]
+            # Strip ONLY complete leading keywords + preposition (never mid-word like 'Da' in 'Dante'!)
             inst_raw = re.sub(
-                r"^(edital|editais|gabarito|gabaritos|prova|provas|resultado|inscri[çc][õo]es|concurso|processo\s+seletivo|resid[êe]ncia\s+m[ée]dica)\s*(do|da|de|dos|das|para|em)?\s*",
+                r"^(?:edital|editais|gabarito|gabaritos|prova|provas|resultado|inscri[çc][õo]es|concurso|processo\s+seletivo|resid[êe]ncia\s+m[ée]dica)(?:\s+(?:do|da|de|dos|das|para|em))?\s+",
                 "",
-                title_head,
+                title_head.strip(),
                 flags=re.IGNORECASE,
             ).strip(" -–—,.")
-            if not inst_raw or len(inst_raw) < 2 or len(inst_raw) > 85:
+            if not inst_raw or len(inst_raw) < 2 or len(inst_raw) > 70 or len(inst_raw.split()) > 8:
                 continue
+
             canon = canonicalize_institution(inst_raw, known_map)
+            unified = detect_unified_exam(canon, f"{title}. {plain[:1800]}")
             dates = extract_labeled_dates(f"{title}. {plain[:5000]}")
             edital_url, exam_url = extract_official_links(soup)
-            mods = detect_modalidades(f"{title} {plain[:1500]}", title=title)
+            # Detect modalities ONLY from title + opening paragraph (ignore boilerplate footers!)
+            mods = detect_modalidades(f"{title}. {plain[:600]}", title=title)
 
             results.append(
                 {
@@ -346,7 +363,7 @@ def scrape_estrategia(
                     "url": p.get("link") or "",
                     "title": title,
                     "published_at": (p.get("date") or "")[:10] or None,
-                    "institution_raw": inst_raw or title_head,
+                    "institution_raw": inst_raw,
                     "institution_canonical": canon,
                     "exam_year": exam_year,
                     "modalidades": mods,
@@ -359,22 +376,39 @@ def scrape_estrategia(
                     "data_aplicacao_prova": dates["prova"],
                     "data_gabarito_preliminar": dates["preliminar"],
                     "data_gabarito_definitivo": dates["definitivo"],
-                    "raw_metadata": {"wp_post_id": p.get("id")},
+                    "raw_metadata": {"wp_post_id": p.get("id"), "uses_unified_exam": unified},
                 }
             )
 
         if len(posts) < 100:
             break
-        time.sleep(0.25)
+        time.sleep(0.2)
 
     return results
 
 
+def _enrich_medevo_item(item: dict[str, Any]) -> dict[str, Any]:
+    try:
+        det_html = http_get_text(item["url"], timeout=15)
+        det_soup = BeautifulSoup(det_html, "html.parser")
+        plain = det_soup.get_text(" ", strip=True)
+        ed_url, ex_url = extract_official_links(det_soup)
+        dates = extract_labeled_dates(plain[:8000])
+        unified = detect_unified_exam(item["institution_canonical"], plain[:6000])
+        item["official_edital_url"] = ed_url or item["official_edital_url"]
+        item["official_exam_url"] = ex_url or item["official_exam_url"]
+        item["data_gabarito_preliminar"] = dates["preliminar"] or item["data_gabarito_preliminar"]
+        item["data_gabarito_definitivo"] = dates["definitivo"] or item["data_gabarito_definitivo"]
+        item["raw_metadata"]["uses_unified_exam"] = unified
+    except Exception:
+        pass
+    return item
+
+
 def scrape_medevo(
     known_map: dict[str, str],
-    enrich_details_limit: int = 35,
+    enrich_details_limit: int = 160,
 ) -> list[dict[str, Any]]:
-    """Scrape MedEvo Editais de Residencia Medica listing and enrich top due/upcoming detail pages."""
     html = http_get_text(RADAR_URLS["medevo"])
     soup = BeautifulSoup(html, "html.parser")
     results: list[dict[str, Any]] = []
@@ -390,16 +424,15 @@ def scrape_medevo(
             continue
         seen_urls.add(full_url)
 
+        slug_id = rel.rstrip("/").split("/")[-1]
         parts = [p.strip() for p in art.get_text(" | ", strip=True).split(" | ") if p.strip()]
         joined = " | ".join(parts)
 
-        # Typical card: SIGLA | 2027 | R1 + R+ | Institution Name | Subtitle · City · UF | Inscrições | ... | Prova | DATE
         year = extract_exam_year_self_defined(joined)
         mods = detect_modalidades(joined)
         m_uf = re.search(r"·\s*([A-Z]{2})\b", joined)
         uf = m_uf.group(1) if m_uf else None
 
-        # Extract dates labeled Prova / Inscrições
         prova_date = None
         insc_start = None
         insc_end = None
@@ -408,29 +441,30 @@ def scrape_medevo(
             if t_low == "prova" and idx + 1 < len(parts):
                 prova_date = parse_pt_date(parts[idx + 1])
             elif t_low == "inscricoes" and idx + 1 < len(parts):
-                seg = parts[idx + 1]
-                segs = re.split(r"\s*[–—-]\s*", seg)
+                segs = re.split(r"\s*[–—-]\s*", parts[idx + 1])
                 if segs:
                     insc_start = parse_pt_date(segs[0])
                 if len(segs) > 1:
                     insc_end = parse_pt_date(segs[1])
 
-        # Institution display name (ignore MedEvo's 4-letter avatar prefix like HOSP/SANT/IAMS)
+        # NEVER use MedEvo's 4-char avatar badge (parts[0]); derive cleanly from heading or slug!
         heading = art.find(["h2", "h3", "h4"])
-        inst_raw = heading.get_text(" ", strip=True) if heading else (parts[3] if len(parts) > 3 else parts[0])
-        sigla = parts[0] if parts else ""
-        is_truncated_badge = bool(
-            sigla and normalize_key(inst_raw).startswith(normalize_key(sigla))
-        )
-        candidate_name = inst_raw if (is_truncated_badge or len(sigla) > 8 or not sigla) else sigla
-        canon = canonicalize_institution(candidate_name, known_map)
-        if canon == "Desconhecida" or len(canon) < 2:
-            canon = canonicalize_institution(inst_raw, known_map)
+        inst_raw = heading.get_text(" ", strip=True) if heading else (parts[3] if len(parts) > 3 else slug_id)
+        # Try matching slug prefix (e.g. 'iamspe-hspe-fmo-...' -> 'iamspe', 'fmabc-...' -> 'fmabc')
+        slug_clean = re.sub(r"-(?:residencia-medica|acesso-direto|pre-requisito|oftalmologia|psiquiatria|cardiologia|202\d).*", "", slug_id)
+        slug_readable = slug_clean.replace("-", " ").strip()
+
+        canon_from_slug = canonicalize_institution(slug_readable, known_map)
+        canon_from_heading = canonicalize_institution(inst_raw, known_map)
+        if normalize_key(canon_from_slug) in known_map or canon_from_slug != slug_readable:
+            canon = canon_from_slug
+        else:
+            canon = canon_from_heading
 
         results.append(
             {
                 "source_portal": "medevo",
-                "external_id": rel.rstrip("/").split("/")[-1],
+                "external_id": slug_id,
                 "url": full_url,
                 "title": f"{inst_raw} ({year or ''})".strip(),
                 "published_at": insc_start,
@@ -447,29 +481,20 @@ def scrape_medevo(
                 "data_aplicacao_prova": prova_date,
                 "data_gabarito_preliminar": None,
                 "data_gabarito_definitivo": None,
-                "raw_metadata": {"sigla_card": sigla},
+                "raw_metadata": {"slug": slug_id, "uses_unified_exam": None},
             }
         )
 
-    # Enrich detail pages for exams already applied or closest to today (to get official edital/banca URLs & gabarito dates)
+    # Parallel detail enrichment for ALL applied cards (<= today) + nearest upcoming cards
     today_iso = date.today().isoformat()
-    candidates = [
-        r for r in results if r["data_aplicacao_prova"] and r["data_aplicacao_prova"] <= today_iso
-    ]
-    candidates.sort(key=lambda r: r["data_aplicacao_prova"] or "9999-99-99", reverse=True)
-    for item in candidates[:enrich_details_limit]:
-        try:
-            det_html = http_get_text(item["url"], timeout=15)
-            det_soup = BeautifulSoup(det_html, "html.parser")
-            ed_url, ex_url = extract_official_links(det_soup)
-            dates = extract_labeled_dates(det_soup.get_text(" ", strip=True)[:8000])
-            item["official_edital_url"] = ed_url or item["official_edital_url"]
-            item["official_exam_url"] = ex_url or item["official_exam_url"]
-            item["data_gabarito_preliminar"] = dates["preliminar"] or item["data_gabarito_preliminar"]
-            item["data_gabarito_definitivo"] = dates["definitivo"] or item["data_gabarito_definitivo"]
-            time.sleep(0.15)
-        except Exception:
-            continue
+    applied = [r for r in results if r["data_aplicacao_prova"] and r["data_aplicacao_prova"] <= today_iso]
+    upcoming = [r for r in results if r["data_aplicacao_prova"] and r["data_aplicacao_prova"] > today_iso]
+    upcoming.sort(key=lambda r: r["data_aplicacao_prova"] or "9999-99-99")
+    to_enrich = (applied + upcoming)[:enrich_details_limit]
+
+    if to_enrich:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            list(pool.map(_enrich_medevo_item, to_enrich))
 
     return results
 
@@ -477,10 +502,9 @@ def scrape_medevo(
 def run_radar(
     since_date: str = DEFAULT_BACKFILL_START,
     staging_path: Path | None = None,
-    max_estrategia_pages: int = 8,
-    medevo_detail_limit: int = 35,
+    max_estrategia_pages: int = 10,
+    medevo_detail_limit: int = 160,
 ) -> dict[str, Any]:
-    """Run all 3 portals, persist radar_notices, update institution status, and refresh exam_targets."""
     conn = get_conn(staging_path)
     now = utc_now_iso()
     today_iso = date.today().isoformat()
@@ -503,15 +527,16 @@ def run_radar(
             portal_counts[name] = 0
             errors[name] = str(exc)[:250]
 
-    # 1. Persist radar_notices and mark institutions as seen_in_radar (auto-cataloging new ones!)
-    seen_portals_by_inst: dict[str, set[str]] = {}
     new_institutions = 0
+    unified_skipped = 0
 
     for n in all_notices:
         canon = n["institution_canonical"]
         if not canon or canon == "Desconhecida":
             continue
-        seen_portals_by_inst.setdefault(canon, set()).add(n["source_portal"])
+        unified_host = (n.get("raw_metadata") or {}).get("uses_unified_exam")
+        if unified_host:
+            unified_skipped += 1
 
         conn.execute(
             """
@@ -535,6 +560,7 @@ def run_radar(
                 data_aplicacao_prova = COALESCE(excluded.data_aplicacao_prova, radar_notices.data_aplicacao_prova),
                 data_gabarito_preliminar = COALESCE(excluded.data_gabarito_preliminar, radar_notices.data_gabarito_preliminar),
                 data_gabarito_definitivo = COALESCE(excluded.data_gabarito_definitivo, radar_notices.data_gabarito_definitivo),
+                raw_metadata_json = excluded.raw_metadata_json,
                 scraped_at = excluded.scraped_at
             """,
             (
@@ -561,14 +587,15 @@ def run_radar(
             ),
         )
 
-        # Register or update institution in institutions_registry
+        # Register / update institution in institutions_registry
         existing = conn.execute(
-            "SELECT id, radar_portals_json, official_url FROM institutions_registry WHERE canonical_name = ?",
+            "SELECT id, radar_portals_json FROM institutions_registry WHERE canonical_name = ?",
             (canon,),
         ).fetchone()
         if existing:
             prev_p = set(json.loads(existing["radar_portals_json"] or "[]"))
             prev_p.add(n["source_portal"])
+            new_status = "migrada_unificado" if unified_host else "ativa"
             conn.execute(
                 """
                 UPDATE institutions_registry
@@ -577,7 +604,10 @@ def run_radar(
                     official_url = COALESCE(official_url, ?),
                     uf = COALESCE(uf, ?),
                     banca_padrao = COALESCE(banca_padrao, ?),
-                    status = CASE WHEN status = 'inativa' THEN 'ativa' ELSE status END,
+                    status = CASE WHEN ? = 'migrada_unificado' THEN 'migrada_unificado'
+                                  WHEN status = 'inativa' THEN 'ativa'
+                                  ELSE status END,
+                    notes = COALESCE(?, notes),
                     updated_at = ?
                 WHERE id = ?
                 """,
@@ -586,11 +616,16 @@ def run_radar(
                     n.get("official_exam_url") or n.get("official_edital_url"),
                     n.get("uf"),
                     n.get("banca"),
+                    new_status,
+                    f"Usa prova unificada: {unified_host}" if unified_host else None,
                     now,
                     existing["id"],
                 ),
             )
         else:
+            # Only register brand-new institution when it has an exam date or comes from structured portal (Medway/MedEvo)
+            if n["source_portal"] == "estrategia" and not n.get("data_aplicacao_prova"):
+                continue
             slug = slugify(canon)
             if conn.execute("SELECT 1 FROM institutions_registry WHERE slug = ?", (slug,)).fetchone():
                 slug = f"{slug}-{abs(hash(canon)) % 10000}"
@@ -599,8 +634,8 @@ def run_radar(
                 INSERT INTO institutions_registry (
                     canonical_name, slug, aliases_json, uf, macrorregiao, banca_padrao,
                     official_url, modalidades_json, seen_in_radar, radar_portals_json,
-                    is_new_institution, status, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, 1, 'nova_descoberta', ?)
+                    is_new_institution, status, notes, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, 1, ?, ?, ?)
                 """,
                 (
                     canon,
@@ -612,6 +647,8 @@ def run_radar(
                     n.get("official_exam_url") or n.get("official_edital_url"),
                     json.dumps(n.get("modalidades") or [], ensure_ascii=False),
                     json.dumps([n["source_portal"]], ensure_ascii=False),
+                    "migrada_unificado" if unified_host else "nova_descoberta",
+                    f"Usa prova unificada: {unified_host}" if unified_host else None,
                     now,
                 ),
             )
@@ -625,9 +662,54 @@ def run_radar(
         "since_date": since_date,
         "portal_counts": portal_counts,
         "portal_errors": errors,
+        "unified_exam_notices_filtered": unified_skipped,
         "new_institutions_discovered": new_institutions,
         **target_summary,
     }
+
+
+def _deduplicate_same_date_entries(
+    merged: dict[tuple[str, int, str], dict[str, Any]],
+) -> dict[tuple[str, int, str], dict[str, Any]]:
+    """Collapse cross-portal duplicates sharing exact exam_date + year + modalidade via acronym/name overlap."""
+    items = list(merged.values())
+    # Sort so multi-portal / shorter canonical acronyms come first as primary representative
+    items.sort(key=lambda x: (-len(x["portals"]), len(x["institution"])))
+    kept: list[dict[str, Any]] = []
+
+    for cand in items:
+        matched_target = None
+        for existing in kept:
+            if existing["year"] != cand["year"] or existing["modalidade"] != cand["modalidade"]:
+                continue
+            if not existing["data_aplicacao_prova"] or existing["data_aplicacao_prova"] != cand["data_aplicacao_prova"]:
+                continue
+            n1, n2 = normalize_key(existing["institution"]), normalize_key(cand["institution"])
+            if (
+                n1 == n2
+                or is_acronym_of(existing["institution"], cand["institution"])
+                or is_acronym_of(cand["institution"], existing["institution"])
+                or (len(n1) >= 6 and (n1 in n2 or n2 in n1))
+            ):
+                matched_target = existing
+                break
+
+        if matched_target is not None:
+            matched_target["portals"].update(cand["portals"])
+            for f in (
+                "banca",
+                "uf",
+                "official_exam_url",
+                "official_edital_url",
+                "data_gabarito_preliminar",
+                "data_gabarito_definitivo",
+            ):
+                if not matched_target[f] and cand[f]:
+                    matched_target[f] = cand[f]
+        else:
+            kept.append(cand)
+
+    return {(x["institution"], x["year"], x["modalidade"]): x for x in kept}
 
 
 def rebuild_exam_targets(
@@ -635,11 +717,16 @@ def rebuild_exam_targets(
     since_date: str = DEFAULT_BACKFILL_START,
     today_iso: str | None = None,
 ) -> dict[str, Any]:
-    """Cross radar_notices + bank_exam_catalog to populate/update exam_targets."""
+    """Cross radar_notices + bank_exam_catalog to populate deduplicated, accurately categorized exam_targets."""
     today = today_iso or date.today().isoformat()
     now = utc_now_iso()
 
-    # Existing counts in bank by (normalized_institution, year, modalidade)
+    # Unified-exam institutions (do NOT create duplicate exam targets!)
+    unified_insts = {
+        r["canonical_name"]
+        for r in conn.execute("SELECT canonical_name FROM institutions_registry WHERE status = 'migrada_unificado'")
+    }
+
     bank_counts: dict[tuple[str, int, str], int] = {}
     bank_incomplete: list[dict[str, Any]] = []
     for row in conn.execute(
@@ -657,21 +744,26 @@ def rebuild_exam_targets(
         if int(row["is_inc"] or 0) == 1 and int(row["year"]) >= 2024:
             bank_incomplete.append(dict(row))
 
-    # Consolidate radar_notices by (institution_canonical, exam_year, modalidade)
     merged: dict[tuple[str, int, str], dict[str, Any]] = {}
     for row in conn.execute(
         """
         SELECT * FROM radar_notices
-        WHERE institution_canonical IS NOT NULL AND exam_year >= 2026
+        WHERE institution_canonical IS NOT NULL AND exam_year BETWEEN 2026 AND 2027
         ORDER BY scraped_at DESC
         """
     ):
         inst = row["institution_canonical"]
+        meta = json.loads(row["raw_metadata_json"] or "{}")
+        if inst in unified_insts or meta.get("uses_unified_exam"):
+            continue
         yr = int(row["exam_year"])
-        # Filter window: either exam_year >= 2027 OR exam/gabarito date >= since_date
         prova_d = row["data_aplicacao_prova"]
         if yr == 2026 and prova_d and prova_d < since_date:
             continue
+        # Ignore undated pure-news Estrategia posts if not corroborated by exam date
+        if row["source_portal"] == "estrategia" and not prova_d:
+            continue
+
         mods = json.loads(row["modalidades_json"] or "[]") or ["Acesso Direto"]
         for mod in mods:
             if mod not in ALLOWED_MODALIDADES:
@@ -708,18 +800,22 @@ def rebuild_exam_targets(
                 if not cand:
                     continue
                 cur = entry[url_field]
-                is_stale = lambda u: bool(re.search(r"encerrados|202[0-4]", u or "", re.I))
-                if not cur or (is_stale(cur) and not is_stale(cand)) or (str(yr) in cand and str(yr) not in cur):
+                stale = lambda u: bool(re.search(r"encerrados|202[0-4]", u or "", re.I))
+                if not cur or (stale(cur) and not stale(cand)) or (str(yr) in cand and str(yr) not in cur):
                     entry[url_field] = cand
 
-    # Lookup institution official URLs as fallback
+    merged = _deduplicate_same_date_entries(merged)
+
     inst_meta = {
         r["canonical_name"]: dict(r)
         for r in conn.execute("SELECT canonical_name, uf, banca_padrao, official_url FROM institutions_registry")
     }
 
-    due_cnt = 0
-    scheduled_cnt = 0
+    conn.execute("DELETE FROM exam_targets WHERE collection_status NOT IN ('preliminar_collected', 'definitivo_collected', 'completed')")
+
+    applied_missing = 0
+    applied_insts: set[str] = set()
+    future_scheduled = 0
     incomplete_cnt = 0
 
     def upsert_target(
@@ -738,36 +834,34 @@ def rebuild_exam_targets(
         d_prel: str | None,
         d_def: str | None,
     ) -> None:
-        nonlocal due_cnt, scheduled_cnt, incomplete_cnt
+        nonlocal applied_missing, future_scheduled, incomplete_cnt
         tkey = f"{slugify(inst)}|{yr}|{slugify(mod)}"
         im = inst_meta.get(inst) or {}
         banca_f = banca or im.get("banca_padrao")
         uf_f = uf or im.get("uf")
         exam_url_f = exam_url or im.get("official_url")
 
-        # Earliest date when exam + gabarito are actually available on banca website
         first_release = d_prel or d_prova
         if gap_type == "incomplete":
             incomplete_cnt += 1
             status = "due_preliminar"
             next_chk = today
-        elif first_release and first_release > today:
-            scheduled_cnt += 1
+        elif gap_type == "scheduled_future":
+            future_scheduled += 1
             status = "scheduled"
             next_chk = first_release
-        elif d_def and d_def <= today:
-            due_cnt += 1
-            status = "due_definitivo"
-            next_chk = today
-        elif first_release and first_release <= today:
-            due_cnt += 1
-            status = "due_preliminar"
-            next_chk = today
         else:
-            # Date not yet announced on portal — wait for next radar check
-            scheduled_cnt += 1
-            status = "scheduled"
-            next_chk = None
+            applied_missing += 1
+            applied_insts.add(inst)
+            if d_def and d_def <= today:
+                status = "due_definitivo"
+                next_chk = today
+            elif first_release and first_release > today:
+                status = "scheduled"
+                next_chk = first_release
+            else:
+                status = "due_preliminar"
+                next_chk = today
 
         conn.execute(
             """
@@ -781,6 +875,7 @@ def rebuild_exam_targets(
             ON CONFLICT(target_key) DO UPDATE SET
                 banca = COALESCE(excluded.banca, exam_targets.banca),
                 uf = COALESCE(excluded.uf, exam_targets.uf),
+                gap_type = excluded.gap_type,
                 existing_count = excluded.existing_count,
                 official_exam_url = COALESCE(excluded.official_exam_url, exam_targets.official_exam_url),
                 official_edital_url = COALESCE(excluded.official_edital_url, exam_targets.official_edital_url),
@@ -789,11 +884,9 @@ def rebuild_exam_targets(
                 data_gabarito_preliminar = COALESCE(excluded.data_gabarito_preliminar, exam_targets.data_gabarito_preliminar),
                 data_gabarito_definitivo = COALESCE(excluded.data_gabarito_definitivo, exam_targets.data_gabarito_definitivo),
                 collection_status = CASE
-                    WHEN exam_targets.collection_status IN ('preliminar_collected', 'definitivo_collected', 'completed')
-                        AND excluded.data_gabarito_definitivo IS NOT NULL
-                        AND excluded.data_gabarito_definitivo <= ?
-                        AND exam_targets.collection_status = 'preliminar_collected'
-                        THEN 'due_definitivo'
+                    WHEN exam_targets.collection_status = 'preliminar_collected'
+                         AND excluded.data_gabarito_definitivo IS NOT NULL
+                         AND excluded.data_gabarito_definitivo <= ? THEN 'due_definitivo'
                     WHEN exam_targets.collection_status IN ('preliminar_collected', 'definitivo_collected', 'completed')
                         THEN exam_targets.collection_status
                     ELSE excluded.collection_status
@@ -824,18 +917,25 @@ def rebuild_exam_targets(
             ),
         )
 
-    # Insert radar-discovered missing or incomplete exams
     for (inst, yr, mod), item in merged.items():
         existing_q = bank_counts.get((normalize_key(inst), yr, mod), 0)
         exp_min = expected_min_for(inst, mod)
         if existing_q >= exp_min:
-            continue  # Already complete in bank!
-        gap_type = "incomplete" if existing_q > 0 else "missing"
+            continue
+
+        d_prova = item["data_aplicacao_prova"]
+        if existing_q > 0:
+            gtype = "incomplete"
+        elif d_prova and since_date <= d_prova <= today:
+            gtype = "missing_applied"
+        else:
+            gtype = "scheduled_future"
+
         upsert_target(
             inst=inst,
             yr=yr,
             mod=mod,
-            gap_type=gap_type,
+            gap_type=gtype,
             existing_q=existing_q,
             exp_min=exp_min,
             banca=item["banca"],
@@ -843,12 +943,11 @@ def rebuild_exam_targets(
             exam_url=item["official_exam_url"],
             edital_url=item["official_edital_url"],
             portals=list(item["portals"]),
-            d_prova=item["data_aplicacao_prova"],
+            d_prova=d_prova,
             d_prel=item["data_gabarito_preliminar"],
             d_def=item["data_gabarito_definitivo"],
         )
 
-    # Rule #7: Also include incomplete exams already present in bank (>= 2024)
     for row in bank_incomplete:
         inst = row["institution"]
         yr = int(row["year"])
@@ -873,10 +972,10 @@ def rebuild_exam_targets(
         )
 
     conn.commit()
-    total_targets = conn.execute("SELECT COUNT(*) FROM exam_targets").fetchone()[0]
     return {
-        "total_targets": total_targets,
-        "due_now": due_cnt,
-        "scheduled_future": scheduled_cnt,
-        "incomplete_detected": incomplete_cnt,
+        "missing_applied_jul_to_now_booklets": applied_missing,
+        "missing_applied_jul_to_now_institutions": len(applied_insts),
+        "scheduled_future_booklets": future_scheduled,
+        "incomplete_in_bank_ge_2024": incomplete_cnt,
+        "unified_exam_institutions_skipped": len(unified_insts),
     }
