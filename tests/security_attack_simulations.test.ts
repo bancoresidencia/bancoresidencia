@@ -12,9 +12,18 @@ import {
   extractTrustedClientIp,
   extractTrustedClientIpFromHeaders,
   validatePasswordRequirements,
+  MIN_PASSWORD_LENGTH,
+  sanitizeInternalRedirectPath,
   safeErrorMessage,
   validateQuestionId
 } from '../src/utils/security.ts';
+import {
+  canAuthorizeAdminM2m,
+  canUseStudentM2mToken,
+  isM2mAllowedForAdminRoute,
+  extractJwtAssuranceLevel,
+  isAdminMfaSatisfied
+} from '../src/utils/adminSecurityPolicy.ts';
 import { deriveDomainSecret, timingSafeEqualStrings } from '../src/utils/serverCrypto.ts';
 import {
   generateSessionTicket,
@@ -44,7 +53,7 @@ console.log('🛡️  SUÍTE DE TESTES DE SEGURANÇA — SIMULAÇÃO REAL DE ATA
 console.log('================================================================\n');
 
 let passedTests = 0;
-const totalTests = 33;
+const totalTests = 39;
 
 // ------------------------------------------------------------------------------
 // ATAQUE 1: Scraping e Forja de Parâmetro includeGabarito=true por Anônimo
@@ -1221,6 +1230,242 @@ console.log('[ATAQUE 33] Simulação de Ataque Flood / DDoS de Requisições Rá
   assert.strictEqual(totalDistributedBlocked, 25, 'Todas as 25 tentativas excedentes dos 5 IPs bot devem ser bloqueadas');
 
   console.log('   ✓ ATAQUE NEUTRALIZADO: Flood de 200 req/min e ataque distribuído de visitantes contidos por rate limit.\n');
+  passedTests++;
+}
+
+// ------------------------------------------------------------------------------
+// ATAQUE 34 (F1-01): Abuso de ADMIN_M2M_TOKEN em rotas strict admin e studentAuth
+// ------------------------------------------------------------------------------
+console.log('[ATAQUE 34] Blindagem de escopo M2M (allowM2M, allowlist na borda e bloqueio em produção no studentAuth)');
+{
+  // 1. M2M bloqueado por padrão e SEMPRE bloqueado em rotas requireStrictAdmin
+  assert.strictEqual(canAuthorizeAdminM2m(undefined), false, 'M2M deve ser negado quando options está ausente');
+  assert.strictEqual(canAuthorizeAdminM2m({ allowM2M: false }), false, 'M2M deve ser negado quando allowM2M=false');
+  assert.strictEqual(canAuthorizeAdminM2m({ requireStrictAdmin: true }), false, 'M2M deve ser negado em rotas requireStrictAdmin');
+  assert.strictEqual(
+    canAuthorizeAdminM2m({ allowM2M: true, requireStrictAdmin: true }),
+    false,
+    'Mesmo com allowM2M=true, requireStrictAdmin=true NUNCA pode aceitar M2M'
+  );
+  assert.strictEqual(
+    canAuthorizeAdminM2m({ allowM2M: true, requireStrictAdmin: false }),
+    true,
+    'Rota opt-in não estrita com allowM2M=true deve aceitar M2M'
+  );
+
+  // 2. Allowlist na borda (proxy.ts) aceita apenas curadoria/generate-commentary
+  assert.strictEqual(isM2mAllowedForAdminRoute('/api/admin/curadoria/generate-commentary'), true);
+  assert.strictEqual(isM2mAllowedForAdminRoute('/api/admin/users'), false);
+  assert.strictEqual(isM2mAllowedForAdminRoute('/api/admin/users/subscription'), false);
+  assert.strictEqual(isM2mAllowedForAdminRoute('/api/admin/payments'), false);
+  assert.strictEqual(isM2mAllowedForAdminRoute('/api/admin/plans'), false);
+  assert.strictEqual(isM2mAllowedForAdminRoute('/api/admin/ambassador/payouts/process'), false);
+  assert.strictEqual(isM2mAllowedForAdminRoute('/api/admin/audit/logs'), false);
+
+  // 3. studentAuth nunca aceita ADMIN_M2M_TOKEN em produção
+  assert.strictEqual(canUseStudentM2mToken('production'), false, 'Produção não pode aceitar M2M em studentAuth');
+  assert.strictEqual(canUseStudentM2mToken('test'), true, 'Ambiente de teste pode usar M2M em studentAuth');
+
+  // 4. Garante que adminAuth.ts honra canAuthorizeAdminM2m e bloqueia x-test-user-id em produção
+  const adminAuthSrc = fs.readFileSync(path.join(process.cwd(), 'src/lib/supabase/adminAuth.ts'), 'utf8');
+  assert.ok(adminAuthSrc.includes('canAuthorizeAdminM2m(options)'), 'adminAuth.ts deve consultar canAuthorizeAdminM2m(options)');
+  assert.ok(
+    adminAuthSrc.includes("process.env.NODE_ENV !== 'production'"),
+    'adminAuth.ts deve bloquear x-test-user-id em produção'
+  );
+
+  console.log('   ✓ ATAQUE NEUTRALIZADO: ADMIN_M2M_TOKEN confinado à allowlist opt-in, bloqueado em rotas strict admin e desativado em produção no studentAuth.\n');
+  passedTests++;
+}
+
+// ------------------------------------------------------------------------------
+// ATAQUE 35 (F1-02): Rebaixamento de Admin com JWT contendo app_metadata.role antigo
+// ------------------------------------------------------------------------------
+console.log('[ATAQUE 35] Revogação Imediata de Role Admin e Sincronização profiles.role <-> auth.users.app_metadata');
+{
+  const adminAuthSrc = fs.readFileSync(path.join(process.cwd(), 'src/lib/supabase/adminAuth.ts'), 'utf8');
+  const proxySrc = fs.readFileSync(path.join(process.cwd(), 'src/proxy.ts'), 'utf8');
+  const subRouteSrc = fs.readFileSync(
+    path.join(process.cwd(), 'src/app/api/admin/users/subscription/route.ts'),
+    'utf8'
+  );
+
+  // 1. Nem adminAuth.ts nem proxy.ts podem aprovar admin usando apenas app_metadata.role
+  assert.ok(
+    !adminAuthSrc.includes('const appRole = tokenUser.app_metadata?.role'),
+    'adminAuth.ts não deve dar bypass por app_metadata.role cacheado no JWT'
+  );
+  assert.ok(
+    !proxySrc.includes('const appRole = user.app_metadata?.role'),
+    'proxy.ts não deve dar bypass por app_metadata.role cacheado no JWT'
+  );
+
+  // 2. Endpoint set_role deve sincronizar auth.admin.updateUserById com app_metadata.role e reverter em falha
+  assert.ok(
+    subRouteSrc.includes('auth.admin.updateUserById'),
+    'users/subscription/route.ts deve sincronizar app_metadata.role no Supabase Auth ao alterar role'
+  );
+
+  console.log('   ✓ ATAQUE NEUTRALIZADO: profiles.role é fonte única da verdade com revogação instantânea e sincronização atômica com app_metadata.\n');
+  passedTests++;
+}
+
+// ------------------------------------------------------------------------------
+// ATAQUE 36 (F1-03): Política de Senha Forte (mínimo 10 caracteres + 4 classes)
+// ------------------------------------------------------------------------------
+console.log('[ATAQUE 36] Endurecimento da Política de Senha Mínima (MIN_PASSWORD_LENGTH = 10)');
+{
+  assert.strictEqual(MIN_PASSWORD_LENGTH, 10, 'MIN_PASSWORD_LENGTH deve ser 10');
+
+  // Senhas curtas (6 a 9 chars) devem ser rejeitadas mesmo com todas as 4 classes
+  for (const weakPwd of ['Ab1!xy', 'Ab1!xyz', 'Ab1!xyz8', 'Ab1!xyz89']) {
+    const res = validatePasswordRequirements(weakPwd);
+    assert.strictEqual(res.isValid, false, `Senha de ${weakPwd.length} caracteres deve ser rejeitada`);
+    assert.strictEqual(res.hasMinLength, false);
+  }
+
+  // Senha de 10+ caracteres sem alguma classe obrigatória deve ser rejeitada
+  assert.strictEqual(validatePasswordRequirements('abcdefghij1!').isValid, false, 'Sem maiúscula deve falhar');
+  assert.strictEqual(validatePasswordRequirements('ABCDEFGHIJ1!').isValid, false, 'Sem minúscula deve falhar');
+  assert.strictEqual(validatePasswordRequirements('Abcdefghij!@').isValid, false, 'Sem número deve falhar');
+  assert.strictEqual(validatePasswordRequirements('Abcdefghij12').isValid, false, 'Sem símbolo deve falhar');
+
+  // Senha válida de 10+ caracteres com as 4 classes deve ser aceita
+  assert.strictEqual(validatePasswordRequirements('Medicina@26').isValid, true);
+  assert.strictEqual(validatePasswordRequirements('Ab1!xyz890').isValid, true);
+
+  console.log('   ✓ ATAQUE NEUTRALIZADO: Senhas abaixo de 10 caracteres ou sem 4 classes obrigatórias são rejeitadas.\n');
+  passedTests++;
+}
+
+// ------------------------------------------------------------------------------
+// ATAQUE 37 (F1-04): Exigência de 2FA/MFA (AAL2) para /admin e /api/admin/*
+// ------------------------------------------------------------------------------
+console.log('[ATAQUE 37] Exigência Obrigatória de 2FA/MFA (AAL2) para Sessões Administrativas');
+{
+  const makeFakeJwt = (payload: Record<string, unknown>) => {
+    const h = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
+    const p = Buffer.from(JSON.stringify(payload)).toString('base64url');
+    return `${h}.${p}.signature`;
+  };
+
+  // 1. Extração de AAL de JWT verificado
+  assert.strictEqual(extractJwtAssuranceLevel(makeFakeJwt({ aal: 'aal2' })), 'aal2');
+  assert.strictEqual(extractJwtAssuranceLevel(makeFakeJwt({ aal: 'aal1' })), 'aal1');
+  assert.strictEqual(extractJwtAssuranceLevel(makeFakeJwt({})), null);
+  assert.strictEqual(extractJwtAssuranceLevel('malformed-token'), null);
+
+  // 2. Política de MFA: AAL1 sempre bloqueado; bypass via env NUNCA permitido em produção
+  assert.strictEqual(isAdminMfaSatisfied('aal1', { nodeEnv: 'production' }), false);
+  assert.strictEqual(
+    isAdminMfaSatisfied('aal1', { nodeEnv: 'production', envOverride: 'false' }),
+    false,
+    'Em produção, ADMIN_MFA_REQUIRED=false NUNCA pode desativar 2FA'
+  );
+  assert.strictEqual(isAdminMfaSatisfied(null, { nodeEnv: 'production' }), false);
+  assert.strictEqual(isAdminMfaSatisfied('aal2', { nodeEnv: 'production' }), true);
+  assert.strictEqual(isAdminMfaSatisfied('aal1', { isM2M: true, nodeEnv: 'production' }), true);
+
+  // 3. Garante que proxy.ts, adminAuth.ts e admin/layout.tsx aplicam o portão 2FA
+  const proxySrc = fs.readFileSync(path.join(process.cwd(), 'src/proxy.ts'), 'utf8');
+  const adminAuthSrc = fs.readFileSync(path.join(process.cwd(), 'src/lib/supabase/adminAuth.ts'), 'utf8');
+  const adminLayoutSrc = fs.readFileSync(path.join(process.cwd(), 'src/app/(admin)/admin/layout.tsx'), 'utf8');
+
+  assert.ok(proxySrc.includes('getAuthenticatorAssuranceLevel'), 'proxy.ts deve validar AAL2 em /api/admin/*');
+  assert.ok(adminAuthSrc.includes('isAdminMfaSatisfied'), 'adminAuth.ts deve validar AAL2');
+  assert.ok(adminLayoutSrc.includes('<AdminMfaGate>'), 'admin/layout.tsx deve proteger a UI com <AdminMfaGate>');
+
+  console.log('   ✓ ATAQUE NEUTRALIZADO: Sessões admin sem 2FA (AAL1) são bloqueadas na borda, na API e na UI administrativa.\n');
+  passedTests++;
+}
+
+// ------------------------------------------------------------------------------
+// ATAQUE 38 (F2-01): Open Redirect em /login?next=... e /auth/callback?next=...
+// ------------------------------------------------------------------------------
+console.log('[ATAQUE 38] Bloqueio de Open Redirect em /login e /auth/callback (sanitizeInternalRedirectPath)');
+{
+  const maliciousRedirects = [
+    'https://evil.com/phishing',
+    'http://evil.com',
+    '//evil.com/login',
+    '///evil.com',
+    '/\\evil.com',
+    '/\\\\evil.com',
+    'javascript:alert(1)',
+    'data:text/html,<script>alert(1)</script>',
+    '  https://evil.com  ',
+    '/dashboard\r\nLocation: https://evil.com',
+    '/\t/evil.com',
+    '/checkout?plan=annual',
+    ''
+  ];
+
+  for (const payload of maliciousRedirects) {
+    const safe = sanitizeInternalRedirectPath(payload, {
+      fallback: '/dashboard',
+      blockedPrefixes: ['/checkout']
+    });
+    assert.strictEqual(safe, '/dashboard', `Payload Open Redirect deveria cair em /dashboard: ${JSON.stringify(payload)}`);
+  }
+
+  // Rotas internas legítimas devem ser preservadas com query e hash
+  assert.strictEqual(
+    sanitizeInternalRedirectPath('/questoes?especialidade=Cardiologia#topo', { blockedPrefixes: ['/checkout'] }),
+    '/questoes?especialidade=Cardiologia#topo'
+  );
+  assert.strictEqual(
+    sanitizeInternalRedirectPath('/admin/usuarios', { blockedPrefixes: ['/checkout'] }),
+    '/admin/usuarios'
+  );
+
+  const loginPageSrc = fs.readFileSync(path.join(process.cwd(), 'src/app/login/page.tsx'), 'utf8');
+  const authCallbackSrc = fs.readFileSync(path.join(process.cwd(), 'src/app/auth/callback/route.ts'), 'utf8');
+  assert.ok(loginPageSrc.includes('sanitizeInternalRedirectPath'), '/login/page.tsx deve usar sanitizeInternalRedirectPath');
+  assert.ok(authCallbackSrc.includes('sanitizeInternalRedirectPath'), '/auth/callback/route.ts deve usar sanitizeInternalRedirectPath');
+
+  console.log('   ✓ ATAQUE NEUTRALIZADO: Todos os vetores de Open Redirect (https://, //, /\\, CRLF, javascript:) bloqueados em /login e /auth/callback.\n');
+  passedTests++;
+}
+
+// ------------------------------------------------------------------------------
+// ATAQUE 39 (F2-02 & F2-03): Fechamento de RPCs internas SECURITY DEFINER contra anon/PUBLIC
+// ------------------------------------------------------------------------------
+console.log('[ATAQUE 39] Auditoria da Migração de Revogação de RPCs Internas SECURITY DEFINER (F2-02 / F2-03)');
+{
+  const migDir = path.join(process.cwd(), 'supabase/migrations');
+  const migFiles = fs.readdirSync(migDir).filter((f) => f.includes('revoke_public_internal_rpcs_frente2'));
+  assert.strictEqual(migFiles.length, 1, 'Deve existir migração dedicada fechando RPCs internas da Frente 2');
+
+  const migSql = fs.readFileSync(path.join(migDir, migFiles[0]), 'utf8');
+  const requiredRevokedFunctions = [
+    'rate_limit_increment',
+    'rate_limit_cleanup',
+    'refresh_question_facets',
+    'get_questions_stats',
+    'get_faceted_question_counts',
+    'batch_update_taxonomy',
+    'admin_batch_update_taxonomy_v3',
+    'admin_stage2_cleanup_shard',
+    'sync_study_question_index'
+  ];
+
+  for (const fnName of requiredRevokedFunctions) {
+    assert.ok(migSql.includes(`'${fnName}'`), `Migração deve revogar acesso público da RPC ${fnName}`);
+  }
+  assert.ok(
+    migSql.includes('REVOKE ALL ON FUNCTION %s FROM PUBLIC, anon, authenticated'),
+    'Migração deve revogar EXECUTE de PUBLIC, anon e authenticated'
+  );
+  assert.ok(
+    migSql.includes('GRANT EXECUTE ON FUNCTION %s TO service_role'),
+    'Migração deve restringir EXECUTE a service_role'
+  );
+  assert.ok(
+    migSql.includes('REVOKE ALL ON TABLE public.rate_limit_counters FROM PUBLIC, anon, authenticated'),
+    'Migração deve revogar acesso direto à tabela rate_limit_counters'
+  );
+
+  console.log('   ✓ ATAQUE NEUTRALIZADO: Migração SQL de blindagem das 9 RPCs internas e tabela rate_limit_counters validada.\n');
   passedTests++;
 }
 

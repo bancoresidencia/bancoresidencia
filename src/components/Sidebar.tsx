@@ -91,7 +91,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         { id: 'admin_embaixadores' as ActiveTab, label: 'Embaixadores & Saques', icon: Gift, href: '/admin/embaixadores' },
         { id: 'curadoria' as ActiveTab, label: 'Curadoria de Gabaritos', icon: ShieldCheck, href: '/admin/curadoria' },
         { id: 'reportes' as ActiveTab, label: 'Questões Reportadas', icon: Flag, href: '/admin/reportes' },
-        { id: 'auditoria_medevo' as ActiveTab, label: 'Higienização MedEvo', icon: ShieldAlert, href: '/admin/medevo', badge: 410 }
+        { id: 'auditoria_medevo' as ActiveTab, label: 'Higienização MedEvo', icon: ShieldAlert, href: '/admin/medevo', badge: 410 },
+        { id: 'admin_integridade' as ActiveTab, label: 'Integridade da Liga', icon: ShieldAlert, href: '/admin/integridade' }
       ]
       : [])
   ];

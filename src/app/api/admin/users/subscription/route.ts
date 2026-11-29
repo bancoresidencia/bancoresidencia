@@ -115,6 +115,33 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Mantém auth.users.app_metadata.role sincronizado com public.profiles.role (elimina divergência pós-rebaixamento)
+    if (action === 'set_role' && role) {
+      const { data: authUserData, error: getAuthErr } = await supabase.auth.admin.getUserById(userId);
+      const existingAppMeta = (authUserData?.user?.app_metadata || {}) as Record<string, unknown>;
+      const { error: metaErr } = getAuthErr
+        ? { error: getAuthErr }
+        : await supabase.auth.admin.updateUserById(userId, {
+            app_metadata: {
+              ...existingAppMeta,
+              role
+            }
+          });
+
+      if (metaErr) {
+        // Reverte profiles.role para manter consistência entre banco e Auth
+        await supabase
+          .from('profiles')
+          .update({ role: currentProfile.role, updated_at: new Date().toISOString() })
+          .eq('id', userId);
+        console.error('[AdminSubscription] Falha ao sincronizar app_metadata.role no Auth:', metaErr);
+        return NextResponse.json(
+          { success: false, error: 'Falha ao sincronizar privilégios na camada de autenticação.' },
+          { status: 500 }
+        );
+      }
+    }
+
     await recordAuditEvent({
       userId: auth.user?.id,
       userEmail: auth.user?.email,

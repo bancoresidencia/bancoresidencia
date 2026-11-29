@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import { Trophy } from 'lucide-react';
@@ -8,6 +8,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { OfficialRanking } from '@/components/OfficialRanking';
 import { useAuth } from '@/context/AuthContext';
 import { useStudentData } from '@/context/StudentDataContext';
+import type { LeagueTierId } from '@/config/leagueConfig';
 import type { LeaderboardResponse, RankingModality, RankingTab } from '@/types/ranking';
 import { RANKING_PERCENTILE_EVENT, rankingPercentileStorageKey } from '@/utils/rankingPercentileCache';
 
@@ -17,6 +18,7 @@ const MAX_CACHED_SCOPES = 8;
 interface Selection {
   tab: RankingTab;
   modalidade: RankingModality | '';
+  tierFilter: LeagueTierId | '';
   offset: number;
   revision: number;
   refresh: boolean;
@@ -32,10 +34,18 @@ interface RankingState {
 function StudentRanking({ userId }: { userId: string }) {
   const { performanceFilters } = useStudentData();
   const [selection, setSelection] = useState<Selection>({
-    tab: 'official', modalidade: '', offset: 0, revision: 0, refresh: false,
+    tab: 'league',
+    modalidade: '',
+    tierFilter: '',
+    offset: 0,
+    revision: 0,
+    refresh: false,
   });
   const [state, setState] = useState<RankingState>(() => ({
-    scopes: new Map(), latest: null, completedRequest: null, error: false,
+    scopes: new Map(),
+    latest: null,
+    completedRequest: null,
+    error: false,
   }));
 
   const filters = new URLSearchParams({ limit: String(PAGE_SIZE), platformScores: 'false' });
@@ -46,6 +56,7 @@ function StudentRanking({ userId }: { userId: string }) {
   if (selection.modalidade) filters.set('modalidade', selection.modalidade);
   const filterKey = filters.toString();
   filters.set('tab', selection.tab);
+  if (selection.tab === 'league' && selection.tierFilter) filters.set('tier', selection.tierFilter);
   const scopeKey = filters.toString();
   filters.set('offset', String(selection.offset));
   if (selection.refresh) filters.set('refresh', 'true');
@@ -75,7 +86,9 @@ function StudentRanking({ userId }: { userId: string }) {
           if (data.currentUser) localStorage.setItem(key, String(data.currentUser.percentile));
           else localStorage.removeItem(key);
           window.dispatchEvent(new Event(RANKING_PERCENTILE_EVENT));
-        } catch { /* Ranking data is still available without local storage. */ }
+        } catch {
+          // Local storage indisponível
+        }
       } catch {
         if (controller.signal.aborted) return;
         setState((previous) => ({ ...previous, completedRequest: requestKey, error: true }));
@@ -100,12 +113,12 @@ function StudentRanking({ userId }: { userId: string }) {
       counts={counts}
       tab={selection.tab}
       modalidade={selection.modalidade}
-      banca={banca}
-      institutions={institutions}
+      tierFilter={selection.tierFilter}
       loading={loading}
-      error={!loading && state.error}
-      onTabChange={(tab) => changeSelection({ tab, offset: 0 })}
+      error={state.error}
+      onTabChange={(tab) => changeSelection({ tab, tierFilter: '', offset: 0 })}
       onModalityChange={(modalidade) => changeSelection({ modalidade, offset: 0 })}
+      onTierChange={(tierFilter) => changeSelection({ tierFilter, offset: 0 })}
       onPageChange={(offset) => changeSelection({ offset })}
       onRefresh={() => changeSelection({ refresh: true })}
     />
@@ -115,21 +128,33 @@ function StudentRanking({ userId }: { userId: string }) {
 export default function RankingPage() {
   const { user, isLoading } = useAuth();
 
-  return (
-    <PageContainer>
-      {user ? (
-        <StudentRanking key={user.id} userId={user.id} />
-      ) : (
-        <Card className="space-y-4">
-          <PageHeader title="Ranking Nacional de Candidatos" subtitle="Classificação psicométrica oficial por Teoria de Resposta ao Item (TRI 2PL)" icon={<Trophy className="size-5" strokeWidth={1.75} />} />
-          <p className="text-sm text-[var(--fg-muted)]" role="status">
-            {isLoading
-              ? 'Carregando ranking…'
-              : 'Faça login na plataforma para consultar sua posição consolidada e a classificação nacional.'}
+  if (isLoading) {
+    return (
+      <PageContainer>
+        <PageHeader
+          title="Liga Nacional & Ranking"
+          subtitle="Carregando classificação mensal..."
+          icon={<Trophy className="size-5" strokeWidth={1.75} />}
+        />
+      </PageContainer>
+    );
+  }
+
+  if (!user) {
+    return (
+      <PageContainer>
+        <Card className="p-5 text-center">
+          <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+            Faça login na plataforma para acessar a Liga Nacional e o Ranking.
           </p>
         </Card>
-      )}
+      </PageContainer>
+    );
+  }
+
+  return (
+    <PageContainer>
+      <StudentRanking userId={user.id} />
     </PageContainer>
   );
 }
-

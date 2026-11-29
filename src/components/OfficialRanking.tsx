@@ -1,8 +1,8 @@
-﻿'use client';
+'use client';
 
 import React, { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { ArrowLeft, ArrowRight, RefreshCw, Trophy, Target } from 'lucide-react';
+import { ArrowLeft, ArrowRight, RefreshCw, Trophy, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -13,6 +13,8 @@ import { CandidateIdentityCard } from '@/components/ranking/CandidateIdentityCar
 import { RankingPodiumOlympian } from '@/components/ranking/RankingPodiumOlympian';
 import { RankingCandidateList } from '@/components/ranking/RankingStandings';
 import { StudentEvolutionDrawer } from '@/components/ranking/StudentEvolutionDrawer';
+import { PublicStudentProfileDrawer } from '@/components/ranking/PublicStudentProfileDrawer';
+import { RANKED_LEAGUE_TIERS, type LeagueTierId } from '@/config/leagueConfig';
 import { RANKING_MODALITIES, RANKING_TABS } from '@/types/ranking';
 import type { LeaderboardResponse, RankingModality, RankingTab } from '@/types/ranking';
 
@@ -20,15 +22,15 @@ const integer = new Intl.NumberFormat('pt-BR');
 const dateTime = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 
 const tabLabels: Record<RankingTab, string> = {
-  official: 'Oficial (≥500)',
-  provisional: 'Provisório (100–499)',
+  league: 'Liga TRI (Mês)',
+  volume: 'Ranking de Volume',
   xp: 'Ranking de XP',
 };
 
 const scopeNotes: Record<RankingTab, string> = {
-  official: 'Classificação oficial de alto prestígio psicométrico (TRI 2PL) a partir de 500 questões válidas.',
-  provisional: 'Classificação preliminar baseada na TRI para candidatos de 100 a 499 questões válidas.',
-  xp: 'Classificação por constância e esforço acumulado em resolução de questões, flashcards e leitura de materiais.',
+  league: 'Classificação mensal dinâmica (TRI v4.1) a partir de 150 questões válidas no mês. Placar provisório até a virada do mês.',
+  volume: 'Classificação independente por volume total de questões resolvidas (sem teto diário e fora da premiação da liga).',
+  xp: 'Classificação por dedicação acumulada em questões, flashcards e leitura de materiais.',
 };
 
 interface OfficialRankingProps {
@@ -37,12 +39,12 @@ interface OfficialRankingProps {
   counts?: LeaderboardResponse;
   tab: RankingTab;
   modalidade: RankingModality | '';
-  banca: string;
-  institutions: string[];
+  tierFilter: LeagueTierId | '';
   loading: boolean;
   error: boolean;
   onTabChange: (tab: RankingTab) => void;
   onModalityChange: (modality: RankingModality | '') => void;
+  onTierChange: (tier: LeagueTierId | '') => void;
   onPageChange: (offset: number) => void;
   onRefresh: () => void;
 }
@@ -78,7 +80,10 @@ function RankingPagination({
     0,
     Math.min(data.offset - data.limit, Math.floor((data.scopeTotal - 1) / data.limit) * data.limit),
   );
-  const range = start === end ? `Posição ${integer.format(start)}` : `Posições ${integer.format(start)}–${integer.format(end)}`;
+  const range =
+    start === end
+      ? `Posição ${integer.format(start)}`
+      : `Posições ${integer.format(start)}–${integer.format(end)}`;
 
   return (
     <nav aria-label="Páginas do ranking" className="flex flex-wrap items-center justify-between gap-3 pt-2">
@@ -121,24 +126,25 @@ export function OfficialRanking({
   counts,
   tab,
   modalidade,
-  banca,
-  institutions,
+  tierFilter,
   loading,
   error,
   onTabChange,
   onModalityChange,
+  onTierChange,
   onPageChange,
   onRefresh,
 }: OfficialRankingProps) {
   const [focusedTab, setFocusedTab] = useState<RankingTab | null>(null);
   const [isEvolutionOpen, setIsEvolutionOpen] = useState(false);
+  const [selectedProfileHandle, setSelectedProfileHandle] = useState<string | null>(null);
   const refreshButton = useRef<HTMLButtonElement>(null);
 
   const totals = counts
     ? {
-        official: counts.officialCount,
-        provisional: counts.provisionalCount,
-        xp: counts.totalCandidates,
+        league: counts.eligibleCount,
+        volume: counts.volumeCount,
+        xp: counts.volumeCount,
       }
     : undefined;
 
@@ -146,30 +152,42 @@ export function OfficialRanking({
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      {/* Cabeçalho da Página */}
       <PageHeader
-        title="Ranking Nacional de Candidatos"
-        subtitle="Classificação psicométrica oficial por Teoria de Resposta ao Item (TRI 2PL)"
+        title="Liga Nacional & Ranking"
+        subtitle={
+          summary
+            ? `Placar provisório da Liga ${summary.leagueMonth} • fecha em ${summary.daysRemainingInMonth} ${
+                summary.daysRemainingInMonth === 1 ? 'dia' : 'dias'
+              }`
+            : 'Classificação mensal dinâmica por Teoria de Resposta ao Item (TRI)'
+        }
         icon={<Trophy className="size-5" strokeWidth={1.75} />}
         actions={
-          <Button
-            ref={refreshButton}
-            variant="outline"
-            size="sm"
-            className="min-h-9 gap-1.5 px-3 motion-reduce:transition-none"
-            aria-label="Atualizar ranking"
-            aria-disabled={loading}
-            onClick={() => {
-              if (!loading) onRefresh();
-            }}
-          >
-            <RefreshCw className={`size-3.5 ${loading ? 'motion-safe:animate-spin' : ''}`} aria-hidden="true" />
-            <span className="hidden sm:inline">Atualizar</span>
-          </Button>
+          <div className="flex items-center gap-2">
+            {summary && (
+              <span className="hidden items-center gap-1.5 rounded-lg border border-zinc-200/80 bg-zinc-50 px-2.5 py-1.5 text-xs font-medium tabular-nums text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 sm:inline-flex">
+                <Calendar className="size-3.5" aria-hidden="true" />
+                Liga {summary.leagueMonth}
+              </span>
+            )}
+            <Button
+              ref={refreshButton}
+              variant="outline"
+              size="sm"
+              className="min-h-9 gap-1.5 px-3 motion-reduce:transition-none"
+              aria-label="Atualizar ranking"
+              aria-disabled={loading}
+              onClick={() => {
+                if (!loading) onRefresh();
+              }}
+            >
+              <RefreshCw className={`size-3.5 ${loading ? 'motion-safe:animate-spin' : ''}`} aria-hidden="true" />
+              <span className="hidden sm:inline">Atualizar</span>
+            </Button>
+          </div>
         }
       />
 
-      {/* Hero Card do Estudante no Padrão Bento */}
       {summary ? (
         <CandidateIdentityCard
           summary={summary}
@@ -180,22 +198,23 @@ export function OfficialRanking({
           onOpenEvolution={() => setIsEvolutionOpen(true)}
         />
       ) : (
-        loading && <Skeleton variant="card" className="h-32 motion-reduce:animate-none" />
+        loading && <Skeleton variant="card" className="h-36 motion-reduce:animate-none" />
       )}
 
-      {/* Erro de conexão / atualização */}
       {error && (
-        <Card variant="flat" className="border-red-500/20 bg-red-50/50 p-4 text-sm text-red-900 motion-reduce:transition-none dark:border-red-500/30 dark:bg-red-950/20 dark:text-red-200" role="status">
+        <Card
+          variant="flat"
+          className="border-red-500/20 bg-red-50/50 p-4 text-sm text-red-900 dark:border-red-500/30 dark:bg-red-950/20 dark:text-red-200"
+          role="status"
+        >
           <p className="font-bold">Não foi possível atualizar o ranking neste momento.</p>
-          {data ? (
-            <p className="text-xs mt-0.5">Exibindo último resultado em {dateTime.format(new Date(data.generatedAt))}.</p>
-          ) : (
-            summary && <p className="text-xs mt-0.5">Última consulta geral em {dateTime.format(new Date(summary.generatedAt))}.</p>
+          {data && (
+            <p className="mt-0.5 text-xs">Exibindo último resultado em {dateTime.format(new Date(data.generatedAt))}.</p>
           )}
           <Button
             variant="outline"
             size="sm"
-            className="mt-2.5 min-h-9 motion-reduce:transition-none"
+            className="mt-2.5 min-h-9"
             onClick={() => {
               refreshButton.current?.focus();
               onRefresh();
@@ -206,7 +225,6 @@ export function OfficialRanking({
         </Card>
       )}
 
-      {/* Abas e Filtros de Modalidade */}
       <Tabs
         value={tab}
         onValueChange={(value) => {
@@ -214,7 +232,7 @@ export function OfficialRanking({
           if (next && next !== tab) onTabChange(next);
         }}
       >
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <TabsList
             aria-label="Classificação"
             className="grid min-w-0 grid-cols-3 rounded-xl bg-zinc-100 p-1 dark:bg-zinc-900 sm:inline-flex"
@@ -228,7 +246,7 @@ export function OfficialRanking({
                 key={option}
                 id={`ranking-tab-${option}`}
                 value={option}
-                className="min-h-9 min-w-0 flex-wrap gap-x-1.5 px-3 text-xs font-semibold tabular-nums motion-reduce:transition-none sm:text-xs"
+                className="min-h-9 min-w-0 flex-wrap gap-x-1.5 px-3 text-xs font-semibold tabular-nums"
                 aria-controls="ranking-results"
                 tabIndex={(focusedTab ?? tab) === option ? 0 : -1}
                 onFocus={() => setFocusedTab(option)}
@@ -243,86 +261,93 @@ export function OfficialRanking({
             ))}
           </TabsList>
 
-          <Select
-            value={modalidade}
-            onChange={(event) =>
-              onModalityChange(RANKING_MODALITIES.find((option) => option === event.target.value) ?? '')
-            }
-            aria-label="Filtrar por modalidade"
-            containerClassName="sm:max-w-64"
-            className="py-1.5 text-xs"
-          >
-            <option value="">Todas as modalidades</option>
-            {RANKING_MODALITIES.map((option) => (
-              <option value={option} key={option}>
-                {option}
-              </option>
-            ))}
-          </Select>
+          <div className="flex flex-wrap items-center gap-2">
+            {tab === 'league' && (
+              <Select
+                value={tierFilter}
+                onChange={(event) => onTierChange((event.target.value as LeagueTierId | '') || '')}
+                aria-label="Filtrar por liga"
+                className="min-w-[155px]"
+              >
+                <option value="">Todas as Ligas</option>
+                {[...RANKED_LEAGUE_TIERS].reverse().map((tier) => (
+                  <option key={tier.id} value={tier.id}>
+                    {tier.name} ({tier.rangeLabel})
+                  </option>
+                ))}
+              </Select>
+            )}
+
+            <Select
+              value={modalidade}
+              onChange={(event) =>
+                onModalityChange(RANKING_MODALITIES.find((option) => option === event.target.value) ?? '')
+              }
+              aria-label="Filtrar por modalidade"
+              className="min-w-[175px]"
+            >
+              <option value="">Todas as Modalidades</option>
+              {RANKING_MODALITIES.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </Select>
+          </div>
         </div>
 
-        <p className="sr-only" role="status">
-          {loading ? 'Carregando classificação…' : ''}
-        </p>
+        <p className="mt-2.5 text-xs text-zinc-500 dark:text-zinc-400">{scopeNotes[tab]}</p>
 
-        {/* Conteúdo da Aba */}
-        <TabsContent
-          value={tab}
-          id="ranking-results"
-          aria-labelledby={`ranking-tab-${tab}`}
-          aria-busy={loading}
-          tabIndex={0}
-          className="mt-4 space-y-4 rounded-lg focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] sm:mt-5 sm:space-y-5"
-        >
-          {/* Legenda do recorte */}
-          {(scopeNotes[tab] || banca || institutions.length > 0) && (
-            <div className="flex items-start gap-2.5 rounded-2xl border border-zinc-200/70 bg-zinc-50/70 p-3.5 text-xs text-zinc-600 dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:text-zinc-400">
-              <Target className="mt-0.5 size-4 shrink-0 text-[var(--primary-color)]" aria-hidden="true" />
-              <div className="min-w-0 flex-1 space-y-0.5">
-                <p className="font-medium text-zinc-800 dark:text-zinc-200">{scopeNotes[tab]}</p>
-                {(banca || institutions.length > 0) && (
-                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                    {banca ? `Banca foco: ${banca}` : ''}
-                    {banca && institutions.length > 0 ? ' • ' : ''}
-                    {institutions.length > 0 ? `Instituições: ${institutions.join(', ')}` : ''}
-                  </p>
-                )}
+        <TabsContent value={tab} id="ranking-results" className="mt-4 space-y-5">
+          {loading && !data ? (
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                <Skeleton variant="card" className="h-44" />
+                <Skeleton variant="card" className="h-44" />
+                <Skeleton variant="card" className="h-44" />
               </div>
+              <Skeleton variant="card" className="h-64" />
             </div>
-          )}
-
-          {data ? (
-            data.scopeTotal > 0 ? (
-              <>
-                {/* Destaque para os Líderes (Top 3) */}
-                <RankingPodiumOlympian leaders={data.leaders} />
-
-                {/* Demais Posições a partir do 4º Lugar */}
-                <RankingCandidateList key={data.offset} candidates={rows} />
-
-                {/* Paginação */}
-                <RankingPagination data={data} loading={loading} onPageChange={onPageChange} />
-              </>
-            ) : (
-              <Card className="flex items-center gap-3 rounded-2xl border border-zinc-200/80 bg-white p-6 text-sm text-zinc-700 shadow-xs dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300">
-                <Trophy className="size-5 shrink-0 text-zinc-400" aria-hidden="true" />
-                <span>Nenhum candidato encontrado com os critérios e recorte selecionados.</span>
-              </Card>
-            )
+          ) : data && data.scopeTotal > 0 ? (
+            <>
+              {data.offset === 0 && (
+                <RankingPodiumOlympian
+                  leaders={data.leaders}
+                  tab={tab}
+                  onSelectStudent={setSelectedProfileHandle}
+                />
+              )}
+              <RankingCandidateList
+                candidates={data.offset === 0 ? rows : data.candidates}
+                tab={tab}
+                onSelectStudent={setSelectedProfileHandle}
+              />
+              <RankingPagination data={data} loading={loading} onPageChange={onPageChange} />
+            </>
           ) : (
-            loading && <Skeleton variant="card" className="h-48 motion-reduce:animate-none" />
+            <Card className="rounded-2xl border border-zinc-200/80 p-6 text-center dark:border-zinc-800">
+              <p className="font-semibold text-zinc-800 dark:text-zinc-200">
+                Nenhum candidato encontrado neste recorte.
+              </p>
+              <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                Ajuste os filtros de liga ou modalidade para visualizar a classificação geral.
+              </p>
+            </Card>
           )}
         </TabsContent>
       </Tabs>
 
-      {/* Gaveta Lateral de Evolução do Estudante */}
       <StudentEvolutionDrawer
         isOpen={isEvolutionOpen}
         onClose={() => setIsEvolutionOpen(false)}
-        student={data?.currentUser ?? summary?.currentUser ?? null}
-        history={data?.history}
+        history={summary?.history ?? []}
+        studentName={summary?.currentUser?.displayName || 'Você'}
+      />
+
+      <PublicStudentProfileDrawer
+        publicHandle={selectedProfileHandle}
+        onClose={() => setSelectedProfileHandle(null)}
       />
     </div>
   );
 }
-

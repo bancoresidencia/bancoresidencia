@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { AuthScreen } from '@/components/AuthScreen';
 import { useAuth } from '@/context/AuthContext';
 import { HippocampusStartupStatus } from '@/components/HippocampusStartupStatus';
+import { sanitizeInternalRedirectPath } from '@/utils/security';
 
 const checkingAccess = <HippocampusStartupStatus message="Verificando acesso..." />;
 
@@ -14,7 +15,10 @@ function LoginContent() {
   const { user, isAuthenticated, isLoading } = useAuth();
 
   const rawNext = searchParams.get('next');
-  const nextRoute = (rawNext && !rawNext.startsWith('/checkout')) ? rawNext : '/dashboard';
+  const nextRoute = sanitizeInternalRedirectPath(rawNext, {
+    fallback: '/dashboard',
+    blockedPrefixes: ['/checkout'],
+  });
 
   useEffect(() => {
     if (!isLoading && isAuthenticated && user) {

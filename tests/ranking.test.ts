@@ -3,106 +3,99 @@ import test from 'node:test';
 import { buildLeaderboardResponse, createLeaderboardSnapshot, getRankingModality } from '../src/utils/leaderboard';
 import type { RankingAnswer, RankingFilterOptions, RankingProfile, RankingQuestion } from '../src/utils/leaderboard';
 
-const catalog = Array.from({ length: 530 }, (_, index): RankingQuestion => ({
+const REF_MS = Date.UTC(2026, 10, 28, 15, 0, 0);
+const DAY_MS = 86_400_000;
+
+const catalog = Array.from({ length: 240 }, (_, index): RankingQuestion => ({
   id: `q-${index}`,
-  difficulty: 'Médio',
+  difficulty: index % 3 === 0 ? 'Fácil' : index % 3 === 1 ? 'Médio' : 'Difícil',
   is_anulada: false,
   correct_answer: 'A',
-  modalidade: index < 500 ? 'Acesso Direto' : 'Revalida',
+  modalidade: index < 200 ? 'Acesso Direto' : 'Revalida',
+  subfoco: `sub-${index % 60}`,
 }));
 
 function responses(user: string, first: number, count: number, correct: number, banca = 'ENARE'): RankingAnswer[] {
-  return catalog.slice(first, first + count).map((question, index) => ({
-    user_id: user,
-    question_id: question.id,
-    is_correct: index < correct,
-    banca,
-    answered_at: '2026-01-01T00:00:00Z',
-  }));
+  return catalog.slice(first, first + count).map((question, index) => {
+    const dayOffset = index % 15; // <= 16 questões/dia (abaixo do teto de 50/dia)
+    const ts = new Date(REF_MS - dayOffset * DAY_MS - index * 60_000).toISOString();
+    return {
+      user_id: user,
+      question_id: question.id,
+      is_correct: index < correct,
+      first_is_correct: index < correct,
+      first_answered_at: ts,
+      answered_at: ts,
+      banca,
+      subfoco: question.subfoco,
+    };
+  });
 }
 
 function view(snapshot: ReturnType<typeof createLeaderboardSnapshot>, filters: Partial<RankingFilterOptions> = {}) {
   return buildLeaderboardResponse(snapshot, { limit: 50, offset: 0, ...filters }, (id) => `anon-${id}`);
 }
 
-test('counts unique eligible answers and enforces the three cutoffs', () => {
+test('enforces 150 monthly valid answers cutoff and excludes annulled/no-difficulty items', () => {
   const questions = [
     ...catalog,
     { ...catalog[0], id: 'annulled', is_anulada: true },
     { ...catalog[0], id: 'annulled-key', correct_answer: ' ANULADA ' },
     { ...catalog[0], id: 'no-difficulty', difficulty: null },
   ];
-  const answers = [29, 30, 149, 150, 499, 500].flatMap((n) => responses(`user-${n}`, 0, n, n));
-  const oldAnswer = answers.find((answer) => answer.user_id === 'user-29')!;
-  const repeat = responses('user-30', 0, 1, 0, 'Retentativa')[0];
-  const snapshot = createLeaderboardSnapshot([
-    { ...repeat, answered_at: '2026-01-02T00:00:00Z' },
-    ...answers,
-    ...['annulled', 'annulled-key', 'no-difficulty', 'unknown'].map((id) => ({ ...oldAnswer, question_id: id })),
-    ...['user-149', 'user-499'].map((user) => ({ ...oldAnswer, user_id: user, question_id: 'no-difficulty' })),
-  ], questions, []);
-
-  assert.equal(view(snapshot, { currentUserId: 'user-29' }).currentUser, null);
-  for (const [n, status] of [[29, 'unranked'], [30, 'calibrando'], [149, 'calibrando'], [150, 'provisional'], [499, 'provisional'], [500, 'official']] as const) {
-    assert.deepEqual(view(snapshot, { currentUserId: `user-${n}` }).currentUserProgress, { totalAnswered: n, rankingStatus: status });
-  }
-  const repeatOwner = view(snapshot, { currentUserId: 'user-30' }).currentUser;
-  assert.equal(repeatOwner?.totalCorrect, 29);
-  assert.equal(repeatOwner?.bancaFoco, 'ENARE');
-  assert.equal(view(snapshot, { currentUserId: 'absent' }).currentUserProgress.totalAnswered, 0);
-  assert.deepEqual(view(snapshot, { tab: 'official' }).leaders.map((candidate) => candidate.totalAnswered), [500]);
-});
-
-test('applies tab and institution filters before paging and keeps the global self rank', () => {
-  const identifiers = Array.from({ length: 51 }, (_, i) => `official-${String(i).padStart(2, '0')}`);
-  const answered = identifiers.flatMap((id) => responses(id, 0, 500, 450));
-  const profiles: RankingProfile[] = [
-    { id: 'self', name: 'Aluna De Teste', college: 'USP', specialty_target: null },
-    { id: 'other', name: 'Outro De Teste', college: 'UNICAMP', specialty_target: null },
+  const answers = [
+    ...responses('user-149', 0, 149, 120),
+    ...responses('user-160', 0, 160, 130),
   ];
-  const snapshot = createLeaderboardSnapshot([
-    ...answered.reverse(),
-    ...responses('self', 0, 150, 80),
-    ...responses('other', 0, 150, 75, 'USP'),
-  ], catalog, profiles);
+  const snapshot = createLeaderboardSnapshot(answers, questions, [], [], REF_MS);
 
-  const first = view(snapshot, { currentUserId: 'self' });
-  assert.equal(first.candidates.length, 50);
-  assert.equal(first.currentUser?.rank, 52);
-  assert.equal(first.currentUser?.name, 'Aluna De Teste');
-  assert.equal(first.currentScopeRank, 52);
-  assert.deepEqual(first.leaders.map((candidate) => candidate.userId), identifiers.slice(0, 3).map((id) => `anon-${id}`));
+  const r149 = view(snapshot, { currentUserId: 'user-149' });
+  assert.equal(r149.currentUser, null);
+  assert.equal(r149.currentUserProgress.leagueTier, 'unranked');
+  assert.equal(r149.currentUserProgress.missingForLeague, 1);
 
-  const provisional = view(snapshot, { tab: 'provisional', currentUserId: 'self', limit: 1, offset: 1 });
-  assert.equal(provisional.scopeTotal, 2);
-  assert.equal(provisional.globalTotalCandidates, 53);
-  assert.equal(provisional.currentScopeRank, 1);
-  assert.equal(provisional.currentUser?.rank, first.currentUser?.rank);
-  assert.equal(provisional.candidates[0].rank, 2);
-  assert.equal(provisional.candidates[0].name, 'Outro T.');
-  assert.equal(provisional.leaders.length, 2);
-
-  const filtered = view(snapshot, { institutions: ['usp', 'unicamp'], banca: 'USP', currentUserId: 'self' });
-  assert.equal(filtered.totalCandidates, 1);
-  assert.equal(filtered.currentScopeRank, null);
-  assert.equal(filtered.candidates[0].rank, 1);
-  assert.equal(filtered.currentUser?.rank, 52);
+  const r160 = view(snapshot, { currentUserId: 'user-160' });
+  assert.ok(r160.currentUser !== null);
+  assert.equal(r160.currentUser.monthValidAnswers, 160);
+  assert.equal(r160.currentUser.percentile, 100.0);
+  assert.equal(r160.currentUser.leagueTier, 'ametista');
 });
 
-test('scores a modality with its own answers and retains the global percentile', () => {
-  const snapshot = createLeaderboardSnapshot([
-    ...responses('self', 0, 150, 100),
-    ...responses('self', 500, 30, 10),
-    ...responses('other', 500, 30, 15),
-  ], catalog, []);
-  const general = view(snapshot, { currentUserId: 'self' });
-  const revalida = view(snapshot, { modalidade: 'Revalida', currentUserId: 'self' });
+test('supports username vs full name, opt-out privacy, and three tabs (league, volume, xp)', () => {
+  const profiles: RankingProfile[] = [
+    { id: 'nick-user', name: 'Rafael Silva', username: 'dr_rafael', college: 'USP', specialty_target: 'Cardiologia', ranking_opt_out: false },
+    { id: 'full-user', name: 'Mariana Costa', username: null, college: 'UNICAMP', specialty_target: 'Pediatria', ranking_opt_out: false },
+    { id: 'hidden-user', name: 'Carlos Privado', username: 'privado', college: 'UNIFESP', specialty_target: 'Cirurgia', ranking_opt_out: true },
+  ];
+
+  const snapshot = createLeaderboardSnapshot(
+    [
+      ...responses('nick-user', 0, 180, 150, 'ENARE'),
+      ...responses('full-user', 0, 160, 110, 'USP'),
+      ...responses('hidden-user', 0, 190, 180, 'ENARE'),
+    ],
+    catalog,
+    profiles,
+    [],
+    REF_MS,
+  );
+
+  const leagueView = view(snapshot, { tab: 'league', currentUserId: 'nick-user' });
+  assert.equal(leagueView.eligibleCount, 2);
+  assert.equal(leagueView.candidates[0].displayName, '@dr_rafael');
+  assert.equal(leagueView.candidates[1].displayName, 'Mariana Costa');
+
+  const hiddenView = view(snapshot, { tab: 'league', currentUserId: 'hidden-user' });
+  assert.equal(hiddenView.currentUser, null);
+  assert.equal(hiddenView.currentUserProgress.rankingOptOut, true);
+  assert.ok(hiddenView.currentUserProgress.privateLeagueScore > 0);
+
+  const volumeView = view(snapshot, { tab: 'volume', currentUserId: 'nick-user' });
+  assert.equal(volumeView.scopeTotal, 2);
+
+  const xpView = view(snapshot, { tab: 'xp', currentUserId: 'nick-user' });
+  assert.equal(xpView.scopeTotal, 2);
+
   assert.equal(getRankingModality('Residência Médica'), 'Residência');
   assert.equal(getRankingModality('R+ Clínica Médica'), 'Residência');
-  assert.equal(revalida.provisionalCount, 0);
-  assert.equal(revalida.currentScopeRank, 2);
-  assert.equal(revalida.candidates.find((candidate) => candidate.isCurrentUser)?.totalAnswered, 30);
-  assert.equal(revalida.currentUser?.rank, general.currentUser?.rank);
-  assert.equal(revalida.currentUser?.percentile, general.currentUser?.percentile);
-  assert.equal(view(snapshot, { modalidade: 'Título de Especialista' }).scopeTotal, 0);
 });

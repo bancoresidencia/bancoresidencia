@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
 import { NextResponse, type NextRequest } from 'next/server';
+import { sanitizeInternalRedirectPath } from '@/utils/security';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,28 +49,11 @@ export async function GET(request: NextRequest) {
   const canonicalOrigin = getCanonicalOrigin(request);
 
   // Sanitização estrita contra Open Redirect: garante mesma origem exata após normalização WHATWG URL
-  let safeRedirectUrl = new URL('/dashboard', canonicalOrigin);
-  if (
-    rawNext &&
-    rawNext.startsWith('/') &&
-    !rawNext.startsWith('//') &&
-    !rawNext.includes('\\') &&
-    !/[\u0000-\u001F]/.test(rawNext)
-  ) {
-    try {
-      const candidate = new URL(rawNext, canonicalOrigin);
-      if (candidate.origin === canonicalOrigin) {
-        // Redireciona sempre ao dashboard se vier de checkout
-        if (candidate.pathname.startsWith('/checkout')) {
-          safeRedirectUrl = new URL('/dashboard', canonicalOrigin);
-        } else {
-          safeRedirectUrl = candidate;
-        }
-      }
-    } catch {
-      safeRedirectUrl = new URL('/dashboard', canonicalOrigin);
-    }
-  }
+  const safePath = sanitizeInternalRedirectPath(rawNext, {
+    fallback: '/dashboard',
+    blockedPrefixes: ['/checkout']
+  });
+  const safeRedirectUrl = new URL(safePath, canonicalOrigin);
 
   if (code) {
     try {

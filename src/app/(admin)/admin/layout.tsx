@@ -7,6 +7,7 @@ import { StudentDataProvider } from '@/context/StudentDataContext';
 import { TabAvailabilityProvider } from '@/context/TabAvailabilityContext';
 import { StudyTimerProvider } from '@/context/StudyTimerContext';
 import { AppShell } from '@/components/layout/AppShell';
+import { AdminMfaGate } from '@/components/admin/AdminMfaGate';
 import { ShieldAlert } from 'lucide-react';
 import { HippocampusLoading } from '@/components/HippocampusLoading';
 
@@ -41,13 +42,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   return (
-    <StudentDataProvider>
-      <TabAvailabilityProvider>
-        <StudyTimerProvider>
-          <AppShell>{children}</AppShell>
-        </StudyTimerProvider>
-      </TabAvailabilityProvider>
-    </StudentDataProvider>
+    <AdminMfaGate>
+      <StudentDataProvider>
+        <TabAvailabilityProvider>
+          <StudyTimerProvider>
+            <AppShell>{children}</AppShell>
+          </StudyTimerProvider>
+        </TabAvailabilityProvider>
+      </StudentDataProvider>
+    </AdminMfaGate>
   );
 }
 

@@ -32,6 +32,7 @@ import {
   Award
 } from 'lucide-react';
 import { StudentAmbassadorSettings } from '@/components/StudentAmbassadorSettings';
+import { LeagueProfilePrivacyPanel } from '@/components/profile/LeagueProfilePrivacyPanel';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { getAmbassadorStats } from '@/config/ambassadorConfig';
 import { getAccountTargetExam, saveAccountTargetExam } from '@/utils/userTargetExam';
@@ -223,7 +224,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
 
     const validation = validatePasswordRequirements(newPassword);
     if (!validation.isValid) {
-      setStatusMsg({ type: 'error', text: validation.errorMessage || 'A nova senha deve conter no mínimo 6 caracteres, uma letra maiúscula, um número e um símbolo.' });
+      setStatusMsg({ type: 'error', text: validation.errorMessage || 'A nova senha deve conter no mínimo 10 caracteres, letras maiúsculas e minúsculas, um número e um símbolo.' });
       return;
     }
 
@@ -508,7 +509,9 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
 
       {/* ================= ABA 1: DADOS PESSOAIS & FOTO ================= */}
       {activeTab === 'profile' && (
-        <form onSubmit={handleSaveProfile} className="space-y-6">
+        <div className="space-y-6">
+          <LeagueProfilePrivacyPanel fallbackFullName={name || user?.name || ''} />
+          <form onSubmit={handleSaveProfile} className="space-y-6">
           {/* Card de Gerenciamento de Foto */}
           <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200/90 dark:border-zinc-800/80 p-6 rounded-2xl shadow-xs space-y-4">
             <h2 className="text-xs font-extrabold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
@@ -748,6 +751,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
             </div>
           </div>
         </form>
+        </div>
       )}
 
       {/* ================= ABA 2: SEGURANÇA & SENHA ================= */}
@@ -818,11 +822,11 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                     }`}
                 >
                   {newPassword && !val.isValid ? (
-                    <span>A senha deve conter letras maiúsculas e minúsculas, um número e um símbolo.</span>
+                    <span>{val.errorMessage || 'A senha deve conter no mínimo 10 caracteres, letras maiúsculas e minúsculas, um número e um símbolo.'}</span>
                   ) : newPassword && val.isValid ? (
                     <span className="text-emerald-600 dark:text-emerald-400 font-medium">✓ Senha atende a todos os requisitos</span>
                   ) : (
-                    <span>A senha deve conter letras maiúsculas e minúsculas, um número e um símbolo.</span>
+                    <span>Mínimo de 10 caracteres, com letras maiúsculas e minúsculas, um número e um símbolo.</span>
                   )}
                 </p>
               );

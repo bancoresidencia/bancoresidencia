@@ -180,6 +180,8 @@ export function isStrictAdminRole(role: unknown): boolean {
   return STRICT_ADMIN_ROLES.has(role.toLowerCase().trim());
 }
 
+export const MIN_PASSWORD_LENGTH = 10;
+
 export interface PasswordValidationResult {
   isValid: boolean;
   hasMinLength: boolean;
@@ -192,11 +194,11 @@ export interface PasswordValidationResult {
 
 /**
  * Validação de políticas de senha da plataforma
- * Regras: Mínimo 6 caracteres, letras maiúsculas e minúsculas, um número e um símbolo.
+ * Regras: Mínimo 10 caracteres, letras maiúsculas e minúsculas, um número e um símbolo.
  */
 export function validatePasswordRequirements(password: string): PasswordValidationResult {
   const pwd = password || '';
-  const hasMinLength = pwd.length >= 6;
+  const hasMinLength = pwd.length >= MIN_PASSWORD_LENGTH;
   const hasUppercase = /[A-Z]/.test(pwd);
   const hasLowercase = /[a-z]/.test(pwd);
   const hasNumber = /[0-9]/.test(pwd);
@@ -204,7 +206,7 @@ export function validatePasswordRequirements(password: string): PasswordValidati
 
   let errorMessage: string | undefined;
   if (!hasMinLength) {
-    errorMessage = 'A senha deve conter no mínimo 6 caracteres.';
+    errorMessage = `A senha deve conter no mínimo ${MIN_PASSWORD_LENGTH} caracteres.`;
   } else if (!hasUppercase || !hasLowercase) {
     errorMessage = 'A senha deve conter letras maiúsculas e minúsculas.';
   } else if (!hasNumber) {
@@ -222,4 +224,48 @@ export function validatePasswordRequirements(password: string): PasswordValidati
     hasSymbol,
     errorMessage
   };
+}
+
+/**
+ * Sanitiza rotas internas de redirecionamento (?next=...) contra ataques de Open Redirect.
+ * Garante que o destino permaneça estritamente na mesma origem após normalização WHATWG URL,
+ * rejeitando URLs absolutas (https://), protocol-relative (//), barras invertidas (\) e caracteres de controle.
+ */
+export function sanitizeInternalRedirectPath(
+  rawNext: string | null | undefined,
+  options?: {
+    fallback?: string;
+    blockedPrefixes?: readonly string[];
+  }
+): string {
+  const fallback = options?.fallback ?? '/dashboard';
+  if (!rawNext || typeof rawNext !== 'string') return fallback;
+
+  const trimmed = rawNext.trim();
+  if (
+    !trimmed ||
+    !trimmed.startsWith('/') ||
+    trimmed.startsWith('//') ||
+    trimmed.includes('\\') ||
+    /[\u0000-\u001F\u007F]/.test(trimmed)
+  ) {
+    return fallback;
+  }
+
+  try {
+    const sentinelOrigin = 'https://hippocampus.internal';
+    const candidate = new URL(trimmed, sentinelOrigin);
+    if (candidate.origin !== sentinelOrigin) {
+      return fallback;
+    }
+
+    const blockedPrefixes = options?.blockedPrefixes ?? [];
+    if (blockedPrefixes.some((prefix) => candidate.pathname.startsWith(prefix))) {
+      return fallback;
+    }
+
+    return `${candidate.pathname}${candidate.search}${candidate.hash}`;
+  } catch {
+    return fallback;
+  }
 }

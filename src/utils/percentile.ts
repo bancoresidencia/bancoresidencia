@@ -51,22 +51,40 @@ export interface PercentileTier {
 }
 
 /**
- * Cores e Tiers de Percentil:
- * - 0 a 30: #B86835 (Bronze Metálico Nobre)
- * - 30 a 50: #D97706 (Cobre Ambarado)
- * - 50 a 70: #94A3B8 (Prata Metálica)
- * - 70 a 85: #EAB308 (Ouro Radiante)
- * - 85 a 90: #10B981 (Esmeralda Cirúrgica)
- * - 90 a 98: #06B6D4 (Diamante Cristalino)
- * - 98 a 99: #EF4444 (Elite Rubro)
+ * Cores e Ligas Oficiais de Percentil (escala 0,0 a 100,0 com 1 casa decimal):
+ * - 0 a 24,9: Ferro
+ * - 25 a 39,9: Bronze
+ * - 40 a 59,9: Prata
+ * - 60 a 69,9: Ouro
+ * - 70 a 79,9: Esmeralda
+ * - 80 a 89,9: Diamante
+ * - 90 a 98,9: Rubi
+ * - 99 a 100,0: Ametista
  */
 export const PERCENTILE_TIERS: PercentileTier[] = [
   {
     min: 0,
-    max: 30,
+    max: 25,
+    color: '#64748B',
+    name: 'Ferro',
+    rangeLabel: '0 - 24',
+    bgRgba: 'rgba(100, 116, 139, 0.14)',
+    borderRgba: 'rgba(100, 116, 139, 0.45)',
+    textContrast: '#3F3F46',
+    textLight: '#3F3F46',
+    textDark: '#D4D4D8',
+    glowRgba: 'rgba(100, 116, 139, 0.25)',
+    cardBgDark: 'linear-gradient(135deg, rgba(100, 116, 139, 0.18) 0%, rgba(18, 18, 21, 0.96) 75%)',
+    cardBgLight: 'linear-gradient(135deg, rgba(100, 116, 139, 0.10) 0%, #ffffff 80%)',
+    cardBorderDark: 'rgba(100, 116, 139, 0.40)',
+    cardBorderLight: 'rgba(100, 116, 139, 0.30)'
+  },
+  {
+    min: 25,
+    max: 40,
     color: '#B86835',
     name: 'Bronze',
-    rangeLabel: '0 - 30',
+    rangeLabel: '25 - 39',
     bgRgba: 'rgba(184, 104, 53, 0.16)',
     borderRgba: 'rgba(184, 104, 53, 0.50)',
     textContrast: '#8C3F16',
@@ -79,28 +97,11 @@ export const PERCENTILE_TIERS: PercentileTier[] = [
     cardBorderLight: 'rgba(184, 104, 53, 0.35)'
   },
   {
-    min: 30,
-    max: 50,
-    color: '#D97706',
-    name: 'Cobre',
-    rangeLabel: '30 - 50',
-    bgRgba: 'rgba(217, 119, 6, 0.16)',
-    borderRgba: 'rgba(217, 119, 6, 0.50)',
-    textContrast: '#9A3412',
-    textLight: '#9A3412',
-    textDark: '#FDBA74',
-    glowRgba: 'rgba(217, 119, 6, 0.35)',
-    cardBgDark: 'linear-gradient(135deg, rgba(217, 119, 6, 0.22) 0%, rgba(18, 18, 21, 0.95) 75%)',
-    cardBgLight: 'linear-gradient(135deg, rgba(217, 119, 6, 0.14) 0%, #ffffff 80%)',
-    cardBorderDark: 'rgba(217, 119, 6, 0.45)',
-    cardBorderLight: 'rgba(217, 119, 6, 0.35)'
-  },
-  {
-    min: 50,
-    max: 70,
+    min: 40,
+    max: 60,
     color: '#94A3B8',
     name: 'Prata',
-    rangeLabel: '50 - 70',
+    rangeLabel: '40 - 59',
     bgRgba: 'rgba(148, 163, 184, 0.18)',
     borderRgba: 'rgba(148, 163, 184, 0.60)',
     textContrast: '#334155',
@@ -113,11 +114,11 @@ export const PERCENTILE_TIERS: PercentileTier[] = [
     cardBorderLight: 'rgba(148, 163, 184, 0.35)'
   },
   {
-    min: 70,
-    max: 85,
+    min: 60,
+    max: 70,
     color: '#EAB308',
     name: 'Ouro',
-    rangeLabel: '70 - 85',
+    rangeLabel: '60 - 69',
     bgRgba: 'rgba(234, 179, 8, 0.18)',
     borderRgba: 'rgba(234, 179, 8, 0.60)',
     textContrast: '#854D0E',
@@ -130,11 +131,11 @@ export const PERCENTILE_TIERS: PercentileTier[] = [
     cardBorderLight: 'rgba(234, 179, 8, 0.40)'
   },
   {
-    min: 85,
-    max: 90,
+    min: 70,
+    max: 80,
     color: '#10B981',
     name: 'Esmeralda',
-    rangeLabel: '85 - 90',
+    rangeLabel: '70 - 79',
     bgRgba: 'rgba(16, 185, 129, 0.16)',
     borderRgba: 'rgba(16, 185, 129, 0.60)',
     textContrast: '#065F46',
@@ -147,11 +148,11 @@ export const PERCENTILE_TIERS: PercentileTier[] = [
     cardBorderLight: 'rgba(16, 185, 129, 0.35)'
   },
   {
-    min: 90,
-    max: 98,
+    min: 80,
+    max: 90,
     color: '#06B6D4',
     name: 'Diamante',
-    rangeLabel: '90 - 97',
+    rangeLabel: '80 - 89',
     bgRgba: 'rgba(6, 182, 212, 0.18)',
     borderRgba: 'rgba(6, 182, 212, 0.65)',
     textContrast: '#0E7490',
@@ -164,53 +165,71 @@ export const PERCENTILE_TIERS: PercentileTier[] = [
     cardBorderLight: 'rgba(6, 182, 212, 0.40)'
   },
   {
-    min: 98,
-    max: 100,
-    color: '#EF4444',
-    name: 'Elite',
-    rangeLabel: '98 - 99',
-    bgRgba: 'rgba(239, 68, 68, 0.18)',
-    borderRgba: 'rgba(239, 68, 68, 0.75)',
-    textContrast: '#991B1B',
-    textLight: '#991B1B',
-    textDark: '#FCA5A5',
-    glowRgba: 'rgba(239, 68, 68, 0.55)',
-    cardBgDark: 'linear-gradient(135deg, rgba(239, 68, 68, 0.24) 0%, rgba(18, 18, 21, 0.95) 75%)',
-    cardBgLight: 'linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, #ffffff 80%)',
-    cardBorderDark: 'rgba(239, 68, 68, 0.60)',
-    cardBorderLight: 'rgba(239, 68, 68, 0.45)'
+    min: 90,
+    max: 99,
+    color: '#E11D48',
+    name: 'Rubi',
+    rangeLabel: '90 - 98',
+    bgRgba: 'rgba(225, 29, 72, 0.18)',
+    borderRgba: 'rgba(225, 29, 72, 0.70)',
+    textContrast: '#9F1239',
+    textLight: '#9F1239',
+    textDark: '#FDA4AF',
+    glowRgba: 'rgba(225, 29, 72, 0.45)',
+    cardBgDark: 'linear-gradient(135deg, rgba(225, 29, 72, 0.24) 0%, rgba(18, 18, 21, 0.95) 75%)',
+    cardBgLight: 'linear-gradient(135deg, rgba(225, 29, 72, 0.15) 0%, #ffffff 80%)',
+    cardBorderDark: 'rgba(225, 29, 72, 0.55)',
+    cardBorderLight: 'rgba(225, 29, 72, 0.42)'
+  },
+  {
+    min: 99,
+    max: 100.1,
+    color: '#7C3AED',
+    name: 'Ametista',
+    rangeLabel: '99 - 100',
+    bgRgba: 'rgba(124, 58, 237, 0.20)',
+    borderRgba: 'rgba(124, 58, 237, 0.75)',
+    textContrast: '#5B21B6',
+    textLight: '#5B21B6',
+    textDark: '#C4B5FD',
+    glowRgba: 'rgba(124, 58, 237, 0.55)',
+    cardBgDark: 'linear-gradient(135deg, rgba(124, 58, 237, 0.26) 0%, rgba(18, 18, 21, 0.95) 75%)',
+    cardBgLight: 'linear-gradient(135deg, rgba(124, 58, 237, 0.16) 0%, #ffffff 80%)',
+    cardBorderDark: 'rgba(124, 58, 237, 0.60)',
+    cardBorderLight: 'rgba(124, 58, 237, 0.45)'
   }
 ];
 
 export function getPercentileColor(percentile: number | null | undefined): PercentileTier {
-  if (percentile === null || percentile === undefined) {
+  if (percentile === null || percentile === undefined || !Number.isFinite(percentile)) {
     return {
       min: 0,
       max: 0,
-      color: '#64748b',
-      name: 'Calibrando',
-      rangeLabel: 'N/A',
-      bgRgba: 'rgba(100, 116, 139, 0.14)',
-      borderRgba: 'rgba(100, 116, 139, 0.40)',
-      textContrast: '#64748b',
-      textLight: '#475569',
-      textDark: '#94a3b8',
-      glowRgba: 'rgba(100, 116, 139, 0.20)',
-      cardBgDark: 'linear-gradient(135deg, rgba(100, 116, 139, 0.14) 0%, rgba(18, 18, 21, 0.98) 75%)',
-      cardBgLight: 'linear-gradient(135deg, rgba(100, 116, 139, 0.08) 0%, #ffffff 80%)',
-      cardBorderDark: 'rgba(100, 116, 139, 0.35)',
-      cardBorderLight: 'rgba(100, 116, 139, 0.25)'
+      color: '#71717A',
+      name: 'Não classificado',
+      rangeLabel: '< 150 no mês',
+      bgRgba: 'rgba(113, 113, 122, 0.14)',
+      borderRgba: 'rgba(113, 113, 122, 0.40)',
+      textContrast: '#52525B',
+      textLight: '#52525B',
+      textDark: '#A1A1AA',
+      glowRgba: 'rgba(113, 113, 122, 0.20)',
+      cardBgDark: 'linear-gradient(135deg, rgba(113, 113, 122, 0.14) 0%, rgba(18, 18, 21, 0.98) 75%)',
+      cardBgLight: 'linear-gradient(135deg, rgba(113, 113, 122, 0.08) 0%, #ffffff 80%)',
+      cardBorderDark: 'rgba(113, 113, 122, 0.35)',
+      cardBorderLight: 'rgba(113, 113, 122, 0.25)'
     };
   }
 
-  const p = Math.max(0, Math.min(99, Math.round(percentile)));
-  if (p < 30) return PERCENTILE_TIERS[0];
-  if (p < 50) return PERCENTILE_TIERS[1];
-  if (p < 70) return PERCENTILE_TIERS[2];
-  if (p < 85) return PERCENTILE_TIERS[3];
-  if (p < 90) return PERCENTILE_TIERS[4];
-  if (p < 98) return PERCENTILE_TIERS[5];
-  return PERCENTILE_TIERS[6];
+  const p = Math.max(0, Math.min(100, Math.round(percentile * 10) / 10));
+  if (p < 25) return PERCENTILE_TIERS[0];
+  if (p < 40) return PERCENTILE_TIERS[1];
+  if (p < 60) return PERCENTILE_TIERS[2];
+  if (p < 70) return PERCENTILE_TIERS[3];
+  if (p < 80) return PERCENTILE_TIERS[4];
+  if (p < 90) return PERCENTILE_TIERS[5];
+  if (p < 99) return PERCENTILE_TIERS[6];
+  return PERCENTILE_TIERS[7];
 }
 
 /**

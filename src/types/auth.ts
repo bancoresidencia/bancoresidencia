@@ -8,6 +8,7 @@ export interface UserPreferences {
 export interface UserAccount {
   id: string;
   name: string;
+  username?: string;
   email: string;
   password?: string;
   avatarUrl?: string;
@@ -17,6 +18,8 @@ export interface UserAccount {
   dailyGoal: number;
   phone?: string;
   state?: string;
+  rankingOptOut?: boolean;
+  publicProfileEnabled?: boolean;
   role?: 'admin' | 'curator' | 'curador' | 'superadmin' | 'student';
   subscriptionPlan?: 'free' | 'pro' | 'premium';
   subscriptionStatus?: 'active' | 'trialing' | 'canceled' | 'past_due' | 'inactive' | 'refunded';
@@ -39,6 +42,7 @@ export interface AuthState {
 
 export interface UpdateProfileData {
   name?: string;
+  username?: string | null;
   email?: string;
   avatarUrl?: string;
   specialtyTarget?: string;
@@ -47,6 +51,8 @@ export interface UpdateProfileData {
   dailyGoal?: number;
   phone?: string;
   state?: string;
+  rankingOptOut?: boolean;
+  publicProfileEnabled?: boolean;
   targetExamName?: string;
   targetExamDate?: string;
   preferences?: UserPreferences;

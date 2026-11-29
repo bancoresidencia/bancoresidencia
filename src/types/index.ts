@@ -143,6 +143,7 @@ export type ActiveTab =
   | 'curadoria'
   | 'reportes'
   | 'auditoria_medevo'
+  | 'admin_integridade'
   | 'admin_usuarios'
   | 'admin_pagamentos'
   | 'admin_embaixadores'

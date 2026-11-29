@@ -19,6 +19,10 @@ import {
   isPrivilegedRole,
   extractTrustedClientIp
 } from '@/utils/security';
+import {
+  isM2mAllowedForAdminRoute,
+  isAdminMfaSatisfied
+} from '@/utils/adminSecurityPolicy';
 
 // ---------------------------------------------------------------------------
 // Content Security Policy com nonce (gerado por requisição)
@@ -220,40 +224,50 @@ export async function proxy(request: NextRequest) {
     if (authHeader) {
       const token = authHeader.replace(/^Bearer\s+/i, '').trim();
       if (adminToken && timingSafeEqualStrings(token, adminToken)) {
-        return supabaseResponse;
+        if (isM2mAllowedForAdminRoute(pathname)) {
+          return supabaseResponse;
+        }
+        return NextResponse.json(
+          { success: false, error: 'Acesso negado: esta rota administrativa não aceita autenticação M2M.' },
+          { status: 403 }
+        );
       }
-      // Se um Bearer JWT explícito (3 segmentos) foi fornecido sem cookies, delega validação criptográfica ao verifyAdminSession na rota
+      // Se um Bearer JWT explícito (3 segmentos) foi fornecido sem cookies, delega validação criptográfica + profiles.role + AAL2 ao verifyAdminSession na rota
       if (!user && token.length > 20 && token.split('.').length === 3) {
         return supabaseResponse;
       }
     }
 
-    if (!user) {
+    if (!user || !supabase) {
       return NextResponse.json(
         { success: false, error: 'Acesso não autorizado: faça login como administrador.' },
         { status: 401 }
       );
     }
 
-    // Checar role admin ou curador APENAS em app_metadata ou na tabela profiles (nunca em user_metadata)
-    const appRole = user.app_metadata?.role;
-    let isPrivileged = isPrivilegedRole(appRole);
+    // Fonte única da verdade: consultar sempre public.profiles (revogação imediata; nunca confiar em user_metadata nem em app_metadata cacheado no JWT)
+    const { data: profile, error: profileErr } = await supabase
+      .from('profiles')
+      .select('role')
+      .eq('id', user.id)
+      .maybeSingle();
 
-    if (!isPrivileged && supabase) {
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('role')
-        .eq('id', user.id)
-        .maybeSingle();
-
-      if (profile && isPrivilegedRole(profile.role)) {
-        isPrivileged = true;
-      }
-    }
-
-    if (!isPrivileged) {
+    if (profileErr || !profile || !isPrivilegedRole(profile.role)) {
       return NextResponse.json(
         { success: false, error: 'Acesso negado: privilégios de administrador ou curador necessários.' },
+        { status: 403 }
+      );
+    }
+
+    // Exigência obrigatória de 2FA/MFA (AAL2) para sessões humanas em /api/admin/*
+    const { data: aalData } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (!isAdminMfaSatisfied(aalData?.currentLevel)) {
+      return NextResponse.json(
+        {
+          success: false,
+          code: 'MFA_REQUIRED',
+          error: 'Verificação em duas etapas (2FA) obrigatória para acessar a API administrativa.'
+        },
         { status: 403 }
       );
     }

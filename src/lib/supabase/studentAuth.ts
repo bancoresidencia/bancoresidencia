@@ -2,6 +2,7 @@ import { User } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
 import { timingSafeEqualStrings } from '@/utils/serverCrypto';
+import { canUseStudentM2mToken } from '@/utils/adminSecurityPolicy';
 
 export interface StudentAuthResult {
   authorized: boolean;
@@ -26,9 +27,9 @@ export async function verifyStudentSession(req?: Request): Promise<StudentAuthRe
       if (authHeader && authHeader.startsWith('Bearer ')) {
         const token = authHeader.substring(7).trim();
 
-        // 1.0 M2M / Integração interna autorizada via ADMIN_M2M_TOKEN
+        // 1.0 M2M / Integração de testes restrita exclusivamente a ambientes fora de produção
         const adminToken = process.env.ADMIN_M2M_TOKEN;
-        if (adminToken && timingSafeEqualStrings(token, adminToken)) {
+        if (canUseStudentM2mToken() && adminToken && timingSafeEqualStrings(token, adminToken)) {
           const testUserId = req.headers.get('x-test-user-id') || 'usr-api-test-123';
           return {
             authorized: true,

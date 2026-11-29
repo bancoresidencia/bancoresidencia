@@ -123,13 +123,13 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
   const getPasswordStrength = (pass: string) => {
     if (!pass) return { score: 0, label: '', color: 'bg-zinc-200 dark:bg-zinc-700' };
     let score = 0;
-    if (pass.length >= 6) score++;
-    if (pass.length >= 8) score++;
-    if (/[A-Z]/.test(pass)) score++;
+    if (pass.length >= 10) score++;
+    if (pass.length >= 14) score++;
+    if (/[A-Z]/.test(pass) && /[a-z]/.test(pass)) score++;
     if (/[0-9]/.test(pass)) score++;
     if (/[^A-Za-z0-9]/.test(pass)) score++;
 
-    if (score <= 2) return { score: 1, label: 'Fraca', color: 'bg-rose-500' };
+    if (score <= 2 || pass.length < 10) return { score: 1, label: 'Fraca', color: 'bg-rose-500' };
     if (score <= 4) return { score: 2, label: 'Boa', color: 'bg-amber-500' };
     return { score: 3, label: 'Forte', color: 'bg-emerald-500' };
   };
@@ -178,7 +178,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
     }
     const validation = validatePasswordRequirements(password);
     if (!validation.isValid) {
-      setErrorMsg(validation.errorMessage || 'A senha deve conter no mínimo 6 caracteres, uma letra maiúscula, um número e um símbolo.');
+      setErrorMsg(validation.errorMessage || 'A senha deve conter no mínimo 10 caracteres, letras maiúsculas e minúsculas, um número e um símbolo.');
       return;
     }
     if (password !== confirmPassword) {
@@ -633,7 +633,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     {password && passwordValidation.isValid ? (
                       <span>✓ Senha forte e segura</span>
                     ) : (
-                      <span>Mínimo 6 caracteres, contendo maiúscula, número e símbolo especial.</span>
+                      <span>Mínimo 10 caracteres, contendo maiúscula, minúscula, número e símbolo especial.</span>
                     )}
                   </p>
                 </div>
