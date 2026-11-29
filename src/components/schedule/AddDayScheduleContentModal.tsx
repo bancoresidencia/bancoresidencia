@@ -7,6 +7,7 @@ import {
   getEnrichedFociForInstitution,
   EnrichedFocusWithIncidence
 } from '@/services/examIncidenceService';
+import { extractUniqueSpecialties, getLocalDateString } from '@/utils/scheduleHelpers';
 import { DayContentFocoList } from './DayContentFocoList';
 import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
 import { BackArrowButton } from '@/components/ui/BackArrowButton';
@@ -33,6 +34,9 @@ export const AddDayScheduleContentModal: React.FC<AddDayScheduleContentModalProp
   onClose,
   onConfirmAdd
 }) => {
+  const [selectedDate, setSelectedDate] = useState<string>(
+    dateStr || getLocalDateString()
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSpecialty, setSelectedSpecialty] = useState('all');
   const [selectedFoco, setSelectedFoco] = useState<EnrichedFocusWithIncidence | null>(null);
@@ -54,11 +58,7 @@ export const AddDayScheduleContentModal: React.FC<AddDayScheduleContentModalProp
   );
 
   // 2. Especialidades únicas
-  const specialties = useMemo(() => {
-    const set = new Set<string>();
-    enrichedFoci.forEach((f) => set.add(f.especialidade));
-    return Array.from(set);
-  }, [enrichedFoci]);
+  const specialties = useMemo(() => extractUniqueSpecialties(enrichedFoci), [enrichedFoci]);
 
   // 3. Filtragem de focos por busca e especialidade
   const filteredFoci = useMemo(() => {
@@ -80,7 +80,7 @@ export const AddDayScheduleContentModal: React.FC<AddDayScheduleContentModalProp
   // Formatação amigável da data (ex: "Quarta-feira, 18 de Novembro de 2026")
   const formattedDate = (() => {
     try {
-      const parts = dateStr.split('-');
+      const parts = selectedDate.split('-');
       const y = parseInt(parts[0], 10);
       const m = parseInt(parts[1], 10) - 1;
       const d = parseInt(parts[2], 10);
@@ -92,19 +92,19 @@ export const AddDayScheduleContentModal: React.FC<AddDayScheduleContentModalProp
         year: 'numeric'
       });
     } catch {
-      return dateStr;
+      return selectedDate;
     }
   })();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedFoco || !dateStr || isSubmitting) return;
+    if (!selectedFoco || !selectedDate || isSubmitting) return;
 
     setIsSubmitting(true);
     try {
       await onConfirmAdd({
         focoNode: selectedFoco,
-        date: dateStr,
+        date: selectedDate,
         itemType,
         notes: notes.trim() || undefined,
         autoScheduleRevisions,
@@ -119,7 +119,7 @@ export const AddDayScheduleContentModal: React.FC<AddDayScheduleContentModalProp
   };
 
   return (
-    <div 
+    <div
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150"
       onClick={onClose}
     >
@@ -156,6 +156,24 @@ export const AddDayScheduleContentModal: React.FC<AddDayScheduleContentModalProp
 
         {/* 2. Formulário / Conteúdo Rolável */}
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+          {/* Seletor de Data */}
+          <div className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800">
+            <label
+              htmlFor="schedule-subject-date"
+              className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+            >
+              Data do agendamento:
+            </label>
+            <input
+              id="schedule-subject-date"
+              type="date"
+              required
+              value={selectedDate}
+              onChange={(e) => setSelectedDate(e.target.value)}
+              className="px-2.5 py-1.5 text-xs font-semibold tabular-nums rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#121215] text-zinc-900 dark:text-zinc-100 focus:outline-hidden focus:ring-1 focus:ring-[var(--primary-color)]"
+            />
+          </div>
+
           <DayContentFocoList
             filteredFoci={filteredFoci}
             selectedFoco={selectedFoco}
@@ -185,11 +203,10 @@ export const AddDayScheduleContentModal: React.FC<AddDayScheduleContentModalProp
                       key={t.id}
                       type="button"
                       onClick={() => setItemType(t.id as ScheduleItemType)}
-                      className={`py-2 px-2.5 rounded-xl border font-semibold text-center transition-all cursor-pointer ${
-                        itemType === t.id
+                      className={`py-2 px-2.5 rounded-xl border font-semibold text-center transition-all cursor-pointer ${itemType === t.id
                           ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--primary-color)] shadow-2xs'
                           : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800'
-                      }`}
+                        }`}
                     >
                       {t.label}
                     </button>
@@ -230,11 +247,10 @@ export const AddDayScheduleContentModal: React.FC<AddDayScheduleContentModalProp
                                 : [...prev, p.val].sort((a, b) => a - b)
                             );
                           }}
-                          className={`px-2 py-0.5 rounded text-[10px] font-semibold border transition-all cursor-pointer ${
-                            active
+                          className={`px-2 py-0.5 rounded text-[10px] font-semibold border transition-all cursor-pointer ${active
                               ? 'bg-[var(--primary-color)] text-[var(--primary-contrast)] border-[var(--primary-color)]'
                               : 'bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-700'
-                          }`}
+                            }`}
                         >
                           {p.label}
                         </button>
@@ -273,11 +289,10 @@ export const AddDayScheduleContentModal: React.FC<AddDayScheduleContentModalProp
             <button
               type="submit"
               disabled={!selectedFoco || isSubmitting}
-              className={`px-5 py-2 text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-xs transition-all ${
-                !selectedFoco || isSubmitting
+              className={`px-5 py-2 text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-xs transition-all ${!selectedFoco || isSubmitting
                   ? 'bg-zinc-300 dark:bg-zinc-800 text-zinc-400 cursor-not-allowed'
                   : 'bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-contrast)] active:scale-98 cursor-pointer'
-              }`}
+                }`}
             >
               <Plus className="w-3.5 h-3.5" />
               {isSubmitting ? 'Agendando...' : 'Adicionar ao Calendário'}

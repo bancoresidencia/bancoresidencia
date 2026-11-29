@@ -10,8 +10,7 @@ import {
   Check,
   X,
   Plus,
-  Loader2,
-  ListPlus
+  Loader2
 } from 'lucide-react';
 import { Folder } from '@/types';
 import { useTheme } from '@/context/ThemeContext';
@@ -24,14 +23,14 @@ export interface FolderBranchSelectorPopoverProps {
   onSelectFolder: (folderId: string | null) => void;
   onCreateFolder?: (name: string, parentId: string | null) => Promise<void> | void;
   defaultListTitle: string;
-  onConfirmCreateList: (title: string, folderId: string | null) => Promise<void>;
+  onConfirmFolderAndStart: (title: string, folderId: string | null) => Promise<void> | void;
   isSaving?: boolean;
   disabled?: boolean;
 }
 
 /**
- * Seletor de ramificação completa de pastas para criação de lista a partir dos filtros atuais.
- * Não permite editar filtros nem quantidade de questões (definidos exclusivamente na aba de filtros).
+ * Seletor de ramificação completa de pastas exibido ao acionar "Criar e Iniciar".
+ * Ao confirmar a pasta, cria a lista com os filtros atuais e inicia a resolução.
  */
 export const FolderBranchSelectorPopover: React.FC<FolderBranchSelectorPopoverProps> = ({
   isOpen,
@@ -41,7 +40,7 @@ export const FolderBranchSelectorPopover: React.FC<FolderBranchSelectorPopoverPr
   onSelectFolder,
   onCreateFolder,
   defaultListTitle,
-  onConfirmCreateList,
+  onConfirmFolderAndStart,
   isSaving = false,
   disabled = false
 }) => {
@@ -126,7 +125,7 @@ export const FolderBranchSelectorPopover: React.FC<FolderBranchSelectorPopoverPr
   const handleSubmitList = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!listTitle.trim() || isSaving || disabled) return;
-    await onConfirmCreateList(listTitle.trim(), selectedFolderId);
+    await onConfirmFolderAndStart(listTitle.trim(), selectedFolderId);
   };
 
   const renderFolderNode = (folder: Folder, depth: number): React.ReactNode => {
@@ -400,9 +399,9 @@ export const FolderBranchSelectorPopover: React.FC<FolderBranchSelectorPopoverPr
               {isSaving ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
               ) : (
-                <ListPlus className="w-3.5 h-3.5" />
+                <FolderIcon className="w-3.5 h-3.5" />
               )}
-              <span>{isSaving ? 'Criando...' : 'Confirmar e Criar Lista'}</span>
+              <span>{isSaving ? 'Iniciando...' : 'Selecionar pasta'}</span>
             </button>
           </div>
         </form>

@@ -12,6 +12,7 @@ import { CalendarItemCard } from './CalendarItemCard';
 import { CalendarTopToolbar } from './CalendarTopToolbar';
 import { CalendarListView } from './CalendarListView';
 import { getDayOfWeek } from '@/utils/scheduleDistributionEngine';
+import { getLocalDateString } from '@/utils/scheduleHelpers';
 
 export type CalendarViewMode = 'month' | 'week' | 'list';
 
@@ -24,8 +25,8 @@ interface StudyScheduleCalendarProps {
   onDeleteItem: (itemId: string) => void;
   onNavigateToResumo: (especialidade: string, foco: string) => void;
   onNavigateToQuestoes: (especialidade: string, foco: string) => void;
-  onOpenChecklist?: () => void;
   onOpenAutoGenerator?: () => void;
+  onOpenScheduleSubject?: () => void;
   onQuickAddAtDate?: (dateStr: string) => void;
 }
 
@@ -46,8 +47,8 @@ export const StudyScheduleCalendar: React.FC<StudyScheduleCalendarProps> = ({
   onDeleteItem,
   onNavigateToResumo,
   onNavigateToQuestoes,
-  onOpenChecklist,
   onOpenAutoGenerator,
+  onOpenScheduleSubject,
   onQuickAddAtDate
 }) => {
   const [viewMode, setViewMode] = useState<CalendarViewMode>('month');
@@ -56,7 +57,7 @@ export const StudyScheduleCalendar: React.FC<StudyScheduleCalendarProps> = ({
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
 
-  const todayStr = useMemo(() => new Date().toISOString().split('T')[0], []);
+  const todayStr = useMemo(() => getLocalDateString(), []);
   const allowedDaysSet = useMemo(
     () => new Set(schedule?.weeklyStudyDays || [1, 2, 3, 4, 5]),
     [schedule]
@@ -175,7 +176,7 @@ export const StudyScheduleCalendar: React.FC<StudyScheduleCalendarProps> = ({
     for (let i = 0; i < 7; i++) {
       const d = new Date(cur);
       d.setDate(d.getDate() + i);
-      const dateStr = d.toISOString().split('T')[0];
+      const dateStr = getLocalDateString(d);
       result.push({
         dateStr,
         dayNumber: d.getDate(),
@@ -196,7 +197,7 @@ export const StudyScheduleCalendar: React.FC<StudyScheduleCalendarProps> = ({
     for (let i = 0; i < 21; i++) {
       const d = new Date(base);
       d.setDate(d.getDate() + i);
-      const dateStr = d.toISOString().split('T')[0];
+      const dateStr = getLocalDateString(d);
       const dayItems = itemsByDate[dateStr] || [];
       if (dayItems.length > 0 || allowedDaysSet.has(getDayOfWeek(dateStr))) {
         result.push({
@@ -223,8 +224,8 @@ export const StudyScheduleCalendar: React.FC<StudyScheduleCalendarProps> = ({
         onPrev={handlePrev}
         onNext={handleNext}
         onToday={handleToday}
-        onOpenChecklist={onOpenChecklist}
         onOpenAutoGenerator={onOpenAutoGenerator}
+        onOpenScheduleSubject={onOpenScheduleSubject}
       />
 
       {/* 2. Visualização Selecionada */}
@@ -303,6 +304,7 @@ export const StudyScheduleCalendar: React.FC<StudyScheduleCalendarProps> = ({
                         onDeleteItem={onDeleteItem}
                         onNavigateToResumo={onNavigateToResumo}
                         onNavigateToQuestoes={onNavigateToQuestoes}
+                        onQuickReschedule={onMoveItem}
                       />
                     ))
                   )}
@@ -316,6 +318,7 @@ export const StudyScheduleCalendar: React.FC<StudyScheduleCalendarProps> = ({
         {viewMode === 'list' && (
           <CalendarListView
             days={listDays}
+            onMoveItem={onMoveItem}
             onToggleComplete={onToggleComplete}
             onDeleteItem={onDeleteItem}
             onNavigateToResumo={onNavigateToResumo}

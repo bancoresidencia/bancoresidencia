@@ -8,7 +8,7 @@ import {
   CalendarDays,
   ListOrdered,
   SlidersHorizontal,
-  Layers
+  CalendarPlus
 } from 'lucide-react';
 import { CalendarViewMode } from './StudyScheduleCalendar';
 
@@ -20,8 +20,8 @@ interface CalendarTopToolbarProps {
   onPrev: () => void;
   onNext: () => void;
   onToday: () => void;
-  onOpenChecklist?: () => void;
   onOpenAutoGenerator?: () => void;
+  onOpenScheduleSubject?: () => void;
 }
 
 export const CalendarTopToolbar: React.FC<CalendarTopToolbarProps> = ({
@@ -32,18 +32,18 @@ export const CalendarTopToolbar: React.FC<CalendarTopToolbarProps> = ({
   onPrev,
   onNext,
   onToday,
-  onOpenChecklist,
-  onOpenAutoGenerator
+  onOpenAutoGenerator,
+  onOpenScheduleSubject
 }) => {
   return (
-    <div className="p-4 sm:p-5 border-b border-[var(--card-border,#e4e4e7)] dark:border-zinc-800 flex flex-wrap items-center justify-between gap-4">
+    <div className="p-4 sm:p-5 border-b border-[var(--card-border,#e4e4e7)] dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
       {/* Navegação Mês/Ano */}
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800/80 p-1 rounded-xl">
           <button
             type="button"
             onClick={onPrev}
-            className="p-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 rounded-lg hover:bg-white dark:hover:bg-zinc-700 transition-colors"
+            className="p-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 rounded-lg hover:bg-white dark:hover:bg-zinc-700 transition-colors cursor-pointer"
             title="Anterior"
             aria-label="Anterior"
           >
@@ -52,14 +52,14 @@ export const CalendarTopToolbar: React.FC<CalendarTopToolbarProps> = ({
           <button
             type="button"
             onClick={onToday}
-            className="px-2.5 py-1 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 rounded-lg hover:bg-white dark:hover:bg-zinc-700 transition-colors"
+            className="px-2.5 py-1 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 rounded-lg hover:bg-white dark:hover:bg-zinc-700 transition-colors cursor-pointer"
           >
             Hoje
           </button>
           <button
             type="button"
             onClick={onNext}
-            className="p-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 rounded-lg hover:bg-white dark:hover:bg-zinc-700 transition-colors"
+            className="p-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 rounded-lg hover:bg-white dark:hover:bg-zinc-700 transition-colors cursor-pointer"
             title="Próximo"
             aria-label="Próximo"
           >
@@ -68,18 +68,19 @@ export const CalendarTopToolbar: React.FC<CalendarTopToolbarProps> = ({
         </div>
 
         <h2 className="text-base sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-          {monthName} <span className="font-sans tabular-nums text-zinc-400 font-medium">{year}</span>
+          {monthName}{' '}
+          <span className="font-sans tabular-nums text-zinc-400 font-medium">{year}</span>
         </h2>
       </div>
 
       {/* Modos de Visão & Ações Rápidas */}
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {/* Seletor de Visão (Mês, Semana, Lista) */}
         <div className="flex items-center bg-zinc-100 dark:bg-[#18181b] p-1 rounded-xl text-xs font-medium">
           <button
             type="button"
             onClick={() => onViewModeChange('month')}
-            className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'month'
+            className={`px-2.5 sm:px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'month'
                 ? 'bg-white dark:bg-[#121215] text-[var(--primary-color)] font-bold shadow-2xs'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
               }`}
@@ -90,7 +91,7 @@ export const CalendarTopToolbar: React.FC<CalendarTopToolbarProps> = ({
           <button
             type="button"
             onClick={() => onViewModeChange('week')}
-            className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'week'
+            className={`px-2.5 sm:px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'week'
                 ? 'bg-white dark:bg-[#121215] text-[var(--primary-color)] font-bold shadow-2xs'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
               }`}
@@ -101,7 +102,7 @@ export const CalendarTopToolbar: React.FC<CalendarTopToolbarProps> = ({
           <button
             type="button"
             onClick={() => onViewModeChange('list')}
-            className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'list'
+            className={`px-2.5 sm:px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'list'
                 ? 'bg-white dark:bg-[#121215] text-[var(--primary-color)] font-bold shadow-2xs'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
               }`}
@@ -111,27 +112,27 @@ export const CalendarTopToolbar: React.FC<CalendarTopToolbarProps> = ({
           </button>
         </div>
 
-        {/* Botão de Abrir Checklist Lateral */}
-        {onOpenChecklist && (
-          <button
-            type="button"
-            onClick={onOpenChecklist}
-            className="px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#18181b] transition-colors flex items-center gap-1.5 cursor-pointer"
-          >
-            <Layers className="w-3.5 h-3.5 text-zinc-400" strokeWidth={1.75} />
-            <span>Checklist</span>
-          </button>
-        )}
-
         {/* Botão de Gerar Cronograma Automático */}
         {onOpenAutoGenerator && (
           <button
             type="button"
             onClick={onOpenAutoGenerator}
-            className="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-contrast)] transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
+            className="px-3 py-1.5 text-xs font-bold rounded-xl bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-contrast)] transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span className="hidden md:inline">Montar Automático</span>
+            <span>Montar Automático</span>
+          </button>
+        )}
+
+        {/* Botão de Agendar Assunto (à direita de Montar Automático) */}
+        {onOpenScheduleSubject && (
+          <button
+            type="button"
+            onClick={onOpenScheduleSubject}
+            className="px-3 py-1.5 text-xs font-semibold rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] text-zinc-800 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-[#18181b] transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
+          >
+            <CalendarPlus className="w-3.5 h-3.5 text-[var(--primary-color)]" strokeWidth={1.75} />
+            <span>Agendar Assunto</span>
           </button>
         )}
       </div>

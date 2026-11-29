@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, memo } from 'react';
 import { Plus } from 'lucide-react';
 import { UserScheduleItem } from '@/types/studySchedule';
 import { CalendarItemCard } from './CalendarItemCard';
@@ -20,7 +20,7 @@ interface CalendarDayCellProps {
   onQuickAddAtDate?: (dateStr: string) => void;
 }
 
-export const CalendarDayCell: React.FC<CalendarDayCellProps> = ({
+const CalendarDayCellComponent: React.FC<CalendarDayCellProps> = ({
   dateStr,
   dayNumber,
   isCurrentMonth,
@@ -115,9 +115,12 @@ export const CalendarDayCell: React.FC<CalendarDayCellProps> = ({
             onDeleteItem={onDeleteItem}
             onNavigateToResumo={onNavigateToResumo}
             onNavigateToQuestoes={onNavigateToQuestoes}
+            onQuickReschedule={onMoveItem}
           />
         ))}
       </div>
     </div>
   );
 };
+
+export const CalendarDayCell = memo(CalendarDayCellComponent);

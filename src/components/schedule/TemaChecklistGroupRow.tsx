@@ -50,11 +50,10 @@ const TemaChecklistGroupRowComponent: React.FC<TemaChecklistGroupRowProps> = ({
             onToggleExpand();
           }
         }}
-        className={`group w-full flex items-center justify-between px-3 py-2 text-left transition-colors cursor-pointer select-none rounded-lg ${
-          isExpanded
+        className={`group w-full flex items-center justify-between px-3 py-2 text-left transition-colors cursor-pointer select-none rounded-lg ${isExpanded
             ? 'bg-zinc-100/70 dark:bg-zinc-800/60'
             : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/30'
-        }`}
+          }`}
       >
         <div className="flex items-center gap-2 min-w-0 pr-2">
           {/* Chevron */}
@@ -68,11 +67,10 @@ const TemaChecklistGroupRowComponent: React.FC<TemaChecklistGroupRowProps> = ({
 
           {/* Nome do Tema */}
           <span
-            className={`text-xs font-semibold truncate ${
-              isCompleted
+            className={`text-xs font-semibold truncate ${isCompleted
                 ? 'text-zinc-700 dark:text-zinc-300'
                 : 'text-zinc-900 dark:text-zinc-100'
-            }`}
+              }`}
           >
             {temaGroup.tema}
           </span>
@@ -109,7 +107,7 @@ const TemaChecklistGroupRowComponent: React.FC<TemaChecklistGroupRowProps> = ({
 
       {/* 2. Lista de Focos Pertencentes ao Tema */}
       {isExpanded && (
-        <div className="mt-1 mb-2 ml-3.5 sm:ml-5 pl-2 sm:pl-3 border-l-2 border-zinc-200/80 dark:border-zinc-800/80 divide-y divide-zinc-100 dark:divide-zinc-800/40">
+        <div className="mt-1 mb-2 ml-1.5 sm:ml-3 pl-2 sm:pl-2.5 border-l-2 border-zinc-200/80 dark:border-zinc-800/80 divide-y divide-zinc-100 dark:divide-zinc-800/40">
           {temaGroup.foci.map((node) => (
             <FocusChecklistItemRow
               key={node.focusKey}

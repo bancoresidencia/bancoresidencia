@@ -16,6 +16,7 @@ interface ListDayData {
 
 interface CalendarListViewProps {
   days: ListDayData[];
+  onMoveItem?: (itemId: string, newDate: string) => void;
   onToggleComplete: (itemId: string, completed: boolean) => void;
   onDeleteItem: (itemId: string) => void;
   onNavigateToResumo: (especialidade: string, foco: string) => void;
@@ -25,6 +26,7 @@ interface CalendarListViewProps {
 
 export const CalendarListView: React.FC<CalendarListViewProps> = ({
   days,
+  onMoveItem,
   onToggleComplete,
   onDeleteItem,
   onNavigateToResumo,
@@ -77,6 +79,7 @@ export const CalendarListView: React.FC<CalendarListViewProps> = ({
                   onDeleteItem={onDeleteItem}
                   onNavigateToResumo={onNavigateToResumo}
                   onNavigateToQuestoes={onNavigateToQuestoes}
+                  onQuickReschedule={onMoveItem}
                 />
               ))
             )}

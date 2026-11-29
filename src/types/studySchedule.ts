@@ -233,3 +233,35 @@ export interface SpecialtyChecklistGroup {
   progressPercent: number;
 }
 
+/**
+ * Checklists personalizados do aluno e preferência de origem (Oficial vs Personalizado)
+ */
+export type ChecklistMode = 'official' | 'custom';
+
+export interface CustomChecklistItem {
+  id: string;
+  kind: 'catalog' | 'custom';
+  especialidade: string;
+  tema: string;
+  foco: string;
+  focusKey?: string;
+  isCompleted: boolean;
+  createdAt: string;
+}
+
+export interface UserCustomChecklist {
+  id: string;
+  userId: string;
+  title: string;
+  description?: string | null;
+  items: CustomChecklistItem[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface UserChecklistPreference {
+  checklistMode: ChecklistMode;
+  activeCustomChecklistId: string | null;
+}
+
+

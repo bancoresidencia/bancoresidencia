@@ -7,6 +7,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import { ScheduleItemType } from '@/types/studySchedule';
+import { getLocalDateString } from '@/utils/scheduleHelpers';
 import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
 import { BackArrowButton } from '@/components/ui/BackArrowButton';
 
@@ -34,11 +35,11 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
   focoNode,
   onConfirmSchedule
 }) => {
-  const getTodayStr = () => new Date().toISOString().split('T')[0];
+  const getTodayStr = () => getLocalDateString();
   const getTomorrowStr = () => {
     const d = new Date();
     d.setDate(d.getDate() + 1);
-    return d.toISOString().split('T')[0];
+    return getLocalDateString(d);
   };
 
   const [selectedDate, setSelectedDate] = useState<string>(getTodayStr());

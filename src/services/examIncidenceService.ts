@@ -6,6 +6,9 @@ import {
   TargetInstitutionOption
 } from '@/types/studySchedule';
 import { buildFocusKey } from '@/utils/studyScheduleStorage';
+import { SPECIALTY_COLORS, getSpecialtyColor } from '@/utils/specialtyColors';
+
+export { SPECIALTY_COLORS, getSpecialtyColor };
 
 export interface FocusTaxonomyNode {
   focusKey: string;
@@ -19,23 +22,6 @@ export interface FocusTaxonomyNode {
 export interface EnrichedFocusWithIncidence extends FocusTaxonomyNode {
   incidence: ExamIncidenceInfo;
   score: number;
-}
-
-// Especialidades e paleta canônica
-export const SPECIALTY_COLORS: Record<string, string> = {
-  'Clínica Médica': '#3b82f6',
-  'Cirurgia': '#10b981',
-  'Cirurgia Geral': '#10b981',
-  'Pediatria': '#f59e0b',
-  'Ginecologia': '#ec4899',
-  'Obstetrícia': '#8b5cf6',
-  'Ginecologia e Obstetrícia': '#8b5cf6',
-  'Medicina Preventiva e Social': '#06b6d4',
-  'Medicina Preventiva': '#06b6d4'
-};
-
-export function getSpecialtyColor(especialidade: string): string {
-  return SPECIALTY_COLORS[especialidade] || '#8b5cf6';
 }
 
 // Top instituições mais prestadas no Brasil (destaque rápido)
@@ -178,14 +164,23 @@ const HIGH_YIELD_THEMES = [
 ];
 
 /**
+ * Caches em memória por instituição para evitar recálculo repetido dos 786+ focos
+ */
+const incidenceCacheByInstitution = new Map<string, Record<string, ExamIncidenceInfo>>();
+const enrichedFociCacheByInstitution = new Map<string, EnrichedFocusWithIncidence[]>();
+
+/**
  * Calcula a incidência de todos os Focos para uma instituição de prova específica.
  * Utiliza o hash determinístico de instituição + relevância curricular dos temas.
  */
 export function getInstitutionFociIncidence(
   institutionName: string
 ): Record<string, ExamIncidenceInfo> {
-  const foci = getAllTaxonomyFoci();
   const cleanInst = (institutionName || 'ENARE').trim().toLowerCase();
+  const cached = incidenceCacheByInstitution.get(cleanInst);
+  if (cached) return cached;
+
+  const foci = getAllTaxonomyFoci();
 
   // Seed numérico estável da instituição
   let seed = 0;
@@ -257,21 +252,29 @@ export function getInstitutionFociIncidence(
     result[item.focusKey] = getFireInfoByLevel(level);
   });
 
+  incidenceCacheByInstitution.set(cleanInst, result);
   return result;
 }
 
 /**
- * Retorna todos os focos já enriquecidos com a incidência da instituição
+ * Retorna todos os focos já enriquecidos com a incidência da instituição (com cache em memória)
  */
 export function getEnrichedFociForInstitution(
   institutionName: string
 ): EnrichedFocusWithIncidence[] {
+  const cleanInst = (institutionName || 'ENARE').trim().toLowerCase();
+  const cached = enrichedFociCacheByInstitution.get(cleanInst);
+  if (cached) return cached;
+
   const foci = getAllTaxonomyFoci();
   const incidenceMap = getInstitutionFociIncidence(institutionName);
 
-  return foci.map((f) => ({
+  const enriched = foci.map((f) => ({
     ...f,
     incidence: incidenceMap[f.focusKey] || getFireInfoByLevel('low'),
     score: (incidenceMap[f.focusKey]?.fireCount || 1) * 25
   }));
+
+  enrichedFociCacheByInstitution.set(cleanInst, enriched);
+  return enriched;
 }

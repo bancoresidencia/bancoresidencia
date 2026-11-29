@@ -79,8 +79,7 @@ import {
   Minus,
   Shuffle,
   Clock,
-  Loader2,
-  Folder as FolderIcon
+  Loader2
 } from 'lucide-react';
 import {
   clinicalHierarchy,
@@ -112,15 +111,13 @@ interface AdvancedQuestionFiltersProps {
   onCreateListFromFilter: () => void;
   folders?: Folder[];
   onCreateFolder?: (name: string, parentId: string | null) => Promise<void> | void;
-  onCreateListAtLocation?: (params: {
-    title: string;
-    folderId: string | null;
-    totalQuestions: number;
-    quotas: Record<string, number>;
-    filters: AdvancedFilterState;
-  }) => Promise<void>;
   onSelectDirectQuestion?: (questionId: string) => void;
-  onStartSequentialSolving?: (limit?: number, quotasByItem?: Record<string, number>, currentFilters?: AdvancedFilterState) => void;
+  onStartSequentialSolving?: (
+    limit?: number,
+    quotasByItem?: Record<string, number>,
+    currentFilters?: AdvancedFilterState,
+    createListOptions?: { title: string; folderId: string | null }
+  ) => Promise<void> | void;
   isSidebarCollapsed?: boolean;
   embedded?: boolean;
 }
@@ -233,7 +230,6 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
   onCreateListFromFilter,
   folders = [],
   onCreateFolder,
-  onCreateListAtLocation,
   onStartSequentialSolving,
   isSidebarCollapsed = true,
   embedded = false
@@ -253,7 +249,6 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
   const [isCreateListMode, setIsCreateListMode] = useState<boolean>(false);
   const [isLocationSelectorOpen, setIsLocationSelectorOpen] = useState<boolean>(false);
   const [selectedListFolderId, setSelectedListFolderId] = useState<string | null>(null);
-  const [isCreatingListAtLocation, setIsCreatingListAtLocation] = useState<boolean>(false);
   const [mobileTab, setMobileTab] = useState<'conteudo' | 'bancas'>('conteudo');
   const isFirstRender = useRef(true);
 
@@ -265,11 +260,6 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
     if (filters.instituicoes && filters.instituicoes.length > 0) return `Lista: ${filters.instituicoes.join(', ')}`;
     return `Lista de Questões - ${new Date().toLocaleDateString('pt-BR')}`;
   }, [filters]);
-
-  const selectedFolderName = useMemo(() => {
-    if (!selectedListFolderId) return null;
-    return folders.find((f) => f.id === selectedListFolderId)?.name || null;
-  }, [folders, selectedListFolderId]);
 
   useEffect(() => {
     // Ignora na montagem inicial para evitar flash
@@ -2427,7 +2417,7 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
                 </button>
               </div>
 
-              {/* Botão Criar Lista (toggle) + Selecionar local */}
+              {/* Botão Criar Lista (toggle) */}
               <Button
                 type="button"
                 variant={isCreateListMode ? 'primary' : 'secondary'}
@@ -2451,23 +2441,7 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
                 <span className="hidden sm:inline">Criar Lista</span>
               </Button>
 
-              {isCreateListMode && (
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="xs"
-                  onClick={() => setIsLocationSelectorOpen(true)}
-                  className="shrink-0 border-[var(--primary-color)]/40"
-                  title="Selecionar pasta de destino para a lista"
-                  leftIcon={<FolderIcon className="w-4 h-4" style={{ color: accentConfig.primaryHex }} />}
-                >
-                  <span className="max-w-[130px] truncate">
-                    {selectedFolderName || 'Selecionar local'}
-                  </span>
-                </Button>
-              )}
-
-              {/* Botão Primário Iniciar */}
+              {/* Botão Primário Iniciar / Criar e Iniciar */}
               <Button
                 type="button"
                 disabled={isStartingQuestions || (!loadError && displayedQuestionCount === 0)}
@@ -2478,6 +2452,10 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
                     return;
                   }
                   if (displayedQuestionCount === 0) return;
+                  if (isCreateListMode) {
+                    setIsLocationSelectorOpen(true);
+                    return;
+                  }
                   try {
                     setIsStartingQuestions(true);
                     const effectiveQuotas = getEffectiveQuotas();
@@ -2508,7 +2486,7 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
                   <span className="truncate">Sem questões (0)</span>
                 ) : (
                   <span className="truncate">
-                    Iniciar ({displayedQuestionCount === null ? resolveCount : Math.min(resolveCount, displayedQuestionCount)})
+                    {isCreateListMode ? 'Criar e Iniciar' : 'Iniciar'} ({displayedQuestionCount === null ? resolveCount : Math.min(resolveCount, displayedQuestionCount)})
                   </span>
                 )}
               </Button>
@@ -2655,6 +2633,10 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
               disabled={isStartingQuestions}
               onClick={async () => {
                 setIsCotasDrawerOpen(false);
+                if (isCreateListMode) {
+                  setIsLocationSelectorOpen(true);
+                  return;
+                }
                 try {
                   setIsStartingQuestions(true);
                   const effectiveQuotas = getEffectiveQuotas();
@@ -2677,7 +2659,7 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
               ) : (
                 <>
                   <Play className="w-3.5 h-3.5 fill-white" />
-                  <span>Iniciar com estas Cotas</span>
+                  <span>{isCreateListMode ? 'Criar e Iniciar com estas Cotas' : 'Iniciar com estas Cotas'}</span>
                 </>
               )}
             </button>
@@ -2876,7 +2858,7 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
         initialBanca={filters.instituicoes[0] || 'ENARE'}
       />
 
-      {/* Seletor de Ramificação de Pasta para Criar Lista */}
+      {/* Seletor de Ramificação de Pasta ao acionar Criar e Iniciar */}
       <FolderBranchSelectorPopover
         isOpen={isLocationSelectorOpen}
         onClose={() => setIsLocationSelectorOpen(false)}
@@ -2885,24 +2867,21 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
         onSelectFolder={(folderId) => setSelectedListFolderId(folderId)}
         onCreateFolder={onCreateFolder}
         defaultListTitle={defaultListTitle}
-        isSaving={isCreatingListAtLocation}
+        isSaving={isStartingQuestions}
         disabled={displayedQuestionCount === 0}
-        onConfirmCreateList={async (title, folderId) => {
-          if (!onCreateListAtLocation) return;
+        onConfirmFolderAndStart={async (title, folderId) => {
+          if (displayedQuestionCount === 0) return;
+          setIsLocationSelectorOpen(false);
+          setIsCreateListMode(false);
           try {
-            setIsCreatingListAtLocation(true);
+            setIsStartingQuestions(true);
             const effectiveQuotas = getEffectiveQuotas();
-            await onCreateListAtLocation({
+            await onStartSequentialSolving?.(resolveCount, effectiveQuotas, filters, {
               title,
-              folderId,
-              totalQuestions: resolveCount,
-              quotas: effectiveQuotas,
-              filters
+              folderId
             });
-            setIsLocationSelectorOpen(false);
-            setIsCreateListMode(false);
           } finally {
-            setIsCreatingListAtLocation(false);
+            setIsStartingQuestions(false);
           }
         }}
       />

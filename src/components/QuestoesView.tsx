@@ -860,7 +860,8 @@ export const QuestoesView: React.FC = () => {
   const handleStartSequentialSolving = async (
     limit?: number,
     quotas?: Record<string, number>,
-    explicitFilters?: AdvancedFilterState
+    explicitFilters?: AdvancedFilterState,
+    createListOptions?: { title: string; folderId: string | null }
   ) => {
     const finalLimit = limit ? Math.min(200, Math.max(1, limit)) : 200;
     const activeFilters = explicitFilters || advancedFilters;
@@ -931,12 +932,42 @@ export const QuestoesView: React.FC = () => {
       if (fullRes.sessionTicket) {
         latestSessionTicketRef.current = fullRes.sessionTicket;
       }
+
+      const resolvedIds = fullRes.questions.map((q) => q.id);
+      let createdListId: string | null = null;
+      if (createListOptions) {
+        setSessionTransition((prev) => ({
+          ...prev,
+          stepMessage: 'Salvando lista em Cadernos...',
+          progress: 85
+        }));
+        const createdList = await createListWithFilters(
+          createListOptions.title,
+          createListOptions.folderId,
+          finalLimit,
+          activeFilters,
+          resolvedIds
+        );
+        if (createdList) {
+          createdListId = createdList.id;
+        }
+        const folderLabel = createListOptions.folderId
+          ? folders.find((f) => f.id === createListOptions.folderId)?.name || 'Pasta selecionada'
+          : 'Raiz de Listas';
+        setListCreatedToast({ title: createListOptions.title, location: folderLabel });
+        setTimeout(() => setListCreatedToast(null), 4500);
+      }
+
       skipNextQuestionsFetchRef.current = true;
-      if (balancedIds && balancedIds.length > 0) {
+      if (createListOptions) {
+        setSessionQuestionIds(resolvedIds);
+      } else if (balancedIds && balancedIds.length > 0) {
         setSessionQuestionIds(balancedIds);
       }
       setSupabaseQuestions(fullRes.questions);
-      setTotalSupabaseCount(fullRes.total || fullRes.questions.length);
+      setTotalSupabaseCount(
+        createListOptions ? fullRes.questions.length : (fullRes.total || fullRes.questions.length)
+      );
 
       setSessionTransition((prev) => ({
         ...prev,
@@ -950,7 +981,11 @@ export const QuestoesView: React.FC = () => {
         await new Promise((resolve) => setTimeout(resolve, MIN_TRANSITION_MS - elapsed));
       }
 
-      // Entra no modo de resolução em background
+      // Entra no modo de resolução em background sem refazer o fetch já concluído
+      skipNextQuestionsFetchRef.current = true;
+      if (createdListId) {
+        setActiveListId(createdListId);
+      }
       setBancoMode('resolucao');
 
       // Dispara fade-out da tela de transição
@@ -1041,16 +1076,6 @@ export const QuestoesView: React.FC = () => {
             onCreateListFromFilter={() => setIsCreateCadernoModalOpen(true)}
             folders={folders}
             onCreateFolder={createFolder}
-            onCreateListAtLocation={async ({ title, folderId, totalQuestions, quotas, filters: activeFilters }) => {
-              const finalLimit = Math.min(200, Math.max(1, totalQuestions || 20));
-              const balancedIds = await fetchQuestionIdsForListCriteria(quotas || {}, activeFilters, finalLimit);
-              await createListWithFilters(title, folderId, finalLimit, activeFilters, balancedIds);
-              const folderLabel = folderId
-                ? folders.find((f) => f.id === folderId)?.name || 'Pasta selecionada'
-                : 'Raiz de Listas';
-              setListCreatedToast({ title, location: folderLabel });
-              setTimeout(() => setListCreatedToast(null), 4500);
-            }}
             onSelectDirectQuestion={(questionId) => {
               const idx = visibleQuestions.findIndex((q) => q.id === questionId);
               if (idx !== -1) {
