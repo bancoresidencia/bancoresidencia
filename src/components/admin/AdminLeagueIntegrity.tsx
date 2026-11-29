@@ -56,12 +56,12 @@ interface IntegritySummary {
 
 const STATUS_META: Record<
   IntegrityFlagItem['status'],
-  { label: string; variant: 'warning' | 'success' | 'danger' | 'outline' }
+  { label: string; variant: 'warning' | 'success' | 'destructive' | 'outline' }
 > = {
   quarantined: { label: 'Em avaliação (Quarentena)', variant: 'warning' },
   cleared: { label: 'Absolvido', variant: 'success' },
-  suspended_month: { label: 'Oculto no mês', variant: 'danger' },
-  suspended_permanent: { label: 'Suspenso permanente', variant: 'danger' },
+  suspended_month: { label: 'Oculto no mês', variant: 'destructive' },
+  suspended_permanent: { label: 'Suspenso permanente', variant: 'destructive' },
 };
 
 const dateFmt = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
@@ -426,7 +426,7 @@ export function AdminLeagueIntegrity() {
       )}
 
       <ConfirmDialog
-        open={Boolean(pendingDecision)}
+        isOpen={Boolean(pendingDecision)}
         title="Confirmar decisão de integridade"
         description={
           pendingDecision
@@ -434,19 +434,19 @@ export function AdminLeagueIntegrity() {
             : ''
         }
         confirmLabel="Confirmar Decisão"
-        variant={pendingDecision === 'cleared' ? 'primary' : 'danger'}
+        variant={pendingDecision === 'cleared' ? 'primary' : 'destructive'}
         onConfirm={applyDecision}
-        onCancel={() => setPendingDecision(null)}
+        onClose={() => setPendingDecision(null)}
       />
 
       <ConfirmDialog
-        open={confirmCloseMonth}
+        isOpen={confirmCloseMonth}
         title="Fechar Liga do Mês Atual"
         description="Esta ação grava um snapshot imutável com as medalhas oficiais (Ferro a Ametista) para todos os estudantes elegíveis do mês atual."
         confirmLabel="Fechar e Consolidar Medalhas"
         variant="primary"
         onConfirm={handleCloseMonth}
-        onCancel={() => setConfirmCloseMonth(false)}
+        onClose={() => setConfirmCloseMonth(false)}
       />
     </div>
   );

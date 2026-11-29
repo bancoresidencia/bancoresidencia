@@ -4,6 +4,7 @@ import { convertAndUploadFlashcardMedia } from '@/lib/flashcards/flashcardMediaS
 import { FlashcardImportFormat } from '@/types/flashcards';
 import { verifyStudentSession } from '@/lib/supabase/studentAuth';
 import { isAiRateLimited } from '@/lib/aiProtection';
+import { safeErrorMessage } from '@/utils/security';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -126,12 +127,11 @@ export async function POST(req: NextRequest) {
       cards: enrichedCards,
     });
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Falha ao processar arquivo de flashcards.';
     console.error('Erro ao processar arquivo de flashcards:', err);
     return NextResponse.json(
       {
         success: false,
-        error: message
+        error: safeErrorMessage(err, 'Falha ao processar arquivo de flashcards.')
       },
       { status: 422 }
     );

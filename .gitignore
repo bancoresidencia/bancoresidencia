@@ -45,6 +45,7 @@ next-env.d.ts
 # auth & background extraction
 scripts/service-account.json
 scripts/drive_auth_state.json
+scripts/drive_folder_items.json
 scripts/.*profile*
 scripts/.chrome_profile/
 scripts/.chromium_clean_profile/

@@ -4,7 +4,11 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { UserAccount, UpdateProfileData } from '@/types/auth';
 import { createClient } from '@/lib/supabase/client';
 import { isPlanId } from '@/config/plans';
-import { validatePasswordRequirements } from '@/utils/security';
+import {
+  validatePasswordRequirements,
+  sanitizeProfileDisplayName,
+  sanitizeProfileAvatarUrl
+} from '@/utils/security';
 import { clearAllSyncJournalsForUser } from '@/utils/crossDeviceSync';
 
 const STORAGE_CURRENT_USER_KEY = 'bancoresidencia_current_user';
@@ -778,12 +782,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     try {
+      const safeName = sanitizeProfileDisplayName(data.name);
+      if (!safeName) {
+        return { status: 'error', message: 'Informe um nome válido.' };
+      }
+
       const { data: res, error } = await supabase.auth.signUp({
         email: normalizedEmail,
         password: data.password,
         options: {
           data: {
-            name: data.name.trim(),
+            name: safeName,
             specialty_target: data.specialtyTarget || 'Clínica Médica',
             college: data.college || '',
             graduation_year: data.graduationYear || new Date().getFullYear(),
@@ -920,14 +929,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     try {
       const updatePayload: Record<string, unknown> = {};
-      if (data.name !== undefined) updatePayload.name = data.name;
+      if (data.name !== undefined) {
+        const cleanName = sanitizeProfileDisplayName(data.name);
+        if (!cleanName) {
+          return { success: false, message: 'Informe um nome válido sem caracteres especiais proibidos.' };
+        }
+        updatePayload.name = cleanName;
+      }
       if (data.specialtyTarget !== undefined) updatePayload.specialty_target = data.specialtyTarget;
       if (data.college !== undefined) updatePayload.college = data.college;
       if (data.graduationYear !== undefined) updatePayload.graduation_year = data.graduationYear;
       if (data.dailyGoal !== undefined) updatePayload.daily_goal = data.dailyGoal;
       if (data.phone !== undefined) updatePayload.phone = data.phone;
       if (data.state !== undefined) updatePayload.state = data.state;
-      if (data.avatarUrl !== undefined) updatePayload.avatar_url = data.avatarUrl;
+      if (data.avatarUrl !== undefined) {
+        const cleanAvatarUrl = sanitizeProfileAvatarUrl(data.avatarUrl);
+        if (cleanAvatarUrl === null) {
+          return { success: false, message: 'URL de avatar inválida. Utilize apenas endereços HTTPS seguros.' };
+        }
+        updatePayload.avatar_url = cleanAvatarUrl;
+      }
       if (data.targetExamName !== undefined) updatePayload.target_exam_name = data.targetExamName;
       if (data.targetExamDate !== undefined) updatePayload.target_exam_date = data.targetExamDate;
       if (data.preferences !== undefined) updatePayload.preferences = data.preferences;

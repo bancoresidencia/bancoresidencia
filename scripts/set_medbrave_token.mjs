@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 const CONFIG_PATH = path.join(process.cwd(), 'scripts', 'medevo_config.json');
-const DEFAULT_APIKEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ4ZWRwZG1ndmdhdGpkZnhneGlqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzIyNzk3MTgsImV4cCI6MjA0Nzg1NTcxOH0.cjoaggOXt1kY9WmVNbAipCOQ2dP4PWLP43KMf8cO8Wo';
+const DEFAULT_APIKEY = (process.env.MEDEVO_API_KEY || '');
 
 const rawToken = process.argv.slice(2).join(' ').trim().replace(/^Bearer\s+/i, '').replace(/["']/g, '');
 

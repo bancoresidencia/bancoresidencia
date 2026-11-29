@@ -14,6 +14,8 @@ import {
   validatePasswordRequirements,
   MIN_PASSWORD_LENGTH,
   sanitizeInternalRedirectPath,
+  sanitizeProfileDisplayName,
+  sanitizeProfileAvatarUrl,
   safeErrorMessage,
   validateQuestionId
 } from '../src/utils/security.ts';
@@ -59,7 +61,7 @@ console.log('🛡️  SUÍTE DE TESTES DE SEGURANÇA — SIMULAÇÃO REAL DE ATA
 console.log('================================================================\n');
 
 let passedTests = 0;
-const totalTests = 41;
+const totalTests = 45;
 
 // ------------------------------------------------------------------------------
 // ATAQUE 1: Scraping e Forja de Parâmetro includeGabarito=true por Anônimo
@@ -1568,6 +1570,185 @@ console.log('[ATAQUE 41] Validação Rigorosa de Dígitos Verificadores de CPF/C
   );
 
   console.log('   ✓ ATAQUE NEUTRALIZADO: CPFs/CNPJs falsos e sequências repetidas bloqueados no servidor e no frontend.\n');
+  passedTests++;
+}
+
+// ------------------------------------------------------------------------------
+// ATAQUE 42 (F4-01 & F4-02 & 10A): Varredura Contínua Anti-Exposição de Chaves em src/, scripts/ e .gitignore
+// ------------------------------------------------------------------------------
+console.log('[ATAQUE 42] Varredura Anti-Segredos em src/, scripts/ e Blindagem de .gitignore (F4-01 / F4-02)');
+{
+  const gitignoreSrc = fs.readFileSync(path.join(process.cwd(), '.gitignore'), 'utf8');
+  assert.ok(/^\.env\*$/m.test(gitignoreSrc), '.gitignore deve bloquear .env*');
+  assert.ok(gitignoreSrc.includes('scripts/drive_folder_items.json'), '.gitignore deve bloquear scripts/drive_folder_items.json');
+  assert.strictEqual(
+    fs.existsSync(path.join(process.cwd(), 'scripts/drive_folder_items.json')),
+    false,
+    'scripts/drive_folder_items.json não pode permanecer no repositório'
+  );
+
+  const secretPatterns: Array<{ name: string; regex: RegExp }> = [
+    { name: 'Google/Gemini API Key', regex: /AIzaSy[0-9A-Za-z_-]{30,}/ },
+    { name: 'MercadoPago Prod Token', regex: /APP_USR-[0-9A-Za-z-]{20,}/ },
+    { name: 'Supabase Secret Key', regex: /sb_secret_[0-9A-Za-z_-]{20,}/ },
+    { name: 'Google OAuth Secret', regex: /GOCSPX-[0-9A-Za-z_-]{15,}/ },
+    { name: 'Private Key PEM', regex: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/ },
+    { name: 'Hardcoded JWT Token', regex: /eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{20,}/ }
+  ];
+
+  const forbiddenNextPublicRe = /NEXT_PUBLIC_[A-Z0-9_]*(?:SERVICE_ROLE|SECRET_KEY|CLIENT_SECRET|ACCESS_TOKEN|WEBHOOK_SECRET|GEMINI|GROQ|AZURE_OPENAI|ADMIN_M2M)/;
+
+  const walkFiles = (dir: string, acc: string[] = []): string[] => {
+    if (!fs.existsSync(dir)) return acc;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name.startsWith('.') || entry.name === 'node_modules' || entry.name === '__pycache__') continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walkFiles(full, acc);
+      } else if (/\.(ts|tsx|js|jsx|mjs|cjs|py|json)$/i.test(entry.name)) {
+        const stat = fs.statSync(full);
+        if (stat.size <= 2 * 1024 * 1024) acc.push(full);
+      }
+    }
+    return acc;
+  };
+
+  const leakedHits: string[] = [];
+  const nextPublicViolations: string[] = [];
+  const ignoredLocalFiles = new Set([
+    'medevo_config.json',
+    'medevo_session.json',
+    'nexmed_config.json',
+    'medeor_config.json',
+    'service-account.json',
+    'drive_auth_state.json'
+  ]);
+
+  for (const rootDir of ['src', 'scripts']) {
+    for (const fullPath of walkFiles(path.join(process.cwd(), rootDir))) {
+      if (ignoredLocalFiles.has(path.basename(fullPath))) continue;
+      const rel = path.relative(process.cwd(), fullPath).replace(/\\/g, '/');
+      const content = fs.readFileSync(fullPath, 'utf8');
+
+      if (rootDir === 'src' && forbiddenNextPublicRe.test(content)) {
+        nextPublicViolations.push(rel);
+      }
+
+      for (const p of secretPatterns) {
+        if (p.regex.test(content)) {
+          // Ignora explicitamente placeholders fictícios de teste/documentação
+          const lines = content.split(/\r?\n/);
+          const hasRealHit = lines.some(
+            (line) => p.regex.test(line) && !/dummy|placeholder|example|test-only|fake|REDACTED/i.test(line)
+          );
+          if (hasRealHit) {
+            leakedHits.push(`${rel} [${p.name}]`);
+          }
+        }
+      }
+    }
+  }
+
+  assert.deepStrictEqual(leakedHits, [], `Segredos hardcoded detectados: ${leakedHits.join(', ')}`);
+  assert.deepStrictEqual(nextPublicViolations, [], `Segredos privados com prefixo NEXT_PUBLIC_: ${nextPublicViolations.join(', ')}`);
+
+  console.log('   ✓ ATAQUE NEUTRALIZADO: 0 chaves/JWTs hardcoded em src/ e scripts/, 0 segredos em NEXT_PUBLIC_ e .gitignore blindado.\n');
+  passedTests++;
+}
+
+// ------------------------------------------------------------------------------
+// ATAQUE 43 (F5-01, F5-02 & F5-03): Prompt Injection em IA, Cota Diária Gratuita e CWE-209
+// ------------------------------------------------------------------------------
+console.log('[ATAQUE 43] Blindagem contra Prompt Injection (systemInstruction), Cota Diária Gratuita de IA e CWE-209');
+{
+  const aiProtectionSrc = fs.readFileSync(path.join(process.cwd(), 'src/lib/aiProtection.ts'), 'utf8');
+  assert.ok(aiProtectionSrc.includes('AI_PROMPT_INJECTION_GUARD'), 'aiProtection.ts deve exportar AI_PROMPT_INJECTION_GUARD');
+  assert.ok(aiProtectionSrc.includes("'ai_free_daily'"), 'aiProtection.ts deve impor cota diária para usuários gratuitos');
+  assert.ok(aiProtectionSrc.includes('FREE_DAILY_AI_LIMIT'), 'aiProtection.ts deve definir FREE_DAILY_AI_LIMIT');
+
+  const studentAiRoutes = [
+    'src/app/api/ai/smart-filter/route.ts',
+    'src/app/api/ai/performance-mentor/route.ts',
+    'src/app/api/ai/banca-raiox/route.ts',
+    'src/app/api/ai/schedule-optimizer/route.ts'
+  ];
+
+  for (const rel of studentAiRoutes) {
+    const src = fs.readFileSync(path.join(process.cwd(), rel), 'utf8');
+    assert.ok(src.includes('AI_PROMPT_INJECTION_GUARD'), `${rel} deve incluir AI_PROMPT_INJECTION_GUARD`);
+    assert.ok(src.includes('systemInstruction'), `${rel} deve isolar regras via systemInstruction`);
+    assert.ok(src.includes('wrapUntrustedAiData'), `${rel} deve encapsular entrada do usuário em <untrusted_user_input>`);
+    assert.ok(src.includes('safeErrorMessage'), `${rel} deve proteger erros HTTP 500 com safeErrorMessage (CWE-209)`);
+  }
+
+  console.log('   ✓ ATAQUE NEUTRALIZADO: Todas as 4 rotas de IA isolam systemInstruction, encapsulam dados do usuário, limitam cota gratuita e ocultam erros internos.\n');
+  passedTests++;
+}
+
+// ------------------------------------------------------------------------------
+// ATAQUE 44 (F5-04): XSS / HTML Injection no Nome de Usuário e Esquema Malicioso em Avatar URL
+// ------------------------------------------------------------------------------
+console.log('[ATAQUE 44] Defesa em Profundidade contra XSS em Nome de Perfil e Avatar URL (F5-04)');
+{
+  // 1. Nome com tags HTML/scripts deve ser higienizado
+  assert.strictEqual(sanitizeProfileDisplayName('<script>alert(1)</script>Dr. João'), 'alert(1)Dr. João');
+  assert.strictEqual(sanitizeProfileDisplayName('<img src=x onerror=alert(1)>Maria'), 'Maria');
+  assert.strictEqual(sanitizeProfileDisplayName('  Dr.\u200B  Silva\x00  '), 'Dr. Silva');
+  assert.strictEqual(sanitizeProfileDisplayName('A'.repeat(200)).length, 100);
+
+  // 2. Avatar URLs maliciosas devem ser rejeitadas
+  const badAvatars = [
+    'javascript:alert(1)',
+    'JAVASCRIPT:fetch("//evil.com")',
+    'data:text/html,<script>alert(1)</script>',
+    'vbscript:msgbox(1)',
+    'http://insecure.example.com/avatar.png',
+    '//evil.com/avatar.png',
+    'https://ok.com/a.png"><script>',
+    '/\\evil.com/a.png'
+  ];
+  for (const bad of badAvatars) {
+    assert.strictEqual(sanitizeProfileAvatarUrl(bad), null, `Avatar malicioso deveria ser rejeitado: ${bad}`);
+  }
+
+  // 3. Avatar URLs seguras devem ser aceitas
+  assert.strictEqual(sanitizeProfileAvatarUrl('https://lh3.googleusercontent.com/a/avatar123'), 'https://lh3.googleusercontent.com/a/avatar123');
+  assert.strictEqual(sanitizeProfileAvatarUrl('/images/avatar-default.webp'), '/images/avatar-default.webp');
+  assert.strictEqual(sanitizeProfileAvatarUrl(''), '');
+
+  const authCtxSrc = fs.readFileSync(path.join(process.cwd(), 'src/context/AuthContext.tsx'), 'utf8');
+  assert.ok(authCtxSrc.includes('sanitizeProfileDisplayName'), 'AuthContext deve sanitizar name');
+  assert.ok(authCtxSrc.includes('sanitizeProfileAvatarUrl'), 'AuthContext deve validar avatarUrl');
+
+  console.log('   ✓ ATAQUE NEUTRALIZADO: Tags HTML/scripts em nomes e esquemas javascript:/data: em avatar_url bloqueados.\n');
+  passedTests++;
+}
+
+// ------------------------------------------------------------------------------
+// ATAQUE 45 (F5-05): Upload sem MIME type e Limites de Buckets Storage (questoes / medical-knowledge)
+// ------------------------------------------------------------------------------
+console.log('[ATAQUE 45] Endurecimento de Upload MIME e Limites nos Buckets Storage (F5-05)');
+{
+  const uploadMediaSrc = fs.readFileSync(path.join(process.cwd(), 'src/app/api/flashcards/upload-media/route.ts'), 'utf8');
+  const parseImportSrc = fs.readFileSync(path.join(process.cwd(), 'src/app/api/flashcards/parse-import/route.ts'), 'utf8');
+
+  assert.ok(
+    uploadMediaSrc.includes('if (!file.type || !ALLOWED_MIME.has(file.type.toLowerCase()))'),
+    'upload-media deve rejeitar arquivo sem MIME type válido'
+  );
+  assert.ok(uploadMediaSrc.includes('safeErrorMessage'), 'upload-media deve usar safeErrorMessage');
+  assert.ok(parseImportSrc.includes('safeErrorMessage'), 'parse-import deve usar safeErrorMessage');
+
+  const migDir = path.join(process.cwd(), 'supabase/migrations');
+  const migFiles = fs.readdirSync(migDir).filter((f) => f.includes('hardening_frente5_profile_and_storage_buckets'));
+  assert.strictEqual(migFiles.length, 1, 'Deve existir migração da Frente 5 para profiles e buckets');
+  const migSql = fs.readFileSync(path.join(migDir, migFiles[0]), 'utf8');
+  assert.ok(migSql.includes("WHERE id = 'questoes'"), 'Migração deve limitar bucket questoes');
+  assert.ok(migSql.includes("WHERE id = 'medical-knowledge'"), 'Migração deve limitar bucket medical-knowledge');
+  assert.ok(!migSql.includes('image/svg+xml'), 'Buckets nunca podem permitir image/svg+xml');
+  assert.ok(migSql.includes('trg_sanitize_profile_public_fields'), 'Migração deve criar trigger de sanitização em profiles');
+
+  console.log('   ✓ ATAQUE NEUTRALIZADO: MIME obrigatório em upload-media, CWE-209 sanitizado e migração de buckets/profiles validada.\n');
   passedTests++;
 }
 

@@ -8,7 +8,7 @@ const PROGRESS_PATH = path.join(process.cwd(), 'data', 'medevo_materials_extract
 const OUTPUT_PATH = path.join(process.cwd(), 'data', 'medevo_materials_references_gold.json');
 const STATUS_PATH = path.join(process.cwd(), 'data', 'medevo_extraction_live_status.json');
 
-const APIKEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ4ZWRwZG1ndmdhdGpkZnhneGlqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzIyNzk3MTgsImV4cCI6MjA0Nzg1NTcxOH0.cjoaggOXt1kY9WmVNbAipCOQ2dP4PWLP43KMf8cO8Wo';
+const APIKEY = (process.env.MEDEVO_API_KEY || '');
 const BASE_URL = 'https://data.medevo.com.br/rest/v1';
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));

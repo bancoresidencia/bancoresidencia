@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyStudentSession } from '@/lib/supabase/studentAuth';
 import { isAiRateLimited } from '@/lib/aiProtection';
+import { safeErrorMessage } from '@/utils/security';
 import {
   convertAndUploadFlashcardMedia,
   MAX_FLASHCARD_IMAGE_BYTES,
@@ -53,7 +54,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (file.type && !ALLOWED_MIME.has(file.type.toLowerCase())) {
+    if (!file.type || !ALLOWED_MIME.has(file.type.toLowerCase())) {
       return NextResponse.json(
         { success: false, error: 'Formato não suportado. Utilize PNG, JPG, JPEG, WEBP ou GIF.' },
         { status: 400 }
@@ -68,10 +69,9 @@ export async function POST(req: NextRequest) {
       publicUrl,
     });
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Erro ao processar imagem do flashcard.';
     console.error('Erro no upload /api/flashcards/upload-media:', err);
     return NextResponse.json(
-      { success: false, error: message },
+      { success: false, error: safeErrorMessage(err, 'Erro ao processar imagem do flashcard.') },
       { status: 400 }
     );
   }

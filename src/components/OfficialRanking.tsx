@@ -340,8 +340,8 @@ export function OfficialRanking({
       <StudentEvolutionDrawer
         isOpen={isEvolutionOpen}
         onClose={() => setIsEvolutionOpen(false)}
+        student={summary?.currentUser ?? null}
         history={summary?.history ?? []}
-        studentName={summary?.currentUser?.displayName || 'Você'}
       />
 
       <PublicStudentProfileDrawer

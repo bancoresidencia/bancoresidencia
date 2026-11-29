@@ -263,7 +263,7 @@ export function LeagueProfilePrivacyPanel({ fallbackFullName }: { fallbackFullNa
             </div>
             <Toggle
               checked={rankingOptOut}
-              onChange={setRankingOptOut}
+              onCheckedChange={setRankingOptOut}
               disabled={loading || saving}
               aria-label="Ocultar meus dados do ranking público"
             />

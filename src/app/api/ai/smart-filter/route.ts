@@ -1,7 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { callGeminiAi, parseCleanJson } from '@/lib/gemini';
 import { reconcileAIFilters } from '@/utils/taxonomyMatcher';
-import { authenticateAiRequest } from '@/lib/aiProtection';
+import {
+  AI_PROMPT_INJECTION_GUARD,
+  authenticateAiRequest,
+  sanitizeAiUntrustedInput,
+  wrapUntrustedAiData
+} from '@/lib/aiProtection';
+import { safeErrorMessage } from '@/utils/security';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,29 +35,29 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const prompt = (body.prompt || '').trim();
+    const rawPrompt = typeof body.prompt === 'string' ? body.prompt.trim() : '';
 
-    if (!prompt || prompt.length < 3) {
+    if (!rawPrompt || rawPrompt.length < 3) {
       return NextResponse.json(
         { success: false, error: 'Por favor, descreva o que você deseja estudar.' },
         { status: 400 }
       );
     }
 
-    if (prompt.length > 500) {
+    if (rawPrompt.length > 500) {
       return NextResponse.json(
         { success: false, error: 'O texto excede o limite máximo permitido de 500 caracteres.' },
         { status: 400 }
       );
     }
 
+    const prompt = sanitizeAiUntrustedInput(rawPrompt, 500);
     const currentYear = new Date().getFullYear();
 
-    const systemPrompt = `Você é o assistente inteligente de busca e filtros do Banco de Questões de Residência Médica (133.000 questões médicas oficiais).
-O estudante solicitou em linguagem natural o seguinte objetivo de estudo:
-"${prompt}"
+    const systemInstruction = `${AI_PROMPT_INJECTION_GUARD}
 
-Sua missão é analisar criteriosamente a intenção do estudante e converter para filtros formais da plataforma.
+Você é o assistente inteligente de busca e filtros do Banco de Questões de Residência Médica (133.000 questões médicas oficiais).
+Sua missão é analisar criteriosamente a intenção do estudante informada na mensagem do usuário e converter para filtros formais da plataforma.
 
 REGRAS OBRIGATÓRIAS:
 1. QUANTIDADE: Extraia a quantidade EXATA de questões solicitada pelo usuário no texto (ex: se pediu "10 questões", retorne quantidade: 10; se pediu "25", retorne 25; se pediu "5", retorne 5). Se não houver quantidade mencionada, retorne null.
@@ -86,9 +92,12 @@ Responda ESTRITAMENTE em formato JSON com o seguinte schema:
   }
 }`;
 
-    const rawResponse = await callGeminiAi(systemPrompt, {
+    const userPrompt = `Converta o objetivo de estudo abaixo em filtros JSON:\n${wrapUntrustedAiData('study_objective', prompt)}`;
+
+    const rawResponse = await callGeminiAi(userPrompt, {
       temperature: 0.1,
-      responseMimeType: 'application/json'
+      responseMimeType: 'application/json',
+      systemInstruction
     });
 
     const parsed = parseCleanJson<{
@@ -114,11 +123,10 @@ Responda ESTRITAMENTE em formato JSON com o seguinte schema:
     });
   } catch (err: unknown) {
     console.error('Erro no endpoint Smart Filter:', err);
-    const msg = err instanceof Error ? err.message : 'Falha ao processar o filtro com Inteligência Artificial.';
     return NextResponse.json(
       {
         success: false,
-        error: msg
+        error: safeErrorMessage(err, 'Falha ao processar o filtro com Inteligência Artificial.')
       },
       { status: 500 }
     );

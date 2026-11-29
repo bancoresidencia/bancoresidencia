@@ -1,6 +1,12 @@
 import { NextResponse } from 'next/server';
 import { callGeminiAi, parseCleanJson } from '@/lib/gemini';
-import { authenticateAiRequest } from '@/lib/aiProtection';
+import {
+  AI_PROMPT_INJECTION_GUARD,
+  authenticateAiRequest,
+  sanitizeAiUntrustedInput,
+  wrapUntrustedAiData
+} from '@/lib/aiProtection';
+import { safeErrorMessage } from '@/utils/security';
 
 interface CachedDiagnosis {
   timestamp: number;
@@ -58,26 +64,17 @@ export async function POST(req: Request) {
       }
     }
 
-    const prompt = `
+    const systemInstruction = `${AI_PROMPT_INJECTION_GUARD}
+
 Você é um Coordenador Pedagógico e Preceptor Médico Sênior de Residência Médica especialista em Psicometria e Teoria de Resposta ao Item (TRI).
-Analise o desempenho deste estudante de medicina para a prova ${targetExam}.
 
 DIRETRIZES DE ESTILO:
 - Seja ULTRA DIRETO, DIDÁTICO e CIRÚRGICO. Zero enrolação ou prolixidade.
 - Coloque as ideias em PONTOS UM EM CIMA DO OUTRO (bullet points).
 - Em CADA tópico, inicie SEMPRE com uma palavra-chave ou conceito-chave em negrito usando **...** (ex: **Ponto de Sangria:** ou **Risco TRI:** ou **Armadilha:**) seguido de UMA única frase explicativa de alto valor pedagógico.
 
-DADOS DO ALUNO:
-- Exame Alvo: ${targetExam}
-- Total Resolvido: ${totalAnswered} (Acertos: ${totalCorrect}, Aproveitamento: ${accuracyRate.toFixed(1)}%)
-- Percentil: ${percentil}
-- Escore Theta (TRI): ${typeof theta === 'number' ? theta.toFixed(2) : theta}
-- Desempenho por Área: ${safeSpecialtyJson}
-- Subfocos com Mais Erros: ${safeSubfocosJson}
-- Amostra de Erros Recentes: ${safeMistakesJson}
-
 ESTRUTURA REQUISITADA:
-1. "diagnosticoPontos": 2 a 3 pontos diretos em tópicos (cada um iniciando com **Tópico:** e no máximo 1 a 2 frases curtas) sobre a situação real para ser aprovado em ${targetExam}.
+1. "diagnosticoPontos": 2 a 3 pontos diretos em tópicos (cada um iniciando com **Tópico:** e no máximo 1 a 2 frases curtas) sobre a situação real para ser aprovado no exame alvo informado.
 2. "alertaTRIPontos": 2 tópicos objetivos (iniciando com **Impacto TRI:** ou **Curva Psicométrica:**) explicando como os erros afetam o score.
 3. "padraoErrosPontos": 2 tópicos cirúrgicos (iniciando com **Falha Cognitiva:** ou **Armadilha da Banca:**) revelando o padrão de erro.
 4. "planoDeAcaoImediato": Exatamente 3 ações práticas sequenciais para hoje (iniciando com **Ação 1:**, **Ação 2:**, **Ação 3:**).
@@ -91,23 +88,10 @@ ESTRUTURA REQUISITADA:
 
 Responda OBRIGATORIAMENTE em JSON válido:
 {
-  "diagnosticoPontos": [
-    "...",
-    "..."
-  ],
-  "alertaTRIPontos": [
-    "...",
-    "..."
-  ],
-  "padraoErrosPontos": [
-    "...",
-    "..."
-  ],
-  "planoDeAcaoImediato": [
-    "...",
-    "...",
-    "..."
-  ],
+  "diagnosticoPontos": ["...", "..."],
+  "alertaTRIPontos": ["...", "..."],
+  "padraoErrosPontos": ["...", "..."],
+  "planoDeAcaoImediato": ["...", "...", "..."],
   "recomendacaoPratica": {
     "specialty": "...",
     "tema": "...",
@@ -115,11 +99,28 @@ Responda OBRIGATORIAMENTE em JSON válido:
     "questoesSugeridas": 15,
     "motivo": "..."
   }
-}
-`;
+}`;
+
+    const safeTargetExam = sanitizeAiUntrustedInput(targetExam, 80) || 'ENARE 2026';
+    const userPrompt = wrapUntrustedAiData(
+      'student_performance_metrics',
+      [
+        `Exame Alvo: ${safeTargetExam}`,
+        `Total Resolvido: ${totalAnswered} (Acertos: ${totalCorrect}, Aproveitamento: ${accuracyRate.toFixed(1)}%)`,
+        `Percentil: ${sanitizeAiUntrustedInput(percentil, 20)}`,
+        `Escore Theta (TRI): ${typeof theta === 'number' ? theta.toFixed(2) : theta}`,
+        `Desempenho por Área: ${sanitizeAiUntrustedInput(safeSpecialtyJson, 1200)}`,
+        `Subfocos com Mais Erros: ${sanitizeAiUntrustedInput(safeSubfocosJson, 1200)}`,
+        `Amostra de Erros Recentes: ${sanitizeAiUntrustedInput(safeMistakesJson, 1800)}`
+      ].join('\n')
+    );
 
     try {
-      const rawResponse = await callGeminiAi(prompt, { temperature: 0.2, responseMimeType: 'application/json' });
+      const rawResponse = await callGeminiAi(userPrompt, {
+        temperature: 0.2,
+        responseMimeType: 'application/json',
+        systemInstruction
+      });
       const parsed = parseCleanJson<Record<string, unknown>>(rawResponse);
 
       setBoundedDiagnosisCache(cacheKey, { timestamp: Date.now(), data: parsed });
@@ -176,7 +177,9 @@ Responda OBRIGATORIAMENTE em JSON válido:
     }
   } catch (error: unknown) {
     console.error('Erro na rota de auditoria de performance IA:', error);
-    const msg = error instanceof Error ? error.message : 'Falha ao gerar auditoria de desempenho com IA.';
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: safeErrorMessage(error, 'Falha ao gerar auditoria de desempenho com IA.') },
+      { status: 500 }
+    );
   }
 }

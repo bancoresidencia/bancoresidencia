@@ -2,7 +2,13 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
 import { resolveBancaList } from '@/services/questionService';
 import { callGeminiAi, parseCleanJson } from '@/lib/gemini';
-import { authenticateAiRequest } from '@/lib/aiProtection';
+import {
+  AI_PROMPT_INJECTION_GUARD,
+  authenticateAiRequest,
+  sanitizeAiUntrustedInput,
+  wrapUntrustedAiData
+} from '@/lib/aiProtection';
+import { safeErrorMessage } from '@/utils/security';
 
 export const dynamic = 'force-dynamic';
 
@@ -79,13 +85,11 @@ export async function POST(req: NextRequest) {
         percent: totalQuestions > 0 ? Math.round((count / (rows?.length || 1)) * 100) : 0
       }));
 
-    // 2. Análise Pedagógica e Qualitativa da Banca com Gemini
-    const systemPrompt = `Você é o Diretor Pedagógico e Especialista em Bancas de Residência Médica do Brasil (ENARE, USP, SUS-SP, UNICAMP, AMRIGS, PSU-MG, etc.).
-Analise os dados estatísticos reais da banca examinadora "${bancaRaw}" (${totalQuestions} questões no acervo):
+    // 2. Análise Pedagógica e Qualitativa da Banca com Gemini (systemInstruction isolada)
+    const systemInstruction = `${AI_PROMPT_INJECTION_GUARD}
 
-Top temas mapeados: ${topTemas.map((t) => `${t.tema} (${t.count} questões)`).join(', ')}
-
-Gere um parecer analítico de altíssimo rendimento para o estudante de medicina que vai prestar essa prova.
+Você é o Diretor Pedagógico e Especialista em Bancas de Residência Médica do Brasil (ENARE, USP, SUS-SP, UNICAMP, AMRIGS, PSU-MG, etc.).
+Gere um parecer analítico de altíssimo rendimento para o estudante de medicina com base nos dados estatísticos da banca fornecidos na mensagem do usuário.
 Responda ESTRITAMENTE em formato JSON com o seguinte schema:
 {
   "estiloEnunciados": "Descrição cirúrgica do tamanho e formato dos enunciados (ex: 'Casos clínicos extensos com parâmetros laboratoriais, gasometrias e achados de imagem' ou 'Questões diretas e conceituais')",
@@ -95,6 +99,16 @@ Responda ESTRITAMENTE em formato JSON com o seguinte schema:
   "dicaDeOuro": "A dica definitiva de ouro para pontuar acima do percentil 90 nesta banca específica",
   "dificuldadePredominante": "Média" | "Alta" | "Muito Alta"
 }`;
+
+    const safeBanca = sanitizeAiUntrustedInput(bancaRaw, 80);
+    const userPrompt = wrapUntrustedAiData(
+      'exam_board_statistics',
+      [
+        `Banca examinadora: ${safeBanca}`,
+        `Total de questões no acervo: ${totalQuestions}`,
+        `Top temas mapeados: ${topTemas.map((t) => `${t.tema} (${t.count} questões)`).join(', ')}`
+      ].join('\n')
+    );
 
     let aiAnalysis: Record<string, unknown> = {
       estiloEnunciados: 'Casos clínicos com foco em tomada de conduta imediata e diagnóstico diferencial.',
@@ -106,9 +120,10 @@ Responda ESTRITAMENTE em formato JSON com o seguinte schema:
     };
 
     try {
-      const rawAi = await callGeminiAi(systemPrompt, {
+      const rawAi = await callGeminiAi(userPrompt, {
         temperature: 0.2,
-        responseMimeType: 'application/json'
+        responseMimeType: 'application/json',
+        systemInstruction
       });
       aiAnalysis = parseCleanJson(rawAi);
     } catch (e: unknown) {
@@ -137,9 +152,8 @@ Responda ESTRITAMENTE em formato JSON com o seguinte schema:
     });
   } catch (err: unknown) {
     console.error('Erro no endpoint Raio-X da Banca:', err);
-    const msg = err instanceof Error ? err.message : 'Falha ao processar o Raio-X da banca.';
     return NextResponse.json(
-      { success: false, error: msg },
+      { success: false, error: safeErrorMessage(err, 'Falha ao processar o Raio-X da banca.') },
       { status: 500 }
     );
   }

@@ -8,7 +8,7 @@ export interface UserPreferences {
 export interface UserAccount {
   id: string;
   name: string;
-  username?: string;
+  username?: string | null;
   email: string;
   password?: string;
   avatarUrl?: string;

@@ -90,7 +90,7 @@ export interface StudentWeeklyDataPoint {
   week: string;
   dateLabel: string;
   percentile: number;
-  leagueScore: number;
+  leagueScore?: number;
   accuracy: number;
   totalAnswered: number;
   rank: number;

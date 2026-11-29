@@ -2,7 +2,7 @@ import fs from 'fs';
 
 const session = JSON.parse(fs.readFileSync('scripts/medevo_session.json', 'utf8'));
 const auth = JSON.parse(session.value);
-const apikey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ4ZWRwZG1ndmdhdGpkZnhneGlqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzIyNzk3MTgsImV4cCI6MjA0Nzg1NTcxOH0.cjoaggOXt1kY9WmVNbAipCOQ2dP4PWLP43KMf8cO8Wo';
+const apikey = (process.env.MEDEVO_API_KEY || '');
 
 async function main() {
   const res = await fetch('https://data.medevo.com.br/rest/v1/rpc/get_study_material_content_secure', {

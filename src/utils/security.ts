@@ -269,3 +269,41 @@ export function sanitizeInternalRedirectPath(
     return fallback;
   }
 }
+
+/**
+ * Higieniza nome de exibição de perfil (defesa em profundidade contra XSS/CSV/HTML injection).
+ */
+export function sanitizeProfileDisplayName(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  return raw
+    .replace(/[\u0000-\u001F\u007F\u200B-\u200D\uFEFF]/g, '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/[<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 100);
+}
+
+/**
+ * Valida URL de avatar do perfil (permite vazio, caminho relativo interno /... ou HTTPS estrito).
+ * Bloqueia javascript:, data:, vbscript:, http:// inseguro e caracteres de controle/HTML.
+ */
+export function sanitizeProfileAvatarUrl(raw: unknown): string | null {
+  if (raw === '' || raw === null) return '';
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  if (trimmed.length > 500 || /[\u0000-\u001F\u007F<>"'`\s]/.test(trimmed)) {
+    return null;
+  }
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//') && !trimmed.includes('\\')) {
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:') return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
