@@ -49,7 +49,7 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
   const [weeklyStudyDays, setWeeklyStudyDays] = useState<number[]>([1, 2, 3, 4, 5]); // Seg a Sex
   const [dailyFocusTarget, setDailyFocusTarget] = useState<number>(2);
   const [includeRevisions, setIncludeRevisions] = useState<boolean>(true);
-  const [maxFociLimit, setMaxFociLimit] = useState<number>(180);
+  const [maxFociLimit, _setMaxFociLimit] = useState<number>(180);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   useOverlayDismiss({ isOpen, onClose });

@@ -26,9 +26,9 @@ export async function GET(req: NextRequest) {
     let accessToken: string;
     try {
       accessToken = await getValidGoogleAccessToken(user.id);
-    } catch (tokenErr: any) {
+    } catch (tokenErr: unknown) {
       return NextResponse.json(
-        { error: tokenErr?.message || 'Sessão do Google não encontrada ou revogada.', requiresReconnect: true },
+        { error: tokenErr instanceof Error ? tokenErr.message : 'Sessão do Google não encontrada ou revogada.', requiresReconnect: true },
         { status: 401 }
       );
     }

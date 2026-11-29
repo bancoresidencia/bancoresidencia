@@ -3,20 +3,15 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   Gift,
-  DollarSign,
   Copy,
   Check,
   RefreshCw,
-  Trophy,
   CheckCircle2,
-  XCircle,
-  Clock,
-  ExternalLink,
   X,
   AlertCircle,
   Award
 } from 'lucide-react';
-import { Button, Badge } from '@/components/ui';
+import { Button } from '@/components/ui';
 
 interface Withdrawal {
   id: string;

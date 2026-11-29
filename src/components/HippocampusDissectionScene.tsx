@@ -37,8 +37,8 @@ interface ManagedMaterialEntry {
 }
 
 const layerConfigurations = Object.entries(LAYER_CONFIGS);
-const scrollFrameIntervalMs = 1000 / 30;
-const scrollActivityMs = 150;
+const _scrollFrameIntervalMs = 1000 / 30;
+const _scrollActivityMs = 150;
 
 export const HippocampusDissectionScene: React.FC<HippocampusDissectionSceneProps> = React.memo(
   function HippocampusDissectionScene({
@@ -50,8 +50,8 @@ export const HippocampusDissectionScene: React.FC<HippocampusDissectionSceneProp
     onUnavailable
   }) {
   const mountRef = useRef<HTMLDivElement | null>(null);
-  const backdropShadowRef = useRef<HTMLDivElement | null>(null);
-  const floorShadowRef = useRef<HTMLDivElement | null>(null);
+  const _backdropShadowRef = useRef<HTMLDivElement | null>(null);
+  const _floorShadowRef = useRef<HTMLDivElement | null>(null);
   const calloutGroupRefs = useRef<Record<string, SVGGElement | null>>({});
   const calloutLineRefs = useRef<Record<string, SVGLineElement | null>>({});
   const calloutDotRefs = useRef<Record<string, SVGCircleElement | null>>({});

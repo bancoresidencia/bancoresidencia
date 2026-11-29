@@ -6,7 +6,6 @@ import {
   Clock,
   Calendar,
   Sparkles,
-  ArrowLeft,
   CheckCircle2,
   AlertTriangle,
   Play,
@@ -14,7 +13,6 @@ import {
   ChevronRight,
   Stethoscope,
   HeartPulse,
-  Highlighter,
   Check,
   BookOpen,
   X
@@ -37,7 +35,6 @@ import { HighlightDetailPopover } from './study-material/HighlightDetailPopover'
 import { StudySelectionFloatingMenu } from './study-material/StudySelectionFloatingMenu';
 import { AddFlashcardDrawer } from './flashcards/AddFlashcardDrawer';
 import { MedicalGlossaryTooltip } from './study-material/MedicalGlossaryTooltip';
-import { ExamTrapBadge } from './study-material/ExamTrapBadge';
 import { ClozeStudyToggle } from './study-material/ClozeStudyToggle';
 import { useAuth } from '@/context/AuthContext';
 import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
@@ -1091,7 +1088,13 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         lang === 'gem-stats-corionicidade' ||
         fullCode.includes('Recorrência Temática de Classificação e Diagnóstico de Gemelares')
       ) {
-        let parsedData: any = null;
+        let parsedData: (NonNullable<React.ComponentProps<typeof UniversalRecurrenceStatsCard>['analytics']> & {
+          donutSlices?: React.ComponentProps<typeof UniversalRecurrenceStatsCard>['slices'];
+          items?: React.ComponentProps<typeof UniversalRecurrenceStatsCard>['slices'];
+          totalQuestions?: number;
+          focus?: string;
+          title?: string;
+        }) | null = null;
         try {
           const trimmed = fullCode.trim();
           if (trimmed.startsWith('{')) parsedData = JSON.parse(trimmed);
@@ -1124,7 +1127,13 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         lang === 'gem-stats-complicacoes' ||
         fullCode.includes('Recorrência Temática de Complicações da Gemelaridade')
       ) {
-        let parsedData: any = null;
+        let parsedData: (NonNullable<React.ComponentProps<typeof UniversalRecurrenceStatsCard>['analytics']> & {
+          donutSlices?: React.ComponentProps<typeof UniversalRecurrenceStatsCard>['slices'];
+          items?: React.ComponentProps<typeof UniversalRecurrenceStatsCard>['slices'];
+          totalQuestions?: number;
+          focus?: string;
+          title?: string;
+        }) | null = null;
         try {
           const trimmed = fullCode.trim();
           if (trimmed.startsWith('{')) parsedData = JSON.parse(trimmed);
@@ -1157,7 +1166,13 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         lang === 'gem-stats-stff' ||
         fullCode.includes('Recorrência Temática de Síndrome da Transfusão Feto-Fetal')
       ) {
-        let parsedData: any = null;
+        let parsedData: (NonNullable<React.ComponentProps<typeof UniversalRecurrenceStatsCard>['analytics']> & {
+          donutSlices?: React.ComponentProps<typeof UniversalRecurrenceStatsCard>['slices'];
+          items?: React.ComponentProps<typeof UniversalRecurrenceStatsCard>['slices'];
+          totalQuestions?: number;
+          focus?: string;
+          title?: string;
+        }) | null = null;
         try {
           const trimmed = fullCode.trim();
           if (trimmed.startsWith('{')) parsedData = JSON.parse(trimmed);
@@ -1190,7 +1205,13 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         lang === 'gem-stats-parto' ||
         fullCode.includes('Recorrência Temática de Parto em Gestação Múltipla')
       ) {
-        let parsedData: any = null;
+        let parsedData: (NonNullable<React.ComponentProps<typeof UniversalRecurrenceStatsCard>['analytics']> & {
+          donutSlices?: React.ComponentProps<typeof UniversalRecurrenceStatsCard>['slices'];
+          items?: React.ComponentProps<typeof UniversalRecurrenceStatsCard>['slices'];
+          totalQuestions?: number;
+          focus?: string;
+          title?: string;
+        }) | null = null;
         try {
           const trimmed = fullCode.trim();
           if (trimmed.startsWith('{')) parsedData = JSON.parse(trimmed);
@@ -1224,7 +1245,13 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         fullCode.includes('Recorrência Estatística em Provas') ||
         fullCode.includes('Frequência Relativa de Cobrança')
       ) {
-        let parsedData: { totalQuestions?: number; items?: any[]; title?: string } | null = null;
+        let parsedData: (NonNullable<React.ComponentProps<typeof UniversalRecurrenceStatsCard>['analytics']> & {
+          donutSlices?: React.ComponentProps<typeof UniversalRecurrenceStatsCard>['slices'];
+          items?: React.ComponentProps<typeof ExamRecurrenceStatsCard>['data'];
+          totalQuestions?: number;
+          focus?: string;
+          title?: string;
+        }) | null = null;
         try {
           const trimmed = fullCode.trim();
           if (trimmed.startsWith('{')) {
@@ -1234,7 +1261,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
           console.warn('[StudyMaterialReader] Erro ao decodificar JSON de exam-stats:', e);
         }
 
-        const rawSlices = (parsedData as any)?.donutSlices || (parsedData as any)?.items;
+        const rawSlices = parsedData?.donutSlices || (parsedData?.items as React.ComponentProps<typeof UniversalRecurrenceStatsCard>['slices'] | undefined);
 
         if (material?.recurrenceStats) {
           elements.push(
@@ -1248,10 +1275,10 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
           elements.push(
             <UniversalRecurrenceStatsCard
               key={`universal-stats-${key}`}
-              analytics={parsedData as any}
+              analytics={parsedData}
               slices={rawSlices}
               totalQuestions={parsedData.totalQuestions}
-              focusTitle={material?.focus || (parsedData as any)?.focus || parsedData.title}
+              focusTitle={material?.focus || parsedData.focus || parsedData.title}
             />
           );
         } else if (parsedData && Array.isArray(parsedData.items) && parsedData.items.length > 0) {
@@ -1327,7 +1354,18 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
           />
         );
       } else if (lang === 'diff-diagnosis') {
-        let diffData: any = null;
+        interface DiffEntity {
+          name?: string;
+          period?: string;
+          feverDuration?: string;
+          uterineSigns?: string;
+          lochia?: string;
+          hallmark?: string;
+          keyConduct?: string;
+          criteria?: string[];
+          conduct?: string;
+        }
+        let diffData: { title?: string; entities?: DiffEntity[] } | null = null;
         try {
           diffData = JSON.parse(fullCode.trim());
         } catch (e) {
@@ -1363,7 +1401,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
               </div>
 
               <div className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-                {diffData.entities.map((ent: any, idx: number) => (
+                {diffData.entities.map((ent: DiffEntity, idx: number) => (
                   <div
                     key={idx}
                     className="p-4 sm:p-5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-900/40 flex flex-col justify-between space-y-3"
@@ -1422,7 +1460,21 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
           );
         }
       } else if (lang === 'clinical-score') {
-        let scoreData: any = null;
+        interface ClinicalScoreParam {
+          parameter?: string;
+          normalRange?: string;
+          alertTrigger?: string;
+          clinicalMeaning?: string;
+        }
+        let scoreData: {
+          title?: string;
+          parameters?: ClinicalScoreParam[];
+          actionThreshold?: {
+            bundleProtocol?: string;
+            triggerCondition?: string;
+            mandatorySteps?: string[];
+          };
+        } | null = null;
         try {
           scoreData = JSON.parse(fullCode.trim());
         } catch (e) {
@@ -1469,7 +1521,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800 bg-white dark:bg-[#121215]">
-                      {scoreData.parameters.map((param: any, pIdx: number) => (
+                      {scoreData.parameters.map((param: ClinicalScoreParam, pIdx: number) => (
                         <tr key={pIdx} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-900/30 transition-colors">
                           <td className="p-3 font-bold text-zinc-900 dark:text-zinc-100">{param.parameter}</td>
                           <td className="p-3 text-zinc-600 dark:text-zinc-300">{param.normalRange}</td>

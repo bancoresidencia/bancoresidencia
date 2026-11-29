@@ -86,11 +86,11 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
       : allFlashcards;
   }, [allFlashcards, filterEssentialOnly]);
 
-  const studyCardsCount = useMemo(() => {
+  const _studyCardsCount = useMemo(() => {
     return baseCardsForDepth.filter((c) => getFlashcardDepth(c) === 'study').length;
   }, [baseCardsForDepth]);
 
-  const reviewCardsCount = useMemo(() => {
+  const _reviewCardsCount = useMemo(() => {
     return baseCardsForDepth.filter((c) => getFlashcardDepth(c) === 'review').length;
   }, [baseCardsForDepth]);
 
@@ -192,7 +192,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
   );
 
   // Helper para verificar se o card é de um subfoco
-  const cardMatchesSubfoco = useCallback(
+  const _cardMatchesSubfoco = useCallback(
     (c: FlashcardItem, specName: string, temaName: string, focoName: string, subfocoName: string) => {
       if (!cardMatchesFoco(c, specName, temaName, focoName)) return false;
       const normSub = normalizeText(subfocoName);
@@ -268,7 +268,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
   };
 
   // Limpar todas as seleções
-  const handleClearSelections = () => {
+  const _handleClearSelections = () => {
     setSelectedNodeKeys(new Set());
   };
 
@@ -836,7 +836,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                               return null;
                             }
 
-                            const matchesFocoQuery =
+                            const _matchesFocoQuery =
                               !normalizedQuery ||
                               matchesTemaQuery ||
                               normalizeText(foc.foco).includes(normalizedQuery);

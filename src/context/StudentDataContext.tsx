@@ -832,7 +832,8 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
       isCorrect: boolean,
       metadata?: Partial<UserAnswerItem>
     ) => {
-      const answerTimestamp = (metadata as any)?.serverAnsweredAt ? new Date((metadata as any).serverAnsweredAt).getTime() : Date.now();
+      const serverAnsweredAt = (metadata as (Partial<UserAnswerItem> & { serverAnsweredAt?: string | number }) | undefined)?.serverAnsweredAt;
+      const answerTimestamp = serverAnsweredAt ? new Date(serverAnsweredAt).getTime() : Date.now();
       const previousAnswer = userAnswersRef.current[questionId];
       const previousAttempts = previousAnswer?.attempts || [];
       const isWritten = Boolean(metadata?.isWritten || !selectedLetter);

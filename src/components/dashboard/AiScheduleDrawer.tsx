@@ -7,7 +7,6 @@ import {
   Plus,
   Clock,
   Brain,
-  AlertOctagon,
   Trophy,
   CheckCircle2,
   Target,

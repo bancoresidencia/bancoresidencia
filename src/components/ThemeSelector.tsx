@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { Sun, Moon, Palette, Check, SlidersHorizontal, ChevronDown } from 'lucide-react';
-import { useTheme, AccentColor, ACCENT_CONFIGS, getEffectiveAccentConfig } from '@/context/ThemeContext';
+import { useTheme, AccentColor, getEffectiveAccentConfig } from '@/context/ThemeContext';
 
 export const ThemeSelector: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
   const { mode, accent, setMode, setAccent, isDashboardCustomizing, toggleDashboardCustomizing, canCustomizeLayout } = useTheme();

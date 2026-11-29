@@ -8,9 +8,6 @@ import {
   Edit2,
   Layers,
   Filter,
-  CheckCircle2,
-  Calendar,
-  Tag,
   FileSpreadsheet,
   RotateCcw
 } from 'lucide-react';

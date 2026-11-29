@@ -58,7 +58,7 @@ const TABS: { id: TabKey; label: string }[] = [
 ];
 
 export const LandingDemoQuestionsSection: React.FC<LandingDemoQuestionsSectionProps> = ({
-  onLoginDemo,
+  onLoginDemo: _onLoginDemo,
   onOpenAuth,
   initialTab = 'revalida',
   initialQuestionIndex = 0,

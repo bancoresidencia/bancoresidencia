@@ -21,12 +21,85 @@ import {
 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 
+export interface VisualSchemeStep {
+  step?: string | number;
+  level?: number;
+  badge?: string;
+  title?: string;
+  desc?: string;
+  description?: string;
+  items?: string[];
+  alert?: string;
+  criteria?: string;
+  therapy?: string;
+  failCriteria?: string;
+}
+
+export interface VisualSchemeScenario {
+  label?: string;
+  badge?: string;
+  title?: string;
+  desc?: string;
+  description?: string;
+  conduct?: string;
+  alert?: string;
+}
+
+export interface VisualSchemePharmacotherapyColumn {
+  title?: string;
+  items?: string[];
+}
+
+export interface VisualSchemeQuadrant {
+  title?: string;
+  percentage?: string;
+  subtitle?: string;
+  items?: string[];
+  alert?: string;
+}
+
+export interface VisualSchemeEvent {
+  time?: string;
+  title?: string;
+  badge?: string;
+  desc?: string;
+  description?: string;
+  conduct?: string;
+}
+
+export interface VisualSchemeBipolarSide {
+  title?: string;
+  items?: string[];
+  alert?: string;
+}
+
+export interface VisualSchemeData {
+  type?: string;
+  title?: string;
+  subtitle?: string;
+  badge?: string;
+  left?: VisualSchemeBipolarSide;
+  right?: VisualSchemeBipolarSide;
+  leftColumn?: VisualSchemeBipolarSide;
+  rightColumn?: VisualSchemeBipolarSide;
+  data?: VisualSchemeData;
+  steps?: VisualSchemeStep[];
+  scenarios?: VisualSchemeScenario[];
+  pharmacotherapy?: { title?: string; columns?: VisualSchemePharmacotherapyColumn[] };
+  footerAlert?: { title?: string; text?: string };
+  quadrants?: VisualSchemeQuadrant[];
+  events?: VisualSchemeEvent[];
+  description?: string;
+  text?: string;
+  desc?: string;
+}
+
 export interface VisualSchemeProps {
   type: 'bipolar' | 'pipeline' | 'scenarios' | 'matrix-4q' | 'timeline' | 'step-up' | string;
   title?: string;
   subtitle?: string;
   badge?: string;
-  data: any;
+  data: VisualSchemeData;
 }
 
 export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
@@ -51,11 +124,10 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
 
   return (
     <div
-      className={`my-8 rounded-3xl border transition-all overflow-hidden ${
-        isDark
+      className={`my-8 rounded-3xl border transition-all overflow-hidden ${isDark
           ? 'bg-[#121215] border-zinc-800 shadow-md'
           : 'bg-white border-zinc-200/90 shadow-xs'
-      }`}
+        }`}
     >
       {/* Cabeçalho Canônico do Esquema */}
       {schemeTitle ? (
@@ -173,7 +245,7 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
         {/* MODELO 2: PIPELINE DECISÓRIO EM ETAPAS (INVESTIGAÇÃO EM CASCATA) */}
         {schemeType === 'pipeline' && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-            {(rawData.steps || rawData.data?.steps || [])?.map((step: any, idx: number) => (
+            {(rawData.steps || rawData.data?.steps || [])?.map((step: VisualSchemeStep, idx: number) => (
               <div
                 key={idx}
                 className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30 p-4 flex flex-col justify-between space-y-3"
@@ -229,7 +301,7 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
         {/* MODELO 3: ESCADA TERAPÊUTICA (STEP-UP PROGRESSIVO) */}
         {schemeType === 'step-up' && (
           <div className="space-y-4">
-            {(rawData.steps || rawData.data?.steps || [])?.map((step: any, idx: number) => {
+            {(rawData.steps || rawData.data?.steps || [])?.map((step: VisualSchemeStep, idx: number) => {
               const level = step.level || idx + 1;
               const isFirst = idx === 0;
               const isLast = idx === (rawData.steps?.length || 1) - 1;
@@ -248,8 +320,8 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
                             level === 1
                               ? '#3B82F6'
                               : level === 2
-                              ? '#F59E0B'
-                              : '#EF4444'
+                                ? '#F59E0B'
+                                : '#EF4444'
                         }}
                       >
                         <TrendingUp className="w-3.5 h-3.5" />
@@ -312,13 +384,13 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
         {schemeType === 'scenarios' && (
           <div className="space-y-5">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-              {(rawData.scenarios || rawData.data?.scenarios || [])?.map((sc: any, idx: number) => {
+              {(rawData.scenarios || rawData.data?.scenarios || [])?.map((sc: VisualSchemeScenario, idx: number) => {
                 const badgeColor =
                   idx === 0
                     ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
                     : idx === 1
-                    ? 'bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-500/30'
-                    : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30';
+                      ? 'bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-500/30'
+                      : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30';
 
                 return (
                   <div
@@ -382,7 +454,7 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
                   </span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {rawData.pharmacotherapy.columns?.map((col: any, idx: number) => (
+                  {rawData.pharmacotherapy.columns?.map((col: VisualSchemePharmacotherapyColumn, idx: number) => (
                     <div key={idx} className="space-y-2">
                       <h5 className="font-bold text-xs text-zinc-800 dark:text-zinc-200">
                         {col.title}
@@ -419,7 +491,7 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
         {/* MODELO 5: MATRIZ 4 QUADRANTES (2x2) */}
         {schemeType === 'matrix-4q' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
-            {(rawData.quadrants || rawData.data?.quadrants || [])?.map((quad: any, idx: number) => {
+            {(rawData.quadrants || rawData.data?.quadrants || [])?.map((quad: VisualSchemeQuadrant, idx: number) => {
               const colorSchemes = [
                 { border: 'border-rose-500/30', bg: 'bg-rose-500/5', text: 'text-rose-700 dark:text-rose-400', badge: 'bg-rose-500/15 text-rose-700 dark:text-rose-400', dot: 'bg-rose-500', alert: 'bg-rose-500/10 border-rose-500/25 text-rose-900 dark:text-rose-300' },
                 { border: 'border-amber-500/30', bg: 'bg-amber-500/5', text: 'text-amber-700 dark:text-amber-400', badge: 'bg-amber-500/15 text-amber-700 dark:text-amber-400', dot: 'bg-amber-500', alert: 'bg-amber-500/10 border-amber-500/25 text-amber-900 dark:text-amber-300' },
@@ -475,7 +547,7 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
         {/* MODELO 6: LINHA DO TEMPO / CRONOLOGIA CLÍNICA */}
         {schemeType === 'timeline' && (
           <div className="space-y-4">
-            {(rawData.events || rawData.steps || []).map((ev: any, idx: number) => (
+            {(rawData.events || rawData.steps || []).map((ev: VisualSchemeEvent, idx: number) => (
               <div
                 key={idx}
                 className="flex items-start gap-4 p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30"

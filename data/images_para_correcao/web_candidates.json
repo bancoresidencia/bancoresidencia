@@ -2769,7 +2769,49 @@
       "web_answer_matched_letter": null,
       "web_answer_matches_local": null,
       "rescued_at": "2026-11-28T22:46:11.267Z"
+    },
+    "questions_expansion_direto__54a103c0-c279-5492-b333-3e9c13a6d9fd": {
+      "source_table": "questions_expansion_direto",
+      "question_id": "54a103c0-c279-5492-b333-3e9c13a6d9fd",
+      "code": "EXP-DIR-176410",
+      "local_filename": "questions_expansion_direto__54a103c0-c279-5492-b333-3e9c13a6d9fd.webp",
+      "width": 474,
+      "height": 495,
+      "page_url": "https://sanarmed.com/q/mulher-77-anos-com-antecedente-de-hipertensatildeo-arterial-doenccedila/",
+      "source_img_url": "https://lunar.cetrus.sanar.com.br/assets/3502c77f-d9db-49d1-a48c-a3379aa59d86.png",
+      "words_used": 25,
+      "matched_options": 0,
+      "total_text_options": 0,
+      "rescued_at": "2026-11-28T23:41:10.038Z"
+    },
+    "questions_expansion_r_plus__6976b9d9-f5b3-53a1-9870-bd11b747d276": {
+      "source_table": "questions_expansion_r_plus",
+      "question_id": "6976b9d9-f5b3-53a1-9870-bd11b747d276",
+      "code": "EXP-RPL-174460",
+      "local_filename": "questions_expansion_r_plus__6976b9d9-f5b3-53a1-9870-bd11b747d276.webp",
+      "width": 675,
+      "height": 508,
+      "page_url": "https://www.medbrave.com.br/questoes/homem-62a-e-trazido-a-unidade-de-emergencia-por-di-ALZLN6",
+      "source_img_url": "https://medbrave.com.br/questions/unicamp-2024-r3/qQ16.jpg",
+      "words_used": 25,
+      "matched_options": 0,
+      "total_text_options": 0,
+      "rescued_at": "2026-11-28T23:41:29.475Z"
+    },
+    "questions_expansion_direto__cd5bc488-0893-5be4-a8e5-b77ae92f8ce8": {
+      "source_table": "questions_expansion_direto",
+      "question_id": "cd5bc488-0893-5be4-a8e5-b77ae92f8ce8",
+      "code": "EXP-DIR-171111",
+      "local_filename": "questions_expansion_direto__cd5bc488-0893-5be4-a8e5-b77ae92f8ce8.webp",
+      "width": 186,
+      "height": 270,
+      "page_url": "https://sanarmed.com/q/homem-de-60-anos-da-entrada-no-pronto-socorro-apos-crise-convulsiva-tonico/",
+      "source_img_url": "https://lunar.cetrus.sanar.com.br/assets/ada8e9e1-2b7c-4b61-8207-d09c680e2773.png",
+      "words_used": 25,
+      "matched_options": 0,
+      "total_text_options": 0,
+      "rescued_at": "2026-11-28T23:41:39.809Z"
     }
   },
-  "updated_at": "2026-11-28T22:46:11.267Z"
+  "updated_at": "2026-11-28T23:41:39.809Z"
 }

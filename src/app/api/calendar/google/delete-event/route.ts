@@ -37,10 +37,10 @@ export async function POST(req: NextRequest) {
       success: true,
       message: 'Evento excluído do Google Agenda com sucesso.'
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('[GoogleCalendarDeleteEvent] Erro:', err);
     return NextResponse.json(
-      { error: err?.message || 'Falha ao excluir evento no Google Calendar.' },
+      { error: err instanceof Error ? err.message : 'Falha ao excluir evento no Google Calendar.' },
       { status: 500 }
     );
   }

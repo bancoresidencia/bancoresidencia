@@ -39,7 +39,7 @@ export interface StudyInkGlobalState {
 const DEFAULT_PEN: Style = { color: 'currentColor', width: 2, opacity: 1, pressure: false }
 const DEFAULT_MARKER: Style = { color: '#facc15', width: 20, opacity: 0.35, pressure: false }
 
-const VALID_TOOLS: readonly Tool[] = ['read', 'pen', 'marker', 'erase', 'lasso', 'line', 'note']
+const _VALID_TOOLS: readonly Tool[] = ['read', 'pen', 'marker', 'erase', 'lasso', 'line', 'note']
 
 let state: StudyInkGlobalState = {
   owner: 'guest',

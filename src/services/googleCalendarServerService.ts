@@ -272,9 +272,17 @@ export async function fetchGoogleCalendarEvents(
   }
 
   const data = await response.json();
-  const items = data.items || [];
+  interface GoogleCalendarRawEvent {
+    id?: string;
+    summary?: string;
+    description?: string;
+    location?: string;
+    start?: { dateTime?: string; date?: string };
+    end?: { dateTime?: string; date?: string };
+  }
+  const items: GoogleCalendarRawEvent[] = Array.isArray(data.items) ? data.items : [];
 
-  return items.map((item: any, idx: number): DailyScheduleSlot => {
+  return items.map((item: GoogleCalendarRawEvent, idx: number): DailyScheduleSlot => {
     const startStr = item.start?.dateTime || item.start?.date || '';
     const endStr = item.end?.dateTime || item.end?.date || '';
 

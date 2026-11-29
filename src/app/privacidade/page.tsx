@@ -159,7 +159,7 @@ export default function PoliticaPrivacidadePage() {
             </p>
             <ol className="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
               <li>
-                <strong>Na própria plataforma:</strong> Abra a aba da Agenda, clique em <em>Configurar</em> e em seguida em <strong>"Desconectar"</strong>. Todos os dados sincronizados serão apagados imediatamente do seu navegador.
+                <strong>Na própria plataforma:</strong> Abra a aba da Agenda, clique em <em>Configurar</em> e em seguida em <strong>&ldquo;Desconectar&rdquo;</strong>. Todos os dados sincronizados serão apagados imediatamente do seu navegador.
               </li>
               <li>
                 <strong>Pela sua conta Google:</strong> Acesse as permissões de segurança da sua conta Google em{' '}

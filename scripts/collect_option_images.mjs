@@ -24,7 +24,9 @@ const OPT_CAND_JSON = path.resolve('data/images_para_correcao/option_candidates.
 
 fs.mkdirSync(OPT_CAND_DIR, { recursive: true });
 
-const BAD_SRC_RE = /logo|avatar|icon|favicon|banner|ads|sprite|emoji|medevo|sanar|estrategia|medway|medcof|medcurso|medgrupo|hardwork|\/api\/images\/website\/|\/assets\/|signature\.webp|r1_direct_access/i;
+const WEB_CANDIDATES_DIR = path.resolve('data/images_para_correcao/web_candidates');
+const WEB_CANDIDATES_JSON = path.resolve('data/images_para_correcao/web_candidates.json');
+const BAD_SRC_RE = /logo|avatar|icon|favicon|banner|ads|sprite|emoji|medevo|sanar_logo|signature\.webp|r1_direct_access|\/api\/images\/website\//i;
 
 function loadOptCandidates() {
   try {
@@ -40,7 +42,7 @@ function saveOptCandidates(store) {
 
 async function extractOptionImagesFromPage(page, affectedLetters) {
   return page.evaluate((letters) => {
-    const isBadSrc = (s) => !s || s.startsWith('data:image/svg') || /logo|avatar|icon|favicon|banner|ads|sprite|emoji|medevo|sanar|estrategia|medway|medcof|medcurso|medgrupo|hardwork|\/api\/images\/website\/|\/assets\/|signature\.webp|r1_direct_access/i.test(s);
+    const isBadSrc = (s) => !s || s.startsWith('data:image/svg') || /logo|avatar|icon|favicon|banner|ads|sprite|emoji|medevo|sanar_logo|signature\.webp|r1_direct_access|\/api\/images\/website\//i.test(s);
     const byLetter = {};
     const allImgs = Array.from(document.querySelectorAll('img')).map(im => {
       const rect = im.getBoundingClientRect();
@@ -51,7 +53,7 @@ async function extractOptionImagesFromPage(page, affectedLetters) {
         top: rect.top,
         el: im
       };
-    }).filter(x => x.src && !isBadSrc(x.src) && x.w >= 60 && x.h >= 60);
+    }).filter(x => x.src && !isBadSrc(x.src) && x.w >= 80 && x.h >= 80);
 
     // 1. Try matching imgs inside containers labeled A), B), C), D), E)
     for (const lt of letters) {
@@ -69,18 +71,22 @@ async function extractOptionImagesFromPage(page, affectedLetters) {
       }
     }
 
-    // 2. Fallback: if we found >= letters.length distinct images in vertical order and none mapped yet
+    // 2. Fallback: if we found >= letters.length distinct images in vertical order
     const mappedCount = Object.keys(byLetter).length;
     if (mappedCount === 0 && allImgs.length >= letters.length) {
       const sorted = allImgs.sort((a, b) => a.top - b.top);
-      // Take the last cluster of `letters.length` images if there is a main image before them, or first N
       const startIdx = sorted.length === letters.length + 1 ? 1 : 0;
       for (let i = 0; i < letters.length; i++) {
         if (sorted[startIdx + i]) byLetter[letters[i]] = sorted[startIdx + i].src;
       }
     }
 
-    return byLetter;
+    // 3. Composite fallback: return largest image if fewer than letters.length found
+    const compositeSrc = (Object.keys(byLetter).length === 0 && allImgs.length > 0)
+      ? allImgs.sort((a, b) => (b.w * b.h) - (a.w * a.h))[0].src
+      : null;
+
+    return { byLetter, compositeSrc };
   }, affectedLetters);
 }
 
@@ -134,11 +140,7 @@ async function main() {
   if (targets.length === 0) return;
 
   const browser = await chromium.launch({ headless: true });
-  const ctx = await browser.newContext({
-    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
-    viewport: { width: 1280, height: 900 }
-  });
-  const page = await ctx.newPage();
+  const page = await browser.newPage();
 
   let rescuedQuestions = 0;
   for (const item of targets) {
@@ -156,13 +158,14 @@ async function main() {
     const letters = (item.affected_options || []).map(o => o.letter).filter(Boolean);
     for (const u of urls) {
       try {
-        await page.goto(u, { waitUntil: 'networkidle', timeout: 18000 }).catch(() => {});
+        await page.goto(u, { waitUntil: 'networkidle', timeout: 18000 }).catch(() => { });
         await page.waitForTimeout(800);
-        const match = await scorePageMatch(page, item.statement, item.options || []);
-        console.log(`     • ${u.slice(0, 60)} -> stmt=${match.stmtRatio}`);
+        const pageText = await page.evaluate(() => document.body?.innerText || '');
+        const match = scorePageMatch(pageText, item.statement, item.options || [], 25);
+        console.log(`     • ${u.slice(0, 60)} -> stmt=${match.stmtRatio} (len=${pageText.length})`);
         if (!match.ok && match.stmtRatio < 0.72) continue;
 
-        const foundMap = await extractOptionImagesFromPage(page, letters);
+        const { byLetter: foundMap, compositeSrc } = await extractOptionImagesFromPage(page, letters);
         const savedOpts = { ...(candStore.items[item.key]?.options || {}) };
         let savedCount = 0;
 
@@ -182,6 +185,36 @@ async function main() {
               rescued_at: new Date().toISOString()
             };
             savedCount++;
+          }
+        }
+
+        if (savedCount === 0 && compositeSrc && !BAD_SRC_RE.test(compositeSrc)) {
+          fs.mkdirSync(WEB_CANDIDATES_DIR, { recursive: true });
+          const mainFn = `${item.key}.webp`;
+          const mainOut = path.join(WEB_CANDIDATES_DIR, mainFn);
+          const info = await downloadToWebp(page, compositeSrc, mainOut);
+          if (info && info.width >= 100 && info.height >= 100) {
+            let wc = { updated_at: new Date().toISOString(), items: {} };
+            try { if (fs.existsSync(WEB_CANDIDATES_JSON)) wc = JSON.parse(fs.readFileSync(WEB_CANDIDATES_JSON, 'utf8')); } catch {}
+            wc.items[item.key] = {
+              source_table: item.source_table,
+              question_id: item.question_id,
+              code: item.code,
+              local_filename: mainFn,
+              width: info.width,
+              height: info.height,
+              page_url: page.url(),
+              source_img_url: compositeSrc,
+              words_used: 25,
+              matched_options: 0,
+              total_text_options: 0,
+              rescued_at: new Date().toISOString()
+            };
+            wc.updated_at = new Date().toISOString();
+            fs.writeFileSync(WEB_CANDIDATES_JSON, JSON.stringify(wc, null, 2));
+            rescuedQuestions++;
+            console.log(`  ✅ Imagem composta salva em web_candidates (${info.width}x${info.height})!`);
+            break;
           }
         }
 

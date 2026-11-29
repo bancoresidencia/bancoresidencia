@@ -307,7 +307,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
   const normalizedQuery = useMemo(() => normalizeText(searchQuery), [searchQuery]);
 
   const continuationTitle = useMemo(() => {
-    if ((mode as any) === 'flashcards') {
+    if ((mode as string) === 'flashcards') {
       return lastFlashcardSession
         ? lastFlashcardSession.deckTitle
         : 'Alta Incidência: Cartões Prioritários (Clínica & Cirurgia)';
@@ -717,7 +717,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
     if (normFoco.includes(normalizedQuery) || normalizedQuery.includes(normFoco)) return true;
     if (normTema.includes(normalizedQuery) || normSpec.includes(normalizedQuery)) return true;
 
-    if ((mode as any) === 'flashcards') {
+    if ((mode as string) === 'flashcards') {
       const cards = getCardsForFoco(specName, temaName, focoName);
       return cards.some(
         (c) =>
@@ -991,7 +991,7 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
     );
   }
 
-  if ((mode as any) === 'flashcards') {
+  if ((mode as string) === 'flashcards') {
     return (
       <div className="space-y-3 animate-in fade-in duration-200">
         {/* Topo Compacto Estilo Anki */}

@@ -13,22 +13,18 @@ import {
   ChevronRight,
   Building,
   Layers,
-  Highlighter,
   Eraser,
   Strikethrough,
   Send,
   HelpCircle,
   Eye,
   EyeOff,
-  Bookmark,
   AlertTriangle,
   Lightbulb,
   Library,
   History,
   FolderPlus,
-  Check,
   RotateCcw,
-  Sparkles,
   AlertCircle,
   Loader2,
   Zap,
@@ -389,17 +385,17 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
   userAnswer,
   historicalAnswer,
   fontSize = 'sm',
-  onChangeFontSize,
-  isBookmarked,
-  onToggleBookmark,
+  onChangeFontSize: _onChangeFontSize,
+  isBookmarked: _isBookmarked,
+  onToggleBookmark: _onToggleBookmark,
   folders,
   onCreateFolder,
   onSaveToFolder,
   savedFolderIds = [],
   activeHighlighterColor: propHighlighterColor,
-  onSelectHighlighterColor,
+  onSelectHighlighterColor: _onSelectHighlighterColor,
   isStrikethroughActive = false,
-  onToggleStrikethrough,
+  onToggleStrikethrough: _onToggleStrikethrough,
   onNextQuestion,
   inkContext = 'question',
   hidePlanBadge = false
@@ -441,7 +437,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
   const isWrittenQuestion = isDiscursiveQuestionType(question.type);
 
   // Tentativa atual de resolução da questão (para isolar rascunhos limpos por tentativa)
-  const attemptStorageKey = inkOwner?.id ? `question_attempt_${inkOwner.id}_${question.id}` : `question_attempt_${question.id}`;
+  const _attemptStorageKey = inkOwner?.id ? `question_attempt_${inkOwner.id}_${question.id}` : `question_attempt_${question.id}`;
   const [solveAttempt, setSolveAttempt] = useState<number>(() => {
     if (typeof window === 'undefined') return 1;
     try {
@@ -1032,7 +1028,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
   ]);
 
   // Helper que verifica se o caractere faz parte de uma palavra (suporte a acentuação e números)
-  const isWordCharacter = (char: string) => /[\p{L}\p{N}_]/u.test(char);
+  const _isWordCharacter = (char: string) => /[\p{L}\p{N}_]/u.test(char);
 
   // Ajusta a selecao sem jamais invadir palavras adjacentes atraves de espacos em branco
   const cleanAndSnapRange = (range: Range): string => {
@@ -1556,7 +1552,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
             : 'text-[18.5px] sm:text-[19px] leading-relaxed';
 
   // Renderizador do enunciado e textos com suporte a destaques múltiplos do marca-texto e sanitização médica
-  const renderHighlightedStatement = (statement: string) => {
+  const _renderHighlightedStatement = (statement: string) => {
     return renderHighlightedText(statement);
   };
 

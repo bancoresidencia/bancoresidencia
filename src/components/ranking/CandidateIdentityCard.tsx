@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { RefreshCw, TrendingUp, Award, Target, Sparkles, Building2, Stethoscope, CheckCircle2 } from 'lucide-react';
+import { RefreshCw, TrendingUp, Award, Target, Sparkles, Building2, Stethoscope } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';

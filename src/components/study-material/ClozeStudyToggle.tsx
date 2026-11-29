@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Eye, EyeOff, Brain, Sparkles } from 'lucide-react';
+import { Eye, EyeOff, Brain } from 'lucide-react';
 
 interface ClozeStudyToggleProps {
   isClozeMode: boolean;

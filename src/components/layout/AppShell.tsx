@@ -6,7 +6,6 @@ import { useRouter, usePathname } from 'next/navigation';
 import {
   Menu,
   X,
-  Sparkles,
   Crown,
   ShieldCheck,
   Flag,

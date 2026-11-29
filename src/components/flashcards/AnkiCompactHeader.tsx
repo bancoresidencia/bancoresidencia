@@ -41,7 +41,7 @@ export const AnkiCompactHeader: React.FC<AnkiCompactHeaderProps> = ({
   onToggleFilterErrorsOnly,
   isShuffleEnabled,
   onToggleShuffle,
-  onOpenAddCard,
+  onOpenAddCard: _onOpenAddCard,
   lastSessionTitle,
   onContinueLastSession
 }) => {

@@ -135,7 +135,7 @@ export interface LandingInstitutionsAndMapSectionProps {
 
 export const LandingInstitutionsAndMapSection: React.FC<LandingInstitutionsAndMapSectionProps> = ({
   onSelectInstitution,
-  onScrollToQuestions
+  onScrollToQuestions: _onScrollToQuestions
 }) => {
   const { accent, mode, accentConfig } = useTheme();
   const isDark = mode === 'dark';

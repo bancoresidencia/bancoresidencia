@@ -4,21 +4,14 @@ import React, { useState, useEffect, useCallback } from 'react';
 import {
   Users,
   Search,
-  Filter,
-  Shield,
-  Sparkles,
-  Calendar,
   AlertCircle,
   CheckCircle2,
-  Clock,
-  MoreVertical,
   X,
   RefreshCw,
   ChevronLeft,
   ChevronRight,
-  UserCheck
 } from 'lucide-react';
-import { Badge, Button } from '@/components/ui';
+import { Button } from '@/components/ui';
 
 interface AdminUser {
   id: string;

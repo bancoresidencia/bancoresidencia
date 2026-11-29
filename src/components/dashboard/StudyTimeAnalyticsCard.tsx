@@ -371,9 +371,9 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <RechartsTooltip
-                    formatter={(value: any, name: any) => [
-                      `${formatSecondsToDetailed(Number(value))} (${((Number(value) / totalSeconds) * 100).toFixed(1)}%)`,
-                      name
+                    formatter={(value, name) => [
+                      `${formatSecondsToDetailed(Number(value ?? 0))} (${((Number(value ?? 0) / totalSeconds) * 100).toFixed(1)}%)`,
+                      String(name ?? '')
                     ]}
                     contentStyle={{
                       backgroundColor: mode === 'dark' ? '#18181b' : '#ffffff',
@@ -445,11 +445,10 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
                   key={idx}
                   onMouseEnter={() => setHoveredPieIndex(idx)}
                   onMouseLeave={() => setHoveredPieIndex(null)}
-                  className={`flex items-center justify-between text-xs p-2 rounded-lg transition-colors cursor-pointer ${
-                    hoveredPieIndex === idx
+                  className={`flex items-center justify-between text-xs p-2 rounded-lg transition-colors cursor-pointer ${hoveredPieIndex === idx
                       ? 'bg-slate-200/80 dark:bg-zinc-800'
                       : 'hover:bg-slate-100 dark:hover:bg-zinc-800/60'
-                  }`}
+                    }`}
                   onClick={() => onNavigateToSpecialty?.(item.name)}
                 >
                   <div className="flex items-center gap-2 min-w-0 pr-2">
@@ -620,15 +619,14 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
                   <td className="py-3 px-3">
                     <div className="flex items-center gap-2">
                       <span
-                        className={`inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 border ${
-                          row.diagnostic.type === 'success'
+                        className={`inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 border ${row.diagnostic.type === 'success'
                             ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/25'
                             : row.diagnostic.type === 'warning'
-                            ? 'text-amber-700 dark:text-amber-400 bg-amber-500/10 border-amber-500/25'
-                            : row.diagnostic.type === 'danger'
-                            ? 'text-rose-700 dark:text-rose-400 bg-rose-500/10 border-rose-500/25'
-                            : 'text-slate-600 dark:text-zinc-400 bg-slate-100 dark:bg-zinc-800 border-slate-200 dark:border-zinc-700'
-                        }`}
+                              ? 'text-amber-700 dark:text-amber-400 bg-amber-500/10 border-amber-500/25'
+                              : row.diagnostic.type === 'danger'
+                                ? 'text-rose-700 dark:text-rose-400 bg-rose-500/10 border-rose-500/25'
+                                : 'text-slate-600 dark:text-zinc-400 bg-slate-100 dark:bg-zinc-800 border-slate-200 dark:border-zinc-700'
+                          }`}
                       >
                         {row.diagnostic.type === 'success' && <CheckCircle2 className="w-3 h-3" />}
                         {row.diagnostic.type === 'danger' && <AlertTriangle className="w-3 h-3" />}

@@ -5,8 +5,6 @@ import {
   Flame,
   Target,
   Award,
-  FileQuestion,
-  ListFilter,
   FileCheck2,
   BarChart2,
   Trophy,
@@ -24,23 +22,18 @@ import {
   Check,
   X,
   CalendarDays,
-  Building2,
-  BookOpen,
   ChevronLeft,
   ChevronRight,
   AlertTriangle,
   RotateCcw,
-  History,
   Layers,
   Search,
   ExternalLink,
   AlertOctagon,
   Brain,
-  TrendingUp,
   AlertCircle,
   Stethoscope,
   Activity,
-  HeartPulse,
   Baby,
   ShieldCheck,
   CheckCircle2,
@@ -49,9 +42,7 @@ import {
   BookmarkPlus,
   RefreshCw,
   Plus,
-  LayoutGrid,
-  GraduationCap,
-  Eye,
+  LayoutGrid,  Eye,
   EyeOff,
   ZoomIn,
 } from 'lucide-react';
@@ -127,14 +118,12 @@ import {
 } from '@/services/userScheduledTasksService';
 import {
   buildGoogleCalendarTemplateUrl,
-  requestGoogleCalendarAccessToken,
   startGoogleOAuthPopup,
   fetchTodayEventsFromGoogleApi,
   createEventInGoogleCalendarApi,
   startGoogleOAuthRedirect,
   extractGoogleTokenFromUrlHash,
   extractGoogleAuthErrorFromUrl,
-  getGoogleOAuthRedirectUri,
   generateIcsContent,
   downloadIcsFile,
   createEventsBatchInGoogleCalendarApi,
@@ -168,12 +157,12 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
   allLists,
   onNavigate,
   onContinueList,
-  modalidade,
+  modalidade: _modalidade,
   onStartOfficialExam,
   onNavigateToBancoWithSpecialty,
   onStartSimuladoExpress,
   onStartTopicPractice,
-  onNavigateToBancoWithSubfoco,
+  onNavigateToBancoWithSubfoco: _onNavigateToBancoWithSubfoco,
   userAnswers
 }) => {
   const { accentConfig, mode, isDashboardCustomizing, setIsDashboardCustomizing, setCanCustomizeLayout } = useTheme();
@@ -257,7 +246,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
     };
 
     if (userAnswers && Object.keys(userAnswers).length > 0) {
-      Object.values(userAnswers).forEach((ans: any) => {
+      Object.values(userAnswers).forEach((ans) => {
         if (!ans) return;
         if (accuracyPeriod === '7d') {
           const t = ans.timestamp || (ans.serverAnsweredAt ? new Date(ans.serverAnsweredAt).getTime() : 0);
@@ -413,7 +402,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
   const formattedTodayStudy = formatSecondsToDetailed(currentTodayStudySeconds);
 
   // Sessões salvas pelo cronômetro no site para hoje
-  const todayRecordedSessions = React.useMemo(() => {
+  const _todayRecordedSessions = React.useMemo(() => {
     const todayStr = getLocalDateStr(new Date());
     if (!allSessions || allSessions.length === 0) return [];
     return allSessions.filter((s) => {
@@ -423,7 +412,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
   }, [allSessions]);
 
   // Sequência da semana vigente (Segunda a Domingo) para o StreakTracker
-  const currentWeekStreak = React.useMemo(() => {
+  const _currentWeekStreak = React.useMemo(() => {
     const now = new Date();
     const dayOfWeek = now.getDay(); // 0 = Domingo, 1 = Segunda, ...
     const diffToMonday = (dayOfWeek + 6) % 7;
@@ -657,9 +646,9 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
   // Tier cromático do percentil independente com suporte a modo claro/escuro
   const percentileTier = getPercentileColor(effectivePercentile);
   const isPercentileCalibrating = (rankingPercentile === null && (stats.percentileInfo.status === 'locked' || stats.percentileInfo.status === 'unranked'));
-  const percentileCardBg = mode === 'light' ? percentileTier.cardBgLight : percentileTier.cardBgDark;
-  const percentileCardBorder = mode === 'light' ? percentileTier.cardBorderLight : percentileTier.cardBorderDark;
-  const percentileTextColor = mode === 'light' ? percentileTier.textLight : percentileTier.textDark;
+  const _percentileCardBg = mode === 'light' ? percentileTier.cardBgLight : percentileTier.cardBgDark;
+  const _percentileCardBorder = mode === 'light' ? percentileTier.cardBorderLight : percentileTier.cardBorderDark;
+  const _percentileTextColor = mode === 'light' ? percentileTier.textLight : percentileTier.textDark;
 
   // Histórico de Provas Oficiais e Simulados Recentes
   const [officialExamsHistory, setOfficialExamsHistory] = useState<RecentExamRecord[]>(() => getRecentOfficialExams());
@@ -682,7 +671,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
 
     // 1. Especialidades, temas, focos e subfocos vistos em questões respondidas
     if (userAnswers) {
-      Object.values(userAnswers).forEach((ans: any) => {
+      Object.values(userAnswers).forEach((ans) => {
         if (ans.specialty) seenTopics.add(String(ans.specialty).toLowerCase());
         if (ans.tema) seenTopics.add(String(ans.tema).toLowerCase());
         if (ans.foco) seenTopics.add(String(ans.foco).toLowerCase());
@@ -704,7 +693,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
         if (rawFc) {
           const parsed = JSON.parse(rawFc);
           if (Array.isArray(parsed)) {
-            parsed.forEach((fc: any) => {
+            parsed.forEach((fc: { specialty?: string; tema?: string; foco?: string; subfoco?: string; title?: string }) => {
               if (fc.specialty) seenTopics.add(String(fc.specialty).toLowerCase());
               if (fc.tema) seenTopics.add(String(fc.tema).toLowerCase());
               if (fc.foco) seenTopics.add(String(fc.foco).toLowerCase());
@@ -723,7 +712,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
         if (rawMaterials) {
           const parsedMat = JSON.parse(rawMaterials);
           if (Array.isArray(parsedMat)) {
-            parsedMat.forEach((m: any) => {
+            parsedMat.forEach((m: { specialty?: string; tema?: string; foco?: string; title?: string }) => {
               if (m.specialty) seenTopics.add(String(m.specialty).toLowerCase());
               if (m.tema) seenTopics.add(String(m.tema).toLowerCase());
               if (m.foco) seenTopics.add(String(m.foco).toLowerCase());
@@ -845,7 +834,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
   }, [activeCentralDrawer]);
 
   // Histórico recente dos últimos 5 dias para o Mini Sparkline de Aproveitamento
-  const recentDailyAccuracy = React.useMemo(() => {
+  const _recentDailyAccuracy = React.useMemo(() => {
     if (!stats.historyByDay || stats.historyByDay.length === 0) return [];
     return stats.historyByDay.slice(-5).map((d) => {
       const acc = d.answered > 0 ? Math.round((d.correct / d.answered) * 100) : 0;
@@ -923,7 +912,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
   ], []);
 
   // Helper de status inteligente (elimina fadiga de alerta e evita "Atenção" em amostras pequenas)
-  const getAreaStatus = (total: number, accuracy: number) => {
+  const _getAreaStatus = (total: number, accuracy: number) => {
     if (total === 0) return { label: 'Sem dados', color: 'text-zinc-400 dark:text-zinc-500 bg-zinc-500/10 border-zinc-500/20' };
     if (total < 10) return { label: 'Calibrando', color: 'text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/80 border-zinc-200 dark:border-zinc-700/60' };
     if (accuracy >= 75) return { label: 'Forte', color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20' };
@@ -1190,7 +1179,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
     return DETAILED_MNEMONICS_MAP[areaKey] || DETAILED_MNEMONICS_MAP['cirurgia'];
   }, [recommendedArea?.id]);
 
-  const activeMnemonic = React.useMemo(() => {
+  const _activeMnemonic = React.useMemo(() => {
     return {
       title: activeDetailedMnemonic.title,
       content: activeDetailedMnemonic.content,
@@ -1249,8 +1238,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
     ? CLINICAL_TIPS_DATABASE[devCardIndex]
     : activeClinicalTip;
 
-  const currentTipIndex = devCardIndex !== null 
-    ? devCardIndex 
+  const currentTipIndex = devCardIndex !== null
+    ? devCardIndex
     : CLINICAL_TIPS_DATABASE.findIndex(t => t.id === activeClinicalTip?.id);
 
   // 3.1. Estado de favoritar Dica do Dia no FSRS (persistido no localStorage)
@@ -1353,12 +1342,12 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
 
   const [googleRoutinePreset, setGoogleRoutinePreset] = useState<'internato' | 'plantao' | 'estudos'>(() => {
     if (typeof window !== 'undefined') {
-      return (localStorage.getItem('bancoresidencia_google_routine_preset') as any) || 'internato';
+      return (localStorage.getItem('bancoresidencia_google_routine_preset') as 'internato' | 'plantao' | 'estudos') || 'internato';
     }
     return 'internato';
   });
 
-  const [lastCalendarSyncTime, setLastCalendarSyncTime] = useState<string>(() => {
+  const [_lastCalendarSyncTime, setLastCalendarSyncTime] = useState<string>(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('bancoresidencia_google_last_sync') || 'Hoje às 08:30';
     }
@@ -1366,7 +1355,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
   });
 
   const [isGoogleModalOpen, setIsGoogleModalOpen] = useState(false);
-  const [simulatedHour, setSimulatedHour] = useState<number | null>(null);
+  const [simulatedHour, _setSimulatedHour] = useState<number | null>(null);
 
   // DailyScheduleSlot importada de ./dashboard/scheduleTypes
 
@@ -1434,13 +1423,13 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
     freeGaps: Array<{ startTime: string; endTime: string; durationMinutes: number }>;
     suggestions: DailyScheduleSlot[];
   } | null>(null);
-  const [showAiSchedulePanel, setShowAiSchedulePanel] = useState(false);
+  const [_showAiSchedulePanel, setShowAiSchedulePanel] = useState(false);
   const [showAiScheduleDrawer, setShowAiScheduleDrawer] = useState(false);
   const [isBatchSyncing, setIsBatchSyncing] = useState(false);
 
   const [calendarSyncMode, setCalendarSyncMode] = useState<'ical' | 'api'>(() => {
     if (typeof window !== 'undefined') {
-      return (localStorage.getItem('bancoresidencia_google_calendar_mode') as any) || 'api';
+      return (localStorage.getItem('bancoresidencia_google_calendar_mode') as 'ical' | 'api') || 'api';
     }
     return 'api';
   });
@@ -1464,13 +1453,13 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
     }
     return {};
   });
-  const [isBatchSyncCompleted, setIsBatchSyncCompleted] = useState<boolean>(() => {
+  const [_isBatchSyncCompleted, setIsBatchSyncCompleted] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('bancoresidencia_batch_sync_completed') === 'true';
     }
     return false;
   });
-  const [syncSuccessAnimation, setSyncSuccessAnimation] = useState<boolean>(false);
+  const [_syncSuccessAnimation, setSyncSuccessAnimation] = useState<boolean>(false);
 
   const cleanEventDescription = (desc?: string) => {
     if (!desc) return '';
@@ -1492,7 +1481,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
 
   // ── ESTADOS E RECURSOS DA CENTRAL DE AGENDA OTIMIZADA (2 COLUNAS & ADAPTAÇÃO MÉDICA) ──
   const [timelineFilter, setTimelineFilter] = useState<TimelineFilter>('todos');
-  const [showAddManualSlot, setShowAddManualSlot] = useState(false);
+  const [_showAddManualSlot, setShowAddManualSlot] = useState(false);
   const [showAddManualModal, setShowAddManualModal] = useState(false);
   const [showDelayModal, setShowDelayModal] = useState(false);
   const [customDelayMinutes, setCustomDelayMinutes] = useState(60);
@@ -1588,7 +1577,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
     const newSlot: DailyScheduleSlot = {
       id: `manual_slot_${Date.now()}`,
       title: manualSlotTitle.trim(),
-      category: manualSlotCategory as any,
+      category: manualSlotCategory as DailyScheduleSlot['category'],
       startTime: manualSlotStart,
       endTime: manualSlotEnd,
       startMinutes: startMins,
@@ -1669,10 +1658,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
       setSyncSuccessAnimation(true);
       setTimeout(() => setSyncSuccessAnimation(false), 4500);
       return true;
-    } catch (err: any) {
-      const msg = err?.name === 'TimeoutError'
+    } catch (err: unknown) {
+      const msg = err instanceof Error && err.name === 'TimeoutError'
         ? 'Tempo limite esgotado ao acessar o link. Verifique a URL.'
-        : (err?.message || 'Falha ao sincronizar agenda.');
+        : (err instanceof Error ? err.message : 'Falha ao sincronizar agenda.');
       if (!isSilent) {
         setCalendarSyncError(msg);
       } else {
@@ -1703,7 +1692,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
           fetchGoogleCalendarAccountEmail(storedToken)
         ]);
 
-        setRealCalendarEvents(events as any);
+        setRealCalendarEvents(events as DailyScheduleSlot[]);
         const nowStr = `Hoje às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
         setLastCalendarSyncTime(nowStr);
 
@@ -1768,7 +1757,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
           fetchGoogleCalendarAccountEmail(storedToken)
         ])
           .then(([events, accountEmail]) => {
-            setRealCalendarEvents(events as any);
+            setRealCalendarEvents(events as DailyScheduleSlot[]);
             const nowStr = `Hoje às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
             setLastCalendarSyncTime(nowStr);
 
@@ -1828,7 +1817,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
         fetchGoogleCalendarAccountEmail(tokenFromHash)
       ])
         .then(([events, accountEmail]) => {
-          setRealCalendarEvents(events as any);
+          setRealCalendarEvents(events as DailyScheduleSlot[]);
           const nowStr = `Hoje às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
           setLastCalendarSyncTime(nowStr);
           setIsGoogleCalendarConnected(true);
@@ -1947,7 +1936,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
             fetchGoogleCalendarAccountEmail(accessToken).catch(() => null)
           ]);
 
-          setRealCalendarEvents(events as any);
+          setRealCalendarEvents(events as DailyScheduleSlot[]);
           const nowStr = `Hoje às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
           setLastCalendarSyncTime(nowStr);
 
@@ -1971,15 +1960,16 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
           setSyncSuccessAnimation(true);
           setTimeout(() => setSyncSuccessAnimation(false), 4500);
           setIsGoogleModalOpen(false);
-        } catch (fetchErr: any) {
-          setCalendarSyncError(fetchErr?.message || 'Falha ao buscar eventos da Google Calendar API.');
+        } catch (fetchErr: unknown) {
+          setCalendarSyncError(fetchErr instanceof Error ? fetchErr.message : 'Falha ao buscar eventos da Google Calendar API.');
         } finally {
           setIsSyncingCalendar(false);
         }
       },
-      (oauthErr) => {
+      (oauthErr: unknown) => {
         setIsSyncingCalendar(false);
-        const rawMsg = oauthErr?.message || oauthErr?.error || '';
+        const errObj = typeof oauthErr === 'object' && oauthErr !== null ? (oauthErr as { message?: string; error?: string }) : null;
+        const rawMsg = errObj?.message || errObj?.error || '';
         if (rawMsg.includes('popup_closed')) {
           setCalendarSyncError('A janela de autenticação foi fechada antes da confirmação. Ao reabrir, se ver a tela vermelha de aviso, clique em "Avançado" → "Acessar Hippocampus" para autorizar.');
         } else if (rawMsg.includes('Popup bloqueado')) {
@@ -2057,7 +2047,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
         });
         window.open(templateUrl, '_blank', 'noopener,noreferrer');
       }
-    } catch (err: any) {
+    } catch (_err: unknown) {
       const templateUrl = buildGoogleCalendarTemplateUrl({
         title: slot.title,
         startTime: slot.startTime,
@@ -2200,7 +2190,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
       if (typeof window !== 'undefined') {
         localStorage.removeItem('bancoresidencia_batch_sync_completed');
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.warn('Falha na análise de IA:', err);
       // Fallback heurístico inteligente enriquecido
       const customHint = commandToUse ? ` (orientado por: "${commandToUse}")` : '';
@@ -2273,7 +2263,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
     }
   };
 
-  const handleAddSuggestedTask = (task: DailyScheduleSlot) => {
+  const _handleAddSuggestedTask = (task: DailyScheduleSlot) => {
     const item = { ...task, isAiSuggested: true };
     setUserScheduledTasks((prev) => {
       if (prev.some(t => t.id === task.id)) return prev;
@@ -2283,7 +2273,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
     setCalendarSyncSuccessMsg(`Bloco "${task.title}" adicionado ao seu cronograma!`);
   };
 
-  const handleAddAllSuggestedTasks = () => {
+  const _handleAddAllSuggestedTasks = () => {
     if (!scheduleAiAnalysis?.suggestions || scheduleAiAnalysis.suggestions.length === 0) return;
     setUserScheduledTasks((prev) => {
       const prevIds = new Set(prev.map(p => p.id));
@@ -2401,8 +2391,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
       if (typeof window !== 'undefined') {
         localStorage.setItem('bancoresidencia_batch_sync_completed', 'true');
       }
-    } catch (err: any) {
-      setCalendarSyncError(err?.message || 'Falha ao sincronizar tarefas com Google Agenda.');
+    } catch (err: unknown) {
+      setCalendarSyncError(err instanceof Error ? err.message : 'Falha ao sincronizar tarefas com Google Agenda.');
     } finally {
       setIsBatchSyncing(false);
     }
@@ -2440,7 +2430,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
   }, [isGoogleCalendarConnected, realCalendarEvents, userScheduledTasks]);
 
   // Lista filtrada para a visualização na Linha do Tempo (Todos / Tarefas / Somente Estudos / Google Agenda)
-  const filteredDaySchedule = React.useMemo(() => {
+  const _filteredDaySchedule = React.useMemo(() => {
     if (timelineFilter === 'estudos') {
       return daySchedule.filter(s => s.isStudySession || s.source === 'plataforma' || s.isAiSuggested);
     }
@@ -3242,7 +3232,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
             return (
               <FigmaCardWrapper
                 compactIcon={<Flame aria-hidden="true" />}
-                compactContent={<><strong>{stats.streakDays} {stats.streakDays === 1 ? "dia consecutivo" : "dias consecutivos"}</strong><div className="mini-week">{weeklyDays.map(d=><span key={d.dateFormatted} title={d.dateFormatted+" · "+d.answered+" questões"} data-active={d.answered>0}>{d.label}</span>)}</div></>}
+                compactContent={<><strong>{stats.streakDays} {stats.streakDays === 1 ? "dia consecutivo" : "dias consecutivos"}</strong><div className="mini-week">{weeklyDays.map(d => <span key={d.dateFormatted} title={d.dateFormatted + " · " + d.answered + " questões"} data-active={d.answered > 0}>{d.label}</span>)}</div></>}
                 summary={`${stats.streakDays} dias · ${todayAnswered}/${dailyGoal} questões`}
                 key={cardConfig.id}
                 config={cardConfig}
@@ -3263,9 +3253,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <div
-                          className={`w-8 h-8 rounded-xl flex items-center justify-center shadow-xs border border-zinc-200/60 dark:border-zinc-800/80 transition-transform ${
-                            isDailyGoalMet ? 'ring-2 ring-emerald-500/30 scale-105' : ''
-                          }`}
+                          className={`w-8 h-8 rounded-xl flex items-center justify-center shadow-xs border border-zinc-200/60 dark:border-zinc-800/80 transition-transform ${isDailyGoalMet ? 'ring-2 ring-emerald-500/30 scale-105' : ''
+                            }`}
                           style={{
                             backgroundColor: accentConfig.bgRgba,
                             color: accentConfig.primaryHex
@@ -3509,138 +3498,138 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                 ? 'color-mix(in srgb, var(--primary-color, #2563eb) 65%, #ffffff)'
                 : accentConfig.primaryHex;
             const accuracyGauge = (() => {
-                      const pct = Math.max(0, Math.min(100, periodStats.answered > 0 ? animatedAccuracy : 0));
-                      const radius = 62;
-                      const cx = 95;
-                      const cy = 76;
-                      const arcLength = Math.PI * radius; // ~194.78
-                      const strokeDashoffset = arcLength * (1 - pct / 100);
+              const pct = Math.max(0, Math.min(100, periodStats.answered > 0 ? animatedAccuracy : 0));
+              const radius = 62;
+              const cx = 95;
+              const cy = 76;
+              const arcLength = Math.PI * radius; // ~194.78
+              const strokeDashoffset = arcLength * (1 - pct / 100);
 
-                      // Coordenadas trigonométricas do ponteiro luminoso (de PI radianos a 0 radianos)
-                      const angle = Math.PI * (pct / 100);
-                      const dotX = cx - radius * Math.cos(angle);
-                      const dotY = cy - radius * Math.sin(angle);
+              // Coordenadas trigonométricas do ponteiro luminoso (de PI radianos a 0 radianos)
+              const angle = Math.PI * (pct / 100);
+              const _dotX = cx - radius * Math.cos(angle);
+              const _dotY = cy - radius * Math.sin(angle);
 
-                      // Marcadores de escala (Ticks sutis do velocímetro)
-                      const ticks = [0, 0.25, 0.5, 0.75, 1];
+              // Marcadores de escala (Ticks sutis do velocímetro)
+              const ticks = [0, 0.25, 0.5, 0.75, 1];
 
-                      // Gradiente da cor do sistema: mais escuro no começo (0%) e mais claro no final (100%)
-                      const themeGaugeGradient = (() => {
-                        switch (accentConfig.id) {
-                          case 'rose':
-                            return { dark: '#be123c', mid: '#e11d48', light: '#fb7185' };
-                          case 'red':
-                            return { dark: '#991b1b', mid: '#dc2626', light: '#f87171' };
-                          case 'blue':
-                            return { dark: '#1e40af', mid: '#2563eb', light: '#60a5fa' };
-                          case 'green':
-                            return { dark: '#065f46', mid: '#059669', light: '#34d399' };
-                          case 'orange':
-                            return { dark: '#9a3412', mid: '#ea580c', light: '#fb923c' };
-                          case 'purple':
-                            return { dark: '#5b21b6', mid: '#7c3aed', light: '#c084fc' };
-                          case 'neutral':
-                            return mode === 'dark'
-                              ? { dark: '#52525b', mid: '#a1a1aa', light: '#ffffff' }
-                              : { dark: '#27272a', mid: '#52525b', light: '#a1a1aa' };
-                          default:
-                            return {
-                              dark: accentConfig.hoverHex || accentConfig.primaryHex,
-                              mid: accentConfig.primaryHex,
-                              light: accentConfig.chartPalette?.[1] || accentConfig.primaryHex
-                            };
-                        }
-                      })();
+              // Gradiente da cor do sistema: mais escuro no começo (0%) e mais claro no final (100%)
+              const themeGaugeGradient = (() => {
+                switch (accentConfig.id) {
+                  case 'rose':
+                    return { dark: '#be123c', mid: '#e11d48', light: '#fb7185' };
+                  case 'red':
+                    return { dark: '#991b1b', mid: '#dc2626', light: '#f87171' };
+                  case 'blue':
+                    return { dark: '#1e40af', mid: '#2563eb', light: '#60a5fa' };
+                  case 'green':
+                    return { dark: '#065f46', mid: '#059669', light: '#34d399' };
+                  case 'orange':
+                    return { dark: '#9a3412', mid: '#ea580c', light: '#fb923c' };
+                  case 'purple':
+                    return { dark: '#5b21b6', mid: '#7c3aed', light: '#c084fc' };
+                  case 'neutral':
+                    return mode === 'dark'
+                      ? { dark: '#52525b', mid: '#a1a1aa', light: '#ffffff' }
+                      : { dark: '#27272a', mid: '#52525b', light: '#a1a1aa' };
+                  default:
+                    return {
+                      dark: accentConfig.hoverHex || accentConfig.primaryHex,
+                      mid: accentConfig.primaryHex,
+                      light: accentConfig.chartPalette?.[1] || accentConfig.primaryHex
+                    };
+                }
+              })();
 
-                      return (
-                        <div className="relative flex flex-col items-center justify-center pt-0.5 pb-0.5">
-                          <div className="relative w-44 sm:w-48 h-20 sm:h-22 overflow-hidden flex items-end justify-center">
-                            <svg viewBox="0 0 190 90" className="w-full h-full overflow-visible">
-                              <defs>
-                                <linearGradient id={`gaugeGrad-${cardConfig.id}`} x1="0" y1="0" x2="1" y2="0">
-                                  <stop offset="0%" stopColor={themeGaugeGradient.dark} />
-                                  <stop offset="60%" stopColor={themeGaugeGradient.mid} />
-                                  <stop offset="100%" stopColor={themeGaugeGradient.light} />
-                                </linearGradient>
-                              </defs>
+              return (
+                <div className="relative flex flex-col items-center justify-center pt-0.5 pb-0.5">
+                  <div className="relative w-44 sm:w-48 h-20 sm:h-22 overflow-hidden flex items-end justify-center">
+                    <svg viewBox="0 0 190 90" className="w-full h-full overflow-visible">
+                      <defs>
+                        <linearGradient id={`gaugeGrad-${cardConfig.id}`} x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" stopColor={themeGaugeGradient.dark} />
+                          <stop offset="60%" stopColor={themeGaugeGradient.mid} />
+                          <stop offset="100%" stopColor={themeGaugeGradient.light} />
+                        </linearGradient>
+                      </defs>
 
-                              {/* Ticks sutis no contorno do velocímetro */}
-                              {ticks.map((t, idx) => {
-                                const a = Math.PI * t;
-                                const x1 = cx - 70 * Math.cos(a);
-                                const y1 = cy - 70 * Math.sin(a);
-                                const x2 = cx - 74 * Math.cos(a);
-                                const y2 = cy - 74 * Math.sin(a);
-                                return (
-                                  <line
-                                    key={idx}
-                                    x1={x1}
-                                    y1={y1}
-                                    x2={x2}
-                                    y2={y2}
-                                    stroke="currentColor"
-                                    strokeWidth="1.5"
-                                    strokeLinecap="round"
-                                    className="text-zinc-300 dark:text-zinc-700/80"
-                                  />
-                                );
-                              })}
+                      {/* Ticks sutis no contorno do velocímetro */}
+                      {ticks.map((t, idx) => {
+                        const a = Math.PI * t;
+                        const x1 = cx - 70 * Math.cos(a);
+                        const y1 = cy - 70 * Math.sin(a);
+                        const x2 = cx - 74 * Math.cos(a);
+                        const y2 = cy - 74 * Math.sin(a);
+                        return (
+                          <line
+                            key={idx}
+                            x1={x1}
+                            y1={y1}
+                            x2={x2}
+                            y2={y2}
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            className="text-zinc-300 dark:text-zinc-700/80"
+                          />
+                        );
+                      })}
 
-                              {/* Trilho de fundo (arco escuro) */}
-                              <path
-                                d={`M ${cx - radius} ${cy} A ${radius} ${radius} 0 0 1 ${cx + radius} ${cy}`}
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="7.5"
-                                strokeLinecap="round"
-                                className="text-zinc-100 dark:text-zinc-800/80"
-                              />
+                      {/* Trilho de fundo (arco escuro) */}
+                      <path
+                        d={`M ${cx - radius} ${cy} A ${radius} ${radius} 0 0 1 ${cx + radius} ${cy}`}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="7.5"
+                        strokeLinecap="round"
+                        className="text-zinc-100 dark:text-zinc-800/80"
+                      />
 
-                              {/* Arco ativo com gradiente suave */}
-                              <path
-                                d={`M ${cx - radius} ${cy} A ${radius} ${radius} 0 0 1 ${cx + radius} ${cy}`}
-                                fill="none"
-                                stroke={`url(#gaugeGrad-${cardConfig.id})`}
-                                strokeWidth="7.5"
-                                strokeLinecap="round"
-                                strokeDasharray={arcLength}
-                                strokeDashoffset={strokeDashoffset}
-                                className="transition-all duration-700 ease-out"
-                              />
-                            </svg>
+                      {/* Arco ativo com gradiente suave */}
+                      <path
+                        d={`M ${cx - radius} ${cy} A ${radius} ${radius} 0 0 1 ${cx + radius} ${cy}`}
+                        fill="none"
+                        stroke={`url(#gaugeGrad-${cardConfig.id})`}
+                        strokeWidth="7.5"
+                        strokeLinecap="round"
+                        strokeDasharray={arcLength}
+                        strokeDashoffset={strokeDashoffset}
+                        className="transition-all duration-700 ease-out"
+                      />
+                    </svg>
 
-                            {/* Valor Central Dentro do Arco */}
-                            <div className="absolute inset-x-0 bottom-0.5 flex flex-col items-center text-center pointer-events-none">
-                              <div className="flex items-baseline justify-center">
-                                <span className="text-3xl font-black font-sans tracking-tight text-zinc-900 dark:text-zinc-100">
-                                  {periodStats.answered > 0 ? animatedAccuracy.toFixed(1) : '0.0'}
-                                </span>
-                                <span
-                                  className="text-sm font-bold font-sans ml-0.5"
-                                  style={{ color: accentConfig.primaryHex }}
-                                >
-                                  %
-                                </span>
-                              </div>
-                              <span className="text-[9px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mt-0.5">
-                                Taxa de Acertos
-                              </span>
-                            </div>
+                    {/* Valor Central Dentro do Arco */}
+                    <div className="absolute inset-x-0 bottom-0.5 flex flex-col items-center text-center pointer-events-none">
+                      <div className="flex items-baseline justify-center">
+                        <span className="text-3xl font-black font-sans tracking-tight text-zinc-900 dark:text-zinc-100">
+                          {periodStats.answered > 0 ? animatedAccuracy.toFixed(1) : '0.0'}
+                        </span>
+                        <span
+                          className="text-sm font-bold font-sans ml-0.5"
+                          style={{ color: accentConfig.primaryHex }}
+                        >
+                          %
+                        </span>
+                      </div>
+                      <span className="text-[9px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mt-0.5">
+                        Taxa de Acertos
+                      </span>
+                    </div>
 
-                            {/* Labels de 0% e 100% */}
-                            <span className="absolute left-1 bottom-0.5 text-[8px] font-mono text-zinc-400 dark:text-zinc-600">0%</span>
-                            <span className="absolute right-1 bottom-0.5 text-[8px] font-mono text-zinc-400 dark:text-zinc-600">100%</span>
-                          </div>
+                    {/* Labels de 0% e 100% */}
+                    <span className="absolute left-1 bottom-0.5 text-[8px] font-mono text-zinc-400 dark:text-zinc-600">0%</span>
+                    <span className="absolute right-1 bottom-0.5 text-[8px] font-mono text-zinc-400 dark:text-zinc-600">100%</span>
+                  </div>
 
-                          {/* Pill Informativo: Questões Resolvidas */}
-                          <div className="mt-1.5 inline-flex items-center justify-center px-3 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/60 dark:border-zinc-700/60 text-[10px] text-zinc-600 dark:text-zinc-400">
-                            <span>
-                              <strong className="text-zinc-900 dark:text-zinc-100 font-sans">{periodStats.correct}</strong> de {periodStats.answered} questões
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    })();
+                  {/* Pill Informativo: Questões Resolvidas */}
+                  <div className="mt-1.5 inline-flex items-center justify-center px-3 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/60 dark:border-zinc-700/60 text-[10px] text-zinc-600 dark:text-zinc-400">
+                    <span>
+                      <strong className="text-zinc-900 dark:text-zinc-100 font-sans">{periodStats.correct}</strong> de {periodStats.answered} questões
+                    </span>
+                  </div>
+                </div>
+              );
+            })();
             return (
               <FigmaCardWrapper
                 compactIcon={<Award aria-hidden="true" />}
@@ -3681,18 +3670,16 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                       <div className="relative grid grid-cols-2 bg-zinc-100 dark:bg-zinc-800/90 p-0.5 rounded-lg border border-zinc-200/70 dark:border-zinc-700/60 min-w-[104px]">
                         <span
                           aria-hidden="true"
-                          className={`pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-md bg-white dark:bg-zinc-700 shadow-2xs transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                            accuracyPeriod === '7d' ? 'translate-x-full' : 'translate-x-0'
-                          }`}
+                          className={`pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-md bg-white dark:bg-zinc-700 shadow-2xs transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${accuracyPeriod === '7d' ? 'translate-x-full' : 'translate-x-0'
+                            }`}
                         />
                         <button
                           type="button"
                           onClick={() => setAccuracyPeriod('geral')}
-                          className={`relative z-10 text-[10px] px-2 py-0.5 rounded-md font-bold transition-colors cursor-pointer text-center ${
-                            accuracyPeriod === 'geral'
+                          className={`relative z-10 text-[10px] px-2 py-0.5 rounded-md font-bold transition-colors cursor-pointer text-center ${accuracyPeriod === 'geral'
                               ? ''
                               : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
-                          }`}
+                            }`}
                           style={accuracyPeriod === 'geral' ? { color: activePillColor } : undefined}
                         >
                           Geral
@@ -3700,11 +3687,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         <button
                           type="button"
                           onClick={() => setAccuracyPeriod('7d')}
-                          className={`relative z-10 text-[10px] px-2 py-0.5 rounded-md font-bold transition-colors cursor-pointer text-center ${
-                            accuracyPeriod === '7d'
+                          className={`relative z-10 text-[10px] px-2 py-0.5 rounded-md font-bold transition-colors cursor-pointer text-center ${accuracyPeriod === '7d'
                               ? ''
                               : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
-                          }`}
+                            }`}
                           style={accuracyPeriod === '7d' ? { color: activePillColor } : undefined}
                         >
                           7 Dias
@@ -3715,8 +3701,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                     {/* Velocímetro Radial de Precisão (Semicírculo Gauge) */}
                     {accuracyGauge}
 
-                  {/* Desempenho por Dificuldade (Sem números fictícios quando 0 questões) */}
-                  <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800/80 space-y-1.5">
+                    {/* Desempenho por Dificuldade (Sem números fictícios quando 0 questões) */}
+                    <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800/80 space-y-1.5">
                       <div className="flex items-center justify-between text-[11px]">
                         <span className="font-bold text-zinc-700 dark:text-zinc-300">Desempenho por Dificuldade</span>
                         {!difficultyStats.hasAnswers && (
@@ -3800,7 +3786,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
             return (
               <FigmaCardWrapper
                 compactIcon={<Medal aria-hidden="true" />}
-                compactContent={<><strong>P{effectivePercentile}</strong><div className="mini-track" aria-label={"Percentil "+effectivePercentile}><b style={{left:effectivePercentile+"%"}}/></div></>}
+                compactContent={<><strong>P{effectivePercentile}</strong><div className="mini-track" aria-label={"Percentil " + effectivePercentile}><b style={{ left: effectivePercentile + "%" }} /></div></>}
                 summary={`P${effectivePercentile}`}
                 key={cardConfig.id}
                 config={cardConfig}
@@ -3973,7 +3959,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                           {Math.min(
                             UNRANKED_THRESHOLD,
                             stats.percentileInfo.validQuestionsCount ??
-                              Math.max(0, UNRANKED_THRESHOLD - (stats.percentileInfo.missingForApprox ?? UNRANKED_THRESHOLD))
+                            Math.max(0, UNRANKED_THRESHOLD - (stats.percentileInfo.missingForApprox ?? UNRANKED_THRESHOLD))
                           )}
                           /{UNRANKED_THRESHOLD}
                         </strong>
@@ -3997,7 +3983,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
             return (
               <FigmaCardWrapper
                 compactIcon={<Zap aria-hidden="true" />}
-                compactContent={<><strong className="mini-two-lines" title={recommendedArea?.label}>{recommendedArea?.label}</strong><button className="mini-action" onClick={()=>handlePracticeArea(recommendedArea.filterName)}>Praticar</button></>}
+                compactContent={<><strong className="mini-two-lines" title={recommendedArea?.label}>{recommendedArea?.label}</strong><button className="mini-action" onClick={() => handlePracticeArea(recommendedArea.filterName)}>Praticar</button></>}
                 summary={recommendedArea?.label ?? "Sem recomendação disponível"}
                 key={cardConfig.id}
                 config={cardConfig}
@@ -4119,7 +4105,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
             return (
               <FigmaCardWrapper
                 compactIcon={<RotateCcw aria-hidden="true" />}
-                compactContent={<><strong>{pendingErrorsCount ? pendingErrorsCount+" pendentes" : "Em dia"}</strong>{pendingErrorsCount>0 && <small>{mostCriticalArea?.name}</small>}</>}
+                compactContent={<><strong>{pendingErrorsCount ? pendingErrorsCount + " pendentes" : "Em dia"}</strong>{pendingErrorsCount > 0 && <small>{mostCriticalArea?.name}</small>}</>}
                 summary={`${pendingErrorsCount} pendentes`}
                 key={cardConfig.id}
                 config={cardConfig}
@@ -4251,9 +4237,9 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
           }
           if (cardConfig.id === 'home_agenda') {
             const now = new Date();
-            const minute = now.getHours()*60+now.getMinutes();
-            const agendaSlot = todayAgendaActivities.find(a=>a.endMinutes>minute) ?? ((currentPeriodInfo.status === "em_andamento" || currentPeriodInfo.status === "proximo") ? currentPeriodInfo.slot : null) ?? todayAgendaActivities.at(-1);
-            const agendaStatus = agendaSlot && agendaSlot.endMinutes<=minute ? 'Concluída' : agendaSlot && agendaSlot.startMinutes<=minute ? 'Em andamento' : 'Próxima';
+            const minute = now.getHours() * 60 + now.getMinutes();
+            const agendaSlot = todayAgendaActivities.find(a => a.endMinutes > minute) ?? ((currentPeriodInfo.status === "em_andamento" || currentPeriodInfo.status === "proximo") ? currentPeriodInfo.slot : null) ?? todayAgendaActivities.at(-1);
+            const agendaStatus = agendaSlot && agendaSlot.endMinutes <= minute ? 'Concluída' : agendaSlot && agendaSlot.startMinutes <= minute ? 'Em andamento' : 'Próxima';
             return (
               <FigmaCardWrapper
                 compactIcon={<CalendarDays aria-hidden="true" />}
@@ -4493,7 +4479,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
             return (
               <FigmaCardWrapper
                 compactIcon={<Brain aria-hidden="true" />}
-                compactContent={<><small className="mini-two-lines" title={displayedClinicalTip.title}>{displayedClinicalTip.title}</small>{displayedClinicalTip.chips[0] && <button className="mini-action mini-answer" aria-expanded={!!(revealedTipItems[0] || revealAllTipItems)} onClick={e=>toggleRevealTipItem(0,e)}>{revealedTipItems[0] || revealAllTipItems ? displayedClinicalTip.chips[0].value : displayedClinicalTip.chips[0].label+" · Revelar"}</button>}</>}
+                compactContent={<><small className="mini-two-lines" title={displayedClinicalTip.title}>{displayedClinicalTip.title}</small>{displayedClinicalTip.chips[0] && <button className="mini-action mini-answer" aria-expanded={!!(revealedTipItems[0] || revealAllTipItems)} onClick={e => toggleRevealTipItem(0, e)}>{revealedTipItems[0] || revealAllTipItems ? displayedClinicalTip.chips[0].value : displayedClinicalTip.chips[0].label + " · Revelar"}</button>}</>}
                 summary={CLINICAL_TIPS_DATABASE[currentTipIndex]?.title ?? "Dica do dia"}
                 key={cardConfig.id}
                 config={dynamicTipConfig}
@@ -4639,11 +4625,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                               e.stopPropagation();
                               setShowDevBar((prev) => !prev);
                             }}
-                            className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition-all cursor-pointer flex items-center gap-1 shadow-2xs ${
-                              showDevBar
+                            className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition-all cursor-pointer flex items-center gap-1 shadow-2xs ${showDevBar
                                 ? 'bg-amber-500 text-black border-amber-500'
                                 : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-amber-500 border-zinc-200 dark:border-zinc-700'
-                            }`}
+                              }`}
                             title={showDevBar ? "Ocultar ferramentas de DEV" : "Modo DEV: Inspecionar 385 cards"}
                           >
                             <Brain className="w-3 h-3" />
@@ -4740,11 +4725,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                                       </span>
                                     </div>
                                     <span
-                                      className={`inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md transition-all shrink-0 ${
-                                        isRevealed
+                                      className={`inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md transition-all shrink-0 ${isRevealed
                                           ? 'text-amber-600 dark:text-amber-400 bg-amber-500/10'
                                           : 'text-zinc-500 dark:text-zinc-400 bg-zinc-200/70 dark:bg-zinc-800/80 hover:bg-amber-500/15 hover:text-amber-600 dark:hover:text-amber-400'
-                                      }`}
+                                        }`}
                                     >
                                       <span>{isRevealed ? 'Ocultar' : 'Revelar'}</span>
                                       {isRevealed ? (
@@ -4795,11 +4779,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                                     </span>
                                   </div>
                                   <span
-                                    className={`inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md transition-all shrink-0 ${
-                                      isRevealed
+                                    className={`inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md transition-all shrink-0 ${isRevealed
                                         ? 'text-amber-600 dark:text-amber-400 bg-amber-500/10'
                                         : 'text-zinc-500 dark:text-zinc-400 bg-zinc-200/70 dark:bg-zinc-800/80 hover:bg-amber-500/15 hover:text-amber-600 dark:hover:text-amber-400'
-                                    }`}
+                                      }`}
                                   >
                                     <span>{isRevealed ? 'Ocultar' : 'Revelar'}</span>
                                     {isRevealed ? (
@@ -4863,7 +4846,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
             return (
               <FigmaCardWrapper
                 compactIcon={<BarChart2 aria-hidden="true" />}
-                compactContent={<div className="mini-areas">{donutData.map(a=><div key={a.id} title={a.name}><small>{a.name.split(" ").map(word=>word.slice(0,3)).join(" ")}</small><div className="mini-track"><i style={{width:(100*a.realValue/Math.max(1,...donutData.map(d=>d.realValue)))+"%",background:a.cor}}/></div><small>{a.hasData?a.realValue:"—"}</small></div>)}</div>}
+                compactContent={<div className="mini-areas">{donutData.map(a => <div key={a.id} title={a.name}><small>{a.name.split(" ").map(word => word.slice(0, 3)).join(" ")}</small><div className="mini-track"><i style={{ width: (100 * a.realValue / Math.max(1, ...donutData.map(d => d.realValue))) + "%", background: a.cor }} /></div><small>{a.hasData ? a.realValue : "—"}</small></div>)}</div>}
                 summary={`${totalCoreVolume} questões`}
                 key={cardConfig.id}
                 config={cardConfig}
@@ -4964,20 +4947,20 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
           }
           if (cardConfig.id === 'home_retomada') {
             const list = activeCaderno || recentList || allLists[0];
-            const exam = studyResumeTab==='provas' ? currentOfficialExam : currentMockExam;
-            const resumeTitle = studyResumeTab==='cadernos' ? list?.title : studyResumeTab==='provas' ? (currentOfficialExam ? currentOfficialExam.institution+' '+currentOfficialExam.year : 'ENARE 2025') : currentMockExam?.title;
-            const resumeDone = studyResumeTab==='cadernos' ? list?.completedQuestions : exam?.answeredCount;
-            const resumeTotal = studyResumeTab==='cadernos' ? list?.totalQuestions : exam?.totalQuestions;
+            const exam = studyResumeTab === 'provas' ? currentOfficialExam : currentMockExam;
+            const resumeTitle = studyResumeTab === 'cadernos' ? list?.title : studyResumeTab === 'provas' ? (currentOfficialExam ? currentOfficialExam.institution + ' ' + currentOfficialExam.year : 'ENARE 2025') : currentMockExam?.title;
+            const resumeDone = studyResumeTab === 'cadernos' ? list?.completedQuestions : exam?.answeredCount;
+            const resumeTotal = studyResumeTab === 'cadernos' ? list?.totalQuestions : exam?.totalQuestions;
             const resumeStudy = () => {
-              if(studyResumeTab==='cadernos') return list ? onContinueList(list) : onNavigate('listas');
-              if(studyResumeTab==='provas') return handleLaunchOfficialExam(currentOfficialExam?.institution || 'ENARE',currentOfficialExam?.year || 2025,currentOfficialExam?.totalQuestions || 100);
-              if(currentMockExam) handleLaunchMockExam(currentMockExam);
+              if (studyResumeTab === 'cadernos') return list ? onContinueList(list) : onNavigate('listas');
+              if (studyResumeTab === 'provas') return handleLaunchOfficialExam(currentOfficialExam?.institution || 'ENARE', currentOfficialExam?.year || 2025, currentOfficialExam?.totalQuestions || 100);
+              if (currentMockExam) handleLaunchMockExam(currentMockExam);
               else onNavigate('simulados');
             };
             return (
               <FigmaCardWrapper
                 compactIcon={<FolderOpen aria-hidden="true" />}
-                compactContent={<><strong className="mini-two-lines" title={resumeTitle || "Escolher estudo"}>{resumeTitle || "Escolher estudo"}</strong>{Boolean(resumeTotal) && <progress value={resumeDone ?? 0} max={resumeTotal}/>}<button className="mini-action" onClick={resumeStudy}>Continuar</button></>}
+                compactContent={<><strong className="mini-two-lines" title={resumeTitle || "Escolher estudo"}>{resumeTitle || "Escolher estudo"}</strong>{Boolean(resumeTotal) && <progress value={resumeDone ?? 0} max={resumeTotal} />}<button className="mini-action" onClick={resumeStudy}>Continuar</button></>}
                 summary={`Continuar · ${studyResumeTab}`}
                 key={cardConfig.id}
                 config={cardConfig}
@@ -4997,13 +4980,12 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                     >
                       <span
                         aria-hidden="true"
-                        className={`pointer-events-none absolute inset-y-1 left-1 w-[calc((100%-8px)/3)] rounded-lg shadow-xs transition-transform duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          studyResumeTab === 'cadernos'
+                        className={`pointer-events-none absolute inset-y-1 left-1 w-[calc((100%-8px)/3)] rounded-lg shadow-xs transition-transform duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] ${studyResumeTab === 'cadernos'
                             ? 'translate-x-0'
                             : studyResumeTab === 'provas'
                               ? 'translate-x-full'
                               : 'translate-x-[200%]'
-                        }`}
+                          }`}
                         style={{ backgroundColor: accentConfig.primaryHex }}
                       />
                       <button
@@ -5011,11 +4993,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         role="tab"
                         aria-selected={studyResumeTab === 'cadernos'}
                         onClick={() => setStudyResumeTab('cadernos')}
-                        className={`relative z-10 rounded-lg px-2.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                          studyResumeTab === 'cadernos'
+                        className={`relative z-10 rounded-lg px-2.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${studyResumeTab === 'cadernos'
                             ? 'text-[var(--primary-contrast,#ffffff)]'
                             : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
-                        }`}
+                          }`}
                       >
                         <FolderOpen className="w-3.5 h-3.5 shrink-0" />
                         <span>Cadernos</span>
@@ -5026,11 +5007,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         role="tab"
                         aria-selected={studyResumeTab === 'provas'}
                         onClick={() => setStudyResumeTab('provas')}
-                        className={`relative z-10 rounded-lg px-2.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                          studyResumeTab === 'provas'
+                        className={`relative z-10 rounded-lg px-2.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${studyResumeTab === 'provas'
                             ? 'text-[var(--primary-contrast,#ffffff)]'
                             : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
-                        }`}
+                          }`}
                       >
                         <FileCheck2 className="w-3.5 h-3.5 shrink-0" />
                         <span className="sm:hidden">Provas</span>
@@ -5042,11 +5022,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         role="tab"
                         aria-selected={studyResumeTab === 'simulados'}
                         onClick={() => setStudyResumeTab('simulados')}
-                        className={`relative z-10 rounded-lg px-2.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                          studyResumeTab === 'simulados'
+                        className={`relative z-10 rounded-lg px-2.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${studyResumeTab === 'simulados'
                             ? 'text-[var(--primary-contrast,#ffffff)]'
                             : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
-                        }`}
+                          }`}
                       >
                         <Target className="w-3.5 h-3.5 shrink-0" />
                         <span className="sm:hidden">Simulados</span>
@@ -6259,116 +6238,116 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                     </button>
                   </div>
 
-                    {/* 0. Vitrine de Imagem Médica (se aplicável ao tema) */}
-                    {displayedClinicalTip.requiresImage && displayedClinicalTip.imageUrl && (
-                      <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/60 p-3.5 space-y-2.5 overflow-hidden">
-                        <div className="flex items-center justify-between text-xs font-bold text-zinc-700 dark:text-zinc-300">
-                          <span className="flex items-center gap-1.5 text-zinc-800 dark:text-zinc-200">
-                            <Eye className="w-3.5 h-3.5 text-amber-500" />
-                            <span>Exame de Imagem & Achados Patognomônicos</span>
+                  {/* 0. Vitrine de Imagem Médica (se aplicável ao tema) */}
+                  {displayedClinicalTip.requiresImage && displayedClinicalTip.imageUrl && (
+                    <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/60 p-3.5 space-y-2.5 overflow-hidden">
+                      <div className="flex items-center justify-between text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                        <span className="flex items-center gap-1.5 text-zinc-800 dark:text-zinc-200">
+                          <Eye className="w-3.5 h-3.5 text-amber-500" />
+                          <span>Exame de Imagem & Achados Patognomônicos</span>
+                        </span>
+                        {displayedClinicalTip.imageModality && (
+                          <span className="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold uppercase tracking-wider bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/25">
+                            {displayedClinicalTip.imageModality.toUpperCase()}
                           </span>
-                          {displayedClinicalTip.imageModality && (
-                            <span className="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold uppercase tracking-wider bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/25">
-                              {displayedClinicalTip.imageModality.toUpperCase()}
-                            </span>
-                          )}
-                        </div>
-
-                        <div
-                          onClick={() => setActiveZoomImage({
-                            url: displayedClinicalTip.imageUrl!,
-                            caption: displayedClinicalTip.imageCaption || displayedClinicalTip.title,
-                            source: displayedClinicalTip.imageSource,
-                            author: displayedClinicalTip.imageAuthor,
-                            license: displayedClinicalTip.imageLicense,
-                            originUrl: displayedClinicalTip.imageOriginUrl,
-                          })}
-                          className="relative max-h-72 w-full rounded-xl overflow-hidden bg-black/60 cursor-zoom-in group/img flex items-center justify-center border border-zinc-200 dark:border-zinc-800"
-                          title="Clique para ampliar o exame em tela cheia"
-                        >
-                          <img
-                            src={displayedClinicalTip.imageUrl}
-                            alt={displayedClinicalTip.imageCaption || displayedClinicalTip.title}
-                            className="max-h-72 w-auto object-contain group-hover/img:scale-102 transition-transform duration-300"
-                          />
-                          <div className="absolute inset-0 bg-black/25 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                            <span className="bg-black/85 text-white text-xs font-bold px-3 py-1.5 rounded-xl border border-white/20 flex items-center gap-1.5 shadow-xl">
-                              <ZoomIn className="w-3.5 h-3.5" />
-                              Clique para ampliar
-                            </span>
-                          </div>
-                        </div>
-
-                        {displayedClinicalTip.imageCaption && (
-                          <p className="text-xs text-zinc-700 dark:text-zinc-300 font-medium leading-relaxed">
-                            {displayedClinicalTip.imageCaption}
-                          </p>
                         )}
+                      </div>
 
-                        <div className="flex items-center justify-between text-[10px] text-zinc-500 dark:text-zinc-400 flex-wrap gap-2 pt-1 border-t border-zinc-200/60 dark:border-zinc-800/60">
-                          <span>Fonte: <strong className="text-zinc-700 dark:text-zinc-300">{displayedClinicalTip.imageSource || 'Domínio Público / CC'}</strong></span>
-                          {displayedClinicalTip.imageLicense && (
-                            <span className="px-1.5 py-0.5 rounded bg-zinc-200/60 dark:bg-zinc-800/80 font-mono text-[9px] text-zinc-700 dark:text-zinc-300">
-                              Licença: {displayedClinicalTip.imageLicense}
-                            </span>
-                          )}
-                          {displayedClinicalTip.imageAuthor && (
-                            <span>Autor: {displayedClinicalTip.imageAuthor}</span>
-                          )}
+                      <div
+                        onClick={() => setActiveZoomImage({
+                          url: displayedClinicalTip.imageUrl!,
+                          caption: displayedClinicalTip.imageCaption || displayedClinicalTip.title,
+                          source: displayedClinicalTip.imageSource,
+                          author: displayedClinicalTip.imageAuthor,
+                          license: displayedClinicalTip.imageLicense,
+                          originUrl: displayedClinicalTip.imageOriginUrl,
+                        })}
+                        className="relative max-h-72 w-full rounded-xl overflow-hidden bg-black/60 cursor-zoom-in group/img flex items-center justify-center border border-zinc-200 dark:border-zinc-800"
+                        title="Clique para ampliar o exame em tela cheia"
+                      >
+                        <img
+                          src={displayedClinicalTip.imageUrl}
+                          alt={displayedClinicalTip.imageCaption || displayedClinicalTip.title}
+                          className="max-h-72 w-auto object-contain group-hover/img:scale-102 transition-transform duration-300"
+                        />
+                        <div className="absolute inset-0 bg-black/25 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                          <span className="bg-black/85 text-white text-xs font-bold px-3 py-1.5 rounded-xl border border-white/20 flex items-center gap-1.5 shadow-xl">
+                            <ZoomIn className="w-3.5 h-3.5" />
+                            Clique para ampliar
+                          </span>
                         </div>
                       </div>
-                    )}
 
-                    {/* 1. Regra de Ouro da Banca (Tirada da frente do card e detalhada aqui) */}
-                    <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 space-y-1.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                        Regra de Ouro da Decisão Clínica
+                      {displayedClinicalTip.imageCaption && (
+                        <p className="text-xs text-zinc-700 dark:text-zinc-300 font-medium leading-relaxed">
+                          {displayedClinicalTip.imageCaption}
+                        </p>
+                      )}
+
+                      <div className="flex items-center justify-between text-[10px] text-zinc-500 dark:text-zinc-400 flex-wrap gap-2 pt-1 border-t border-zinc-200/60 dark:border-zinc-800/60">
+                        <span>Fonte: <strong className="text-zinc-700 dark:text-zinc-300">{displayedClinicalTip.imageSource || 'Domínio Público / CC'}</strong></span>
+                        {displayedClinicalTip.imageLicense && (
+                          <span className="px-1.5 py-0.5 rounded bg-zinc-200/60 dark:bg-zinc-800/80 font-mono text-[9px] text-zinc-700 dark:text-zinc-300">
+                            Licença: {displayedClinicalTip.imageLicense}
+                          </span>
+                        )}
+                        {displayedClinicalTip.imageAuthor && (
+                          <span>Autor: {displayedClinicalTip.imageAuthor}</span>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* 1. Regra de Ouro da Banca (Tirada da frente do card e detalhada aqui) */}
+                  <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 space-y-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                      Regra de Ouro da Decisão Clínica
+                    </span>
+                    <p className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 leading-relaxed">
+                      {displayedClinicalTip.rule}
+                    </p>
+                  </div>
+
+                  {/* 2. Decomposição Completa dos Critérios */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs font-bold text-zinc-700 dark:text-zinc-300 px-0.5">
+                      <span className="flex items-center gap-1.5 font-bold text-zinc-800 dark:text-zinc-200">
+                        <Layers className="w-3.5 h-3.5 text-amber-500" />
+                        Critérios Objetivos & Parâmetros
                       </span>
-                      <p className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 leading-relaxed">
-                        {displayedClinicalTip.rule}
-                      </p>
+                      <span className="text-[11px] text-zinc-400 font-normal">
+                        {displayedClinicalTip.chips.length} parâmetros
+                      </span>
                     </div>
 
-                    {/* 2. Decomposição Completa dos Critérios */}
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between text-xs font-bold text-zinc-700 dark:text-zinc-300 px-0.5">
-                        <span className="flex items-center gap-1.5 font-bold text-zinc-800 dark:text-zinc-200">
-                          <Layers className="w-3.5 h-3.5 text-amber-500" />
-                          Critérios Objetivos & Parâmetros
-                        </span>
-                        <span className="text-[11px] text-zinc-400 font-normal">
-                          {displayedClinicalTip.chips.length} parâmetros
-                        </span>
-                      </div>
-
-                      <div className="space-y-2">
-                        {displayedClinicalTip.chips.map((item, idx) => (
-                          <div
-                            key={idx}
-                            className="p-3 sm:p-3.5 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#121620] flex flex-col gap-2 hover:border-amber-500/30 transition-colors"
-                          >
-                            <div className="flex items-center gap-2.5 min-w-0">
-                              {item.letter ? (
-                                <div className="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 flex items-center justify-center font-mono font-black text-xs shrink-0">
-                                  {item.letter}
-                                </div>
-                              ) : (
-                                <div className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
-                              )}
-                              <span className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 leading-snug break-words">
-                                {item.label}
-                              </span>
-                            </div>
-                            <div className="w-full">
-                              <span className="block w-full text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-500/10 dark:bg-amber-500/15 px-3 py-2 rounded-lg border border-amber-500/25 leading-relaxed break-words whitespace-normal text-left">
-                                {item.value}
-                              </span>
-                            </div>
+                      {displayedClinicalTip.chips.map((item, idx) => (
+                        <div
+                          key={idx}
+                          className="p-3 sm:p-3.5 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#121620] flex flex-col gap-2 hover:border-amber-500/30 transition-colors"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            {item.letter ? (
+                              <div className="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 flex items-center justify-center font-mono font-black text-xs shrink-0">
+                                {item.letter}
+                              </div>
+                            ) : (
+                              <div className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
+                            )}
+                            <span className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 leading-snug break-words">
+                              {item.label}
+                            </span>
                           </div>
-                        ))}
-                      </div>
+                          <div className="w-full">
+                            <span className="block w-full text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-500/10 dark:bg-amber-500/15 px-3 py-2 rounded-lg border border-amber-500/25 leading-relaxed break-words whitespace-normal text-left">
+                              {item.value}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
                     </div>
+                  </div>
 
                   {/* 3. Pegadinha Clássica da Banca */}
                   {displayedClinicalTip.bancaTrap && (
@@ -6571,7 +6550,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         exportingSlotId={exportingSlotId}
                         exportedSlotIds={exportedSlotIds}
                         onRemoveTask={handleRemoveScheduledTask}
-                        onAction={(action, slot) => {
+                        onAction={(action, _slot) => {
                           if (action === 'treinar') {
                             setActiveCentralDrawer(null);
                             handlePracticeArea(recommendedArea.filterName);
@@ -7017,7 +6996,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         <span>Passo ao abrir a janela do Google:</span>
                       </div>
                       <p className="leading-relaxed text-zinc-600 dark:text-zinc-400">
-                        Se aparecer a tela <em>"O Google não verificou este app"</em>, clique em <strong>"Avançado"</strong> (canto inferior esquerdo) e depois em <strong>"Acessar Hippocampus (não seguro)"</strong> para autorizar a sincronização.
+                        Se aparecer a tela <em>&ldquo;O Google não verificou este app&rdquo;</em>, clique em <strong>&ldquo;Avançado&rdquo;</strong> (canto inferior esquerdo) e depois em <strong>&ldquo;Acessar Hippocampus (não seguro)&rdquo;</strong> para autorizar a sincronização.
                       </p>
                     </div>
 
@@ -7057,13 +7036,13 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                       No canto superior direito, clique em <strong>Configurações</strong> ⚙️.
                     </li>
                     <li>
-                      No painel à esquerda, em <em>"Configurações das minhas agendas"</em>, clique no nome da agenda que você quer usar.
+                      No painel à esquerda, em <em>&ldquo;Configurações das minhas agendas&rdquo;</em>, clique no nome da agenda que você quer usar.
                     </li>
                     <li>
                       Clique em <strong>Integrar agenda</strong>.
                     </li>
                     <li>
-                      Na seção <em>"Endereço secreto no formato iCal"</em>, <strong>copie o link</strong>.
+                      Na seção <em>&ldquo;Endereço secreto no formato iCal&rdquo;</em>, <strong>copie o link</strong>.
                     </li>
                     <li>
                       Cole o link conforme indicado pelo outro app de agenda (no campo abaixo).
@@ -7329,7 +7308,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                       <button
                         key={cat.id}
                         type="button"
-                        onClick={() => setManualSlotCategory(cat.id as any)}
+                        onClick={() => setManualSlotCategory(cat.id as 'estudo' | 'flashcard' | 'revisao' | 'simulado')}
                         className={`p-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex flex-col items-center gap-1 border ${isSelected
                           ? 'bg-[var(--primary-color,#2563eb)] text-[var(--primary-contrast,#ffffff)] border-[var(--primary-color,#2563eb)] shadow-xs'
                           : 'bg-[var(--bg-input,#f8fafc)] dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border-[var(--card-border,#e2e8f0)] dark:border-zinc-700 hover:text-zinc-900 dark:hover:text-white'
@@ -7671,16 +7650,14 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                       key={spec.label}
                       type="button"
                       onClick={() => setDevSpecialtyFilter(spec.label)}
-                      className={`px-2.5 py-1 rounded-lg font-bold text-xs shrink-0 transition-all cursor-pointer flex items-center gap-1.5 ${
-                        isSelected
+                      className={`px-2.5 py-1 rounded-lg font-bold text-xs shrink-0 transition-all cursor-pointer flex items-center gap-1.5 ${isSelected
                           ? 'bg-amber-500 text-black shadow-xs'
                           : 'bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 border border-zinc-200/80 dark:border-zinc-700/60'
-                      }`}
+                        }`}
                     >
                       <span>{spec.label === 'Medicina Preventiva e Social' ? 'Preventiva' : spec.label}</span>
-                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                        isSelected ? 'bg-black/20 text-black' : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300'
-                      }`}>
+                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isSelected ? 'bg-black/20 text-black' : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300'
+                        }`}>
                         {spec.count}
                       </span>
                     </button>
@@ -7743,11 +7720,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                             setDevCardIndex(originalIdx);
                             setShowDevTipModal(false);
                           }}
-                          className={`p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between space-y-2.5 group ${
-                            isCurrent
+                          className={`p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between space-y-2.5 group ${isCurrent
                               ? 'bg-amber-500/10 border-amber-500 ring-1 ring-amber-500'
                               : 'bg-white dark:bg-[#121215] border-zinc-200/90 dark:border-zinc-800/90 hover:border-amber-500/40 hover:shadow-md'
-                          }`}
+                            }`}
                         >
                           <div className="space-y-1.5">
                             {/* Linha Superior: #ID + Especialidade + Badge de Imagem */}

@@ -2,7 +2,6 @@
 
 import React from 'react';
 import {
-  Clock,
   BookOpen,
   CalendarDays,
   Trash2,
@@ -12,7 +11,6 @@ import {
   RotateCcw,
   Trophy,
   Sparkles,
-  ExternalLink,
   FileText
 } from 'lucide-react';
 import { StudySession, StudyType } from '@/types/studyTimer';

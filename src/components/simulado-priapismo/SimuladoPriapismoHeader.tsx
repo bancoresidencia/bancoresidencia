@@ -13,7 +13,7 @@ import {
   QrCode,
   Palette
 } from 'lucide-react';
-import { useTheme, AccentColor, ACCENT_CONFIGS, getEffectiveAccentConfig } from '@/context/ThemeContext';
+import { useTheme, AccentColor, getEffectiveAccentConfig } from '@/context/ThemeContext';
 import { Logo } from '@/components/Logo';
 import { BackArrowButton } from '@/components/ui/BackArrowButton';
 

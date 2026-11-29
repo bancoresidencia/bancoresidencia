@@ -4,7 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-export async function GET(req: NextRequest) {
+export async function GET(_req: NextRequest) {
   try {
     const supabase = await createClient();
     const {
@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
       syncMode: integration.sync_mode || 'api',
       lastSyncAt: integration.last_sync_at
     });
-  } catch (err: any) {
+  } catch (_err: unknown) {
     return NextResponse.json({ connected: false });
   }
 }

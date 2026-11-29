@@ -2,13 +2,11 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import {
-  Highlighter,
   Underline,
   Strikethrough,
   StickyNote,
   Trash2,
   X,
-  Check,
   Brain
 } from 'lucide-react';
 import {

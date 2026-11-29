@@ -44,10 +44,10 @@ export async function POST(req: NextRequest) {
       success: true,
       event: createdEvent
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('[GoogleCalendarCreateEvent] Erro:', err);
     return NextResponse.json(
-      { error: err?.message || 'Falha ao criar evento no Google Calendar.' },
+      { error: err instanceof Error ? err.message : 'Falha ao criar evento no Google Calendar.' },
       { status: 500 }
     );
   }

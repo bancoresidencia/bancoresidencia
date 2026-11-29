@@ -177,7 +177,17 @@ export async function POST(req: NextRequest) {
 
     for (const k in parsed) {
       if (!Object.prototype.hasOwnProperty.call(parsed, k)) continue;
-      const ev: any = parsed[k];
+      const ev = parsed[k] as {
+        uid?: string;
+        type?: string;
+        'WR-CALNAME'?: string;
+        summary?: unknown;
+        location?: unknown;
+        description?: unknown;
+        rrule?: { between: (start: Date, end: Date, inc: boolean) => Date[] };
+        start?: string | number | Date;
+        end?: string | number | Date;
+      };
 
       if (ev.type === 'VCALENDAR' && ev['WR-CALNAME']) {
         calendarName = ev['WR-CALNAME'];
@@ -208,7 +218,7 @@ export async function POST(req: NextRequest) {
             const occBrtStr = getBrtDateString(occDate);
             if (occBrtStr !== todayBrtStr) continue;
 
-            const duration = ev.end ? (new Date(ev.end).getTime() - new Date(ev.start).getTime()) : 3600000;
+            const duration = ev.end && ev.start ? (new Date(ev.end).getTime() - new Date(ev.start).getTime()) : 3600000;
             const evStart = new Date(occDate);
             const evEnd = new Date(evStart.getTime() + duration);
 
@@ -271,10 +281,10 @@ export async function POST(req: NextRequest) {
         ? `${eventsList.length} compromisso(s) sincronizado(s) com sucesso.`
         : 'Agenda conectada com sucesso! Nenhum compromisso agendado para hoje.'
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('[Sync iCal Error]', error);
     return NextResponse.json(
-      { error: error?.message || 'Falha ao processar o arquivo da agenda.' },
+      { error: error instanceof Error ? error.message : 'Falha ao processar o arquivo da agenda.' },
       { status: 500 }
     );
   }

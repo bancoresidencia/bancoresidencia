@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Lightbulb, BookOpen, Stethoscope, ChevronRight } from 'lucide-react';
+import { Lightbulb, Stethoscope } from 'lucide-react';
 import { MedicalGlossaryEntry } from '@/types/studyMaterialAnnotations';
 
 interface MedicalGlossaryTooltipProps {
@@ -11,7 +11,7 @@ interface MedicalGlossaryTooltipProps {
 }
 
 export const MedicalGlossaryTooltip: React.FC<MedicalGlossaryTooltipProps> = ({
-  term,
+  term: _term,
   entry,
   children
 }) => {

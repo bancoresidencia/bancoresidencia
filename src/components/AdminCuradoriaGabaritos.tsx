@@ -22,11 +22,9 @@ import {
   Zap,
   Check,
   Ban,
-  BookOpen,
   Flame,
   Award,
   Filter,
-  ArrowRight,
   Sparkles,
   Database
 } from 'lucide-react';

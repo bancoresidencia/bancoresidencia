@@ -5,17 +5,11 @@ import Link from 'next/link';
 import {
   CreditCard,
   Search,
-  Filter,
   DollarSign,
-  TrendingUp,
   Zap,
-  RotateCcw,
   RefreshCw,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
-  CheckCircle2,
-  AlertCircle
 } from 'lucide-react';
 import { Button } from '@/components/ui';
 

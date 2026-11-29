@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Trophy, Medal, Award, Sparkles } from 'lucide-react';
+import { Trophy, Medal, Sparkles } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { cn } from '@/components/ui/cn';
 import type { LeaderboardStudent } from '@/types/ranking';

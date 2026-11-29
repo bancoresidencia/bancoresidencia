@@ -21,9 +21,7 @@ import {
   Keyboard,
   SlidersHorizontal,
   ChevronDown,
-  Layers,
   Flag,
-  Eye,
   EyeOff,
   FileText,
   ListOrdered
@@ -43,7 +41,6 @@ import { CreateCadernoModal } from '@/components/CreateCadernoModal';
 import { ReportIssueDrawer } from '@/components/ReportIssueDrawer';
 import { KeyboardShortcutsModal } from '@/components/KeyboardShortcutsModal';
 import { BackArrowButton } from '@/components/ui/BackArrowButton';
-import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useSubscription } from '@/context/SubscriptionContext';

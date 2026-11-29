@@ -147,9 +147,20 @@ function calculateFreeGaps(events: CalendarSlotInput[], currentMinutes?: number)
  * Gerador de sugestões determinístico de alto rendimento médico (Fallback Seguro)
  * Cruza deficiências reais, flashcards FSRS e caderno de erros mesmo sem conexão com IA
  */
+interface ScheduleUserContext {
+  recommendedArea?: string;
+  targetExamName?: string;
+  dailyGoal?: number;
+  todayAnswered?: number;
+  spacedRepetition?: { dueToday?: number };
+  errorNotebook?: { pendingCount?: number; mostCriticalSpecialty?: string };
+  criticalWeaknesses?: Array<{ subtopic?: string; accuracy?: number }>;
+  cognitiveEnergy?: { bestShift?: string | null; fatigueAlert?: boolean };
+}
+
 function generateHeuristicSuggestions(
   gaps: FreeGap[],
-  userContext: any
+  userContext: ScheduleUserContext
 ): StudySuggestion[] {
   const suggestions: StudySuggestion[] = [];
   let taskCounter = 1;
@@ -486,10 +497,10 @@ Responda OBRIGATORIAMENTE em JSON válido com a seguinte estrutura:
       suggestions: heuristicSuggestions,
       aiModel: 'heuristic-pedagogical'
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('[ScheduleOptimizer Error]', err);
     return NextResponse.json(
-      { error: err?.message || 'Falha ao analisar horários livres.' },
+      { error: err instanceof Error ? err.message : 'Falha ao analisar horários livres.' },
       { status: 500 }
     );
   }

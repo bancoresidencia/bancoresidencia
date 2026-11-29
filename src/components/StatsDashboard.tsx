@@ -251,11 +251,10 @@ const CustomBarTooltip: React.FC<CustomBarTooltipProps> = ({ active, payload, la
       <div className="bg-[var(--bg-card)]/95 backdrop-blur-md border border-[var(--card-border)] rounded-xl p-3.5 shadow-2xl min-w-[185px] text-xs pointer-events-none select-none">
         <div className="flex items-center justify-between border-b border-[var(--card-border)] pb-2 mb-2.5">
           <span className="font-bold text-slate-900 dark:text-white uppercase tracking-wider font-heading">{displayTitle}</span>
-          <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
-            isGood
+          <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${isGood
               ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/25'
               : 'text-amber-700 dark:text-amber-400 bg-amber-500/10 border-amber-500/25'
-          }`}>
+            }`}>
             {taxa}% acerto
           </span>
         </div>
@@ -292,11 +291,29 @@ const CustomBarTooltip: React.FC<CustomBarTooltipProps> = ({ active, payload, la
   return null;
 };
 
-const CustomTimeBarTooltip: React.FC<any> = ({ active, payload, label }) => {
+interface CustomTimeBarTooltipProps {
+  active?: boolean;
+  payload?: Array<{
+    payload: {
+      dateFull?: string;
+      date?: string;
+      label?: string;
+      studyHoursFormatted?: string;
+      studySeconds?: number;
+      sessionsCount?: number;
+      trendStudyHours?: number;
+      resolvidas?: number;
+      acertos?: number;
+    };
+  }>;
+  label?: string;
+}
+
+const CustomTimeBarTooltip: React.FC<CustomTimeBarTooltipProps> = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     const data = payload[0].payload;
     const displayTitle = data.dateFull || (data.date && data.date !== data.label ? `${data.label} (${data.date})` : (data.date || label));
-    const studyHoursFormatted = data.studyHoursFormatted || (data.studySeconds > 0 ? formatSecondsToDetailed(data.studySeconds) : '0m');
+    const studyHoursFormatted = data.studyHoursFormatted || ((data.studySeconds ?? 0) > 0 ? formatSecondsToDetailed(data.studySeconds ?? 0) : '0m');
     const sessionsCount = data.sessionsCount || 0;
     const trendHours = data.trendStudyHours || 0;
 
@@ -327,7 +344,7 @@ const CustomTimeBarTooltip: React.FC<any> = ({ active, payload, label }) => {
               {trendHours}h / dia
             </span>
           </div>
-          {data.resolvidas > 0 && (
+          {(data.resolvidas ?? 0) > 0 && (
             <div className="flex items-center justify-between pt-1 border-t border-[var(--card-border)]/50">
               <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 font-medium">
                 Questões Feitas:
@@ -930,7 +947,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
       ritmoProgressPct,
       chartData,
       dailyRawItems,
-      hours: filteredAnswers.reduce<number[]>((bins, answer) => { if(answer.timestamp) bins[new Date(answer.timestamp).getHours()]++; return bins; }, Array(24).fill(0)),
+      hours: filteredAnswers.reduce<number[]>((bins, answer) => { if (answer.timestamp) bins[new Date(answer.timestamp).getHours()]++; return bins; }, Array(24).fill(0)),
       filteredAnswers
     };
   }, [filters, stats, userAnswers, user, activeStudySessions]);
@@ -1254,11 +1271,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
           <button
             type="button"
             onClick={() => setActiveSubTab('overview')}
-            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer touch-manipulation ${
-              activeSubTab === 'overview'
+            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer touch-manipulation ${activeSubTab === 'overview'
                 ? 'text-white shadow-lg'
                 : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-800/40'
-            }`}
+              }`}
             style={activeSubTab === 'overview' ? { backgroundColor: accentConfig.primaryHex } : undefined}
           >
             <BarChart3 className="w-3.5 h-3.5 shrink-0" />
@@ -1268,11 +1284,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
           <button
             type="button"
             onClick={() => setActiveSubTab('specialties')}
-            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer touch-manipulation ${
-              activeSubTab === 'specialties'
+            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer touch-manipulation ${activeSubTab === 'specialties'
                 ? 'text-white shadow-lg'
                 : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-800/40'
-            }`}
+              }`}
             style={activeSubTab === 'specialties' ? { backgroundColor: accentConfig.primaryHex } : undefined}
           >
             <Stethoscope className="w-3.5 h-3.5 shrink-0" />
@@ -1282,21 +1297,19 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
           <button
             type="button"
             onClick={() => setActiveSubTab('weaknesses')}
-            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer touch-manipulation ${
-              activeSubTab === 'weaknesses'
+            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer touch-manipulation ${activeSubTab === 'weaknesses'
                 ? 'text-white shadow-lg'
                 : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-800/40'
-            }`}
+              }`}
             style={activeSubTab === 'weaknesses' ? { backgroundColor: accentConfig.primaryHex } : undefined}
           >
             <Target className="w-3.5 h-3.5 shrink-0" />
             <span>Raio-X de Erros</span>
             <span
-              className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
-                activeSubTab === 'weaknesses'
+              className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${activeSubTab === 'weaknesses'
                   ? 'bg-white/20 text-white'
                   : 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/20'
-              }`}
+                }`}
             >
               {criticalCount}
             </span>
@@ -1305,11 +1318,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
           <button
             type="button"
             onClick={() => setActiveSubTab('time')}
-            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer touch-manipulation ${
-              activeSubTab === 'time'
+            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer touch-manipulation ${activeSubTab === 'time'
                 ? 'text-white shadow-lg'
                 : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-800/40'
-            }`}
+              }`}
             style={activeSubTab === 'time' ? { backgroundColor: accentConfig.primaryHex } : undefined}
           >
             <Clock className="w-3.5 h-3.5 shrink-0" />
@@ -1386,11 +1398,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                             onFilterChange({ ...filters, period: preset.id as PeriodFilter });
                             setIsCalendarOpen(false);
                           }}
-                          className={`px-2.5 py-1.5 rounded-lg text-left text-xs font-medium transition-colors cursor-pointer ${
-                            isSel
+                          className={`px-2.5 py-1.5 rounded-lg text-left text-xs font-medium transition-colors cursor-pointer ${isSel
                               ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-bold'
                               : 'bg-slate-100 dark:bg-zinc-900/70 border border-slate-200/80 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-800'
-                          }`}
+                            }`}
                         >
                           {preset.label}
                         </button>
@@ -1476,8 +1487,8 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                 {filters.institutions.length > 0
                   ? `${filters.institutions.length} Inst.`
                   : filters.banca !== 'Todas as Bancas' && filters.banca !== 'Todas'
-                  ? filters.banca
-                  : 'Todas'}
+                    ? filters.banca
+                    : 'Todas'}
               </span>
               <ChevronDown className="w-3 h-3 text-slate-500 dark:text-zinc-400" />
             </button>
@@ -1533,11 +1544,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                           className="flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1A1A20] cursor-pointer text-xs text-slate-700 dark:text-zinc-300"
                         >
                           <div
-                            className={`w-3.5 h-3.5 rounded border flex items-center justify-center transition-colors ${
-                              isChecked
+                            className={`w-3.5 h-3.5 rounded border flex items-center justify-center transition-colors ${isChecked
                                 ? 'text-white shadow-xs'
                                 : 'border-slate-300 dark:border-zinc-600'
-                            }`}
+                              }`}
                             style={isChecked ? {
                               backgroundColor: accentConfig.primaryHex,
                               borderColor: accentConfig.primaryHex
@@ -1653,34 +1663,34 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     onToggleVisibility={toggleOverviewVisibility}
                   >
                     {/* Card 1: Volume Resolvido */}
-            <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors">
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
-                    Volume Resolvido
-                  </span>
-                  <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
-                    <ArrowUpRight className="w-3 h-3" />
-                    {activeMetrics.trendVolume}
-                  </span>
-                </div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums">
-                  <AnimatedCounter value={activeMetrics.answered} />
-                </div>
-                <p className="text-xs text-slate-600 dark:text-zinc-400">
-                  <AnimatedCounter value={activeMetrics.unique} /> únicas e{' '}
-                  <span className="text-slate-800 dark:text-zinc-200 font-medium"><AnimatedCounter value={activeMetrics.ineditas} /> inéditas</span>
-                </p>
-              </div>
-              <div className="mt-5 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
-                <div
-                  className="h-full rounded-full transition-all duration-700 ease-out bg-slate-400 dark:bg-zinc-500"
-                  style={{
-                    width: `${Math.min(100, Math.round((activeMetrics.answered / 500) * 100))}%`
-                  }}
-                />
-              </div>
-            </div>
+                    <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors">
+                      <div>
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+                            Volume Resolvido
+                          </span>
+                          <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+                            <ArrowUpRight className="w-3 h-3" />
+                            {activeMetrics.trendVolume}
+                          </span>
+                        </div>
+                        <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums">
+                          <AnimatedCounter value={activeMetrics.answered} />
+                        </div>
+                        <p className="text-xs text-slate-600 dark:text-zinc-400">
+                          <AnimatedCounter value={activeMetrics.unique} /> únicas e{' '}
+                          <span className="text-slate-800 dark:text-zinc-200 font-medium"><AnimatedCounter value={activeMetrics.ineditas} /> inéditas</span>
+                        </p>
+                      </div>
+                      <div className="mt-5 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                        <div
+                          className="h-full rounded-full transition-all duration-700 ease-out bg-slate-400 dark:bg-zinc-500"
+                          style={{
+                            width: `${Math.min(100, Math.round((activeMetrics.answered / 500) * 100))}%`
+                          }}
+                        />
+                      </div>
+                    </div>
                   </FigmaCardWrapper>
                 );
               }
@@ -1688,7 +1698,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                 return (
                   <FigmaCardWrapper
                     compactIcon={<CircleCheck aria-hidden="true" />}
-                    compactContent={<><strong>{activeMetrics.correct} acertos</strong><div className="mini-track mini-errors" title={activeMetrics.incorrect+" erros"}><i style={{width:(100*activeMetrics.correct/Math.max(1,activeMetrics.answered))+"%"}}/></div></>}
+                    compactContent={<><strong>{activeMetrics.correct} acertos</strong><div className="mini-track mini-errors" title={activeMetrics.incorrect + " erros"}><i style={{ width: (100 * activeMetrics.correct / Math.max(1, activeMetrics.answered)) + "%" }} /></div></>}
                     summary={`${activeMetrics.correct} acertos`}
                     key={cardConfig.id}
                     config={cardConfig}
@@ -1699,31 +1709,31 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     onToggleVisibility={toggleOverviewVisibility}
                   >
                     {/* Card 2: Acertos Líquidos */}
-            <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors">
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
-                    Acertos Líquidos
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
-                    <CircleCheck className="w-3 h-3 text-emerald-500" />
-                    Consistente
-                  </span>
-                </div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 tracking-tight mb-1 font-sans tabular-nums">
-                  <AnimatedCounter value={activeMetrics.correct} />
-                </div>
-                <p className="text-xs text-slate-600 dark:text-zinc-400">
-                  <span className="text-rose-600 dark:text-rose-400 font-medium"><AnimatedCounter value={activeMetrics.incorrect} /> erros</span> mapeados no período
-                </p>
-              </div>
-              <div className="mt-5 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
-                <div
-                  className="bg-emerald-500 h-full rounded-full transition-all duration-700 ease-out"
-                  style={{ width: `${Math.min(100, activeMetrics.accuracy)}%` }}
-                />
-              </div>
-            </div>
+                    <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors">
+                      <div>
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+                            Acertos Líquidos
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+                            <CircleCheck className="w-3 h-3 text-emerald-500" />
+                            Consistente
+                          </span>
+                        </div>
+                        <div className="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 tracking-tight mb-1 font-sans tabular-nums">
+                          <AnimatedCounter value={activeMetrics.correct} />
+                        </div>
+                        <p className="text-xs text-slate-600 dark:text-zinc-400">
+                          <span className="text-rose-600 dark:text-rose-400 font-medium"><AnimatedCounter value={activeMetrics.incorrect} /> erros</span> mapeados no período
+                        </p>
+                      </div>
+                      <div className="mt-5 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                        <div
+                          className="bg-emerald-500 h-full rounded-full transition-all duration-700 ease-out"
+                          style={{ width: `${Math.min(100, activeMetrics.accuracy)}%` }}
+                        />
+                      </div>
+                    </div>
                   </FigmaCardWrapper>
                 );
               }
@@ -1731,7 +1741,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                 return (
                   <FigmaCardWrapper
                     compactIcon={<Target aria-hidden="true" />}
-                    compactContent={<CompactMeter value={activeMetrics.accuracy} goal={80}/>}
+                    compactContent={<CompactMeter value={activeMetrics.accuracy} goal={80} />}
                     summary={`${activeMetrics.accuracy.toFixed(1)}%`}
                     key={cardConfig.id}
                     config={cardConfig}
@@ -1742,47 +1752,46 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     onToggleVisibility={toggleOverviewVisibility}
                   >
                     {/* Card 3: Aproveitamento (com marcador de meta em 80%) */}
-            <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors">
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
-                    Aproveitamento
-                  </span>
-                  <span
-                    className={`inline-flex items-center gap-0.5 text-[11px] font-semibold px-2 py-0.5 rounded-full ${
-                      activeMetrics.trendAproveitamento.startsWith('+')
-                        ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20'
-                        : 'text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20'
-                    }`}
-                  >
-                    {activeMetrics.trendAproveitamento.startsWith('+') ? (
-                      <ArrowUpRight className="w-3 h-3" />
-                    ) : (
-                      <ArrowDownRight className="w-3 h-3" />
-                    )}
-                    {activeMetrics.trendAproveitamento}
-                  </span>
-                </div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums">
-                  <AnimatedCounter value={activeMetrics.accuracy} decimals={1} suffix="%" />
-                </div>
-                <p className="text-xs text-slate-600 dark:text-zinc-400">
-                  Taxa bruta (meta:{' '}
-                  <span className="text-emerald-600 dark:text-emerald-400 font-medium">≥ 80% ideal</span>)
-                </p>
-              </div>
-              <div className="mt-5 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full relative">
-                <div
-                  className="bg-emerald-500 h-full rounded-full transition-all duration-700 ease-out"
-                  style={{ width: `${Math.min(100, activeMetrics.accuracy)}%` }}
-                />
-                <div
-                  title="Meta de 80%"
-                  className="w-0.5 h-3 bg-slate-900 dark:bg-white absolute -top-0.5 rounded shadow-xs"
-                  style={{ left: '80%' }}
-                />
-              </div>
-            </div>
+                    <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors">
+                      <div>
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+                            Aproveitamento
+                          </span>
+                          <span
+                            className={`inline-flex items-center gap-0.5 text-[11px] font-semibold px-2 py-0.5 rounded-full ${activeMetrics.trendAproveitamento.startsWith('+')
+                                ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20'
+                                : 'text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20'
+                              }`}
+                          >
+                            {activeMetrics.trendAproveitamento.startsWith('+') ? (
+                              <ArrowUpRight className="w-3 h-3" />
+                            ) : (
+                              <ArrowDownRight className="w-3 h-3" />
+                            )}
+                            {activeMetrics.trendAproveitamento}
+                          </span>
+                        </div>
+                        <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums">
+                          <AnimatedCounter value={activeMetrics.accuracy} decimals={1} suffix="%" />
+                        </div>
+                        <p className="text-xs text-slate-600 dark:text-zinc-400">
+                          Taxa bruta (meta:{' '}
+                          <span className="text-emerald-600 dark:text-emerald-400 font-medium">≥ 80% ideal</span>)
+                        </p>
+                      </div>
+                      <div className="mt-5 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full relative">
+                        <div
+                          className="bg-emerald-500 h-full rounded-full transition-all duration-700 ease-out"
+                          style={{ width: `${Math.min(100, activeMetrics.accuracy)}%` }}
+                        />
+                        <div
+                          title="Meta de 80%"
+                          className="w-0.5 h-3 bg-slate-900 dark:bg-white absolute -top-0.5 rounded shadow-xs"
+                          style={{ left: '80%' }}
+                        />
+                      </div>
+                    </div>
                   </FigmaCardWrapper>
                 );
               }
@@ -1790,7 +1799,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                 return (
                   <FigmaCardWrapper
                     compactIcon={<Clock aria-hidden="true" />}
-                    compactContent={<><strong>{Math.floor(activeMetrics.ritmoMedioSeconds/60)}min {Math.floor(activeMetrics.ritmoMedioSeconds%60)}s</strong><small>por questão</small></>}
+                    compactContent={<><strong>{Math.floor(activeMetrics.ritmoMedioSeconds / 60)}min {Math.floor(activeMetrics.ritmoMedioSeconds % 60)}s</strong><small>por questão</small></>}
                     summary={`${Math.floor(activeMetrics.ritmoMedioSeconds / 60)}min ${Math.floor(activeMetrics.ritmoMedioSeconds % 60)}s`}
                     key={cardConfig.id}
                     config={cardConfig}
@@ -1801,39 +1810,39 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     onToggleVisibility={toggleOverviewVisibility}
                   >
                     {/* Card 4: Ritmo Médio */}
-            <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors">
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
-                    Ritmo Médio
-                  </span>
-                  <span
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full"
-                    style={{ color: accentConfig.timeAccent.hex, backgroundColor: accentConfig.timeAccent.bgRgba }}
-                  >
-                    <Clock className="w-3 h-3" />
-                    Ideal &lt; 2m 30s
-                  </span>
-                </div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums">
-                  <AnimatedCounter value={activeMetrics.ritmoMedioSeconds} formatAsTime />
-                </div>
-                <p className="text-xs text-slate-600 dark:text-zinc-400">
-                  {activeMetrics.ritmoMedioSeconds > 0
-                    ? 'Tempo médio / questão'
-                    : 'Sem sessões cronometradas no período'}
-                </p>
-              </div>
-              <div className="mt-5 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
-                <div
-                  className="h-full rounded-full transition-all duration-700 ease-out"
-                  style={{
-                    backgroundColor: accentConfig.timeAccent.hex,
-                    width: `${activeMetrics.ritmoProgressPct}%`
-                  }}
-                />
-              </div>
-            </div>
+                    <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors">
+                      <div>
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+                            Ritmo Médio
+                          </span>
+                          <span
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full"
+                            style={{ color: accentConfig.timeAccent.hex, backgroundColor: accentConfig.timeAccent.bgRgba }}
+                          >
+                            <Clock className="w-3 h-3" />
+                            Ideal &lt; 2m 30s
+                          </span>
+                        </div>
+                        <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums">
+                          <AnimatedCounter value={activeMetrics.ritmoMedioSeconds} formatAsTime />
+                        </div>
+                        <p className="text-xs text-slate-600 dark:text-zinc-400">
+                          {activeMetrics.ritmoMedioSeconds > 0
+                            ? 'Tempo médio / questão'
+                            : 'Sem sessões cronometradas no período'}
+                        </p>
+                      </div>
+                      <div className="mt-5 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                        <div
+                          className="h-full rounded-full transition-all duration-700 ease-out"
+                          style={{
+                            backgroundColor: accentConfig.timeAccent.hex,
+                            width: `${activeMetrics.ritmoProgressPct}%`
+                          }}
+                        />
+                      </div>
+                    </div>
                   </FigmaCardWrapper>
                 );
               }
@@ -1841,7 +1850,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                 return (
                   <FigmaCardWrapper
                     compactIcon={<Activity aria-hidden="true" />}
-                    compactContent={<><CompactTrend values={activeMetrics.chartData.map(d=>d.answered)}/><small>{activeMetrics.label} · {activeMetrics.answered} questões</small></>}
+                    compactContent={<><CompactTrend values={activeMetrics.chartData.map(d => d.answered)} /><small>{activeMetrics.label} · {activeMetrics.answered} questões</small></>}
                     summary={`${activeMetrics.answered} questões no período`}
                     key={cardConfig.id}
                     config={cardConfig}
@@ -1852,168 +1861,164 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     onToggleVisibility={toggleOverviewVisibility}
                   >
                     {/* Gráfico de Evolução Diária (Questões/Acertos) */}
-          <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              {/* Título limpo 'Evolução' e Pílulas Rápidas de Período */}
-              <div className="flex flex-wrap items-center gap-3">
-                <h2 className="text-base font-bold text-slate-900 dark:text-white font-heading tracking-tight">
-                  Evolução
-                </h2>
+                    <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-6 space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        {/* Título limpo 'Evolução' e Pílulas Rápidas de Período */}
+                        <div className="flex flex-wrap items-center gap-3">
+                          <h2 className="text-base font-bold text-slate-900 dark:text-white font-heading tracking-tight">
+                            Evolução
+                          </h2>
 
-                {/* Seletor rápido de janelas: 30D (Padrão), 3M, 6M, Livre */}
-                <div className="flex items-center bg-slate-100 dark:bg-zinc-900/90 p-0.5 rounded-xl border border-slate-200/80 dark:border-zinc-800 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => onFilterChange({ ...filters, period: '30d' })}
-                    className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
-                      filters.period === '30d'
-                        ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
-                        : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
-                    }`}
-                  >
-                    30 Dias
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onFilterChange({ ...filters, period: '3m' })}
-                    className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
-                      filters.period === '3m'
-                        ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
-                        : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
-                    }`}
-                  >
-                    3 Meses
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onFilterChange({ ...filters, period: '6m' })}
-                    className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
-                      filters.period === '6m'
-                        ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
-                        : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
-                    }`}
-                  >
-                    6 Meses
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setIsCalendarOpen(true)}
-                    className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer flex items-center gap-1 ${
-                      filters.period === 'custom'
-                        ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
-                        : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
-                    }`}
-                  >
-                    <Calendar className="w-3 h-3" />
-                    <span>Livre</span>
-                  </button>
-                </div>
-              </div>
+                          {/* Seletor rápido de janelas: 30D (Padrão), 3M, 6M, Livre */}
+                          <div className="flex items-center bg-slate-100 dark:bg-zinc-900/90 p-0.5 rounded-xl border border-slate-200/80 dark:border-zinc-800 text-xs">
+                            <button
+                              type="button"
+                              onClick={() => onFilterChange({ ...filters, period: '30d' })}
+                              className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '30d'
+                                  ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                                }`}
+                            >
+                              30 Dias
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onFilterChange({ ...filters, period: '3m' })}
+                              className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '3m'
+                                  ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                                }`}
+                            >
+                              3 Meses
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onFilterChange({ ...filters, period: '6m' })}
+                              className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '6m'
+                                  ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                                }`}
+                            >
+                              6 Meses
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setIsCalendarOpen(true)}
+                              className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer flex items-center gap-1 ${filters.period === 'custom'
+                                  ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                                }`}
+                            >
+                              <Calendar className="w-3 h-3" />
+                              <span>Livre</span>
+                            </button>
+                          </div>
+                        </div>
 
-              {/* Legenda Estática de Questões */}
-              <div className="flex items-center gap-3.5 text-xs flex-wrap">
-                <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300 font-medium">
-                  <span className="w-2.5 h-2.5 rounded-xs bg-emerald-500" />
-                  Acertos (Topo)
-                </span>
-                <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300 font-medium">
-                  <span className="w-2.5 h-2.5 rounded-xs bg-rose-500" />
-                  Erros (Base)
-                </span>
-                <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300 font-medium">
-                  <span className="w-3.5 h-0.5 bg-slate-400 dark:bg-zinc-400 opacity-60" />
-                  Tendência
-                </span>
-              </div>
-            </div>
+                        {/* Legenda Estática de Questões */}
+                        <div className="flex items-center gap-3.5 text-xs flex-wrap">
+                          <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300 font-medium">
+                            <span className="w-2.5 h-2.5 rounded-xs bg-emerald-500" />
+                            Acertos (Topo)
+                          </span>
+                          <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300 font-medium">
+                            <span className="w-2.5 h-2.5 rounded-xs bg-rose-500" />
+                            Erros (Base)
+                          </span>
+                          <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300 font-medium">
+                            <span className="w-3.5 h-0.5 bg-slate-400 dark:bg-zinc-400 opacity-60" />
+                            Tendência
+                          </span>
+                        </div>
+                      </div>
 
-            <div className="h-64 sm:h-72 w-full pt-2">
-              <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart
-                  data={activeMetrics.chartData}
-                  margin={{ top: 20, right: 12, left: -22, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    strokeDasharray="3 3"
-                    vertical={false}
-                    stroke={mode === 'dark' ? '#27272A' : '#E2E8F0'}
-                    strokeOpacity={0.6}
-                  />
-                  <XAxis
-                    dataKey="label"
-                    minTickGap={16}
-                    axisLine={{ stroke: mode === 'dark' ? '#27272A' : '#CBD5E1' }}
-                    tickLine={false}
-                    tick={{ fill: mode === 'dark' ? '#71717A' : '#64748B', fontSize: 11, fontWeight: 500 }}
-                    dy={8}
-                  />
-                  <YAxis
-                    axisLine={false}
-                    tickLine={false}
-                    tick={{ fill: mode === 'dark' ? '#71717A' : '#64748B', fontSize: 11 }}
-                  />
-                  <Tooltip content={<CustomBarTooltip />} wrapperStyle={{ pointerEvents: 'none' }} />
+                      <div className="h-64 sm:h-72 w-full pt-2">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <ComposedChart
+                            data={activeMetrics.chartData}
+                            margin={{ top: 20, right: 12, left: -22, bottom: 0 }}
+                          >
+                            <CartesianGrid
+                              strokeDasharray="3 3"
+                              vertical={false}
+                              stroke={mode === 'dark' ? '#27272A' : '#E2E8F0'}
+                              strokeOpacity={0.6}
+                            />
+                            <XAxis
+                              dataKey="label"
+                              minTickGap={16}
+                              axisLine={{ stroke: mode === 'dark' ? '#27272A' : '#CBD5E1' }}
+                              tickLine={false}
+                              tick={{ fill: mode === 'dark' ? '#71717A' : '#64748B', fontSize: 11, fontWeight: 500 }}
+                              dy={8}
+                            />
+                            <YAxis
+                              axisLine={false}
+                              tickLine={false}
+                              tick={{ fill: mode === 'dark' ? '#71717A' : '#64748B', fontSize: 11 }}
+                            />
+                            <Tooltip content={<CustomBarTooltip />} wrapperStyle={{ pointerEvents: 'none' }} />
 
-                  {/* Barra Vermelha Abaixo (Erros) */}
-                  <Bar
-                    dataKey="erros"
-                    name="Erros"
-                    stackId="evolution"
-                    fill="#F43F5E"
-                    isAnimationActive={false}
-                    maxBarSize={filters.period === '6m' ? 10 : filters.period === '3m' ? 14 : 26}
-                  />
+                            {/* Barra Vermelha Abaixo (Erros) */}
+                            <Bar
+                              dataKey="erros"
+                              name="Erros"
+                              stackId="evolution"
+                              fill="#F43F5E"
+                              isAnimationActive={false}
+                              maxBarSize={filters.period === '6m' ? 10 : filters.period === '3m' ? 14 : 26}
+                            />
 
-                  {/* Barra Verde Acima (Acertos) */}
-                  <Bar
-                    dataKey="acertos"
-                    name="Acertos"
-                    stackId="evolution"
-                    fill="#10B981"
-                    radius={[3, 3, 0, 0]}
-                    isAnimationActive={false}
-                    maxBarSize={filters.period === '6m' ? 10 : filters.period === '3m' ? 14 : 26}
-                  />
+                            {/* Barra Verde Acima (Acertos) */}
+                            <Bar
+                              dataKey="acertos"
+                              name="Acertos"
+                              stackId="evolution"
+                              fill="#10B981"
+                              radius={[3, 3, 0, 0]}
+                              isAnimationActive={false}
+                              maxBarSize={filters.period === '6m' ? 10 : filters.period === '3m' ? 14 : 26}
+                            />
 
-                  {/* Linha de Tendência de Questões Totais (Opacidade reduzida) */}
-                  <Line
-                    type="monotone"
-                    dataKey="trendTotal"
-                    name="Tendência Total"
-                    stroke={mode === 'dark' ? '#94A3B8' : '#64748B'}
-                    strokeWidth={2}
-                    strokeOpacity={0.4}
-                    dot={false}
-                    isAnimationActive={false}
-                    activeDot={{
-                      r: 3.5,
-                      stroke: mode === 'dark' ? '#94A3B8' : '#64748B',
-                      strokeWidth: 1.5,
-                      fill: mode === 'dark' ? '#18181b' : '#ffffff'
-                    }}
-                  />
+                            {/* Linha de Tendência de Questões Totais (Opacidade reduzida) */}
+                            <Line
+                              type="monotone"
+                              dataKey="trendTotal"
+                              name="Tendência Total"
+                              stroke={mode === 'dark' ? '#94A3B8' : '#64748B'}
+                              strokeWidth={2}
+                              strokeOpacity={0.4}
+                              dot={false}
+                              isAnimationActive={false}
+                              activeDot={{
+                                r: 3.5,
+                                stroke: mode === 'dark' ? '#94A3B8' : '#64748B',
+                                strokeWidth: 1.5,
+                                fill: mode === 'dark' ? '#18181b' : '#ffffff'
+                              }}
+                            />
 
-                  {/* Linha de Tendência de Acertos (Opacidade reduzida) */}
-                  <Line
-                    type="monotone"
-                    dataKey="trendAcertos"
-                    name="Tendência Acertos"
-                    stroke="#10B981"
-                    strokeWidth={2}
-                    strokeOpacity={0.55}
-                    dot={false}
-                    isAnimationActive={false}
-                    activeDot={{
-                      r: 3.5,
-                      stroke: '#10B981',
-                      strokeWidth: 1.5,
-                      fill: mode === 'dark' ? '#18181b' : '#ffffff'
-                    }}
-                  />
-                </ComposedChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
+                            {/* Linha de Tendência de Acertos (Opacidade reduzida) */}
+                            <Line
+                              type="monotone"
+                              dataKey="trendAcertos"
+                              name="Tendência Acertos"
+                              stroke="#10B981"
+                              strokeWidth={2}
+                              strokeOpacity={0.55}
+                              dot={false}
+                              isAnimationActive={false}
+                              activeDot={{
+                                r: 3.5,
+                                stroke: '#10B981',
+                                strokeWidth: 1.5,
+                                fill: mode === 'dark' ? '#18181b' : '#ffffff'
+                              }}
+                            />
+                          </ComposedChart>
+                        </ResponsiveContainer>
+                      </div>
+                    </div>
                   </FigmaCardWrapper>
                 );
               }
@@ -2021,7 +2026,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                 return (
                   <FigmaCardWrapper
                     compactIcon={<Calendar aria-hidden="true" />}
-                    compactContent={<CompactHours hours={activeMetrics.hours}/>}
+                    compactContent={<CompactHours hours={activeMetrics.hours} />}
                     summary={`Meta diária · ${dailyGoal} questões`}
                     key={cardConfig.id}
                     config={cardConfig}
@@ -2032,12 +2037,12 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     onToggleVisibility={toggleOverviewVisibility}
                   >
                     {/* Análise de Hábitos Diários, Cronobiologia e Gráfico de Horas */}
-          <DailyHabitsAndHourlyExplorer
-            userAnswers={userAnswers}
-            period={filters.period}
-            dailyGoal={dailyGoal}
-            totalAnsweredInPeriod={activeMetrics.answered}
-          />
+                    <DailyHabitsAndHourlyExplorer
+                      userAnswers={userAnswers}
+                      period={filters.period}
+                      dailyGoal={dailyGoal}
+                      totalAnsweredInPeriod={activeMetrics.answered}
+                    />
                   </FigmaCardWrapper>
                 );
               }
@@ -2127,7 +2132,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
 
             {/* Legenda Vertical com as 6 Áreas (Opção de Expandir/Recolher com Seta - Imagem 3) */}
             <div className="pt-3 border-t border-[var(--card-border)]">
-              <div 
+              <div
                 onClick={() => setIsLegendExpanded(!isLegendExpanded)}
                 className="flex items-center justify-between text-xs py-1 px-1 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer select-none"
               >
@@ -2351,15 +2356,14 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
 
                           {/* Badge de Porcentagem à direita (Estilo Imagem 2) */}
                           <span
-                            className={`font-bold font-sans tabular-nums px-2.5 py-0.5 rounded-full border text-xs shrink-0 ${
-                              !hasQuestions
+                            className={`font-bold font-sans tabular-nums px-2.5 py-0.5 rounded-full border text-xs shrink-0 ${!hasQuestions
                                 ? 'text-slate-400 dark:text-zinc-500 border-slate-200/80 dark:border-zinc-800 bg-slate-100/60 dark:bg-zinc-900/60'
                                 : isGood
-                                ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/25'
-                                : isMedium
-                                ? 'text-amber-700 dark:text-amber-400 bg-amber-500/10 border-amber-500/25'
-                                : 'text-rose-700 dark:text-rose-400 bg-rose-500/10 border-rose-500/25'
-                            }`}
+                                  ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/25'
+                                  : isMedium
+                                    ? 'text-amber-700 dark:text-amber-400 bg-amber-500/10 border-amber-500/25'
+                                    : 'text-rose-700 dark:text-rose-400 bg-rose-500/10 border-rose-500/25'
+                              }`}
                           >
                             {area.taxa.toFixed(1)}%
                           </span>
@@ -2428,9 +2432,8 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
               </div>
               <div className="flex-1">
                 <div className="flex items-center justify-between">
-                  <div className={`text-3xl font-extrabold text-rose-500 font-sans tabular-nums flex items-center gap-2 transition-all duration-200 ${
-                    isRaioXTransitioning ? 'opacity-40 scale-[0.98]' : 'opacity-100 scale-100'
-                  }`}>
+                  <div className={`text-3xl font-extrabold text-rose-500 font-sans tabular-nums flex items-center gap-2 transition-all duration-200 ${isRaioXTransitioning ? 'opacity-40 scale-[0.98]' : 'opacity-100 scale-100'
+                    }`}>
                     <AnimatedCounter value={dataScope === 'pessoal' ? criticalCount : 3140} />
                     {isRaioXTransitioning && (
                       <Loader2 className="w-4 h-4 animate-spin text-rose-500" />
@@ -2463,9 +2466,8 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
               </div>
               <div>
                 <div
-                  className={`text-3xl font-extrabold font-sans tabular-nums flex items-center gap-2 transition-all duration-200 ${
-                    isRaioXTransitioning ? 'opacity-40 scale-[0.98]' : 'opacity-100 scale-100'
-                  }`}
+                  className={`text-3xl font-extrabold font-sans tabular-nums flex items-center gap-2 transition-all duration-200 ${isRaioXTransitioning ? 'opacity-40 scale-[0.98]' : 'opacity-100 scale-100'
+                    }`}
                   style={{ color: accentConfig.energyAccent.hex }}
                 >
                   <AnimatedCounter value={dataScope === 'pessoal' ? diagnosticSummary.totalErros : 28993} />
@@ -2492,9 +2494,8 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
               </div>
               <div>
                 <div
-                  className={`text-3xl font-extrabold font-sans tabular-nums flex items-center gap-2 transition-all duration-200 ${
-                    isRaioXTransitioning ? 'opacity-40 scale-[0.98]' : 'opacity-100 scale-100'
-                  }`}
+                  className={`text-3xl font-extrabold font-sans tabular-nums flex items-center gap-2 transition-all duration-200 ${isRaioXTransitioning ? 'opacity-40 scale-[0.98]' : 'opacity-100 scale-100'
+                    }`}
                   style={{ color: accentConfig.primaryHex }}
                 >
                   <AnimatedCounter value={diagnosticSummary.mediaAproveitamento} decimals={1} suffix="%" />
@@ -2568,11 +2569,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                       setSelectedAreaFilter(spec);
                       setCurrentPage(1);
                     }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                      selectedAreaFilter === spec
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${selectedAreaFilter === spec
                         ? 'bg-rose-600 text-white shadow-sm'
                         : 'bg-slate-100 dark:bg-[#18181C] text-slate-700 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 border border-slate-200 dark:border-[#242429]'
-                    }`}
+                      }`}
                   >
                     {spec === 'Medicina Preventiva e Social' ? 'Preventiva' : spec}
                   </button>
@@ -2585,20 +2585,18 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                   <button
                     type="button"
                     onClick={() => setSelectedStatusFilter('todos')}
-                    className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
-                      selectedStatusFilter === 'todos' ? 'bg-white dark:bg-[#222228] text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
-                    }`}
+                    className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${selectedStatusFilter === 'todos' ? 'bg-white dark:bg-[#222228] text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
+                      }`}
                   >
                     Todos
                   </button>
                   <button
                     type="button"
                     onClick={() => setSelectedStatusFilter('criticos')}
-                    className={`px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
-                      selectedStatusFilter === 'criticos'
+                    className={`px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${selectedStatusFilter === 'criticos'
                         ? 'bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30 font-semibold'
                         : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
-                    }`}
+                      }`}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
                     Críticos
@@ -2606,11 +2604,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                   <button
                     type="button"
                     onClick={() => setSelectedStatusFilter('atencao')}
-                    className={`px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
-                      selectedStatusFilter === 'atencao'
+                    className={`px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${selectedStatusFilter === 'atencao'
                         ? 'bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-semibold'
                         : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
-                    }`}
+                      }`}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                     Atenção
@@ -2701,9 +2698,8 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                       <th className="py-3.5 pr-5 text-right">Ação</th>
                     </tr>
                   </thead>
-                  <tbody className={`divide-y divide-slate-200 dark:divide-[#1A1A20] text-xs transition-opacity duration-200 ${
-                    isRaioXTransitioning ? 'opacity-40' : 'opacity-100'
-                  }`}>
+                  <tbody className={`divide-y divide-slate-200 dark:divide-[#1A1A20] text-xs transition-opacity duration-200 ${isRaioXTransitioning ? 'opacity-40' : 'opacity-100'
+                    }`}>
                     {paginatedSubfocos.map((item) => (
                       <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-[#17171C] transition-colors group">
                         <td className="py-4 pl-5">
@@ -2748,9 +2744,8 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                             </span>
                             <div className="w-32 bg-slate-200 dark:bg-[#1F1F26] h-1.5 rounded-full overflow-hidden">
                               <div
-                                className={`h-full rounded-full transition-all duration-700 ease-out ${
-                                  item.accuracy < 60 ? 'bg-rose-500' : item.accuracy < 75 ? 'bg-amber-500' : 'bg-emerald-500'
-                                }`}
+                                className={`h-full rounded-full transition-all duration-700 ease-out ${item.accuracy < 60 ? 'bg-rose-500' : item.accuracy < 75 ? 'bg-amber-500' : 'bg-emerald-500'
+                                  }`}
                                 style={{ width: `${item.accuracy}%` }}
                               />
                             </div>
@@ -2899,21 +2894,19 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div
                   onClick={() => setTrainingMode('erradas')}
-                  className={`p-3 rounded-xl border cursor-pointer transition-all ${
-                    trainingMode === 'erradas'
+                  className={`p-3 rounded-xl border cursor-pointer transition-all ${trainingMode === 'erradas'
                       ? 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300 font-semibold shadow-xs'
                       : 'bg-slate-100 dark:bg-[#18181C] border-slate-200 dark:border-[#25252C] text-slate-700 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
-                  }`}
+                    }`}
                 >
                   Refazer Erradas + Similares (15 q.)
                 </div>
                 <div
                   onClick={() => setTrainingMode('ineditas')}
-                  className={`p-3 rounded-xl border cursor-pointer transition-all ${
-                    trainingMode === 'ineditas'
+                  className={`p-3 rounded-xl border cursor-pointer transition-all ${trainingMode === 'ineditas'
                       ? 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300 font-semibold shadow-xs'
                       : 'bg-slate-100 dark:bg-[#18181C] border-slate-200 dark:border-[#25252C] text-slate-700 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
-                  }`}
+                    }`}
                 >
                   Somente Inéditas do Foco (20 q.)
                 </div>
@@ -2948,9 +2941,8 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     }, 400);
                   }
                 }}
-                className={`bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-rose-600/30 flex items-center gap-2 cursor-pointer transition-all ${
-                  isStartingTraining ? 'opacity-80 cursor-wait' : ''
-                }`}
+                className={`bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-rose-600/30 flex items-center gap-2 cursor-pointer transition-all ${isStartingTraining ? 'opacity-80 cursor-wait' : ''
+                  }`}
               >
                 {isStartingTraining ? (
                   <>
@@ -3012,13 +3004,12 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
 
               <div className="flex items-center gap-2">
                 <span
-                  className={`px-2.5 py-1 rounded-lg text-xs font-black font-sans tabular-nums ${
-                    selectedSpecialtyForDrawer.taxa >= 75
+                  className={`px-2.5 py-1 rounded-lg text-xs font-black font-sans tabular-nums ${selectedSpecialtyForDrawer.taxa >= 75
                       ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                       : selectedSpecialtyForDrawer.taxa >= 65
-                      ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
-                      : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'
-                  }`}
+                        ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
+                        : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'
+                    }`}
                 >
                   {selectedSpecialtyForDrawer.taxa.toFixed(1)}%
                 </span>
@@ -3054,33 +3045,30 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                   <button
                     type="button"
                     onClick={() => setDrawerTemaFilter('all')}
-                    className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
-                      drawerTemaFilter === 'all'
+                    className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${drawerTemaFilter === 'all'
                         ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
                         : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-200/60 dark:hover:bg-zinc-800'
-                    }`}
+                      }`}
                   >
                     Todos ({selectedSpecialtyForDrawer.temas.length})
                   </button>
                   <button
                     type="button"
                     onClick={() => setDrawerTemaFilter('errors')}
-                    className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
-                      drawerTemaFilter === 'errors'
+                    className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${drawerTemaFilter === 'errors'
                         ? 'bg-rose-600 text-white'
                         : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-200/60 dark:hover:bg-zinc-800'
-                    }`}
+                      }`}
                   >
                     Com Erros ({selectedSpecialtyForDrawer.temas.filter((t) => t.erros > 0).length})
                   </button>
                   <button
                     type="button"
                     onClick={() => setDrawerTemaFilter('good')}
-                    className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
-                      drawerTemaFilter === 'good'
+                    className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${drawerTemaFilter === 'good'
                         ? 'bg-emerald-600 text-white'
                         : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-200/60 dark:hover:bg-zinc-800'
-                    }`}
+                      }`}
                   >
                     ≥ 75% ({selectedSpecialtyForDrawer.temas.filter((t) => t.taxa >= 75).length})
                   </button>
@@ -3133,13 +3121,12 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                         </div>
 
                         <span
-                          className={`px-2 py-0.5 rounded-md text-[11px] font-bold font-sans tabular-nums shrink-0 ${
-                            isHigh
+                          className={`px-2 py-0.5 rounded-md text-[11px] font-bold font-sans tabular-nums shrink-0 ${isHigh
                               ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                               : isMedium
-                              ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
-                              : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'
-                          }`}
+                                ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
+                                : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'
+                            }`}
                         >
                           {tema.taxa.toFixed(1)}%
                         </span>
@@ -3148,9 +3135,8 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                       {/* Barra de Aproveitamento do Tema */}
                       <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
                         <div
-                          className={`h-full rounded-full transition-all duration-300 ${
-                            isHigh ? 'bg-emerald-500' : isMedium ? 'bg-amber-500' : 'bg-rose-500'
-                          }`}
+                          className={`h-full rounded-full transition-all duration-300 ${isHigh ? 'bg-emerald-500' : isMedium ? 'bg-amber-500' : 'bg-rose-500'
+                            }`}
                           style={{ width: `${tema.taxa}%` }}
                         />
                       </div>

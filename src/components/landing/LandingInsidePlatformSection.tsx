@@ -31,7 +31,6 @@ import {
   Check,
   ChevronRight,
   ChevronLeft,
-  Sparkles,
   Pencil,
   RotateCcw,
   SlidersHorizontal,

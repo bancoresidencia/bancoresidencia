@@ -136,7 +136,7 @@ export const AnkiReviewHeatmap: React.FC<AnkiReviewHeatmapProps> = ({
     > = [];
 
     // Preenche dias antes de 1 de janeiro (alinhamento de dia da semana 0=Dom ... 6=Sáb)
-    let currentWeek: Array<any> = new Array(jan1.getDay()).fill(null);
+    let currentWeek: (typeof weeks)[number] = new Array(jan1.getDay()).fill(null);
 
     let activeDaysCount = 0;
     let reviewsSum = 0;
@@ -367,8 +367,8 @@ export const AnkiReviewHeatmap: React.FC<AnkiReviewHeatmapProps> = ({
     <div
       style={{ backgroundColor: isDark ? '#121215' : '#ffffff' }}
       className={`border rounded-2xl p-3 sm:p-4 shadow-xs transition-all relative ${isDark
-          ? 'bg-[#121215] border-zinc-800/80 text-zinc-100'
-          : 'bg-white border-slate-200 text-zinc-900'
+        ? 'bg-[#121215] border-zinc-800/80 text-zinc-100'
+        : 'bg-white border-slate-200 text-zinc-900'
         } ${className}`}
     >
       {/* 1. TOPO ESTILO ANKI: Frase Centralizada + Botão de Minimizar */}
@@ -429,10 +429,10 @@ export const AnkiReviewHeatmap: React.FC<AnkiReviewHeatmapProps> = ({
                     <div
                       key={wIdx}
                       className={`flex flex-col gap-[3px] rounded-[3px] transition-colors p-[1px] -m-[1px] ${isColHovered
-                          ? isDark
-                            ? 'bg-zinc-700/60 ring-1 ring-zinc-500/60'
-                            : 'bg-zinc-300/70 ring-1 ring-zinc-400/70'
-                          : ''
+                        ? isDark
+                          ? 'bg-zinc-700/60 ring-1 ring-zinc-500/60'
+                          : 'bg-zinc-300/70 ring-1 ring-zinc-400/70'
+                        : ''
                         }`}
                     >
                       {week.map((cell, dIdx) => {
@@ -466,8 +466,8 @@ export const AnkiReviewHeatmap: React.FC<AnkiReviewHeatmapProps> = ({
                               backgroundColor: bgHex
                             }}
                             className={`rounded-[2px] transition-all cursor-pointer shrink-0 border border-zinc-800/50 dark:border-zinc-700/40 ${isCellHovered
-                                ? 'ring-2 ring-white dark:ring-white z-20 scale-125 shadow-md border-transparent'
-                                : 'hover:opacity-90'
+                              ? 'ring-2 ring-white dark:ring-white z-20 scale-125 shadow-md border-transparent'
+                              : 'hover:opacity-90'
                               } ${isTodayHighlight}`}
                           />
                         );

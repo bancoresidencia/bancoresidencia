@@ -314,7 +314,7 @@ interface SerializedDeckMeta {
   includeUserDeckIds?: string[];
 }
 
-function encodeDeckDescriptionWithMeta(deck: CustomFlashcardDeck, deckKind: 'custom' | 'personalized'): string {
+function _encodeDeckDescriptionWithMeta(deck: CustomFlashcardDeck, deckKind: 'custom' | 'personalized'): string {
   const payload: SerializedDeckMeta = {
     deckKind,
     description: deck.description || '',
@@ -328,7 +328,7 @@ function encodeDeckDescriptionWithMeta(deck: CustomFlashcardDeck, deckKind: 'cus
   return `${DECK_META_PREFIX}${JSON.stringify(payload)}`;
 }
 
-function decodeDeckDescriptionMeta(rawDescription?: string | null): SerializedDeckMeta {
+function _decodeDeckDescriptionMeta(rawDescription?: string | null): SerializedDeckMeta {
   if (!rawDescription) return { deckKind: 'custom', description: '' };
   if (rawDescription.startsWith(DECK_META_PREFIX)) {
     try {
@@ -1950,7 +1950,7 @@ export const flashcardsService = {
 
   async syncRemoteDecks(userId?: string | null): Promise<CustomFlashcardDeck[]> {
     const localCustom = this.getCustomDecks(userId);
-    const localPersonalized = this.getPersonalizedDecks(userId);
+    const _localPersonalized = this.getPersonalizedDecks(userId);
     if (!userId || userId === 'demo-student') return localCustom;
 
     try {

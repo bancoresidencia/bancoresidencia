@@ -5,11 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  CheckCircle2,
-  CalendarDays,
   FileCheck,
-  Sparkles,
-  Layers,
   Activity
 } from 'lucide-react';
 import { StudySession } from '@/types/studyTimer';
@@ -39,7 +35,7 @@ export const MonthlyStudyCalendarView: React.FC<MonthlyStudyCalendarViewProps> =
   allSessions: propSessions,
   googleEvents = [],
   onDeleteSession,
-  primaryAccentHex = '#2563eb',
+  primaryAccentHex: _primaryAccentHex = '#2563eb',
   currentDate: propCurrentDate,
   onDateChange,
   onSelectDateToDayView

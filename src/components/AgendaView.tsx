@@ -154,7 +154,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
 
   const googleClientId = PUBLIC_GOOGLE_CALENDAR_CLIENT_ID || DEFAULT_GOOGLE_CALENDAR_CLIENT_ID;
 
-  const [lastCalendarSyncTime, setLastCalendarSyncTime] = useState<string>(() => {
+  const [_lastCalendarSyncTime, setLastCalendarSyncTime] = useState<string>(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('bancoresidencia_google_last_sync') || '';
     }
@@ -199,10 +199,10 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
       if (saved) {
         try {
           const parsed: DailyScheduleSlot[] = JSON.parse(saved);
-          const cleanTasks = parsed.filter(t => 
-            !t.id.startsWith('task_sess_') && 
-            !t.id.startsWith('sess_slot_') && 
-            !t.isAiSuggested && 
+          const cleanTasks = parsed.filter(t =>
+            !t.id.startsWith('task_sess_') &&
+            !t.id.startsWith('sess_slot_') &&
+            !t.isAiSuggested &&
             !t.id.startsWith('ai_sug_')
           );
           if (cleanTasks.length !== parsed.length) {
@@ -351,7 +351,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
         try {
           const events = await fetchTodayEventsFromGoogleApi();
           if (!isCancelled && Array.isArray(events)) {
-            setRealCalendarEvents(events as any);
+            setRealCalendarEvents(events as DailyScheduleSlot[]);
             const nowStr = `Hoje às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
             setLastCalendarSyncTime(nowStr);
             if (typeof window !== 'undefined') {
@@ -378,7 +378,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
       try {
         const events = await fetchTodayEventsFromGoogleApi();
         if (Array.isArray(events)) {
-          setRealCalendarEvents(events as any);
+          setRealCalendarEvents(events as DailyScheduleSlot[]);
           const nowStr = `Hoje às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
           setLastCalendarSyncTime(nowStr);
           if (typeof window !== 'undefined') {
@@ -732,10 +732,10 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
         setCalendarSyncSuccessMsg('Agenda conectada com sucesso! Nenhum compromisso agendado para hoje (rotina livre de estudos).');
       }
       return true;
-    } catch (err: any) {
-      const msg = err?.name === 'TimeoutError'
+    } catch (err: unknown) {
+      const msg = err instanceof Error && err.name === 'TimeoutError'
         ? 'Tempo limite esgotado ao tentar sincronizar a agenda.'
-        : (err?.message || 'Falha ao sincronizar agenda.');
+        : (err instanceof Error ? err.message : 'Falha ao sincronizar agenda.');
       if (!isSilent) setCalendarSyncError(msg);
       return false;
     } finally {
@@ -774,7 +774,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
             fetchGoogleCalendarAccountEmail(accessToken).catch(() => null)
           ]);
 
-          setRealCalendarEvents(events as any);
+          setRealCalendarEvents(events as DailyScheduleSlot[]);
           const nowStr = `Hoje às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
           setLastCalendarSyncTime(nowStr);
 
@@ -796,15 +796,16 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
             setCalendarSyncSuccessMsg('Conectado via Google API! Nenhum evento para hoje (rotina livre de estudos).');
           }
           setIsGoogleModalOpen(false);
-        } catch (fetchErr: any) {
-          setCalendarSyncError(fetchErr?.message || 'Falha ao buscar eventos da Google Calendar API.');
+        } catch (fetchErr: unknown) {
+          setCalendarSyncError(fetchErr instanceof Error ? fetchErr.message : 'Falha ao buscar eventos da Google Calendar API.');
         } finally {
           setIsSyncingCalendar(false);
         }
       },
-      (oauthErr) => {
+      (oauthErr: unknown) => {
         setIsSyncingCalendar(false);
-        const rawMsg = oauthErr?.message || oauthErr?.error || '';
+        const errObj = typeof oauthErr === 'object' && oauthErr !== null ? (oauthErr as { message?: string; error?: string }) : null;
+        const rawMsg = errObj?.message || errObj?.error || '';
         if (rawMsg.includes('popup_closed')) {
           setCalendarSyncError('Janela do Google fechada antes de autorizar. Tente novamente.');
         } else {
@@ -820,7 +821,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
       setCalendarSyncError(null);
       try {
         const events = await fetchTodayEventsFromGoogleApi(googleAccessToken);
-        setRealCalendarEvents(events as any);
+        setRealCalendarEvents(events as DailyScheduleSlot[]);
         const nowStr = `Hoje às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
         setLastCalendarSyncTime(nowStr);
         if (typeof window !== 'undefined') {
@@ -828,8 +829,8 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
           localStorage.setItem('bancoresidencia_google_last_sync', nowStr);
         }
         setCalendarSyncSuccessMsg(`Sincronizado! ${events.length} eventos atualizados.`);
-      } catch (err: any) {
-        setCalendarSyncError(err?.message || 'Falha ao atualizar via Google API.');
+      } catch (err: unknown) {
+        setCalendarSyncError(err instanceof Error ? err.message : 'Falha ao atualizar via Google API.');
       } finally {
         setIsSyncingCalendar(false);
       }
@@ -895,7 +896,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
       });
 
       updated.forEach((t) => {
-        saveUserScheduledTask(t, user?.id).catch(() => {});
+        saveUserScheduledTask(t, user?.id).catch(() => { });
       });
       return updated;
     });
@@ -1103,8 +1104,8 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
         }
         return next;
       });
-    } catch (err: any) {
-      setCalendarSyncError(err?.message || 'Falha ao sincronizar tarefas com Google Agenda.');
+    } catch (err: unknown) {
+      setCalendarSyncError(err instanceof Error ? err.message : 'Falha ao sincronizar tarefas com Google Agenda.');
     } finally {
       setIsBatchSyncing(false);
     }
@@ -1695,8 +1696,8 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                 type="button"
                 onClick={() => setCalendarSyncMode('api')}
                 className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${calendarSyncMode === 'api'
-                    ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                  ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
               >
                 <GoogleIcon className="w-3.5 h-3.5" />
@@ -1707,8 +1708,8 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                 type="button"
                 onClick={() => setCalendarSyncMode('ical')}
                 className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${calendarSyncMode === 'ical'
-                    ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                  ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
               >
                 <Calendar className="w-3.5 h-3.5 text-zinc-500" />
@@ -1753,7 +1754,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                     <li>Abra o Google Agenda no navegador</li>
                     <li>Clique em Configurações ⚙️ &gt; Configurações das minhas agendas</li>
                     <li>Clique em <strong>Integrar agenda</strong></li>
-                    <li>Copie o link em <strong>"Endereço secreto no formato iCal"</strong> (.ics)</li>
+                    <li>Copie o link em <strong>&ldquo;Endereço secreto no formato iCal&rdquo;</strong> (.ics)</li>
                   </ol>
                 </div>
 
@@ -1868,8 +1869,8 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                     type="button"
                     onClick={() => setCustomDelayMinutes(mins)}
                     className={`py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${customDelayMinutes === mins
-                        ? 'bg-rose-600 text-white shadow-xs'
-                        : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700'
+                      ? 'bg-rose-600 text-white shadow-xs'
+                      : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700'
                       }`}
                   >
                     +{mins}m
@@ -2357,7 +2358,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
               .filter(s => !prevIds.has(s.id))
               .map(s => ({ ...s, isAiSuggested: true }));
             newItems.forEach((item) => {
-              saveUserScheduledTask(item, user?.id).catch(() => {});
+              saveUserScheduledTask(item, user?.id).catch(() => { });
             });
             return [...prev, ...newItems];
           });

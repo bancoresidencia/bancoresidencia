@@ -3,23 +3,19 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import {
   Trophy,
-  SlidersHorizontal,
   RotateCcw,
   CheckCircle2,
   XCircle,
   AlertTriangle,
   Sparkles,
-  X,
   ChevronRight,
   ArrowRight,
-  BookOpen,
   Baby,
   HeartPulse,
   Stethoscope,
   Activity,
   ShieldAlert,
   Layers,
-  HelpCircle,
   Check
 } from 'lucide-react';
 import { Question, UserAnswerItem } from '@/types';

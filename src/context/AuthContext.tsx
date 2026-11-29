@@ -40,13 +40,103 @@ interface AuthContextType {
 }
 
 
-function migrateGuestAnswersToUser(userId: string, supabaseClient: any) {
+type SupabaseBrowserClient = ReturnType<typeof createClient>;
+
+interface GuestAnswerRecord {
+  letter?: string;
+  isCorrect?: boolean;
+  timestamp?: number;
+  specialty?: string;
+  tema?: string;
+  foco?: string;
+  subfoco?: string;
+  difficulty?: string;
+  banca?: string;
+  year?: number | string;
+  errorReason?: string;
+  studentNotes?: string;
+  statusRetrial?: string;
+  attempts?: unknown[];
+}
+
+interface GuestFlashcardProgress {
+  state?: string;
+  repetitions?: number;
+  intervalDays?: number;
+  easeFactor?: number;
+  stability?: number;
+  difficulty?: number;
+  retrievability?: number;
+  lapses?: number;
+  lastReviewDate?: string;
+  nextReviewDate?: string;
+}
+
+interface GuestDailyLog {
+  total?: number;
+  feitos?: number;
+  revisao?: number;
+  durationSeconds?: number;
+}
+
+interface GuestDeck {
+  id: string;
+  name?: string;
+  title?: string;
+  description?: string;
+  cardIds?: string[];
+}
+
+interface GuestCard {
+  id: string;
+  front?: string;
+  back?: string;
+  specialty?: string;
+  theme?: string;
+  focus?: string;
+  comment?: string;
+  priority?: string;
+}
+
+interface GuestStudySession {
+  id: string;
+  startTime?: string;
+  endTime?: string;
+  durationSeconds?: number;
+  taxonomy?: Record<string, unknown>;
+  studyType?: string;
+  questionsCount?: number;
+  correctCount?: number;
+  incorrectCount?: number;
+  accuracy?: number | null;
+  sessionSource?: string;
+  notes?: string | null;
+  createdAt?: string;
+}
+
+interface GuestScheduledTask {
+  id: string;
+  title?: string;
+  category?: string;
+  date?: string;
+  startTime?: string;
+  endTime?: string;
+  startMinutes?: number;
+  endMinutes?: number;
+  source?: string;
+  description?: string;
+  isCalendarTask?: boolean;
+  isCompleted?: boolean;
+  createdAt?: string;
+}
+
+function migrateGuestAnswersToUser(userId: string, supabaseClient: SupabaseBrowserClient) {
   if (typeof window === 'undefined' || !userId) return;
   try {
     const guestAnswersRaw = localStorage.getItem('bancoresidencia_user_answers_guest') || localStorage.getItem('bancoresidencia_user_answers');
     if (!guestAnswersRaw) return;
 
-    let guestAnswers: Record<string, any>;
+    let guestAnswers: Record<string, GuestAnswerRecord>;
     try {
       guestAnswers = JSON.parse(guestAnswersRaw);
     } catch {
@@ -55,7 +145,7 @@ function migrateGuestAnswersToUser(userId: string, supabaseClient: any) {
     if (!guestAnswers || typeof guestAnswers !== 'object' || Object.keys(guestAnswers).length === 0) return;
 
     const userKey = `bancoresidencia_user_answers_${userId}`;
-    let existingUserAnswers: Record<string, any> = {};
+    let existingUserAnswers: Record<string, GuestAnswerRecord> = {};
     try {
       const existingRaw = localStorage.getItem(userKey);
       if (existingRaw) existingUserAnswers = JSON.parse(existingRaw);
@@ -64,7 +154,7 @@ function migrateGuestAnswersToUser(userId: string, supabaseClient: any) {
     const merged = { ...guestAnswers, ...existingUserAnswers };
     localStorage.setItem(userKey, JSON.stringify(merged));
 
-    const payload = Object.entries(guestAnswers).map(([qid, ans]: [string, any]) => ({
+    const payload = Object.entries(guestAnswers).map(([qid, ans]: [string, GuestAnswerRecord]) => ({
       user_id: userId,
       question_id: qid,
       selected_option: ans.letter,
@@ -96,14 +186,14 @@ function migrateGuestAnswersToUser(userId: string, supabaseClient: any) {
   }
 }
 
-function migrateGuestFlashcardsToUser(userId: string, supabaseClient: any) {
+function migrateGuestFlashcardsToUser(userId: string, supabaseClient: SupabaseBrowserClient) {
   if (typeof window === 'undefined' || !userId) return;
   try {
     // 1. Migra Progresso FSRS
     const guestProgressRaw = localStorage.getItem('bancoresidencia_flashcards_progress_v1');
     if (guestProgressRaw) {
       try {
-        const guestProgress = JSON.parse(guestProgressRaw);
+        const guestProgress = JSON.parse(guestProgressRaw) as Record<string, GuestFlashcardProgress>;
         if (guestProgress && typeof guestProgress === 'object' && Object.keys(guestProgress).length > 0) {
           const userKey = `bancoresidencia_flashcards_progress_${userId}`;
           const existingRaw = localStorage.getItem(userKey);
@@ -111,7 +201,7 @@ function migrateGuestFlashcardsToUser(userId: string, supabaseClient: any) {
           const merged = { ...guestProgress, ...existing };
           localStorage.setItem(userKey, JSON.stringify(merged));
 
-          const payload = Object.entries(guestProgress).map(([cid, p]: [string, any]) => ({
+          const payload = Object.entries(guestProgress).map(([cid, p]: [string, GuestFlashcardProgress]) => ({
             user_id: userId,
             card_id: cid,
             state: p.state || 'new',
@@ -141,7 +231,7 @@ function migrateGuestFlashcardsToUser(userId: string, supabaseClient: any) {
     const guestLogsRaw = localStorage.getItem('bancoresidencia_daily_review_logs_v1');
     if (guestLogsRaw) {
       try {
-        const guestLogs = JSON.parse(guestLogsRaw);
+        const guestLogs = JSON.parse(guestLogsRaw) as Record<string, GuestDailyLog>;
         if (guestLogs && typeof guestLogs === 'object' && Object.keys(guestLogs).length > 0) {
           const userKey = `bancoresidencia_daily_review_logs_${userId}`;
           const existingRaw = localStorage.getItem(userKey);
@@ -149,7 +239,7 @@ function migrateGuestFlashcardsToUser(userId: string, supabaseClient: any) {
           const merged = { ...guestLogs, ...existing };
           localStorage.setItem(userKey, JSON.stringify(merged));
 
-          const payload = Object.entries(guestLogs).map(([dStr, l]: [string, any]) => ({
+          const payload = Object.entries(guestLogs).map(([dStr, l]: [string, GuestDailyLog]) => ({
             user_id: userId,
             date: dStr,
             total: l.total || 0,
@@ -174,15 +264,15 @@ function migrateGuestFlashcardsToUser(userId: string, supabaseClient: any) {
     const guestDecksRaw = localStorage.getItem('bancoresidencia_custom_flashcard_decks');
     if (guestDecksRaw) {
       try {
-        const guestDecks = JSON.parse(guestDecksRaw);
+        const guestDecks = JSON.parse(guestDecksRaw) as GuestDeck[];
         if (Array.isArray(guestDecks) && guestDecks.length > 0) {
           const userKey = `bancoresidencia_custom_decks_${userId}`;
           const existingRaw = localStorage.getItem(userKey);
-          const existing = existingRaw ? JSON.parse(existingRaw) : [];
-          const merged = [...guestDecks, ...existing.filter((e: any) => !guestDecks.some((g: any) => g.id === e.id))];
+          const existing: GuestDeck[] = existingRaw ? JSON.parse(existingRaw) : [];
+          const merged = [...guestDecks, ...existing.filter((e: GuestDeck) => !guestDecks.some((g: GuestDeck) => g.id === e.id))];
           localStorage.setItem(userKey, JSON.stringify(merged));
 
-          const payload = guestDecks.map((d: any) => ({
+          const payload = guestDecks.map((d: GuestDeck) => ({
             id: d.id === 'deck-padrao' ? `deck-padrao_${userId}` : `${d.id}_${userId.slice(0, 8)}`,
             user_id: userId,
             title: d.name || d.title,
@@ -206,15 +296,15 @@ function migrateGuestFlashcardsToUser(userId: string, supabaseClient: any) {
     const guestCardsRaw = localStorage.getItem('bancoresidencia_user_created_cards');
     if (guestCardsRaw) {
       try {
-        const guestCards = JSON.parse(guestCardsRaw);
+        const guestCards = JSON.parse(guestCardsRaw) as GuestCard[];
         if (Array.isArray(guestCards) && guestCards.length > 0) {
           const userKey = `bancoresidencia_user_cards_${userId}`;
           const existingRaw = localStorage.getItem(userKey);
-          const existing = existingRaw ? JSON.parse(existingRaw) : [];
-          const merged = [...guestCards, ...existing.filter((e: any) => !guestCards.some((g: any) => g.id === e.id))];
+          const existing: GuestCard[] = existingRaw ? JSON.parse(existingRaw) : [];
+          const merged = [...guestCards, ...existing.filter((e: GuestCard) => !guestCards.some((g: GuestCard) => g.id === e.id))];
           localStorage.setItem(userKey, JSON.stringify(merged));
 
-          const payload = guestCards.map((c: any) => ({
+          const payload = guestCards.map((c: GuestCard) => ({
             id: String(c.id || '').includes(userId.slice(0, 8)) ? c.id : `${c.id}_${userId.slice(0, 8)}`,
             user_id: userId,
             front: c.front,
@@ -242,27 +332,27 @@ function migrateGuestFlashcardsToUser(userId: string, supabaseClient: any) {
   }
 }
 
-function migrateGuestAgendaToUser(userId: string, supabaseClient: any) {
+function migrateGuestAgendaToUser(userId: string, supabaseClient: SupabaseBrowserClient) {
   if (typeof window === 'undefined' || !userId) return;
   try {
     // 1. Migra Sessões de Estudo
     const guestSessionsRaw = localStorage.getItem('bancoresidencia_study_sessions_guest') || localStorage.getItem('bancoresidencia_study_sessions');
     if (guestSessionsRaw) {
       try {
-        const guestSessions = JSON.parse(guestSessionsRaw);
+        const guestSessions = JSON.parse(guestSessionsRaw) as GuestStudySession[];
         if (Array.isArray(guestSessions) && guestSessions.length > 0) {
           const userKey = `bancoresidencia_study_sessions_${userId}`;
           const existingRaw = localStorage.getItem(userKey);
-          const existing = existingRaw ? JSON.parse(existingRaw) : [];
-          const existingIds = new Set(existing.map((e: any) => e.id));
-          const toAdd = guestSessions.filter((g: any) => !existingIds.has(g.id)).map((g: any) => ({
+          const existing: GuestStudySession[] = existingRaw ? JSON.parse(existingRaw) : [];
+          const existingIds = new Set(existing.map((e: GuestStudySession) => e.id));
+          const toAdd = guestSessions.filter((g: GuestStudySession) => !existingIds.has(g.id)).map((g: GuestStudySession) => ({
             ...g,
             userId
           }));
           const merged = [...toAdd, ...existing];
           localStorage.setItem(userKey, JSON.stringify(merged));
 
-          const payload = toAdd.map((s: any) => ({
+          const payload = toAdd.map((s: GuestStudySession) => ({
             id: s.id,
             user_id: userId,
             start_time: s.startTime,
@@ -295,17 +385,17 @@ function migrateGuestAgendaToUser(userId: string, supabaseClient: any) {
     const guestTasksRaw = localStorage.getItem('bancoresidencia_user_scheduled_tasks_guest') || localStorage.getItem('bancoresidencia_user_scheduled_tasks');
     if (guestTasksRaw) {
       try {
-        const guestTasks = JSON.parse(guestTasksRaw);
+        const guestTasks = JSON.parse(guestTasksRaw) as GuestScheduledTask[];
         if (Array.isArray(guestTasks) && guestTasks.length > 0) {
           const userKey = `bancoresidencia_user_scheduled_tasks_${userId}`;
           const existingRaw = localStorage.getItem(userKey);
-          const existing = existingRaw ? JSON.parse(existingRaw) : [];
-          const existingIds = new Set(existing.map((e: any) => e.id));
-          const toAdd = guestTasks.filter((t: any) => !existingIds.has(t.id));
+          const existing: GuestScheduledTask[] = existingRaw ? JSON.parse(existingRaw) : [];
+          const existingIds = new Set(existing.map((e: GuestScheduledTask) => e.id));
+          const toAdd = guestTasks.filter((t: GuestScheduledTask) => !existingIds.has(t.id));
           const merged = [...toAdd, ...existing];
           localStorage.setItem(userKey, JSON.stringify(merged));
 
-          const payload = toAdd.map((t: any) => ({
+          const payload = toAdd.map((t: GuestScheduledTask) => ({
             id: t.id,
             user_id: userId,
             title: t.title,

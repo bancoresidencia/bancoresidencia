@@ -13,7 +13,6 @@ import { Logo } from '@/components/Logo';
 import { BackArrowButton } from '@/components/ui/BackArrowButton';
 import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
 import {
-  Stethoscope,
   Sparkles,
   Gift,
   CheckCircle2,

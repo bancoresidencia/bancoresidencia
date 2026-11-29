@@ -16,11 +16,10 @@ export const HppFourTsCard: React.FC = () => {
 
   return (
     <div
-      className={`my-8 rounded-2xl border transition-all overflow-hidden ${
-        isDark
+      className={`my-8 rounded-2xl border transition-all overflow-hidden ${isDark
           ? 'bg-[#121215] border-zinc-800 shadow-md'
           : 'bg-white border-zinc-200/90 shadow-xs'
-      }`}
+        }`}
     >
       {/* Cabeçalho do Card */}
       <div className="px-5 py-4 border-b border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3 bg-zinc-50/60 dark:bg-zinc-900/50">
@@ -113,7 +112,7 @@ export const HppFourTsCard: React.FC = () => {
             <ul className="text-xs space-y-2 text-zinc-700 dark:text-zinc-300 leading-relaxed">
               <li className="flex items-start gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />
-                <span><strong>Exame Cardinal:</strong> Útero duro ("globo de Pinard") no nível umbilical com perda vermelho-viva contínua.</span>
+                <span><strong>Exame Cardinal:</strong> Útero duro (&ldquo;globo de Pinard&rdquo;) no nível umbilical com perda vermelho-viva contínua.</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />

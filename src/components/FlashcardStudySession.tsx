@@ -64,7 +64,7 @@ interface FlashcardStudySessionProps {
 export const FlashcardStudySession: React.FC<FlashcardStudySessionProps> = ({
   cards,
   onExit,
-  onOpenMaterial,
+  onOpenMaterial: _onOpenMaterial,
   onOpenPanel,
   initialShuffled = false,
   schedulerSettings,
@@ -425,7 +425,7 @@ export const FlashcardStudySession: React.FC<FlashcardStudySessionProps> = ({
   }, [isFlipped, isCompleted, showStatsModal, handleRate, handleNextCard, handlePrevCard]);
 
   // Busca material de apoio correspondente
-  const associatedMaterial = currentCard
+  const _associatedMaterial = currentCard
     ? flashcardsService.getStudyMaterialByFocus(currentCard.focus, currentCard.specialty)
     : undefined;
 

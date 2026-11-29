@@ -10,13 +10,8 @@ import {
   Brain,
   BookOpen,
   X,
-  TrendingDown,
-  TrendingUp,
   Layers,
-  ArrowUpDown,
   ExternalLink,
-  Clock,
-  Sparkles,
   Target,
   SlidersHorizontal,
   ChevronDown,
@@ -28,7 +23,6 @@ import { UserAnswerItem, ErrorReasonType } from '@/types';
 import { StudyMaterialItem } from '@/types/flashcards';
 import { useTheme } from '@/context/ThemeContext';
 import { Button } from '@/components/ui';
-import { renderFormattedMedicalText } from '@/utils/textSanitizer';
 import { flashcardsService } from '@/services/flashcardsService';
 import { StudyMaterialReader } from './StudyMaterialReader';
 import {
@@ -36,8 +30,6 @@ import {
   SortOption,
   calculateCadernoDashboardMetrics,
   aggregateErrorsByGranularity,
-  matchStudyMaterialsForGroup,
-  generateDynamicStudyMaterial,
   GranularErrorGroup
 } from '@/services/cadernoErrosService';
 import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';

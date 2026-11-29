@@ -9,7 +9,6 @@ import {
 } from 'recharts';
 import {
   BarChart3,
-  TrendingUp
 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { renderFormattedMedicalText } from '@/utils/textSanitizer';

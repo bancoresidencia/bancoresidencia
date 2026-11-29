@@ -2,9 +2,8 @@
 
 import { useAuth } from '@/context/AuthContext';
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, CheckCircle2, RotateCcw, Share2, Sparkles, Award } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CheckCircle2, RotateCcw, Award } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
-import { Question } from '@/types';
 import { SIMULADO_PRIAPISMO_QUESTIONS } from '@/data/simuladoPriapismoData';
 import { QuestionCard, HighlighterColor } from '@/components/QuestionCard';
 import { SimuladoPriapismoHeader, FontSize } from '@/components/simulado-priapismo/SimuladoPriapismoHeader';

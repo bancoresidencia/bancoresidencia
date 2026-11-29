@@ -287,7 +287,7 @@ function LateralWireframeCard({ sceneIndex, isVisible }: { sceneIndex: number; i
 
 export const LandingUnifiedBrainCard = memo(function LandingUnifiedBrainCard({
   frame,
-  onOpenAuth,
+  onOpenAuth: _onOpenAuth,
   onScrollToSection,
   onNavigateToTab
 }: LandingUnifiedBrainCardProps) {
@@ -300,7 +300,7 @@ export const LandingUnifiedBrainCard = memo(function LandingUnifiedBrainCard({
 
   const isAntithesisVisible = activePhaseIdx >= 1;
   const isSynthesisVisible = activePhaseIdx >= 2;
-  const isFinalScene = activeSceneIdx === 2;
+  const _isFinalScene = activeSceneIdx === 2;
 
   // Fases da cena ativa
   const [phase1, phase2, phase3] = currentScene.phases;

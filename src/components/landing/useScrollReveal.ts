@@ -22,8 +22,8 @@ if (typeof window !== 'undefined') {
 }
 
 export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
-  thresholdOrOptions: number | { threshold?: number; rootMargin?: string } = 0.05,
-  defaultRootMargin = '0px 0px -60px 0px'
+  _thresholdOrOptions: number | { threshold?: number; rootMargin?: string } = 0.05,
+  _defaultRootMargin = '0px 0px -60px 0px'
 ) {
   const ref = useRef<T | null>(null);
   const [isVisible, setIsVisible] = useState(false);

@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import { ChevronDown } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
-import { prepareLandingBrainDownload, type LandingBrainDownload } from '@/utils/landingBrainAssets';
+import { type LandingBrainDownload } from '@/utils/landingBrainAssets';
 import { smootherstep } from '@/utils/smootherstep';
 import { getBrainJourneyFrame, LandingBrainJourneyCards } from '@/components/landing/LandingBrainJourneyCards';
 import { LandingUnifiedBrainCard } from '@/components/landing/LandingUnifiedBrainCard';
@@ -23,7 +23,7 @@ const HippocampusDissectionScene = dynamic(
 );
 
 const initialProgress = { scrollProgress: 0, entryProgress: 1 };
-const scrollSettledDelay = 180;
+const _scrollSettledDelay = 180;
 
 export interface LandingBrainHeroProps {
   onOpenAuth?: (mode?: 'login' | 'register', planTitle?: string) => void;
@@ -48,7 +48,7 @@ export const LandingBrainHero: React.FC<LandingBrainHeroProps> = ({
   const ambientGlowRef = useRef<HTMLDivElement | null>(null);
   const scrollIndicatorRef = useRef<HTMLDivElement | null>(null);
 
-  const [scenePhase, setScenePhase] = useState<'idle' | 'preparing' | 'mounting' | 'settled'>('mounting');
+  const [_scenePhase, setScenePhase] = useState<'idle' | 'preparing' | 'mounting' | 'settled'>('mounting');
   const preparedModel = useRef<LandingBrainDownload | null>(null);
   const getPreparedModel = useCallback(() => preparedModel.current, []);
   const clearPreparedModel = useCallback(() => {
@@ -61,10 +61,10 @@ export const LandingBrainHero: React.FC<LandingBrainHeroProps> = ({
   }, [clearPreparedModel]);
 
   const scrollProgressRef = useRef(initialProgress.scrollProgress);
-  const entryProgressRef = useRef(initialProgress.entryProgress);
+  const _entryProgressRef = useRef(initialProgress.entryProgress);
   const [journeyFrame, setJourneyFrame] = useState(-1);
   const journeyFrameRef = useRef(-1);
-  const [activeAct, setActiveAct] = useState(0);
+  const [_activeAct, setActiveAct] = useState(0);
   const activeActRef = useRef(0);
   const [cardsVisible, setCardsVisible] = useState(false);
 

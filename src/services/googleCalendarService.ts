@@ -49,16 +49,41 @@ export function buildGoogleCalendarTemplateUrl(event: GoogleCalendarEventInput):
  * OPÇÃO 2: Garante o carregamento da biblioteca oficial do Google Identity Services (GIS)
  * Usa checagem ativa com timeout para nunca travar em listeners mortos
  */
+interface GoogleGsiOAuth2 {
+  initTokenClient: (config: {
+    client_id: string;
+    scope: string;
+    callback: (resp: { error?: unknown; access_token?: string }) => void;
+  }) => { requestAccessToken: (opts?: { prompt?: string }) => void };
+}
+
+interface GoogleGsiWindow extends Window {
+  google?: {
+    accounts?: {
+      oauth2?: GoogleGsiOAuth2;
+    };
+  };
+}
+
+interface GoogleCalendarRawItem {
+  id?: string;
+  summary?: string;
+  description?: string;
+  location?: string;
+  start?: { dateTime?: string; date?: string };
+  end?: { dateTime?: string; date?: string };
+}
+
 export function loadGoogleGsiScript(): Promise<void> {
   return new Promise((resolve, reject) => {
     if (typeof window === 'undefined') return resolve();
     // Verifica se já está carregada (token client ou code client)
-    if ((window as any).google?.accounts?.oauth2) return resolve();
+    if ((window as GoogleGsiWindow).google?.accounts?.oauth2) return resolve();
 
     let attempts = 0;
     const interval = setInterval(() => {
       attempts++;
-      if ((window as any).google?.accounts?.oauth2) {
+      if ((window as GoogleGsiWindow).google?.accounts?.oauth2) {
         clearInterval(interval);
         return resolve();
       }
@@ -170,7 +195,7 @@ export function startGoogleOAuthRedirect(clientId: string): void {
 export function startGoogleOAuthPopup(
   clientId: string,
   onSuccess: (accessToken: string) => void,
-  onError: (error: any) => void
+  onError: (error: unknown) => void
 ): () => void {
   if (typeof window === 'undefined') {
     onError(new Error('Ambiente sem janela.'));
@@ -330,12 +355,12 @@ export function startGoogleOAuthPopup(
 export function requestGoogleCalendarAccessToken(
   clientId: string,
   onSuccess: (accessToken: string) => void,
-  onError: (error: any) => void
+  onError: (error: unknown) => void
 ): void {
   try {
-    const google = typeof window !== 'undefined' ? (window as any).google : null;
+    const google = typeof window !== 'undefined' ? (window as GoogleGsiWindow).google : null;
 
-    const executeTokenRequest = (g: any) => {
+    const executeTokenRequest = (g: NonNullable<GoogleGsiWindow['google']>) => {
       let isDone = false;
       const timeoutTimer = setTimeout(() => {
         if (!isDone) {
@@ -344,10 +369,16 @@ export function requestGoogleCalendarAccessToken(
         }
       }, 120000);
 
-      const tokenClient = g.accounts.oauth2.initTokenClient({
+      const oauth2 = g.accounts?.oauth2;
+      if (!oauth2) {
+        onError(new Error('Google Identity Services não está disponível.'));
+        return;
+      }
+
+      const tokenClient = oauth2.initTokenClient({
         client_id: clientId,
         scope: 'https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.readonly',
-        callback: (resp: any) => {
+        callback: (resp: { error?: unknown; access_token?: string }) => {
           isDone = true;
           clearTimeout(timeoutTimer);
           if (resp?.error) {
@@ -372,7 +403,7 @@ export function requestGoogleCalendarAccessToken(
     // 2. Fallback caso a biblioteca ainda não tenha finalizado o download
     loadGoogleGsiScript()
       .then(() => {
-        const g = (window as any).google;
+        const g = (window as GoogleGsiWindow).google;
         if (!g?.accounts?.oauth2) {
           throw new Error('Google Identity Services não está disponível.');
         }
@@ -524,8 +555,8 @@ export async function fetchTodayEventsFromGoogleApi(accessToken?: string) {
         throw new Error('Sua sessão do Google Agenda expirou ou foi revogada. Clique em Conectar para renovar.');
       }
     }
-  } catch (err: any) {
-    if (err?.message?.includes('expirou ou foi revogada')) {
+  } catch (err: unknown) {
+    if (err instanceof Error && err.message.includes('expirou ou foi revogada')) {
       throw err;
     }
   }
@@ -563,9 +594,9 @@ export async function fetchTodayEventsFromGoogleApi(accessToken?: string) {
   }
 
   const data = await response.json();
-  const items = data.items || [];
+  const items: GoogleCalendarRawItem[] = Array.isArray(data.items) ? data.items : [];
 
-  return items.map((item: any, idx: number) => {
+  return items.map((item: GoogleCalendarRawItem, idx: number) => {
     const startStr = item.start?.dateTime || item.start?.date || '';
     const endStr = item.end?.dateTime || item.end?.date || '';
 
@@ -614,7 +645,7 @@ export async function fetchTodayEventsFromGoogleApi(accessToken?: string) {
 export async function createEventInGoogleCalendarApi(
   accessToken: string,
   event: GoogleCalendarEventInput
-): Promise<any> {
+): Promise<Record<string, unknown>> {
   // 1. Tenta criar primeiro via Backend Seguro
   try {
     const res = await fetch('/api/calendar/google/create-event', {

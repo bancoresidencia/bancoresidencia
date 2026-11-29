@@ -130,7 +130,17 @@ export function mapToCanonicalSpecialty(specName?: string): CanonicalSpecialtyNa
 
 interface CustomTooltipProps {
   active?: boolean;
-  payload?: any[];
+  payload?: Array<{
+    payload: {
+      dateFull?: string;
+      date?: string;
+      label?: string;
+      studyHoursFormatted?: string;
+      studySeconds?: number;
+      sessionsCount?: number;
+      trendStudyHours?: number;
+    };
+  }>;
   label?: string;
 }
 
@@ -138,7 +148,7 @@ const CustomTimeBarTooltip: React.FC<CustomTooltipProps> = ({ active, payload, l
   if (active && payload && payload.length) {
     const data = payload[0].payload;
     const displayTitle = data.dateFull || (data.date && data.date !== data.label ? `${data.label} (${data.date})` : (data.date || label));
-    const studyHoursFormatted = data.studyHoursFormatted || (data.studySeconds > 0 ? formatSecondsToDetailed(data.studySeconds) : '0m');
+    const studyHoursFormatted = data.studyHoursFormatted || ((data.studySeconds ?? 0) > 0 ? formatSecondsToDetailed(data.studySeconds ?? 0) : '0m');
     const sessionsCount = data.sessionsCount || 0;
     const trendHours = data.trendStudyHours || 0;
 
@@ -496,8 +506,8 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                 type="button"
                 onClick={() => onFilterChange({ ...filters, period: '30d' })}
                 className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '30d'
-                    ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
-                    : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
               >
                 30 Dias
@@ -506,8 +516,8 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                 type="button"
                 onClick={() => onFilterChange({ ...filters, period: '3m' })}
                 className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '3m'
-                    ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
-                    : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
               >
                 3 Meses
@@ -516,8 +526,8 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                 type="button"
                 onClick={() => onFilterChange({ ...filters, period: '6m' })}
                 className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '6m'
-                    ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
-                    : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
               >
                 6 Meses
@@ -526,8 +536,8 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                 type="button"
                 onClick={() => onOpenCalendar?.()}
                 className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer flex items-center gap-1 ${filters.period === 'custom'
-                    ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
-                    : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
               >
                 <Calendar className="w-3 h-3" />
@@ -710,8 +720,8 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                       setSelectedSpecialty(isSelected ? null : item.name);
                     }}
                     className={`flex items-center justify-between text-xs p-2.5 rounded-xl transition-all cursor-pointer ${isSelected
-                        ? 'bg-indigo-50 dark:bg-indigo-950/40 border-2 border-indigo-500 shadow-xs'
-                        : 'hover:bg-slate-100 dark:hover:bg-zinc-800/70 border border-transparent'
+                      ? 'bg-indigo-50 dark:bg-indigo-950/40 border-2 border-indigo-500 shadow-xs'
+                      : 'hover:bg-slate-100 dark:hover:bg-zinc-800/70 border border-transparent'
                       }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0 pr-2">

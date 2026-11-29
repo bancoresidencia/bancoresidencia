@@ -256,7 +256,7 @@ const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
 function mapRowToQuestion(row: QuestionDbRow): Question {
   // Higieniza as alternativas com fallback seguro de letra por índice posicional
   const cleanOptions = Array.isArray(row.options)
-    ? row.options.map((opt: any, idx: number) => {
+    ? row.options.map((opt: { letter?: string; text?: string } | null | undefined, idx: number) => {
       const rawLetter = opt?.letter;
       const normalizedLetter = (typeof rawLetter === 'string' && rawLetter.trim().length === 1 && (OPTION_LETTERS as readonly string[]).includes(rawLetter.trim().toUpperCase()))
         ? (rawLetter.trim().toUpperCase() as 'A' | 'B' | 'C' | 'D' | 'E')
@@ -307,8 +307,8 @@ function mapRowToQuestion(row: QuestionDbRow): Question {
     tema: row.tema || '',
     foco: row.foco || '',
     subfoco: row.subfoco || '',
-    sub_subfoco: (row as any).sub_subfoco || (row as any).subSubfoco || '',
-    subSubfoco: (row as any).subSubfoco || (row as any).sub_subfoco || '',
+    sub_subfoco: (row as QuestionDbRow & { sub_subfoco?: string; subSubfoco?: string }).sub_subfoco || (row as QuestionDbRow & { sub_subfoco?: string; subSubfoco?: string }).subSubfoco || '',
+    subSubfoco: (row as QuestionDbRow & { sub_subfoco?: string; subSubfoco?: string }).subSubfoco || (row as QuestionDbRow & { sub_subfoco?: string; subSubfoco?: string }).sub_subfoco || '',
     difficulty: row.difficulty || 'Médio',
     type: ((row.type === 'Discursiva' ? 'Dissertativa' : (row.type === 'Verdadeiro ou falso' ? 'Certo ou errado' : (row.type || 'Múltipla escolha')))) as Question['type'],
     isAnulada: Boolean(row.is_anulada),
@@ -933,12 +933,12 @@ export async function fetchAdminCurationStats(
   };
 }
 
-function isValidUuid(id?: string | null): boolean {
+function _isValidUuid(id?: string | null): boolean {
   if (!id) return false;
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
 }
 
-function generateUuid(): string {
+function _generateUuid(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID();
   }
@@ -1194,7 +1194,7 @@ export async function updateQuestionReportStatus(
  * Sincroniza denúncias pendentes salvas no localStorage do aluno diretamente para o Supabase
  * através da API de backend (usando Service Role para contornar qualquer restrição RLS com segurança).
  */
-export async function syncPendingLocalReportsToSupabase(currentUser?: { id?: string; email?: string } | null): Promise<number> {
+export async function syncPendingLocalReportsToSupabase(_currentUser?: { id?: string; email?: string } | null): Promise<number> {
   if (typeof window !== 'undefined') {
     try {
       const raw = localStorage.getItem('bancoresidencia_reported_questions');

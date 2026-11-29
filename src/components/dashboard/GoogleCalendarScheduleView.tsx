@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   Calendar,
   CalendarPlus,
@@ -9,25 +9,16 @@ import {
   Clock,
   Sparkles,
   Plus,
-  RefreshCw,
   Check,
   X,
-  Play,
-  Brain,
-  AlertOctagon,
-  Trophy,
-  Activity,
-  Layers,
   Filter,
   CheckCircle2,
-  Trash2,
   BookOpen
 } from 'lucide-react';
 import { DailyScheduleSlot, CalendarViewMode, TimelineFilter } from './scheduleTypes';
 import { MonthlyStudyCalendarView } from './MonthlyStudyCalendarView';
-import { useStudyTimer, formatSecondsToShort, getLocalDateStr } from '@/context/StudyTimerContext';
+import { useStudyTimer, getLocalDateStr } from '@/context/StudyTimerContext';
 import { StudySession } from '@/types/studyTimer';
-import { CORE_SPECIALTIES } from '@/services/taxonomySearchService';
 
 // Ícone Oficial do Google
 const GoogleIcon = ({ className = "w-3.5 h-3.5" }: { className?: string }) => (
@@ -419,7 +410,7 @@ export const GoogleCalendarScheduleView: React.FC<GoogleCalendarScheduleViewProp
                 <button
                   key={f.id}
                   type="button"
-                  onClick={() => setTimelineFilter(f.id as any)}
+                  onClick={() => setTimelineFilter(f.id as 'todos' | 'tarefas' | 'estudos' | 'google')}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${isActive
                     ? 'bg-blue-600 text-white shadow-2xs'
                     : 'bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700 hover:text-zinc-900 dark:hover:text-white'

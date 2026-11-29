@@ -70,17 +70,17 @@ export function StudentEvolutionDrawer({
   const dataPoints: StudentWeeklyDataPoint[] = (history && history.length > 0)
     ? history
     : Array.from({ length: 8 }, (_, i) => {
-        const factor = (i + 1) / 8;
-        return {
-          week: `Sem ${i + 1}`,
-          dateLabel: `Semana ${i + 1}`,
-          percentile: Math.min(99.9, Math.max(10, Math.round((currentPerc * (0.6 + 0.4 * factor)) * 10) / 10)),
-          accuracy: Math.min(100, Math.max(20, Math.round((currentAcc * (0.7 + 0.3 * factor)) * 10) / 10)),
-          totalAnswered: Math.round((student?.totalAnswered ?? 100) * factor),
-          rank: Math.max(1, Math.round(500 * (1 - factor * 0.8))),
-          xp: Math.round(currentXP * factor),
-        };
-      });
+      const factor = (i + 1) / 8;
+      return {
+        week: `Sem ${i + 1}`,
+        dateLabel: `Semana ${i + 1}`,
+        percentile: Math.min(99.9, Math.max(10, Math.round((currentPerc * (0.6 + 0.4 * factor)) * 10) / 10)),
+        accuracy: Math.min(100, Math.max(20, Math.round((currentAcc * (0.7 + 0.3 * factor)) * 10) / 10)),
+        totalAnswered: Math.round((student?.totalAnswered ?? 100) * factor),
+        rank: Math.max(1, Math.round(500 * (1 - factor * 0.8))),
+        xp: Math.round(currentXP * factor),
+      };
+    });
 
   const firstPoint = dataPoints[0];
   const lastPoint = dataPoints[dataPoints.length - 1];
@@ -178,8 +178,8 @@ export function StudentEvolutionDrawer({
                 {metricMode === 'percentile'
                   ? 'Trajetória de Percentil nas Últimas 8 Semanas'
                   : metricMode === 'accuracy'
-                  ? 'Acurácia Semanal em Questões'
-                  : 'Crescimento de XP de Dedicação'}
+                    ? 'Acurácia Semanal em Questões'
+                    : 'Crescimento de XP de Dedicação'}
               </span>
               <span className="text-[11px] text-zinc-500">
                 {metricMode === 'percentile' ? 'Meta: P85+ (R1)' : 'Atual vs. Meta'}
@@ -210,8 +210,8 @@ export function StudentEvolutionDrawer({
                       color: '#fff',
                       fontSize: '12px',
                     }}
-                    formatter={(value: any) => [
-                      metricMode === 'percentile' ? `P${value}` : metricMode === 'accuracy' ? `${value}%` : `${integer.format(value)} XP`,
+                    formatter={(value) => [
+                      metricMode === 'percentile' ? `P${value}` : metricMode === 'accuracy' ? `${value}%` : `${integer.format(Number(value ?? 0))} XP`,
                       metricMode === 'percentile' ? 'Percentil' : metricMode === 'accuracy' ? 'Acurácia' : 'XP',
                     ]}
                   />

@@ -11,7 +11,7 @@ export const CANONICAL_QUESTION_TABLES = [
 export type CanonicalQuestionTable = (typeof CANONICAL_QUESTION_TABLES)[number];
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const VALID_ANSWER_TOKENS = new Set(['A', 'B', 'C', 'D', 'E', 'ANULADA']);
+const _VALID_ANSWER_TOKENS = new Set(['A', 'B', 'C', 'D', 'E', 'ANULADA']);
 
 export function isUuidIdentifier(value: string): boolean {
   return UUID_REGEX.test(value.trim());

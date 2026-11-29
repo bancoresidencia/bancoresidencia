@@ -50,7 +50,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   activeTab,
   onNavigate,
   modalidade = 'Residência Médica',
-  streakDays = 1,
+  streakDays: _streakDays = 1,
   isCollapsed = true,
   onToggleCollapse,
   pendingErrorsCount = 0,
