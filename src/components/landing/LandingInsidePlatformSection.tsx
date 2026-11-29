@@ -673,7 +673,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
             onClick={() => setIsShortcutsOpen(false)}
           >
             <div
-              className="w-full max-w-md p-6 rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-2xl space-y-4"
+              className="w-full max-w-md p-6 rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-2xl space-y-4"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-zinc-800">
@@ -691,7 +691,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
               </div>
 
               <div className="space-y-2.5 text-xs text-zinc-700 dark:text-zinc-300">
-                <div className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-zinc-900/80">
+                <div className="flex items-center justify-between p-2 rounded-xl bg-zinc-50 dark:bg-zinc-900/80">
                   <span>Alternar régua de questões</span>
                   <kbd
                     className="px-2 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 font-mono font-bold"
@@ -700,21 +700,21 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                     Q
                   </kbd>
                 </div>
-                <div className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-zinc-900/80">
+                <div className="flex items-center justify-between p-2 rounded-xl bg-zinc-50 dark:bg-zinc-900/80">
                   <span>Selecionar alternativas</span>
                   <kbd className="px-2 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 font-mono font-bold">
                     1 - 5 / A - E
                   </kbd>
                 </div>
-                <div className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-zinc-900/80">
+                <div className="flex items-center justify-between p-2 rounded-xl bg-zinc-50 dark:bg-zinc-900/80">
                   <span>Riscar / Cortar distrator</span>
                   <kbd className="px-2 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 font-mono font-bold">S</kbd>
                 </div>
-                <div className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-zinc-900/80">
+                <div className="flex items-center justify-between p-2 rounded-xl bg-zinc-50 dark:bg-zinc-900/80">
                   <span>Ativar caneta / marca-texto</span>
                   <kbd className="px-2 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 font-mono font-bold">M</kbd>
                 </div>
-                <div className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-zinc-900/80">
+                <div className="flex items-center justify-between p-2 rounded-xl bg-zinc-50 dark:bg-zinc-900/80">
                   <span>Virar cartão flashcard</span>
                   <kbd className="px-2 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 font-mono font-bold">Espaço</kbd>
                 </div>
@@ -736,7 +736,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                   <button
                     type="button"
                     onClick={() => showToast('Início da sessão de treino')}
-                    className="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] border border-zinc-200 dark:border-zinc-700/60 text-zinc-700 dark:text-zinc-300 transition-all cursor-pointer shadow-xs active:scale-95"
+                    className="w-9 h-9 flex items-center justify-center rounded-xl bg-zinc-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] border border-zinc-200 dark:border-zinc-700/60 text-zinc-700 dark:text-zinc-300 transition-all cursor-pointer shadow-xs active:scale-95"
                     title="Voltar"
                   >
                     <ArrowLeft className="w-4 h-4" />
@@ -744,7 +744,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
 
                   <div
                     onClick={() => setIsQuestionRulerOpen(!isQuestionRulerOpen)}
-                    className="flex items-center gap-2.5 px-2.5 py-1 rounded-xl bg-slate-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] border border-zinc-200 dark:border-zinc-800/80 transition-all cursor-pointer"
+                    className="flex items-center gap-2.5 px-2.5 py-1 rounded-xl bg-zinc-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] border border-zinc-200 dark:border-zinc-800/80 transition-all cursor-pointer"
                     title="Ocultar/Exibir régua de questões (Q)"
                   >
                     <div className="relative w-8 h-8 flex items-center justify-center shrink-0">
@@ -791,7 +791,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                 {/* Lado Direito / Centro: Ferramentas de Estudo com Rolagem Suave no Mobile */}
                 <div className="w-full sm:w-auto flex items-center overflow-x-auto scrollbar-none pb-1 sm:pb-0 gap-1.5 sm:gap-2 flex-nowrap sm:flex-wrap">
                   {/* Cronômetro Duplo: Questão | Total */}
-                  <div className="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 text-[11px] font-bold text-zinc-700 dark:text-zinc-300">
+                  <div className="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 text-[11px] font-bold text-zinc-700 dark:text-zinc-300">
                     <div
                       className="flex items-center gap-1"
                       style={{ color: accentConfig.primaryHex }}
@@ -827,7 +827,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                     <div
                       className={`inline-flex items-center rounded-xl border transition-all ${isHighlighterActive
                           ? 'bg-amber-50 border-amber-400 text-amber-800 dark:bg-amber-950/60 dark:border-amber-600 dark:text-amber-300 ring-2 ring-amber-400/30'
-                          : 'bg-slate-50 hover:bg-zinc-100 border-zinc-200 text-zinc-700 dark:bg-[#18181b] dark:hover:bg-[#27272a] dark:border-zinc-800 dark:text-zinc-300'
+                          : 'bg-zinc-50 hover:bg-zinc-100 border-zinc-200 text-zinc-700 dark:bg-[#18181b] dark:hover:bg-[#27272a] dark:border-zinc-800 dark:text-zinc-300'
                         }`}
                     >
                       <button
@@ -894,7 +894,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                     }}
                     className={`shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 min-h-[32px] rounded-xl border transition-all cursor-pointer ${isStrikethroughActive
                         ? 'bg-rose-50 border-rose-400 text-rose-700 dark:bg-rose-950/60 dark:border-rose-600 dark:text-rose-300 ring-2 ring-rose-400/30'
-                        : 'bg-slate-50 hover:bg-zinc-100 border-zinc-200 text-zinc-700 dark:bg-[#18181b] dark:hover:bg-[#27272a] dark:border-zinc-800 dark:text-zinc-300'
+                        : 'bg-zinc-50 hover:bg-zinc-100 border-zinc-200 text-zinc-700 dark:bg-[#18181b] dark:hover:bg-[#27272a] dark:border-zinc-800 dark:text-zinc-300'
                       }`}
                     title="Modo Riscar distrator [S]"
                   >
@@ -908,7 +908,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                     onClick={() =>
                       setFontSize((prev) => (prev === 'sm' ? 'base' : prev === 'base' ? 'lg' : 'sm'))
                     }
-                    className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] bg-slate-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-700 dark:text-zinc-300 text-[11px] font-bold cursor-pointer"
+                    className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] bg-zinc-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-700 dark:text-zinc-300 text-[11px] font-bold cursor-pointer"
                     title="Tamanho da fonte"
                   >
                     <Type className="w-3.5 h-3.5" />
@@ -925,7 +925,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                       setIsBookmarked(!isBookmarked);
                       showToast(isBookmarked ? 'Removida dos favoritos' : 'Questão favoritada');
                     }}
-                    className="shrink-0 p-2 rounded-xl bg-slate-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-amber-500 dark:hover:text-amber-400 cursor-pointer min-h-[32px] min-w-[32px] flex items-center justify-center"
+                    className="shrink-0 p-2 rounded-xl bg-zinc-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-amber-500 dark:hover:text-amber-400 cursor-pointer min-h-[32px] min-w-[32px] flex items-center justify-center"
                     title="Favoritar questão"
                   >
                     <Bookmark
@@ -937,7 +937,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                   <button
                     type="button"
                     onClick={() => showToast('Canal de curadoria médica aberto')}
-                    className="shrink-0 p-2 rounded-xl bg-slate-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-amber-500 dark:hover:text-amber-400 cursor-pointer min-h-[32px] min-w-[32px] flex items-center justify-center"
+                    className="shrink-0 p-2 rounded-xl bg-zinc-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-amber-500 dark:hover:text-amber-400 cursor-pointer min-h-[32px] min-w-[32px] flex items-center justify-center"
                     title="Reportar questão"
                   >
                     <Flag className="w-3.5 h-3.5" />
@@ -947,7 +947,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                   <button
                     type="button"
                     onClick={() => setIsShortcutsOpen(true)}
-                    className="shrink-0 hidden md:flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-bold cursor-pointer min-h-[32px]"
+                    className="shrink-0 hidden md:flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-bold cursor-pointer min-h-[32px]"
                   >
                     <Keyboard className="w-3.5 h-3.5" style={{ color: accentConfig.primaryHex }} />
                     <span>Atalhos</span>
@@ -963,7 +963,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                           : 'Filtros ativos: HSL / Sírio 2027 • Clínica Médica'
                       )
                     }
-                    className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-bold cursor-pointer min-h-[32px]"
+                    className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-bold cursor-pointer min-h-[32px]"
                     title="Filtros da sessão"
                   >
                     <SlidersHorizontal
@@ -1028,7 +1028,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                         }}
                         className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all cursor-pointer ${idx === 0
                             ? 'shadow-md ring-2'
-                            : 'bg-slate-100 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200 dark:bg-[#18181b] dark:text-zinc-400 dark:hover:text-white dark:hover:bg-zinc-800'
+                            : 'bg-zinc-100 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200 dark:bg-[#18181b] dark:text-zinc-400 dark:hover:text-white dark:hover:bg-zinc-800'
                           }`}
                         style={
                           idx === 0
@@ -1101,12 +1101,12 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
             </div>
 
             {/* 2. CARD PRINCIPAL DA QUESTÃO IDÊNTICO ÀS IMAGENS */}
-            <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/90 rounded-3xl p-5 sm:p-8 space-y-6 shadow-sm dark:shadow-xl">
+            <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/90 rounded-2xl p-5 sm:p-8 space-y-6 shadow-sm dark:shadow-xl">
               {/* Header Interno com Tags Idênticas às Imagens 1 e 2 */}
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-200 dark:border-zinc-800/80">
                 <div className="flex flex-wrap items-center gap-2">
                   <span
-                    className="px-3 py-1 rounded-xl text-xs font-black bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-700 flex items-center gap-1.5"
+                    className="px-3 py-1 rounded-xl text-xs font-black bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-700 flex items-center gap-1.5"
                     style={{ color: accentConfig.primaryHex }}
                   >
                     <BookOpen className="w-3.5 h-3.5" style={{ color: accentConfig.primaryHex }} />
@@ -1175,7 +1175,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                     <span className="hidden sm:inline">Salvar na Pasta</span>
                   </button>
 
-                  <span className="text-xs font-black font-sans bg-slate-100 dark:bg-[#18181b] text-zinc-900 dark:text-white px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700">
+                  <span className="text-xs font-black font-sans bg-zinc-100 dark:bg-[#18181b] text-zinc-900 dark:text-white px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700">
                     {activeQuestionIdx === 0 ? '1/11' : '1/5'}
                   </span>
                 </div>
@@ -1224,7 +1224,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                     const isJustificationOpen = Boolean(openJustifications[opt.letter]);
 
                     let containerBorder =
-                      'border-zinc-200 bg-slate-50/70 hover:border-zinc-300 text-zinc-800 dark:border-zinc-800 dark:bg-[#12141c] dark:hover:border-zinc-700 dark:text-zinc-200';
+                      'border-zinc-200 bg-zinc-50/70 hover:border-zinc-300 text-zinc-800 dark:border-zinc-800 dark:bg-[#12141c] dark:hover:border-zinc-700 dark:text-zinc-200';
                     let letterCircle =
                       'bg-zinc-200 text-zinc-700 border-zinc-300 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700';
 
@@ -1446,7 +1446,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                       </div>
 
                       {/* Box 5: Referências Oficiais */}
-                      <div className="p-4 rounded-2xl bg-slate-50 border border-zinc-200 dark:bg-[#18181b] dark:border-zinc-800 space-y-2">
+                      <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 dark:bg-[#18181b] dark:border-zinc-800 space-y-2">
                         <div
                           onClick={() => setIsReferencesOpen(!isReferencesOpen)}
                           className="flex items-center justify-between cursor-pointer"
@@ -1469,7 +1469,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                       </div>
 
                       {/* Comentários dos Alunos */}
-                      <div className="p-3 rounded-xl bg-slate-50 border border-zinc-200 dark:bg-[#18181b] dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400 flex items-center gap-2">
+                      <div className="p-3 rounded-xl bg-zinc-50 border border-zinc-200 dark:bg-[#18181b] dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400 flex items-center gap-2">
                         <span>💬 Comentários dos Alunos</span>
                         <span className="w-4 h-4 rounded-full bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 text-[10px] flex items-center justify-center font-bold">
                           0
@@ -1481,12 +1481,12 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                         <button
                           type="button"
                           onClick={() => switchQuestion(0)}
-                          className="px-4 py-2 rounded-xl bg-slate-50 hover:bg-zinc-100 border border-zinc-200 text-xs font-bold text-zinc-700 hover:text-zinc-950 dark:bg-[#18181b] dark:hover:bg-[#27272a] dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-white cursor-pointer"
+                          className="px-4 py-2 rounded-xl bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 text-xs font-bold text-zinc-700 hover:text-zinc-950 dark:bg-[#18181b] dark:hover:bg-[#27272a] dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-white cursor-pointer"
                         >
                           &lt; Anterior
                         </button>
 
-                        <span className="text-xs font-black text-zinc-900 dark:text-white bg-slate-50 dark:bg-[#18181b] px-3 py-1 rounded-lg border border-zinc-200 dark:border-zinc-800">
+                        <span className="text-xs font-black text-zinc-900 dark:text-white bg-zinc-50 dark:bg-[#18181b] px-3 py-1 rounded-lg border border-zinc-200 dark:border-zinc-800">
                           {activeQuestionIdx === 0 ? '1/11' : '1/5'}
                         </span>
 
@@ -1530,7 +1530,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                   <span>00:06</span>
                 </div>
                 <span className="text-zinc-300 dark:text-zinc-600">|</span>
-                <span className="font-mono text-zinc-900 dark:text-white bg-slate-50 dark:bg-[#18181b] px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">
+                <span className="font-mono text-zinc-900 dark:text-white bg-zinc-50 dark:bg-[#18181b] px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">
                   {flashcardIdx + 1}/{DEMO_FLASHCARDS.length}
                 </span>
               </div>
@@ -1545,21 +1545,21 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                 </button>
                 <button
                   type="button"
-                  className="p-1.5 rounded-lg bg-slate-50 dark:bg-[#18181b] text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-zinc-700"
+                  className="p-1.5 rounded-lg bg-zinc-50 dark:bg-[#18181b] text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-zinc-700"
                   title="Adicionar"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
-                  className="p-1.5 rounded-lg bg-slate-50 dark:bg-[#18181b] text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-zinc-700"
+                  className="p-1.5 rounded-lg bg-zinc-50 dark:bg-[#18181b] text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-zinc-700"
                   title="Estatísticas"
                 >
                   <BarChart3 className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
-                  className="p-1.5 rounded-lg bg-slate-50 dark:bg-[#18181b] text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-zinc-700"
+                  className="p-1.5 rounded-lg bg-zinc-50 dark:bg-[#18181b] text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-zinc-700"
                   title="Atalhos"
                 >
                   <Keyboard className="w-3.5 h-3.5" />
@@ -1589,7 +1589,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
             {/* CARD CENTRAL (FRENTE - IMAGEM 10 / VERSO - IMAGEM 9) */}
             <div
               onClick={() => setIsCardFlipped(!isCardFlipped)}
-              className="min-h-[320px] p-6 sm:p-10 rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-lg dark:shadow-2xl flex flex-col justify-between cursor-pointer transition-all duration-200 hover:border-zinc-300 dark:hover:border-zinc-700"
+              className="min-h-[320px] p-6 sm:p-10 rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-lg dark:shadow-2xl flex flex-col justify-between cursor-pointer transition-all duration-200 hover:border-zinc-300 dark:hover:border-zinc-700"
             >
               {/* Header do Card */}
               <div className="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-zinc-800/60 text-xs text-zinc-600 dark:text-zinc-400 font-bold">
@@ -1628,7 +1628,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                   </div>
 
                   {/* Box: Enunciado Completo Preenchido com Badge Verde */}
-                  <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
                     <span className="text-[10px] font-black uppercase tracking-wider text-zinc-500">
                       ENUNCIADO COMPLETO PREENCHIDO
                     </span>
@@ -1642,7 +1642,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                   </div>
 
                   {/* Box: Explicação Clínica */}
-                  <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-1.5">
+                  <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-1.5">
                     <div className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 text-xs font-bold">
                       <span>✨ Explicação Clínica</span>
                     </div>
@@ -1665,7 +1665,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                           (prev) => (prev - 1 + DEMO_FLASHCARDS.length) % DEMO_FLASHCARDS.length
                         );
                       }}
-                      className="p-2.5 rounded-xl bg-slate-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-zinc-700 cursor-pointer"
+                      className="p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-zinc-700 cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
@@ -1688,7 +1688,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                         e.stopPropagation();
                         setFlashcardIdx((prev) => (prev + 1) % DEMO_FLASHCARDS.length);
                       }}
-                      className="p-2.5 rounded-xl bg-slate-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-zinc-700 cursor-pointer"
+                      className="p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 dark:bg-[#18181b] dark:hover:bg-[#27272a] text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-zinc-700 cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -1764,7 +1764,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
             ========================================================================= */}
         {activeTab === 'resumos' && (
           <div className="space-y-6">
-            <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-sm dark:shadow-xl space-y-6">
+            <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-sm dark:shadow-xl space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div
@@ -1787,7 +1787,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
               </div>
 
               {/* Raio-X de Recorrência por Bancas */}
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-3">
+              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-bold text-zinc-700 dark:text-zinc-300">
                   <div className="flex items-center gap-2">
                     <GraduationCap className="w-4 h-4" style={{ color: accentConfig.primaryHex }} />
@@ -1847,7 +1847,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                       key={pt.titulo}
                       className={`p-4 rounded-2xl border text-xs sm:text-sm leading-relaxed ${pt.alerta
                           ? 'bg-amber-50/80 border-amber-200 text-amber-950 dark:bg-[#181208] dark:border-amber-700/60 dark:text-amber-200'
-                          : 'bg-slate-50 border-zinc-200 text-zinc-700 dark:bg-[#18181b] dark:border-zinc-800 dark:text-zinc-300'
+                          : 'bg-zinc-50 border-zinc-200 text-zinc-700 dark:bg-[#18181b] dark:border-zinc-800 dark:text-zinc-300'
                         }`}
                     >
                       <div className="font-bold flex items-center gap-1.5 mb-1.5">
@@ -1868,7 +1868,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
               </div>
 
               {/* Algoritmo Decisório Passo a Passo */}
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-3">
+              <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-3">
                 <div className="text-xs sm:text-sm font-bold text-zinc-950 dark:text-white flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   <span>{currentSummary.algoritmoTitulo}</span>
@@ -1934,10 +1934,10 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
             ========================================================================= */}
         {activeTab === 'desempenho' && (
           <div className="space-y-6">
-            <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-sm dark:shadow-xl space-y-6">
+            <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-sm dark:shadow-xl space-y-6">
               {/* Abas e Filtros Superiores Idênticos à Imagem 6 */}
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-zinc-800">
-                <div className="inline-flex p-1 rounded-xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 gap-1 overflow-x-auto no-scrollbar">
+                <div className="inline-flex p-1 rounded-xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 gap-1 overflow-x-auto no-scrollbar">
                   <button
                     type="button"
                     onClick={() => setDashboardTab('visao_geral')}
@@ -2025,19 +2025,19 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                   <select
                     value={dashboardPeriod}
                     onChange={(e) => setDashboardPeriod(e.target.value)}
-                    className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer"
                   >
                     <option value="7d">Últimos 7 dias</option>
                     <option value="30d">Últimos 30 dias</option>
                     <option value="all">Todo o período</option>
                   </select>
 
-                  <select className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer">
+                  <select className="px-3 py-1.5 rounded-xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer">
                     <option>Residência Médica</option>
                     <option>Revalida</option>
                   </select>
 
-                  <select className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer">
+                  <select className="px-3 py-1.5 rounded-xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer">
                     <option>Todas as Bancas</option>
                     <option>ENARE</option>
                     <option>USP-SP</option>
@@ -2046,7 +2046,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                   <button
                     type="button"
                     onClick={() => showToast('Métricas recalculadas com sucesso')}
-                    className="p-2 rounded-xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white cursor-pointer"
+                    className="p-2 rounded-xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white cursor-pointer"
                     title="Recalcular"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
@@ -2060,7 +2060,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                   {/* 4 CARDS DE KPI IDÊNTICOS À IMAGEM 6 */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {/* 1. VOLUME RESOLVIDO */}
-                    <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
+                    <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
                       <div className="flex items-center justify-between text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                         <span>VOLUME RESOLVIDO</span>
                         <span className="text-emerald-600 dark:text-emerald-400 text-xs flex items-center gap-0.5">
@@ -2072,7 +2072,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                     </div>
 
                     {/* 2. ACERTOS LÍQUIDOS */}
-                    <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
+                    <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
                       <div className="flex items-center justify-between text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                         <span>ACERTOS LÍQUIDOS</span>
                         <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800/60 text-[10px] font-bold">
@@ -2084,7 +2084,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                     </div>
 
                     {/* 3. APROVEITAMENTO */}
-                    <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
+                    <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
                       <div className="flex items-center justify-between text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                         <span>APROVEITAMENTO</span>
                         <span className="text-amber-600 dark:text-amber-400 text-xs">↘ -2.1%</span>
@@ -2102,7 +2102,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                     </div>
 
                     {/* 4. RITMO MÉDIO */}
-                    <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
+                    <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
                       <div className="flex items-center justify-between text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                         <span>RITMO MÉDIO</span>
                         <span className="text-[10px]" style={{ color: accentConfig.primaryHex }}>
@@ -2123,7 +2123,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                   </div>
 
                   {/* GRÁFICO DE EVOLUÇÃO (IDÊNTICO À IMAGEM 6) */}
-                  <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-4">
+                  <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-4">
                         <h4 className="text-sm font-black text-zinc-950 dark:text-white">Evolução</h4>
@@ -2209,7 +2209,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                   </div>
 
                   {/* DETALHAMENTO DE QUESTÕES POR HORA DO DIA (IDÊNTICO À IMAGEM 7) */}
-                  <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-4">
+                  <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-2">
@@ -2294,7 +2294,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                   <div className="space-y-4">
                     {/* 4 Cards de Métricas Biológicas */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
+                      <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
                         <div className="flex items-center justify-between text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
                           <span>MÉDIA DIÁRIA</span>
                           <span className="text-emerald-600 dark:text-emerald-400 text-[10px]">Meta: 30/dia</span>
@@ -2303,7 +2303,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                         <div className="text-[11px] text-zinc-600 dark:text-zinc-400">Abaixo da meta de 30q/dia</div>
                       </div>
 
-                      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
+                      <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
                         <div className="flex items-center justify-between text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
                           <span>VOLUME PROJETADO</span>
                           <span className="text-[10px]" style={{ color: accentConfig.primaryHex }}>
@@ -2316,7 +2316,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
+                      <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
                         <div className="flex items-center justify-between text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
                           <span>ASSIDUIDADE</span>
                           <span className="text-amber-600 dark:text-amber-400 text-[10px]">🔥 Constância</span>
@@ -2329,7 +2329,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
+                      <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
                         <div className="flex items-center justify-between text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
                           <span>PICO COGNITIVO</span>
                           <span className="text-purple-600 dark:text-purple-400 text-[10px]">Melhor turno</span>
@@ -2344,7 +2344,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                     </div>
 
                     {/* Grid dos 4 Turnos Biológicos */}
-                    <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-4">
+                    <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-4">
                       <div>
                         <h4 className="text-sm font-black text-zinc-950 dark:text-white">
                           Cronobiologia de Estudo & Rendimento por Turno
@@ -2513,7 +2513,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                     ].map((area) => (
                       <div
                         key={area.nome}
-                        className="p-4 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-3"
+                        className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-3"
                       >
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-bold text-zinc-950 dark:text-white flex items-center gap-1.5">
@@ -2607,7 +2607,7 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
                     ].map((erro, idx) => (
                       <div
                         key={idx}
-                        className="p-4 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-rose-200 dark:border-rose-900/30 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:border-rose-300 dark:hover:border-rose-800/60 transition-all"
+                        className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-rose-200 dark:border-rose-900/30 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:border-rose-300 dark:hover:border-rose-800/60 transition-all"
                       >
                         <div className="space-y-1 min-w-0">
                           <div className="flex items-center gap-2">
@@ -2649,24 +2649,24 @@ export const LandingInsidePlatformSection: React.FC<LandingInsidePlatformSection
               {dashboardTab === 'tempo' && (
                 <div className="space-y-4 animate-in fade-in duration-200">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-1">
+                    <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-1">
                       <span className="text-[11px] text-zinc-600 dark:text-zinc-400">Tempo em Questões</span>
                       <div className="text-2xl font-black text-zinc-950 dark:text-white font-mono">1h 45min</div>
                       <div className="text-[10px] text-zinc-500">60% da carga horária</div>
                     </div>
-                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-1">
+                    <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-1">
                       <span className="text-[11px] text-zinc-600 dark:text-zinc-400">Tempo em Flashcards</span>
                       <div className="text-2xl font-black text-zinc-950 dark:text-white font-mono">42min</div>
                       <div className="text-[10px] text-zinc-500">24% da carga horária</div>
                     </div>
-                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-1">
+                    <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-1">
                       <span className="text-[11px] text-zinc-600 dark:text-zinc-400">Tempo em Resumos</span>
                       <div className="text-2xl font-black text-zinc-950 dark:text-white font-mono">28min</div>
                       <div className="text-[10px] text-zinc-500">16% da carga horária</div>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
+                  <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 space-y-2">
                     <div className="flex items-center justify-between text-xs font-bold text-zinc-950 dark:text-white">
                       <span>Eficiência Cognitiva por Hora</span>
                       <span className="text-emerald-600 dark:text-emerald-400">Turno da Manhã: +28% de retenção</span>

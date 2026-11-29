@@ -171,7 +171,7 @@ export const MonthlyStudyCalendarView: React.FC<MonthlyStudyCalendarViewProps> =
   return (
     <div className="space-y-4 animate-in fade-in duration-150">
       {/* ── 1. CABEÇALHO DO MÊS COM NAVEGAÇÃO & METAS DO MÊS (Estilo Aprovado) ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-xs">
         {/* Navegação de Mês */}
         <div className="flex flex-wrap items-center justify-between sm:justify-start gap-1.5 sm:gap-2 w-full sm:w-auto">
           <div className="flex items-center gap-1.5 sm:gap-2">
@@ -201,7 +201,7 @@ export const MonthlyStudyCalendarView: React.FC<MonthlyStudyCalendarViewProps> =
           <button
             type="button"
             onClick={handleJumpToToday}
-            className="px-3 py-1.5 rounded-xl border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-bold transition-colors cursor-pointer touch-manipulation"
+            className="px-3 py-1.5 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-subtle)] hover:bg-[var(--primary-hover)]/20 text-[var(--primary-color)] text-xs font-bold transition-colors cursor-pointer touch-manipulation"
           >
             Hoje
           </button>
@@ -214,8 +214,8 @@ export const MonthlyStudyCalendarView: React.FC<MonthlyStudyCalendarViewProps> =
             <span>{monthStats.totalFormatted} estudados</span>
           </div>
 
-          <div className="px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300 text-xs font-bold flex items-center gap-1.5">
-            <Activity className="w-3.5 h-3.5 text-blue-500" />
+          <div className="px-3 py-1.5 rounded-xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] text-[var(--primary-color)] text-xs font-bold flex items-center gap-1.5">
+            <Activity className="w-3.5 h-3.5 text-[var(--primary-color)]" />
             <span>{monthStats.totalSessions} sessões</span>
           </div>
 
@@ -226,13 +226,13 @@ export const MonthlyStudyCalendarView: React.FC<MonthlyStudyCalendarViewProps> =
       </div>
 
       {/* ── 2. GRADE MENSAL DE QUADRADOS LADO A LADO (OTIMIZADA PARA 360PX SEM CORTE) ── */}
-      <div className="rounded-2xl sm:rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-2 sm:p-5 shadow-xs overflow-hidden">
+      <div className="rounded-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-2 sm:p-5 shadow-xs overflow-hidden">
         {/* Cabeçalho dos Dias da Semana (Dom a Sáb) */}
         <div className="grid grid-cols-7 gap-1 sm:gap-1.5 border-b border-zinc-200/80 dark:border-zinc-800 pb-2 sm:pb-3 text-center">
           {WEEKDAY_NAMES.map((w, i) => (
             <span
               key={i}
-              className={`text-[10px] sm:text-[11px] font-black uppercase tracking-wider truncate ${i === 0 || i === 6 ? 'text-zinc-400' : 'text-slate-600 dark:text-zinc-300'
+              className={`text-[10px] sm:text-[11px] font-black uppercase tracking-wider truncate ${i === 0 || i === 6 ? 'text-zinc-400' : 'text-zinc-600 dark:text-zinc-300'
                 }`}
             >
               {w}
@@ -276,7 +276,7 @@ export const MonthlyStudyCalendarView: React.FC<MonthlyStudyCalendarViewProps> =
                 className={`min-h-[64px] sm:min-h-[105px] p-1 sm:p-2 rounded-xl sm:rounded-2xl border transition-all cursor-pointer touch-manipulation flex flex-col justify-between group relative overflow-hidden ${!cell.isCurrentMonth
                     ? 'border-transparent opacity-30 bg-zinc-50/40 dark:bg-zinc-900/10'
                     : isToday
-                      ? 'border-blue-500/60 bg-blue-50/20 dark:bg-blue-950/20 ring-2 ring-blue-500/30'
+                      ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)] ring-2 ring-[var(--primary-color)]/30'
                       : hasStudy
                         ? 'border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-950/20 hover:border-emerald-500/60 shadow-2xs'
                         : 'border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/30 hover:border-zinc-300 dark:hover:border-zinc-700'
@@ -287,7 +287,7 @@ export const MonthlyStudyCalendarView: React.FC<MonthlyStudyCalendarViewProps> =
                 <div className="flex items-center justify-between gap-0.5">
                   <span
                     className={`text-[10px] sm:text-xs font-black w-5 h-5 sm:w-6 sm:h-6 rounded-lg sm:rounded-xl flex items-center justify-center transition-transform group-hover:scale-105 ${isToday
-                        ? 'bg-blue-600 text-white shadow-xs'
+                        ? 'bg-[var(--primary-color)] text-white shadow-xs'
                         : hasStudy
                           ? 'text-emerald-700 dark:text-emerald-300 font-extrabold'
                           : 'text-zinc-600 dark:text-zinc-400'
@@ -300,7 +300,7 @@ export const MonthlyStudyCalendarView: React.FC<MonthlyStudyCalendarViewProps> =
                   <div className="flex items-center gap-0.5 sm:gap-1">
                     {hasGoogle && (
                       <span
-                        className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"
+                        className="w-1.5 h-1.5 rounded-full bg-[var(--primary-color)] shrink-0"
                         title="Possui compromissos do Google Agenda"
                       />
                     )}
@@ -339,7 +339,7 @@ export const MonthlyStudyCalendarView: React.FC<MonthlyStudyCalendarViewProps> =
                   </div>
                 ) : hasGoogle ? (
                   <div className="mt-0.5 sm:mt-1">
-                    <span className="text-[9px] sm:text-[10px] font-bold text-blue-600 dark:text-blue-400 bg-blue-500/10 px-1 sm:px-1.5 py-0.5 rounded-md truncate block">
+                    <span className="text-[9px] sm:text-[10px] font-bold text-[var(--primary-color)] bg-[var(--accent-subtle)] px-1 sm:px-1.5 py-0.5 rounded-md truncate block">
                       {dayGoogleEvents[0]?.title || 'Evento'}
                     </span>
                   </div>

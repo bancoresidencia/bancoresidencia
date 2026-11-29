@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import {
-  Sparkles,
+  CalendarDays,
   Building2,
   Sliders
 } from 'lucide-react';
@@ -100,8 +100,8 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
         {/* Topo */}
         <div className="px-6 py-4.5 border-b border-[var(--card-border,#e4e4e7)] dark:border-zinc-800 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">
-              <Sparkles className="w-4 h-4" />
+            <div className="p-2 rounded-xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] text-[var(--primary-color)]">
+              <CalendarDays className="w-4 h-4" />
             </div>
             <div>
               <h2 id="generator-title" className="text-base font-bold text-zinc-900 dark:text-zinc-100">
@@ -182,17 +182,17 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
                 onClick={() => setStrategy('spiral_cycle')}
                 className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
                   strategy === 'spiral_cycle'
-                    ? 'bg-blue-50/40 dark:bg-blue-950/20 border-blue-500/40 ring-1 ring-blue-500/20'
+                    ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)] ring-1 ring-[var(--accent-border)]'
                     : 'bg-zinc-50/50 dark:bg-zinc-900/40 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                    <span className="text-blue-500 font-mono">01.</span>
+                    <span className="text-[var(--primary-color)] font-mono">01.</span>
                     Ciclos em Escadinha (Recomendado)
                   </span>
                   {strategy === 'spiral_cycle' && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500 text-white">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--primary-color)] text-[var(--primary-contrast)]">
                       Selecionado
                     </span>
                   )}
@@ -207,17 +207,17 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
                 onClick={() => setStrategy('proportional_classic')}
                 className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
                   strategy === 'proportional_classic'
-                    ? 'bg-blue-50/40 dark:bg-blue-950/20 border-blue-500/40 ring-1 ring-blue-500/20'
+                    ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)] ring-1 ring-[var(--accent-border)]'
                     : 'bg-zinc-50/50 dark:bg-zinc-900/40 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                    <span className="text-blue-500 font-mono">02.</span>
+                    <span className="text-[var(--primary-color)] font-mono">02.</span>
                     Proporcional Clássico por Especialidade
                   </span>
                   {strategy === 'proportional_classic' && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500 text-white">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--primary-color)] text-[var(--primary-contrast)]">
                       Selecionado
                     </span>
                   )}
@@ -232,17 +232,17 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
                 onClick={() => setStrategy('sequential_theme')}
                 className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
                   strategy === 'sequential_theme'
-                    ? 'bg-blue-50/40 dark:bg-blue-950/20 border-blue-500/40 ring-1 ring-blue-500/20'
+                    ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)] ring-1 ring-[var(--accent-border)]'
                     : 'bg-zinc-50/50 dark:bg-zinc-900/40 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                    <span className="text-blue-500 font-mono">03.</span>
+                    <span className="text-[var(--primary-color)] font-mono">03.</span>
                     Sequencial por Tema (Imersão Total)
                   </span>
                   {strategy === 'sequential_theme' && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500 text-white">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--primary-color)] text-[var(--primary-contrast)]">
                       Selecionado
                     </span>
                   )}
@@ -314,7 +314,7 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
                   type="checkbox"
                   checked={includeRevisions}
                   onChange={(e) => setIncludeRevisions(e.target.checked)}
-                  className="w-4 h-4 rounded text-blue-600 border-zinc-300 dark:border-zinc-700 cursor-pointer"
+                  className="w-4 h-4 rounded accent-[var(--primary-color)] border-zinc-300 dark:border-zinc-700 cursor-pointer"
                 />
                 <span>Agendar R1 (+7d) & R2 (+30d)</span>
               </label>
@@ -327,16 +327,16 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2 text-xs font-semibold rounded-xl text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              className="px-4 py-2 text-xs font-semibold rounded-xl text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={isSubmitting || weeklyStudyDays.length === 0}
-              className="px-6 py-2.5 text-xs font-bold rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 hover:opacity-90 transition-opacity flex items-center gap-2 shadow-sm"
+              className="px-6 py-2.5 text-xs font-bold rounded-xl bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-contrast)] transition-colors flex items-center gap-2 shadow-sm cursor-pointer disabled:opacity-50"
             >
-              <Sparkles className="w-4 h-4 text-amber-400" />
+              <CalendarDays className="w-4 h-4" />
               {isSubmitting ? 'Gerando Cronograma...' : 'Montar Cronograma no Calendário'}
             </button>
           </div>

@@ -57,11 +57,11 @@ export function CheckoutPlanSummary({ basePlan, effectivePlan, appliedReferral, 
 
 
   return <>      {/* Botão Voltar e Resumo do Plano */}
-      <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-zinc-800">
         <BackArrowButton onClick={onBack} title="Trocar de plano" ariaLabel="Voltar" />
         <div className="text-right">
-          <div className="text-xs text-slate-400">Plano Selecionado</div>
-          <div className="text-sm font-black text-slate-900 dark:text-white">{basePlan.name}</div>
+          <div className="text-xs text-zinc-400">Plano Selecionado</div>
+          <div className="text-sm font-black text-zinc-900 dark:text-white">{basePlan.name}</div>
         </div>
       </div>
 
@@ -78,15 +78,15 @@ export function CheckoutPlanSummary({ basePlan, effectivePlan, appliedReferral, 
               </span>
             )}
           </div>
-          <div className="text-2xl font-black text-slate-900 dark:text-white mt-0.5">
+          <div className="text-2xl font-black text-zinc-900 dark:text-white mt-0.5">
             R$ {effectivePlan.totalPrice.toFixed(2).replace('.', ',')}
             {hasDiscount && (
-              <span className="text-xs font-semibold text-slate-400 line-through ml-2">
+              <span className="text-xs font-semibold text-zinc-400 line-through ml-2">
                 R$ {basePlan.totalPrice.toFixed(2).replace('.', ',')}
               </span>
             )}
             {effectivePlan.maxInstallments > 1 && (
-              <span className="text-xs font-normal text-slate-500 ml-2">
+              <span className="text-xs font-normal text-zinc-500 ml-2">
                 (em até {effectivePlan.maxInstallments}x de R$ {effectivePlan.installmentValue.toFixed(2).replace('.', ',')})
               </span>
             )}
@@ -114,7 +114,7 @@ export function CheckoutPlanSummary({ basePlan, effectivePlan, appliedReferral, 
                   {appliedReferral.discountPercent}% OFF Aplicado
                 </span>
               </div>
-              <p className="text-[11px] text-slate-600 dark:text-slate-400 truncate mt-0.5">
+              <p className="text-[11px] text-zinc-600 dark:text-zinc-400 truncate mt-0.5">
                 Cupom de <strong>{appliedReferral.referrerName}</strong>. Desconto aplicado no total!
               </p>
             </div>
@@ -123,16 +123,16 @@ export function CheckoutPlanSummary({ basePlan, effectivePlan, appliedReferral, 
           <button
             type="button"
             onClick={handleRemoveCoupon}
-            className="text-xs font-bold text-slate-500 hover:text-rose-500 underline transition-colors shrink-0 cursor-pointer"
+            className="text-xs font-bold text-zinc-500 hover:text-rose-500 underline transition-colors shrink-0 cursor-pointer"
           >
             Remover cupom
           </button>
         </div>
       ) : (
-        <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-900/60 border border-slate-200/90 dark:border-zinc-800">
+        <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/90 dark:border-zinc-800">
           <div className="flex items-center gap-2 mb-2">
             <Tag className="w-4 h-4 text-amber-500 shrink-0" />
-            <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+            <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
               Tem um cupom de desconto ou código de indicação?
             </span>
           </div>
@@ -145,7 +145,7 @@ export function CheckoutPlanSummary({ basePlan, effectivePlan, appliedReferral, 
                 setCouponFeedback(null);
               }}
               placeholder="Cupom (ex: RESIDENCIA10)"
-              className="flex-1 min-w-0 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-base sm:text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="flex-1 min-w-0 px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-base sm:text-xs font-mono font-bold uppercase tracking-wider text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]/30"
             />
             <button
               type="submit"

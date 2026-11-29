@@ -93,10 +93,10 @@ const HourlyTooltip: React.FC<HourlyTooltipProps> = ({ active, payload }) => {
     if (data.resolvidas === 0) {
       return (
         <div className="bg-[var(--bg-card)]/95 backdrop-blur-md border border-[var(--card-border)] rounded-xl p-3 shadow-xl text-xs pointer-events-none select-none">
-          <p className="font-bold text-slate-800 dark:text-zinc-200">
+          <p className="font-bold text-zinc-800 dark:text-zinc-200">
             {data.label} às {String(data.hour + 1).padStart(2, '0')}h
           </p>
-          <p className="text-slate-500 dark:text-zinc-400 mt-1">Nenhuma questão resolvida neste horário</p>
+          <p className="text-zinc-500 dark:text-zinc-400 mt-1">Nenhuma questão resolvida neste horário</p>
         </div>
       );
     }
@@ -104,7 +104,7 @@ const HourlyTooltip: React.FC<HourlyTooltipProps> = ({ active, payload }) => {
     return (
       <div className="bg-[var(--bg-card)]/95 backdrop-blur-md border border-[var(--card-border)] rounded-xl p-3.5 shadow-2xl min-w-[190px] text-xs space-y-2 pointer-events-none select-none">
         <div className="flex items-center justify-between border-b border-[var(--card-border)] pb-2">
-          <span className="font-bold text-slate-900 dark:text-white font-heading">
+          <span className="font-bold text-zinc-900 dark:text-white font-heading">
             {data.label} - {String(data.hour + 1).padStart(2, '0')}h
           </span>
           <span
@@ -119,8 +119,8 @@ const HourlyTooltip: React.FC<HourlyTooltipProps> = ({ active, payload }) => {
         </div>
         <div className="space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-slate-600 dark:text-zinc-400 font-medium">Total Feitas:</span>
-            <span className="font-bold text-slate-900 dark:text-white tabular-nums">{data.resolvidas}</span>
+            <span className="text-zinc-600 dark:text-zinc-400 font-medium">Total Feitas:</span>
+            <span className="font-bold text-zinc-900 dark:text-white tabular-nums">{data.resolvidas}</span>
           </div>
           <div className="flex items-center justify-between text-emerald-600 dark:text-emerald-400 font-medium">
             <span className="flex items-center gap-1.5">
@@ -445,25 +445,25 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
       ========================================================================== */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Média Diária */}
-        <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors">
+        <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between group hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                 Média Diária
               </span>
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                 Meta: {dailyGoal}/dia
               </span>
             </div>
-            <div className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums flex items-baseline gap-1.5">
+            <div className="text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums flex items-baseline gap-1.5">
               <span>{generalHabits.mediaDiaria}</span>
-              <span className="text-sm font-semibold text-slate-600 dark:text-zinc-400">q / dia</span>
+              <span className="text-sm font-semibold text-zinc-600 dark:text-zinc-400">q / dia</span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-zinc-400">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">
               {generalHabits.mediaDiaria >= dailyGoal ? 'Meta diária atingida!' : `Abaixo da meta de ${dailyGoal}q/dia`}
             </p>
           </div>
-          <div className="mt-4 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+          <div className="mt-4 w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
             <div
               className="bg-emerald-500 h-full rounded-full transition-all duration-700 ease-out"
               style={{ width: `${Math.min(100, (generalHabits.mediaDiaria / dailyGoal) * 100)}%` }}
@@ -472,33 +472,33 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
         </div>
 
         {/* Card 2: Projeção Mensal */}
-        <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors">
+        <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between group hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                 Volume Projetado
               </span>
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]">
                 <TrendingUp className="w-3 h-3" />
                 30 dias
               </span>
             </div>
-            <div className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums flex items-baseline gap-1.5">
+            <div className="text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums flex items-baseline gap-1.5">
               <span>~{generalHabits.projecaoMensal.toLocaleString('pt-BR')}</span>
-              <span className="text-sm font-semibold text-slate-600 dark:text-zinc-400">q / mês</span>
+              <span className="text-sm font-semibold text-zinc-600 dark:text-zinc-400">q / mês</span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-zinc-400">Estimativa baseada no seu ritmo recente</p>
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">Estimativa baseada no seu ritmo recente</p>
           </div>
-          <div className="mt-4 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
-            <div className="bg-blue-500 h-full rounded-full w-[78%]" />
+          <div className="mt-4 w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+            <div className="bg-[var(--primary-color)] h-full rounded-full w-[78%]" />
           </div>
         </div>
 
         {/* Card 3: Assiduidade */}
-        <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors">
+        <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between group hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                 Assiduidade
               </span>
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
@@ -506,15 +506,15 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
                 Constância
               </span>
             </div>
-            <div className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums flex items-baseline gap-1.5">
+            <div className="text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums flex items-baseline gap-1.5">
               <span>{generalHabits.regularidade}%</span>
-              <span className="text-sm font-semibold text-slate-600 dark:text-zinc-400">dos dias</span>
+              <span className="text-sm font-semibold text-zinc-600 dark:text-zinc-400">dos dias</span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-zinc-400">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">
               {generalHabits.activeDays} {generalHabits.activeDays === 1 ? 'dia' : 'dias'} com resoluções no período
             </p>
           </div>
-          <div className="mt-4 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+          <div className="mt-4 w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
             <div
               className="bg-amber-500 h-full rounded-full transition-all duration-700 ease-out"
               style={{ width: `${generalHabits.regularidade}%` }}
@@ -523,27 +523,27 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
         </div>
 
         {/* Card 4: Pico Cognitivo */}
-        <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors">
+        <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between group hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                 Pico Cognitivo
               </span>
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
                 Melhor turno
               </span>
             </div>
-            <div className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-1 font-sans flex items-center gap-2">
+            <div className="text-2xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-1 font-sans flex items-center gap-2">
               <span>{shiftsStats.bestShift.label}</span>
               <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
                 {shiftsStats.bestShift.taxa.toFixed(0)}%
               </span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-zinc-400">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">
               Horário com maior taxa de acerto ({shiftsStats.bestShift.range})
             </p>
           </div>
-          <div className="mt-4 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+          <div className="mt-4 w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
             <div
               className="bg-purple-500 h-full rounded-full transition-all duration-700 ease-out"
               style={{ width: `${shiftsStats.bestShift.taxa}%` }}
@@ -559,7 +559,7 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2.5">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white font-heading">
+              <h2 className="text-base font-bold text-zinc-900 dark:text-white font-heading">
                 Cronobiologia de Estudo & Rendimento por Turno
               </h2>
               {shiftsStats.fatigueAlert && (
@@ -569,7 +569,7 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-600 dark:text-zinc-400 mt-0.5">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
               Distribuição de volume e taxa de acerto conforme o horário biológico
             </p>
           </div>
@@ -594,14 +594,14 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
                   <div className="flex items-center gap-2">
                     <div
                       className={`w-7 h-7 rounded-lg flex items-center justify-center ${
-                        isBest ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-slate-200 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300'
+                        isBest ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300'
                       }`}
                     >
                       <Icon className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900 dark:text-white">{shift.label}</h4>
-                      <span className="text-[10px] text-slate-600 dark:text-zinc-400">{shift.range}</span>
+                      <h4 className="text-xs font-bold text-zinc-900 dark:text-white">{shift.label}</h4>
+                      <span className="text-[10px] text-zinc-600 dark:text-zinc-400">{shift.range}</span>
                     </div>
                   </div>
                   <span
@@ -619,12 +619,12 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
 
                 <div className="space-y-1.5 mt-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-600 dark:text-zinc-400">Volume:</span>
-                    <span className="font-semibold text-slate-900 dark:text-white tabular-nums">
+                    <span className="text-zinc-600 dark:text-zinc-400">Volume:</span>
+                    <span className="font-semibold text-zinc-900 dark:text-white tabular-nums">
                       {shift.resolvidas} q ({shift.share.toFixed(0)}%)
                     </span>
                   </div>
-                  <div className="w-full bg-slate-200 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-zinc-200 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-700 ${
                         isHighAcc ? 'bg-emerald-500' : shift.taxa >= 60 ? 'bg-amber-500' : 'bg-rose-500'
@@ -646,14 +646,14 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white font-heading">
+              <h2 className="text-base font-bold text-zinc-900 dark:text-white font-heading">
                 Detalhamento de Questões por Hora do Dia
               </h2>
               <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 capitalize">
                 {formatHumanDate(selectedDate)}
               </span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-zinc-400 mt-0.5">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
               Selecione o dia desejado para analisar o volume e a taxa de acerto a cada hora (00h às 23h)
             </p>
           </div>
@@ -663,7 +663,7 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
             <button
               onClick={handlePrevDay}
               title="Dia anterior"
-              className="p-2 rounded-xl border border-[var(--card-border)] bg-[var(--bg-muted)]/50 hover:bg-[var(--bg-muted)] text-slate-700 dark:text-zinc-300 transition-colors cursor-pointer"
+              className="p-2 rounded-xl border border-[var(--card-border)] bg-[var(--bg-muted)]/50 hover:bg-[var(--bg-muted)] text-zinc-700 dark:text-zinc-300 transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -680,12 +680,12 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
                   }
                   setIsCalendarOpen((prev) => !prev);
                 }}
-                className="flex items-center gap-2 px-3 py-1.5 text-xs font-bold rounded-xl border border-[var(--card-border)] bg-[var(--bg-card)] hover:border-emerald-500/50 text-slate-900 dark:text-white transition-all shadow-xs cursor-pointer group"
+                className="flex items-center gap-2 px-3 py-1.5 text-xs font-bold rounded-xl border border-[var(--card-border)] bg-[var(--bg-card)] hover:border-emerald-500/50 text-zinc-900 dark:text-white transition-all shadow-xs cursor-pointer group"
                 title="Abrir calendário para selecionar qualquer dia"
               >
                 <CalendarIcon className="w-4 h-4 text-emerald-500 group-hover:scale-110 transition-transform" />
                 <span className="font-mono">{formatDateBR(selectedDate)}</span>
-                <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${isCalendarOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-3.5 h-3.5 text-zinc-400 transition-transform duration-200 ${isCalendarOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {isCalendarOpen && (
@@ -702,13 +702,13 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
                           setCalMonth((m) => m - 1);
                         }
                       }}
-                      className="p-1 rounded-lg hover:bg-[var(--bg-muted)] text-slate-700 dark:text-zinc-300 transition-colors cursor-pointer"
+                      className="p-1 rounded-lg hover:bg-[var(--bg-muted)] text-zinc-700 dark:text-zinc-300 transition-colors cursor-pointer"
                       title="Mês anterior"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
 
-                    <span className="text-xs font-bold text-slate-900 dark:text-white capitalize">
+                    <span className="text-xs font-bold text-zinc-900 dark:text-white capitalize">
                       {MONTH_NAMES[calMonth]} {calYear}
                     </span>
 
@@ -725,8 +725,8 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
                       }}
                       className={`p-1 rounded-lg transition-colors ${
                         isNextMonthDisabled
-                          ? 'opacity-30 cursor-not-allowed text-slate-400'
-                          : 'hover:bg-[var(--bg-muted)] text-slate-700 dark:text-zinc-300 cursor-pointer'
+                          ? 'opacity-30 cursor-not-allowed text-zinc-400'
+                          : 'hover:bg-[var(--bg-muted)] text-zinc-700 dark:text-zinc-300 cursor-pointer'
                       }`}
                       title="Próximo mês"
                     >
@@ -735,7 +735,7 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
                   </div>
 
                   {/* Dias da Semana */}
-                  <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider">
+                  <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                     {['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map((day) => (
                       <div key={day} className="py-1">
                         {day}
@@ -767,8 +767,8 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
                               : isToday
                               ? 'border border-emerald-500 text-emerald-600 dark:text-emerald-400 bg-emerald-500/10'
                               : isFuture
-                              ? 'opacity-25 cursor-not-allowed text-slate-400 dark:text-zinc-600'
-                              : 'hover:bg-[var(--bg-muted)] text-slate-800 dark:text-zinc-200'
+                              ? 'opacity-25 cursor-not-allowed text-zinc-400 dark:text-zinc-600'
+                              : 'hover:bg-[var(--bg-muted)] text-zinc-800 dark:text-zinc-200'
                           }`}
                           title={`${dayNum} de ${MONTH_NAMES[calMonth]} de ${calYear}${
                             activityCount > 0 ? ` (${activityCount} resolvidas)` : ''
@@ -788,7 +788,7 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
 
                   {/* Rodapé do Popover */}
                   <div className="pt-2 border-t border-[var(--card-border)] flex items-center justify-between text-xs">
-                    <span className="text-[10px] text-slate-500 dark:text-zinc-400 flex items-center gap-1">
+                    <span className="text-[10px] text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                       Com resoluções
                     </span>
@@ -817,8 +817,8 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
               title={isTodaySelected ? 'Você já está no dia de hoje' : 'Próximo dia'}
               className={`p-2 rounded-xl border border-[var(--card-border)] transition-colors ${
                 isTodaySelected
-                  ? 'opacity-40 cursor-not-allowed text-slate-400 dark:text-zinc-600'
-                  : 'bg-[var(--bg-muted)]/50 hover:bg-[var(--bg-muted)] text-slate-700 dark:text-zinc-300 cursor-pointer'
+                  ? 'opacity-40 cursor-not-allowed text-zinc-400 dark:text-zinc-600'
+                  : 'bg-[var(--bg-muted)]/50 hover:bg-[var(--bg-muted)] text-zinc-700 dark:text-zinc-300 cursor-pointer'
               }`}
             >
               <ChevronRight className="w-4 h-4" />
@@ -838,26 +838,26 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
         {/* Resumo Rápido do Dia Selecionado */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[var(--bg-muted)]/20 border border-[var(--card-border)] rounded-xl p-3.5 text-xs">
           <div>
-            <span className="text-slate-600 dark:text-zinc-400 block mb-0.5">Total no Dia</span>
-            <span className="text-base font-extrabold text-slate-900 dark:text-white tabular-nums">
+            <span className="text-zinc-600 dark:text-zinc-400 block mb-0.5">Total no Dia</span>
+            <span className="text-base font-extrabold text-zinc-900 dark:text-white tabular-nums">
               {daySummary.total} {daySummary.total === 1 ? 'questão' : 'questões'}
             </span>
           </div>
           <div>
-            <span className="text-slate-600 dark:text-zinc-400 block mb-0.5">Acertos</span>
+            <span className="text-zinc-600 dark:text-zinc-400 block mb-0.5">Acertos</span>
             <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">
               {daySummary.acertos} ({daySummary.taxa.toFixed(0)}%)
             </span>
           </div>
           <div>
-            <span className="text-slate-600 dark:text-zinc-400 block mb-0.5">Erros</span>
+            <span className="text-zinc-600 dark:text-zinc-400 block mb-0.5">Erros</span>
             <span className="text-base font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">
               {daySummary.erros}
             </span>
           </div>
           <div>
-            <span className="text-slate-600 dark:text-zinc-400 block mb-0.5">Horário de Pico</span>
-            <span className="text-base font-extrabold text-slate-900 dark:text-white tabular-nums">
+            <span className="text-zinc-600 dark:text-zinc-400 block mb-0.5">Horário de Pico</span>
+            <span className="text-base font-extrabold text-zinc-900 dark:text-white tabular-nums">
               {daySummary.peakHour} {daySummary.peakCount > 0 && `(${daySummary.peakCount}q)`}
             </span>
           </div>
@@ -865,11 +865,11 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
 
         {/* Legenda do Gráfico de Barras */}
         <div className="flex items-center justify-end gap-4 text-xs pt-1">
-          <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300 font-medium">
+          <span className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 font-medium">
             <span className="w-2.5 h-2.5 rounded-xs bg-emerald-500" />
             Acertos
           </span>
-          <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300 font-medium">
+          <span className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 font-medium">
             <span className="w-2.5 h-2.5 rounded-xs bg-rose-500" />
             Erros
           </span>
@@ -879,11 +879,11 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
         <div className="h-60 sm:h-68 w-full pt-2">
           {daySummary.total === 0 ? (
             <div className="h-full w-full flex flex-col items-center justify-center border border-dashed border-[var(--card-border)] rounded-xl text-center p-6 bg-[var(--bg-muted)]/10">
-              <Clock className="w-8 h-8 text-slate-400 dark:text-zinc-500 mb-2 stroke-[1.5]" />
-              <p className="text-xs font-bold text-slate-700 dark:text-zinc-300">
+              <Clock className="w-8 h-8 text-zinc-400 dark:text-zinc-500 mb-2 stroke-[1.5]" />
+              <p className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
                 Nenhuma resolução registrada em {formatHumanDate(selectedDate)}
               </p>
-              <p className="text-[11px] text-slate-600 dark:text-zinc-400 max-w-sm mt-1">
+              <p className="text-[11px] text-zinc-600 dark:text-zinc-400 max-w-sm mt-1">
                 Selecione outro dia nos botões acima ou resolva novas questões hoje para alimentar sua linha do tempo.
               </p>
             </div>

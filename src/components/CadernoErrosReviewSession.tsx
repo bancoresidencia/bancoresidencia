@@ -400,9 +400,9 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
 
     return (
       <div className="space-y-6 animate-in fade-in duration-200">
-        <div className="bg-white dark:bg-[var(--bg-card)] border border-slate-200 dark:border-zinc-800 p-6 sm:p-8 rounded-3xl shadow-sm text-center space-y-6">
+        <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800 p-6 sm:p-8 rounded-2xl shadow-sm text-center space-y-6">
           <div
-            className="w-16 h-16 rounded-3xl mx-auto flex items-center justify-center shadow-md animate-bounce"
+            className="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center shadow-md animate-bounce"
             style={{
               backgroundColor: accentConfig.bgRgba,
               color: accentConfig.primaryHex,
@@ -413,21 +413,21 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
           </div>
 
           <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white tracking-tight">
               Sessão de Revisão Concluída!
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 max-w-lg mx-auto">
+            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 max-w-lg mx-auto">
               Você revisou suas questões através de recuperação ativa às cegas{shuffleAlternatives ? ' com alternativas embaralhadas' : ''}. Veja sua taxa de superação:
             </p>
           </div>
 
           {/* Cards de Métricas Consolidadas */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto text-left">
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500 block">
+            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 block">
                 Total Revisadas
               </span>
-              <div className="text-2xl font-black font-mono text-slate-900 dark:text-white mt-0.5">
+              <div className="text-2xl font-black font-mono text-zinc-900 dark:text-white mt-0.5">
                 {sessionStats.answeredCount}/{sessionStats.total}
               </div>
             </div>
@@ -452,8 +452,8 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500 block">
+            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 block">
                 Taxa de Superação
               </span>
               <div
@@ -466,8 +466,8 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
           </div>
 
           {/* Relação das Questões da Sessão */}
-          <div className="max-w-2xl mx-auto pt-4 border-t border-slate-100 dark:border-zinc-800/80 text-left space-y-3">
-            <h3 className="text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider">
+          <div className="max-w-2xl mx-auto pt-4 border-t border-zinc-100 dark:border-zinc-800/80 text-left space-y-3">
+            <h3 className="text-xs font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider">
               Diagnóstico Questão a Questão:
             </h3>
 
@@ -488,18 +488,18 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
                       setCurrentIndex(idx);
                       setIsSessionFinished(false);
                     }}
-                    className="p-3 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-900/40 hover:bg-slate-100/80 dark:hover:bg-zinc-800/60 transition-all cursor-pointer flex items-center justify-between gap-3 text-xs"
+                    className="p-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/40 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 transition-all cursor-pointer flex items-center justify-between gap-3 text-xs"
                   >
                     <div className="flex items-center gap-2.5">
-                      <span className="w-6 h-6 rounded-lg bg-slate-200 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold font-mono flex items-center justify-center text-[11px] shrink-0">
+                      <span className="w-6 h-6 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold font-mono flex items-center justify-center text-[11px] shrink-0">
                         {idx + 1}
                       </span>
                       <div>
-                        <div className="font-bold text-slate-900 dark:text-white">
+                        <div className="font-bold text-zinc-900 dark:text-white">
                           {q?.banca || 'Banca'} • {q?.year || '2025'}
                           {q?.especialidade && ` — ${q.especialidade}`}
                         </div>
-                        <div className="text-[11px] text-slate-500 dark:text-zinc-400 flex items-center gap-2 mt-0.5">
+                        <div className="text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center gap-2 mt-0.5">
                           <span>Anterior: <strong className="text-rose-600 dark:text-rose-400">[{prevLet || '?'}]</strong></span>
                           <span>→</span>
                           <span>Agora: <strong className={sess?.isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}>[{sess?.letter || 'Pendente'}]</strong></span>
@@ -520,7 +520,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
                           Pendente
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-200 dark:bg-zinc-800 text-slate-500">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-zinc-200 dark:bg-zinc-800 text-zinc-500">
                           Não respondida
                         </span>
                       )}
@@ -555,7 +555,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
                 clearActiveReviewSession(user?.id);
                 onClose();
               }}
-              className="px-5 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-xl text-xs font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
             >
               Voltar ao Caderno de Revisão
             </button>
@@ -578,7 +578,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
   return (
     <div className="space-y-4 animate-in fade-in duration-200">
       {/* 1. Header Focado da Sessão de Revisão com Controles de Resiliência */}
-      <div className="bg-white dark:bg-[var(--bg-card)] border border-slate-200 dark:border-zinc-800/80 p-4 rounded-3xl shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 p-4 rounded-2xl shadow-xs flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <BackArrowButton
             onClick={handleSaveAndExit}
@@ -588,9 +588,9 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
             size="sm"
           />
 
-          <div className="h-4 w-px bg-slate-200 dark:bg-zinc-800" />
+          <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-800" />
 
-          <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+          <span className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
             <span
               className="w-2 h-2 rounded-full"
               style={{ backgroundColor: accentConfig.primaryHex }}
@@ -607,7 +607,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
             className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-all cursor-pointer ${
               shuffleAlternatives
                 ? 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/30'
-                : 'bg-slate-100 dark:bg-zinc-900 text-slate-500 dark:text-zinc-400 border-slate-200 dark:border-zinc-800'
+                : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800'
             }`}
             title="Embaralha as alternativas para eliminar o viés de memorização da letra do gabarito"
           >
@@ -620,7 +620,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
           <button
             type="button"
             onClick={handleSaveAndExit}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-zinc-800 transition-colors cursor-pointer"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer"
             title="Salva o progresso atual para continuar mais tarde"
           >
             {saveIndicator ? (
@@ -637,7 +637,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
           </button>
 
           {/* Temporizador */}
-          <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-zinc-400 font-mono">
+          <div className="flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400 font-mono">
             <Clock className="w-3.5 h-3.5" />
             <span>
               {Math.floor(questionTimer / 60)}:
@@ -646,14 +646,14 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
           </div>
 
           {/* Progresso Numérico */}
-          <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 border border-slate-200 dark:border-zinc-800">
+          <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800">
             {currentIndex + 1} / {questionIds.length}
           </span>
         </div>
       </div>
 
       {/* Barra de Progresso Fina */}
-      <div className="w-full h-1.5 rounded-full bg-slate-100 dark:bg-zinc-800/80 overflow-hidden">
+      <div className="w-full h-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800/80 overflow-hidden">
         <div
           className="h-full transition-all duration-300"
           style={{
@@ -664,7 +664,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
       </div>
 
       {/* 2. Card Central da Questão */}
-      <div className="bg-white dark:bg-[var(--bg-card)] border border-slate-200 dark:border-zinc-800/80 p-5 sm:p-7 rounded-3xl shadow-xs space-y-6 relative isolate overflow-hidden">
+      <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 p-5 sm:p-7 rounded-2xl shadow-xs space-y-6 relative isolate overflow-hidden">
         <StudyInkLayer
           content={`review:${sessionId}:${currentQId}`}
           choose={isAnswered ? undefined : (letter) => {
@@ -676,29 +676,29 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
           eliminate={isAnswered ? undefined : (letter) => toggleEliminateByLetter(letter)}
         />
         {/* Metadados e Tags Clínicas */}
-        <div className="flex flex-wrap items-center justify-between gap-3 text-xs border-b border-slate-100 dark:border-zinc-800/80 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs border-b border-zinc-100 dark:border-zinc-800/80 pb-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-bold text-slate-900 dark:text-white font-mono">
+            <span className="font-bold text-zinc-900 dark:text-white font-mono">
               #{currentQuestion?.code || currentQId.slice(0, 8)}
             </span>
-            <span className="text-slate-300 dark:text-zinc-700">•</span>
-            <span className="font-semibold text-slate-700 dark:text-zinc-300">
+            <span className="text-zinc-300 dark:text-zinc-700">•</span>
+            <span className="font-semibold text-zinc-700 dark:text-zinc-300">
               {currentQuestion?.banca || 'Banca Oficial'}
             </span>
-            <span className="text-slate-300 dark:text-zinc-700">•</span>
-            <span className="text-slate-500 dark:text-zinc-400">
+            <span className="text-zinc-300 dark:text-zinc-700">•</span>
+            <span className="text-zinc-500 dark:text-zinc-400">
               {currentQuestion?.year || 'Ano'}
             </span>
             {currentQuestion?.especialidade && (
               <>
-                <span className="text-slate-300 dark:text-zinc-700">•</span>
-                <span className="px-2 py-0.5 rounded-md font-semibold text-[11px] bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300">
+                <span className="text-zinc-300 dark:text-zinc-700">•</span>
+                <span className="px-2 py-0.5 rounded-md font-semibold text-[11px] bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
                   {currentQuestion.especialidade}
                 </span>
               </>
             )}
             {currentQuestion?.tema && (
-              <span className="px-2 py-0.5 rounded-md font-semibold text-[11px] bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400">
+              <span className="px-2 py-0.5 rounded-md font-semibold text-[11px] bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">
                 {currentQuestion.tema}
               </span>
             )}
@@ -715,13 +715,13 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
         </div>
 
         {/* Enunciado da Questão */}
-        <div className="text-slate-900 dark:text-zinc-100 text-sm sm:text-base leading-relaxed font-normal">
+        <div className="text-zinc-900 dark:text-zinc-100 text-sm sm:text-base leading-relaxed font-normal">
           {renderFormattedText(currentQuestion?.statement || 'Carregando enunciado...')}
         </div>
 
         {/* Imagem da questão (se houver) */}
         {currentQuestion?.imageUrl && (
-          <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-zinc-800 max-w-xl mx-auto">
+          <div className="rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 max-w-xl mx-auto">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={currentQuestion.imageUrl}
@@ -735,7 +735,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
         {/* FEEDBACK PÓS-RESPOSTA: O COMPARATIVO TRIPLO CIRÚRGICO */}
         {/* ======================================================== */}
         {isAnswered && (
-          <div className="space-y-4 animate-in fade-in duration-200 pt-2 border-t border-slate-100 dark:border-zinc-800/80">
+          <div className="space-y-4 animate-in fade-in duration-200 pt-2 border-t border-zinc-100 dark:border-zinc-800/80">
             {/* Banner de Resultado */}
             <div
               className={`p-4 rounded-2xl border flex items-center justify-between gap-3 ${
@@ -777,10 +777,10 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
             </div>
 
             {/* Painel Comparativo Triplo: Resposta Atual vs Tentativa Anterior vs Gabarito Oficial */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-zinc-900/70 border border-slate-200 dark:border-zinc-800">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
               {/* Coluna 1: Resposta Atual */}
-              <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 space-y-1 shadow-2xs">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500 block">
+              <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 space-y-1 shadow-2xs">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 block">
                   Sua Escolha Agora
                 </span>
                 <div className="flex items-center gap-2">
@@ -806,7 +806,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
               </div>
 
               {/* Coluna 2: O que ele tinha marcado anteriormente */}
-              <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 space-y-1 shadow-2xs">
+              <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 space-y-1 shadow-2xs">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-rose-500/90 dark:text-rose-400/90 block flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
                   Você Havia Marcado Antes
@@ -820,7 +820,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
                       Alternativa {effectivePreviousMistakeLetter || 'Não registrada'}
                     </span>
                     {originalAnswer?.timestamp && (
-                      <span className="text-[10px] text-slate-400 dark:text-zinc-500">
+                      <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
                         em {new Date(originalAnswer.timestamp).toLocaleDateString('pt-BR')}
                       </span>
                     )}
@@ -829,7 +829,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
               </div>
 
               {/* Coluna 3: Gabarito Oficial da Banca */}
-              <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 space-y-1 shadow-2xs">
+              <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 space-y-1 shadow-2xs">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3 text-emerald-500" />
                   Gabarito Oficial
@@ -846,8 +846,8 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
             </div>
 
             {/* Diagnóstico Comparativo Clínico */}
-            <div className="p-3 rounded-xl bg-slate-100/70 dark:bg-zinc-900 border border-slate-200/70 dark:border-zinc-800 text-xs text-slate-700 dark:text-zinc-300">
-              <strong className="text-slate-900 dark:text-white">Análise da Tentativa: </strong>
+            <div className="p-3 rounded-xl bg-zinc-100/70 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800 text-xs text-zinc-700 dark:text-zinc-300">
+              <strong className="text-zinc-900 dark:text-white">Análise da Tentativa: </strong>
               {isCurrentCorrect ? (
                 <span>
                   Você eliminou o distrator anterior (Alternativa {effectivePreviousMistakeLetter}) e selecionou a conduta correta (Alternativa {effectiveCorrectAnswer}). Parabéns pela evolução!
@@ -877,12 +877,12 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
 
             // Estilos visuais quando ainda NÃO respondida (Cega)
             let optionClass =
-              'border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:bg-slate-50 dark:hover:bg-zinc-900 hover:border-slate-300 dark:hover:border-zinc-700 text-slate-800 dark:text-zinc-200';
+              'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:bg-zinc-50 dark:hover:bg-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-700 text-zinc-800 dark:text-zinc-200';
 
             if (!isAnswered) {
               if (isChosen) {
                 optionClass =
-                  'border-slate-900 dark:border-white bg-slate-50 dark:bg-zinc-800/80 shadow-xs font-medium text-slate-950 dark:text-white';
+                  'border-zinc-900 dark:border-white bg-zinc-50 dark:bg-zinc-800/80 shadow-xs font-medium text-zinc-950 dark:text-white';
               }
             } else {
               // Estilos quando JÁ respondida (Revelação)
@@ -897,7 +897,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
                   'border-dashed border-rose-400/60 bg-rose-50/50 dark:bg-rose-950/20 text-rose-900 dark:text-rose-300';
               } else {
                 optionClass =
-                  'border-slate-200/60 dark:border-zinc-800/60 opacity-60 text-slate-600 dark:text-zinc-400';
+                  'border-zinc-200/60 dark:border-zinc-800/60 opacity-60 text-zinc-600 dark:text-zinc-400';
               }
             }
 
@@ -930,15 +930,15 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
                     className={`w-7 h-7 rounded-xl font-mono font-bold flex items-center justify-center shrink-0 text-xs transition-colors ${
                       !isAnswered
                         ? isChosen
-                          ? 'bg-slate-900 dark:bg-white text-white dark:text-black shadow-xs'
-                          : 'bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300'
+                          ? 'bg-zinc-900 dark:bg-white text-white dark:text-black shadow-xs'
+                          : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
                         : isCorrectOption
                         ? 'bg-emerald-500 text-white font-black shadow-xs'
                         : isChosen
                         ? 'bg-rose-500 text-white font-black shadow-xs'
                         : isPreviousMistake
                         ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/40'
-                        : 'bg-slate-100 dark:bg-zinc-800 text-slate-400 dark:text-zinc-500'
+                        : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500'
                     }`}
                   >
                     {option.letter}
@@ -970,8 +970,8 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
 
                     {/* Explicação da Alternativa Específica */}
                     {isAnswered && option.explanation && (
-                      <div className="pt-2 text-[11px] text-slate-600 dark:text-zinc-400 border-t border-slate-100 dark:border-zinc-800/60 leading-normal">
-                        <strong className="text-slate-800 dark:text-zinc-200">Justificativa: </strong>
+                      <div className="pt-2 text-[11px] text-zinc-600 dark:text-zinc-400 border-t border-zinc-100 dark:border-zinc-800/60 leading-normal">
+                        <strong className="text-zinc-800 dark:text-zinc-200">Justificativa: </strong>
                         {option.explanation}
                       </div>
                     )}
@@ -986,7 +986,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
                     className={`p-1.5 rounded-xl border transition-all cursor-pointer shrink-0 ${
                       isEliminated
                         ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30'
-                        : 'bg-transparent text-slate-400 hover:text-slate-600 dark:hover:text-zinc-300 border-transparent hover:border-slate-200 dark:hover:border-zinc-800'
+                        : 'bg-transparent text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 border-transparent hover:border-zinc-200 dark:hover:border-zinc-800'
                     }`}
                     title={isEliminated ? 'Restaurar alternativa' : 'Eliminar/Riscar alternativa'}
                   >
@@ -1001,8 +1001,8 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
         {/* 4. Botão de Confirmar Resposta (Quando Não Respondida) */}
         {!isAnswered && solveError && <p role="alert" className="text-xs text-rose-600 dark:text-rose-400">{solveError}</p>}
         {!isAnswered && (
-          <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-zinc-800/80">
-            <span className="text-[11px] text-slate-400 dark:text-zinc-500 hidden sm:inline">
+          <div className="flex items-center justify-between gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
+            <span className="text-[11px] text-zinc-400 dark:text-zinc-500 hidden sm:inline">
               Dica: Use as teclas <strong>A</strong>, <strong>B</strong>, <strong>C</strong>, <strong>D</strong>, <strong>E</strong> e <strong>Enter</strong>.
             </span>
 
@@ -1023,7 +1023,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
         {/* EXPANSÃO DE RECURSOS PEDAGÓGICOS (PÓS-RESPOSTA) */}
         {/* ======================================================== */}
         {isAnswered && (
-          <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-zinc-800/80">
+          <div className="space-y-4 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
             {/* Botão de Abrir Comentário do Professor */}
             {currentQuestion?.commentary && (
               <div className="space-y-2">
@@ -1035,7 +1035,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
                       [currentQId]: !prev[currentQId]
                     }))
                   }
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 bg-slate-100 dark:bg-zinc-800/80 hover:bg-slate-200 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>
@@ -1044,9 +1044,9 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
                 </button>
 
                 {isCommentOpen && (
-                  <div className="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 space-y-3 text-xs leading-relaxed text-slate-800 dark:text-zinc-200 animate-in fade-in duration-150">
+                  <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 space-y-3 text-xs leading-relaxed text-zinc-800 dark:text-zinc-200 animate-in fade-in duration-150">
                     <div>
-                      <h5 className="font-bold text-slate-900 dark:text-white mb-1">
+                      <h5 className="font-bold text-zinc-900 dark:text-white mb-1">
                         Comentário Padrão-Ouro:
                       </h5>
                       {renderFormattedText(currentQuestion.commentary)}
@@ -1112,7 +1112,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
                       }))
                     }
                     placeholder="Escreva a armadilha, a exceção ou a regra mnemônica desta questão..."
-                    className="w-full p-2.5 text-xs rounded-xl bg-white dark:bg-zinc-900 border border-amber-300/80 dark:border-amber-700/60 text-slate-900 dark:text-zinc-100 placeholder-slate-400 focus:outline-hidden"
+                    className="w-full p-2.5 text-xs rounded-xl bg-white dark:bg-zinc-900 border border-amber-300/80 dark:border-amber-700/60 text-zinc-900 dark:text-zinc-100 placeholder-slate-400 focus:outline-hidden"
                   />
 
                   <div className="flex justify-end">
@@ -1130,12 +1130,12 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
             </div>
 
             {/* Barra Inferior de Navegação entre as Questões da Sessão */}
-            <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-zinc-800/80">
+            <div className="flex items-center justify-between gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
               <button
                 type="button"
                 disabled={currentIndex === 0}
                 onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
                 <span>Anterior</span>

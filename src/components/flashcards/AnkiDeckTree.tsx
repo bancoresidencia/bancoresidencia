@@ -330,7 +330,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
     }
     if (type === 'novo') {
       return (
-        <span className="font-mono font-bold text-blue-600 dark:text-blue-400">
+        <span className="font-mono font-bold text-[var(--primary-color)]">
           {val}
         </span>
       );
@@ -368,7 +368,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
   return (
     <div className="space-y-3">
       {/* SELETOR DE MODO (ESQUERDA) & MOSTRADOR REATIVO ESTILO BANCO DE QUESTÕES (DIREITA) */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 p-3 sm:p-3.5 rounded-2xl shadow-xs transition-all">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-3 sm:p-3.5 rounded-2xl shadow-xs transition-all">
         {/* Lado Esquerdo: Pílulas de Seleção (Todos | Estudo | Revisão - sem números) */}
         <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-xl border border-zinc-200/80 dark:border-zinc-800 self-stretch sm:self-auto max-w-full overflow-x-auto scrollbar-none">
           <button
@@ -387,8 +387,8 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
             type="button"
             onClick={() => setStudyDepth('study')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap ${studyDepth === 'study'
-              ? 'bg-blue-600 text-white shadow-2xs'
-              : 'text-zinc-500 hover:text-blue-600 dark:hover:text-blue-400'
+              ? 'bg-[var(--primary-color)] text-white shadow-2xs'
+              : 'text-zinc-500 hover:text-[var(--primary-color)]'
               }`}
             title="Cartões detalhados com raciocínio clínico completo, fisiopatologia e critérios diagnósticos"
           >
@@ -425,8 +425,8 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
 
           {/* Breakdown Reativo: Novos, Aprender, Revisar */}
           <div className="flex items-center gap-2 sm:gap-2.5 mt-0.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
-            <span className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+            <span className="inline-flex items-center gap-1 text-[var(--primary-color)] font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary-color)]" />
               {activeBreakdown.novo} novos
             </span>
             <span className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 font-semibold">
@@ -442,10 +442,10 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
       </div>
 
       {/* 1. BARRA DE BUSCA COMPACTA & CONTROLES DA ÁRVORE */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 p-2 sm:p-2.5 rounded-2xl shadow-xs">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-2 sm:p-2.5 rounded-2xl shadow-xs">
         {/* Campo de Busca Rápida */}
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-zinc-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
@@ -503,13 +503,13 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
       </div>
 
       {/* 2. TABELA HIERÁRQUICA COMPACTA ESTILO ANKI (4 NÍVEIS) */}
-      <div className="bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 rounded-2xl shadow-xs overflow-hidden transition-all">
+      <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl shadow-xs overflow-hidden transition-all">
         {/* Cabeçalho da Tabela Estilo Anki */}
         <div className="grid grid-cols-12 items-center px-3 sm:px-4 py-2.5 bg-zinc-50/90 dark:bg-zinc-900/80 border-b border-zinc-200 dark:border-zinc-800 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 select-none">
           <div className="col-span-7 sm:col-span-8 flex items-center gap-2">
             <span>Baralho / Tópico Clínico</span>
           </div>
-          <div className="col-span-1 text-right text-blue-600 dark:text-blue-400">
+          <div className="col-span-1 text-right text-[var(--primary-color)]">
             Novo
           </div>
           <div className="col-span-2 sm:col-span-1 text-right text-rose-600 dark:text-rose-400">
@@ -552,7 +552,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                 {/* LINHA NÍVEL 1: ESPECIALIDADE */}
                 <div
                   className={`grid grid-cols-12 items-center px-4 py-2 transition-colors group select-none ${isSpecSelected
-                    ? 'bg-blue-50/60 dark:bg-blue-950/20'
+                    ? 'bg-[var(--accent-subtle)]'
                     : 'hover:bg-zinc-50/80 dark:hover:bg-zinc-900/50'
                     }`}
                 >
@@ -658,7 +658,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                               );
                             }
                           }}
-                          className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-blue-600 transition-colors cursor-pointer shadow-2xs"
+                          className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-[var(--primary-hover)] transition-colors cursor-pointer shadow-2xs"
                           title="Estudo Personalizado (Sem alterar FSRS por padrão)"
                         >
                           <RotateCw className="w-3.5 h-3.5" />
@@ -699,7 +699,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                       <React.Fragment key={tem.tema}>
                         <div
                           className={`grid grid-cols-12 items-center px-4 py-1.5 transition-colors group select-none pl-7 sm:pl-9 ${isTemaSelected
-                            ? 'bg-blue-50/50 dark:bg-blue-950/15'
+                            ? 'bg-[var(--accent-subtle)]'
                             : 'hover:bg-zinc-50 dark:hover:bg-zinc-900/40'
                             }`}
                         >
@@ -804,7 +804,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                                       );
                                     }
                                   }}
-                                  className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-blue-600 transition-colors cursor-pointer"
+                                  className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-[var(--primary-hover)] transition-colors cursor-pointer"
                                   title="Estudo Personalizado (Sem alterar FSRS por padrão)"
                                 >
                                   <RotateCw className="w-3 h-3" />
@@ -847,7 +847,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                               <React.Fragment key={foc.foco}>
                                 <div
                                   className={`grid grid-cols-12 items-center px-4 py-1.5 transition-colors group select-none pl-9 sm:pl-16 ${isFocoSelected
-                                    ? 'bg-blue-50/40 dark:bg-blue-950/10'
+                                    ? 'bg-[var(--accent-subtle)]'
                                     : 'hover:bg-zinc-50 dark:hover:bg-zinc-900/30'
                                     }`}
                                 >
@@ -961,7 +961,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                                               );
                                             }
                                           }}
-                                          className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-blue-600 transition-colors cursor-pointer"
+                                          className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-[var(--primary-hover)] transition-colors cursor-pointer"
                                           title="Estudo Personalizado (Sem alterar FSRS por padrão)"
                                         >
                                           <RotateCw className="w-3 h-3" />
@@ -1001,7 +1001,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                                       <React.Fragment key={subName}>
                                         <div
                                           className={`grid grid-cols-12 items-center px-4 py-1 transition-colors group select-none pl-11 sm:pl-24 ${isSubSelected
-                                            ? 'bg-blue-50/30 dark:bg-blue-950/10'
+                                            ? 'bg-[var(--accent-subtle)]'
                                             : 'hover:bg-zinc-50 dark:hover:bg-zinc-900/20'
                                             }`}
                                         >
@@ -1120,7 +1120,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                                               <div
                                                 key={ss}
                                                 className={`grid grid-cols-12 items-center px-4 py-1 transition-colors group select-none pl-13 sm:pl-32 ${isSSSelected
-                                                  ? 'bg-blue-50/40 dark:bg-blue-950/20'
+                                                  ? 'bg-[var(--accent-subtle)]'
                                                   : 'hover:bg-zinc-50 dark:hover:bg-zinc-900/20'
                                                   }`}
                                               >

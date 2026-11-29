@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import {
   CheckCircle2,
   XCircle,
-  Sparkles,
+  Layers,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
@@ -125,7 +125,7 @@ export const LandingDemoQuestionsSection: React.FC<LandingDemoQuestionsSectionPr
         </div>
 
         {/* Abas Superiores (Internato, Residência, Revalida, R+) */}
-        <div className="flex items-center gap-1.5 p-1 rounded-full bg-slate-200/80 dark:bg-slate-900/90 border border-slate-300/80 dark:border-slate-800 shadow-inner overflow-x-auto no-scrollbar shrink-0">
+        <div className="flex items-center gap-1.5 p-1 rounded-full bg-zinc-200/80 dark:bg-zinc-900/90 border border-zinc-300/80 dark:border-zinc-800 shadow-inner overflow-x-auto no-scrollbar shrink-0">
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -136,7 +136,7 @@ export const LandingDemoQuestionsSection: React.FC<LandingDemoQuestionsSectionPr
                 className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer whitespace-nowrap ${
                   isActive
                     ? 'text-white shadow-md'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/40 dark:hover:bg-slate-800/50'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-white/40 dark:hover:bg-zinc-800/50'
                 }`}
                 style={
                   isActive
@@ -161,7 +161,7 @@ export const LandingDemoQuestionsSection: React.FC<LandingDemoQuestionsSectionPr
       <div className="rounded-2xl bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800 shadow-xl shadow-zinc-200/50 dark:shadow-black/70 overflow-hidden transition-colors duration-200">
         {/* Barra Superior do Card */}
         <div className="flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6 border-b border-zinc-100 dark:border-zinc-800/70 bg-zinc-50/60 dark:bg-zinc-900/60">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-mono">
             <span
               className="font-black"
               style={{ color: accentConfig.primaryHex }}
@@ -200,7 +200,7 @@ export const LandingDemoQuestionsSection: React.FC<LandingDemoQuestionsSectionPr
                       ? answerIsCorrect
                         ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/40'
                         : 'bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/40'
-                      : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
+                      : 'bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700'
                   }`}
                   style={
                     isCurrent
@@ -232,21 +232,21 @@ export const LandingDemoQuestionsSection: React.FC<LandingDemoQuestionsSectionPr
             >
               {currentQuestion.banca}
             </span>
-            <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+            <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
               {currentQuestion.year}
             </span>
-            <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800">
+            <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-zinc-100 dark:bg-zinc-800/60 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800">
               {currentQuestion.especialidade}
             </span>
             {currentQuestion.tema && (
-              <span className="hidden sm:inline-block px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <span className="hidden sm:inline-block px-2.5 py-1 rounded-md text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
                 • {currentQuestion.tema}
               </span>
             )}
           </div>
 
           {/* Enunciado Clínico */}
-          <div className="text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed font-normal">
+          <div className="text-zinc-800 dark:text-zinc-100 text-sm sm:text-base leading-relaxed font-normal">
             {renderFormattedMedicalText(currentQuestion.statement)}
           </div>
 
@@ -326,7 +326,7 @@ export const LandingDemoQuestionsSection: React.FC<LandingDemoQuestionsSectionPr
                       <span>Resposta Incorreta</span>
                     </span>
                   )}
-                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                  <span className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
                     Gabarito Oficial: <strong className="text-emerald-600 dark:text-emerald-400">{currentQuestion.correct_answer}</strong>
                   </span>
                 </div>
@@ -338,7 +338,7 @@ export const LandingDemoQuestionsSection: React.FC<LandingDemoQuestionsSectionPr
               </div>
 
               {/* Texto explicativo clínico */}
-              <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line bg-white/70 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
+              <div className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed whitespace-pre-line bg-white/70 dark:bg-zinc-900/60 p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80">
                 {renderFormattedMedicalText(currentQuestion.commentary)}
               </div>
 
@@ -364,7 +364,7 @@ export const LandingDemoQuestionsSection: React.FC<LandingDemoQuestionsSectionPr
                     onClick={() => onOpenAuth('register')}
                     className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 transition-all cursor-pointer shadow-md shadow-emerald-600/30"
                   >
-                    <Sparkles className="w-3.5 h-3.5" />
+                    <Layers className="w-3.5 h-3.5" />
                     <span>Acessar Todas as Questões (+130.000)</span>
                   </button>
                 )}
@@ -373,18 +373,18 @@ export const LandingDemoQuestionsSection: React.FC<LandingDemoQuestionsSectionPr
           )}
 
           {/* Navegação Inferior (Anterior / Próxima) */}
-          <div className="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/60">
+          <div className="flex items-center justify-between pt-4 border-t border-zinc-100 dark:border-zinc-800/60">
             <button
               type="button"
               onClick={handlePrev}
               disabled={questionIndex === 0}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
               <span>Anterior</span>
             </button>
 
-            <span className="text-xs font-bold text-slate-400 font-mono">
+            <span className="text-xs font-bold text-zinc-400 font-mono">
               {questionIndex + 1} / {tabQuestions.length}
             </span>
 
@@ -392,7 +392,7 @@ export const LandingDemoQuestionsSection: React.FC<LandingDemoQuestionsSectionPr
               type="button"
               onClick={handleNext}
               disabled={questionIndex === tabQuestions.length - 1}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <span>Próxima</span>
               <ChevronRight className="w-4 h-4" />
@@ -403,7 +403,7 @@ export const LandingDemoQuestionsSection: React.FC<LandingDemoQuestionsSectionPr
 
       {/* Faixa Inferior de Conversão */}
       <div className="mt-8 text-center">
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
           Gostou da resolução comentada alternativa por alternativa?{' '}
           <button
             type="button"

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Trophy, Medal, Sparkles } from 'lucide-react';
+import { Trophy, Medal, Layers } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { cn } from '@/components/ui/cn';
 import type { LeaderboardStudent } from '@/types/ranking';
@@ -98,7 +98,7 @@ export function RankingPodiumOlympian({ leaders }: RankingPodiumOlympianProps) {
                   )}
                   {position === 1 && (
                     <span className="hidden items-center gap-1 text-[11px] font-medium text-amber-600 dark:text-amber-400 sm:inline-flex">
-                      <Sparkles className="size-3" />
+                      <Layers className="size-3" />
                       <span>{config.pillText}</span>
                     </span>
                   )}

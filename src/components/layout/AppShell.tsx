@@ -408,7 +408,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                               className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-all cursor-pointer"
                             >
                               <div className="flex items-center gap-2">
-                                <Users className="w-3.5 h-3.5 text-blue-500" />
+                                <Users className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                                 <span>Usuários & Membros</span>
                               </div>
                               <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />
@@ -432,7 +432,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                               className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-all cursor-pointer"
                             >
                               <div className="flex items-center gap-2">
-                                <CreditCard className="w-3.5 h-3.5 text-blue-500" />
+                                <CreditCard className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                                 <span>Histórico de Pagamentos</span>
                               </div>
                               <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />

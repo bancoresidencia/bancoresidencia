@@ -253,7 +253,7 @@ export function UniversalRecurrenceStatsCard({
 
   return (
     <div
-      className={`my-8 rounded-3xl border transition-all overflow-hidden ${
+      className={`my-8 rounded-2xl border transition-all overflow-hidden ${
         isDark
           ? 'bg-[#121215] border-zinc-800 shadow-md'
           : 'bg-white border-zinc-200/90 shadow-xs'
@@ -439,7 +439,7 @@ export function UniversalRecurrenceStatsCard({
                           ? 'bg-rose-500/15 text-rose-700 dark:text-rose-400'
                           : item.priority === 'Alta'
                           ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
-                          : 'bg-blue-500/15 text-blue-700 dark:text-blue-400'
+                          : 'bg-[var(--accent-subtle)] text-[var(--primary-color)]'
                       }`}
                     >
                       {item.priority}
@@ -497,7 +497,7 @@ export function UniversalRecurrenceStatsCard({
                           ? 'bg-rose-500/15 text-rose-700 dark:text-rose-400'
                           : activeSlice.priority === 'Alta'
                           ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
-                          : 'bg-blue-500/15 text-blue-700 dark:text-blue-400'
+                          : 'bg-[var(--accent-subtle)] text-[var(--primary-color)]'
                       }`}
                     >
                       Prioridade {activeSlice.priority}

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import {
-  Sparkles,
+  Layers,
   Loader2,
   AlertTriangle,
   Brain,
@@ -164,7 +164,7 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
           if (part.startsWith('**') && part.endsWith('**')) {
             const content = part.slice(2, -2);
             return (
-              <strong key={idx} className="font-bold text-slate-900 dark:text-white mr-1">
+              <strong key={idx} className="font-bold text-zinc-900 dark:text-white mr-1">
                 {content}
               </strong>
             );
@@ -180,7 +180,7 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
       {/* Header do Card (clicável para expandir/recolher - Fechado por padrão no Raio-X) */}
       <div 
         onClick={() => setIsExpanded(!isExpanded)}
-        className={`p-3.5 sm:p-4.5 flex items-center justify-between gap-3 bg-slate-50/70 dark:bg-zinc-900/60 cursor-pointer select-none hover:bg-slate-100/70 dark:hover:bg-zinc-800/50 transition-colors ${
+        className={`p-3.5 sm:p-4.5 flex items-center justify-between gap-3 bg-zinc-50/70 dark:bg-zinc-900/60 cursor-pointer select-none hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors ${
           isExpanded ? 'border-b border-[var(--card-border)]' : ''
         }`}
       >
@@ -192,11 +192,11 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
               color: accentConfig.primaryHex
             }}
           >
-            <Sparkles className="w-4.5 h-4.5 animate-pulse" />
+            <Layers className="w-4.5 h-4.5 animate-pulse" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white tracking-tight">
+              <h3 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white tracking-tight">
                 Mentor IA
               </h3>
             </div>
@@ -212,7 +212,7 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
                 e.stopPropagation();
                 fetchDiagnosis(true);
               }}
-              className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer shadow-2xs disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer shadow-2xs disabled:opacity-60"
               title="Atualizar diagnóstico do Mentor IA"
             >
               <RotateCcw className={`w-3.5 h-3.5 sm:w-3 sm:h-3 ${isLoading ? 'animate-spin' : ''}`} style={{ color: accentConfig.primaryHex }} />
@@ -221,7 +221,7 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
           )}
 
           <div
-            className="flex items-center justify-center w-8 h-8 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 shadow-2xs hover:bg-slate-100 dark:hover:bg-zinc-700 transition-colors"
+            className="flex items-center justify-center w-8 h-8 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 shadow-2xs hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors"
             title={isExpanded ? 'Recolher Mentor' : 'Expandir Mentor'}
           >
             {isExpanded ? (
@@ -239,7 +239,7 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
           {isLoading && !data && (
             <div className="py-8 text-center space-y-2.5">
               <Loader2 className="w-7 h-7 animate-spin mx-auto" style={{ color: accentConfig.primaryHex }} />
-              <p className="text-xs font-semibold text-slate-700 dark:text-zinc-300">
+              <p className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                 Auditando métricas psicométricas e gerando tópicos didáticos...
               </p>
             </div>
@@ -263,7 +263,7 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
 
           {!isLoading && !data && !error && (
             <div className="py-6 text-center space-y-3">
-              <p className="text-xs text-slate-600 dark:text-zinc-400 max-w-md mx-auto">
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 max-w-md mx-auto">
                 Gere uma auditoria pedagógica em tópicos verticais sobre seus pontos fracos e perda na nota TRI.
               </p>
               <button
@@ -272,7 +272,7 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
                 className="px-4 py-2 rounded-xl text-white text-xs font-bold shadow-sm transition-all cursor-pointer hover:opacity-90 inline-flex items-center gap-1.5"
                 style={{ backgroundColor: accentConfig.primaryHex }}
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <Layers className="w-3.5 h-3.5" />
                 <span>Gerar Auditoria em Tópicos</span>
               </button>
             </div>
@@ -296,7 +296,7 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
                   {diagnosticoList.map((ponto, i) => (
                     <div
                       key={i}
-                      className="p-2.5 rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-slate-200/50 dark:border-zinc-800/80 flex items-start gap-2.5 text-slate-800 dark:text-zinc-200 text-xs shadow-2xs"
+                      className="p-2.5 rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/50 dark:border-zinc-800/80 flex items-start gap-2.5 text-zinc-800 dark:text-zinc-200 text-xs shadow-2xs"
                     >
                       <span className="font-bold text-sm leading-none mt-0.5" style={{ color: accentConfig.primaryHex }}>•</span>
                       <div className="flex-1">{renderBulletText(ponto)}</div>
@@ -315,7 +315,7 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
                   {alertaTRIList.map((ponto, i) => (
                     <div
                       key={i}
-                      className="p-2.5 rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-rose-500/15 flex items-start gap-2.5 text-slate-800 dark:text-zinc-200 text-xs shadow-2xs"
+                      className="p-2.5 rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-rose-500/15 flex items-start gap-2.5 text-zinc-800 dark:text-zinc-200 text-xs shadow-2xs"
                     >
                       <span className="text-rose-500 font-bold text-sm leading-none mt-0.5">•</span>
                       <div className="flex-1">{renderBulletText(ponto)}</div>
@@ -334,7 +334,7 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
                   {padraoErrosList.map((ponto, i) => (
                     <div
                       key={i}
-                      className="p-2.5 rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-amber-500/15 flex items-start gap-2.5 text-slate-800 dark:text-zinc-200 text-xs shadow-2xs"
+                      className="p-2.5 rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-amber-500/15 flex items-start gap-2.5 text-zinc-800 dark:text-zinc-200 text-xs shadow-2xs"
                     >
                       <span className="text-amber-500 font-bold text-sm leading-none mt-0.5">•</span>
                       <div className="flex-1">{renderBulletText(ponto)}</div>
@@ -353,7 +353,7 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
                   {data.planoDeAcaoImediato.map((action, i) => (
                     <div
                       key={i}
-                      className="p-2.5 rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-emerald-500/15 flex items-start gap-2.5 text-slate-800 dark:text-zinc-200 text-xs shadow-2xs"
+                      className="p-2.5 rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-emerald-500/15 flex items-start gap-2.5 text-zinc-800 dark:text-zinc-200 text-xs shadow-2xs"
                     >
                       <span className="font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] shrink-0">
                         Passo {i + 1}
@@ -376,13 +376,13 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
                         {data.recomendacaoPratica.questoesSugeridas} questões
                       </span>
                     </div>
-                    <p className="text-xs font-semibold text-slate-800 dark:text-zinc-200">
+                    <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
                       {data.recomendacaoPratica.specialty} • {data.recomendacaoPratica.tema} —{' '}
                       <span className="font-bold text-rose-600 dark:text-rose-400">
                         {data.recomendacaoPratica.subfoco}
                       </span>
                     </p>
-                    <p className="text-[11px] text-slate-500 dark:text-zinc-400">
+                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
                       {data.recomendacaoPratica.motivo}
                     </p>
                   </div>

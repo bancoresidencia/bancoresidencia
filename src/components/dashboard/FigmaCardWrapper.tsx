@@ -197,8 +197,8 @@ export const FigmaCardWrapper: React.FC<FigmaCardWrapperProps> = ({
       className={`figma-card-wrapper ${activeHeight ? 'has-custom-height' : ''} self-start flex flex-col ${isResizing ? 'is-resizing select-none' : ''} ${isCompactHeight ? 'figma-compact-height' : ''} ${isUltraCompactHeight ? 'figma-ultracompact-height' : ''} ${getColSpanClass(activeSpan)} @container relative ${
         isCustomizing
           ? isSelected
-            ? 'ring-2 ring-blue-500 dark:ring-blue-400 rounded-2xl select-none group/figma shadow-xl'
-            : 'hover:ring-1 hover:ring-blue-300 dark:hover:ring-blue-600/70 rounded-2xl cursor-pointer'
+            ? 'ring-2 ring-[var(--primary-color)]/30 dark:ring-[var(--primary-color)]/30 rounded-2xl select-none group/figma shadow-xl'
+            : 'hover:ring-1 hover:ring-[var(--primary-color)]/30 dark:hover:ring-[var(--primary-color)]/30 rounded-2xl cursor-pointer'
           : ''
       } ${className}`}
     >
@@ -208,42 +208,42 @@ export const FigmaCardWrapper: React.FC<FigmaCardWrapperProps> = ({
           {/* NÓ DO CANTO SUPERIOR ESQUERDO (NW) */}
           <div
             onPointerDown={(e) => handleResizeStart(e, 'left', 'top')}
-            className="figma-control absolute -top-1.5 -left-1.5 w-3 h-3 bg-white dark:bg-zinc-900 border-2 border-blue-600 rounded-full cursor-nwse-resize z-25 shadow-xs hover:scale-150 transition-transform pointer-events-auto touch-none before:absolute before:-inset-3.5 before:content-['']"
+            className="figma-control absolute -top-1.5 -left-1.5 w-3 h-3 bg-white dark:bg-zinc-900 border-2 border-[var(--accent-border)] rounded-full cursor-nwse-resize z-25 shadow-xs hover:scale-150 transition-transform pointer-events-auto touch-none before:absolute before:-inset-3.5 before:content-['']"
             title="Redimensionar (diagonal)"
           />
 
           {/* NÓ DO CANTO INFERIOR ESQUERDO (SW) */}
           <div
             onPointerDown={(e) => handleResizeStart(e, 'left', 'bottom')}
-            className="figma-control absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-white dark:bg-zinc-900 border-2 border-blue-600 rounded-full cursor-nesw-resize z-25 shadow-xs hover:scale-150 transition-transform pointer-events-auto touch-none before:absolute before:-inset-3.5 before:content-['']"
+            className="figma-control absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-white dark:bg-zinc-900 border-2 border-[var(--accent-border)] rounded-full cursor-nesw-resize z-25 shadow-xs hover:scale-150 transition-transform pointer-events-auto touch-none before:absolute before:-inset-3.5 before:content-['']"
             title="Redimensionar (diagonal)"
           />
 
           {/* ALÇA LATERAL ESQUERDA */}
           <div
             onPointerDown={(e) => handleResizeStart(e, 'left', 'none')}
-            className="figma-control absolute -left-1 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-blue-500 hover:bg-blue-600 rounded-full cursor-ew-resize z-25 shadow-xs hover:w-2 transition-all touch-none before:absolute before:-inset-3 before:content-['']"
+            className="figma-control absolute -left-1 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] rounded-full cursor-ew-resize z-25 shadow-xs hover:w-2 transition-all touch-none before:absolute before:-inset-3 before:content-['']"
             title="Redimensionar largura"
           />
 
           {/* NÓ DO CANTO SUPERIOR DIREITO (NE) */}
           <div
             onPointerDown={(e) => handleResizeStart(e, 'right', 'top')}
-            className="figma-control absolute -top-1.5 -right-1.5 w-3 h-3 bg-white dark:bg-zinc-900 border-2 border-blue-600 rounded-full cursor-nesw-resize z-25 shadow-xs hover:scale-150 transition-transform pointer-events-auto touch-none before:absolute before:-inset-3.5 before:content-['']"
+            className="figma-control absolute -top-1.5 -right-1.5 w-3 h-3 bg-white dark:bg-zinc-900 border-2 border-[var(--accent-border)] rounded-full cursor-nesw-resize z-25 shadow-xs hover:scale-150 transition-transform pointer-events-auto touch-none before:absolute before:-inset-3.5 before:content-['']"
             title="Redimensionar (diagonal)"
           />
 
           {/* NÓ DO CANTO INFERIOR DIREITO (SE) */}
           <div
             onPointerDown={(e) => handleResizeStart(e, 'right', 'bottom')}
-            className="figma-control absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-white dark:bg-zinc-900 border-2 border-blue-600 rounded-full cursor-nwse-resize z-25 shadow-xs hover:scale-150 transition-transform pointer-events-auto touch-none before:absolute before:-inset-3.5 before:content-['']"
+            className="figma-control absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-white dark:bg-zinc-900 border-2 border-[var(--accent-border)] rounded-full cursor-nwse-resize z-25 shadow-xs hover:scale-150 transition-transform pointer-events-auto touch-none before:absolute before:-inset-3.5 before:content-['']"
             title="Redimensionar (diagonal)"
           />
 
           {/* ALÇA LATERAL DIREITA */}
           <div
             onPointerDown={(e) => handleResizeStart(e, 'right', 'none')}
-            className="figma-control absolute -right-1 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-blue-500 hover:bg-blue-600 rounded-full cursor-ew-resize z-25 shadow-xs hover:w-2 transition-all touch-none before:absolute before:-inset-3 before:content-['']"
+            className="figma-control absolute -right-1 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] rounded-full cursor-ew-resize z-25 shadow-xs hover:w-2 transition-all touch-none before:absolute before:-inset-3 before:content-['']"
             title="Redimensionar largura"
           />
 
@@ -254,21 +254,21 @@ export const FigmaCardWrapper: React.FC<FigmaCardWrapperProps> = ({
               e.stopPropagation();
               onUpdateHeight(config.id);
             }}
-            className="figma-control absolute -bottom-1 left-1/2 -translate-x-1/2 h-1.5 w-10 bg-blue-500 hover:bg-blue-600 rounded-full cursor-ns-resize z-25 shadow-xs hover:h-2 transition-all touch-none before:absolute before:-inset-3 before:content-['']"
+            className="figma-control absolute -bottom-1 left-1/2 -translate-x-1/2 h-1.5 w-10 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] rounded-full cursor-ns-resize z-25 shadow-xs hover:h-2 transition-all touch-none before:absolute before:-inset-3 before:content-['']"
             title="Arraste para ajustar altura (duplo clique para auto-conformar à ferramenta)"
           />
 
           {/* ALÇA SUPERIOR CENTRAL */}
           <div
             onPointerDown={(e) => handleResizeStart(e, 'none', 'top')}
-            className="figma-control absolute -top-1 left-1/2 -translate-x-1/2 h-1.5 w-10 bg-blue-500 hover:bg-blue-600 rounded-full cursor-ns-resize z-25 shadow-xs hover:h-2 transition-all touch-none before:absolute before:-inset-3 before:content-['']"
+            className="figma-control absolute -top-1 left-1/2 -translate-x-1/2 h-1.5 w-10 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] rounded-full cursor-ns-resize z-25 shadow-xs hover:h-2 transition-all touch-none before:absolute before:-inset-3 before:content-['']"
             title="Arraste para ajustar altura superior"
           />
 
           {/* BARRA SUPERIOR DE AÇÕES RESPONSIVA NO TOPO DO CARD SELECIONADO */}
           <div className="figma-control absolute -top-8 left-0 right-0 z-25 flex items-center justify-between px-1 sm:px-2 text-xs pointer-events-auto max-w-full overflow-visible">
             {/* Tag de Título e Alça de Drag Dedicada */}
-            <div className="figma-drag-handle touch-none flex items-center gap-1 sm:gap-1.5 bg-blue-600 text-white px-2 sm:px-2.5 py-1 rounded-t-lg font-bold shadow-md min-w-0 shrink cursor-grab active:cursor-grabbing">
+            <div className="figma-drag-handle touch-none flex items-center gap-1 sm:gap-1.5 bg-[var(--primary-color)] text-white px-2 sm:px-2.5 py-1 rounded-t-lg font-bold shadow-md min-w-0 shrink cursor-grab active:cursor-grabbing">
               <Move className="w-3 h-3 opacity-90 shrink-0" />
               <span className="truncate max-w-[90px] sm:max-w-[150px]">{config.title}</span>
               <span className="bg-black/25 px-1.5 py-0.2 rounded text-[10px] font-mono hidden xs:inline-block shrink-0">
@@ -277,7 +277,7 @@ export const FigmaCardWrapper: React.FC<FigmaCardWrapperProps> = ({
             </div>
 
             {/* Ações: Configurar, Mover, Tamanho, Ocultar */}
-            <div className="flex items-center gap-0.5 sm:gap-1 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-200 px-1.5 sm:px-2 py-0.5 rounded-t-lg shadow-md shrink-0">
+            <div className="flex items-center gap-0.5 sm:gap-1 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 px-1.5 sm:px-2 py-0.5 rounded-t-lg shadow-md shrink-0">
               {/* Botão Configurações Internas */}
               <div className="relative">
                 <button
@@ -285,8 +285,8 @@ export const FigmaCardWrapper: React.FC<FigmaCardWrapperProps> = ({
                   onClick={() => setIsSettingsOpen((prev) => !prev)}
                   className={`p-1 rounded-md transition-colors cursor-pointer ${
                     isSettingsOpen
-                      ? 'bg-blue-500 text-white'
-                      : 'hover:text-blue-500 hover:bg-slate-100 dark:hover:bg-zinc-800'
+                      ? 'bg-[var(--primary-color)] text-white'
+                      : 'hover:text-[var(--primary-color)] hover:bg-zinc-100 dark:hover:bg-zinc-800'
                   }`}
                   title="Configurar elementos internos do card"
                 >
@@ -302,13 +302,13 @@ export const FigmaCardWrapper: React.FC<FigmaCardWrapperProps> = ({
                       onClick={() => setIsSettingsOpen(false)}
                     />
 
-                    <div className="figma-popover fixed inset-x-3 bottom-22 z-50 sm:absolute sm:top-full sm:right-0 sm:bottom-auto sm:inset-x-auto sm:mt-1 w-auto sm:w-64 max-w-[calc(100vw-24px)] bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-3 space-y-2.5 text-xs animate-in zoom-in-95 duration-150">
-                      <div className="font-bold text-slate-900 dark:text-zinc-100 flex items-center justify-between pb-1.5 border-b border-slate-100 dark:border-zinc-800 text-[11px] uppercase tracking-wider">
+                    <div className="figma-popover fixed inset-x-3 bottom-22 z-50 sm:absolute sm:top-full sm:right-0 sm:bottom-auto sm:inset-x-auto sm:mt-1 w-auto sm:w-64 max-w-[calc(100vw-24px)] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-3 space-y-2.5 text-xs animate-in zoom-in-95 duration-150">
+                      <div className="font-bold text-zinc-900 dark:text-zinc-100 flex items-center justify-between pb-1.5 border-b border-zinc-100 dark:border-zinc-800 text-[11px] uppercase tracking-wider">
                         <span>Personalizar Card</span>
                         <button
                           type="button"
                           onClick={() => setIsSettingsOpen(false)}
-                          className="sm:hidden text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 text-xs font-bold px-1"
+                          className="sm:hidden text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 text-xs font-bold px-1"
                         >
                           ✕
                         </button>
@@ -316,40 +316,40 @@ export const FigmaCardWrapper: React.FC<FigmaCardWrapperProps> = ({
 
                       {/* Alternador de Ícones */}
                       <label className="flex items-center justify-between cursor-pointer py-1">
-                        <span className="text-slate-700 dark:text-zinc-300">Exibir Ícones</span>
+                        <span className="text-zinc-700 dark:text-zinc-300">Exibir Ícones</span>
                         <input
                           type="checkbox"
                           checked={settings.showIcons !== false}
                           onChange={(e) => onUpdateSettings(config.id, { showIcons: e.target.checked })}
-                          className="rounded border-slate-300 dark:border-zinc-700 text-blue-600 focus:ring-0 cursor-pointer"
+                          className="rounded border-zinc-300 dark:border-zinc-700 text-[var(--primary-color)] focus:ring-0 cursor-pointer"
                         />
                       </label>
 
                       {/* Alternador de Detalhes Secundários */}
                       <label className="flex items-center justify-between cursor-pointer py-1">
-                        <span className="text-slate-700 dark:text-zinc-300">Detalhes & Legendas</span>
+                        <span className="text-zinc-700 dark:text-zinc-300">Detalhes & Legendas</span>
                         <input
                           type="checkbox"
                           checked={settings.showDetails !== false}
                           onChange={(e) => onUpdateSettings(config.id, { showDetails: e.target.checked })}
-                          className="rounded border-slate-300 dark:border-zinc-700 text-blue-600 focus:ring-0 cursor-pointer"
+                          className="rounded border-zinc-300 dark:border-zinc-700 text-[var(--primary-color)] focus:ring-0 cursor-pointer"
                         />
                       </label>
 
                       {/* Modo Compacto */}
                       <label className="flex items-center justify-between cursor-pointer py-1">
-                        <span className="text-slate-700 dark:text-zinc-300">Tipografia Compacta</span>
+                        <span className="text-zinc-700 dark:text-zinc-300">Tipografia Compacta</span>
                         <input
                           type="checkbox"
                           checked={!!settings.compactMode}
                           onChange={(e) => onUpdateSettings(config.id, { compactMode: e.target.checked })}
-                          className="rounded border-slate-300 dark:border-zinc-700 text-blue-600 focus:ring-0 cursor-pointer"
+                          className="rounded border-zinc-300 dark:border-zinc-700 text-[var(--primary-color)] focus:ring-0 cursor-pointer"
                         />
                       </label>
 
                       {/* Atalhos Rápidos de Largura */}
-                      <div className="pt-2 border-t border-slate-100 dark:border-zinc-800">
-                        <span className="text-[10px] text-slate-500 font-bold block mb-1">
+                      <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                        <span className="text-[10px] text-zinc-500 font-bold block mb-1">
                           Largura (Desktop)
                         </span>
                         <div className="grid grid-cols-4 gap-1 text-[10px]">
@@ -365,8 +365,8 @@ export const FigmaCardWrapper: React.FC<FigmaCardWrapperProps> = ({
                               onClick={() => onUpdateColSpan(config.id, p.span)}
                               className={`py-1 rounded-md font-bold transition-colors cursor-pointer text-center ${
                                 activeSpan === p.span
-                                  ? 'bg-blue-600 text-white'
-                                  : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:bg-slate-200'
+                                  ? 'bg-[var(--primary-color)] text-white'
+                                  : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200'
                               }`}
                             >
                               {p.label}
@@ -376,8 +376,8 @@ export const FigmaCardWrapper: React.FC<FigmaCardWrapperProps> = ({
                       </div>
 
                       {/* Atalhos Rápidos de Altura */}
-                      <div className="pt-2 border-t border-slate-100 dark:border-zinc-800">
-                        <span className="text-[10px] text-slate-500 font-bold block mb-1">
+                      <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                        <span className="text-[10px] text-zinc-500 font-bold block mb-1">
                           Altura Rápida
                         </span>
                         <div className="grid grid-cols-4 gap-1 text-[10px]">
@@ -393,8 +393,8 @@ export const FigmaCardWrapper: React.FC<FigmaCardWrapperProps> = ({
                               onClick={() => onUpdateHeight(config.id, p.h)}
                               className={`py-1 rounded-md font-bold transition-colors cursor-pointer text-center ${
                                 (!activeHeight && p.h === undefined) || activeHeight === p.h
-                                  ? 'bg-blue-600 text-white'
-                                  : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:bg-slate-200'
+                                  ? 'bg-[var(--primary-color)] text-white'
+                                  : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200'
                               }`}
                             >
                               {p.label}
@@ -411,7 +411,7 @@ export const FigmaCardWrapper: React.FC<FigmaCardWrapperProps> = ({
               <button
                 type="button"
                 onClick={() => canvas.move(config.id, 'up')}
-                className="p-1 hover:text-blue-500 cursor-pointer"
+                className="p-1 hover:text-[var(--primary-color)] cursor-pointer"
                 title="Mover para cima"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
@@ -419,7 +419,7 @@ export const FigmaCardWrapper: React.FC<FigmaCardWrapperProps> = ({
               <button
                 type="button"
                 onClick={() => canvas.move(config.id, 'down')}
-                className="p-1 hover:text-blue-500 cursor-pointer"
+                className="p-1 hover:text-[var(--primary-color)] cursor-pointer"
                 title="Mover para baixo"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -429,7 +429,7 @@ export const FigmaCardWrapper: React.FC<FigmaCardWrapperProps> = ({
               <button
                 type="button"
                 onClick={cycleSize}
-                className="p-1 hover:text-blue-500 cursor-pointer"
+                className="p-1 hover:text-[var(--primary-color)] cursor-pointer"
                 title="Alternar tamanho"
               >
                 {activeSpan === 12 ? (
@@ -453,7 +453,7 @@ export const FigmaCardWrapper: React.FC<FigmaCardWrapperProps> = ({
 
           {/* Tooltip flutuante de Redimensionamento em tempo real */}
           {isResizing && (
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-blue-600 text-white px-3 py-1.5 rounded-xl shadow-2xl font-bold text-xs pointer-events-none z-50 flex items-center gap-2 animate-pulse">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[var(--primary-color)] text-white px-3 py-1.5 rounded-xl shadow-2xl font-bold text-xs pointer-events-none z-50 flex items-center gap-2 animate-pulse">
               <span>Dimensões:</span>
               <span className="font-mono">{getDimensionsLabel(activeSpan, activeHeight)}</span>
             </div>

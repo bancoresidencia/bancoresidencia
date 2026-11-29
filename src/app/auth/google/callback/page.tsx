@@ -152,7 +152,7 @@ export default function GoogleCalendarCallbackPage() {
         </div>
 
         {status === 'loading' && (
-          <div className="w-7 h-7 border-2 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-7 h-7 border-2 border-[var(--accent-border)] border-t-transparent rounded-full animate-spin mx-auto" />
         )}
         {status === 'success' && (
           <div className="w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mx-auto text-emerald-400 font-bold">

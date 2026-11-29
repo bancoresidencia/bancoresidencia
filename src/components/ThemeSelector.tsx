@@ -174,8 +174,8 @@ export const ThemeSelector: React.FC<{ compact?: boolean }> = ({ compact = false
     <div className="space-y-3 select-none">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Palette className="w-4 h-4 text-slate-400 dark:text-zinc-500" />
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+          <Palette className="w-4 h-4 text-zinc-400 dark:text-zinc-500" />
+          <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
             Aparência
           </span>
         </div>
@@ -184,7 +184,7 @@ export const ThemeSelector: React.FC<{ compact?: boolean }> = ({ compact = false
         <div
           role="group"
           aria-label="Selecionar aparência clara ou escura"
-          className="inline-flex items-center p-0.5 rounded-xl border bg-zinc-100 dark:bg-zinc-900 border-slate-200 dark:border-zinc-800"
+          className="inline-flex items-center p-0.5 rounded-xl border bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800"
         >
           <button
             type="button"
@@ -193,8 +193,8 @@ export const ThemeSelector: React.FC<{ compact?: boolean }> = ({ compact = false
             title="Modo Claro"
             aria-label="Modo Claro"
             className={`flex items-center justify-center p-1.5 rounded-lg transition-all cursor-pointer ${mode === 'light'
-                ? 'bg-white text-slate-900 shadow-2xs'
-                : 'text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200'
+                ? 'bg-white text-zinc-900 shadow-2xs'
+                : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
               }`}
           >
             <Sun className="w-4 h-4 text-amber-500" />
@@ -207,7 +207,7 @@ export const ThemeSelector: React.FC<{ compact?: boolean }> = ({ compact = false
             aria-label="Modo Escuro"
             className={`flex items-center justify-center p-1.5 rounded-lg transition-all cursor-pointer ${mode === 'dark'
                 ? 'bg-zinc-800 text-zinc-100 shadow-2xs'
-                : 'text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200'
+                : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
               }`}
           >
             <Moon className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
@@ -227,8 +227,8 @@ export const ThemeSelector: React.FC<{ compact?: boolean }> = ({ compact = false
                 title={item.label}
                 aria-label={`Tema ${item.label}`}
                 className={`py-1.5 px-0.5 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center gap-1 ${isSelected
-                    ? 'border-slate-900 dark:border-white shadow-sm scale-105 bg-slate-100/80 dark:bg-white/10'
-                    : 'border-slate-200 dark:border-zinc-800/80 opacity-70 hover:opacity-100 hover:border-slate-300'
+                    ? 'border-zinc-900 dark:border-white shadow-sm scale-105 bg-zinc-100/80 dark:bg-white/10'
+                    : 'border-zinc-200 dark:border-zinc-800/80 opacity-70 hover:opacity-100 hover:border-zinc-300'
                   }`}
               >
                 <span
@@ -237,7 +237,7 @@ export const ThemeSelector: React.FC<{ compact?: boolean }> = ({ compact = false
                 >
                   {isSelected && <Check className={`w-2.5 h-2.5 stroke-[3] ${item.id === 'neutral' && mode === 'dark' ? 'text-zinc-950' : 'text-white'}`} />}
                 </span>
-                <span className="text-[9px] font-bold text-slate-700 dark:text-zinc-300 truncate w-full text-center">
+                <span className="text-[9px] font-bold text-zinc-700 dark:text-zinc-300 truncate w-full text-center">
                   {item.label}
                 </span>
               </button>
@@ -248,7 +248,7 @@ export const ThemeSelector: React.FC<{ compact?: boolean }> = ({ compact = false
 
       {/* Personalizar Layout do Dashboard (Modo Expandido) */}
       {isCustomizationAvailable && (
-        <div className="pt-2 border-t border-slate-100 dark:border-zinc-800">
+        <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
           <button
             type="button"
             onClick={toggleDashboardCustomizing}

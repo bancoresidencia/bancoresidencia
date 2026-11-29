@@ -18,7 +18,6 @@ import {
   ChevronRight,
   Save,
   Check,
-  Sparkles,
   Building2,
   Eye,
   Layers,
@@ -890,7 +889,7 @@ export const AdminMedevoSanitizer: React.FC = () => {
                         <>
                           {q.hasVisionHit && (
                             <span className="flex items-center gap-1 text-[11px] font-bold text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-950/50 px-2.5 py-0.5 rounded-full border border-purple-200 dark:border-purple-800">
-                              <Sparkles className="w-3 h-3" />
+                              <Layers className="w-3 h-3" />
                               Marca IA Detectada
                             </span>
                           )}
@@ -1037,7 +1036,7 @@ export const AdminMedevoSanitizer: React.FC = () => {
                                 <div>
                                   <div className="flex items-center justify-between mb-2">
                                     <span className="text-xs font-extrabold text-purple-900 dark:text-purple-300 flex items-center gap-1.5">
-                                      <Sparkles className="w-3.5 h-3.5 text-purple-500" />
+                                      <Layers className="w-3.5 h-3.5 text-purple-500" />
                                       2. Estratégia 1: Inpainting IA
                                     </span>
                                     <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
@@ -1083,7 +1082,7 @@ export const AdminMedevoSanitizer: React.FC = () => {
                                       return (
                                         <div className="p-4 text-center space-y-2">
                                           <div className="w-8 h-8 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center mx-auto">
-                                            <Sparkles className="w-4 h-4" />
+                                            <Layers className="w-4 h-4" />
                                           </div>
                                           <span className="text-xs font-bold text-zinc-300 block">Algoritmo de Inpainting Pronto</span>
                                           <span className="text-[11px] text-zinc-400 block max-w-xs leading-tight">
@@ -1114,7 +1113,7 @@ export const AdminMedevoSanitizer: React.FC = () => {
                                     onClick={() => handleApplyInpainting(q, currentUrl, migratedUrl || currentUrl)}
                                     className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition-all cursor-pointer shadow-sm disabled:opacity-50"
                                   >
-                                    <Sparkles className="w-3.5 h-3.5" />
+                                    <Layers className="w-3.5 h-3.5" />
                                     <span>[⚡ Adotar Inpainting (IA)]</span>
                                   </button>
                                 </div>

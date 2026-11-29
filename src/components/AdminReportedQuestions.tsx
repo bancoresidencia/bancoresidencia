@@ -12,7 +12,7 @@ import {
   ChevronUp,
   MessageSquare,
   ShieldCheck,
-  Sparkles,
+  Layers,
   Eye,
   Edit3,
   X,
@@ -331,7 +331,7 @@ export const AdminReportedQuestions: React.FC = () => {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-16 animate-in fade-in duration-200">
       {/* Header do Painel */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-sm">
         <div className="flex items-center gap-3">
           <div 
             className="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-md shrink-0"
@@ -412,15 +412,15 @@ export const AdminReportedQuestions: React.FC = () => {
           onClick={() => setSelectedStatusTab('in_progress')}
           className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
             selectedStatusTab === 'in_progress'
-              ? 'border-blue-500 bg-blue-500/10 shadow-xs'
+              ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)] shadow-xs'
               : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] hover:bg-zinc-50 dark:hover:bg-zinc-900/50'
           }`}
         >
-          <div className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400">
+          <div className="flex items-center gap-1.5 text-[var(--primary-color)]">
             <AlertCircle className="w-3.5 h-3.5" />
             <span className="text-[11px] font-bold">Em Análise</span>
           </div>
-          <span className="text-xl sm:text-2xl font-extrabold text-blue-600 dark:text-blue-400 mt-1 block">
+          <span className="text-xl sm:text-2xl font-extrabold text-[var(--primary-color)] mt-1 block">
             {counts.inProgress}
           </span>
         </button>
@@ -490,7 +490,7 @@ export const AdminReportedQuestions: React.FC = () => {
           <span>Carregando denúncias e apontamentos...</span>
         </div>
       ) : filteredReports.length === 0 ? (
-        <div className="p-12 text-center rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 space-y-2">
+        <div className="p-12 text-center rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 space-y-2">
           <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto opacity-70" />
           <h4 className="text-sm font-bold text-zinc-900 dark:text-white">Nenhum report pendente nesta categoria</h4>
           <p className="text-xs max-w-md mx-auto">
@@ -506,7 +506,7 @@ export const AdminReportedQuestions: React.FC = () => {
             return (
               <div
                 key={report.id}
-                className="p-5 rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-4 transition-all"
+                className="p-5 rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-4 transition-all"
               >
                 {/* Linha Superior: Cabeçalho do Card */}
                 <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-zinc-100 dark:border-zinc-800/80">
@@ -521,7 +521,7 @@ export const AdminReportedQuestions: React.FC = () => {
                         </span>
                       )}
                       {q?.especialidade && (
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]">
                           {q.especialidade}
                         </span>
                       )}
@@ -560,7 +560,7 @@ export const AdminReportedQuestions: React.FC = () => {
                           <span>•</span>
                         )}
                         {report.userProfile.specialtyTarget && (
-                          <span className="font-medium text-blue-600 dark:text-blue-400">
+                          <span className="font-medium text-[var(--primary-color)]">
                             Alvo: {report.userProfile.specialtyTarget}
                           </span>
                         )}
@@ -578,7 +578,7 @@ export const AdminReportedQuestions: React.FC = () => {
                         report.status === 'resolved'
                           ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20'
                           : report.status === 'in_progress'
-                          ? 'bg-blue-500/10 text-blue-600 border-blue-500/20'
+                          ? 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border-[var(--accent-border)]'
                           : report.status === 'dismissed'
                           ? 'bg-zinc-500/10 text-zinc-500 border-zinc-500/20'
                           : 'bg-amber-500/10 text-amber-600 border-amber-500/20'
@@ -616,7 +616,7 @@ export const AdminReportedQuestions: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setExpandedQuestionId(isExpanded ? null : report.id)}
-                    className="flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 font-semibold hover:underline cursor-pointer ml-auto"
+                    className="flex items-center gap-1 text-xs text-[var(--primary-color)] font-semibold hover:underline cursor-pointer ml-auto"
                   >
                     <span>{isExpanded ? 'Ocultar Questão' : 'Ver Enunciado Completo'}</span>
                     {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -712,7 +712,7 @@ export const AdminReportedQuestions: React.FC = () => {
                           }
                         >
                           {isSavingThis ? <RotateCcw className="w-3 h-3 animate-spin" /> : null}
-                          {isStaged && !isSavingThis ? <Sparkles className="w-3 h-3 animate-pulse" /> : null}
+                          {isStaged && !isSavingThis ? <Layers className="w-3 h-3 animate-pulse" /> : null}
                           <span>{isPendingThis ? `✓ ${letra}?` : letra}</span>
                         </button>
                       );
@@ -725,7 +725,7 @@ export const AdminReportedQuestions: React.FC = () => {
                       className="ml-1 px-2.5 py-1 rounded-md text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 flex items-center gap-1 cursor-pointer transition-colors"
                       title="Abrir curadoria profunda com IA para gerar raciocínio clínico e justificativas de alternativas"
                     >
-                      <Sparkles className="w-3 h-3" />
+                      <Layers className="w-3 h-3" />
                       <span>Curadoria IA</span>
                     </button>
                   </div>
@@ -736,7 +736,7 @@ export const AdminReportedQuestions: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleUpdateStatus(report.id, 'in_progress')}
-                        className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 transition-colors cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--accent-subtle)] text-[var(--primary-color)] hover:bg-[var(--primary-hover)]/20 transition-colors cursor-pointer"
                       >
                         Em Análise
                       </button>
@@ -764,11 +764,11 @@ export const AdminReportedQuestions: React.FC = () => {
 
                 {/* PAINEL DE CURADORIA, PRÉVIA DA QUESTÃO E HOMOLOGAÇÃO */}
                 {staging && staging.reportId === report.id && (
-                  <div className="mt-4 p-5 rounded-3xl bg-amber-500/5 dark:bg-[#18181b] border-2 border-amber-500/30 space-y-4 shadow-lg animate-in slide-in-from-top-3 duration-200">
+                  <div className="mt-4 p-5 rounded-2xl bg-amber-500/5 dark:bg-[#18181b] border-2 border-amber-500/30 space-y-4 shadow-lg animate-in slide-in-from-top-3 duration-200">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-amber-500/20">
                       <div className="flex items-center gap-2.5">
                         <div className="w-8 h-8 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
-                          <Sparkles className="w-4 h-4" />
+                          <Layers className="w-4 h-4" />
                         </div>
                         <div>
                           <h4 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">

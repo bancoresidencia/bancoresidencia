@@ -76,7 +76,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 ? 'bg-rose-950/90 text-rose-100 border-rose-800/80 shadow-rose-950/30'
                 : t.type === 'warning'
                 ? 'bg-amber-950/90 text-amber-100 border-amber-800/80 shadow-amber-950/30'
-                : 'bg-slate-900/90 text-slate-100 border-slate-700/80 shadow-black/40'
+                : 'bg-zinc-900/90 text-zinc-100 border-zinc-700/80 shadow-black/40'
             }`}
           >
             <div className="shrink-0 mt-0.5">
@@ -87,12 +87,12 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             </div>
             <div className="flex-1 text-sm min-w-0">
               {t.title && <p className="font-bold text-white text-xs mb-0.5">{t.title}</p>}
-              <p className="leading-snug text-xs sm:text-sm text-slate-200">{t.message}</p>
+              <p className="leading-snug text-xs sm:text-sm text-zinc-200">{t.message}</p>
             </div>
             <button
               type="button"
               onClick={() => removeToast(t.id)}
-              className="shrink-0 p-1 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+              className="shrink-0 p-1 rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
               aria-label="Fechar notificação"
             >
               <X className="w-4 h-4" />

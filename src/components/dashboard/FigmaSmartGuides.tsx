@@ -39,11 +39,11 @@ export const FigmaSmartGuides: React.FC<FigmaSmartGuidesProps> = ({
               }}
             >
               {/* Linha pontilhada horizontal fluorescente */}
-              <div className="w-full h-0 border-t-2 border-dashed border-blue-500 dark:border-blue-400 opacity-90 shadow-sm" />
+              <div className="w-full h-0 border-t-2 border-dashed border-[var(--accent-border)] opacity-90 shadow-sm" />
 
               {/* Tag / Badge de alinhamento inteligente */}
               {guide.label && (
-                <span className="absolute left-1/2 -translate-x-1/2 -top-5 px-2 py-0.5 rounded-md bg-blue-600 text-white font-mono text-[9px] font-bold shadow-md whitespace-nowrap animate-in fade-in duration-100 flex items-center gap-1">
+                <span className="absolute left-1/2 -translate-x-1/2 -top-5 px-2 py-0.5 rounded-md bg-[var(--primary-color)] text-white font-mono text-[9px] font-bold shadow-md whitespace-nowrap animate-in fade-in duration-100 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                   {guide.label}
                   {guide.distance !== undefined && ` (${guide.distance}px)`}
@@ -66,11 +66,11 @@ export const FigmaSmartGuides: React.FC<FigmaSmartGuidesProps> = ({
             }}
           >
             {/* Linha pontilhada vertical fluorescente */}
-            <div className="h-full w-0 border-l-2 border-dashed border-blue-500 dark:border-blue-400 opacity-90 shadow-sm" />
+            <div className="h-full w-0 border-l-2 border-dashed border-[var(--accent-border)] opacity-90 shadow-sm" />
 
             {/* Tag / Badge de alinhamento inteligente */}
             {guide.label && (
-              <span className="absolute top-1/2 -translate-y-1/2 -left-6 -rotate-90 px-2 py-0.5 rounded-md bg-blue-600 text-white font-mono text-[9px] font-bold shadow-md whitespace-nowrap animate-in fade-in duration-100 flex items-center gap-1">
+              <span className="absolute top-1/2 -translate-y-1/2 -left-6 -rotate-90 px-2 py-0.5 rounded-md bg-[var(--primary-color)] text-white font-mono text-[9px] font-bold shadow-md whitespace-nowrap animate-in fade-in duration-100 flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                 {guide.label}
               </span>

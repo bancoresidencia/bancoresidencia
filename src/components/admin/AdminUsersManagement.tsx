@@ -150,7 +150,7 @@ export const AdminUsersManagement: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <Users className="w-7 h-7 text-blue-600" />
+            <Users className="w-7 h-7 text-[var(--primary-color)]" />
             Gerenciamento de Usuários & Assinaturas
           </h1>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
@@ -186,9 +186,9 @@ export const AdminUsersManagement: React.FC = () => {
           <p className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Cancelados / Churn</p>
           <p className="text-2xl font-bold text-zinc-500 mt-1">{metrics.churned}</p>
         </div>
-        <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-blue-500/20 bg-blue-500/5 shadow-xs col-span-2 md:col-span-1">
-          <p className="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider">Conversão</p>
-          <p className="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-1">{metrics.conversionRate}%</p>
+        <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-[var(--accent-border)] bg-[var(--accent-subtle)] shadow-xs col-span-2 md:col-span-1">
+          <p className="text-xs font-semibold text-[var(--primary-color)] uppercase tracking-wider">Conversão</p>
+          <p className="text-2xl font-bold text-[var(--primary-color)] mt-1">{metrics.conversionRate}%</p>
         </div>
       </div>
 
@@ -204,7 +204,7 @@ export const AdminUsersManagement: React.FC = () => {
               setPage(1);
             }}
             placeholder="Buscar por nome, e-mail, faculdade ou cupom..."
-            className="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+            className="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-hidden focus:ring-2 focus:ring-[var(--primary-color)]/30"
           />
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -261,7 +261,7 @@ export const AdminUsersManagement: React.FC = () => {
             {loading ? (
               <tr>
                 <td colSpan={6} className="text-center py-10 text-zinc-500">
-                  <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-blue-500" />
+                  <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-[var(--primary-color)]" />
                   Carregando usuários...
                 </td>
               </tr>
@@ -311,7 +311,7 @@ export const AdminUsersManagement: React.FC = () => {
                     </td>
                     <td className="px-4 py-3.5">
                       {u.referral_code ? (
-                        <span className="font-mono text-xs font-semibold px-2 py-0.5 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-md">
+                        <span className="font-mono text-xs font-semibold px-2 py-0.5 bg-[var(--accent-subtle)] text-[var(--primary-color)] rounded-md">
                           {u.referral_code}
                         </span>
                       ) : (
@@ -395,7 +395,7 @@ export const AdminUsersManagement: React.FC = () => {
                   onClick={() => setModalAction('grant_pro')}
                   className={`p-2 rounded-xl border text-left font-medium transition ${
                     modalAction === 'grant_pro'
-                      ? 'border-blue-500 bg-blue-500/10 text-blue-600 dark:text-blue-400'
+                      ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--primary-color)]'
                       : 'border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/50'
                   }`}
                 >
@@ -406,7 +406,7 @@ export const AdminUsersManagement: React.FC = () => {
                   onClick={() => setModalAction('extend')}
                   className={`p-2 rounded-xl border text-left font-medium transition ${
                     modalAction === 'extend'
-                      ? 'border-blue-500 bg-blue-500/10 text-blue-600 dark:text-blue-400'
+                      ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--primary-color)]'
                       : 'border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/50'
                   }`}
                 >
@@ -417,7 +417,7 @@ export const AdminUsersManagement: React.FC = () => {
                   onClick={() => setModalAction('set_role')}
                   className={`p-2 rounded-xl border text-left font-medium transition ${
                     modalAction === 'set_role'
-                      ? 'border-blue-500 bg-blue-500/10 text-blue-600 dark:text-blue-400'
+                      ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--primary-color)]'
                       : 'border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/50'
                   }`}
                 >
@@ -538,7 +538,7 @@ export const AdminUsersManagement: React.FC = () => {
                 size="sm"
                 onClick={handleApplySubscriptionUpdate}
                 disabled={actionLoading}
-                className="bg-blue-600 hover:bg-blue-700 text-white"
+                className="bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-white"
               >
                 {actionLoading ? 'Processando...' : 'Confirmar Alteração'}
               </Button>

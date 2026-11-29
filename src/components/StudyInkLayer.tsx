@@ -11,6 +11,7 @@ import {
   type PointerEvent as ReactPointerEvent
 } from 'react'
 import { X, StickyNote, Minimize2, Move, Trash2, Copy } from 'lucide-react'
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { useAuth } from '@/context/AuthContext'
 import {
   applyInk,
@@ -59,7 +60,7 @@ export type { Tool, StickyPostIt }
 const NOTE_COLORS = [
   { name: 'Âmbar', bg: 'bg-amber-950/80 border-amber-600/60 text-amber-100', badge: 'bg-amber-500 text-black' },
   { name: 'Esmeralda', bg: 'bg-emerald-950/80 border-emerald-600/60 text-emerald-100', badge: 'bg-emerald-500 text-black' },
-  { name: 'Azul', bg: 'bg-blue-950/80 border-blue-600/60 text-blue-100', badge: 'bg-blue-500 text-white' },
+  { name: 'Azul', bg: 'bg-[var(--accent-subtle)] border-[var(--accent-border)] text-[var(--primary-color)]', badge: 'bg-[var(--primary-color)] text-white' },
   { name: 'Neutro', bg: 'bg-zinc-900/90 border-zinc-700/70 text-zinc-100', badge: 'bg-zinc-700 text-white' }
 ]
 
@@ -234,6 +235,7 @@ function Editor({
   } | null>(null)
 
   const [preview, setPreview] = useState<InkStroke | null>(null)
+  const [confirmClearOpen, setConfirmClearOpen] = useState(false)
   const undo = useRef<InkChange[]>([])
   const redo = useRef<InkChange[]>([])
   const checkpoint = useRef(0)
@@ -1413,14 +1415,24 @@ function Editor({
 
       {/* Renderiza exatamente UMA barra de ferramentas global na página */}
       {mounted && isPortalHost && (
-        <StudyInkToolbar
-          state={store}
-          onRequestClearConfirm={() => {
-            if (window.confirm('Limpar todas as anotações desta questão?')) {
+        <>
+          <StudyInkToolbar
+            state={store}
+            onRequestClearConfirm={() => setConfirmClearOpen(true)}
+          />
+          <ConfirmDialog
+            isOpen={confirmClearOpen}
+            onClose={() => setConfirmClearOpen(false)}
+            onConfirm={() => {
+              setConfirmClearOpen(false)
               getActiveInkHandlers()?.clearAll()
-            }
-          }}
-        />
+            }}
+            title="Limpar anotações"
+            description="Limpar todas as anotações desta questão?"
+            confirmLabel="Limpar"
+            variant="destructive"
+          />
+        </>
       )}
     </>
   )

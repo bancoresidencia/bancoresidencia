@@ -27,7 +27,7 @@ export const DiagnosticPipelineCard: React.FC = () => {
       step: '2',
       title: 'Histerossonografia / Histeroscopia',
       badge: '★ Exame para Cavidade (FIGO 0, 1, 2)',
-      badgeColor: 'bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-500/30',
+      badgeColor: 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border-[var(--accent-border)]',
       findings: [
         'Indicada formalmente quando houver suspeita de componente submucoso.',
         'Histerossonografia (infusão de SF 0,9%): mede a margem livre miometrial até a serosa com precisão milimétrica.',

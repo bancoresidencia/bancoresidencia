@@ -6,7 +6,7 @@ import {
   Check,
   Sliders,
   RotateCcw,
-  Sparkles,
+  SlidersHorizontal,
   Zap,
   Scale,
   Feather,
@@ -146,7 +146,7 @@ export const AnkiSettingsSection: React.FC<AnkiSettingsSectionProps> = ({
   return (
     <div className="space-y-4">
       {/* Cabeçalho da Aba de Configurações */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 p-4 rounded-2xl shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-4 rounded-2xl shadow-xs">
         <div className="flex items-center gap-3">
           <div
             className="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 shadow-2xs"
@@ -184,7 +184,7 @@ export const AnkiSettingsSection: React.FC<AnkiSettingsSectionProps> = ({
       </div>
 
       {/* SEÇÃO 1: CONFIGURAÇÕES BÁSICAS (3 OPÇÕES + PERSONALIZADO ANKI) */}
-      <div className="bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 p-4 sm:p-5 rounded-2xl shadow-xs space-y-3.5">
+      <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-4 sm:p-5 rounded-2xl shadow-xs space-y-3.5">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-heading font-black text-xs sm:text-sm uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
@@ -334,7 +334,7 @@ export const AnkiSettingsSection: React.FC<AnkiSettingsSectionProps> = ({
 
             <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[10px] font-mono text-zinc-500">
               <span>{activeMode === 'custom_anki' ? 'Editando abaixo' : 'Clique para personalizar'}</span>
-              <Sparkles className="w-3 h-3 text-purple-500" />
+              <SlidersHorizontal className="w-3 h-3 text-purple-500" />
             </div>
           </div>
         </div>
@@ -344,7 +344,7 @@ export const AnkiSettingsSection: React.FC<AnkiSettingsSectionProps> = ({
       {activeMode === 'custom_anki' && (
         <form
           onSubmit={handleSaveCustomAnki}
-          className="bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 p-4 sm:p-5 rounded-2xl shadow-xs space-y-5 animate-in fade-in duration-150"
+          className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-4 sm:p-5 rounded-2xl shadow-xs space-y-5 animate-in fade-in duration-150"
         >
           <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
             <div className="flex items-center gap-2">
@@ -636,7 +636,7 @@ export const AnkiSettingsSection: React.FC<AnkiSettingsSectionProps> = ({
       )}
 
       {/* SEÇÃO 3: SIMULAÇÃO AO VIVO DOS INTERVALOS (TRANSPARÊNCIA TOTAL) */}
-      <div className="bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 p-4 rounded-2xl shadow-xs space-y-3">
+      <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-4 rounded-2xl shadow-xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-zinc-500" />
@@ -655,7 +655,7 @@ export const AnkiSettingsSection: React.FC<AnkiSettingsSectionProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
           {/* Simulação Card Novo */}
           <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/70 space-y-2">
-            <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 block">
+            <span className="text-[11px] font-bold text-[var(--primary-color)] block">
               Cartão Novo (1º contato)
             </span>
             <div className="grid grid-cols-4 gap-1.5 text-center">

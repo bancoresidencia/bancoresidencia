@@ -10,7 +10,6 @@ import {
   Trash2,
   FileSpreadsheet,
   RotateCw,
-  Sparkles,
   CheckCircle2,
   X,
   GripVertical,
@@ -238,7 +237,7 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
     }
     if (type === 'novo') {
       return (
-        <span className="font-mono font-bold text-blue-600 dark:text-blue-400">
+        <span className="font-mono font-bold text-[var(--primary-color)]">
           {val}
         </span>
       );
@@ -274,7 +273,7 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
   return (
     <div className="space-y-4">
       {/* Barra de Controle de Baralhos do Estudante */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 p-3 sm:p-4 rounded-2xl shadow-xs">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-3 sm:p-4 rounded-2xl shadow-xs">
         <div className="flex items-center gap-3">
           <div
             className="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 shadow-2xs"
@@ -320,7 +319,7 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
             onClick={() => setIsCreateDeckOpen(true)}
             className="px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
           >
-            <FolderPlus className="w-3.5 h-3.5 text-blue-500" />
+            <FolderPlus className="w-3.5 h-3.5 text-[var(--primary-color)]" />
             <span>Novo Baralho</span>
           </button>
 
@@ -363,7 +362,7 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
       />
 
       {/* Tabela de Baralhos Estilo Anki */}
-      <div className="bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 rounded-2xl shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl shadow-xs overflow-hidden">
         {/* Zona para mover sub-baralho de volta para a raiz principal durante o arraste */}
         {draggingPath && (
           <div
@@ -382,7 +381,7 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
               if (source) handleMoveDeck(source, null);
             }}
             className={`px-4 py-2.5 text-center text-xs font-bold border-b transition-colors ${dragOverTarget === '__ROOT__'
-                ? 'bg-blue-500/15 border-blue-500/40 text-blue-700 dark:text-blue-300'
+                ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)] text-[var(--primary-color)]'
                 : 'bg-zinc-50 dark:bg-zinc-900/70 border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400'
               }`}
           >
@@ -393,7 +392,7 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
         {/* Cabeçalho Anki */}
         <div className="grid grid-cols-12 items-center px-3.5 sm:px-4 py-2.5 bg-zinc-50/90 dark:bg-zinc-900/80 border-b border-zinc-200 dark:border-zinc-800 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 select-none">
           <div className="col-span-6 sm:col-span-8 truncate">Baralho Autoral</div>
-          <div className="col-span-2 sm:col-span-1 text-right text-blue-600 dark:text-blue-400">Novo</div>
+          <div className="col-span-2 sm:col-span-1 text-right text-[var(--primary-color)]">Novo</div>
           <div className="col-span-2 sm:col-span-1 text-right text-rose-600 dark:text-rose-400">
             <span className="sm:hidden">Apr.</span>
             <span className="hidden sm:inline">Aprender</span>
@@ -449,7 +448,7 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
                   }
                 }}
                 className={`grid grid-cols-12 items-center px-4 py-2 transition-colors select-none group ${isDropTarget
-                    ? 'bg-blue-50/90 dark:bg-blue-950/40 ring-2 ring-inset ring-blue-500/60'
+                    ? 'bg-[var(--accent-subtle)] ring-2 ring-inset ring-[var(--primary-color)]/30'
                     : 'hover:bg-zinc-50/80 dark:hover:bg-zinc-900/50'
                   } ${isDraggingThis ? 'opacity-50' : ''}`}
               >
@@ -559,7 +558,7 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
                               `Estudo Personalizado: ${node.fullPath}`
                             )
                           }
-                          className="inline-flex items-center gap-1 px-2 py-1.5 sm:p-1 min-h-[34px] sm:min-h-0 rounded-lg text-[11px] font-bold text-zinc-400 hover:text-white hover:bg-blue-600 transition-colors cursor-pointer touch-manipulation"
+                          className="inline-flex items-center gap-1 px-2 py-1.5 sm:p-1 min-h-[34px] sm:min-h-0 rounded-lg text-[11px] font-bold text-zinc-400 hover:text-white hover:bg-[var(--primary-hover)] transition-colors cursor-pointer touch-manipulation"
                           title="Estudo Personalizado (Sem alterar FSRS)"
                         >
                           <RotateCw className="w-3.5 h-3.5" />
@@ -570,7 +569,7 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenAddCardForDeck(deck.id)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:p-1 min-h-[34px] sm:min-h-0 rounded-lg text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-800/80 sm:bg-transparent text-zinc-600 dark:text-zinc-300 sm:text-zinc-400 hover:text-blue-500 transition-colors cursor-pointer touch-manipulation"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:p-1 min-h-[34px] sm:min-h-0 rounded-lg text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-800/80 sm:bg-transparent text-zinc-600 dark:text-zinc-300 sm:text-zinc-400 hover:text-[var(--primary-color)] transition-colors cursor-pointer touch-manipulation"
                       title="Adicionar cartão neste baralho"
                     >
                       <Plus className="w-3.5 h-3.5" />
@@ -585,7 +584,7 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
                         setCreateSubDeckParentPath(node.fullPath);
                         setIsCreateDeckOpen(true);
                       }}
-                      className="inline-flex items-center justify-center p-2 sm:p-1 min-w-[34px] min-h-[34px] sm:min-w-0 sm:min-h-0 rounded-lg text-zinc-400 hover:text-blue-500 transition-colors cursor-pointer touch-manipulation"
+                      className="inline-flex items-center justify-center p-2 sm:p-1 min-w-[34px] min-h-[34px] sm:min-w-0 sm:min-h-0 rounded-lg text-zinc-400 hover:text-[var(--primary-color)] transition-colors cursor-pointer touch-manipulation"
                       title={`Criar sub-baralho dentro de ${node.label}`}
                     >
                       <FolderPlus className="w-3.5 h-3.5" />
@@ -639,12 +638,12 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
           onClick={() => setSaveFilterModal(null)}
         >
           <div
-            className="w-full max-w-md rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-2xl space-y-4"
+            className="w-full max-w-md rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-zinc-800">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-blue-500" />
+                <Layers className="w-4 h-4 text-[var(--primary-color)]" />
                 <h3 className="font-heading font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100">
                   Salvar Filtro como Baralho
                 </h3>
@@ -686,7 +685,7 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
                       prev ? { ...prev, isDynamic: e.target.checked } : null
                     )
                   }
-                  className="mt-0.5 rounded text-blue-600"
+                  className="mt-0.5 rounded text-[var(--primary-color)]"
                 />
                 <div className="min-w-0">
                   <span className="font-bold text-zinc-900 dark:text-zinc-100 block">

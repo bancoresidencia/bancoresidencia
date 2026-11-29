@@ -68,7 +68,7 @@ export const CalendarDayCell: React.FC<CalendarDayCellProps> = ({
           : 'bg-zinc-100/40 dark:bg-zinc-950/70 text-zinc-400/60'
       } ${
         isDragOver
-          ? 'bg-blue-50/80 dark:bg-blue-950/30 border-blue-400 dark:border-blue-500 ring-2 ring-blue-500/30'
+          ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)] ring-2 ring-[var(--accent-border)]'
           : ''
       }`}
     >
@@ -98,7 +98,7 @@ export const CalendarDayCell: React.FC<CalendarDayCellProps> = ({
             <button
               type="button"
               onClick={() => onQuickAddAtDate(dateStr)}
-              className="p-1 rounded-md text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 opacity-70 sm:opacity-0 group-hover/cell:opacity-100 transition-all cursor-pointer"
+              className="p-1 rounded-md text-zinc-400 hover:text-[var(--primary-color)] hover:bg-[var(--accent-subtle)] opacity-70 sm:opacity-0 group-hover/cell:opacity-100 transition-all cursor-pointer"
               title="Adicionar estudo nesta data"
               aria-label="Adicionar estudo nesta data"
             >

@@ -149,7 +149,7 @@ export const FlashcardImageField: React.FC<FlashcardImageFieldProps> = ({
             compact ? 'px-3 py-2' : 'px-3 py-3'
           } flex items-center justify-center gap-2 text-[11px] cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-zinc-400 ${
             isDragOver
-              ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400'
+              ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--primary-color)]'
               : 'border-zinc-300 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-900/40 text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 hover:border-zinc-400'
           }`}
         >

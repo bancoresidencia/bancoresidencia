@@ -294,7 +294,7 @@ export const AdminAmbassadorsManagement: React.FC = () => {
           onClick={() => setActiveTab('ranking')}
           className={`px-4 py-2 rounded-xl transition ${
             activeTab === 'ranking'
-              ? 'bg-blue-600 text-white shadow-xs'
+              ? 'bg-[var(--primary-color)] text-white shadow-xs'
               : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
           }`}
         >
@@ -512,7 +512,7 @@ export const AdminAmbassadorsManagement: React.FC = () => {
                       <div className="text-xs text-zinc-500">{amb.email}</div>
                     </td>
                     <td className="px-4 py-3.5">
-                      <span className="font-mono text-xs font-semibold px-2 py-0.5 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-md">
+                      <span className="font-mono text-xs font-semibold px-2 py-0.5 bg-[var(--accent-subtle)] text-[var(--primary-color)] rounded-md">
                         {amb.referralCode}
                       </span>
                     </td>

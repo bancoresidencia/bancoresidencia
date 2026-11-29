@@ -1,0 +1,102 @@
+/* ============================================================================
+   HIPPOCAMPUS DESIGN SYSTEM v2.0 — FONTE ÚNICA DE VERDADE (SSOT)
+   Edite os tokens abaixo para atualizar automaticamente todo o site.
+   ============================================================================ */
+
+:root {
+  /* Superfícies — Modo Claro (matiz sutil atualizado pelo ThemeContext por acento) */
+  --bg-page: var(--background, #f1f5f9);
+  --bg-card: var(--card, #ffffff);
+  --bg-subtle: var(--muted, #f8fafc);
+  --bg-input: var(--input-bg, #ffffff);
+
+  /* Texto */
+  --fg-primary: var(--foreground, #09090b);
+  --fg-muted: var(--muted-foreground, #52525b);
+
+  /* Bordas */
+  --border-default: var(--card-border, #e4e4e7);
+
+  /* Semântica Clínica (uso exclusivo para acerto, alerta e erro) */
+  --success: #059669;
+  --success-subtle: rgba(5, 150, 105, 0.10);
+  --warning: #d97706;
+  --warning-subtle: rgba(217, 119, 6, 0.10);
+  --destructive: #dc2626;
+  --destructive-subtle: rgba(220, 38, 38, 0.10);
+
+  /* Geometria Canônica (4 raios oficiais — rounded-3xl banido) */
+  --radius-control: 0.5rem;  /* 8px  — rounded-lg */
+  --radius-input: 0.75rem;   /* 12px — rounded-xl */
+  --radius-card: 1rem;       /* 16px — rounded-2xl */
+  --radius-pill: 9999px;     /* rounded-full */
+
+  /* Escala Tipográfica Travada (Inter) */
+  --ds-h1-size: 1.5rem;      /* 24px */
+  --ds-h2-size: 1.125rem;    /* 18px */
+  --ds-h3-size: 0.9375rem;   /* 15px */
+  --ds-h4-size: 0.875rem;    /* 14px */
+  --ds-body-reading: 0.9375rem; /* 15px */
+  --ds-body-ui: 0.875rem;    /* 14px */
+  --ds-overline-size: 0.6875rem; /* 11px */
+
+  /* Motion curto e determinístico (GPU-only) */
+  --ds-duration-fast: 150ms;
+  --ds-duration-base: 200ms;
+}
+
+.dark {
+  /* True Neutral Dark — zero tom azulado (slate banido) */
+  --bg-page: var(--background, #09090b);
+  --bg-card: var(--card, #121215);
+  --bg-subtle: var(--muted, #18181b);
+  --bg-input: var(--input-bg, #18181b);
+
+  --fg-primary: var(--foreground, #f4f4f5);
+  --fg-muted: var(--muted-foreground, #a1a1aa);
+  --border-default: var(--card-border, #27272a);
+
+  --success: #10b981;
+  --warning: #f59e0b;
+  --destructive: #ef4444;
+}
+
+/* Utilitários tipográficos canônicos ligados aos tokens acima */
+.ds-h1 {
+  font-size: var(--ds-h1-size);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.028em;
+  color: var(--fg-primary);
+}
+
+.ds-h2 {
+  font-size: var(--ds-h2-size);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.022em;
+  color: var(--fg-primary);
+}
+
+.ds-h3 {
+  font-size: var(--ds-h3-size);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.016em;
+  color: var(--fg-primary);
+}
+
+.ds-overline {
+  font-size: var(--ds-overline-size);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.ds-kpi {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}

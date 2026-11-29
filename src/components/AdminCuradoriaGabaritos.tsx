@@ -25,7 +25,7 @@ import {
   Flame,
   Award,
   Filter,
-  Sparkles,
+  Layers,
   Database
 } from 'lucide-react';
 
@@ -292,14 +292,14 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
   if (!isCuratorAuthorized) {
     return (
       <div className="min-h-[500px] flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center shadow-xl space-y-4">
+        <div className="max-w-md w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-8 text-center shadow-xl space-y-4">
           <div className="w-16 h-16 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto mb-2">
             <ShieldCheck className="w-8 h-8" />
           </div>
-          <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
+          <h2 className="text-xl font-extrabold text-zinc-900 dark:text-white">
             Painel de Curadoria de Gabaritos
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
             Você está navegando com usuário padrão ({user?.email || 'Demo'}). Para homologar gabaritos diretamente no banco Supabase, habilite o acesso de curador:
           </p>
           <button
@@ -318,8 +318,8 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
   return (
     <div className="space-y-6 animate-fadeIn pb-16">
       {/* 1. Header do Painel com Status de Conexão Supabase */}
-      <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-6 sm:p-7 shadow-sm">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800/80">
+      <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-7 shadow-sm">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-100 dark:border-zinc-800/80">
           <div className="flex items-center gap-3.5">
             <div
               className="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-md shrink-0"
@@ -332,7 +332,7 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white tracking-tight">
+                <h1 className="font-heading font-extrabold text-xl sm:text-2xl text-zinc-900 dark:text-white tracking-tight">
                   Curadoria Inteligente de Gabaritos
                 </h1>
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 flex items-center gap-1">
@@ -340,19 +340,19 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
                   Supabase Conectado
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Operador: <strong className="text-slate-700 dark:text-slate-300">{user?.name || 'Curador Oficial'}</strong> • Priorização por Proximidade de Completude (100% Blindadas)
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                Operador: <strong className="text-zinc-700 dark:text-zinc-300">{user?.name || 'Curador Oficial'}</strong> • Priorização por Proximidade de Completude (100% Blindadas)
               </p>
             </div>
           </div>
 
           {/* Contador de Gabaritos Salvos nesta Sessão */}
-          <div className="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 px-4 py-2.5 rounded-2xl shrink-0">
+          <div className="flex items-center gap-3 bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800 px-4 py-2.5 rounded-2xl shrink-0">
             <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
               <Check className="w-4 h-4 font-bold" />
             </div>
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block">
                 Gravadas no Banco Nesta Sessão
               </span>
               <span className="font-heading font-black text-lg text-emerald-600 dark:text-emerald-400 leading-tight block">
@@ -365,13 +365,13 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
         {/* ================= SELEÇÃO DE PRIORIDADE DE PROVAS ================= */}
         <div className="pt-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-amber-500" />
+            <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
+              <Layers className="w-4 h-4 text-amber-500" />
               Fila de Prioridade Estratégica:
             </span>
 
             {/* Toggle de Auto-Avanço */}
-            <label className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-400 cursor-pointer select-none">
+            <label className="flex items-center gap-2 text-xs font-bold text-zinc-600 dark:text-zinc-400 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={autoAdvance}
@@ -394,7 +394,7 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
               className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                 priorityTier === 'ouro'
                   ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-400 dark:border-amber-600 ring-2 ring-amber-400/30'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-amber-300'
+                  : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-amber-300'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -406,10 +406,10 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
                   {tierCounts.ouro}
                 </span>
               </div>
-              <div className="text-xs font-extrabold text-slate-900 dark:text-white mt-1">
+              <div className="text-xs font-extrabold text-zinc-900 dark:text-white mt-1">
                 1 a 5 Faltando
               </div>
-              <div className="text-[10px] text-slate-500 dark:text-slate-400">
+              <div className="text-[10px] text-zinc-500 dark:text-zinc-400">
                 Fechamento rápido
               </div>
             </button>
@@ -421,7 +421,7 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
               className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                 priorityTier === 'prata'
                   ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-400 dark:border-indigo-600 ring-2 ring-indigo-400/30'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-300'
+                  : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-indigo-300'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -432,10 +432,10 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
                   {tierCounts.prata}
                 </span>
               </div>
-              <div className="text-xs font-extrabold text-slate-900 dark:text-white mt-1">
+              <div className="text-xs font-extrabold text-zinc-900 dark:text-white mt-1">
                 6 a 10 Faltando
               </div>
-              <div className="text-[10px] text-slate-500 dark:text-slate-400">
+              <div className="text-[10px] text-zinc-500 dark:text-zinc-400">
                 Alta conversão
               </div>
             </button>
@@ -447,7 +447,7 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
               className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                 priorityTier === 'bronze'
                   ? 'bg-sky-50 dark:bg-sky-950/40 border-sky-400 dark:border-sky-600 ring-2 ring-sky-400/30'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-sky-300'
+                  : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-sky-300'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -458,10 +458,10 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
                   {tierCounts.bronze}
                 </span>
               </div>
-              <div className="text-xs font-extrabold text-slate-900 dark:text-white mt-1">
+              <div className="text-xs font-extrabold text-zinc-900 dark:text-white mt-1">
                 11 a 20 Faltando
               </div>
-              <div className="text-[10px] text-slate-500 dark:text-slate-400">
+              <div className="text-[10px] text-zinc-500 dark:text-zinc-400">
                 Lotes médios
               </div>
             </button>
@@ -473,7 +473,7 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
               className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                 priorityTier === 'critica'
                   ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-400 dark:border-rose-600 ring-2 ring-rose-400/30'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-rose-300'
+                  : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-rose-300'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -484,10 +484,10 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
                   {tierCounts.critica}
                 </span>
               </div>
-              <div className="text-xs font-extrabold text-slate-900 dark:text-white mt-1">
+              <div className="text-xs font-extrabold text-zinc-900 dark:text-white mt-1">
                 Mais de 20
               </div>
-              <div className="text-[10px] text-slate-500 dark:text-slate-400">
+              <div className="text-[10px] text-zinc-500 dark:text-zinc-400">
                 Gargalos volumosos
               </div>
             </button>
@@ -499,7 +499,7 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
               className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                 priorityTier === 'blindada'
                   ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-400 dark:border-emerald-600 ring-2 ring-emerald-400/30'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-emerald-300'
+                  : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-emerald-300'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -511,10 +511,10 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
                   {tierCounts.blindada}
                 </span>
               </div>
-              <div className="text-xs font-extrabold text-slate-900 dark:text-white mt-1">
+              <div className="text-xs font-extrabold text-zinc-900 dark:text-white mt-1">
                 100% Completas
               </div>
-              <div className="text-[10px] text-slate-500 dark:text-slate-400">
+              <div className="text-[10px] text-zinc-500 dark:text-zinc-400">
                 Revisão e auditoria
               </div>
             </button>
@@ -525,22 +525,22 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
               onClick={() => setPriorityTier('todas')}
               className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                 priorityTier === 'todas'
-                  ? 'bg-slate-100 dark:bg-slate-800 border-slate-400 ring-2 ring-slate-400/30'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300'
+                  ? 'bg-zinc-100 dark:bg-zinc-800 border-zinc-400 ring-2 ring-zinc-400/30'
+                  : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300'
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300">
+                <span className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300">
                   Catálogo Todo
                 </span>
-                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200">
+                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-zinc-200 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200">
                   {tierCounts.todas}
                 </span>
               </div>
-              <div className="text-xs font-extrabold text-slate-900 dark:text-white mt-1">
+              <div className="text-xs font-extrabold text-zinc-900 dark:text-white mt-1">
                 Todas as Provas
               </div>
-              <div className="text-[10px] text-slate-500 dark:text-slate-400">
+              <div className="text-[10px] text-zinc-500 dark:text-zinc-400">
                 Visão universal
               </div>
             </button>
@@ -554,16 +554,16 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
                 placeholder="Buscar instituição ou banca da prova (ex: USP, ENARE, UNICAMP, SUS-SP)..."
                 value={examSearch}
                 onChange={(e) => setExamSearch(e.target.value)}
-                className="w-full text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl pl-3 pr-8 py-2.5 text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-hidden"
+                className="w-full text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl pl-3 pr-8 py-2.5 text-zinc-800 dark:text-zinc-200 placeholder-slate-400 focus:outline-hidden"
               />
-              <Search className="w-3.5 h-3.5 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search className="w-3.5 h-3.5 absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400" />
             </div>
 
             <div>
               <select
                 value={examYearFilter}
                 onChange={(e) => setExamYearFilter(e.target.value)}
-                className="w-full text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-slate-800 dark:text-slate-200 focus:outline-hidden"
+                className="w-full text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 py-2.5 text-zinc-800 dark:text-zinc-200 focus:outline-hidden"
               >
                 <option value="todos">Todos os Anos</option>
                 {[2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015].map((y) => (
@@ -575,17 +575,17 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
 
           {/* Carrossel / Grade de Provas Disponíveis na Faixa */}
           <div className="pt-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block mb-2">
               Selecione a Prova para Homologar Gabaritos:
             </span>
 
             {isLoadingExams ? (
-              <div className="p-6 text-center text-xs text-slate-500">
+              <div className="p-6 text-center text-xs text-zinc-500">
                 <RotateCcw className="w-5 h-5 animate-spin mx-auto mb-2 text-indigo-500" />
                 Carregando catálogo de provas prioritárias...
               </div>
             ) : priorityExams.length === 0 ? (
-              <div className="p-6 text-center text-xs text-slate-400 border border-dashed border-slate-300 dark:border-slate-800 rounded-2xl">
+              <div className="p-6 text-center text-xs text-zinc-400 border border-dashed border-zinc-300 dark:border-zinc-800 rounded-2xl">
                 Nenhuma prova encontrada com os filtros selecionados.
               </div>
             ) : (
@@ -601,16 +601,16 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
                       className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
                         isSelected
                           ? 'bg-indigo-50/90 dark:bg-indigo-950/40 border-indigo-400 dark:border-indigo-600 ring-2 ring-indigo-400/20 shadow-sm'
-                          : 'bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'
+                          : 'bg-white dark:bg-zinc-900/60 border-zinc-200 dark:border-zinc-800 hover:border-indigo-300 dark:hover:border-indigo-700'
                       }`}
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-extrabold text-xs text-slate-900 dark:text-white truncate">
+                          <span className="font-extrabold text-xs text-zinc-900 dark:text-white truncate">
                             {exam.instituicao}
                           </span>
                         </div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-2">
+                        <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 flex items-center gap-2">
                           <span className="font-bold text-indigo-600 dark:text-indigo-400">{exam.ano}</span>
                           <span>•</span>
                           <span className="truncate">{exam.banca}</span>
@@ -628,12 +628,12 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
                           <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${
                             exam.faltam <= 5
                               ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-300 animate-pulse'
-                              : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                              : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700'
                           }`}>
                             Faltam {exam.faltam}
                           </span>
                         )}
-                        <div className="text-[10px] font-mono text-slate-400 mt-0.5">
+                        <div className="text-[10px] font-mono text-zinc-400 mt-0.5">
                           {exam.percentual}%
                         </div>
                       </div>
@@ -648,26 +648,26 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
 
       {/* 2. Cabeçalho e Régua Numérica da Prova Selecionada */}
       {selectedExam && (
-        <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-6 shadow-sm space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800/80">
+        <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-6 shadow-sm space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-100 dark:border-zinc-800/80">
             <div>
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-0.5 rounded-lg text-xs font-black bg-indigo-600 text-white">
                   {selectedExam.ano}
                 </span>
-                <h2 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">
+                <h2 className="font-heading font-extrabold text-lg text-zinc-900 dark:text-white">
                   {selectedExam.instituicao}
                 </h2>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Banca: <strong className="text-slate-700 dark:text-slate-300">{selectedExam.banca}</strong> • Caderno: {selectedExam.tipo_prova} • Total na Prova: <strong className="text-slate-700 dark:text-slate-300">{currentExamStats.total} questões</strong>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                Banca: <strong className="text-zinc-700 dark:text-zinc-300">{selectedExam.banca}</strong> • Caderno: {selectedExam.tipo_prova} • Total na Prova: <strong className="text-zinc-700 dark:text-zinc-300">{currentExamStats.total} questões</strong>
               </p>
             </div>
 
             {/* Barra de Progresso da Prova */}
             <div className="flex items-center gap-4">
               <div className="text-right">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Status da Prova</span>
+                <span className="text-[10px] uppercase font-bold text-zinc-400 block">Status da Prova</span>
                 <span className="font-heading font-black text-sm text-emerald-600 dark:text-emerald-400">
                   {currentExamStats.percentual}% ({currentExamStats.withAnswer + currentExamStats.anuladas}/{currentExamStats.total})
                 </span>
@@ -680,7 +680,7 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 border ${
                   onlyMissingInExam
                     ? 'bg-amber-500 text-white border-amber-600 shadow-sm'
-                    : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                    : 'bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700'
                 }`}
               >
                 <Filter className="w-3.5 h-3.5" />
@@ -691,7 +691,7 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
 
           {/* ================= RÉGUA NUMÉRICA DA PROVA (1 a 100) ================= */}
           <div>
-            <div className="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
+            <div className="flex items-center justify-between text-xs font-bold text-zinc-500 mb-2">
               <span className="uppercase tracking-wider text-[10px]">
                 Navegador da Prova (Clique para Pular Diretamente para a Questão):
               </span>
@@ -709,7 +709,7 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
             </div>
 
             {/* Grid dos Números das Questões */}
-            <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-1 bg-slate-50 dark:bg-slate-900/40 rounded-2xl border border-slate-100 dark:border-slate-850">
+            <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-1 bg-zinc-50 dark:bg-zinc-900/40 rounded-2xl border border-zinc-100 dark:border-zinc-850">
               {questions.map((q, idx) => {
                 const isSelected = idx === currentIndex;
                 const hasAnswer = q.correctAnswer && ['A', 'B', 'C', 'D', 'E'].includes(q.correctAnswer);
@@ -745,7 +745,7 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
 
       {/* 3. Área Principal: Visualização da Questão & Painel de Atribuição de Gabarito */}
       {isLoadingQuestions ? (
-        <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-12 text-center shadow-sm">
+        <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-12 text-center shadow-sm">
           <div className="inline-block animate-spin text-indigo-600 dark:text-indigo-400 mb-3">
             <RotateCcw className="w-8 h-8" />
           </div>
@@ -754,14 +754,14 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
           </p>
         </div>
       ) : !currentQuestion ? (
-        <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-12 text-center shadow-sm space-y-3">
+        <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-12 text-center shadow-sm space-y-3">
           <div className="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-8 h-8" />
           </div>
-          <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">
+          <h3 className="font-heading font-extrabold text-lg text-zinc-900 dark:text-white">
             Nenhuma questão encontrada nesta prova!
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto">
             Se você ativou o filtro de apenas faltantes, todas as questões desta prova já estão 100% blindadas com gabarito homologado.
           </p>
           {onlyMissingInExam && (
@@ -778,11 +778,11 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Coluna Esquerda (2 colunas): Enunciado e Classificações da Questão */}
           <div className="lg:col-span-2 space-y-5">
-            <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-6 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-6 shadow-sm space-y-4">
               {/* Barra Superior: Código, Status Atual e Navegação Sequencial */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800/80">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-100 dark:border-zinc-800/80">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-850 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
+                  <span className="font-mono text-xs font-bold text-zinc-800 dark:text-zinc-200 bg-zinc-100 dark:bg-zinc-850 px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700">
                     {currentQuestion.code || `ID: ${currentQuestion.id.slice(0, 8)}`}
                   </span>
 
@@ -806,16 +806,16 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
                 </div>
 
                 {/* Paginação Sequencial */}
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
+                <div className="flex items-center gap-2 text-xs font-bold text-zinc-500">
                   <span>
                     Questão <strong>{currentIndex + 1}</strong> de <strong>{questions.length}</strong>
                   </span>
-                  <span className="text-slate-300 dark:text-slate-700">|</span>
+                  <span className="text-zinc-300 dark:text-zinc-700">|</span>
                   <button
                     type="button"
                     onClick={handlePrev}
                     disabled={currentIndex === 0}
-                    className="p-1 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 cursor-pointer"
+                    className="p-1 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 cursor-pointer"
                     title="Questão Anterior (Seta Esquerda)"
                   >
                     <ChevronLeft className="w-4 h-4" />
@@ -824,7 +824,7 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
                     type="button"
                     onClick={handleNext}
                     disabled={currentIndex === questions.length - 1}
-                    className="p-1 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 cursor-pointer"
+                    className="p-1 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 cursor-pointer"
                     title="Próxima Questão (Seta Direita / Enter)"
                   >
                     <ChevronRight className="w-4 h-4" />
@@ -833,45 +833,45 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
               </div>
 
               {/* Grid de Classificações Taxonômicas da Questão */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-900/60 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-zinc-50 dark:bg-zinc-900/60 p-4 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 text-xs">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Instituição</span>
-                  <span className="font-bold text-slate-800 dark:text-slate-200 truncate block" title={currentQuestion.institution}>
+                  <span className="text-[10px] uppercase font-bold text-zinc-400 block">Instituição</span>
+                  <span className="font-bold text-zinc-800 dark:text-zinc-200 truncate block" title={currentQuestion.institution}>
                     {currentQuestion.institution || 'Não especificada'}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Banca / Prova</span>
-                  <span className="font-bold text-slate-800 dark:text-slate-200 truncate block">
+                  <span className="text-[10px] uppercase font-bold text-zinc-400 block">Banca / Prova</span>
+                  <span className="font-bold text-zinc-800 dark:text-zinc-200 truncate block">
                     {currentQuestion.banca || 'Banca Própria'} • {currentQuestion.year}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Grande Área</span>
+                  <span className="text-[10px] uppercase font-bold text-zinc-400 block">Grande Área</span>
                   <span className="font-bold text-indigo-600 dark:text-indigo-400 truncate block">
                     {currentQuestion.especialidade || currentQuestion.specialty || 'Geral'}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Dificuldade</span>
-                  <span className="font-bold text-slate-800 dark:text-slate-200 truncate block">
+                  <span className="text-[10px] uppercase font-bold text-zinc-400 block">Dificuldade</span>
+                  <span className="font-bold text-zinc-800 dark:text-zinc-200 truncate block">
                     {currentQuestion.difficulty || 'Médio'}
                   </span>
                 </div>
 
                 <div className="sm:col-span-2">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Tema Médico</span>
-                  <span className="font-semibold text-slate-800 dark:text-slate-200 truncate block">
+                  <span className="text-[10px] uppercase font-bold text-zinc-400 block">Tema Médico</span>
+                  <span className="font-semibold text-zinc-800 dark:text-zinc-200 truncate block">
                     {currentQuestion.tema || 'Tema Geral'}
                   </span>
                 </div>
 
                 <div className="sm:col-span-2">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Foco & Subfoco</span>
-                  <span className="font-semibold text-slate-800 dark:text-slate-200 truncate block" title={`${currentQuestion.foco} - ${currentQuestion.subfoco}`}>
+                  <span className="text-[10px] uppercase font-bold text-zinc-400 block">Foco & Subfoco</span>
+                  <span className="font-semibold text-zinc-800 dark:text-zinc-200 truncate block" title={`${currentQuestion.foco} - ${currentQuestion.subfoco}`}>
                     {currentQuestion.foco || 'Geral'} {currentQuestion.subfoco ? `• ${currentQuestion.subfoco}` : ''}
                   </span>
                 </div>
@@ -879,10 +879,10 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
 
               {/* Enunciado da Questão */}
               <div className="space-y-3 pt-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-500">
                   Enunciado:
                 </h4>
-                <div className="text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-200 font-serif whitespace-pre-line bg-slate-50/50 dark:bg-slate-900/30 p-4 rounded-2xl border border-slate-100 dark:border-slate-850">
+                <div className="text-sm sm:text-base leading-relaxed text-zinc-800 dark:text-zinc-200 font-serif whitespace-pre-line bg-zinc-50/50 dark:bg-zinc-900/30 p-4 rounded-2xl border border-zinc-100 dark:border-zinc-850">
                   {renderFormattedMedicalText(currentQuestion.statement)}
                 </div>
 
@@ -895,7 +895,7 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
                         key={i}
                         src={img}
                         alt={`Imagem ${i + 1} da questão`}
-                        className="rounded-xl border border-slate-200 dark:border-slate-800 max-h-64 object-contain mx-auto"
+                        className="rounded-xl border border-zinc-200 dark:border-zinc-800 max-h-64 object-contain mx-auto"
                       />
                     ))}
                   </div>
@@ -903,8 +903,8 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
               </div>
 
               {/* Alternativas A, B, C, D, E */}
-              <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <div className="space-y-3 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-500">
                   Alternativas:
                 </h4>
                 <div className="space-y-2.5">
@@ -918,19 +918,19 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
                           className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-start gap-3 ${
                             isCurrentCorrect
                               ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-400 dark:border-emerald-600 shadow-sm'
-                              : 'bg-white dark:bg-slate-900/60 border-slate-200/90 dark:border-slate-800/80 hover:border-indigo-300 dark:hover:border-indigo-700'
+                              : 'bg-white dark:bg-zinc-900/60 border-zinc-200/90 dark:border-zinc-800/80 hover:border-indigo-300 dark:hover:border-indigo-700'
                           }`}
                         >
                           <div
                             className={`w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 transition-colors ${
                               isCurrentCorrect
                                 ? 'bg-emerald-600 text-white'
-                                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                                : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
                             }`}
                           >
                             {opt.letter}
                           </div>
-                          <div className="flex-1 text-xs sm:text-sm text-slate-800 dark:text-slate-200 pt-0.5 leading-relaxed">
+                          <div className="flex-1 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 pt-0.5 leading-relaxed">
                             {renderFormattedMedicalText(opt.text)}
                           </div>
                           {isCurrentCorrect && (
@@ -942,7 +942,7 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
                       );
                     })
                   ) : (
-                    <div className="text-xs text-slate-400 p-4 border border-dashed border-slate-300 rounded-xl">
+                    <div className="text-xs text-zinc-400 p-4 border border-dashed border-zinc-300 rounded-xl">
                       Nenhuma alternativa cadastrada para esta questão.
                     </div>
                   )}
@@ -953,7 +953,7 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
 
           {/* Coluna Direita (1 coluna): Painel Rápido de Atribuição de Gabarito & Atalhos */}
           <div className="space-y-5">
-            <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-6 shadow-sm sticky top-24 space-y-5">
+            <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-6 shadow-sm sticky top-24 space-y-5">
               <div>
                 <h3 className="font-heading font-extrabold text-base text-zinc-900 dark:text-white tracking-tight flex items-center gap-2">
                   <Flame className="w-4 h-4 text-amber-500" />
@@ -1003,12 +1003,12 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
               </button>
 
               {/* Barra de Navegação Rápida Próxima / Anterior */}
-              <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3">
+              <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={handlePrev}
                   disabled={currentIndex === 0}
-                  className="flex-1 py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40"
+                  className="flex-1 py-2.5 px-3 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>Anterior [←]</span>
@@ -1018,7 +1018,7 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
                   type="button"
                   onClick={handleNext}
                   disabled={currentIndex === questions.length - 1}
-                  className="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 shadow-sm"
+                  className="flex-1 py-2.5 px-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-bold hover:opacity-90 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 shadow-sm"
                 >
                   <span>Próxima [→]</span>
                   <ChevronRight className="w-4 h-4" />
@@ -1026,25 +1026,25 @@ export const AdminCuradoriaGabaritos: React.FC = () => {
               </div>
 
               {/* Guia Rápido de Teclado */}
-              <div className="bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 space-y-1.5">
-                <span className="font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 block">
+              <div className="bg-zinc-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 text-[11px] text-zinc-500 dark:text-zinc-400 space-y-1.5">
+                <span className="font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 block">
                   Atalhos de Alta Velocidade:
                 </span>
                 <div className="flex items-center justify-between">
                   <span>Atribuir Gabarito:</span>
-                  <kbd className="font-mono bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">A, B, C, D, E</kbd>
+                  <kbd className="font-mono bg-white dark:bg-zinc-800 px-1.5 py-0.5 rounded-md border border-zinc-200 dark:border-zinc-700">A, B, C, D, E</kbd>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>Marcar Anulada:</span>
-                  <kbd className="font-mono bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">X</kbd>
+                  <kbd className="font-mono bg-white dark:bg-zinc-800 px-1.5 py-0.5 rounded-md border border-zinc-200 dark:border-zinc-700">X</kbd>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>Avançar Questão:</span>
-                  <kbd className="font-mono bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">Seta Direita / Enter</kbd>
+                  <kbd className="font-mono bg-white dark:bg-zinc-800 px-1.5 py-0.5 rounded-md border border-zinc-200 dark:border-zinc-700">Seta Direita / Enter</kbd>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>Voltar Questão:</span>
-                  <kbd className="font-mono bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">Seta Esquerda</kbd>
+                  <kbd className="font-mono bg-white dark:bg-zinc-800 px-1.5 py-0.5 rounded-md border border-zinc-200 dark:border-zinc-700">Seta Esquerda</kbd>
                 </div>
               </div>
             </div>

@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { getLandingHighlightTextStyle } from './landingThemeHelpers';
-import canonicalBrazilStatesSvgData from '@/data/canonicalBrazilStatesSvgData.json';
 import {
   STATE_INSTITUTIONS,
   NACIONAL_INSTITUTIONS,
@@ -303,11 +302,25 @@ export const LandingInstitutionsAndMapSection: React.FC<LandingInstitutionsAndMa
   // Instituição destacada (via hover no pin ou no card)
   const [highlightedInstId, setHighlightedInstId] = useState<string | null>(null);
 
+  // Dados vetoriais dos estados carregados sob demanda (reduz bundle inicial da landing)
+  const [brazilStatesSvg, setBrazilStatesSvg] = useState<CanonicalStateItem[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    void import('@/data/canonicalBrazilStatesSvgData.json').then((mod) => {
+      if (!cancelled) {
+        setBrazilStatesSvg(mod.default as CanonicalStateItem[]);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   // Metadados canônicos do estado selecionado (centro, zoom calibrado e bbox)
   const currentStateData = useMemo(() => {
     if (selectedUf === 'ALL') return null;
-    return (canonicalBrazilStatesSvgData as CanonicalStateItem[]).find((s) => s.uf === selectedUf) || null;
-  }, [selectedUf]);
+    return brazilStatesSvg.find((s) => s.uf === selectedUf) || null;
+  }, [selectedUf, brazilStatesSvg]);
 
   // Lógica de Zoom Vetorial Dinâmico no Estado Selecionado (com escala aumentada)
   const isZoomed = selectedUf !== 'ALL' && Boolean(currentStateData);
@@ -443,7 +456,7 @@ export const LandingInstitutionsAndMapSection: React.FC<LandingInstitutionsAndMa
                     transformOrigin: '0 0'
                   }}
                 >
-                  {(canonicalBrazilStatesSvgData as CanonicalStateItem[]).map((state, stateIdx) => {
+                  {brazilStatesSvg.map((state, stateIdx) => {
                     const isSelected = selectedUf === state.uf;
                     const isHovered = hoveredUf === state.uf;
 
@@ -711,7 +724,7 @@ export const LandingInstitutionsAndMapSection: React.FC<LandingInstitutionsAndMa
                         setSearchQuery('');
                         setCatalogMode('destaques');
                       }}
-                      className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                      className="text-[11px] font-bold text-[var(--primary-color)] hover:underline cursor-pointer"
                     >
                       Restaurar visualização padrão
                     </button>
@@ -789,7 +802,7 @@ export const LandingInstitutionsAndMapSection: React.FC<LandingInstitutionsAndMa
         <div ref={statsRef} className={`fold-reveal fold-delay-1 ${statsVisible ? 'is-visible' : ''} ${statsExiting ? 'is-exiting' : ''}`}>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             {/* Card 1: +200 mil */}
-            <div className="relative rounded-3xl p-6 sm:p-7 bg-white/94 dark:bg-zinc-950/94 backdrop-blur-md border border-zinc-200/90 dark:border-zinc-800/90 shadow-[0_20px_50px_rgba(15,23,42,0.12)] dark:shadow-[0_24px_55px_rgba(0,0,0,0.75)] flex flex-col justify-between transition-all duration-200 hover:border-zinc-400 dark:hover:border-zinc-700">
+            <div className="relative rounded-2xl p-6 sm:p-7 bg-white/94 dark:bg-zinc-950/94 backdrop-blur-md border border-zinc-200/90 dark:border-zinc-800/90 shadow-[0_20px_50px_rgba(15,23,42,0.12)] dark:shadow-[0_24px_55px_rgba(0,0,0,0.75)] flex flex-col justify-between transition-all duration-200 hover:border-zinc-400 dark:hover:border-zinc-700">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-6 top-0 h-0.5 rounded-full"
@@ -812,7 +825,7 @@ export const LandingInstitutionsAndMapSection: React.FC<LandingInstitutionsAndMa
             </div>
 
             {/* Card 2: 100% comentadas */}
-            <div className="relative rounded-3xl p-6 sm:p-7 bg-white/94 dark:bg-zinc-950/94 backdrop-blur-md border border-zinc-200/90 dark:border-zinc-800/90 shadow-[0_20px_50px_rgba(15,23,42,0.12)] dark:shadow-[0_24px_55px_rgba(0,0,0,0.75)] flex flex-col justify-between transition-all duration-200 hover:border-zinc-400 dark:hover:border-zinc-700">
+            <div className="relative rounded-2xl p-6 sm:p-7 bg-white/94 dark:bg-zinc-950/94 backdrop-blur-md border border-zinc-200/90 dark:border-zinc-800/90 shadow-[0_20px_50px_rgba(15,23,42,0.12)] dark:shadow-[0_24px_55px_rgba(0,0,0,0.75)] flex flex-col justify-between transition-all duration-200 hover:border-zinc-400 dark:hover:border-zinc-700">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-6 top-0 h-0.5 rounded-full"
@@ -835,7 +848,7 @@ export const LandingInstitutionsAndMapSection: React.FC<LandingInstitutionsAndMa
             </div>
 
             {/* Card 3: 120+ instituições */}
-            <div className="relative rounded-3xl p-6 sm:p-7 bg-white/94 dark:bg-zinc-950/94 backdrop-blur-md border border-zinc-200/90 dark:border-zinc-800/90 shadow-[0_20px_50px_rgba(15,23,42,0.12)] dark:shadow-[0_24px_55px_rgba(0,0,0,0.75)] flex flex-col justify-between transition-all duration-200 hover:border-zinc-400 dark:hover:border-zinc-700">
+            <div className="relative rounded-2xl p-6 sm:p-7 bg-white/94 dark:bg-zinc-950/94 backdrop-blur-md border border-zinc-200/90 dark:border-zinc-800/90 shadow-[0_20px_50px_rgba(15,23,42,0.12)] dark:shadow-[0_24px_55px_rgba(0,0,0,0.75)] flex flex-col justify-between transition-all duration-200 hover:border-zinc-400 dark:hover:border-zinc-700">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-6 top-0 h-0.5 rounded-full"

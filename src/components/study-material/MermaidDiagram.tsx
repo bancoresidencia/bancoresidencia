@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import { useTheme } from '@/context/ThemeContext';
-import { Maximize2, Minimize2, AlertCircle, RefreshCw, Sparkles } from 'lucide-react';
+import { Maximize2, Minimize2, AlertCircle, RefreshCw, Layers } from 'lucide-react';
 import { sanitizeMermaidSvg } from '@/utils/svgSanitizer';
 
 interface MermaidDiagramProps {
@@ -121,7 +121,7 @@ export const MermaidDiagram: React.FC<MermaidDiagramProps> = ({
               style={{ backgroundColor: accentConfig.primaryHex }}
             />
             <span className="font-bold text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 opacity-70" />
+              <Layers className="w-3.5 h-3.5 opacity-70" />
               {title || 'Esquema Visual de Estudo'}
             </span>
           </div>

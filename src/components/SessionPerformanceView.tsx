@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   XCircle,
   AlertTriangle,
-  Sparkles,
   ChevronRight,
   ArrowRight,
   Baby,
@@ -543,7 +542,7 @@ export const SessionPerformanceView: React.FC<SessionPerformanceViewProps> = ({
           </div>
         ) : (
           <div className="p-8 rounded-xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 text-center space-y-2">
-            <Sparkles className="w-8 h-8 text-zinc-400 mx-auto" />
+            <Layers className="w-8 h-8 text-zinc-400 mx-auto" />
             <h4 className="text-sm font-bold text-zinc-900 dark:text-white">
               Nenhuma questão respondida nesta sessão
             </h4>

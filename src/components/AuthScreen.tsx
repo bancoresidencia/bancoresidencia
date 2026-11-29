@@ -17,7 +17,7 @@ import {
   EyeOff,
   CheckCircle2,
   AlertCircle,
-  Sparkles,
+  Layers,
   ArrowRight,
   ShieldCheck
 } from 'lucide-react';
@@ -121,7 +121,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
   // Avaliação de Força da Senha
   const getPasswordStrength = (pass: string) => {
-    if (!pass) return { score: 0, label: '', color: 'bg-slate-200 dark:bg-slate-700' };
+    if (!pass) return { score: 0, label: '', color: 'bg-zinc-200 dark:bg-zinc-700' };
     let score = 0;
     if (pass.length >= 6) score++;
     if (pass.length >= 8) score++;
@@ -251,13 +251,13 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
   return (
     <div className="w-full flex items-center justify-center">
-      <div className="w-full bg-white dark:bg-[var(--bg-card)] border border-zinc-200/90 dark:border-zinc-800/80 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden transition-all duration-300">
+      <div className="w-full bg-white dark:bg-[var(--bg-card)] border border-zinc-200/90 dark:border-zinc-800/80 rounded-2xl sm:rounded-2xl shadow-2xl overflow-hidden transition-all duration-300">
         {/* Cabeçalho Visual da Marca (responsivo sem overflow em 360px) */}
-        <div className="relative px-4 py-3.5 sm:px-7 sm:py-5 border-b border-slate-100 dark:border-slate-800/80 bg-gradient-to-b from-slate-50/80 to-transparent dark:from-slate-900/40">
+        <div className="relative px-4 py-3.5 sm:px-7 sm:py-5 border-b border-zinc-100 dark:border-zinc-800/80 bg-gradient-to-b from-zinc-50/80 to-transparent dark:from-zinc-900/40">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <Logo variant="full" className="h-8.5 sm:h-11 w-auto max-w-[165px] xs:max-w-[205px] sm:max-w-[260px] shrink-0 transition-transform hover:scale-102 duration-200" glow />
-              <span className="hidden xs:inline-flex text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-800 self-center shrink-0">
+              <span className="hidden xs:inline-flex text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)] self-center shrink-0">
                 2026
               </span>
             </div>
@@ -278,13 +278,13 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
           {/* Destaque do Plano Selecionado (se houver) */}
           {selectedPlanTitle && (
-            <div className="mt-3 p-3 rounded-2xl bg-gradient-to-r from-blue-500/10 via-emerald-500/10 to-transparent border border-blue-500/25 text-xs animate-fadeIn space-y-1">
+            <div className="mt-3 p-3 rounded-2xl bg-gradient-to-r from-[var(--primary-color)] via-emerald-500/10 to-transparent border border-[var(--accent-border)] text-xs animate-fadeIn space-y-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-blue-700 dark:text-blue-300 font-bold min-w-0">
-                  <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                  <span className="truncate">Plano: <strong className="font-extrabold text-slate-900 dark:text-white">{planDisplayName}</strong></span>
+                <div className="flex items-center gap-2 text-[var(--primary-color)] font-bold min-w-0">
+                  <Layers className="w-4 h-4 text-[var(--primary-color)] shrink-0" />
+                  <span className="truncate">Plano: <strong className="font-extrabold text-zinc-900 dark:text-white">{planDisplayName}</strong></span>
                 </div>
-                <span className="shrink-0 whitespace-nowrap text-[10px] font-black uppercase tracking-wider bg-blue-600 text-white px-2 py-0.5 rounded-md">
+                <span className="shrink-0 whitespace-nowrap text-[10px] font-black uppercase tracking-wider bg-[var(--primary-color)] text-white px-2 py-0.5 rounded-md">
                   100% Liberado
                 </span>
               </div>
@@ -296,13 +296,13 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
           )}
 
           {/* Abas Alternadoras: Entrar vs Criar Conta */}
-          <div className="mt-3.5 sm:mt-4 flex bg-slate-100 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
+          <div className="mt-3.5 sm:mt-4 flex bg-zinc-100 dark:bg-zinc-900/90 p-1 rounded-xl border border-zinc-200/80 dark:border-zinc-800">
             <button
               type="button"
               onClick={() => handleToggleMode('login')}
               className={`flex-1 min-h-[42px] py-2 sm:py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer touch-manipulation flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap ${mode === 'login' || mode === 'forgot'
-                  ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                 }`}
             >
               <Lock className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
@@ -312,8 +312,8 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               type="button"
               onClick={() => handleToggleMode('register')}
               className={`flex-1 min-h-[42px] py-2 sm:py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer touch-manipulation flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap ${mode === 'register'
-                  ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                 }`}
             >
               <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
@@ -345,7 +345,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               type="button"
               onClick={handleGoogleSubmit}
               disabled={loading || googleLoading}
-              className="w-full py-2.5 sm:py-3 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/90 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs hover:border-slate-400 dark:hover:border-slate-600 disabled:opacity-50"
+              className="w-full py-2.5 sm:py-3 px-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900/90 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-100 text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs hover:border-zinc-400 dark:hover:border-zinc-600 disabled:opacity-50"
             >
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                 <path
@@ -370,10 +370,10 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-slate-200 dark:border-slate-800" />
+                <div className="w-full border-t border-zinc-200 dark:border-zinc-800" />
               </div>
               <div className="relative flex justify-center text-[10px] uppercase tracking-wider font-bold">
-                <span className="bg-white dark:bg-[var(--bg-card)] px-3 text-slate-400 dark:text-slate-500">
+                <span className="bg-white dark:bg-[var(--bg-card)] px-3 text-zinc-400 dark:text-zinc-500">
                   {mode === 'login' ? 'ou entre com e-mail' : 'ou cadastre com e-mail'}
                 </span>
               </div>
@@ -384,11 +384,11 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
           {mode === 'forgot' ? (
             <form onSubmit={handleForgotPasswordSubmit} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
                   E-mail cadastrado
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
                     <Mail className="w-4 h-4" />
                   </div>
                   <input
@@ -399,7 +399,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Seu e-mail de acesso"
-                    className="w-full pl-10 pr-4 py-3 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden text-slate-900 dark:text-white placeholder-slate-400 transition-all"
+                    className="w-full pl-10 pr-4 py-3 text-base sm:text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden text-zinc-900 dark:text-white placeholder-slate-400 transition-all"
                   />
                 </div>
               </div>
@@ -428,11 +428,11 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
           ) : mode === 'login' ? (
             <form onSubmit={handleLoginSubmit} className="space-y-3 sm:space-y-3.5">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
                   E-mail
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
                     <Mail className="w-4 h-4" />
                   </div>
                   <input
@@ -443,26 +443,26 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="E-mail"
-                    className="w-full pl-10 pr-4 py-2.5 sm:py-3 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden text-slate-900 dark:text-white placeholder-slate-400 transition-all"
+                    className="w-full pl-10 pr-4 py-2.5 sm:py-3 text-base sm:text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden text-zinc-900 dark:text-white placeholder-slate-400 transition-all"
                   />
                 </div>
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                  <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
                     Senha
                   </label>
                   <button
                     type="button"
                     onClick={() => handleToggleMode('forgot')}
-                    className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer touch-manipulation"
+                    className="text-[11px] font-semibold text-[var(--primary-color)] hover:underline cursor-pointer touch-manipulation"
                   >
                     Esqueci minha senha
                   </button>
                 </div>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
                     <Lock className="w-4 h-4" />
                   </div>
                   <input
@@ -472,13 +472,13 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Senha"
-                    className="w-full pl-10 pr-11 py-2.5 sm:py-3 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden focus:ring-2 text-slate-900 dark:text-white placeholder-slate-400 transition-all"
+                    className="w-full pl-10 pr-11 py-2.5 sm:py-3 text-base sm:text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden focus:ring-2 text-zinc-900 dark:text-white placeholder-slate-400 transition-all"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? 'Ocultar senha' : 'Exibir senha'}
-                    className="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 cursor-pointer touch-manipulation"
+                    className="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 cursor-pointer touch-manipulation"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -509,11 +509,11 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
             /* ================= FORMULÁRIO DE REGISTRO (SIMPLIFICADO) ================= */
             <form onSubmit={handleRegisterSubmit} className="space-y-3 sm:space-y-3.5">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
                   Nome completo
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
                     <User className="w-4 h-4" />
                   </div>
                   <input
@@ -523,17 +523,17 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Nome completo"
-                    className="w-full pl-10 pr-4 py-2.5 sm:py-3 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden text-slate-900 dark:text-white placeholder-slate-400 transition-all"
+                    className="w-full pl-10 pr-4 py-2.5 sm:py-3 text-base sm:text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden text-zinc-900 dark:text-white placeholder-slate-400 transition-all"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
                   E-mail
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
                     <Mail className="w-4 h-4" />
                   </div>
                   <input
@@ -544,7 +544,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="E-mail"
-                    className="w-full pl-10 pr-4 py-2.5 sm:py-3 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden text-slate-900 dark:text-white placeholder-slate-400 transition-all"
+                    className="w-full pl-10 pr-4 py-2.5 sm:py-3 text-base sm:text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden text-zinc-900 dark:text-white placeholder-slate-400 transition-all"
                   />
                 </div>
               </div>
@@ -552,11 +552,11 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               {/* Senha e Repita a senha lado a lado no desktop */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
                     Senha
                   </label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
                       <Lock className="w-4 h-4" />
                     </div>
                     <input
@@ -566,12 +566,12 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Senha"
-                      className="w-full pl-10 pr-11 py-2.5 sm:py-3 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden text-slate-900 dark:text-white placeholder-slate-400 transition-all"
+                      className="w-full pl-10 pr-11 py-2.5 sm:py-3 text-base sm:text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden text-zinc-900 dark:text-white placeholder-slate-400 transition-all"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 cursor-pointer touch-manipulation"
+                      className="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 cursor-pointer touch-manipulation"
                       title={showPassword ? "Ocultar senha" : "Exibir senha"}
                       aria-label={showPassword ? "Ocultar senha" : "Exibir senha"}
                     >
@@ -582,11 +582,11 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
                 {/* Repita a Senha */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
                     Repita a senha
                   </label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
                       <Lock className="w-4 h-4" />
                     </div>
                     <input
@@ -596,12 +596,12 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Repita a senha"
-                      className="w-full pl-10 pr-11 py-2.5 sm:py-3 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden focus:ring-2 text-slate-900 dark:text-white placeholder-slate-400 transition-all"
+                      className="w-full pl-10 pr-11 py-2.5 sm:py-3 text-base sm:text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden focus:ring-2 text-zinc-900 dark:text-white placeholder-slate-400 transition-all"
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 cursor-pointer touch-manipulation"
+                      className="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 cursor-pointer touch-manipulation"
                       title={showConfirmPassword ? "Ocultar senha" : "Exibir senha"}
                       aria-label={showConfirmPassword ? "Ocultar senha" : "Exibir senha"}
                     >
@@ -614,13 +614,13 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               {password && (
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <div className="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                    <div className="flex-1 h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden">
                       <div
                         className={`h-full ${passwordStrength.color} transition-all duration-300`}
                         style={{ width: `${(passwordStrength.score / 3) * 100}%` }}
                       />
                     </div>
-                    <span className="text-[10px] font-bold text-slate-500">
+                    <span className="text-[10px] font-bold text-zinc-500">
                       {passwordStrength.label}
                     </span>
                   </div>
@@ -640,23 +640,23 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               )}
 
               {/* Checkboxes de Maioridade e Termos de Uso */}
-              <div className="space-y-2 pt-1.5 border-t border-slate-100 dark:border-slate-800/80">
-                <label className="flex items-center gap-2.5 cursor-pointer text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 touch-manipulation py-0.5">
+              <div className="space-y-2 pt-1.5 border-t border-zinc-100 dark:border-zinc-800/80">
+                <label className="flex items-center gap-2.5 cursor-pointer text-[11px] sm:text-xs text-zinc-600 dark:text-zinc-300 touch-manipulation py-0.5">
                   <input
                     type="checkbox"
                     checked={isOver18}
                     onChange={(e) => setIsOver18(e.target.checked)}
-                    className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 dark:bg-slate-900 cursor-pointer shrink-0"
+                    className="w-4 h-4 rounded text-[var(--primary-color)] focus:ring-[var(--primary-color)]/30 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-900 cursor-pointer shrink-0"
                   />
                   <span>Tenho 18 anos ou mais</span>
                 </label>
 
-                <label className="flex items-start gap-2.5 cursor-pointer text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 touch-manipulation py-0.5">
+                <label className="flex items-start gap-2.5 cursor-pointer text-[11px] sm:text-xs text-zinc-600 dark:text-zinc-300 touch-manipulation py-0.5">
                   <input
                     type="checkbox"
                     checked={acceptedTerms}
                     onChange={(e) => setAcceptedTerms(e.target.checked)}
-                    className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 dark:bg-slate-900 cursor-pointer mt-0.5 shrink-0"
+                    className="w-4 h-4 rounded text-[var(--primary-color)] focus:ring-[var(--primary-color)]/30 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-900 cursor-pointer mt-0.5 shrink-0"
                   />
                   <span>
                     Concordo com os{' '}
@@ -664,7 +664,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       href="/termos"
                       target="_blank"
                       onClick={(e) => e.stopPropagation()}
-                      className="font-bold underline text-blue-600 dark:text-blue-400"
+                      className="font-bold underline text-[var(--primary-color)]"
                     >
                       Termos de Uso
                     </Link>{' '}
@@ -673,7 +673,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       href="/privacidade"
                       target="_blank"
                       onClick={(e) => e.stopPropagation()}
-                      className="font-bold underline text-blue-600 dark:text-blue-400"
+                      className="font-bold underline text-[var(--primary-color)]"
                     >
                       Política de Privacidade
                     </Link>
@@ -696,7 +696,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                 ) : (
                   <>
                     <span>Criar Conta</span>
-                    <Sparkles className="w-4 h-4" />
+                    <Layers className="w-4 h-4" />
                   </>
                 )}
               </button>
@@ -706,9 +706,9 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => handleToggleMode('login')}
-                  className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer"
+                  className="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors cursor-pointer"
                 >
-                  Já tem uma conta? <strong className="font-bold text-blue-600 dark:text-blue-400">Entrar na Conta</strong>
+                  Já tem uma conta? <strong className="font-bold text-[var(--primary-color)]">Entrar na Conta</strong>
                 </button>
               </div>
             </form>

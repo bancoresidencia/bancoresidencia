@@ -209,7 +209,7 @@ export default function CronogramaPage() {
 
   if (isLoading) {
     return (
-      <div className="p-3 sm:p-5 lg:p-6 max-w-[1700px] mx-auto">
+      <div className="px-4 sm:px-6 py-4 sm:py-5 max-w-[1600px] mx-auto">
         <DeferredSkeleton delayMs={150}>
           <CronogramaSkeleton />
         </DeferredSkeleton>
@@ -218,7 +218,7 @@ export default function CronogramaPage() {
   }
 
   return (
-    <div className="p-3 sm:p-5 lg:p-6 max-w-[1700px] mx-auto space-y-4 animate-in fade-in duration-150">
+    <div className="px-4 sm:px-6 py-4 sm:py-5 max-w-[1600px] mx-auto space-y-4 animate-in fade-in duration-150">
       {/* 1. Painel de Acompanhamento / Métricas Analíticas */}
       <ScheduleAnalyticsHeader
         items={items}
@@ -239,7 +239,7 @@ export default function CronogramaPage() {
                 : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
             }`}
           >
-            📅 Calendário Completo
+            Calendário Completo
           </button>
           <button
             type="button"
@@ -250,7 +250,7 @@ export default function CronogramaPage() {
                 : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
             }`}
           >
-            📋 Checklist de Conteúdos
+            Checklist de Conteúdos
           </button>
         </div>
       </div>

@@ -118,7 +118,16 @@ async function main() {
     }
     console.log('✅ Nenhum arquivo pesado encontrado em src/ (limite de 1.5MB respeitado)!');
 
-    // 5. Barreira de Qualidade (Pre-flight QA): Lint e Testes
+    // 5. Barreira de Qualidade (Pre-flight QA): Design Gate, Lint e Testes
+    console.log('\n🎨 [Passo 0/3] Executando Portão de Design System (check:design)...');
+    try {
+      run('npm run check:design');
+    } catch {
+      console.error('\n❌ BLOQUEADO: Violações do Design System detectadas pelo Portão de Design.');
+      console.error('Corrija os itens apontados acima antes de submeter ao repositório.');
+      process.exit(1);
+    }
+
     console.log('\n🔍 [Passo 1/3] Executando verificação de código (ESLint)...');
     try {
       if (stagedOnly) {

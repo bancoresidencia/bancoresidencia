@@ -566,7 +566,7 @@ export const CsvFlashcardImportModal: React.FC<CsvFlashcardImportModalProps> = (
       onClick={onClose}
     >
       <div 
-        className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden"
+        className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Topo do Modal */}
@@ -584,7 +584,7 @@ export const CsvFlashcardImportModal: React.FC<CsvFlashcardImportModalProps> = (
                   Importar Flashcards
                 </h2>
                 <div className="flex items-center gap-1">
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800/60">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]">
                     Anki (.apkg, .colpkg)
                   </span>
                   <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60">
@@ -637,7 +637,7 @@ export const CsvFlashcardImportModal: React.FC<CsvFlashcardImportModalProps> = (
                 onChange={(e) => {
                   setSelectedFormat(e.target.value as FlashcardImportFormat);
                 }}
-                className="w-full appearance-none px-3 py-2 pr-8 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-bold text-zinc-900 dark:text-zinc-100 cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full appearance-none px-3 py-2 pr-8 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-bold text-zinc-900 dark:text-zinc-100 cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]/30"
               >
                 {IMPORT_FORMAT_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -692,7 +692,7 @@ export const CsvFlashcardImportModal: React.FC<CsvFlashcardImportModalProps> = (
               <button
                 type="button"
                 onClick={handleLoadSampleCsv}
-                className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                className="text-xs font-bold text-[var(--primary-color)] hover:underline cursor-pointer"
                 title="Exemplo com planilha CSV com colunas de Especialidade e Tema"
               >
                 Exemplo Planilha CSV
@@ -711,9 +711,9 @@ export const CsvFlashcardImportModal: React.FC<CsvFlashcardImportModalProps> = (
 
           {/* Painel de Ajuda Expansível */}
           {showHelpExample && (
-            <div className="p-3.5 rounded-2xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/50 text-xs text-blue-900 dark:text-blue-200 space-y-2 animate-in fade-in duration-150">
+            <div className="p-3.5 rounded-2xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] text-xs text-[var(--primary-color)] space-y-2 animate-in fade-in duration-150">
               <div className="flex items-center gap-2 font-bold">
-                <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                <Info className="w-4 h-4 text-[var(--primary-color)] shrink-0" />
                 <span>Formatos Suportados na Central de Importação</span>
               </div>
               <ul className="list-disc list-inside text-[11px] space-y-1 text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -784,7 +784,7 @@ export const CsvFlashcardImportModal: React.FC<CsvFlashcardImportModalProps> = (
               onDrop={handleDrop}
               onClick={() => fileInputRef.current?.click()}
               className={`border-2 border-dashed rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-all ${isDragOver
-                  ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-950/30'
+                  ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)]'
                   : 'border-zinc-300 dark:border-zinc-700/80 hover:border-zinc-400 dark:hover:border-zinc-600 bg-zinc-50/60 dark:bg-zinc-900/30 hover:bg-zinc-100/50 dark:hover:bg-zinc-900/60'
                 }`}
             >
@@ -961,7 +961,7 @@ export const CsvFlashcardImportModal: React.FC<CsvFlashcardImportModalProps> = (
                   type="checkbox"
                   checked={preserveDeckHierarchy}
                   onChange={(e) => setPreserveDeckHierarchy(e.target.checked)}
-                  className="mt-0.5 rounded text-blue-600 focus:ring-blue-500"
+                  className="mt-0.5 rounded text-[var(--primary-color)] focus:ring-[var(--primary-color)]/30"
                 />
                 <div className="min-w-0">
                   <span className="font-bold text-xs text-zinc-900 dark:text-zinc-100 block">
@@ -1080,7 +1080,7 @@ export const CsvFlashcardImportModal: React.FC<CsvFlashcardImportModalProps> = (
                           type="checkbox"
                           checked={selectedCount === validCount && validCount > 0}
                           onChange={toggleAllSelections}
-                          className="rounded text-blue-600"
+                          className="rounded text-[var(--primary-color)]"
                         />
                       </th>
                       <th className="p-2.5">Frente / Pergunta</th>
@@ -1106,7 +1106,7 @@ export const CsvFlashcardImportModal: React.FC<CsvFlashcardImportModalProps> = (
                               checked={isSelected}
                               disabled={!card.isValid}
                               onChange={() => toggleRowSelection(idx)}
-                              className="rounded text-blue-600 cursor-pointer disabled:opacity-40"
+                              className="rounded text-[var(--primary-color)] cursor-pointer disabled:opacity-40"
                             />
                           </td>
                           <td className="p-2.5 max-w-xs font-medium text-zinc-900 dark:text-zinc-100">

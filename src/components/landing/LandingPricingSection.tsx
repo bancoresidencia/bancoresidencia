@@ -106,7 +106,7 @@ export const LandingPricingSection: React.FC<LandingPricingSectionProps> = ({ on
                 {isPrimary && (
                   <div
                     aria-hidden="true"
-                    className="absolute -inset-1.5 rounded-3xl opacity-35 dark:opacity-45 blur-xl pointer-events-none"
+                    className="absolute -inset-1.5 rounded-2xl opacity-35 dark:opacity-45 blur-xl pointer-events-none"
                     style={{
                       background: `radial-gradient(circle at 50% 25%, ${accentConfig.primaryHex} 0%, transparent 72%)`
                     }}
@@ -114,7 +114,7 @@ export const LandingPricingSection: React.FC<LandingPricingSectionProps> = ({ on
                 )}
 
                 <div
-                  className={`relative rounded-3xl p-6 sm:p-7 flex flex-col justify-between flex-1 transition-all duration-300 hover:-translate-y-1 bg-white/94 dark:bg-zinc-950/94 backdrop-blur-md shadow-[0_20px_50px_rgba(15,23,42,0.10)] dark:shadow-[0_24px_55px_rgba(0,0,0,0.75)] ${isPrimary
+                  className={`relative rounded-2xl p-6 sm:p-7 flex flex-col justify-between flex-1 transition-all duration-300 hover:-translate-y-1 bg-white/94 dark:bg-zinc-950/94 backdrop-blur-md shadow-[0_20px_50px_rgba(15,23,42,0.10)] dark:shadow-[0_24px_55px_rgba(0,0,0,0.75)] ${isPrimary
                       ? 'border-2 shadow-2xl lg:-translate-y-2 z-10'
                       : isSecondary
                         ? 'border-2 border-zinc-400/80 dark:border-zinc-600 shadow-lg z-10'

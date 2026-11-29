@@ -2,7 +2,6 @@
 
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import {
-  Sparkles,
   X,
   Check,
   Search,
@@ -60,7 +59,7 @@ function renderClozeSnippet(text: string) {
       return (
         <span
           key={i}
-          className="px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 font-bold border border-blue-200 dark:border-blue-800 mx-0.5"
+          className="px-1.5 py-0.5 rounded bg-[var(--accent-subtle)] text-[var(--primary-color)] font-bold border border-[var(--accent-border)] mx-0.5"
         >
           [{match[1]}]
         </span>
@@ -434,7 +433,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
       onClick={onClose}
     >
       <div 
-        className="relative w-full max-w-3xl rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-2xl flex flex-col max-h-[92dvh] overflow-hidden animate-in fade-in-50 zoom-in-95 duration-200"
+        className="relative w-full max-w-3xl rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-2xl flex flex-col max-h-[92dvh] overflow-hidden animate-in fade-in-50 zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabeçalho */}
@@ -444,7 +443,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
               className="w-10 h-10 rounded-2xl flex items-center justify-center text-white shrink-0 shadow-xs"
               style={{ backgroundColor: accentConfig.primaryHex }}
             >
-              <Sparkles className="w-5 h-5" />
+              <Layers className="w-5 h-5" />
             </div>
             <div className="min-w-0">
               <h3 className="font-heading font-black text-sm sm:text-lg text-zinc-900 dark:text-zinc-100 truncate">
@@ -599,7 +598,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
                       {/* Nível 1: Especialidade */}
                       <div
                         className={`grid grid-cols-12 items-center px-3 py-1.5 transition-colors select-none ${specStatus !== 'unchecked'
-                          ? 'bg-blue-50/70 dark:bg-blue-950/30'
+                          ? 'bg-[var(--accent-subtle)]'
                           : 'hover:bg-zinc-50/80 dark:hover:bg-zinc-900/50'
                           }`}
                       >
@@ -655,8 +654,8 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
                             type="button"
                             onClick={() => handleOpenInspector(spec.especialidade, 'Especialidade Completa', specCards)}
                             className={`h-6 min-w-[24px] px-1.5 py-0.5 rounded-md text-[10px] font-bold border transition-colors inline-flex items-center justify-center gap-1 cursor-pointer ${selectedInSpec > 0 && selectedInSpec < specCards.length
-                              ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 border-blue-300 dark:border-blue-800'
-                              : 'text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 bg-zinc-100 dark:bg-zinc-800 hover:bg-blue-50 dark:hover:bg-blue-950/40 border-zinc-200 dark:border-zinc-700'
+                              ? 'text-[var(--primary-color)] bg-[var(--accent-subtle)] border-[var(--accent-border)]'
+                              : 'text-zinc-500 dark:text-zinc-400 hover:text-[var(--primary-color)] bg-zinc-100 dark:bg-zinc-800 hover:bg-[var(--accent-subtle)] border-zinc-200 dark:border-zinc-700'
                               }`}
                             title={
                               selectedInSpec > 0 && selectedInSpec < specCards.length
@@ -693,7 +692,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
                             <React.Fragment key={tem.tema}>
                               <div
                                 className={`grid grid-cols-12 items-center px-3 py-1.5 transition-colors select-none ${temaStatus !== 'unchecked'
-                                  ? 'bg-blue-50/60 dark:bg-blue-950/20'
+                                  ? 'bg-[var(--accent-subtle)]'
                                   : 'hover:bg-zinc-50/60 dark:hover:bg-zinc-900/40'
                                   }`}
                               >
@@ -750,8 +749,8 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
                                       handleOpenInspector(tem.tema, `${spec.especialidade} > ${tem.tema}`, temaCards)
                                     }
                                     className={`h-6 min-w-[24px] px-1.5 py-0.5 rounded-md text-[10px] font-bold border transition-colors inline-flex items-center justify-center gap-1 cursor-pointer ${selectedInTema > 0 && selectedInTema < temaCards.length
-                                      ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 border-blue-300 dark:border-blue-800'
-                                      : 'text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 bg-zinc-100 dark:bg-zinc-800 hover:bg-blue-50 dark:hover:bg-blue-950/40 border-zinc-200 dark:border-zinc-700'
+                                      ? 'text-[var(--primary-color)] bg-[var(--accent-subtle)] border-[var(--accent-border)]'
+                                      : 'text-zinc-500 dark:text-zinc-400 hover:text-[var(--primary-color)] bg-zinc-100 dark:bg-zinc-800 hover:bg-[var(--accent-subtle)] border-zinc-200 dark:border-zinc-700'
                                       }`}
                                     title={
                                       selectedInTema > 0 && selectedInTema < temaCards.length
@@ -789,7 +788,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
                                     <React.Fragment key={foc.foco}>
                                       <div
                                         className={`grid grid-cols-12 items-center px-3 py-1 transition-colors select-none ${focoStatus !== 'unchecked'
-                                          ? 'bg-blue-50/50 dark:bg-blue-950/20'
+                                          ? 'bg-[var(--accent-subtle)]'
                                           : 'hover:bg-zinc-50/40 dark:hover:bg-zinc-900/30'
                                           }`}
                                       >
@@ -856,8 +855,8 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
                                               )
                                             }
                                             className={`h-6 min-w-[24px] px-1.5 py-0.5 rounded-md text-[10px] font-bold border transition-colors inline-flex items-center justify-center gap-1 cursor-pointer ${selectedInFoco > 0 && selectedInFoco < focoCards.length
-                                              ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 border-blue-300 dark:border-blue-800'
-                                              : 'text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 bg-zinc-100 dark:bg-zinc-800 hover:bg-blue-50 dark:hover:bg-blue-950/40 border-zinc-200 dark:border-zinc-700'
+                                              ? 'text-[var(--primary-color)] bg-[var(--accent-subtle)] border-[var(--accent-border)]'
+                                              : 'text-zinc-500 dark:text-zinc-400 hover:text-[var(--primary-color)] bg-zinc-100 dark:bg-zinc-800 hover:bg-[var(--accent-subtle)] border-zinc-200 dark:border-zinc-700'
                                               }`}
                                             title={
                                               selectedInFoco > 0 && selectedInFoco < focoCards.length
@@ -899,7 +898,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
                                             <React.Fragment key={subName}>
                                               <div
                                                 className={`grid grid-cols-12 items-center px-3 py-1 transition-colors select-none ${subStatus !== 'unchecked'
-                                                  ? 'bg-blue-50/40 dark:bg-blue-950/20'
+                                                  ? 'bg-[var(--accent-subtle)]'
                                                   : 'hover:bg-zinc-50/30 dark:hover:bg-zinc-900/20'
                                                   }`}
                                               >
@@ -960,8 +959,8 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
                                                       )
                                                     }
                                                     className={`h-5 min-w-[20px] px-1 py-0.5 rounded text-[9px] font-bold border transition-colors inline-flex items-center justify-center gap-1 cursor-pointer ${selectedInSub > 0 && selectedInSub < subCards.length
-                                                      ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 border-blue-300 dark:border-blue-800'
-                                                      : 'text-zinc-400 hover:text-blue-500 bg-zinc-100 dark:bg-zinc-800/80 hover:bg-blue-50 dark:hover:bg-blue-950/40 border-zinc-200 dark:border-zinc-700/80'
+                                                      ? 'text-[var(--primary-color)] bg-[var(--accent-subtle)] border-[var(--accent-border)]'
+                                                      : 'text-zinc-400 hover:text-[var(--primary-color)] bg-zinc-100 dark:bg-zinc-800/80 hover:bg-[var(--accent-subtle)] border-zinc-200 dark:border-zinc-700/80'
                                                       }`}
                                                     title={
                                                       selectedInSub > 0 && selectedInSub < subCards.length
@@ -997,7 +996,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
                                                     <div
                                                       key={ss}
                                                       className={`grid grid-cols-12 items-center px-3 py-1 transition-colors select-none ${ssStatus !== 'unchecked'
-                                                        ? 'bg-blue-50/50 dark:bg-blue-950/30'
+                                                        ? 'bg-[var(--accent-subtle)]'
                                                         : 'hover:bg-zinc-50/30 dark:hover:bg-zinc-900/20'
                                                         }`}
                                                     >
@@ -1043,8 +1042,8 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
                                                             )
                                                           }
                                                           className={`h-5 min-w-[20px] px-1 py-0.5 rounded text-[9px] font-bold border transition-colors inline-flex items-center justify-center gap-1 cursor-pointer ${selectedInSS > 0 && selectedInSS < ssCards.length
-                                                            ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 border-blue-300 dark:border-blue-800'
-                                                            : 'text-zinc-400 hover:text-blue-500 bg-zinc-100 dark:bg-zinc-800/80 hover:bg-blue-50 dark:hover:bg-blue-950/40 border-zinc-200 dark:border-zinc-700/80'
+                                                            ? 'text-[var(--primary-color)] bg-[var(--accent-subtle)] border-[var(--accent-border)]'
+                                                            : 'text-zinc-400 hover:text-[var(--primary-color)] bg-zinc-100 dark:bg-zinc-800/80 hover:bg-[var(--accent-subtle)] border-zinc-200 dark:border-zinc-700/80'
                                                             }`}
                                                           title={
                                                             selectedInSS > 0 && selectedInSS < ssCards.length
@@ -1133,7 +1132,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
                       setIncludeAllUserCards(e.target.checked);
                       if (e.target.checked) setSelectedUserDeckIds([]);
                     }}
-                    className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 dark:bg-zinc-800"
+                    className="w-4 h-4 rounded text-[var(--primary-color)] focus:ring-[var(--primary-color)]/30 dark:bg-zinc-800"
                   />
                   <div className="min-w-0">
                     <span className="font-bold text-xs text-zinc-900 dark:text-zinc-100 block">
@@ -1157,7 +1156,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
                         <label
                           key={deck.id}
                           className={`flex items-center justify-between p-2 rounded-xl border cursor-pointer transition-colors ${isChecked
-                            ? 'bg-blue-50/50 dark:bg-blue-950/20 border-blue-300 dark:border-blue-800/60'
+                            ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)]'
                             : 'bg-white dark:bg-zinc-900/60 border-zinc-200 dark:border-zinc-800'
                             }`}
                         >
@@ -1166,7 +1165,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
                               type="checkbox"
                               checked={isChecked}
                               onChange={() => toggleUserDeck(deck.id)}
-                              className="w-3.5 h-3.5 rounded text-blue-600 focus:ring-blue-500 dark:bg-zinc-800"
+                              className="w-3.5 h-3.5 rounded text-[var(--primary-color)] focus:ring-[var(--primary-color)]/30 dark:bg-zinc-800"
                             />
                             <div className="min-w-0">
                               <span className="font-bold text-xs text-zinc-900 dark:text-zinc-100 block truncate">
@@ -1188,12 +1187,12 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
           </div>
 
           {/* 3. Modo Smart Deck Dinâmico */}
-          <label className="flex items-start gap-2.5 p-3 rounded-2xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/70 dark:border-blue-800/50 cursor-pointer">
+          <label className="flex items-start gap-2.5 p-3 rounded-2xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] cursor-pointer">
             <input
               type="checkbox"
               checked={isDynamicSmartDeck}
               onChange={(e) => setIsDynamicSmartDeck(e.target.checked)}
-              className="mt-0.5 rounded text-blue-600 focus:ring-blue-500"
+              className="mt-0.5 rounded text-[var(--primary-color)] focus:ring-[var(--primary-color)]/30"
             />
             <div className="min-w-0">
               <span className="font-bold text-xs text-zinc-900 dark:text-zinc-100 block">
@@ -1209,7 +1208,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
           <div className="p-3.5 rounded-2xl bg-zinc-900 text-white dark:bg-zinc-800/90 border border-zinc-800 shadow-xs space-y-2">
             <div className="flex items-center justify-between text-xs font-bold">
               <span className="flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5 text-blue-400" />
+                <Layers className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                 <span>Composição Estimada do Baralho</span>
               </span>
 
@@ -1229,7 +1228,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
               </div>
               <div className="bg-zinc-800/80 dark:bg-zinc-900/60 p-2 rounded-xl">
                 <span className="text-zinc-400 block text-[10px]">Novos</span>
-                <span className="font-mono font-bold text-blue-400">{previewCounts.novo}</span>
+                <span className="font-mono font-bold text-[var(--primary-color)]">{previewCounts.novo}</span>
               </div>
               <div className="bg-zinc-800/80 dark:bg-zinc-900/60 p-2 rounded-xl">
                 <span className="text-zinc-400 block text-[10px]">Para Revisar Hoje</span>
@@ -1268,7 +1267,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
         {/* ABORDAGEM A: GAVETA LATERAL DESLIZANTE DE INSPEÇÃO CARD A CARD         */}
         {/* ═══════════════════════════════════════════════════════════════════════ */}
         {inspectingTopic && (
-          <div className="absolute inset-0 z-50 bg-white dark:bg-[#151518] rounded-3xl flex flex-col animate-in slide-in-from-right duration-200">
+          <div className="absolute inset-0 z-50 bg-white dark:bg-[#151518] rounded-2xl flex flex-col animate-in slide-in-from-right duration-200">
             {/* Cabeçalho da Gaveta */}
             <div className="px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3 bg-zinc-50 dark:bg-zinc-900/80">
               <div className="flex items-center gap-2.5 min-w-0">
@@ -1292,7 +1291,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">
+                <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[var(--accent-subtle)] text-[var(--primary-color)]">
                   {inspectingTopic.cards.filter((c) => selectedCardIds.has(c.id)).length} de{' '}
                   {inspectingTopic.cards.length} selecionados
                 </span>
@@ -1407,7 +1406,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
                       key={card.id}
                       onClick={() => toggleCard(card.id)}
                       className={`p-3 rounded-2xl border transition-all cursor-pointer space-y-2 select-none ${isChecked
-                        ? 'bg-blue-50/50 dark:bg-blue-950/20 border-blue-300 dark:border-blue-800/80 shadow-2xs'
+                        ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)] shadow-2xs'
                         : 'bg-white dark:bg-zinc-900/60 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
                         }`}
                     >
@@ -1453,7 +1452,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
 
                           <span
                             className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${isNew
-                              ? 'bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400'
+                              ? 'bg-[var(--accent-subtle)] text-[var(--primary-color)]'
                               : isLearning
                                 ? 'bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400'
                                 : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400'

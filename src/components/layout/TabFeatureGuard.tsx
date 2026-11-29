@@ -99,20 +99,12 @@ export const TabFeatureGuard: React.FC<TabFeatureGuardProps> = ({ children }) =>
   }
 
   // Caso 3: Aluno (ou Administrador simulando visão de aluno) em aba desativada
+  // Early return sem montar {children}: evita fetches fantasmas, erros 403 e downloads ocultos.
   return (
     <div className="relative h-[calc(100dvh-4rem)] max-h-[calc(100dvh-4rem)] overflow-hidden flex flex-col">
-      {/* 1. Conteúdo original no fundo totalmente borrado e opaco, sem interação e sem scroll */}
-      <div
-        className="filter blur-2xl opacity-15 pointer-events-none select-none max-h-full overflow-hidden transition-all duration-300"
-        aria-hidden="true"
-        tabIndex={-1}
-      >
-        {children}
-      </div>
-
-      {/* 2. Plano de Fundo Borrado respeitando Header Superior e Barra Mobile Inferior para navegação livre */}
-      <div className="fixed inset-x-0 top-[calc(4rem+env(safe-area-inset-top,0px))] bottom-[calc(3.55rem+env(safe-area-inset-bottom,0px))] md:bottom-0 z-25 flex items-center justify-center p-4 sm:p-6 backdrop-blur-2xl bg-white/80 dark:bg-[#09090b]/85 select-none transition-all duration-300 animate-in fade-in duration-200">
-        <div className="max-w-md w-full bg-white dark:bg-zinc-900/95 border border-zinc-200 dark:border-zinc-800/90 rounded-3xl p-6 sm:p-8 shadow-2xl text-center space-y-5 animate-in zoom-in-95 duration-200 relative overflow-hidden">
+      {/* Plano de Fundo Neutro respeitando Header Superior e Barra Mobile Inferior para navegação livre */}
+      <div className="fixed inset-x-0 top-[calc(4rem+env(safe-area-inset-top,0px))] bottom-[calc(3.55rem+env(safe-area-inset-bottom,0px))] md:bottom-0 z-25 flex items-center justify-center p-4 sm:p-6 bg-[var(--bg-page)]/95 select-none transition-all duration-200 animate-in fade-in">
+        <div className="max-w-md w-full bg-[var(--bg-card)] border border-[var(--border-default)] rounded-2xl p-6 shadow-xl text-center space-y-5 animate-in zoom-in-95 duration-200 relative overflow-hidden">
           <BackArrowButton
             onClick={() => {
               if (typeof window !== 'undefined' && window.history.length > 1) {

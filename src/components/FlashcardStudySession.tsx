@@ -5,7 +5,7 @@ import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import {
   ArrowLeft,
   Clock,
-  Sparkles,
+  Lightbulb,
   Keyboard,
   CheckCircle2,
   X,
@@ -474,7 +474,7 @@ export const FlashcardStudySession: React.FC<FlashcardStudySessionProps> = ({
           </div>
 
           <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80">
-            <span className="block text-xl font-bold font-mono text-blue-600 dark:text-blue-400">
+            <span className="block text-xl font-bold font-mono text-[var(--primary-color)]">
               {sessionStats.good + sessionStats.easy}
             </span>
             <span className="text-[10px] uppercase font-bold text-zinc-500">Fixados</span>
@@ -597,7 +597,7 @@ export const FlashcardStudySession: React.FC<FlashcardStudySessionProps> = ({
             title="Contagem ao vivo estilo Anki: Novos • Aprender • Revisar"
           >
             <span
-              className={`text-blue-600 dark:text-blue-400 ${queueState.currentBucket === 'new' ? 'underline decoration-2 underline-offset-4' : ''
+              className={`text-[var(--primary-color)] ${queueState.currentBucket === 'new' ? 'underline decoration-2 underline-offset-4' : ''
                 }`}
             >
               {liveCounts.novo}
@@ -663,7 +663,7 @@ export const FlashcardStudySession: React.FC<FlashcardStudySessionProps> = ({
             onClick={() => setShowStatsModal(true)}
             title="Estatísticas do Flashcard & Comparativo com Outros Usuários"
             aria-label="Estatísticas do Flashcard"
-            className="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[var(--primary-color)] hover:text-[var(--primary-color)] hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             <BarChart3 className="w-4 h-4" />
           </button>
@@ -964,7 +964,7 @@ export const FlashcardStudySession: React.FC<FlashcardStudySessionProps> = ({
                   className="p-3.5 sm:p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-dashed border-amber-500/40 text-left text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 space-y-1.5 shadow-2xs"
                 >
                   <div className="flex items-center gap-1.5 font-bold text-zinc-900 dark:text-zinc-100">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                    <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
                     <span>Explicação Clínica</span>
                   </div>
                   <textarea
@@ -980,7 +980,7 @@ export const FlashcardStudySession: React.FC<FlashcardStudySessionProps> = ({
                 currentCard.comment && (
                   <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 text-left text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 space-y-1.5 shadow-2xs">
                     <div className="flex items-center gap-1.5 font-bold text-zinc-900 dark:text-zinc-100">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                      <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
                       <span>Explicação Clínica</span>
                     </div>
                     <p className="leading-relaxed">{currentCard.comment}</p>
@@ -1132,7 +1132,7 @@ export const FlashcardStudySession: React.FC<FlashcardStudySessionProps> = ({
             {/* Cabeçalho do Drawer */}
             <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-[var(--accent-subtle)] text-[var(--primary-color)] flex items-center justify-center">
                   <BarChart3 className="w-4 h-4" />
                 </div>
                 <div>
@@ -1180,11 +1180,11 @@ export const FlashcardStudySession: React.FC<FlashcardStudySessionProps> = ({
                     <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 space-y-2">
                       <div className="flex items-center justify-between font-bold text-zinc-900 dark:text-zinc-100">
                         <span className="flex items-center gap-1.5">
-                          <TrendingUp className="w-3.5 h-3.5 text-blue-500" />
+                          <TrendingUp className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                           Seu Desempenho neste Card
                         </span>
                         {stats.userLastRating && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-500/15 text-blue-700 dark:text-blue-300">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[var(--accent-subtle)] text-[var(--primary-color)]">
                             Última: {stats.userLastRating === 'again' ? 'De novo' : stats.userLastRating === 'hard' ? 'Difícil' : stats.userLastRating === 'good' ? 'Bom' : 'Fácil'}
                           </span>
                         )}
@@ -1227,7 +1227,7 @@ export const FlashcardStudySession: React.FC<FlashcardStudySessionProps> = ({
 
                     <div className="grid grid-cols-2 gap-2 text-center text-xs">
                       <div className="p-2 rounded-lg bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-zinc-700/60">
-                        <span className="block text-base font-bold font-mono text-blue-600 dark:text-blue-400">
+                        <span className="block text-base font-bold font-mono text-[var(--primary-color)]">
                           {stats.communityRetentionRate}%
                         </span>
                         <span className="text-[10px] text-zinc-500">Taxa Média de Acerto</span>

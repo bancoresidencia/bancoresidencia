@@ -6,7 +6,7 @@ import {
   QrCode, 
   CreditCard, 
   Check, 
-  Sparkles, 
+  Layers, 
   AlertCircle, 
   Lock
 } from 'lucide-react';
@@ -214,22 +214,22 @@ const PaymentForm: React.FC<MercadoPagoCheckoutProps> = ({
           <Check className="w-8 h-8 stroke-[3]" />
         </div>
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold mb-3">
-          <Sparkles className="w-3.5 h-3.5" />
+          <Layers className="w-3.5 h-3.5" />
           Acesso Liberado Imediatamente
         </div>
-        <h3 className="text-2xl font-black text-slate-900 dark:text-white">
+        <h3 className="text-2xl font-black text-zinc-900 dark:text-white">
           Parabéns, Dr(a). {user?.name?.split(' ')[0]}!
         </h3>
-        <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
+        <p className="text-sm text-zinc-600 dark:text-zinc-300 mt-2">
           Sua assinatura do <strong>{plan.name}</strong> está ativa. Você agora tem acesso ilimitado a todas as 133k+ questões, TRI e provas oficiais.
         </p>
 
-        <div className="my-6 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 text-left text-xs text-slate-600 dark:text-slate-300 space-y-2">
-          <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200">
+        <div className="my-6 p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700/80 text-left text-xs text-zinc-600 dark:text-zinc-300 space-y-2">
+          <div className="flex items-center gap-2 font-bold text-zinc-800 dark:text-zinc-200">
             <ShieldCheck className="w-4 h-4 text-emerald-500" />
             Garantia Incondicional de 7 Dias Ativada
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
             Você tem 7 dias para testar à vontade. Caso não atenda às suas expectativas, solicite o reembolso com 1 clique na sua área de perfil.
           </p>
         </div>
@@ -242,7 +242,7 @@ const PaymentForm: React.FC<MercadoPagoCheckoutProps> = ({
           className="w-full py-3.5 rounded-2xl font-bold text-sm text-white shadow-xl transition-transform hover:scale-[1.02] flex items-center justify-center gap-2"
           style={{ backgroundColor: accentConfig.primaryHex }}
         >
-          <Sparkles className="w-4 h-4" />
+          <Layers className="w-4 h-4" />
           Começar a Estudar Agora
         </button>
       </div>
@@ -266,7 +266,7 @@ const PaymentForm: React.FC<MercadoPagoCheckoutProps> = ({
           className={`py-3 px-2.5 sm:px-4 rounded-2xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2.5 transition-all touch-manipulation cursor-pointer ${
             paymentMethod === 'pix'
               ? 'border-emerald-500 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shadow-sm'
-              : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/40'
+              : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800/40'
           }`}
         >
           <QrCode className="w-4 h-4 shrink-0" />
@@ -283,7 +283,7 @@ const PaymentForm: React.FC<MercadoPagoCheckoutProps> = ({
           className={`py-3 px-2.5 sm:px-4 rounded-2xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2.5 transition-all touch-manipulation cursor-pointer ${
             paymentMethod === 'card'
               ? 'border-indigo-500 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shadow-sm'
-              : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/40'
+              : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800/40'
           }`}
         >
           <CreditCard className="w-4 h-4 shrink-0" />
@@ -307,8 +307,8 @@ const PaymentForm: React.FC<MercadoPagoCheckoutProps> = ({
       {!trackedId && paymentMethod === 'card' && (
         <div className="space-y-4">
           {mpPublicKey ? (
-            <div className="bg-slate-50/70 dark:bg-slate-950/60 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
-              <div className="flex items-center gap-2 mb-3 text-xs font-bold text-slate-700 dark:text-slate-300">
+            <div className="bg-zinc-50/70 dark:bg-zinc-950/60 p-4 sm:p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <div className="flex items-center gap-2 mb-3 text-xs font-bold text-zinc-700 dark:text-zinc-300">
                 <Lock className="w-3.5 h-3.5 text-emerald-500" />
                 <span>Dados do Cartão Criptografados de Ponta a Ponta (PCI-DSS Nível 1)</span>
               </div>

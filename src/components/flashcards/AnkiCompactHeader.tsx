@@ -48,7 +48,7 @@ export const AnkiCompactHeader: React.FC<AnkiCompactHeaderProps> = ({
   const { accentConfig } = useTheme();
 
   return (
-    <div className="bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl shadow-xs transition-all">
+    <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl shadow-xs transition-all">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         {/* Esquerda: Identificação Discreta + Pill de Total */}
         <div className="flex items-center gap-2.5 shrink-0">
@@ -64,7 +64,7 @@ export const AnkiCompactHeader: React.FC<AnkiCompactHeaderProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <h1 className="font-heading text-sm sm:text-base font-black text-slate-900 dark:text-zinc-100 tracking-tight">
+            <h1 className="font-heading text-sm sm:text-base font-black text-zinc-900 dark:text-zinc-100 tracking-tight">
               Flashcards
             </h1>
             <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 border border-zinc-200/60 dark:border-zinc-700/60">
@@ -76,12 +76,12 @@ export const AnkiCompactHeader: React.FC<AnkiCompactHeaderProps> = ({
         {/* Centro: Métricas Clássicas Anki (Novo, Aprender, Revisar) */}
         <div className="flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 flex-wrap">
           <div
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/60 dark:border-blue-900/40 text-[11px] sm:text-xs"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--accent-subtle)] border border-[var(--accent-border)] text-[11px] sm:text-xs"
             title="Cartões novos aguardando primeiro contato"
           >
-            <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[var(--primary-color)] shrink-0" />
             <span className="text-zinc-500 dark:text-zinc-400 font-medium hidden sm:inline">Novo:</span>
-            <span className="font-mono font-black text-blue-600 dark:text-blue-400">
+            <span className="font-mono font-black text-[var(--primary-color)]">
               {newCardsCount}
             </span>
           </div>

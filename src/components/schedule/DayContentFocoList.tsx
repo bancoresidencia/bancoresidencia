@@ -42,7 +42,7 @@ export const DayContentFocoList: React.FC<DayContentFocoListProps> = ({
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Buscar entre os 786 focos (ex: asma, HAS, apendicite)..."
-          className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500/40"
+          className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:ring-2 focus:ring-[var(--primary-color)]/30"
         />
       </div>
 
@@ -101,7 +101,7 @@ export const DayContentFocoList: React.FC<DayContentFocoListProps> = ({
                 }}
                 className={`p-2.5 px-3 flex items-center justify-between gap-2.5 cursor-pointer text-left transition-colors select-none ${
                   isSelected
-                    ? 'bg-blue-50/90 dark:bg-blue-950/40 border-l-4 border-l-blue-600'
+                    ? 'bg-[var(--accent-subtle)] border-l-4 border-l-[var(--primary-color)]'
                     : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/40'
                 }`}
               >
@@ -131,7 +131,7 @@ export const DayContentFocoList: React.FC<DayContentFocoListProps> = ({
                     </span>
                   )}
                   {isSelected && (
-                    <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[var(--primary-color)] shrink-0" />
                   )}
                 </div>
               </div>

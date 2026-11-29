@@ -99,7 +99,7 @@ export function BancaRaioXModal({ isOpen, onClose, onApplyFilters, initialBanca 
       onClick={onClose}
     >
       <div 
-        className="w-full max-w-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
+        className="w-full max-w-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Topo do Modal */}
@@ -114,7 +114,7 @@ export function BancaRaioXModal({ isOpen, onClose, onApplyFilters, initialBanca 
             <div>
               <h3 className="text-base font-bold text-zinc-900 dark:text-white tracking-tight flex items-center gap-1.5">
                 <span>Raio-X da Banca Examinadora</span>
-                <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-800/60">
+                <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]">
                   Inteligência Estatística
                 </span>
               </h3>
@@ -270,7 +270,7 @@ export function BancaRaioXModal({ isOpen, onClose, onApplyFilters, initialBanca 
                 {/* Formato de Enunciado */}
                 <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-800 space-y-1.5">
                   <span className="font-bold text-zinc-900 dark:text-white text-xs flex items-center gap-1.5">
-                    <BookOpen className="w-3.5 h-3.5 text-blue-500" />
+                    <BookOpen className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                     Estilo dos Enunciados
                   </span>
                   <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">

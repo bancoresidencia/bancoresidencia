@@ -9,7 +9,6 @@ import {
   FileCheck2,
   Folder,
   ArrowRight,
-  Sparkles,
   HelpCircle,
   Clock,
   Layers,
@@ -17,8 +16,12 @@ import {
 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { ActiveTab, QuestionList, Question } from '@/types';
-import { clinicalHierarchy, instituicoesSiglas } from '@/data/mockQuestions';
 import { searchQuestionsDirect } from '@/services/questionService';
+
+interface SearchSpecialtyNode {
+  especialidade: string;
+  temas: { tema: string }[];
+}
 
 interface GlobalSearchBarProps {
   onNavigate: (tab: ActiveTab) => void;
@@ -45,8 +48,31 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const [matchingQuestions, setMatchingQuestions] = useState<Question[]>([]);
+  const [catalogData, setCatalogData] = useState<{
+    hierarchy: SearchSpecialtyNode[];
+    institutions: string[];
+  }>({ hierarchy: [], institutions: [] });
+  const catalogLoadedRef = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Carregamento sob demanda do catálogo de busca somente quando o aluno abre a barra
+  useEffect(() => {
+    if (!isOpen || catalogLoadedRef.current) return;
+    catalogLoadedRef.current = true;
+    let cancelled = false;
+    void import('@/data/mockQuestions').then((mod) => {
+      if (!cancelled) {
+        setCatalogData({
+          hierarchy: mod.clinicalHierarchy,
+          institutions: mod.instituicoesSiglas
+        });
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen]);
 
   // Busca assíncrona de questões reais no Supabase com debounce
   useEffect(() => {
@@ -127,7 +153,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
     // 1. Questões correspondentes (até 4) carregadas do Supabase
     // 2. Especialidades e Temas correspondentes (até 4)
     const matchingSpecialties: { specialty: string; tema?: string; type: 'esp' | 'tema' }[] = [];
-    for (const esp of clinicalHierarchy) {
+    for (const esp of catalogData.hierarchy) {
       if (normalize(esp.especialidade).includes(qNorm)) {
         if (!matchingSpecialties.some((m) => m.specialty === esp.especialidade && !m.tema)) {
           matchingSpecialties.push({ specialty: esp.especialidade, type: 'esp' });
@@ -144,7 +170,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
     }
 
     // 3. Bancas e Instituições correspondentes (até 4)
-    const matchingInstitutions = instituicoesSiglas
+    const matchingInstitutions = catalogData.institutions
       .filter((inst) => normalize(inst).includes(qNorm))
       .slice(0, 4);
 
@@ -179,7 +205,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
       lists: matchingLists,
       total
     };
-  }, [query, lists, matchingQuestions]);
+  }, [query, lists, matchingQuestions, catalogData]);
 
   const handleExecuteGeneralSearch = (customQuery?: string) => {
     const finalQuery = customQuery !== undefined ? customQuery : query;
@@ -235,7 +261,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
       >
         <Search
           className={`w-4 h-4 shrink-0 transition-colors ${
-            isOpen ? 'text-blue-500' : 'text-slate-400 dark:text-slate-500'
+            isOpen ? 'text-[var(--primary-color)]' : 'text-zinc-400 dark:text-zinc-500'
           }`}
           style={{ color: isOpen ? accentConfig.primaryHex : undefined }}
         />
@@ -254,7 +280,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className="w-full min-w-0 bg-transparent text-base sm:text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none truncate"
+          className="w-full min-w-0 bg-transparent text-base sm:text-sm font-medium text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none truncate"
         />
 
         {query ? (
@@ -264,7 +290,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
               setQuery('');
               inputRef.current?.focus();
             }}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 cursor-pointer transition-colors shrink-0"
+            className="p-1 rounded-lg text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 cursor-pointer transition-colors shrink-0"
             title="Limpar pesquisa"
           >
             <X className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
@@ -287,14 +313,14 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
 
       {/* Dropdown Flutuante de Resultados e Sugestões (Largura integral no mobile, ancorado no desktop) */}
       {isOpen && (
-        <div className="fixed inset-x-2.5 top-[calc(3.6rem+env(safe-area-inset-top,0px))] sm:absolute sm:inset-x-0 sm:top-full sm:mt-2 z-50 bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/90 rounded-2xl shadow-2xl overflow-hidden backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150 max-h-[75dvh] sm:max-h-[80vh] flex flex-col">
+        <div className="fixed inset-x-2.5 top-[calc(3.6rem+env(safe-area-inset-top,0px))] sm:absolute sm:inset-x-0 sm:top-full sm:mt-2 z-50 bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/90 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 max-h-[75dvh] sm:max-h-[80vh] flex flex-col">
           {/* Header do dropdown */}
-          <div className="px-4 py-2.5 bg-zinc-50/80 dark:bg-zinc-900/60 border-b border-zinc-100 dark:border-zinc-800/70 flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400">
+          <div className="px-4 py-2.5 bg-zinc-50/80 dark:bg-zinc-900/60 border-b border-zinc-100 dark:border-zinc-800/70 flex items-center justify-between text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
             <span className="flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <Search className="w-3.5 h-3.5 text-[var(--primary-color)]" />
               {query.trim() ? `Resultados para "${query}"` : 'Pesquisa Global Médica'}
             </span>
-            <span className="text-[10px] text-slate-400">Pressione Enter para buscar no banco</span>
+            <span className="text-[10px] text-zinc-400">Pressione Enter para buscar no banco</span>
           </div>
 
           <div className="overflow-y-auto p-2 sm:p-3 space-y-4 flex-1">
@@ -302,8 +328,8 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
             {!query.trim() && (
               <div className="space-y-3 py-1">
                 <div>
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 px-2 mb-2">
-                    <Clock className="w-3.5 h-3.5 text-slate-400" />
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-300 px-2 mb-2">
+                    <Clock className="w-3.5 h-3.5 text-zinc-400" />
                     <span>Sugestões de busca frequente</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5 px-2">
@@ -312,9 +338,9 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                         key={idx}
                         type="button"
                         onClick={item.action}
-                        className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700/80 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700/80 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer flex items-center gap-1.5"
                       >
-                        {item.type === 'inst' && <Building2 className="w-3 h-3 text-blue-500" />}
+                        {item.type === 'inst' && <Building2 className="w-3 h-3 text-[var(--primary-color)]" />}
                         {item.type === 'esp' && <Stethoscope className="w-3 h-3 text-emerald-500" />}
                         {item.type === 'nav' && <FileCheck2 className="w-3 h-3 text-purple-500" />}
                         {item.type === 'search' && <Search className="w-3 h-3 text-amber-500" />}
@@ -333,7 +359,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                   }}
                 >
                   <HelpCircle className="w-4 h-4 shrink-0 mt-0.5" style={{ color: accentConfig.primaryHex }} />
-                  <p className="leading-relaxed text-slate-700 dark:text-slate-300">
+                  <p className="leading-relaxed text-zinc-700 dark:text-zinc-300">
                     Você pode pesquisar por <strong>enunciados de questões</strong>, <strong>doenças</strong> (ex: Pré-eclâmpsia, Apendicite), <strong>instituições</strong> (ex: ENARE, USP, UNICAMP) ou <strong>especialidades</strong>.
                   </p>
                 </div>
@@ -346,7 +372,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                 {/* 1. SEÇÃO QUESTÕES */}
                 {searchResults.questions.length > 0 && (
                   <div>
-                    <div className="flex items-center justify-between px-2 mb-1.5 text-xs font-bold text-slate-600 dark:text-slate-400">
+                    <div className="flex items-center justify-between px-2 mb-1.5 text-xs font-bold text-zinc-600 dark:text-zinc-400">
                       <span className="flex items-center gap-1.5">
                         <Layers className="w-3.5 h-3.5" style={{ color: accentConfig.primaryHex }} />
                         Questões no Acervo ({searchResults.questions.length})
@@ -365,7 +391,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                             }
                             setIsOpen(false);
                           }}
-                          className="w-full text-left p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all cursor-pointer group flex items-start justify-between gap-3 border border-transparent hover:border-slate-200 dark:hover:border-slate-700"
+                          className="w-full text-left p-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-all cursor-pointer group flex items-start justify-between gap-3 border border-transparent hover:border-zinc-200 dark:hover:border-zinc-700"
                         >
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2 mb-1">
@@ -378,20 +404,20 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                               >
                                 {q.code}
                               </span>
-                              <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400">
+                              <span className="text-[11px] font-bold text-zinc-600 dark:text-zinc-400">
                                 {q.institution} {q.year}
                               </span>
                               {q.especialidade && (
-                                <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                                <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">
                                   {q.especialidade}
                                 </span>
                               )}
                             </div>
-                            <p className="text-xs text-slate-700 dark:text-slate-300 line-clamp-2 leading-relaxed">
+                            <p className="text-xs text-zinc-700 dark:text-zinc-300 line-clamp-2 leading-relaxed">
                               {q.statement}
                             </p>
                           </div>
-                          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[var(--primary-color)] group-hover:translate-x-0.5 transition-all shrink-0 mt-2" />
+                          <ChevronRight className="w-4 h-4 text-zinc-400 group-hover:text-[var(--primary-color)] group-hover:translate-x-0.5 transition-all shrink-0 mt-2" />
                         </button>
                       ))}
                     </div>
@@ -401,7 +427,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                 {/* 2. SEÇÃO ESPECIALIDADES & TEMAS */}
                 {searchResults.specialties.length > 0 && (
                   <div>
-                    <div className="flex items-center gap-1.5 px-2 mb-1.5 text-xs font-bold text-slate-600 dark:text-slate-400">
+                    <div className="flex items-center gap-1.5 px-2 mb-1.5 text-xs font-bold text-zinc-600 dark:text-zinc-400">
                       <Stethoscope className="w-3.5 h-3.5 text-emerald-500" />
                       Especialidades & Temas ({searchResults.specialties.length})
                     </div>
@@ -415,19 +441,19 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                             onNavigate('banco');
                             setIsOpen(false);
                           }}
-                          className="text-left p-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all cursor-pointer flex items-center justify-between border border-slate-100 dark:border-slate-800/60"
+                          className="text-left p-2 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-all cursor-pointer flex items-center justify-between border border-zinc-100 dark:border-zinc-800/60"
                         >
                           <div className="min-w-0 pr-2">
                             <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block">
                               {item.specialty}
                             </span>
                             {item.tema && (
-                              <span className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate block">
+                              <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200 truncate block">
                                 {item.tema}
                               </span>
                             )}
                           </div>
-                          <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                          <ChevronRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
                         </button>
                       ))}
                     </div>
@@ -437,8 +463,8 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                 {/* 3. SEÇÃO INSTITUIÇÕES & BANCAS */}
                 {searchResults.institutions.length > 0 && (
                   <div>
-                    <div className="flex items-center gap-1.5 px-2 mb-1.5 text-xs font-bold text-slate-600 dark:text-slate-400">
-                      <Building2 className="w-3.5 h-3.5 text-blue-500" />
+                    <div className="flex items-center gap-1.5 px-2 mb-1.5 text-xs font-bold text-zinc-600 dark:text-zinc-400">
+                      <Building2 className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                       Bancas e Instituições ({searchResults.institutions.length})
                     </div>
                     <div className="flex flex-wrap gap-1.5 px-1">
@@ -451,9 +477,9 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                             onNavigate('banco');
                             setIsOpen(false);
                           }}
-                          className="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50/70 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-all cursor-pointer flex items-center gap-1.5 border border-blue-200/60 dark:border-blue-800/60"
+                          className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--accent-subtle)] text-[var(--primary-color)] hover:opacity-90 transition-all cursor-pointer flex items-center gap-1.5 border border-[var(--accent-border)]"
                         >
-                          <Building2 className="w-3 h-3 text-blue-500" />
+                          <Building2 className="w-3 h-3 text-[var(--primary-color)]" />
                           <span>{inst}</span>
                         </button>
                       ))}
@@ -464,7 +490,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                 {/* 4. SEÇÃO SIMULADOS OFICIAIS */}
                 {searchResults.simulados.length > 0 && (
                   <div>
-                    <div className="flex items-center gap-1.5 px-2 mb-1.5 text-xs font-bold text-slate-600 dark:text-slate-400">
+                    <div className="flex items-center gap-1.5 px-2 mb-1.5 text-xs font-bold text-zinc-600 dark:text-zinc-400">
                       <FileCheck2 className="w-3.5 h-3.5 text-purple-500" />
                       Simulados Oficiais
                     </div>
@@ -499,7 +525,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                 {/* 5. SEÇÃO CADERNOS */}
                 {searchResults.lists.length > 0 && (
                   <div>
-                    <div className="flex items-center gap-1.5 px-2 mb-1.5 text-xs font-bold text-slate-600 dark:text-slate-400">
+                    <div className="flex items-center gap-1.5 px-2 mb-1.5 text-xs font-bold text-zinc-600 dark:text-zinc-400">
                       <Folder className="w-3.5 h-3.5 text-amber-500" />
                       Minhas Listas & Pastas
                     </div>
@@ -513,10 +539,10 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                             onNavigate('banco');
                             setIsOpen(false);
                           }}
-                          className="w-full text-left p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer flex items-center justify-between text-xs font-bold text-slate-800 dark:text-slate-200"
+                          className="w-full text-left p-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all cursor-pointer flex items-center justify-between text-xs font-bold text-zinc-800 dark:text-zinc-200"
                         >
                           <span className="truncate">{l.title}</span>
-                          <span className="text-[11px] font-normal text-slate-400 shrink-0">
+                          <span className="text-[11px] font-normal text-zinc-400 shrink-0 tabular-nums">
                             {l.totalQuestions} questões
                           </span>
                         </button>
@@ -528,13 +554,13 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                 {/* SE NÃO ENCONTROU NADA ESPECÍFICO */}
                 {searchResults.total === 0 && (
                   <div className="text-center py-6 px-4 space-y-2">
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Nenhum resultado direto para <strong className="text-slate-800 dark:text-white">&quot;{query}&quot;</strong>.
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                      Nenhum resultado direto para <strong className="text-zinc-800 dark:text-white">&quot;{query}&quot;</strong>.
                     </p>
                     <button
                       type="button"
                       onClick={() => handleExecuteGeneralSearch()}
-                      className="px-4 py-2 rounded-xl text-xs font-bold text-white transition-all cursor-pointer"
+                      className="px-4 py-2 rounded-xl text-xs font-bold text-[var(--primary-contrast)] transition-all cursor-pointer"
                       style={{ backgroundColor: accentConfig.primaryHex }}
                     >
                       Filtrar questões com este termo no Banco
@@ -547,14 +573,14 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
 
           {/* RODAPÉ DO DROPDOWN COM AÇÃO PRINCIPAL */}
           {query.trim() && (
-            <div className="p-2 sm:p-3 bg-slate-50 dark:bg-slate-900/90 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:inline">
+            <div className="p-2 sm:p-3 bg-zinc-50 dark:bg-zinc-900/90 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+              <span className="text-[11px] text-zinc-500 dark:text-zinc-400 hidden sm:inline">
                 Dica: aperte <strong>Enter</strong> para pesquisar no acervo
               </span>
               <button
                 type="button"
                 onClick={() => handleExecuteGeneralSearch()}
-                className="w-full sm:w-auto px-4 py-2 rounded-xl text-xs font-bold text-white transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm ml-auto"
+                className="w-full sm:w-auto px-4 py-2 rounded-xl text-xs font-bold text-[var(--primary-contrast)] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm ml-auto"
                 style={{ backgroundColor: accentConfig.primaryHex }}
               >
                 <span>Ver resultados no Banco de Questões</span>

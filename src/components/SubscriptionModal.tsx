@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import {
   Check,
-  Sparkles,
+  Layers,
   Zap,
   ShieldCheck,
   AlertCircle,
@@ -133,7 +133,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
       onClick={handleClose}
     >
       <div
-        className="relative w-full max-w-5xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-8 max-h-[92dvh] overflow-y-auto overscroll-contain"
+        className="relative w-full max-w-5xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl sm:rounded-2xl shadow-2xl p-4 sm:p-8 max-h-[92dvh] overflow-y-auto overscroll-contain"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-end mb-2 sm:mb-0">
@@ -173,14 +173,14 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
           <>
             {/* Cabeçalho */}
             <div className="text-center max-w-2xl mx-auto mb-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-bold mb-3 border border-blue-500/20">
-                <Sparkles className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-subtle)] text-[var(--primary-color)] text-xs font-bold mb-3 border border-[var(--accent-border)]">
+                <Layers className="w-3.5 h-3.5" />
                 Planos de Preparação Médica de Alto Rendimento 2026 / 2027
               </div>
-              <h2 className="text-2xl sm:text-3xl font-heading font-black text-slate-900 dark:text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-heading font-black text-zinc-900 dark:text-white tracking-tight">
                 Acelere sua aprovação na residência médica
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">
+              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-2">
                 133k+ questões classificadas, psicometria TRI, gabaritos comentados cirúrgicos e provas na íntegra.
               </p>
             </div>
@@ -202,7 +202,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                           10% OFF Aplicado
                         </span>
                       </div>
-                      <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
+                      <div className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-0.5">
                         Indicação de <strong>{appliedReferral.referrerName}</strong>. Desconto aplicado nos valores abaixo!
                       </div>
                     </div>
@@ -211,16 +211,16 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                   <button
                     type="button"
                     onClick={handleRemoveCoupon}
-                    className="text-xs font-bold text-slate-500 hover:text-rose-500 underline transition-colors shrink-0 cursor-pointer"
+                    className="text-xs font-bold text-zinc-500 hover:text-rose-500 underline transition-colors shrink-0 cursor-pointer"
                   >
                     Remover código
                   </button>
                 </div>
               ) : (
-                <div className="p-3 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                <div className="p-3 sm:p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800">
                   <div className="flex items-center gap-2 mb-2">
                     <Tag className="w-4 h-4 text-amber-500" />
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                    <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
                       Tem um código de indicação de colega ou embaixador?
                     </span>
                   </div>
@@ -233,7 +233,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                         setCouponFeedback(null);
                       }}
                       placeholder="Código (ex: MED-LUCAS-10)"
-                      className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-base sm:text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-base sm:text-xs font-mono font-bold uppercase tracking-wider text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]/30"
                     />
                     <button
                       type="submit"
@@ -285,9 +285,9 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 return (
                   <div
                     key={plan.id}
-                    className={`flex flex-col pt-8 sm:pt-9 pb-5 px-5 rounded-3xl border transition-all relative ${isHighlighted
-                      ? 'border-2 shadow-xl bg-slate-900 text-white dark:bg-slate-950 ring-1 ring-white/10'
-                      : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 text-slate-900 dark:text-white'
+                    className={`flex flex-col pt-8 sm:pt-9 pb-5 px-5 rounded-2xl border transition-all relative ${isHighlighted
+                      ? 'border-2 shadow-xl bg-zinc-900 text-white dark:bg-zinc-950 ring-1 ring-white/10'
+                      : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/40 text-zinc-900 dark:text-white'
                       }`}
                     style={isHighlighted ? { borderColor: accentConfig.primaryHex } : {}}
                   >
@@ -303,7 +303,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
 
                     <div className="mb-4">
                       <div className="flex items-center justify-between gap-2 min-h-[44px]">
-                        <h3 className={`text-base font-black ${isHighlighted ? 'text-white' : 'text-slate-900 dark:text-slate-100'}`}>
+                        <h3 className={`text-base font-black ${isHighlighted ? 'text-white' : 'text-zinc-900 dark:text-zinc-100'}`}>
                           {plan.name}
                         </h3>
                         {hasDiscount && (
@@ -318,20 +318,20 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                         <>
                           <div className="mt-2.5">
                             {hasDiscount && (
-                              <div className="text-[11px] line-through text-slate-400 font-medium">
+                              <div className="text-[11px] line-through text-zinc-400 font-medium">
                                 De R$ {origMonthly.toFixed(2).replace('.', ',')}/mês
                               </div>
                             )}
                             <div className="flex items-baseline gap-1">
-                              <span className="text-xs text-slate-400 font-bold">R$ </span>
+                              <span className="text-xs text-zinc-400 font-bold">R$ </span>
                               <span className={`text-3xl font-black tracking-tight ${hasDiscount ? 'text-emerald-400' : ''}`}>
                                 {discMonthly.toFixed(2).replace('.', ',')}
                               </span>
-                              <span className="text-xs text-slate-400">/mês</span>
+                              <span className="text-xs text-zinc-400">/mês</span>
                             </div>
                           </div>
 
-                          <div className="text-[11px] text-slate-400 mt-1">
+                          <div className="text-[11px] text-zinc-400 mt-1">
                             {plan.maxInstallments > 1 ? (
                               <>
                                 {hasDiscount ? (
@@ -346,7 +346,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                                 <div className="text-[10px] mt-0.5">
                                   {hasDiscount ? (
                                     <span>
-                                      <span className="line-through text-slate-500 mr-1.5">
+                                      <span className="line-through text-zinc-500 mr-1.5">
                                         R$ {origTotal.toFixed(2).replace('.', ',')}
                                       </span>
                                       <strong className="text-emerald-400 font-bold">
@@ -362,7 +362,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                               <div>
                                 {hasDiscount ? (
                                   <span>
-                                    <span className="line-through text-slate-500 mr-1.5">
+                                    <span className="line-through text-zinc-500 mr-1.5">
                                       R$ {origTotal.toFixed(2).replace('.', ',')}
                                     </span>
                                     <strong className="text-emerald-400 font-bold">
@@ -386,11 +386,11 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                     </div>
 
                     {/* Features do Plano */}
-                    <ul className="space-y-2 text-xs flex-1 my-3 text-slate-300 dark:text-slate-300">
+                    <ul className="space-y-2 text-xs flex-1 my-3 text-zinc-300 dark:text-zinc-300">
                       {plan.features.map((feat, idx) => (
                         <li key={idx} className="flex items-start gap-1.5 text-[11px]">
                           <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                          <span className={isHighlighted ? 'text-slate-200' : 'text-slate-600 dark:text-slate-300'}>
+                          <span className={isHighlighted ? 'text-zinc-200' : 'text-zinc-600 dark:text-zinc-300'}>
                             {feat}
                           </span>
                         </li>
@@ -405,7 +405,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                       }}
                       className={`w-full py-3 rounded-2xl font-black text-xs transition-transform hover:scale-[1.02] flex items-center justify-center gap-1.5 mt-2 cursor-pointer shadow-md ${isHighlighted
                         ? 'text-white'
-                        : 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                        : 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900'
                         }`}
                       style={isHighlighted ? { backgroundColor: accentConfig.primaryHex } : {}}
                     >
@@ -418,10 +418,10 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
             </div>
 
             {/* Rodapé e Garantias */}
-            <div className="mt-8 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-4">
+            <div className="mt-8 pt-5 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 gap-4">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                <span className="font-bold text-slate-700 dark:text-slate-300">
+                <span className="font-bold text-zinc-700 dark:text-zinc-300">
                   Garantia Incondicional de 7 Dias:
                 </span>
                 <span>Reembolso 100% garantido diretamente no painel.</span>

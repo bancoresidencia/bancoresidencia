@@ -38,7 +38,7 @@ export const DegenerationsCard: React.FC = () => {
     {
       name: '4. Degeneração Calcificada',
       tag: 'Típica da Pós-Menopausa',
-      tagColor: 'bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-500/30',
+      tagColor: 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border-[var(--accent-border)]',
       mecanismo: 'Calcificação distrófica com precipitação de sais de cálcio e fosfato em miócitos isquêmicos.',
       clinica: 'Achado incidental assintomático ("pedra pélvica" com sombra densa em radiografias simples).',
       conduta: 'Conservadora. Não requer tratamento cirúrgico nem medicamentoso.'

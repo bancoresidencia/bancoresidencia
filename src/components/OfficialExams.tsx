@@ -50,7 +50,7 @@ const InstitutionLogo: React.FC<{ inst: OfficialInstitution; size?: 'sm' | 'md' 
   if (inst.logoSlug && !imgError) {
     return (
       <div
-        className={`${dim} rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center p-1.5 shrink-0 shadow-xs overflow-hidden`}
+        className={`${dim} rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center p-1.5 shrink-0 shadow-xs overflow-hidden`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -66,7 +66,7 @@ const InstitutionLogo: React.FC<{ inst: OfficialInstitution; size?: 'sm' | 'md' 
 
   return (
     <div
-      className={`${dim} rounded-xl flex items-center justify-center font-heading font-black text-xs shrink-0 shadow-xs uppercase tracking-tight border border-slate-200/80 dark:border-slate-800 transition-transform group-hover:scale-105`}
+      className={`${dim} rounded-xl flex items-center justify-center font-heading font-black text-xs shrink-0 shadow-xs uppercase tracking-tight border border-zinc-200/80 dark:border-zinc-800 transition-transform group-hover:scale-105`}
       style={{
         backgroundColor: accentConfig.bgRgba,
         color: accentConfig.primaryHex
@@ -84,7 +84,7 @@ const InstitutionCardBackground: React.FC<{ inst: OfficialInstitution }> = ({ in
 
   return (
     <div
-      className="absolute inset-0 pointer-events-none select-none overflow-hidden rounded-3xl"
+      className="absolute inset-0 pointer-events-none select-none overflow-hidden rounded-2xl"
       aria-hidden="true"
     >
       <div
@@ -190,7 +190,7 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* 1. CABEÇALHO BENTO CARD UNIFICADO */}
-      <div className="bento-card bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-6 sm:p-7 shadow-xs space-y-5">
+      <div className="bento-card bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-7 shadow-xs space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div
@@ -203,7 +203,7 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
               <BookOpen className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="font-heading text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+              <h1 className="font-heading text-xl sm:text-2xl font-black text-zinc-900 dark:text-white tracking-tight">
                 Provas Oficiais na Íntegra
               </h1>
             </div>
@@ -211,17 +211,17 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
 
           {/* Badges de Métricas Globais com Alto Contraste no Modo Escuro */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80">
+            <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/80">
               {catalogStats.totalInstitutions} Instituições
             </span>
-            <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80">
+            <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/80">
               {catalogStats.totalExams.toLocaleString('pt-BR')} Cadernos
             </span>
           </div>
         </div>
 
         {/* 2. ABAS DE MODALIDADE ESTILO PILL */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-slate-100 dark:border-slate-800/60">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-zinc-100 dark:border-zinc-800/60">
           {modalities.map((m) => {
             const isSelected = selectedModality === m.id;
             return (
@@ -236,7 +236,7 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
                 }}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${isSelected
                     ? 'text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60'
+                    : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60'
                   }`}
                 style={{
                   backgroundColor: isSelected ? accentConfig.primaryHex : undefined
@@ -246,7 +246,7 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
                 <span
                   className={`text-[10px] font-black px-1.5 py-0.2 rounded-md ${isSelected
                       ? 'bg-white/20 text-white'
-                      : 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                      : 'bg-zinc-200/80 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300'
                     }`}
                 >
                   {m.examsCount}
@@ -260,7 +260,7 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
         <div className="space-y-3 pt-1">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" />
               <input
                 type="text"
                 value={searchQuery}
@@ -279,7 +279,7 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -287,7 +287,7 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-500">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>Estado:</span>
               </div>
@@ -307,7 +307,7 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
 
           {/* Chips de Acesso Rápido para as Bancas mais procuradas */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider shrink-0 mr-1">
+            <span className="text-[11px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider shrink-0 mr-1">
               Populares:
             </span>
             {featuredInstitutions.map((feat) => (
@@ -316,8 +316,8 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
                 type="button"
                 onClick={() => handleSelectInstitution(feat)}
                 className={`px-2.5 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 border ${selectedInstitution?.id === feat.id
-                    ? 'border-blue-500 text-blue-600 dark:text-blue-400 bg-blue-500/10'
-                    : 'bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
+                    ? 'border-[var(--accent-border)] text-[var(--primary-color)] bg-[var(--accent-subtle)]'
+                    : 'bg-white dark:bg-zinc-900/60 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700'
                   }`}
               >
                 {feat.shortName}
@@ -338,21 +338,21 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
               <button
                 type="button"
                 onClick={handleResetToInstitutions}
-                className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer shrink-0 active:scale-95"
+                className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 bg-zinc-100 dark:bg-zinc-800/90 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer shrink-0 active:scale-95"
                 title="Voltar para todas as instituições"
                 aria-label="Voltar para todas as instituições"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
 
-              <div className="h-4 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block" />
+              <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-800 hidden sm:block" />
 
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs min-w-0">
-                <span className="text-slate-400">Modalidade:</span>
-                <span className="font-bold text-slate-700 dark:text-slate-300 capitalize">
+                <span className="text-zinc-400">Modalidade:</span>
+                <span className="font-bold text-zinc-700 dark:text-zinc-300 capitalize">
                   {selectedModality === 'todas' ? 'Todas as Provas' : selectedModality.replace('_', ' ')}
                 </span>
-                <span className="text-slate-400">›</span>
+                <span className="text-zinc-400">›</span>
                 <span
                   className="font-black truncate max-w-[160px] sm:max-w-none"
                   style={{ color: accentConfig.primaryHex }}
@@ -361,8 +361,8 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
                 </span>
                 {activeYear && (
                   <>
-                    <span className="text-slate-400">›</span>
-                    <span className="font-mono font-bold text-slate-900 dark:text-white">
+                    <span className="text-zinc-400">›</span>
+                    <span className="font-mono font-bold text-zinc-900 dark:text-white">
                       {activeYear}
                     </span>
                   </>
@@ -374,7 +374,7 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
               <button
                 type="button"
                 onClick={() => setSelectedExam(null)}
-                className="text-xs font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                className="text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
               >
                 Trocar Caderno
               </button>
@@ -382,21 +382,21 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
           </div>
 
           {/* Banner Resumo da Instituição */}
-          <div className="bento-card bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="bento-card bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <InstitutionLogo inst={selectedInstitution} />
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-heading font-black text-lg sm:text-xl text-slate-900 dark:text-white tracking-tight">
+                  <h2 className="font-heading font-black text-lg sm:text-xl text-zinc-900 dark:text-white tracking-tight">
                     {selectedInstitution.shortName}
                   </h2>
                   {selectedInstitution.state && (
-                    <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
                       {selectedInstitution.state}
                     </span>
                   )}
                 </div>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
                   {selectedInstitution.name}
                 </p>
               </div>
@@ -404,10 +404,10 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
 
             {/* Badges estilizados com alto contraste no modo escuro */}
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80">
+              <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/80">
                 {selectedInstitution.modalityYearsCount ?? selectedInstitution.years.length} Anos Disponíveis
               </span>
-              <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80">
+              <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/80">
                 {selectedInstitution.modalityExamCount ?? selectedInstitution.examCount} Cadernos
               </span>
             </div>
@@ -415,7 +415,7 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
 
           {/* Seletor de Anos Horizontal */}
           <div className="space-y-2">
-            <h3 className="font-heading font-black text-sm text-slate-900 dark:text-white px-1">
+            <h3 className="font-heading font-black text-sm text-zinc-900 dark:text-white px-1">
               Selecione o Ano da Prova
             </h3>
             <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
@@ -441,7 +441,7 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
                     <span
                       className={`text-[10px] px-1.5 py-0.2 rounded-md ${isActive
                           ? 'bg-white/20 text-white'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60'
+                          : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-700/60'
                         }`}
                     >
                       {y.examsCount} {y.examsCount === 1 ? 'caderno' : 'cadernos'}
@@ -456,10 +456,10 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
           {activeYear && (
             <div className="space-y-4 pt-2">
               <div className="flex items-center justify-between px-1">
-                <h3 className="font-heading font-black text-base text-slate-900 dark:text-white">
+                <h3 className="font-heading font-black text-base text-zinc-900 dark:text-white">
                   Cadernos Oficiais • {activeYear} ({activeBooklets.length})
                 </h3>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-zinc-400">
                   Selecione o caderno para iniciar
                 </span>
               </div>
@@ -481,21 +481,21 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
                   return (
                     <div
                       key={exam.id}
-                      className={`bento-card bg-white dark:bg-[var(--bg-card)] border rounded-3xl p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between space-y-4 shadow-xs ${isSelected
-                          ? 'ring-2 ring-blue-500 border-transparent shadow-md'
-                          : 'border-slate-200 dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700'
+                      className={`bento-card bg-white dark:bg-[var(--bg-card)] border rounded-2xl p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between space-y-4 shadow-xs ${isSelected
+                          ? 'ring-2 ring-[var(--primary-color)]/30 border-transparent shadow-md'
+                          : 'border-zinc-200 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700'
                         }`}
                     >
                       <div className="space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                          <h4 className="font-heading font-black text-base text-slate-900 dark:text-white">
+                          <h4 className="font-heading font-black text-base text-zinc-900 dark:text-white">
                             {selectedInstitution.shortName} • {bookletLabel}
                           </h4>
                         </div>
 
                         {/* Metadados com Total Nominal limpos */}
-                        <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                          <span className="font-bold text-slate-700 dark:text-slate-300">
+                        <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+                          <span className="font-bold text-zinc-700 dark:text-zinc-300">
                             {nominalTotal} questões
                           </span>
                           <span>•</span>
@@ -504,7 +504,7 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
                       </div>
 
                       {/* Botões de Ação Imediata com Estilo Escuro e Alto Contraste */}
-                      <div className="grid grid-cols-1 xs:grid-cols-2 gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/60">
+                      <div className="grid grid-cols-1 xs:grid-cols-2 gap-2.5 pt-3 border-t border-zinc-100 dark:border-zinc-800/60">
                         <button
                           type="button"
                           onClick={() =>
@@ -540,7 +540,7 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
                               'study'
                             )
                           }
-                          className="min-h-[42px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-bold bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer touch-manipulation"
+                          className="min-h-[42px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-bold bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer touch-manipulation"
                         >
                           <BookOpen className="w-3.5 h-3.5 shrink-0" />
                           <span className="whitespace-nowrap">Estudo Comentado</span>
@@ -559,10 +559,10 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
         /* ========================================================================= */
         <div className="space-y-4">
           <div className="flex items-center justify-between px-1">
-            <h2 className="font-heading font-black text-sm sm:text-base text-slate-900 dark:text-white">
+            <h2 className="font-heading font-black text-sm sm:text-base text-zinc-900 dark:text-white">
               Instituições Médicas ({filteredInstitutions.length})
             </h2>
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-zinc-400">
               Ordenadas por maior volume de provas
             </span>
           </div>
@@ -575,22 +575,22 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
                     key={inst.id}
                     type="button"
                     onClick={() => handleSelectInstitution(inst)}
-                    className="relative overflow-hidden bento-card bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 rounded-3xl p-4 sm:p-5 transition-all duration-200 text-left flex items-center group cursor-pointer hover:shadow-md"
+                    className="relative overflow-hidden bento-card bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 rounded-2xl p-4 sm:p-5 transition-all duration-200 text-left flex items-center group cursor-pointer hover:shadow-md"
                   >
                     <InstitutionCardBackground inst={inst} />
 
                     <div className="space-y-1 min-w-0 relative z-10">
                       <div className="flex items-center gap-2">
-                        <h3 className="font-heading font-black text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors truncate">
+                        <h3 className="font-heading font-black text-base sm:text-lg text-zinc-900 dark:text-white group-hover:text-[var(--primary-color)] transition-colors truncate">
                           {inst.shortName}
                         </h3>
                         {inst.state && (
-                          <span className="text-[10px] font-bold font-mono px-1.5 py-0.5 rounded-md bg-slate-100/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-400 backdrop-blur-xs">
+                          <span className="text-[10px] font-bold font-mono px-1.5 py-0.5 rounded-md bg-zinc-100/90 dark:bg-zinc-800/90 text-zinc-600 dark:text-zinc-400 backdrop-blur-xs">
                             {inst.state}
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1">
                         {inst.name}
                       </p>
                     </div>
@@ -612,12 +612,12 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
               )}
             </>
           ) : (
-            <div className="bento-card bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-10 text-center space-y-2">
-              <Building2 className="w-8 h-8 text-slate-400 mx-auto" />
-              <h3 className="font-heading font-black text-sm text-slate-900 dark:text-white">
+            <div className="bento-card bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-10 text-center space-y-2">
+              <Building2 className="w-8 h-8 text-zinc-400 mx-auto" />
+              <h3 className="font-heading font-black text-sm text-zinc-900 dark:text-white">
                 Nenhuma instituição encontrada
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 Tente buscar por outro termo ou alterar o filtro de estado.
               </p>
             </div>

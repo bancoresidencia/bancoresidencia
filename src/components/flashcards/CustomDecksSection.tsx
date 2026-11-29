@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import {
-  Sparkles,
+  Layers,
   Plus,
   Play,
   Trash2,
@@ -124,7 +124,7 @@ export const CustomDecksSection: React.FC<CustomDecksSectionProps> = ({
     }
     if (type === 'novo') {
       return (
-        <span className="font-mono font-bold text-blue-600 dark:text-blue-400">
+        <span className="font-mono font-bold text-[var(--primary-color)]">
           {val}
         </span>
       );
@@ -146,13 +146,13 @@ export const CustomDecksSection: React.FC<CustomDecksSectionProps> = ({
   return (
     <div className="space-y-4">
       {/* Barra de Controle de Baralhos Personalizados */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 p-3 sm:p-4 rounded-2xl shadow-xs">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-3 sm:p-4 rounded-2xl shadow-xs">
         <div className="flex items-center gap-3">
           <div
             className="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 shadow-2xs"
             style={{ backgroundColor: accentConfig.primaryHex }}
           >
-            <Sparkles className="w-4 h-4 stroke-[2.2]" />
+            <Layers className="w-4 h-4 stroke-[2.2]" />
           </div>
 
           <div>
@@ -181,12 +181,12 @@ export const CustomDecksSection: React.FC<CustomDecksSectionProps> = ({
 
       {/* Lista / Tabela de Baralhos ou Empty State */}
       {decks.length === 0 ? (
-        <div className="bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 rounded-2xl p-8 sm:p-12 text-center shadow-xs space-y-4">
+        <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-8 sm:p-12 text-center shadow-xs space-y-4">
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center text-white mx-auto shadow-md"
             style={{ backgroundColor: accentConfig.primaryHex }}
           >
-            <Sparkles className="w-7 h-7" />
+            <Layers className="w-7 h-7" />
           </div>
 
           <div className="max-w-md mx-auto space-y-1.5">
@@ -211,11 +211,11 @@ export const CustomDecksSection: React.FC<CustomDecksSectionProps> = ({
           </div>
         </div>
       ) : (
-        <div className="bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 rounded-2xl shadow-xs overflow-hidden">
+        <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl shadow-xs overflow-hidden">
           {/* Cabeçalho Anki */}
           <div className="grid grid-cols-12 items-center px-3.5 sm:px-4 py-2.5 bg-zinc-50/90 dark:bg-zinc-900/80 border-b border-zinc-200 dark:border-zinc-800 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 select-none">
             <div className="col-span-6 sm:col-span-8 truncate">Baralho Personalizado</div>
-            <div className="col-span-2 sm:col-span-1 text-right text-blue-600 dark:text-blue-400">Novo</div>
+            <div className="col-span-2 sm:col-span-1 text-right text-[var(--primary-color)]">Novo</div>
             <div className="col-span-2 sm:col-span-1 text-right text-rose-600 dark:text-rose-400">
               <span className="sm:hidden">Apr.</span>
               <span className="hidden sm:inline">Aprender</span>
@@ -249,7 +249,7 @@ export const CustomDecksSection: React.FC<CustomDecksSectionProps> = ({
                     className="col-span-6 sm:col-span-8 flex items-center gap-2.5 sm:gap-3 min-w-0 pr-2 cursor-pointer touch-manipulation"
                   >
                     <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
-                      <Sparkles className="w-4 h-4" />
+                      <Layers className="w-4 h-4" />
                     </div>
 
                     <div className="min-w-0 space-y-1">
@@ -261,7 +261,7 @@ export const CustomDecksSection: React.FC<CustomDecksSectionProps> = ({
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${deck.deckType === 'smart' ||
                               (deck.dynamicFilters && deck.dynamicFilters.length > 0)
-                              ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20'
+                              ? 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border-[var(--accent-border)]'
                               : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
                             }`}
                         >
@@ -347,7 +347,7 @@ export const CustomDecksSection: React.FC<CustomDecksSectionProps> = ({
                                 `Estudo Personalizado: ${deck.name}`
                               )
                             }
-                            className="inline-flex items-center gap-1 px-2 py-1.5 sm:p-1.5 min-h-[34px] sm:min-h-0 rounded-lg text-[11px] font-bold text-zinc-400 hover:text-white hover:bg-blue-600 transition-colors cursor-pointer touch-manipulation"
+                            className="inline-flex items-center gap-1 px-2 py-1.5 sm:p-1.5 min-h-[34px] sm:min-h-0 rounded-lg text-[11px] font-bold text-zinc-400 hover:text-white hover:bg-[var(--primary-hover)] transition-colors cursor-pointer touch-manipulation"
                             title="Estudo Personalizado (Sem alterar FSRS)"
                           >
                             <RotateCw className="w-3.5 h-3.5" />
@@ -361,7 +361,7 @@ export const CustomDecksSection: React.FC<CustomDecksSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => handleEditDeck(deck)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:p-1.5 min-h-[34px] sm:min-h-0 rounded-lg text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-800/80 sm:bg-transparent text-zinc-600 dark:text-zinc-300 sm:text-zinc-400 hover:text-blue-500 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer touch-manipulation"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:p-1.5 min-h-[34px] sm:min-h-0 rounded-lg text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-800/80 sm:bg-transparent text-zinc-600 dark:text-zinc-300 sm:text-zinc-400 hover:text-[var(--primary-color)] hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer touch-manipulation"
                       title="Editar composição do baralho"
                     >
                       <Edit2 className="w-3.5 h-3.5" />

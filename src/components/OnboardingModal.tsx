@@ -13,7 +13,6 @@ import { Logo } from '@/components/Logo';
 import { BackArrowButton } from '@/components/ui/BackArrowButton';
 import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
 import {
-  Sparkles,
   Gift,
   CheckCircle2,
   ChevronRight,
@@ -316,20 +315,20 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl bg-white dark:bg-[#16171a] border border-slate-200 dark:border-zinc-800 rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col max-h-[calc(100dvh-1.25rem)] sm:max-h-[92dvh] overflow-hidden"
+        className="relative w-full max-w-2xl bg-white dark:bg-[#16171a] border border-zinc-200 dark:border-zinc-800 rounded-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[calc(100dvh-1.25rem)] sm:max-h-[92dvh] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
 
         {/* Barra Superior com Progresso */}
-        <div className="p-3.5 sm:p-6 border-b border-slate-100 dark:border-zinc-800/80 bg-slate-50/70 dark:bg-zinc-900/40 shrink-0">
+        <div className="p-3.5 sm:p-6 border-b border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-900/40 shrink-0">
           <div className="flex items-center justify-between gap-2 sm:gap-4">
             <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
               <Logo variant="full" className="h-7 sm:h-9 w-auto max-w-[125px] sm:max-w-[180px] shrink-0" />
-              <div className="min-w-0 border-l border-slate-200 dark:border-zinc-800 pl-2.5 sm:pl-3">
-                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-800 inline-block">
+              <div className="min-w-0 border-l border-zinc-200 dark:border-zinc-800 pl-2.5 sm:pl-3">
+                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)] inline-block">
                   Onboarding
                 </span>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-0.5 truncate">
+                <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block mt-0.5 truncate">
                   {currentStep <= 7 ? `Passo ${currentStep}/7 · ${stepTitles[currentStep]}` : 'Tudo pronto!'}
                 </span>
               </div>
@@ -345,7 +344,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                       ? 'w-6 shadow-xs'
                       : s < currentStep
                         ? 'w-2 bg-emerald-500'
-                        : 'w-2 bg-slate-200 dark:bg-zinc-800'
+                        : 'w-2 bg-zinc-200 dark:bg-zinc-800'
                       }`}
                     style={s === currentStep ? { backgroundColor: accentConfig.primaryHex } : {}}
                   />
@@ -363,7 +362,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
 
           {/* Barra de Progresso Mobile Contínua */}
           {currentStep <= 7 && (
-            <div className="sm:hidden mt-2.5 h-1.5 w-full rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
+            <div className="sm:hidden mt-2.5 h-1.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
               <div
                 className="h-full rounded-full transition-all duration-300"
                 style={{
@@ -387,10 +386,10 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto mb-3 shadow-inner">
                   <Gift className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white tracking-tight">
                   Alguém te indicou o Hippocampus?
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5">
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1.5">
                   Se um amigo, colega ou embaixador te recomendou a plataforma, registre o código para garantir{' '}
                   <strong className="text-emerald-600 dark:text-emerald-400 font-bold">10% de desconto imediato</strong>. Se não tiver, seguimos normalmente!
                 </p>
@@ -404,17 +403,17 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                     onClick={() => setHasReferralCode(true)}
                     className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${hasReferralCode === true
                       ? 'border-2 bg-amber-50/50 dark:bg-amber-950/20 shadow-sm'
-                      : 'border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 bg-slate-50/40 dark:bg-zinc-900/30'
+                      : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 bg-zinc-50/40 dark:bg-zinc-900/30'
                       }`}
                     style={hasReferralCode === true ? { borderColor: accentConfig.primaryHex } : {}}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="font-extrabold text-sm text-slate-900 dark:text-white">
+                      <span className="font-extrabold text-sm text-zinc-900 dark:text-white">
                         Tenho um código
                       </span>
                       {hasReferralCode === true && <CheckCircle2 className="w-4 h-4 text-emerald-500" />}
                     </div>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
                       Um colega ou embaixador me indicou.
                     </p>
                   </button>
@@ -426,17 +425,17 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                       handleSkipReferral();
                     }}
                     className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${hasReferralCode === false
-                      ? 'border-2 bg-slate-100 dark:bg-zinc-800 shadow-sm'
-                      : 'border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 bg-slate-50/40 dark:bg-zinc-900/30'
+                      ? 'border-2 bg-zinc-100 dark:bg-zinc-800 shadow-sm'
+                      : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 bg-zinc-50/40 dark:bg-zinc-900/30'
                       }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="font-extrabold text-sm text-slate-900 dark:text-white">
+                      <span className="font-extrabold text-sm text-zinc-900 dark:text-white">
                         Não tenho código
                       </span>
-                      {hasReferralCode === false && <Check className="w-4 h-4 text-slate-500" />}
+                      {hasReferralCode === false && <Check className="w-4 h-4 text-zinc-500" />}
                     </div>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
                       Conheci o Hippocampus de outra forma.
                     </p>
                   </button>
@@ -457,7 +456,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                           if (e.key === 'Enter') handleValidateReferral();
                         }}
                         placeholder="Ex: RESIDENCIA10 ou MED-LUCAS-10"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900 text-slate-900 dark:text-white font-mono font-bold text-center tracking-wider placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm"
+                        className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-white font-mono font-bold text-center tracking-wider placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]/30 transition-all text-sm"
                       />
                     </div>
 
@@ -501,13 +500,13 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
           {currentStep === 2 && (
             <div className="space-y-6 animate-in slide-in-from-right-4 duration-200">
               <div className="text-center max-w-md mx-auto">
-                <div className="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center mx-auto mb-3 shadow-inner">
+                <div className="w-12 h-12 rounded-2xl bg-[var(--accent-subtle)] text-[var(--primary-color)] flex items-center justify-center mx-auto mb-3 shadow-inner">
                   <Target className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white tracking-tight">
                   O que você vai estudar?
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
                   Escolha seu objetivo para encontrar questões, revisões e pesos psicométricos alinhados ao seu foco.
                 </p>
               </div>
@@ -547,14 +546,14 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                       type="button"
                       onClick={() => setObjective(item.id as typeof objective)}
                       className={`p-4 rounded-2xl border text-left transition-all relative flex flex-col justify-between cursor-pointer ${isSelected
-                        ? 'border-2 bg-blue-50/50 dark:bg-blue-950/20 shadow-md'
-                        : 'border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 bg-slate-50/30 dark:bg-zinc-900/30'
+                        ? 'border-2 bg-[var(--accent-subtle)] shadow-md'
+                        : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 bg-zinc-50/30 dark:bg-zinc-900/30'
                         }`}
                       style={isSelected ? { borderColor: accentConfig.primaryHex } : {}}
                     >
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="font-extrabold text-sm text-slate-900 dark:text-white">
+                          <span className="font-extrabold text-sm text-zinc-900 dark:text-white">
                             {item.title}
                           </span>
                           {isSelected && (
@@ -564,7 +563,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                             />
                           )}
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
                           {item.desc}
                         </p>
                       </div>
@@ -584,17 +583,17 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mx-auto mb-3 shadow-inner">
                   <GraduationCap className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white tracking-tight">
                   De qual faculdade você é?
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
                   Sua faculdade ajuda a calibrar suas comparações de desempenho e contextualizar seus estudos.
                 </p>
               </div>
 
               <div className="max-w-md mx-auto space-y-3">
                 <div className="relative">
-                  <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400" />
+                  <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-zinc-400" />
                   <input
                     type="text"
                     value={collegeInput}
@@ -603,11 +602,11 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                       setCollegeSearch(e.target.value);
                     }}
                     placeholder="Digite ou busque sua universidade..."
-                    className="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900/50 text-slate-900 dark:text-white text-xs font-semibold placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full pl-10 pr-4 py-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50 text-zinc-900 dark:text-white text-xs font-semibold placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]/30"
                   />
                 </div>
 
-                <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-1">
+                <div className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider px-1">
                   Sugestões rápidas:
                 </div>
 
@@ -620,8 +619,8 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                         type="button"
                         onClick={() => setCollegeInput(c)}
                         className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs transition-colors flex items-center justify-between cursor-pointer ${isSelected
-                          ? 'bg-blue-50 dark:bg-blue-950/30 font-bold text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-900'
-                          : 'hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-700 dark:text-slate-300'
+                          ? 'bg-[var(--accent-subtle)] font-bold text-[var(--primary-color)] border border-[var(--accent-border)]'
+                          : 'hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
                           }`}
                       >
                         <span className="truncate">{c}</span>
@@ -634,7 +633,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setCollegeInput('Estudei no exterior / Não listada')}
-                  className="w-full py-2.5 text-center text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer"
+                  className="w-full py-2.5 text-center text-xs font-semibold text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors cursor-pointer"
                 >
                   Minha faculdade não está na lista / estudei no exterior
                 </button>
@@ -651,10 +650,10 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto mb-3 shadow-inner">
                   <Calendar className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white tracking-tight">
                   Qual é o seu prazo de aprovação?
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
                   Com um prazo em mente, calibramos o ritmo ideal de questões e o cronômetro do seu ciclo.
                 </p>
               </div>
@@ -700,13 +699,13 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                       onClick={() => setDeadline(item.id)}
                       className={`p-4 rounded-2xl border text-left transition-all flex flex-col justify-between cursor-pointer ${isSelected
                         ? 'border-2 bg-amber-50/40 dark:bg-amber-950/20 shadow-md'
-                        : 'border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 bg-slate-50/30 dark:bg-zinc-900/30'
+                        : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 bg-zinc-50/30 dark:bg-zinc-900/30'
                         }`}
                       style={isSelected ? { borderColor: accentConfig.primaryHex } : {}}
                     >
                       <div>
                         <div className="flex items-center justify-between mb-1">
-                          <span className="font-extrabold text-sm text-slate-900 dark:text-white">
+                          <span className="font-extrabold text-sm text-zinc-900 dark:text-white">
                             {item.title}
                           </span>
                           {isSelected && (
@@ -716,7 +715,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                             />
                           )}
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
                           {item.desc}
                         </p>
                       </div>
@@ -736,10 +735,10 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto mb-3 shadow-inner">
                   <Building2 className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white tracking-tight">
                   Quais provas são seu foco?
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
                   Diga quais bancas ou hospitais importam para você. Mais de 290 instituições disponíveis.
                 </p>
               </div>
@@ -756,7 +755,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                         onClick={() => setSelectedExamInst(inst)}
                         className={`text-xs px-3 py-1.5 rounded-full font-bold transition-all cursor-pointer ${isSelected
                           ? 'bg-emerald-600 text-white shadow-xs'
-                          : 'bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-zinc-700'
+                          : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700'
                           }`}
                       >
                         {inst}
@@ -766,17 +765,17 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 </div>
 
                 <div className="relative">
-                  <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400" />
+                  <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-zinc-400" />
                   <input
                     type="text"
                     value={examSearch}
                     onChange={(e) => setExamSearch(e.target.value)}
                     placeholder="Buscar por sigla ou estado (ex: ENARE, USP, UNICAMP, PSU-MG)..."
-                    className="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900/50 text-slate-900 dark:text-white text-xs font-semibold placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full pl-10 pr-4 py-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50 text-zinc-900 dark:text-white text-xs font-semibold placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]/30"
                   />
                 </div>
 
-                <div className="max-h-52 overflow-y-auto space-y-1.5 pr-1 divide-y divide-slate-100 dark:divide-zinc-800/40">
+                <div className="max-h-52 overflow-y-auto space-y-1.5 pr-1 divide-y divide-zinc-100 dark:divide-zinc-800/40">
                   {filteredInstitutions.map((inst) => {
                     const isSelected = selectedExamInst === inst.shortName || selectedExamInst === inst.name;
                     return (
@@ -786,28 +785,28 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                         onClick={() => setSelectedExamInst(inst.shortName)}
                         className={`w-full text-left p-3 rounded-xl text-xs transition-all flex items-center justify-between cursor-pointer ${isSelected
                           ? 'bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/80'
-                          : 'hover:bg-slate-100 dark:hover:bg-zinc-800/60'
+                          : 'hover:bg-zinc-100 dark:hover:bg-zinc-800/60'
                           }`}
                       >
                         <div className="min-w-0 pr-2">
                           <div className="flex items-center gap-2">
-                            <span className="font-extrabold text-slate-900 dark:text-white text-xs">
+                            <span className="font-extrabold text-zinc-900 dark:text-white text-xs">
                               {inst.shortName}
                             </span>
                             {inst.state && (
-                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-200 dark:bg-zinc-800 text-slate-600 dark:text-slate-400">
+                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">
                                 {inst.state}
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                          <div className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate mt-0.5">
                             {inst.name}
                           </div>
                         </div>
 
                         <div className="text-right shrink-0 flex items-center gap-2">
                           {inst.totalQuestions && (
-                            <span className="text-[10px] text-slate-400 font-medium">
+                            <span className="text-[10px] text-zinc-400 font-medium">
                               {inst.totalQuestions} questões
                             </span>
                           )}
@@ -832,10 +831,10 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 <div className="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto mb-3 shadow-inner">
                   <Award className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white tracking-tight">
                   Qual especialidade quer seguir?
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
                   Personalizamos as notas de corte e a distribuição de temas para a sua especialidade pretendida.
                 </p>
               </div>
@@ -847,7 +846,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   onClick={() => setSpecialty('Ainda não sei / vou decidir depois')}
                   className={`w-full p-3 rounded-xl border text-xs font-bold transition-all cursor-pointer flex items-center justify-between ${specialty === 'Ainda não sei / vou decidir depois'
                     ? 'border-2 border-rose-500 bg-rose-50/50 dark:bg-rose-950/20 text-rose-700 dark:text-rose-300'
-                    : 'border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-zinc-800'
+                    : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                     }`}
                 >
                   <span>Ainda não sei / vou decidir depois</span>
@@ -855,13 +854,13 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 </button>
 
                 <div className="relative">
-                  <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400" />
+                  <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-zinc-400" />
                   <input
                     type="text"
                     value={specialtySearch}
                     onChange={(e) => setSpecialtySearch(e.target.value)}
                     placeholder="Buscar especialidade médica..."
-                    className="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900/50 text-slate-900 dark:text-white text-xs font-semibold placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full pl-10 pr-4 py-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50 text-zinc-900 dark:text-white text-xs font-semibold placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]/30"
                   />
                 </div>
 
@@ -875,7 +874,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                         onClick={() => setSpecialty(spec)}
                         className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs transition-colors flex items-center justify-between cursor-pointer ${isSelected
                           ? 'bg-rose-50 dark:bg-rose-950/30 font-bold text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900'
-                          : 'hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-700 dark:text-slate-300'
+                          : 'hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
                           }`}
                       >
                         <span>{spec}</span>
@@ -895,21 +894,21 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
             <div className="space-y-6 animate-in slide-in-from-right-4 duration-200">
               <div className="text-center max-w-md mx-auto">
                 <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto mb-3 shadow-inner">
-                  <Sparkles className="w-6 h-6" />
+                  <Layers className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white tracking-tight">
                   Confira seu plano de partida
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
                   Confira suas escolhas antes de acessar. Você pode clicar em <strong className="font-bold">Editar</strong> em qualquer item para ajustá-lo.
                 </p>
               </div>
 
-              <div className="max-w-lg mx-auto bg-slate-50 dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-3.5">
+              <div className="max-w-lg mx-auto bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 space-y-3.5">
 
                 {/* 1. Indicação */}
-                <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-slate-200 dark:border-zinc-800">
-                  <div className="flex items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400">
+                <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-zinc-200 dark:border-zinc-800">
+                  <div className="flex items-center gap-2.5 text-xs text-zinc-500 dark:text-zinc-400">
                     <Gift className="w-4 h-4 text-amber-500 shrink-0" />
                     <span>Indicação:</span>
                   </div>
@@ -919,14 +918,14 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                         {appliedReferral.code} (-10%)
                       </span>
                     ) : (
-                      <span className="text-xs text-slate-400 italic">
+                      <span className="text-xs text-zinc-400 italic">
                         {skippedReferral ? 'Sem código' : 'Não informado'}
                       </span>
                     )}
                     <button
                       type="button"
                       onClick={() => setCurrentStep(1)}
-                      className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer ml-1"
+                      className="text-[11px] font-bold text-[var(--primary-color)] hover:underline flex items-center gap-1 cursor-pointer ml-1"
                     >
                       <Edit3 className="w-3 h-3" />
                       Editar
@@ -935,19 +934,19 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 </div>
 
                 {/* 2. Objetivo */}
-                <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-slate-200 dark:border-zinc-800 text-xs">
-                  <div className="flex items-center gap-2.5 text-slate-500 dark:text-slate-400">
-                    <Target className="w-4 h-4 text-blue-500 shrink-0" />
+                <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-zinc-200 dark:border-zinc-800 text-xs">
+                  <div className="flex items-center gap-2.5 text-zinc-500 dark:text-zinc-400">
+                    <Target className="w-4 h-4 text-[var(--primary-color)] shrink-0" />
                     <span>Objetivo:</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-slate-900 dark:text-white">
+                    <span className="font-bold text-zinc-900 dark:text-white">
                       {objective}
                     </span>
                     <button
                       type="button"
                       onClick={() => setCurrentStep(2)}
-                      className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer ml-1"
+                      className="text-[11px] font-bold text-[var(--primary-color)] hover:underline flex items-center gap-1 cursor-pointer ml-1"
                     >
                       <Edit3 className="w-3 h-3" />
                       Editar
@@ -956,19 +955,19 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 </div>
 
                 {/* 3. Faculdade */}
-                <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-slate-200 dark:border-zinc-800 text-xs">
-                  <div className="flex items-center gap-2.5 text-slate-500 dark:text-slate-400">
+                <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-zinc-200 dark:border-zinc-800 text-xs">
+                  <div className="flex items-center gap-2.5 text-zinc-500 dark:text-zinc-400">
                     <GraduationCap className="w-4 h-4 text-indigo-500 shrink-0" />
                     <span>Faculdade:</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-slate-900 dark:text-white max-w-[200px] truncate text-right">
+                    <span className="font-bold text-zinc-900 dark:text-white max-w-[200px] truncate text-right">
                       {collegeInput || 'Não informada'}
                     </span>
                     <button
                       type="button"
                       onClick={() => setCurrentStep(3)}
-                      className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer ml-1"
+                      className="text-[11px] font-bold text-[var(--primary-color)] hover:underline flex items-center gap-1 cursor-pointer ml-1"
                     >
                       <Edit3 className="w-3 h-3" />
                       Editar
@@ -977,19 +976,19 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 </div>
 
                 {/* 4. Prazo */}
-                <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-slate-200 dark:border-zinc-800 text-xs">
-                  <div className="flex items-center gap-2.5 text-slate-500 dark:text-slate-400">
+                <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-zinc-200 dark:border-zinc-800 text-xs">
+                  <div className="flex items-center gap-2.5 text-zinc-500 dark:text-zinc-400">
                     <Calendar className="w-4 h-4 text-amber-500 shrink-0" />
                     <span>Prazo:</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-slate-900 dark:text-white">
+                    <span className="font-bold text-zinc-900 dark:text-white">
                       {deadline}
                     </span>
                     <button
                       type="button"
                       onClick={() => setCurrentStep(4)}
-                      className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer ml-1"
+                      className="text-[11px] font-bold text-[var(--primary-color)] hover:underline flex items-center gap-1 cursor-pointer ml-1"
                     >
                       <Edit3 className="w-3 h-3" />
                       Editar
@@ -998,8 +997,8 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 </div>
 
                 {/* 5. Provas Foco */}
-                <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-slate-200 dark:border-zinc-800 text-xs">
-                  <div className="flex items-center gap-2.5 text-slate-500 dark:text-slate-400">
+                <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-zinc-200 dark:border-zinc-800 text-xs">
+                  <div className="flex items-center gap-2.5 text-zinc-500 dark:text-zinc-400">
                     <Building2 className="w-4 h-4 text-emerald-500 shrink-0" />
                     <span>Prova Foco:</span>
                   </div>
@@ -1010,7 +1009,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setCurrentStep(5)}
-                      className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer ml-1"
+                      className="text-[11px] font-bold text-[var(--primary-color)] hover:underline flex items-center gap-1 cursor-pointer ml-1"
                     >
                       <Edit3 className="w-3 h-3" />
                       Editar
@@ -1020,7 +1019,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
 
                 {/* 6. Especialidade */}
                 <div className="flex items-center justify-between gap-3 text-xs">
-                  <div className="flex items-center gap-2.5 text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center gap-2.5 text-zinc-500 dark:text-zinc-400">
                     <Award className="w-4 h-4 text-rose-500 shrink-0" />
                     <span>Especialidade:</span>
                   </div>
@@ -1031,7 +1030,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setCurrentStep(6)}
-                      className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer ml-1"
+                      className="text-[11px] font-bold text-[var(--primary-color)] hover:underline flex items-center gap-1 cursor-pointer ml-1"
                     >
                       <Edit3 className="w-3 h-3" />
                       Editar
@@ -1042,7 +1041,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
 
               {appliedReferral && (
                 <div className="max-w-lg mx-auto p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-3">
-                  <Sparkles className="w-5 h-5 shrink-0 text-emerald-500" />
+                  <Layers className="w-5 h-5 shrink-0 text-emerald-500" />
                   <div>
                     <strong>10% de desconto pronto para uso!</strong> Seu código foi validado e o desconto será aplicado na ativação do plano.
                   </div>
@@ -1057,13 +1056,13 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
           {currentStep === 8 && (
             <div className="space-y-6 animate-in slide-in-from-right-4 duration-200">
               <div className="text-center max-w-md mx-auto">
-                <div className="w-14 h-14 rounded-3xl bg-gradient-to-tr from-blue-600 to-indigo-500 text-white flex items-center justify-center mx-auto mb-3 shadow-lg shadow-blue-500/25">
-                  <Sparkles className="w-7 h-7" />
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[var(--primary-color)] to-indigo-500 text-white flex items-center justify-center mx-auto mb-3 shadow-lg shadow-blue-500/25">
+                  <Layers className="w-7 h-7" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white tracking-tight">
                   Como você quer começar?
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
                   Seu espaço de estudos está pronto. Escolha sua primeira ação e comece a acelerar sua evolução.
                 </p>
               </div>
@@ -1074,7 +1073,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   type="button"
                   disabled={isSaving}
                   onClick={() => handleFinishOnboarding('home')}
-                  className="w-full p-4 rounded-2xl border-2 border-blue-500/80 bg-gradient-to-r from-blue-500/15 via-indigo-500/10 to-transparent dark:from-blue-950/40 dark:via-indigo-950/20 text-left transition-all hover:scale-[1.01] hover:shadow-lg cursor-pointer flex items-center justify-between group disabled:opacity-50"
+                  className="w-full p-4 rounded-2xl border-2 border-[var(--accent-border)] bg-gradient-to-r from-[var(--primary-color)] via-indigo-500/10 to-transparent dark:from-[var(--primary-color)] dark:via-indigo-950/20 text-left transition-all hover:scale-[1.01] hover:shadow-lg cursor-pointer flex items-center justify-between group disabled:opacity-50"
                   style={{ borderColor: accentConfig.primaryHex }}
                 >
                   <div className="flex items-center gap-3.5">
@@ -1086,7 +1085,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                     </div>
                     <div>
                       <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                        <span className="font-extrabold text-sm text-slate-900 dark:text-white">
+                        <span className="font-extrabold text-sm text-zinc-900 dark:text-white">
                           Ir para o Meu Dashboard
                         </span>
                         <span
@@ -1096,12 +1095,12 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                           Recomendado
                         </span>
                       </div>
-                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                      <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-0.5">
                         Acesse seu painel com metas, cronômetro e métricas para {selectedExamInst} e {specialty}.
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="w-5 h-5 text-blue-500 group-hover:translate-x-1 transition-transform shrink-0 ml-2" />
+                  <ChevronRight className="w-5 h-5 text-[var(--primary-color)] group-hover:translate-x-1 transition-transform shrink-0 ml-2" />
                 </button>
 
                 {/* 2. FAZER QUESTÕES */}
@@ -1109,22 +1108,22 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   type="button"
                   disabled={isSaving}
                   onClick={() => handleFinishOnboarding('questions')}
-                  className="w-full p-4 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900/50 hover:bg-slate-100 dark:hover:bg-zinc-800/80 text-left transition-all hover:scale-[1.01] cursor-pointer flex items-center justify-between group disabled:opacity-50"
+                  className="w-full p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-left transition-all hover:scale-[1.01] cursor-pointer flex items-center justify-between group disabled:opacity-50"
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-md shrink-0">
+                    <div className="w-11 h-11 rounded-2xl bg-[var(--primary-color)] text-white flex items-center justify-center shadow-md shrink-0">
                       <Layers className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="font-extrabold text-sm text-slate-900 dark:text-white block">
+                      <span className="font-extrabold text-sm text-zinc-900 dark:text-white block">
                         Fazer Questões Agora
                       </span>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                         Pratique com os filtros configurados para {selectedExamInst} e {specialty}.
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="w-5 h-5 text-slate-400 group-hover:translate-x-1 transition-transform shrink-0 ml-2" />
+                  <ChevronRight className="w-5 h-5 text-zinc-400 group-hover:translate-x-1 transition-transform shrink-0 ml-2" />
                 </button>
 
                 {/* 3. CONHECER OS PLANOS PRO */}
@@ -1132,7 +1131,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   type="button"
                   disabled={isSaving}
                   onClick={() => handleFinishOnboarding('plans')}
-                  className="w-full p-3.5 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-transparent hover:bg-slate-50 dark:hover:bg-zinc-900/60 text-left transition-all cursor-pointer flex items-center justify-between group disabled:opacity-50"
+                  className="w-full p-3.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-transparent hover:bg-zinc-50 dark:hover:bg-zinc-900/60 text-left transition-all cursor-pointer flex items-center justify-between group disabled:opacity-50"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
@@ -1140,7 +1139,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-xs text-slate-800 dark:text-slate-200">
+                        <span className="font-bold text-xs text-zinc-800 dark:text-zinc-200">
                           Conhecer os Planos PRO
                         </span>
                         {appliedReferral && (
@@ -1149,12 +1148,12 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-[11px] text-zinc-400">
                         Desbloqueie acesso completo com garantia de 7 dias.
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0" />
+                  <ChevronRight className="w-4 h-4 text-zinc-400 group-hover:translate-x-0.5 transition-transform shrink-0" />
                 </button>
               </div>
             </div>
@@ -1164,7 +1163,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
 
         {/* Barra Inferior com Navegação (visível do passo 1 ao 7, respeitando safe-area) */}
         {currentStep <= 7 && (
-          <div className="px-4 py-3 pb-[max(0.875rem,env(safe-area-inset-bottom,0px))] sm:p-5 border-t border-slate-100 dark:border-zinc-800/80 bg-slate-50/70 dark:bg-zinc-900/40 flex items-center justify-between gap-3 shrink-0">
+          <div className="px-4 py-3 pb-[max(0.875rem,env(safe-area-inset-bottom,0px))] sm:p-5 border-t border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-900/40 flex items-center justify-between gap-3 shrink-0">
             {currentStep > 1 ? (
               <BackArrowButton
                 onClick={() => setCurrentStep((prev) => Math.max(1, prev - 1))}
@@ -1175,7 +1174,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
               <button
                 type="button"
                 onClick={handleSkipReferral}
-                className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               >
                 Pular
               </button>
@@ -1204,7 +1203,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 className="px-6 py-2.5 rounded-xl text-xs font-black text-white shadow-lg transition-transform hover:scale-105 flex items-center gap-2 cursor-pointer"
                 style={{ backgroundColor: accentConfig.primaryHex }}
               >
-                <Sparkles className="w-4 h-4" />
+                <Layers className="w-4 h-4" />
                 <span>Tudo certo, vamos lá!</span>
               </button>
             )}

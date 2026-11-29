@@ -6,7 +6,6 @@ import {
   AlertTriangle,
   Flame,
   CheckCircle2,
-  Sparkles,
   ArrowRight,
   TrendingUp,
   Scissors,
@@ -124,7 +123,7 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
 
   return (
     <div
-      className={`my-8 rounded-3xl border transition-all overflow-hidden ${isDark
+      className={`my-8 rounded-2xl border transition-all overflow-hidden ${isDark
           ? 'bg-[#121215] border-zinc-800 shadow-md'
           : 'bg-white border-zinc-200/90 shadow-xs'
         }`}
@@ -150,7 +149,7 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
               ) : schemeType === 'timeline' ? (
                 <Clock className="w-4 h-4" />
               ) : (
-                <Sparkles className="w-4 h-4" />
+                <Layers className="w-4 h-4" />
               )}
             </div>
             <div>
@@ -389,7 +388,7 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
                   idx === 0
                     ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
                     : idx === 1
-                      ? 'bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-500/30'
+                      ? 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border-[var(--accent-border)]'
                       : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30';
 
                 return (
@@ -495,7 +494,7 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
               const colorSchemes = [
                 { border: 'border-rose-500/30', bg: 'bg-rose-500/5', text: 'text-rose-700 dark:text-rose-400', badge: 'bg-rose-500/15 text-rose-700 dark:text-rose-400', dot: 'bg-rose-500', alert: 'bg-rose-500/10 border-rose-500/25 text-rose-900 dark:text-rose-300' },
                 { border: 'border-amber-500/30', bg: 'bg-amber-500/5', text: 'text-amber-700 dark:text-amber-400', badge: 'bg-amber-500/15 text-amber-700 dark:text-amber-400', dot: 'bg-amber-500', alert: 'bg-amber-500/10 border-amber-500/25 text-amber-900 dark:text-amber-300' },
-                { border: 'border-blue-500/30', bg: 'bg-blue-500/5', text: 'text-blue-700 dark:text-blue-400', badge: 'bg-blue-500/15 text-blue-700 dark:text-blue-400', dot: 'bg-blue-500', alert: 'bg-blue-500/10 border-blue-500/25 text-blue-900 dark:text-blue-300' },
+                { border: 'border-[var(--accent-border)]', bg: 'bg-[var(--accent-subtle)]', text: 'text-[var(--primary-color)]', badge: 'bg-[var(--accent-subtle)] text-[var(--primary-color)]', dot: 'bg-[var(--primary-color)]', alert: 'bg-[var(--accent-subtle)] border-[var(--accent-border)] text-[var(--primary-color)]' },
                 { border: 'border-purple-500/30', bg: 'bg-purple-500/5', text: 'text-purple-700 dark:text-purple-400', badge: 'bg-purple-500/15 text-purple-700 dark:text-purple-400', dot: 'bg-purple-500', alert: 'bg-purple-500/10 border-purple-500/25 text-purple-900 dark:text-purple-300' }
               ];
               const scheme = colorSchemes[idx % colorSchemes.length];

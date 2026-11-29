@@ -8,6 +8,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint src/",
+    "check:design": "node scripts/check_design_system.mjs",
     "db:backup": "node scripts/backup_supabase_db.mjs",
     "db:import": "node scripts/import_supabase_target_tables.mjs",
     "db:types": "supabase gen types --lang=typescript --remote=ezluharxlmlqhdkqrjbz > src/types/database.types.ts",

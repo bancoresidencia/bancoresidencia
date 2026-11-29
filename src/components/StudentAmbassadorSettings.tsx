@@ -23,7 +23,7 @@ import {
   Wallet,
   ArrowUpRight,
   TrendingUp,
-  Sparkles,
+  Layers,
   AlertCircle,
   Clock,
   CheckCircle2,
@@ -312,10 +312,10 @@ export const StudentAmbassadorSettings: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* 1. HERO COMPACTO DO PROGRAMA DE EMBAIXADORES */}
-      <div className="p-6 sm:p-7 rounded-3xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 border border-zinc-800 text-white shadow-xl relative overflow-hidden">
+      <div className="p-6 sm:p-7 rounded-2xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 border border-zinc-800 text-white shadow-xl relative overflow-hidden">
         <div className="relative z-10 max-w-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold mb-3 border border-emerald-500/30">
-            <Sparkles className="w-3.5 h-3.5" />
+            <Layers className="w-3.5 h-3.5" />
             Programa de Indicação & Embaixadores Hippocampus
           </div>
 
@@ -347,7 +347,7 @@ export const StudentAmbassadorSettings: React.FC = () => {
       </div>
 
       {/* 2. CARD DO CÓDIGO DE INDICAÇÃO DO ALUNO */}
-      <div className="p-5 sm:p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[var(--bg-card)] shadow-xs">
+      <div className="p-5 sm:p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[var(--bg-card)] shadow-xs">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
           <div>
             <div className="text-xs font-extrabold uppercase tracking-wider text-zinc-400">
@@ -361,7 +361,7 @@ export const StudentAmbassadorSettings: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsEditingCode(!isEditingCode)}
-            className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+            className="text-xs font-bold text-[var(--primary-color)] hover:underline cursor-pointer"
           >
             {isEditingCode ? 'Cancelar edição' : 'Personalizar código'}
           </button>
@@ -374,7 +374,7 @@ export const StudentAmbassadorSettings: React.FC = () => {
               value={newCodeInput}
               onChange={(e) => setNewCodeInput(e.target.value.toUpperCase())}
               placeholder="Ex: MED-SEUNOME-10"
-              className="flex-1 px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 font-mono font-bold text-xs uppercase text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="flex-1 px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 font-mono font-bold text-xs uppercase text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]/30"
             />
             <button
               type="submit"
@@ -440,7 +440,7 @@ export const StudentAmbassadorSettings: React.FC = () => {
       </div>
 
       {/* 3. CARD DE CONQUISTA (SOLICITADO ESPECIFICAMENTE NO PROMPT) */}
-      <div className="p-6 rounded-3xl border-2 border-indigo-500/30 dark:border-indigo-500/20 bg-gradient-to-br from-indigo-50/50 via-white to-purple-50/40 dark:from-zinc-900/90 dark:via-zinc-900/70 dark:to-zinc-900/90 shadow-md">
+      <div className="p-6 rounded-2xl border-2 border-indigo-500/30 dark:border-indigo-500/20 bg-gradient-to-br from-indigo-50/50 via-white to-purple-50/40 dark:from-zinc-900/90 dark:via-zinc-900/70 dark:to-zinc-900/90 shadow-md">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-indigo-100 dark:border-zinc-800">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center shadow-md shrink-0">
@@ -614,7 +614,7 @@ export const StudentAmbassadorSettings: React.FC = () => {
       {/* 4. PAINEL DE SALDOS & BOTÃO DE SAQUE */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* CARD A: SALDO DISPONÍVEL (LIBERADO APÓS 7 DIAS) */}
-        <div className="p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[var(--bg-card)] shadow-xs flex flex-col justify-between">
+        <div className="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[var(--bg-card)] shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400">
@@ -660,7 +660,7 @@ export const StudentAmbassadorSettings: React.FC = () => {
         </div>
 
         {/* CARD B: SALDO PENDENTE (EM PERÍODO DE GARANTIA DE 7 DIAS) */}
-        <div className="p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[var(--bg-card)] shadow-xs flex flex-col justify-between">
+        <div className="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[var(--bg-card)] shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400">
@@ -684,7 +684,7 @@ export const StudentAmbassadorSettings: React.FC = () => {
         </div>
 
         {/* CARD C: TOTAL JÁ SACADO */}
-        <div className="p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[var(--bg-card)] shadow-xs flex flex-col justify-between">
+        <div className="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[var(--bg-card)] shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400">
@@ -711,7 +711,7 @@ export const StudentAmbassadorSettings: React.FC = () => {
 
       {/* 5. SEÇÃO DE REEMBOLSO DO PLANO CONTRATADO (META 10) */}
       {stats.canRequestPlanRefund && (
-        <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-purple-500/10 via-amber-500/10 to-purple-500/10 border-2 border-purple-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 animate-in zoom-in-95">
+        <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-purple-500/10 via-amber-500/10 to-purple-500/10 border-2 border-purple-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 animate-in zoom-in-95">
           <div className="flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-2xl bg-purple-500 text-white flex items-center justify-center shrink-0 shadow-md">
               <Award className="w-6 h-6" />
@@ -751,7 +751,7 @@ export const StudentAmbassadorSettings: React.FC = () => {
 
       {/* 6. FORMULÁRIO DE SAQUE PIX (QUANDO ATIVO) */}
       {isWithdrawing && (
-        <div className="p-5 sm:p-6 rounded-3xl border-2 border-emerald-500/30 bg-emerald-50/20 dark:bg-emerald-950/20 space-y-4 animate-in slide-in-from-top-2">
+        <div className="p-5 sm:p-6 rounded-2xl border-2 border-emerald-500/30 bg-emerald-50/20 dark:bg-emerald-950/20 space-y-4 animate-in slide-in-from-top-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <QrCode className="w-5 h-5 text-emerald-500" />
@@ -842,7 +842,7 @@ export const StudentAmbassadorSettings: React.FC = () => {
       )}
 
       {/* 7. EXTRATO DE VENDAS & CONTROLES DE TESTE */}
-      <div className="p-5 sm:p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[var(--bg-card)] shadow-xs">
+      <div className="p-5 sm:p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[var(--bg-card)] shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
             <h3 className="text-sm font-extrabold text-zinc-900 dark:text-white">
@@ -872,7 +872,7 @@ export const StudentAmbassadorSettings: React.FC = () => {
                 className="px-3 py-1.5 rounded-xl border border-emerald-500/50 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition-colors flex items-center gap-1.5 cursor-pointer"
                 title="Adiciona uma venda válida de 8 dias atrás (contabilizada para saque e metas)"
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <Layers className="w-3.5 h-3.5" />
                 <span>Simular Venda Válida (&gt;7 dias)</span>
               </button>
 

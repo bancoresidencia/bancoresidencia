@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { RefreshCw, TrendingUp, Award, Target, Sparkles, Building2, Stethoscope } from 'lucide-react';
+import { RefreshCw, TrendingUp, Award, Target, Layers, Building2, Stethoscope } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -228,7 +228,7 @@ export function CandidateIdentityCard({
         </div>
 
         <div className="flex items-center gap-1.5 text-zinc-500">
-          <Sparkles className="size-3 text-amber-500" />
+          <Layers className="size-3 text-amber-500" />
           <span>Próx. Nível {levelData.nextLevel}:</span>
           <span className="tabular-nums font-medium text-zinc-700 dark:text-zinc-300">
             {levelData.progressPercent}%

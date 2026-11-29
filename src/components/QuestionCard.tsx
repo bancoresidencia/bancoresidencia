@@ -303,7 +303,7 @@ const applyHighlightsToString = (
             onRemove(hl.id);
           }}
           title="Clique para remover o tachado (risco)"
-          className="cursor-pointer line-through decoration-rose-500/80 dark:decoration-rose-400 decoration-[2.5px] text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 font-medium px-0.5 rounded transition-all hover:bg-rose-500/10"
+          className="cursor-pointer line-through decoration-rose-500/80 dark:decoration-rose-400 decoration-[2.5px] text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 dark:hover:text-zinc-300 font-medium px-0.5 rounded transition-all hover:bg-rose-500/10"
         >
           {matchedText}
         </span>
@@ -1629,7 +1629,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
     <article
       onMouseUp={handleTextSelectionMouseUp}
       onTouchEnd={handleTextSelectionTouchEnd}
-      className={`bento-card bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-sm space-y-5 sm:space-y-6 relative isolate overflow-hidden transition-all ${selectionColorClass}`}
+      className={`bento-card bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 shadow-sm space-y-5 sm:space-y-6 relative isolate overflow-hidden transition-all ${selectionColorClass}`}
     >
       <StudyInkLayer
         content={`${inkContext}:${question.id}`}
@@ -1682,7 +1682,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                 className={`flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold rounded-xl border shadow-xs transition-all ${isAnuladaQuestion
                     ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-300'
                     : isWrittenPendingSelfEval
-                      ? 'bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800/60 text-blue-800 dark:text-blue-300'
+                      ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)] text-[var(--primary-color)]'
                       : isUserCorrect
                         ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300'
                         : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/60 text-rose-800 dark:text-rose-300'
@@ -1691,7 +1691,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                 {isAnuladaQuestion ? (
                   <AlertCircle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                 ) : isWrittenPendingSelfEval ? (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--primary-color)] shrink-0" />
                 ) : isUserCorrect ? (
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 ) : (
@@ -1921,7 +1921,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                 )}
                 {(question.subSubfoco || question.sub_subfoco) && (
                   <>
-                    <span className="text-slate-300 dark:text-slate-700">•</span>
+                    <span className="text-zinc-300 dark:text-zinc-700">•</span>
                     <span className="text-emerald-600 dark:text-emerald-400 font-medium">{question.subSubfoco || question.sub_subfoco}</span>
                   </>
                 )}
@@ -1966,7 +1966,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
         <div
           ref={statementRef} data-ink-block="statement"
           data-highlightable="true"
-          className={`${statementSizeClass} text-slate-950 dark:text-slate-100 font-medium whitespace-pre-line tracking-normal select-text text-left sm:text-justify hyphens-auto break-words`}
+          className={`${statementSizeClass} text-zinc-950 dark:text-zinc-100 font-medium whitespace-pre-line tracking-normal select-text text-left sm:text-justify hyphens-auto break-words`}
         >
           {renderHighlightedText(question.statement, 'statement')}
         </div>
@@ -2023,7 +2023,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                   'border-zinc-200 dark:border-zinc-800/60 bg-zinc-50/80 dark:bg-zinc-900/30 text-zinc-400 dark:text-zinc-500 opacity-60';
               } else if (isPending) {
                 optionContainerStyle =
-                  'border-blue-500 dark:border-blue-400 bg-blue-50/70 dark:bg-blue-950/50 text-blue-950 dark:text-blue-100 ring-2 ring-blue-500/30 shadow-sm font-semibold';
+                  'border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--primary-color)] ring-2 ring-[var(--primary-color)]/30 shadow-sm font-semibold';
               }
             } else {
               // Já respondeu
@@ -2040,7 +2040,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                   } else {
                     // Estado neutro e elegante de carregamento da validação (elimina flash vermelho)
                     optionContainerStyle =
-                      'border-blue-400/80 dark:border-blue-500/70 bg-blue-50/50 dark:bg-blue-950/40 text-blue-950 dark:text-blue-100 ring-2 ring-blue-400/20 shadow-sm font-semibold animate-pulse';
+                      'border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--primary-color)] ring-2 ring-[var(--primary-color)]/30 shadow-sm font-semibold animate-pulse';
                   }
                 } else {
                   optionContainerStyle =
@@ -2055,7 +2055,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
               } else if (isPending && !resolvedCorrectAnswer) {
                 // Questão com gabarito em homologação: estilo neutro e informativo sem acusar erro
                 optionContainerStyle =
-                  'border-blue-500/80 bg-blue-50/70 dark:bg-blue-950/40 text-blue-950 dark:text-blue-100 ring-2 ring-blue-500/30 shadow-sm font-semibold';
+                  'border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--primary-color)] ring-2 ring-[var(--primary-color)]/30 shadow-sm font-semibold';
               } else if (isPending && !isCorrect) {
                 optionContainerStyle =
                   'border-rose-500/80 bg-rose-50/80 dark:bg-rose-950/50 text-rose-950 dark:text-rose-200 ring-2 ring-rose-500/30 shadow-sm';
@@ -2101,7 +2101,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                             ? (historicalAnswer && typeof historicalAnswer.isCorrect === 'boolean'
                               ? (historicalAnswer.isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white')
                               : 'bg-[var(--primary-color,#2563eb)] text-[var(--primary-contrast,#ffffff)] animate-pulse')
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700')
+                            : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-400 border border-zinc-200 dark:border-zinc-700')
                           : isAnswered && isCorrect
                             ? 'bg-emerald-600 text-white'
                             : isAnswered && isPending && isAnuladaQuestion
@@ -2111,10 +2111,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                                 : isAnswered && isPending && !isCorrect
                                   ? 'bg-rose-600 text-white'
                                   : isEliminated
-                                    ? 'bg-slate-100 dark:bg-slate-900 text-slate-400 line-through'
+                                    ? 'bg-zinc-100 dark:bg-zinc-900 text-zinc-400 line-through'
                                     : isPending
                                       ? 'shadow-sm'
-                                      : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
+                                      : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700'
                         }`}
                       style={!isAnswered && isPending ? {
                         backgroundColor: accentConfig.primaryHex,
@@ -2128,7 +2128,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                     {/* Conteúdo da Alternativa: Imagem ou Texto */}
                     {optionImageUrl ? (
                       <div data-ink-block={optLetter} className="flex-1 pt-0.5">
-                        <div className="relative inline-block rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-2 shadow-xs max-w-sm sm:max-w-md">
+                        <div className="relative inline-block rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-2 shadow-xs max-w-sm sm:max-w-md">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={optionImageUrl}
@@ -2157,7 +2157,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                       <span
                         data-ink-block={optLetter} data-highlightable="true"
                         className={`${optionSizeClass} flex-1 pt-0.5 font-medium transition-all select-text ${isEliminated && !isAnswered
-                            ? 'line-through text-slate-400 dark:text-slate-500 opacity-60 italic'
+                            ? 'line-through text-zinc-400 dark:text-zinc-500 opacity-60 italic'
                             : ''
                           }`}
                       >
@@ -2183,7 +2183,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                         }
                         className={`w-10 h-10 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg text-xs transition-all cursor-pointer touch-manipulation ${isEliminated
                             ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 font-bold border border-rose-300 dark:border-rose-800'
-                            : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 opacity-70 sm:opacity-60 hover:opacity-100'
+                            : 'text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 opacity-70 sm:opacity-60 hover:opacity-100'
                           }`}
                       >
                         <Strikethrough className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
@@ -2194,7 +2194,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                     {isAnswered && (
                       <div className="flex items-center gap-2">
                         {isResolutionLoading && isPending ? (
-                          <div className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 text-xs font-bold animate-pulse">
+                          <div className="flex items-center gap-1.5 text-[var(--primary-color)] text-xs font-bold animate-pulse">
                             <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
                             <span className="hidden sm:inline">Validando...</span>
                           </div>
@@ -2213,7 +2213,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                               </div>
                             )}
                             {isPending && !resolvedCorrectAnswer && !isAnuladaQuestion && (
-                              <div className="flex items-center gap-1 text-blue-600 dark:text-blue-400 text-xs font-bold">
+                              <div className="flex items-center gap-1 text-[var(--primary-color)] text-xs font-bold">
                                 <HelpCircle className="w-4 h-4 shrink-0" />
                                 <span className="hidden sm:inline">Sua Opção (Em Homologação)</span>
                               </div>
@@ -2253,20 +2253,20 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                 {isAnswered && isExplanationExpanded && (
                   <div
                     onClick={(e) => e.stopPropagation()}
-                    className="w-full mt-3 pt-3 border-t border-slate-200/80 dark:border-slate-800/80 animate-in fade-in duration-150"
+                    className="w-full mt-3 pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80 animate-in fade-in duration-150"
                   >
                     <div
                       className={`p-3.5 sm:p-4 rounded-xl border ${isCorrect
                           ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-200'
-                          : 'bg-slate-50 dark:bg-slate-900/90 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200'
+                          : 'bg-zinc-50 dark:bg-zinc-900/90 border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200'
                         }`}
                     >
                       <div className="flex items-center gap-1.5 font-bold mb-1.5">
-                        <span className={isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-300'}>
+                        <span className={isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-zinc-700 dark:text-zinc-300'}>
                           Justificativa da Alternativa {optLetter}:
                         </span>
                       </div>
-                      <div data-ink-block={`explanation-${optLetter}`} data-highlightable="true" className={`font-normal whitespace-pre-line ${justificationSizeClass} text-slate-800 dark:text-slate-200 select-text`}>
+                      <div data-ink-block={`explanation-${optLetter}`} data-highlightable="true" className={`font-normal whitespace-pre-line ${justificationSizeClass} text-zinc-800 dark:text-zinc-200 select-text`}>
                         {renderFormattedText(
                           explanationText ||
                           (isCorrect
@@ -2490,7 +2490,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
               )}
 
               {/* Card de Comentário Final / Síntese Clínica (SEMPRE ABERTO POR PADRÃO) */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-emerald-50/80 dark:bg-slate-950 border border-emerald-200 dark:border-slate-800 text-slate-900 dark:text-slate-200 space-y-2.5 shadow-inner">
+              <div className="p-4 sm:p-5 rounded-2xl bg-emerald-50/80 dark:bg-zinc-950 border border-emerald-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-200 space-y-2.5 shadow-inner">
                 <div className="flex items-center justify-between text-emerald-800 dark:text-emerald-400 font-bold text-xs sm:text-sm">
                   <div className="flex items-center gap-2">
                     {isResolutionLoading ? (
@@ -2533,7 +2533,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                   <div
                     data-ink-block="commentary-main"
                     data-highlightable="true"
-                    className={`${justificationSizeClass} font-normal text-slate-800 dark:text-slate-200 whitespace-pre-line select-text`}
+                    className={`${justificationSizeClass} font-normal text-zinc-800 dark:text-zinc-200 whitespace-pre-line select-text`}
                   >
                     {isWrittenQuestion && resolvedCorrectAnswer && (
                       <span className="block text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">
@@ -2543,7 +2543,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                     {renderFormattedText(finalCommentary)}
                   </div>
                 ) : (isWrittenQuestion && !resolvedCorrectAnswer && !isAnuladaQuestion && !isResolutionLoading) ? (
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 italic">
+                  <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 italic">
                     O gabarito oficial desta questão não foi disponibilizado pela banca examinadora e o comentário completo está em curadoria.
                   </p>
                 ) : null}
@@ -2578,24 +2578,24 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
 
               {/* Card: Take-Home Message (Abre ao Clicar) */}
               {takeHomeMessage && (
-                <div className="rounded-2xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 overflow-hidden shadow-xs transition-all">
+                <div className="rounded-2xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] overflow-hidden shadow-xs transition-all">
                   <button
                     type="button"
                     onClick={() => toggleTopic('takeHome')}
-                    className="w-full p-3.5 sm:p-4 flex items-center justify-between text-left cursor-pointer hover:bg-blue-100/50 dark:hover:bg-blue-900/30 transition-colors"
+                    className="w-full p-3.5 sm:p-4 flex items-center justify-between text-left cursor-pointer hover:bg-[var(--accent-subtle)] transition-colors"
                   >
-                    <div className="flex items-center gap-2 text-blue-800 dark:text-blue-400 font-bold text-xs sm:text-sm">
-                      <Lightbulb className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                    <div className="flex items-center gap-2 text-[var(--primary-color)] font-bold text-xs sm:text-sm">
+                      <Lightbulb className="w-4 h-4 text-[var(--primary-color)] shrink-0" />
                       <span>Take-Home Message</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-[11px] text-blue-700 dark:text-blue-400 font-medium">
+                    <div className="flex items-center gap-1.5 text-[11px] text-[var(--primary-color)] font-medium">
                       <span>{openTopics['takeHome'] ? 'Ocultar' : 'Ver Mensagem'}</span>
                       {openTopics['takeHome'] ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                     </div>
                   </button>
                   {openTopics['takeHome'] && (
-                    <div className="px-4 pb-4 pt-1 border-t border-blue-200/60 dark:border-blue-800/40 animate-in fade-in duration-150">
-                      <div data-ink-block="commentary-takehome" data-highlightable="true" className="text-xs sm:text-[13px] leading-relaxed text-blue-950 dark:text-blue-200/90 font-medium whitespace-pre-line select-text">
+                    <div className="px-4 pb-4 pt-1 border-t border-[var(--accent-border)] animate-in fade-in duration-150">
+                      <div data-ink-block="commentary-takehome" data-highlightable="true" className="text-xs sm:text-[13px] leading-relaxed text-[var(--primary-color)]/90 font-medium whitespace-pre-line select-text">
                         {renderFormattedText(takeHomeMessage)}
                       </div>
                     </div>
@@ -2638,18 +2638,18 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                     onClick={() => toggleTopic('references')}
                     className="w-full p-3 sm:p-3.5 flex items-center justify-between text-left cursor-pointer hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors"
                   >
-                    <div className="flex items-center gap-2 font-bold text-xs text-slate-700 dark:text-slate-300">
-                      <Library className="w-3.5 h-3.5 text-slate-500" />
+                    <div className="flex items-center gap-2 font-bold text-xs text-zinc-700 dark:text-zinc-300">
+                      <Library className="w-3.5 h-3.5 text-zinc-500" />
                       <span>Referências Oficiais ({references.length})</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                    <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">
                       <span>{openTopics['references'] ? 'Ocultar' : 'Ver Fontes'}</span>
                       {openTopics['references'] ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                     </div>
                   </button>
                   {openTopics['references'] && (
                     <div className="px-3.5 pb-3.5 pt-1 border-t border-zinc-200 dark:border-zinc-800 animate-in fade-in duration-150">
-                      <ul data-ink-block="commentary-references" className="list-disc list-inside space-y-1 text-[11.5px] text-slate-600 dark:text-slate-400">
+                      <ul data-ink-block="commentary-references" className="list-disc list-inside space-y-1 text-[11.5px] text-zinc-600 dark:text-zinc-400">
                         {references.map((ref, idx) => (
                           <li key={idx} data-highlightable="true" className="leading-relaxed select-text">
                             {renderFormattedText(ref)}

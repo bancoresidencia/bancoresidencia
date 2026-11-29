@@ -4,7 +4,7 @@ import { CronogramaSkeleton } from '@/components/layout/PlatformTabSkeletons';
 
 export default function CronogramaLoading() {
   return (
-    <div className="p-3 sm:p-5 lg:p-6 max-w-[1700px] mx-auto">
+    <div className="px-4 sm:px-6 py-4 sm:py-5 max-w-[1600px] mx-auto">
       <DeferredSkeleton delayMs={150}>
         <CronogramaSkeleton />
       </DeferredSkeleton>

@@ -108,7 +108,7 @@ export const HppRecurrenceStatsCard: React.FC = () => {
 
   return (
     <div
-      className={`my-8 rounded-3xl border transition-all overflow-hidden ${
+      className={`my-8 rounded-2xl border transition-all overflow-hidden ${
         isDark
           ? 'bg-[#121215] border-zinc-800 shadow-md'
           : 'bg-white border-zinc-200/90 shadow-xs'

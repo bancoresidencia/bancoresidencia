@@ -48,7 +48,7 @@ export const COLOR_PRESETS = [
   { name: 'Grafite', value: '#18181b', bg: 'bg-zinc-900' },
   { name: 'Amarelo', value: '#facc15', bg: 'bg-amber-400' },
   { name: 'Verde', value: '#10b981', bg: 'bg-emerald-500' },
-  { name: 'Azul', value: '#3b82f6', bg: 'bg-blue-500' },
+  { name: 'Azul', value: '#3b82f6', bg: 'bg-[var(--primary-color)]' },
   { name: 'Rosa', value: '#f43f5e', bg: 'bg-rose-500' },
   { name: 'Roxo', value: '#a855f7', bg: 'bg-purple-500' }
 ]
@@ -296,7 +296,7 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
               {activeDrawer === 'pen' && <Pencil className="w-3.5 h-3.5 text-emerald-400" />}
               {activeDrawer === 'marker' && <Highlighter className="w-3.5 h-3.5 text-amber-400" />}
               {activeDrawer === 'erase' && <Eraser className="w-3.5 h-3.5 text-rose-400" />}
-              {activeDrawer === 'lasso' && <Scissors className="w-3.5 h-3.5 text-blue-400" />}
+              {activeDrawer === 'lasso' && <Scissors className="w-3.5 h-3.5 text-[var(--primary-color)]" />}
               {activeDrawer === 'note' && <StickyNote className="w-3.5 h-3.5 text-yellow-400" />}
               Opções de {activeDrawer === 'pen' ? 'Caneta' : activeDrawer === 'marker' ? 'Marca-texto' : activeDrawer === 'erase' ? 'Borracha' : activeDrawer}
             </span>

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { MessageSquare, Send, ThumbsUp, Trash2, User, Sparkles } from 'lucide-react';
+import { MessageSquare, Send, ThumbsUp, Trash2, User } from 'lucide-react';
 import { StudentComment } from '@/types';
 import { supabase } from '@/lib/supabase';
 
@@ -259,24 +259,24 @@ export const QuestionComments: React.FC<QuestionCommentsProps> = ({
   };
 
   return (
-    <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800/80">
+    <div className="pt-4 border-t border-zinc-200/80 dark:border-zinc-800/80">
       <div className="flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer group"
+          className="flex items-center gap-2 text-xs sm:text-sm font-bold text-zinc-700 dark:text-zinc-300 hover:text-[var(--primary-color)] transition-colors cursor-pointer group"
         >
-          <div className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 group-hover:bg-blue-50 dark:group-hover:bg-blue-950/60 transition-colors">
-            <MessageSquare className="w-4 h-4 text-blue-500" />
+          <div className="p-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 group-hover:bg-[var(--accent-subtle)] dark:group-hover:bg-[var(--accent-subtle)] transition-colors">
+            <MessageSquare className="w-4 h-4 text-[var(--primary-color)]" />
           </div>
           <span>Comentários dos Alunos</span>
-          <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-extrabold">
+          <span className="text-xs px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 font-extrabold">
             {comments.length}
           </span>
         </button>
 
         {!isOpen && comments.length > 0 && (
-          <span className="text-[11px] text-slate-400 dark:text-slate-500 hidden sm:inline">
+          <span className="text-[11px] text-zinc-400 dark:text-zinc-500 hidden sm:inline">
             Clique para ver e participar da discussão
           </span>
         )}
@@ -299,14 +299,14 @@ export const QuestionComments: React.FC<QuestionCommentsProps> = ({
                 maxLength={1000}
                 className="w-full p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-[var(--bg-input)] border border-zinc-200 dark:border-zinc-800 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] resize-none font-sans"
               />
-              <div className="absolute bottom-2.5 right-3 text-[10px] text-slate-400">
+              <div className="absolute bottom-2.5 right-3 text-[10px] text-zinc-400">
                 {newComment.length}/1000
               </div>
             </div>
 
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+                <MessageSquare className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                 <span>Espaço colaborativo para tirar dúvidas e fixar conceitos</span>
               </div>
 
@@ -315,8 +315,8 @@ export const QuestionComments: React.FC<QuestionCommentsProps> = ({
                 disabled={!newComment.trim() || isSubmitting}
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   newComment.trim() && !isSubmitting
-                    ? 'bg-blue-600 hover:bg-blue-500 text-white shadow-sm hover:scale-102 active:scale-98'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
+                    ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-white shadow-sm hover:scale-102 active:scale-98'
+                    : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-400 cursor-not-allowed'
                 }`}
               >
                 <Send className="w-3.5 h-3.5" />
@@ -331,18 +331,18 @@ export const QuestionComments: React.FC<QuestionCommentsProps> = ({
               {comments.map((item) => (
                 <div
                   key={item.id}
-                  className="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/90 shadow-2xs space-y-2 transition-all hover:border-slate-300 dark:hover:border-slate-700"
+                  className="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-zinc-900/60 border border-zinc-200/90 dark:border-zinc-800/90 shadow-2xs space-y-2 transition-all hover:border-zinc-300 dark:hover:border-zinc-700"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 flex items-center justify-center text-blue-700 dark:text-blue-300 text-xs font-bold shrink-0">
+                      <div className="w-7 h-7 rounded-full bg-[var(--accent-subtle)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--primary-color)] text-xs font-bold shrink-0">
                         {item.userName ? item.userName.slice(0, 2).toUpperCase() : <User className="w-3.5 h-3.5" />}
                       </div>
                       <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2">
-                        <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                        <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
                           {item.userName}
                         </span>
-                        <span className="text-[10px] text-slate-400">
+                        <span className="text-[10px] text-zinc-400">
                           {formatDate(item.createdAt)}
                         </span>
                       </div>
@@ -354,8 +354,8 @@ export const QuestionComments: React.FC<QuestionCommentsProps> = ({
                         onClick={() => handleToggleLike(item.id)}
                         className={`flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer border ${
                           item.isLiked
-                            ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800'
-                            : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 border-transparent hover:bg-slate-100 dark:hover:bg-slate-800'
+                            ? 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border-[var(--accent-border)]'
+                            : 'text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 border-transparent hover:bg-zinc-100 dark:hover:bg-zinc-800'
                         }`}
                         title="Curtir comentário"
                       >
@@ -368,7 +368,7 @@ export const QuestionComments: React.FC<QuestionCommentsProps> = ({
                         <button
                           type="button"
                           onClick={() => handleDeleteComment(item.id)}
-                          className="p-1 rounded-lg text-slate-400 hover:text-rose-500 transition-colors cursor-pointer"
+                          className="p-1 rounded-lg text-zinc-400 hover:text-rose-500 transition-colors cursor-pointer"
                           title="Excluir meu comentário"
                         >
                           <Trash2 className="w-3 h-3" />
@@ -377,18 +377,18 @@ export const QuestionComments: React.FC<QuestionCommentsProps> = ({
                     </div>
                   </div>
 
-                  <p className="text-xs sm:text-[13px] leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line pl-9">
+                  <p className="text-xs sm:text-[13px] leading-relaxed text-zinc-700 dark:text-zinc-300 whitespace-pre-line pl-9">
                     {item.content}
                   </p>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="p-6 rounded-2xl bg-slate-50/80 dark:bg-slate-900/40 border border-dashed border-slate-200 dark:border-slate-800 text-center space-y-1">
-              <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+            <div className="p-6 rounded-2xl bg-zinc-50/80 dark:bg-zinc-900/40 border border-dashed border-zinc-200 dark:border-zinc-800 text-center space-y-1">
+              <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">
                 Nenhum comentário publicado nesta questão ainda.
               </p>
-              <p className="text-[11px] text-slate-400 dark:text-slate-500">
+              <p className="text-[11px] text-zinc-400 dark:text-zinc-500">
                 Seja o primeiro a deixar uma observação ou tirar uma dúvida com a comunidade!
               </p>
             </div>

@@ -7,7 +7,7 @@ import {
   Calendar as CalendarIcon,
   CalendarDays,
   ListOrdered,
-  Sparkles,
+  SlidersHorizontal,
   Layers
 } from 'lucide-react';
 import { CalendarViewMode } from './StudyScheduleCalendar';
@@ -131,9 +131,9 @@ export const CalendarTopToolbar: React.FC<CalendarTopToolbarProps> = ({
           <button
             type="button"
             onClick={onOpenAutoGenerator}
-            className="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 hover:opacity-90 transition-opacity flex items-center gap-1.5 shadow-xs"
+            className="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-contrast)] transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <SlidersHorizontal className="w-3.5 h-3.5" />
             <span className="hidden md:inline">Montar Automático</span>
           </button>
         )}

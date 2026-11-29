@@ -17,7 +17,6 @@ import {
   RotateCcw,
   Timer,
   MoreHorizontal,
-  Sparkles,
   TrendingUp,
   AlertTriangle,
   CheckCircle2,
@@ -280,10 +279,10 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
               <Clock className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white font-heading">
+              <h2 className="text-base font-bold text-zinc-900 dark:text-white font-heading">
                 Tempo de Estudo por Especialidade & Hábitos
               </h2>
-              <p className="text-xs text-slate-500 dark:text-zinc-400">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 Horas líquidas sincronizadas com o cronômetro ({periodLabel})
               </p>
             </div>
@@ -294,10 +293,10 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
           <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
             <Clock className="w-7 h-7" strokeWidth={1.75} />
           </div>
-          <h3 className="text-base font-bold text-slate-900 dark:text-white">
+          <h3 className="text-base font-bold text-zinc-900 dark:text-white">
             Nenhuma sessão de estudo gravada no período ({periodLabel})
           </h3>
-          <p className="text-xs text-slate-500 dark:text-zinc-400 max-w-md">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md">
             Ao iniciar e finalizar o cronômetro no cabeçalho em qualquer sessão (questões, resumos, teoria ou flashcards), seus dados de horas líquidas aparecerão automaticamente integrados aqui!
           </p>
         </div>
@@ -315,32 +314,32 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white font-heading">
+              <h2 className="text-base font-bold text-zinc-900 dark:text-white font-heading">
                 Tempo de Estudo por Especialidade & Hábitos
               </h2>
-              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 border border-slate-200 dark:border-zinc-700">
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700">
                 {periodLabel}
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-zinc-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Análise quantitativa de horas líquidas, métodos de estudo e matriz de esforço vs. rendimento
             </p>
           </div>
         </div>
 
         {/* Total Time Badge */}
-        <div className="flex items-center gap-3 bg-slate-50 dark:bg-zinc-900/80 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-800 shrink-0">
+        <div className="flex items-center gap-3 bg-zinc-50 dark:bg-zinc-900/80 px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 shrink-0">
           <div className="text-right">
-            <span className="text-[10px] uppercase tracking-wider font-bold text-slate-500 dark:text-zinc-400 block">
+            <span className="text-[10px] uppercase tracking-wider font-bold text-zinc-500 dark:text-zinc-400 block">
               Total Acumulado
             </span>
-            <span className="text-lg font-black text-slate-900 dark:text-white font-[var(--font-inter)] tabular-nums">
+            <span className="text-lg font-black text-zinc-900 dark:text-white font-[var(--font-inter)] tabular-nums">
               {formatSecondsToDetailed(totalSeconds)}
             </span>
           </div>
-          <div className="w-px h-8 bg-slate-200 dark:bg-zinc-800" />
+          <div className="w-px h-8 bg-zinc-200 dark:bg-zinc-800" />
           <div className="text-left">
-            <span className="text-[10px] uppercase tracking-wider font-bold text-slate-500 dark:text-zinc-400 block">
+            <span className="text-[10px] uppercase tracking-wider font-bold text-zinc-500 dark:text-zinc-400 block">
               Sessões
             </span>
             <span className="text-lg font-black text-indigo-600 dark:text-indigo-400 font-[var(--font-inter)] tabular-nums">
@@ -353,14 +352,14 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
       {/* Grid: Donut por Especialidade + Hábitos de Estudo */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Coluna 1: Donut Chart por Especialidade */}
-        <div className="lg:col-span-6 bg-slate-50/60 dark:bg-zinc-900/40 rounded-xl p-5 border border-slate-200/80 dark:border-zinc-800/80 flex flex-col justify-between">
+        <div className="lg:col-span-6 bg-zinc-50/60 dark:bg-zinc-900/40 rounded-xl p-5 border border-zinc-200/80 dark:border-zinc-800/80 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300">
+              <span className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                 Distribuição por Especialidade
               </span>
             </div>
-            <span className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400 font-[var(--font-inter)] tabular-nums">
+            <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 font-[var(--font-inter)] tabular-nums">
               {specialtyData.length} {specialtyData.length === 1 ? 'área' : 'áreas'}
             </span>
           </div>
@@ -412,10 +411,10 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-4">
                 {hoveredPieIndex !== null && specialtyData[hoveredPieIndex] ? (
                   <>
-                    <span className="text-[10px] font-semibold text-slate-500 dark:text-zinc-400 line-clamp-1 max-w-[90px]">
+                    <span className="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 line-clamp-1 max-w-[90px]">
                       {specialtyData[hoveredPieIndex].name}
                     </span>
-                    <span className="text-base font-black text-slate-900 dark:text-white font-[var(--font-inter)] tabular-nums">
+                    <span className="text-base font-black text-zinc-900 dark:text-white font-[var(--font-inter)] tabular-nums">
                       {specialtyData[hoveredPieIndex].durationFormatted}
                     </span>
                     <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400">
@@ -424,13 +423,13 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
                   </>
                 ) : (
                   <>
-                    <span className="text-[9px] uppercase tracking-wider font-bold text-slate-500 dark:text-zinc-500">
+                    <span className="text-[9px] uppercase tracking-wider font-bold text-zinc-500 dark:text-zinc-500">
                       Total
                     </span>
-                    <span className="text-sm font-black text-slate-900 dark:text-white font-[var(--font-inter)] tabular-nums">
+                    <span className="text-sm font-black text-zinc-900 dark:text-white font-[var(--font-inter)] tabular-nums">
                       {formatSecondsToDetailed(totalSeconds)}
                     </span>
-                    <span className="text-[10px] text-slate-500 dark:text-zinc-400">
+                    <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
                       Horas líquidas
                     </span>
                   </>
@@ -446,8 +445,8 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
                   onMouseEnter={() => setHoveredPieIndex(idx)}
                   onMouseLeave={() => setHoveredPieIndex(null)}
                   className={`flex items-center justify-between text-xs p-2 rounded-lg transition-colors cursor-pointer ${hoveredPieIndex === idx
-                      ? 'bg-slate-200/80 dark:bg-zinc-800'
-                      : 'hover:bg-slate-100 dark:hover:bg-zinc-800/60'
+                      ? 'bg-zinc-200/80 dark:bg-zinc-800'
+                      : 'hover:bg-zinc-100 dark:hover:bg-zinc-800/60'
                     }`}
                   onClick={() => onNavigateToSpecialty?.(item.name)}
                 >
@@ -456,15 +455,15 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
                       className="w-2.5 h-2.5 rounded-full shrink-0"
                       style={{ backgroundColor: item.color }}
                     />
-                    <span className="font-semibold text-slate-800 dark:text-zinc-200 truncate">
+                    <span className="font-semibold text-zinc-800 dark:text-zinc-200 truncate">
                       {item.name}
                     </span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="font-black text-slate-900 dark:text-white font-[var(--font-inter)] tabular-nums">
+                    <span className="font-black text-zinc-900 dark:text-white font-[var(--font-inter)] tabular-nums">
                       {item.durationFormatted}
                     </span>
-                    <span className="text-[11px] font-semibold px-1.5 py-0.2 rounded-md bg-slate-200/70 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 font-[var(--font-inter)] tabular-nums">
+                    <span className="text-[11px] font-semibold px-1.5 py-0.2 rounded-md bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 font-[var(--font-inter)] tabular-nums">
                       {item.percent}%
                     </span>
                   </div>
@@ -475,14 +474,14 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
         </div>
 
         {/* Coluna 2: Hábitos de Estudo (Por Tipo de Atividade) */}
-        <div className="lg:col-span-6 bg-slate-50/60 dark:bg-zinc-900/40 rounded-xl p-5 border border-slate-200/80 dark:border-zinc-800/80 flex flex-col justify-between">
+        <div className="lg:col-span-6 bg-zinc-50/60 dark:bg-zinc-900/40 rounded-xl p-5 border border-zinc-200/80 dark:border-zinc-800/80 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300">
+              <span className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                 Hábitos de Estudo & Métodos
               </span>
             </div>
-            <span className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">
+            <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
               Distribuição por formato
             </span>
           </div>
@@ -504,26 +503,26 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
                       >
                         <IconComp className="w-3.5 h-3.5" />
                       </div>
-                      <span className={`font-semibold truncate ${hasTime ? 'text-slate-800 dark:text-zinc-200' : 'text-slate-400 dark:text-zinc-500'}`}>
+                      <span className={`font-semibold truncate ${hasTime ? 'text-zinc-800 dark:text-zinc-200' : 'text-zinc-400 dark:text-zinc-500'}`}>
                         {item.label}
                       </span>
                       {item.sessionsCount > 0 && (
-                        <span className="text-[10px] text-slate-500 dark:text-zinc-400 font-sans">
+                        <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-sans">
                           ({item.sessionsCount} {item.sessionsCount === 1 ? 'sessão' : 'sessões'})
                         </span>
                       )}
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className={`font-black font-[var(--font-inter)] tabular-nums ${hasTime ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-zinc-600'}`}>
+                      <span className={`font-black font-[var(--font-inter)] tabular-nums ${hasTime ? 'text-zinc-900 dark:text-white' : 'text-zinc-400 dark:text-zinc-600'}`}>
                         {item.durationFormatted}
                       </span>
-                      <span className="text-[10px] font-semibold text-slate-500 dark:text-zinc-400 font-[var(--font-inter)] tabular-nums min-w-[32px] text-right">
+                      <span className="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 font-[var(--font-inter)] tabular-nums min-w-[32px] text-right">
                         {item.percent}%
                       </span>
                     </div>
                   </div>
                   {/* Progress bar */}
-                  <div className="w-full bg-slate-200 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-zinc-200 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all duration-500 ease-out"
                       style={{
@@ -543,19 +542,19 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
       <div className="pt-2 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-amber-500" />
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+            <Layers className="w-4 h-4 text-amber-500" />
+            <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
               Matriz de Esforço vs. Eficiência Pedagógica
             </h3>
           </div>
-          <span className="text-xs text-slate-500 dark:text-zinc-400">
+          <span className="text-xs text-zinc-500 dark:text-zinc-400">
             Correlação direta entre horas líquidas investidas e assertividade em questões
           </span>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-800">
+        <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-100/80 dark:bg-zinc-900/90 text-slate-600 dark:text-zinc-400 font-bold uppercase tracking-wider text-[10px] border-b border-slate-200 dark:border-zinc-800">
+            <thead className="bg-zinc-100/80 dark:bg-zinc-900/90 text-zinc-600 dark:text-zinc-400 font-bold uppercase tracking-wider text-[10px] border-b border-zinc-200 dark:border-zinc-800">
               <tr>
                 <th className="py-2.5 px-3">Especialidade</th>
                 <th className="py-2.5 px-3">Tempo Dedicado</th>
@@ -564,11 +563,11 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
                 <th className="py-2.5 px-3">Diagnóstico & Orientação</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200/80 dark:divide-zinc-800/80 bg-white/40 dark:bg-zinc-900/20">
+            <tbody className="divide-y divide-zinc-200/80 dark:divide-zinc-800/80 bg-white/40 dark:bg-zinc-900/20">
               {effortEfficiencyMatrix.map((row, idx) => (
                 <tr
                   key={idx}
-                  className="hover:bg-slate-100/50 dark:hover:bg-zinc-800/40 transition-colors"
+                  className="hover:bg-zinc-100/50 dark:hover:bg-zinc-800/40 transition-colors"
                 >
                   <td className="py-3 px-3">
                     <div className="flex items-center gap-2">
@@ -576,21 +575,21 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
                         className="w-2.5 h-2.5 rounded-full shrink-0"
                         style={{ backgroundColor: row.color }}
                       />
-                      <span className="font-bold text-slate-900 dark:text-white">
+                      <span className="font-bold text-zinc-900 dark:text-white">
                         {row.name}
                       </span>
                     </div>
                   </td>
                   <td className="py-3 px-3">
-                    <div className="font-black text-slate-900 dark:text-white font-[var(--font-inter)] tabular-nums">
+                    <div className="font-black text-zinc-900 dark:text-white font-[var(--font-inter)] tabular-nums">
                       {row.durationFormatted}
                     </div>
-                    <div className="text-[10px] text-slate-500 dark:text-zinc-400 font-[var(--font-inter)]">
+                    <div className="text-[10px] text-zinc-500 dark:text-zinc-400 font-[var(--font-inter)]">
                       {row.percent}% do tempo
                     </div>
                   </td>
                   <td className="py-3 px-3">
-                    <span className="font-bold text-slate-800 dark:text-zinc-200 font-sans tabular-nums">
+                    <span className="font-bold text-zinc-800 dark:text-zinc-200 font-sans tabular-nums">
                       {row.totalQuestions > 0 ? `${row.totalQuestions} questões` : '—'}
                     </span>
                   </td>
@@ -601,11 +600,11 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
                           <span className={`font-black font-[var(--font-inter)] tabular-nums ${row.accuracy >= 70 ? 'text-emerald-600 dark:text-emerald-400' : row.accuracy >= 60 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400'}`}>
                             {row.accuracy}%
                           </span>
-                          <span className="text-[10px] text-slate-500 dark:text-zinc-400">
+                          <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
                             ({row.totalCorrect}/{row.totalQuestions})
                           </span>
                         </div>
-                        <div className="w-24 bg-slate-200 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                        <div className="w-24 bg-zinc-200 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
                           <div
                             className={`h-full rounded-full ${row.accuracy >= 70 ? 'bg-emerald-500' : row.accuracy >= 60 ? 'bg-amber-500' : 'bg-rose-500'}`}
                             style={{ width: `${Math.min(100, row.accuracy)}%` }}
@@ -613,7 +612,7 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
                         </div>
                       </div>
                     ) : (
-                      <span className="text-slate-400 dark:text-zinc-600 italic">Sem questões</span>
+                      <span className="text-zinc-400 dark:text-zinc-600 italic">Sem questões</span>
                     )}
                   </td>
                   <td className="py-3 px-3">
@@ -625,7 +624,7 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
                               ? 'text-amber-700 dark:text-amber-400 bg-amber-500/10 border-amber-500/25'
                               : row.diagnostic.type === 'danger'
                                 ? 'text-rose-700 dark:text-rose-400 bg-rose-500/10 border-rose-500/25'
-                                : 'text-slate-600 dark:text-zinc-400 bg-slate-100 dark:bg-zinc-800 border-slate-200 dark:border-zinc-700'
+                                : 'text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700'
                           }`}
                       >
                         {row.diagnostic.type === 'success' && <CheckCircle2 className="w-3 h-3" />}
@@ -633,7 +632,7 @@ export const StudyTimeAnalyticsCard: React.FC<StudyTimeAnalyticsCardProps> = ({
                         {row.diagnostic.type === 'warning' && <TrendingUp className="w-3 h-3" />}
                         {row.diagnostic.label}
                       </span>
-                      <span className="text-[11px] text-slate-600 dark:text-zinc-400 hidden sm:inline">
+                      <span className="text-[11px] text-zinc-600 dark:text-zinc-400 hidden sm:inline">
                         {row.diagnostic.tip}
                       </span>
                     </div>

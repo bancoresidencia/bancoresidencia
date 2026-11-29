@@ -1,4 +1,4 @@
-import { ArrowRight, Brain, GitBranch, Sparkles } from 'lucide-react';
+import { ArrowRight, Brain, GitBranch, Layers } from 'lucide-react';
 
 const journeyCards = [
   {
@@ -56,7 +56,7 @@ const journeyCards = [
   {
     id: 'hippocampus',
     structure: 'Hipocampo',
-    icon: Sparkles,
+    icon: Layers,
     frameStyle: 'rounded-2xl border-2',
     phases: [
       {

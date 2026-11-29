@@ -4,6 +4,7 @@ import React, { memo } from 'react';
 import {
   BookOpen,
   FileQuestion,
+  Calendar,
   CalendarPlus,
   CheckCircle2,
   Circle
@@ -105,16 +106,16 @@ const FocusChecklistItemRowComponent: React.FC<FocusChecklistItemRowProps> = ({
 
         {/* Indicador de Revisões / Calendário */}
         {reviewCount > 0 && (
-          <span className="text-[9px] font-bold px-1 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400">
+          <span className="text-[9px] font-bold px-1 py-0.5 rounded bg-[var(--accent-subtle)] text-[var(--primary-color)] tabular-nums">
             R{reviewCount}
           </span>
         )}
         {hasScheduledEvents && (
           <span
-            className="text-[10px] text-purple-600 dark:text-purple-400"
+            className="inline-flex items-center text-[var(--primary-color)]"
             title="Agendado no Calendário"
           >
-            📅
+            <Calendar className="w-3 h-3" />
           </span>
         )}
 
@@ -128,7 +129,7 @@ const FocusChecklistItemRowComponent: React.FC<FocusChecklistItemRowProps> = ({
             <button
               type="button"
               onClick={() => onOpenQuickSchedule(node)}
-              className="p-1 rounded-md text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors"
+              className="p-1 rounded-md text-[var(--primary-color)] hover:bg-[var(--accent-subtle)] transition-colors"
               aria-label="Agendar no Calendário"
             >
               <CalendarPlus className="w-3.5 h-3.5" />

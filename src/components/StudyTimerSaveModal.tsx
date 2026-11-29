@@ -10,7 +10,7 @@ import {
   Brain,
   RotateCcw,
   Trophy,
-  Sparkles,
+  Layers,
   CalendarDays
 } from 'lucide-react';
 import { useStudyTimer } from '@/context/StudyTimerContext';
@@ -24,7 +24,7 @@ const STUDY_TYPES: Array<{ id: StudyType; label: string; icon: React.ReactNode }
   { id: 'flashcards', label: 'Flashcards', icon: <Brain className="w-3.5 h-3.5" /> },
   { id: 'revisao', label: 'Revisão', icon: <RotateCcw className="w-3.5 h-3.5" /> },
   { id: 'simulado', label: 'Simulado', icon: <Trophy className="w-3.5 h-3.5" /> },
-  { id: 'outro', label: 'Outro', icon: <Sparkles className="w-3.5 h-3.5" /> }
+  { id: 'outro', label: 'Outro', icon: <Layers className="w-3.5 h-3.5" /> }
 ];
 
 export const StudyTimerSaveModal: React.FC = () => {
@@ -93,7 +93,7 @@ export const StudyTimerSaveModal: React.FC = () => {
       onClick={closeSaveModal}
     >
       <div
-        className="w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4 sm:space-y-5 animate-in zoom-in-95 duration-150"
+        className="w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-4 sm:space-y-5 animate-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabeçalho do Modal */}
@@ -162,7 +162,7 @@ export const StudyTimerSaveModal: React.FC = () => {
                     type="button"
                     onClick={() => setStudyType(t.id)}
                     className={`py-2 px-1.5 sm:px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer border min-w-0 ${isSelected
-                        ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                        ? 'bg-[var(--primary-color)] text-white border-[var(--accent-border)] shadow-xs'
                         : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                       }`}
                   >
@@ -181,7 +181,7 @@ export const StudyTimerSaveModal: React.FC = () => {
                 Questões Realizadas (Opcional)
               </label>
               {accuracyPercent !== null && (
-                <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400">
+                <span className="text-[11px] font-bold text-[var(--primary-color)]">
                   {accuracyPercent}% de aproveitamento
                 </span>
               )}
@@ -195,7 +195,7 @@ export const StudyTimerSaveModal: React.FC = () => {
                   placeholder="Total de questões"
                   value={questionsCount}
                   onChange={(e) => setQuestionsCount(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-hidden focus:border-blue-500 font-mono text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400"
+                  className="w-full px-3 py-2 text-xs rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-hidden focus:border-[var(--primary-color)] font-mono text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400"
                 />
               </div>
               <div>
@@ -206,7 +206,7 @@ export const StudyTimerSaveModal: React.FC = () => {
                   placeholder="Total de acertos"
                   value={correctCount}
                   onChange={(e) => setCorrectCount(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-hidden focus:border-blue-500 font-mono text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400"
+                  className="w-full px-3 py-2 text-xs rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-hidden focus:border-[var(--primary-color)] font-mono text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400"
                 />
               </div>
             </div>
@@ -222,7 +222,7 @@ export const StudyTimerSaveModal: React.FC = () => {
               placeholder="Ex: Revisar critérios de Duke, doses de IECA vs BRA..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-hidden focus:border-blue-500 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 resize-none"
+              className="w-full px-3 py-2 text-xs rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-hidden focus:border-[var(--primary-color)] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 resize-none"
             />
           </div>
 

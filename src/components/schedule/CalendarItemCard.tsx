@@ -35,7 +35,7 @@ export const CalendarItemCard: React.FC<CalendarItemCardProps> = ({
   const getItemTypeBadge = (type: ScheduleItemType) => {
     switch (type) {
       case 'review_1':
-        return { label: 'R1', badgeClass: 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/25' };
+        return { label: 'R1', badgeClass: 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border-[var(--accent-border)]' };
       case 'review_2':
         return { label: 'R2', badgeClass: 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/25' };
       case 'review_3':

@@ -206,14 +206,14 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
                     type="checkbox"
                     checked={autoScheduleRevisions}
                     onChange={(e) => setAutoScheduleRevisions(e.target.checked)}
-                    className="w-4 h-4 rounded text-blue-600 border-zinc-300 dark:border-zinc-700 focus:ring-0 cursor-pointer"
+                    className="w-4 h-4 rounded accent-[var(--primary-color)] border-zinc-300 dark:border-zinc-700 focus:ring-0 cursor-pointer"
                   />
                   <span>Programar ciclos de revisão automática</span>
                 </label>
                 <button
                   type="button"
                   onClick={() => handleApplyCombo([7, 30])}
-                  className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                  className="text-[10px] font-semibold text-[var(--primary-color)] hover:underline cursor-pointer"
                 >
                   R1 (+7d) & R2 (+30d)
                 </button>
@@ -237,7 +237,7 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
                           onClick={() => toggleInterval(p.days)}
                           className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-all ${
                             isSelected
-                              ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30'
+                              ? 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border-[var(--accent-border)]'
                               : 'bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100'
                           }`}
                         >

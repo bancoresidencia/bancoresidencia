@@ -64,8 +64,8 @@ export const TreatmentAlgorithmCard: React.FC = () => {
           </div>
 
           {/* Cenário B: Desejo Reprodutivo */}
-          <div className="p-4 rounded-xl border border-blue-500/30 bg-blue-500/5 dark:bg-blue-500/5 flex flex-col justify-between space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+          <div className="p-4 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-subtle)] flex flex-col justify-between space-y-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary-color)]">
               Cenário 2 • Desejo de Gestação
             </span>
             <h4 className="font-heading font-black text-xs sm:text-sm text-zinc-900 dark:text-zinc-100">
@@ -75,7 +75,7 @@ export const TreatmentAlgorithmCard: React.FC = () => {
               <strong>Submucoso:</strong> Histeroscopia (STEPW ≤ 4).<br />
               <strong>Intramural/Subseroso:</strong> Miomectomia laparotômica ou laparoscópica.
             </p>
-            <div className="text-[10px] font-bold text-blue-600 dark:text-blue-400">
+            <div className="text-[10px] font-bold text-[var(--primary-color)]">
               ★ Preservação miometrial
             </div>
           </div>

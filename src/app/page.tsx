@@ -166,7 +166,7 @@ export default function RootHomePage() {
             <div
               role="dialog"
               aria-modal="true"
-              className="fixed inset-0 z-50 flex justify-center items-start sm:items-center p-3 sm:p-5 bg-slate-950/70 backdrop-blur-xs overflow-y-auto animate-fadeIn cursor-pointer"
+              className="fixed inset-0 z-50 flex justify-center items-start sm:items-center p-3 sm:p-5 bg-zinc-950/70 backdrop-blur-xs overflow-y-auto animate-fadeIn cursor-pointer"
               onClick={(e) => {
                 if (e.target === e.currentTarget) handleCloseAuth();
               }}

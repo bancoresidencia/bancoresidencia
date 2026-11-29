@@ -37,7 +37,8 @@ export const Toggle: React.FC<ToggleProps> = ({
       <span
         aria-hidden="true"
         className={cn(
-          'pointer-events-none inline-block rounded-full bg-white shadow-xs transform transition duration-200 ease-in-out',
+          'pointer-events-none inline-block rounded-full shadow-xs transform transition duration-200 ease-in-out',
+          checked ? 'bg-[var(--primary-contrast,#ffffff)]' : 'bg-white',
           size === 'sm' ? 'h-4 w-4' : 'h-5 w-5',
           checked
             ? size === 'sm'

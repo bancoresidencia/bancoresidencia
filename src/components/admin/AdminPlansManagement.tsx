@@ -11,7 +11,7 @@ import {
   EyeOff,
   Database,
   CreditCard,
-  Sparkles,
+  Layers,
   ArrowRight
 } from 'lucide-react';
 import { Button } from '@/components/ui';
@@ -175,7 +175,7 @@ export const AdminPlansManagement: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* CABEÇALHO */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/90 dark:border-zinc-800/90 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/90 dark:border-zinc-800/90 shadow-sm">
         <div>
           <div className="flex items-center gap-2.5">
             <div className="p-2.5 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
@@ -247,7 +247,7 @@ export const AdminPlansManagement: React.FC = () => {
       {/* CARDS DE STATUS E INTEGRAÇÃO */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* 1. VISIBILIDADE NO SITE */}
-        <div className="p-5 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/90 dark:border-zinc-800/90 shadow-sm flex flex-col justify-between">
+        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/90 dark:border-zinc-800/90 shadow-sm flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider">
@@ -299,7 +299,7 @@ export const AdminPlansManagement: React.FC = () => {
         </div>
 
         {/* 2. STATUS SUPABASE */}
-        <div className="p-5 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/90 dark:border-zinc-800/90 shadow-sm flex flex-col justify-between">
+        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/90 dark:border-zinc-800/90 shadow-sm flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider">
@@ -320,19 +320,19 @@ export const AdminPlansManagement: React.FC = () => {
         </div>
 
         {/* 3. STATUS MERCADO PAGO */}
-        <div className="p-5 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/90 dark:border-zinc-800/90 shadow-sm flex flex-col justify-between">
+        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/90 dark:border-zinc-800/90 shadow-sm flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider">
                 Mercado Pago / Mercado Livre
               </span>
-              <CreditCard className="w-4 h-4 text-blue-500" />
+              <CreditCard className="w-4 h-4 text-[var(--primary-color)]" />
             </div>
             <div className="text-base font-black text-zinc-900 dark:text-white mt-2">
               Cobrança Dinâmica PIX & Cartão
             </div>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
-              O backend injeta automaticamente o valor atualizado no <code className="font-mono text-blue-500">transaction_amount</code>.
+              O backend injeta automaticamente o valor atualizado no <code className="font-mono text-[var(--primary-color)]">transaction_amount</code>.
             </p>
           </div>
           <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/80 text-[11px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1.5">
@@ -370,7 +370,7 @@ export const AdminPlansManagement: React.FC = () => {
       {/* FORMULÁRIO DE EDIÇÃO DO PLANO SELECIONADO & PREVIEW */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* COLUNA ESQUERDA: FORMULÁRIO DE CAMPOS */}
-        <div className="lg:col-span-7 p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/90 dark:border-zinc-800/90 shadow-sm space-y-5">
+        <div className="lg:col-span-7 p-6 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/90 dark:border-zinc-800/90 shadow-sm space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
             <div>
               <h2 className="text-base font-extrabold text-zinc-900 dark:text-white">
@@ -384,7 +384,7 @@ export const AdminPlansManagement: React.FC = () => {
               onClick={() => handleAutoCalculate(activePlanId)}
               className="text-xs font-bold gap-1.5 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10"
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <Layers className="w-3.5 h-3.5" />
               <span>Calcular Parcela & Economia</span>
             </Button>
           </div>
@@ -608,7 +608,7 @@ export const AdminPlansManagement: React.FC = () => {
             </span>
           </div>
 
-          <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border-2 border-emerald-500/40 dark:border-emerald-500/30 shadow-xl relative overflow-hidden">
+          <div className="p-6 rounded-2xl bg-white dark:bg-zinc-950 border-2 border-emerald-500/40 dark:border-emerald-500/30 shadow-xl relative overflow-hidden">
             {activePlan.badge && (
               <div className="absolute top-3.5 right-4">
                 <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-emerald-600 text-white shadow-xs">

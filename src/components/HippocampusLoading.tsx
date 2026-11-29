@@ -170,7 +170,7 @@ export const HippocampusLoading: React.FC<HippocampusLoadingProps> = ({
       />
 
       <div
-        className="hippo-glass-capsule backdrop-blur-2xl backdrop-saturate-150 relative overflow-hidden rounded-3xl px-8 py-7 sm:px-11 sm:py-8 flex flex-col items-center justify-center max-w-[320px] w-full"
+        className="hippo-glass-capsule backdrop-blur-2xl backdrop-saturate-150 relative overflow-hidden rounded-2xl px-8 py-7 sm:px-11 sm:py-8 flex flex-col items-center justify-center max-w-[320px] w-full"
         style={{
           WebkitBackdropFilter: 'blur(28px) saturate(190%)',
           backdropFilter: 'blur(28px) saturate(190%)'

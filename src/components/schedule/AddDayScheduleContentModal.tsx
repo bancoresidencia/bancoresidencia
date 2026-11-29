@@ -133,15 +133,15 @@ export const AddDayScheduleContentModal: React.FC<AddDayScheduleContentModalProp
         {/* 1. Cabeçalho do Modal */}
         <div className="px-5 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between shrink-0 bg-zinc-50/60 dark:bg-zinc-900/40">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-[var(--accent-subtle)] text-[var(--primary-color)] flex items-center justify-center shrink-0">
               <CalendarDays className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <h3 id="add-modal-title" className="text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-50 tracking-tight">
+              <h2 id="add-modal-title" className="text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-50 tracking-tight">
                 Adicionar Estudo ao Calendário
-              </h3>
-              <p className="text-xs text-blue-600 dark:text-blue-400 font-medium capitalize mt-0.5 truncate">
-                📅 {formattedDate}
+              </h2>
+              <p className="text-xs text-[var(--primary-color)] font-medium capitalize mt-0.5 truncate">
+                {formattedDate}
               </p>
             </div>
           </div>
@@ -177,17 +177,17 @@ export const AddDayScheduleContentModal: React.FC<AddDayScheduleContentModalProp
                 </label>
                 <div className="grid grid-cols-3 gap-2 text-xs">
                   {[
-                    { id: 'theory', label: '📖 1º Estudo / Teoria' },
-                    { id: 'review_1', label: '🔄 Revisão R1' },
-                    { id: 'questions', label: '❓ Questões' }
+                    { id: 'theory', label: '1º Estudo / Teoria' },
+                    { id: 'review_1', label: 'Revisão R1' },
+                    { id: 'questions', label: 'Questões' }
                   ].map((t) => (
                     <button
                       key={t.id}
                       type="button"
                       onClick={() => setItemType(t.id as ScheduleItemType)}
-                      className={`py-2 px-2.5 rounded-xl border font-semibold text-center transition-all ${
+                      className={`py-2 px-2.5 rounded-xl border font-semibold text-center transition-all cursor-pointer ${
                         itemType === t.id
-                          ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 shadow-2xs'
+                          ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--primary-color)] shadow-2xs'
                           : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800'
                       }`}
                     >
@@ -204,7 +204,7 @@ export const AddDayScheduleContentModal: React.FC<AddDayScheduleContentModalProp
                     type="checkbox"
                     checked={autoScheduleRevisions}
                     onChange={(e) => setAutoScheduleRevisions(e.target.checked)}
-                    className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-zinc-300 dark:border-zinc-700"
+                    className="w-4 h-4 rounded accent-[var(--primary-color)] border-zinc-300 dark:border-zinc-700"
                   />
                   <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
                     Agendar revisões espaçadas a partir deste dia (+7d, +30d)
@@ -230,9 +230,9 @@ export const AddDayScheduleContentModal: React.FC<AddDayScheduleContentModalProp
                                 : [...prev, p.val].sort((a, b) => a - b)
                             );
                           }}
-                          className={`px-2 py-0.5 rounded text-[10px] font-semibold border transition-all ${
+                          className={`px-2 py-0.5 rounded text-[10px] font-semibold border transition-all cursor-pointer ${
                             active
-                              ? 'bg-blue-600 text-white border-blue-600'
+                              ? 'bg-[var(--primary-color)] text-[var(--primary-contrast)] border-[var(--primary-color)]'
                               : 'bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-700'
                           }`}
                         >
@@ -254,7 +254,7 @@ export const AddDayScheduleContentModal: React.FC<AddDayScheduleContentModalProp
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Ex: Focar em conduta do ATLS ou critérios diagnósticos..."
-                  className="w-full px-3 py-1.5 text-xs rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:ring-1 focus:ring-zinc-400"
+                  className="w-full px-3 py-1.5 text-xs rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:ring-1 focus:ring-[var(--primary-color)]"
                 />
               </div>
             </div>
@@ -265,7 +265,7 @@ export const AddDayScheduleContentModal: React.FC<AddDayScheduleContentModalProp
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold rounded-xl text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+              className="px-4 py-2 text-xs font-semibold rounded-xl text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
             >
               Cancelar
             </button>
@@ -273,10 +273,10 @@ export const AddDayScheduleContentModal: React.FC<AddDayScheduleContentModalProp
             <button
               type="submit"
               disabled={!selectedFoco || isSubmitting}
-              className={`px-5 py-2 text-xs font-bold rounded-xl flex items-center gap-1.5 text-white shadow-xs transition-all ${
+              className={`px-5 py-2 text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-xs transition-all ${
                 !selectedFoco || isSubmitting
                   ? 'bg-zinc-300 dark:bg-zinc-800 text-zinc-400 cursor-not-allowed'
-                  : 'bg-blue-600 hover:bg-blue-700 active:scale-98 cursor-pointer'
+                  : 'bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-contrast)] active:scale-98 cursor-pointer'
               }`}
             >
               <Plus className="w-3.5 h-3.5" />

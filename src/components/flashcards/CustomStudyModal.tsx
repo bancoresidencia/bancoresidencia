@@ -2,7 +2,6 @@
 
 import React, { useState, useMemo } from 'react';
 import {
-  Sparkles,
   X,
   Play,
   ShieldCheck,
@@ -59,13 +58,13 @@ const FILTER_PRESETS: Array<{
     id: 'ahead',
     label: 'Adiantar revisões futuras',
     description: 'Antecipa revisões agendadas para os próximos dias.',
-    icon: Sparkles
+    icon: Layers
   },
   {
     id: 'new_only',
     label: 'Apenas cartões novos',
     description: 'Mostra somente cartões que você ainda não estudou nenhuma vez.',
-    icon: Sparkles
+    icon: Layers
   },
   {
     id: 'essential_only',
@@ -128,7 +127,7 @@ export const CustomStudyModal: React.FC<CustomStudyModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]"
+        className="w-full max-w-xl rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabeçalho */}
@@ -138,7 +137,7 @@ export const CustomStudyModal: React.FC<CustomStudyModalProps> = ({
               className="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 shadow-xs"
               style={{ backgroundColor: accentConfig.primaryHex }}
             >
-              <Sparkles className="w-4 h-4" />
+              <Layers className="w-4 h-4" />
             </div>
             <div className="min-w-0">
               <h3 className="font-heading font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100 truncate">
@@ -180,13 +179,13 @@ export const CustomStudyModal: React.FC<CustomStudyModalProps> = ({
                     onClick={() => setFilterType(opt.id)}
                     className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer flex items-start gap-2.5 ${
                       isSelected
-                        ? 'bg-zinc-50 dark:bg-zinc-900/90 border-blue-500/60 ring-1 ring-blue-500/20'
+                        ? 'bg-zinc-50 dark:bg-zinc-900/90 border-[var(--accent-border)] ring-1 ring-[var(--primary-color)]/30'
                         : 'bg-white dark:bg-[#151519] border-zinc-200/80 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700'
                     }`}
                   >
                     <Icon
                       className={`w-4 h-4 shrink-0 mt-0.5 ${
-                        isSelected ? 'text-blue-500' : 'text-zinc-400'
+                        isSelected ? 'text-[var(--primary-color)]' : 'text-zinc-400'
                       }`}
                     />
                     <div className="min-w-0 flex-1">
@@ -203,8 +202,8 @@ export const CustomStudyModal: React.FC<CustomStudyModalProps> = ({
             </div>
 
             {filterType === 'ahead' && (
-              <div className="flex items-center gap-2 p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20">
-                <span className="font-bold text-blue-700 dark:text-blue-300">
+              <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[var(--accent-subtle)] border border-[var(--accent-border)]">
+                <span className="font-bold text-[var(--primary-color)]">
                   Adiantar revisões dos próximos:
                 </span>
                 <input
@@ -213,9 +212,9 @@ export const CustomStudyModal: React.FC<CustomStudyModalProps> = ({
                   max={60}
                   value={aheadDays}
                   onChange={(e) => setAheadDays(Math.max(1, Number(e.target.value) || 1))}
-                  className="w-16 px-2 py-1 rounded-lg bg-white dark:bg-zinc-900 border border-blue-300 dark:border-blue-700 font-mono text-center font-bold"
+                  className="w-16 px-2 py-1 rounded-lg bg-white dark:bg-zinc-900 border border-[var(--accent-border)] font-mono text-center font-bold"
                 />
-                <span className="text-blue-700 dark:text-blue-300 font-semibold">dias</span>
+                <span className="text-[var(--primary-color)] font-semibold">dias</span>
               </div>
             )}
           </div>

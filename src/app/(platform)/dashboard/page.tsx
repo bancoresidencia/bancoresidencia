@@ -65,8 +65,7 @@ export default function DashboardPage() {
 
   const handleStartTopicPractice = (specialty: string, tema?: string) => {
     router.push(
-      `/questoes?especialidade=${encodeURIComponent(specialty)}${
-        tema ? `&tema=${encodeURIComponent(tema)}` : ''
+      `/questoes?especialidade=${encodeURIComponent(specialty)}${tema ? `&tema=${encodeURIComponent(tema)}` : ''
       }`
     );
   };
@@ -83,7 +82,7 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6 animate-in fade-in duration-200 min-w-0 overflow-x-clip">
+    <div className="px-4 sm:px-6 py-4 sm:py-6 max-w-7xl mx-auto space-y-5 animate-in fade-in duration-200 min-w-0 overflow-x-clip">
       <StudentHomeDashboard
         studentName={user?.name || 'Médico Residente'}
         stats={stats}

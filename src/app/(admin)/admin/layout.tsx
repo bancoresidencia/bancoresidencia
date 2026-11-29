@@ -33,7 +33,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-[var(--bg-page)] text-[var(--foreground)]">
         <ShieldAlert className="w-12 h-12 text-rose-500 mb-3" />
         <h1 className="text-xl font-bold">Acesso Restrito</h1>
-        <p className="text-xs text-slate-500 mt-1">
+        <p className="text-xs text-zinc-500 mt-1">
           Esta área é reservada para administradores e curadores médicos.
         </p>
       </div>

@@ -897,7 +897,7 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
           onClick={() => setSelectedModalGroup(null)}
         >
           <div
-            className="w-full max-w-xl bg-white dark:bg-[#121215] border border-zinc-200/90 dark:border-zinc-800/90 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90dvh] animate-in zoom-in-95 duration-150"
+            className="w-full max-w-xl bg-white dark:bg-[#121215] border border-zinc-200/90 dark:border-zinc-800/90 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90dvh] animate-in zoom-in-95 duration-150"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header do Modal */}

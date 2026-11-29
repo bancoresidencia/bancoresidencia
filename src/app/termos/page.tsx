@@ -25,11 +25,11 @@ export default function TermosDeUsoPage() {
 
         <header className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-10 shadow-xs space-y-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
+            <div className="w-12 h-12 rounded-2xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--primary-color)]">
               <FileText className="w-6 h-6" />
             </div>
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--primary-color)]">
                 Contrato e Transparência Acadêmica
               </span>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
@@ -45,7 +45,7 @@ export default function TermosDeUsoPage() {
         <main className="space-y-5">
           <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-8 space-y-3">
             <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-[var(--primary-color)] shrink-0" />
               1. Finalidade Educacional e Escopo Médico
             </h2>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -55,7 +55,7 @@ export default function TermosDeUsoPage() {
 
           <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-8 space-y-3">
             <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-              <Lock className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
+              <Lock className="w-5 h-5 text-[var(--primary-color)] shrink-0" />
               2. Licença de Acesso Individual e Intransferível
             </h2>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -75,12 +75,12 @@ export default function TermosDeUsoPage() {
 
           <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-8 space-y-3">
             <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-              <Scale className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
+              <Scale className="w-5 h-5 text-[var(--primary-color)] shrink-0" />
               4. Privacidade e Proteção de Dados (LGPD)
             </h2>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
               O tratamento de dados pessoais, métricas de estudo e integrações opcionais de calendário obedece rigorosamente à Lei Geral de Proteção de Dados (Lei nº 13.709/2018), conforme detalhado em nossa{' '}
-              <Link href="/privacidade" className="font-bold underline text-blue-600 dark:text-blue-400">
+              <Link href="/privacidade" className="font-bold underline text-[var(--primary-color)]">
                 Política de Privacidade
               </Link>
               .

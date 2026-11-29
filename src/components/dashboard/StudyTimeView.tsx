@@ -24,7 +24,6 @@ import {
   Timer,
   ChevronRight,
   TrendingUp,
-  Sparkles,
   HelpCircle,
   MoreHorizontal,
   X,
@@ -155,27 +154,27 @@ const CustomTimeBarTooltip: React.FC<CustomTooltipProps> = ({ active, payload, l
     return (
       <div className="bg-[var(--bg-card)]/95 backdrop-blur-md border border-[var(--card-border)] rounded-xl p-3.5 shadow-2xl min-w-[200px] text-xs pointer-events-none select-none">
         <div className="flex items-center justify-between border-b border-[var(--card-border)] pb-2 mb-2.5">
-          <span className="font-bold text-slate-900 dark:text-white uppercase tracking-wider font-heading">{displayTitle}</span>
+          <span className="font-bold text-zinc-900 dark:text-white uppercase tracking-wider font-heading">{displayTitle}</span>
           <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full border text-indigo-700 dark:text-indigo-400 bg-indigo-500/10 border-indigo-500/25">
             {sessionsCount} {sessionsCount === 1 ? 'sessão' : 'sessões'}
           </span>
         </div>
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-slate-600 dark:text-zinc-400 flex items-center gap-1.5 font-medium">
+            <span className="text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5 font-medium">
               <span className="w-2 h-2 rounded-full bg-indigo-500" />
               Tempo Estudado:
             </span>
-            <span className="font-black text-slate-900 dark:text-white font-[var(--font-inter)] tabular-nums">
+            <span className="font-black text-zinc-900 dark:text-white font-[var(--font-inter)] tabular-nums">
               {studyHoursFormatted}
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-slate-500 dark:text-zinc-400 flex items-center gap-1.5 font-medium">
-              <span className="w-2 h-2 rounded-full bg-slate-400 dark:bg-zinc-500" />
+            <span className="text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5 font-medium">
+              <span className="w-2 h-2 rounded-full bg-zinc-400 dark:bg-zinc-500" />
               Média Móvel:
             </span>
-            <span className="font-bold text-slate-700 dark:text-zinc-300 font-[var(--font-inter)] tabular-nums">
+            <span className="font-bold text-zinc-700 dark:text-zinc-300 font-[var(--font-inter)] tabular-nums">
               {trendHours}h / dia
             </span>
           </div>
@@ -373,14 +372,14 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-slate-900 dark:text-white font-heading">
+                <h2 className="text-base font-bold text-zinc-900 dark:text-white font-heading">
                   Tempo de Estudo
                 </h2>
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 border border-slate-200 dark:border-zinc-700">
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700">
                   {periodLabel}
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-zinc-400">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 Horas líquidas, evolução cronológica e distribuição nas 5 especialidades
               </p>
             </div>
@@ -391,10 +390,10 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
           <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
             <Clock className="w-8 h-8" strokeWidth={1.75} />
           </div>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+          <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
             Nenhuma sessão de estudo gravada no período ({periodLabel})
           </h3>
-          <p className="text-xs text-slate-500 dark:text-zinc-400 max-w-md">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md">
             Inicie o cronômetro no cabeçalho durante a realização de questões, teoria, flashcards ou resumos clínicos. Toda atividade finalizada será computada automaticamente nesta aba!
           </p>
         </div>
@@ -407,24 +406,24 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
       {/* 1. TOP CARDS (3 CARDS) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* Card 1: Tempo Total */}
-        <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors shadow-xs">
+        <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors shadow-xs">
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                 Tempo Total
               </span>
               <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                 {periodLabel}
               </span>
             </div>
-            <div className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight mb-1 font-[var(--font-inter)] tabular-nums">
+            <div className="text-3xl sm:text-4xl font-black text-zinc-900 dark:text-white tracking-tight mb-1 font-[var(--font-inter)] tabular-nums">
               {formatSecondsToDetailed(totalSeconds)}
             </div>
-            <p className="text-xs text-slate-500 dark:text-zinc-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Horas líquidas registradas no período
             </p>
           </div>
-          <div className="mt-4 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+          <div className="mt-4 w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
             <div
               className="h-full rounded-full transition-all duration-700 ease-out bg-indigo-500"
               style={{ width: '100%' }}
@@ -433,25 +432,25 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
         </div>
 
         {/* Card 2: Média por Dia Ativo */}
-        <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors shadow-xs">
+        <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors shadow-xs">
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                 Média por Dia
               </span>
               <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                 {activeDaysCount} {activeDaysCount === 1 ? 'dia ativo' : 'dias ativos'}
               </span>
             </div>
-            <div className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight mb-1 font-[var(--font-inter)] tabular-nums">
+            <div className="text-3xl sm:text-4xl font-black text-zinc-900 dark:text-white tracking-tight mb-1 font-[var(--font-inter)] tabular-nums">
               {formatSecondsToDetailed(avgDailySeconds)}
-              <span className="text-base sm:text-lg font-medium text-slate-500 dark:text-zinc-400 ml-1">/ dia</span>
+              <span className="text-base sm:text-lg font-medium text-zinc-500 dark:text-zinc-400 ml-1">/ dia</span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-zinc-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Ritmo de dedicação por dia de estudo
             </p>
           </div>
-          <div className="mt-4 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+          <div className="mt-4 w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
             <div
               className="h-full rounded-full transition-all duration-700 ease-out bg-emerald-500"
               style={{
@@ -462,24 +461,24 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
         </div>
 
         {/* Card 3: Sessões Realizadas */}
-        <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors shadow-xs">
+        <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors shadow-xs">
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                 Sessões Realizadas
               </span>
-              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 border border-slate-200 dark:border-zinc-700">
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700">
                 Média ~{formatSecondsToDetailed(avgSessionSeconds)} / sessão
               </span>
             </div>
-            <div className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight mb-1 font-[var(--font-inter)] tabular-nums">
+            <div className="text-3xl sm:text-4xl font-black text-zinc-900 dark:text-white tracking-tight mb-1 font-[var(--font-inter)] tabular-nums">
               {sessions.length}
             </div>
-            <p className="text-xs text-slate-500 dark:text-zinc-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Blocos de estudo concluídos com cronômetro
             </p>
           </div>
-          <div className="mt-4 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+          <div className="mt-4 w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
             <div
               className="h-full rounded-full transition-all duration-700 ease-out bg-indigo-600"
               style={{
@@ -495,19 +494,19 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white font-heading tracking-tight">
+              <h2 className="text-base font-bold text-zinc-900 dark:text-white font-heading tracking-tight">
                 Evolução do Tempo de Estudo
               </h2>
             </div>
 
             {/* Pílulas de Filtros de Período (30D, 3M, 6M, Livre) */}
-            <div className="flex items-center max-w-full overflow-x-auto scrollbar-none bg-slate-100 dark:bg-zinc-900/90 p-0.5 rounded-xl border border-slate-200/80 dark:border-zinc-800 text-xs">
+            <div className="flex items-center max-w-full overflow-x-auto scrollbar-none bg-zinc-100 dark:bg-zinc-900/90 p-0.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 text-xs">
               <button
                 type="button"
                 onClick={() => onFilterChange({ ...filters, period: '30d' })}
                 className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '30d'
-                  ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
-                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
               >
                 30 Dias
@@ -516,8 +515,8 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                 type="button"
                 onClick={() => onFilterChange({ ...filters, period: '3m' })}
                 className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '3m'
-                  ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
-                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
               >
                 3 Meses
@@ -526,8 +525,8 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                 type="button"
                 onClick={() => onFilterChange({ ...filters, period: '6m' })}
                 className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '6m'
-                  ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
-                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
               >
                 6 Meses
@@ -536,8 +535,8 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                 type="button"
                 onClick={() => onOpenCalendar?.()}
                 className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer flex items-center gap-1 ${filters.period === 'custom'
-                  ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
-                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
               >
                 <Calendar className="w-3 h-3" />
@@ -548,11 +547,11 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
 
           {/* Legenda do Gráfico */}
           <div className="flex items-center gap-3.5 text-xs flex-wrap">
-            <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300 font-medium">
+            <span className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 font-medium">
               <span className="w-2.5 h-2.5 rounded-xs bg-indigo-500" />
               Tempo Estudado (h)
             </span>
-            <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300 font-medium">
+            <span className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 font-medium">
               <span className="w-3.5 h-0.5 bg-indigo-400" />
               Média Móvel (h/dia)
             </span>
@@ -618,14 +617,14 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-slate-900 dark:text-white font-heading">
+                <h2 className="text-base font-bold text-zinc-900 dark:text-white font-heading">
                   Distribuição por Especialidade & Temas
                 </h2>
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 border border-slate-200 dark:border-zinc-700">
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700">
                   5 Grandes Áreas
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-zinc-400">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 Clique em qualquer especialidade no Donut para visualizar os temas estudados por porcentagem
               </p>
             </div>
@@ -635,7 +634,7 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
             <button
               type="button"
               onClick={() => setSelectedSpecialty(null)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer shrink-0"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Ver Todas as Especialidades</span>
@@ -646,12 +645,12 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
         {/* Grid: Donut + Lista das 5 Especialidades (Esq) vs. Drill-down de Temas (Dir) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Coluna Esquerda: Donut + 5 Especialidades */}
-          <div className="lg:col-span-5 bg-slate-50/60 dark:bg-zinc-900/40 rounded-xl p-5 border border-slate-200/80 dark:border-zinc-800/80 flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-zinc-50/60 dark:bg-zinc-900/40 rounded-xl p-5 border border-zinc-200/80 dark:border-zinc-800/80 flex flex-col justify-between">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300">
+              <span className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                 5 Especialidades da Residência
               </span>
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400 font-[var(--font-inter)] tabular-nums">
+              <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 font-[var(--font-inter)] tabular-nums">
                 {canonicalSpecialtyData.filter((s) => s.duration > 0).length} de 5 ativas
               </span>
             </div>
@@ -693,15 +692,15 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
 
               {/* Centro do Donut (truncado na medida exata do raio interno para não colidir com o anel) */}
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-2">
-                <span className="text-[9px] uppercase tracking-wider font-bold text-slate-500 dark:text-zinc-500 max-w-[96px] truncate text-center">
+                <span className="text-[9px] uppercase tracking-wider font-bold text-zinc-500 dark:text-zinc-500 max-w-[96px] truncate text-center">
                   {selectedSpecialty || 'Total'}
                 </span>
-                <span className="text-sm font-black text-slate-900 dark:text-white font-[var(--font-inter)] tabular-nums">
+                <span className="text-sm font-black text-zinc-900 dark:text-white font-[var(--font-inter)] tabular-nums">
                   {selectedSpecialty
                     ? canonicalSpecialtyData.find((s) => s.name === selectedSpecialty)?.durationFormatted
                     : formatSecondsToDetailed(totalSeconds)}
                 </span>
-                <span className="text-[10px] text-slate-500 dark:text-zinc-400 max-w-[96px] truncate text-center">
+                <span className="text-[10px] text-zinc-500 dark:text-zinc-400 max-w-[96px] truncate text-center">
                   {selectedSpecialty
                     ? `${canonicalSpecialtyData.find((s) => s.name === selectedSpecialty)?.percent}% do tempo`
                     : 'Horas líquidas'}
@@ -710,7 +709,7 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
             </div>
 
             {/* Lista Interativa das 5 Especialidades */}
-            <div className="space-y-2 mt-3 pt-3 border-t border-slate-200/80 dark:border-zinc-800/80">
+            <div className="space-y-2 mt-3 pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80">
               {canonicalSpecialtyData.map((item, idx) => {
                 const isSelected = selectedSpecialty === item.name;
                 return (
@@ -721,7 +720,7 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                     }}
                     className={`flex items-center justify-between text-xs p-2.5 rounded-xl transition-all cursor-pointer ${isSelected
                       ? 'bg-indigo-50 dark:bg-indigo-950/40 border-2 border-indigo-500 shadow-xs'
-                      : 'hover:bg-slate-100 dark:hover:bg-zinc-800/70 border border-transparent'
+                      : 'hover:bg-zinc-100 dark:hover:bg-zinc-800/70 border border-transparent'
                       }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0 pr-2">
@@ -729,15 +728,15 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                         className="w-3 h-3 rounded-full shrink-0 shadow-xs"
                         style={{ backgroundColor: item.color }}
                       />
-                      <span className={`font-bold truncate ${isSelected ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-800 dark:text-zinc-200'}`}>
+                      <span className={`font-bold truncate ${isSelected ? 'text-indigo-700 dark:text-indigo-300' : 'text-zinc-800 dark:text-zinc-200'}`}>
                         {item.name}
                       </span>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="font-black text-slate-900 dark:text-white font-[var(--font-inter)] tabular-nums">
+                      <span className="font-black text-zinc-900 dark:text-white font-[var(--font-inter)] tabular-nums">
                         {item.durationFormatted}
                       </span>
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-[var(--font-inter)] tabular-nums min-w-[42px] text-right">
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-200/70 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-[var(--font-inter)] tabular-nums min-w-[42px] text-right">
                         {item.percent}%
                       </span>
                     </div>
@@ -748,27 +747,27 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
           </div>
 
           {/* Coluna Direita: Temas Estudados por Porcentagem (Drill-down) */}
-          <div className="lg:col-span-7 bg-slate-50/60 dark:bg-zinc-900/40 rounded-xl p-5 border border-slate-200/80 dark:border-zinc-800/80 flex flex-col justify-between">
+          <div className="lg:col-span-7 bg-zinc-50/60 dark:bg-zinc-900/40 rounded-xl p-5 border border-zinc-200/80 dark:border-zinc-800/80 flex flex-col justify-between">
             <div className="space-y-3 mb-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300">
+                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                     {selectedSpecialty ? `Temas em ${selectedSpecialty}` : 'Temas Estudados'}
                   </span>
-                  <span className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">
+                  <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
                     ({themeData.length} {themeData.length === 1 ? 'tema' : 'temas'})
                   </span>
                 </div>
 
                 {/* Campo de Busca Rápida de Tema */}
                 <div className="relative w-full sm:w-48">
-                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={themeSearchQuery}
                     onChange={(e) => setThemeSearchQuery(e.target.value)}
                     placeholder="Buscar tema..."
-                    className="w-full pl-8 pr-2.5 py-1 text-xs rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-hidden focus:ring-1 focus:ring-indigo-500"
+                    className="w-full pl-8 pr-2.5 py-1 text-xs rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-hidden focus:ring-1 focus:ring-indigo-500"
                   />
                 </div>
               </div>
@@ -787,7 +786,7 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                   </button>
                 </div>
               ) : (
-                <p className="text-xs text-slate-500 dark:text-zinc-400">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
                   Selecione uma especialidade no Donut à esquerda para calcular a porcentagem de cada tema dentro da grande área.
                 </p>
               )}
@@ -796,7 +795,7 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
             {/* Lista dos Temas com Porcentagem e Barra de Progresso */}
             <div className="space-y-3.5 max-h-[380px] overflow-y-auto pr-1">
               {themeData.length === 0 ? (
-                <div className="py-10 text-center text-xs text-slate-500 dark:text-zinc-400">
+                <div className="py-10 text-center text-xs text-zinc-500 dark:text-zinc-400">
                   Nenhum tema encontrado para os filtros atuais.
                 </div>
               ) : (
@@ -808,17 +807,17 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                           className="w-2 h-2 rounded-full shrink-0"
                           style={{ backgroundColor: item.color }}
                         />
-                        <span className="font-bold text-slate-900 dark:text-white truncate">
+                        <span className="font-bold text-zinc-900 dark:text-white truncate">
                           {item.tema}
                         </span>
                         {!selectedSpecialty && (
-                          <span className="text-[10px] text-slate-500 dark:text-zinc-400 truncate hidden sm:inline">
+                          <span className="text-[10px] text-zinc-500 dark:text-zinc-400 truncate hidden sm:inline">
                             ({item.specialty})
                           </span>
                         )}
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="font-black text-slate-900 dark:text-white font-[var(--font-inter)] tabular-nums">
+                        <span className="font-black text-zinc-900 dark:text-white font-[var(--font-inter)] tabular-nums">
                           {item.durationFormatted}
                         </span>
                         <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 font-[var(--font-inter)] tabular-nums min-w-[42px] text-right">
@@ -828,7 +827,7 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                     </div>
 
                     {/* Barra de Progresso Proporcional */}
-                    <div className="w-full bg-slate-200 dark:bg-zinc-800 h-2 rounded-full overflow-hidden">
+                    <div className="w-full bg-zinc-200 dark:bg-zinc-800 h-2 rounded-full overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-500 ease-out"
                         style={{
@@ -842,7 +841,7 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
               )}
             </div>
 
-            <div className="pt-3 mt-4 border-t border-slate-200/80 dark:border-zinc-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-zinc-400">
+            <div className="pt-3 mt-4 border-t border-zinc-200/80 dark:border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
               <span>Ordenados por tempo dedicado e sessões</span>
               {selectedSpecialty && (
                 <span className="font-semibold text-indigo-600 dark:text-indigo-400">

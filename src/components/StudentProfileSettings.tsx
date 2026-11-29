@@ -27,11 +27,12 @@ import {
   Check,
   Zap,
   RotateCcw,
-  Sparkles,
+  Layers,
   X,
   Award
 } from 'lucide-react';
 import { StudentAmbassadorSettings } from '@/components/StudentAmbassadorSettings';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { getAmbassadorStats } from '@/config/ambassadorConfig';
 import { getAccountTargetExam, saveAccountTargetExam } from '@/utils/userTargetExam';
 
@@ -250,9 +251,9 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
   };
 
 
+  const [pendingRefundOrder, setPendingRefundOrder] = useState<{ id: string; plan_name: string } | null>(null);
+
   const handleRequestRefund = async () => {
-
-
     setIsRefunding(true);
     setRefundMessage(null);
 
@@ -260,7 +261,25 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
       const preview = await fetch('/api/checkout/refund', { cache: 'no-store' });
       const order = await preview.json();
       if (!preview.ok) throw new Error(order.error || 'Nenhum pedido disponível.');
-      if (!window.confirm(`Solicitar estorno integral de ${order.plan_name}?`)) return;
+      setPendingRefundOrder({ id: order.id, plan_name: order.plan_name });
+    } catch (err) {
+      setRefundMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Erro ao consultar pedido para estorno.'
+      });
+    } finally {
+      setIsRefunding(false);
+    }
+  };
+
+  const handleConfirmRefund = async () => {
+    if (!pendingRefundOrder) return;
+    const order = pendingRefundOrder;
+    setPendingRefundOrder(null);
+    setIsRefunding(true);
+    setRefundMessage(null);
+
+    try {
       const res = await fetch('/api/checkout/refund', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderId: order.id }) });
       const data = await res.json();
 
@@ -295,7 +314,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       {/* Título e Header da Seção */}
-      <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200/90 dark:border-zinc-800/80 p-4 sm:p-7 rounded-3xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200/90 dark:border-zinc-800/80 p-4 sm:p-7 rounded-2xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="relative group">
             {avatarPreview ? (
@@ -320,7 +339,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
             )}
             <label
               htmlFor="avatar-upload-header"
-              className="absolute -bottom-1 -right-1 w-6 h-6 rounded-lg bg-slate-900 text-white flex items-center justify-center cursor-pointer hover:scale-110 transition-transform shadow-xs"
+              className="absolute -bottom-1 -right-1 w-6 h-6 rounded-lg bg-zinc-900 text-white flex items-center justify-center cursor-pointer hover:scale-110 transition-transform shadow-xs"
               title="Trocar Foto"
             >
               <Camera className="w-3.5 h-3.5" />
@@ -336,7 +355,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
 
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-heading text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+              <h1 className="font-heading text-lg sm:text-xl font-extrabold text-zinc-900 dark:text-white">
                 {name || 'Meu Perfil'}
               </h1>
               {hasAmbassadorBadge && (
@@ -361,15 +380,15 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                   Assinante Pro
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+                <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700">
                   Plano Gratuito
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
               <span className="break-all sm:break-normal">{email}</span>
               <span className="hidden xs:inline">•</span>
-              <span className="font-semibold text-slate-700 dark:text-slate-300">{specialtyTarget}</span>
+              <span className="font-semibold text-zinc-700 dark:text-zinc-300">{specialtyTarget}</span>
             </p>
           </div>
         </div>
@@ -385,7 +404,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
       </div>
 
       {/* Navegação entre Abas de Configurações */}
-      <div className="flex bg-slate-100 dark:bg-slate-900/90 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 gap-1 overflow-x-auto scrollbar-none">
+      <div className="flex bg-zinc-100 dark:bg-zinc-900/90 p-1.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 gap-1 overflow-x-auto scrollbar-none">
         <button
           type="button"
           onClick={() => {
@@ -393,8 +412,8 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
             clearStatus();
           }}
           className={`flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${activeTab === 'profile'
-              ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs font-extrabold'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs font-extrabold'
+              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
             }`}
         >
           <User className="w-3.5 h-3.5" />
@@ -408,8 +427,8 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
             clearStatus();
           }}
           className={`flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${activeTab === 'password'
-              ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs font-extrabold'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs font-extrabold'
+              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
             }`}
         >
           <Lock className="w-3.5 h-3.5" />
@@ -423,8 +442,8 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
             clearStatus();
           }}
           className={`flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${activeTab === 'study'
-              ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs font-extrabold'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs font-extrabold'
+              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
             }`}
         >
           <Target className="w-3.5 h-3.5" />
@@ -438,8 +457,8 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
             clearStatus();
           }}
           className={`flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${activeTab === 'subscription'
-              ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs font-extrabold'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs font-extrabold'
+              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
             }`}
         >
           <Crown className="w-3.5 h-3.5 text-amber-500" />
@@ -454,8 +473,8 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
             clearStatus();
           }}
           className={`flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${activeTab === 'ambassador'
-              ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs font-extrabold'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs font-extrabold'
+              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
             }`}
         >
           <Gift className="w-3.5 h-3.5 text-emerald-500" />
@@ -491,9 +510,9 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
       {activeTab === 'profile' && (
         <form onSubmit={handleSaveProfile} className="space-y-6">
           {/* Card de Gerenciamento de Foto */}
-          <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200/90 dark:border-zinc-800/80 p-6 rounded-3xl shadow-xs space-y-4">
-            <h2 className="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-              <Camera className="w-4 h-4 text-blue-500" />
+          <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200/90 dark:border-zinc-800/80 p-6 rounded-2xl shadow-xs space-y-4">
+            <h2 className="text-xs font-extrabold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+              <Camera className="w-4 h-4 text-[var(--primary-color)]" />
               <span>Foto de Perfil & Avatar</span>
             </h2>
 
@@ -505,12 +524,12 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                   <img
                     src={avatarPreview}
                     alt="Preview"
-                    className="w-24 h-24 rounded-3xl object-cover border-2 shadow-md mx-auto"
+                    className="w-24 h-24 rounded-2xl object-cover border-2 shadow-md mx-auto"
                     style={{ borderColor: accentConfig.primaryHex }}
                   />
                 ) : (
                   <div
-                    className="w-24 h-24 rounded-3xl flex items-center justify-center font-extrabold text-2xl shadow-md mx-auto"
+                    className="w-24 h-24 rounded-2xl flex items-center justify-center font-extrabold text-2xl shadow-md mx-auto"
                     style={{
                       backgroundColor: accentConfig.bgRgba,
                       color: accentConfig.primaryHex,
@@ -534,7 +553,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
 
               {/* Controles de Foto */}
               <div className="space-y-3 flex-1 text-center sm:text-left">
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                   Faça upload de uma foto do seu computador ou escolha um dos avatares médicos disponíveis.
                 </p>
 
@@ -558,7 +577,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
 
                 {/* Galeria de Avatares Pré-definidos */}
                 <div className="pt-2">
-                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wide block mb-2">
+                  <span className="text-[11px] font-bold text-zinc-500 uppercase tracking-wide block mb-2">
                     Ou selecione um avatar rápido:
                   </span>
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
@@ -568,8 +587,8 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                         type="button"
                         onClick={() => handleSelectPresetAvatar(url)}
                         className={`w-11 h-11 rounded-2xl overflow-hidden border-2 transition-transform hover:scale-110 cursor-pointer ${avatarPreview === url
-                            ? 'ring-2 ring-blue-500 scale-105'
-                            : 'border-slate-200 dark:border-slate-700 opacity-80 hover:opacity-100'
+                            ? 'ring-2 ring-[var(--primary-color)]/30 scale-105'
+                            : 'border-zinc-200 dark:border-zinc-700 opacity-80 hover:opacity-100'
                           }`}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -583,15 +602,15 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
           </div>
 
           {/* Card de Dados Pessoais */}
-          <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200/90 dark:border-zinc-800/80 p-6 rounded-3xl shadow-xs space-y-4">
-            <h2 className="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-              <User className="w-4 h-4 text-blue-500" />
+          <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200/90 dark:border-zinc-800/80 p-6 rounded-2xl shadow-xs space-y-4">
+            <h2 className="text-xs font-extrabold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+              <User className="w-4 h-4 text-[var(--primary-color)]" />
               <span>Informações do Aluno</span>
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
                   Nome Completo
                 </label>
                 <input
@@ -604,11 +623,11 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
                   Endereço de E-mail
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-zinc-400">
                     <Mail className="w-3.5 h-3.5" />
                   </div>
                   <input
@@ -622,13 +641,13 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
                   Especialidade Alvo
                 </label>
                 <select
                   value={specialtyTarget}
                   onChange={(e) => setSpecialtyTarget(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden text-slate-900 dark:text-white font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden text-zinc-900 dark:text-white font-medium"
                 >
                   <option value="Clínica Médica">Clínica Médica</option>
                   <option value="Cirurgia Geral">Cirurgia Geral</option>
@@ -648,11 +667,11 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
                   Faculdade de Origem
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-zinc-400">
                     <GraduationCap className="w-3.5 h-3.5" />
                   </div>
                   <input
@@ -660,13 +679,13 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                     value={college}
                     onChange={(e) => setCollege(e.target.value)}
                     placeholder="Ex: USP, UNICAMP, UFRJ..."
-                    className="w-full pl-9 pr-3.5 py-2.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden text-slate-900 dark:text-white"
+                    className="w-full pl-9 pr-3.5 py-2.5 text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden text-zinc-900 dark:text-white"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
                   Ano Formatura / Residência
                 </label>
                 <input
@@ -675,16 +694,16 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                   max={2035}
                   value={graduationYear}
                   onChange={(e) => setGraduationYear(Number(e.target.value))}
-                  className="w-full px-3.5 py-2.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden text-slate-900 dark:text-white"
+                  className="w-full px-3.5 py-2.5 text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden text-zinc-900 dark:text-white"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
                   Telefone / WhatsApp
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-zinc-400">
                     <Phone className="w-3.5 h-3.5" />
                   </div>
                   <input
@@ -692,19 +711,19 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="(11) 98765-4321"
-                    className="w-full pl-9 pr-3.5 py-2.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden text-slate-900 dark:text-white"
+                    className="w-full pl-9 pr-3.5 py-2.5 text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden text-zinc-900 dark:text-white"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
                   Estado (UF)
                 </label>
                 <select
                   value={state}
                   onChange={(e) => setState(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden text-slate-900 dark:text-white"
+                  className="w-full px-3.5 py-2.5 text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden text-zinc-900 dark:text-white"
                 >
                   {['SP', 'RJ', 'MG', 'RS', 'PR', 'SC', 'BA', 'PE', 'CE', 'DF', 'GO', 'ES', 'PA', 'AM', 'Outro'].map((uf) => (
                     <option key={uf} value={uf}>{uf}</option>
@@ -734,19 +753,19 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
       {/* ================= ABA 2: SEGURANÇA & SENHA ================= */}
       {activeTab === 'password' && (
         <form onSubmit={handleSavePassword} className="space-y-6">
-          <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200/90 dark:border-zinc-800/80 p-6 rounded-3xl shadow-xs space-y-4">
-            <h2 className="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+          <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200/90 dark:border-zinc-800/80 p-6 rounded-2xl shadow-xs space-y-4">
+            <h2 className="text-xs font-extrabold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
               <Shield className="w-4 h-4 text-emerald-500" />
               <span>Modificar Senha de Acesso</span>
             </h2>
 
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Para maior segurança da sua conta, utilize uma senha com letras maiúsculas, números e caracteres especiais.
             </p>
 
             <div className="space-y-3.5 max-w-md">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
                   Senha Atual
                 </label>
                 <input
@@ -755,12 +774,12 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder="Digite sua senha atual"
-                  className="w-full px-3.5 py-2.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden text-slate-900 dark:text-white"
+                  className="w-full px-3.5 py-2.5 text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden text-zinc-900 dark:text-white"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
                   Nova Senha
                 </label>
                 <input
@@ -769,12 +788,12 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Mínimo 6 caracteres"
-                  className="w-full px-3.5 py-2.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden text-slate-900 dark:text-white"
+                  className="w-full px-3.5 py-2.5 text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden text-zinc-900 dark:text-white"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
                   Confirmar Nova Senha
                 </label>
                 <input
@@ -783,7 +802,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                   value={confirmNewPassword}
                   onChange={(e) => setConfirmNewPassword(e.target.value)}
                   placeholder="Repita a nova senha"
-                  className="w-full px-3.5 py-2.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden text-slate-900 dark:text-white"
+                  className="w-full px-3.5 py-2.5 text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden text-zinc-900 dark:text-white"
                 />
               </div>
             </div>
@@ -795,7 +814,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                 <p
                   className={`text-[11px] leading-relaxed transition-colors ${newPassword && !val.isValid
                       ? 'text-amber-600 dark:text-amber-400 font-medium'
-                      : 'text-slate-500 dark:text-slate-400'
+                      : 'text-zinc-500 dark:text-zinc-400'
                     }`}
                 >
                   {newPassword && !val.isValid ? (
@@ -830,15 +849,15 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
       {/* ================= ABA 3: METAS & PREFERÊNCIAS DE ESTUDO ================= */}
       {activeTab === 'study' && (
         <div className="space-y-6">
-          <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200/90 dark:border-zinc-800/80 p-6 rounded-3xl shadow-xs space-y-5">
-            <h2 className="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+          <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200/90 dark:border-zinc-800/80 p-6 rounded-2xl shadow-xs space-y-5">
+            <h2 className="text-xs font-extrabold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
               <Target className="w-4 h-4 text-amber-500" />
               <span>Metas Diárias & Preferências de Visualização</span>
             </h2>
 
             {/* Meta Diária */}
             <div className="space-y-2">
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+              <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
                 Meta Diária de Questões Respondidas
               </label>
               <div className="flex flex-wrap items-center gap-2">
@@ -853,7 +872,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                     }}
                     className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${dailyGoal === goal
                         ? 'bg-amber-500 text-white shadow-sm'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                        : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700'
                       }`}
                   >
                     {goal} questões / dia
@@ -863,8 +882,8 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
             </div>
 
             {/* Tamanho da Fonte Padrão */}
-            <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+            <div className="space-y-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+              <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
                 Tamanho de Fonte Padrão para Resolução de Questões
               </label>
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -881,7 +900,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                     onClick={() => onChangeFontSize(f.id)}
                     className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${fontSize === f.id
                         ? 'text-white shadow-sm'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                        : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700'
                       }`}
                     style={fontSize === f.id ? { backgroundColor: accentConfig.primaryHex } : undefined}
                   >
@@ -892,13 +911,13 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
             </div>
 
             {/* Reta Final para a Residência - Configuração da Prova e Contagem de Dias */}
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-4">
+            <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 space-y-4">
               <div>
-                <h3 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                <h3 className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
                   <CalendarDays className="w-3.5 h-3.5" style={{ color: accentConfig.timeAccent.hex }} />
                   <span>Prova Alvo e Contagem Regressiva (Reta Final)</span>
                 </h3>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
                   Defina o concurso pretendido e acompanhe quantos dias faltam para a prova diretamente no seu perfil.
                 </p>
               </div>
@@ -923,11 +942,11 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                     <Clock className="w-3 h-3" />
                     <span>Contagem Regressiva</span>
                   </div>
-                  <div className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2 justify-center sm:justify-start">
+                  <div className="text-lg font-black text-zinc-900 dark:text-white flex items-center gap-2 justify-center sm:justify-start">
                     <GraduationCap className="w-5 h-5" style={{ color: accentConfig.primaryHex }} />
                     <span>{targetExam}</span>
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">
                     Data prevista: {new Date(targetExamDate + 'T00:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}
                   </p>
                 </div>
@@ -951,7 +970,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                       dias
                     </span>
                   </div>
-                  <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-1">
+                  <div className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 mt-1">
                     ~{examCountdown.diffWeeks} semanas • ~{examCountdown.diffMonths} meses
                   </div>
                 </div>
@@ -973,7 +992,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                       onClick={() => handleSaveExamTarget(p.name, p.date)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${targetExam === p.name
                           ? 'text-white shadow-xs'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                          : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700'
                         }`}
                       style={targetExam === p.name ? { backgroundColor: accentConfig.primaryHex } : undefined}
                     >
@@ -984,7 +1003,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    <label className="block text-[11px] font-bold text-zinc-600 dark:text-zinc-400 mb-1">
                       Nome da Prova / Concurso
                     </label>
                     <input
@@ -992,18 +1011,18 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                       value={targetExam}
                       onChange={(e) => handleSaveExamTarget(e.target.value, targetExamDate)}
                       placeholder="Ex: USP, ENARE, AMP..."
-                      className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden text-slate-900 dark:text-white"
+                      className="w-full px-3 py-2 text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden text-zinc-900 dark:text-white"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    <label className="block text-[11px] font-bold text-zinc-600 dark:text-zinc-400 mb-1">
                       Data da Prova
                     </label>
                     <input
                       type="date"
                       value={targetExamDate}
                       onChange={(e) => handleSaveExamTarget(targetExam, e.target.value)}
-                      className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-hidden text-slate-900 dark:text-white"
+                      className="w-full px-3 py-2 text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-hidden text-zinc-900 dark:text-white"
                     />
                   </div>
                 </div>
@@ -1017,8 +1036,8 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
       {activeTab === 'subscription' && (
         <div className="space-y-6">
           {/* Card Principal de Status do Perfil */}
-          <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200/90 dark:border-zinc-800/80 p-6 sm:p-7 rounded-3xl shadow-xs space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800/60">
+          <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200/90 dark:border-zinc-800/80 p-6 sm:p-7 rounded-2xl shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-100 dark:border-zinc-800/60">
               <div className="flex items-center gap-4">
                 <div
                   className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm"
@@ -1045,7 +1064,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                    <h2 className="text-base sm:text-lg font-extrabold text-zinc-900 dark:text-white">
                       {isAdmin
                         ? 'Perfil de Administrador'
                         : plan === 'free'
@@ -1057,7 +1076,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                         Admin
                       </span>
                     ) : plan === 'free' ? (
-                      <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-300 dark:border-zinc-700 font-bold">
+                      <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 font-bold">
                         Plano FREE
                       </span>
                     ) : (
@@ -1066,7 +1085,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                     {isAdmin
                       ? 'Credenciais com privilégios de gestão técnica, curadoria de gabaritos e controle do banco.'
                       : plan === 'free'
@@ -1078,8 +1097,8 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
 
               <div className="flex flex-wrap items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Tipo de Conta:</span>
-                  <span className="text-xs font-extrabold px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200/80 dark:border-slate-700">
+                  <span className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Tipo de Conta:</span>
+                  <span className="text-xs font-extrabold px-3 py-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white border border-zinc-200/80 dark:border-zinc-700">
                     {isAdmin
                       ? 'Administrador da Plataforma'
                       : plan === 'free'
@@ -1127,7 +1146,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                     <ShieldCheck className="w-4 h-4" />
                     Garantia Incondicional de 7 Dias do Mercado Pago
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-zinc-600 dark:text-zinc-300">
                     {user?.subscriptionExpiresAt
                       ? `Assinatura ativa até ${new Date(user.subscriptionExpiresAt).toLocaleDateString('pt-BR')}. `
                       : 'Assinatura ativa. '}
@@ -1151,28 +1170,28 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
             {plan === 'free' && !isAdmin && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Card Plano Atual Gratuito */}
-                <div className="p-5 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900/40">
+                <div className="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <Zap className="w-4 h-4 text-slate-400" />
-                      <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                      <Zap className="w-4 h-4 text-zinc-400" />
+                      <h3 className="text-sm font-extrabold text-zinc-900 dark:text-white">
                         Plano Gratuito
                       </h3>
                     </div>
-                    <span className="text-[10px] font-bold text-slate-600 dark:text-zinc-400 bg-slate-200 dark:bg-zinc-800 px-2 py-0.5 rounded-md">
+                    <span className="text-[10px] font-bold text-zinc-600 dark:text-zinc-400 bg-zinc-200 dark:bg-zinc-800 px-2 py-0.5 rounded-md">
                       Seu Plano Atual
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-zinc-400 mb-4">
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4">
                     Plano de avaliação básico com acesso diário limitado.
                   </p>
-                  <ul className="space-y-2.5 text-xs text-slate-600 dark:text-zinc-400">
+                  <ul className="space-y-2.5 text-xs text-zinc-600 dark:text-zinc-400">
                     <li className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-zinc-400 mt-0.5 shrink-0" />
                       <span><strong>10 questões diárias</strong> para resolução</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-zinc-400 mt-0.5 shrink-0" />
                       <span>Gabarito oficial de bancas médicas</span>
                     </li>
                     <li className="flex items-start gap-2 opacity-60">
@@ -1197,8 +1216,8 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
-                        <Sparkles className="w-4 h-4" style={{ color: accentConfig.primaryHex }} />
-                        <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                        <Layers className="w-4 h-4" style={{ color: accentConfig.primaryHex }} />
+                        <h3 className="text-sm font-extrabold text-zinc-900 dark:text-white">
                           Plano Pro Ilimitado
                         </h3>
                       </div>
@@ -1209,10 +1228,10 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                         Recomendado
                       </span>
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-zinc-300 mb-4">
+                    <p className="text-xs text-zinc-600 dark:text-zinc-300 mb-4">
                       Acesso completo e irrestrito para garantir sua aprovação na Residência Médica.
                     </p>
-                    <ul className="space-y-2.5 text-xs text-slate-700 dark:text-zinc-200">
+                    <ul className="space-y-2.5 text-xs text-zinc-700 dark:text-zinc-200">
                       <li className="flex items-start gap-2">
                         <Check className="w-3.5 h-3.5 text-emerald-500 mt-0.5 shrink-0" />
                         <span><strong>Resoluções 100% ILIMITADAS</strong> (+133.000 questões)</span>
@@ -1258,7 +1277,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
                     <Crown className="w-4 h-4 text-emerald-500" />
-                    <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-extrabold text-zinc-900 dark:text-white">
                       Recursos Inclusos no seu Plano Pro
                     </h3>
                   </div>
@@ -1266,7 +1285,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                     Seu Plano Atual
                   </span>
                 </div>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700 dark:text-slate-300">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-zinc-700 dark:text-zinc-300">
                   <li className="flex items-start gap-2">
                     <Check className="w-3.5 h-3.5 text-emerald-500 mt-0.5 shrink-0" />
                     <span><strong>Resolução ILIMITADA</strong> de questões</span>
@@ -1301,7 +1320,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-amber-500" />
-                    <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-extrabold text-zinc-900 dark:text-white">
                       Privilégios da Administração da Plataforma
                     </h3>
                   </div>
@@ -1309,10 +1328,10 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
                     Acesso Total
                   </span>
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-400 mb-4">
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-4">
                   Reservado para a equipe médica e de gestão da plataforma para homologação e curadoria contínua.
                 </p>
-                <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+                <ul className="space-y-2 text-xs text-zinc-700 dark:text-zinc-300">
                   <li className="flex items-start gap-2">
                     <Check className="w-3.5 h-3.5 text-amber-500 mt-0.5 shrink-0" />
                     <span><strong>Aba exclusiva de Curadoria de Gabaritos</strong> no cabeçalho</span>
@@ -1336,6 +1355,20 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
         </div>
       )}
 
+      <ConfirmDialog
+        isOpen={pendingRefundOrder !== null}
+        onClose={() => setPendingRefundOrder(null)}
+        onConfirm={handleConfirmRefund}
+        title="Confirmar estorno"
+        description={
+          pendingRefundOrder
+            ? `Solicitar estorno integral de ${pendingRefundOrder.plan_name}?`
+            : ''
+        }
+        confirmLabel="Confirmar estorno"
+        variant="destructive"
+        isLoading={isRefunding}
+      />
     </div>
   );
 };

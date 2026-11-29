@@ -43,8 +43,8 @@ export const PerformanceFilterBar: React.FC<PerformanceFilterBarProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800/80 pb-4">
+    <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800/80 pb-4">
         <div className="flex items-center gap-2.5">
           <div
             className="w-9 h-9 rounded-xl flex items-center justify-center shadow-sm"
@@ -53,10 +53,10 @@ export const PerformanceFilterBar: React.FC<PerformanceFilterBarProps> = ({
             <Filter className="w-4.5 h-4.5" />
           </div>
           <div>
-            <h2 className="font-heading text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="font-heading text-sm sm:text-base font-bold text-zinc-900 dark:text-white">
               Filtros de Desempenho & Métricas
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Personalize a amostra para cálculo do percentil e estatísticas
             </p>
           </div>
@@ -75,7 +75,7 @@ export const PerformanceFilterBar: React.FC<PerformanceFilterBarProps> = ({
           </span>
           <button
             onClick={onReset}
-            className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Redefinir</span>
@@ -86,8 +86,8 @@ export const PerformanceFilterBar: React.FC<PerformanceFilterBarProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Modalidade */}
         <div>
-          <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5 flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-blue-500" />
+          <label className="block text-xs font-bold text-zinc-600 dark:text-zinc-400 mb-1.5 flex items-center gap-1.5">
+            <Layers className="w-3.5 h-3.5 text-[var(--primary-color)]" />
             Modalidade
           </label>
           <select
@@ -103,7 +103,7 @@ export const PerformanceFilterBar: React.FC<PerformanceFilterBarProps> = ({
 
         {/* Período */}
         <div>
-          <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5 flex items-center gap-1.5">
+          <label className="block text-xs font-bold text-zinc-600 dark:text-zinc-400 mb-1.5 flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5 text-emerald-500" />
             Período de Análise
           </label>
@@ -128,7 +128,7 @@ export const PerformanceFilterBar: React.FC<PerformanceFilterBarProps> = ({
 
         {/* Instituição */}
         <div className="relative">
-          <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5 flex items-center justify-between">
+          <label className="block text-xs font-bold text-zinc-600 dark:text-zinc-400 mb-1.5 flex items-center justify-between">
             <span className="flex items-center gap-1.5">
               <Building2 className="w-3.5 h-3.5 text-purple-500" />
               Instituições ({filters.institutions.length === 0 ? 'Todas' : `${filters.institutions.length}`})
@@ -137,7 +137,7 @@ export const PerformanceFilterBar: React.FC<PerformanceFilterBarProps> = ({
               <button
                 type="button"
                 onClick={clearInstitutions}
-                className="text-[11px] font-bold text-blue-500 hover:underline cursor-pointer"
+                className="text-[11px] font-bold text-[var(--primary-color)] hover:underline cursor-pointer"
               >
                 Limpar
               </button>
@@ -153,22 +153,22 @@ export const PerformanceFilterBar: React.FC<PerformanceFilterBarProps> = ({
                 ? 'Todas as Instituições'
                 : filters.institutions.join(', ')}
             </span>
-            <ChevronDown className="w-4 h-4 text-slate-400 shrink-0 ml-1" />
+            <ChevronDown className="w-4 h-4 text-zinc-400 shrink-0 ml-1" />
           </button>
 
           {/* Dropdown com checkboxes */}
           {isOpenInstitutions && (
-            <div className="absolute z-30 mt-1 w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-2 max-h-64 overflow-y-auto space-y-1">
+            <div className="absolute z-30 mt-1 w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-xl p-2 max-h-64 overflow-y-auto space-y-1">
               <input
                 type="text"
                 value={instSearch}
                 onChange={(e) => setInstSearch(e.target.value)}
                 placeholder="Filtrar instituição..."
-                className="w-full px-2.5 py-1 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-blue-500 mb-1"
+                className="w-full px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-[var(--primary-color)] mb-1"
                 onClick={(e) => e.stopPropagation()}
               />
               {filteredInstitutions.length === 0 ? (
-                <div className="p-2 text-center text-xs text-slate-400">Nenhuma encontrada</div>
+                <div className="p-2 text-center text-xs text-zinc-400">Nenhuma encontrada</div>
               ) : (
                 filteredInstitutions.map((inst) => {
                   const isChecked = filters.institutions.includes(inst);
@@ -176,13 +176,13 @@ export const PerformanceFilterBar: React.FC<PerformanceFilterBarProps> = ({
                     <label
                       key={inst}
                       onClick={() => toggleInstitution(inst)}
-                      className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer text-xs text-slate-700 dark:text-slate-200 transition-colors"
+                      className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer text-xs text-zinc-700 dark:text-zinc-200 transition-colors"
                     >
                       <div
                         className={`w-4 h-4 rounded-md border flex items-center justify-center transition-colors ${
                           isChecked
-                            ? 'bg-blue-600 border-blue-600 text-white'
-                            : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800'
+                            ? 'bg-[var(--primary-color)] border-[var(--accent-border)] text-white'
+                            : 'border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800'
                         }`}
                       >
                         {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
@@ -198,7 +198,7 @@ export const PerformanceFilterBar: React.FC<PerformanceFilterBarProps> = ({
 
         {/* Banca */}
         <div>
-          <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5 flex items-center gap-1.5">
+          <label className="block text-xs font-bold text-zinc-600 dark:text-zinc-400 mb-1.5 flex items-center gap-1.5">
             <BookOpen className="w-3.5 h-3.5 text-amber-500" />
             Banca Examinadora
           </label>

@@ -28,7 +28,7 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  Sparkles,
+  Layers,
   Stethoscope,
   Target,
   BarChart3,
@@ -250,7 +250,7 @@ const CustomBarTooltip: React.FC<CustomBarTooltipProps> = ({ active, payload, la
     return (
       <div className="bg-[var(--bg-card)]/95 backdrop-blur-md border border-[var(--card-border)] rounded-xl p-3.5 shadow-2xl min-w-[185px] text-xs pointer-events-none select-none">
         <div className="flex items-center justify-between border-b border-[var(--card-border)] pb-2 mb-2.5">
-          <span className="font-bold text-slate-900 dark:text-white uppercase tracking-wider font-heading">{displayTitle}</span>
+          <span className="font-bold text-zinc-900 dark:text-white uppercase tracking-wider font-heading">{displayTitle}</span>
           <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${isGood
               ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/25'
               : 'text-amber-700 dark:text-amber-400 bg-amber-500/10 border-amber-500/25'
@@ -260,11 +260,11 @@ const CustomBarTooltip: React.FC<CustomBarTooltipProps> = ({ active, payload, la
         </div>
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-slate-600 dark:text-zinc-400 flex items-center gap-1.5 font-medium">
-              <span className="w-2 h-2 rounded-full bg-slate-400 dark:bg-zinc-500" />
+            <span className="text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5 font-medium">
+              <span className="w-2 h-2 rounded-full bg-zinc-400 dark:bg-zinc-500" />
               Total Feitas:
             </span>
-            <span className="font-bold text-slate-900 dark:text-white font-sans tabular-nums">{data.resolvidas}</span>
+            <span className="font-bold text-zinc-900 dark:text-white font-sans tabular-nums">{data.resolvidas}</span>
           </div>
           <div className="flex items-center justify-between">
             <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 font-medium">
@@ -320,27 +320,27 @@ const CustomTimeBarTooltip: React.FC<CustomTimeBarTooltipProps> = ({ active, pay
     return (
       <div className="bg-[var(--bg-card)]/95 backdrop-blur-md border border-[var(--card-border)] rounded-xl p-3.5 shadow-2xl min-w-[190px] text-xs pointer-events-none select-none">
         <div className="flex items-center justify-between border-b border-[var(--card-border)] pb-2 mb-2.5">
-          <span className="font-bold text-slate-900 dark:text-white uppercase tracking-wider font-heading">{displayTitle}</span>
+          <span className="font-bold text-zinc-900 dark:text-white uppercase tracking-wider font-heading">{displayTitle}</span>
           <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full border text-indigo-700 dark:text-indigo-400 bg-indigo-500/10 border-indigo-500/25">
             {sessionsCount} {sessionsCount === 1 ? 'sessão' : 'sessões'}
           </span>
         </div>
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-slate-600 dark:text-zinc-400 flex items-center gap-1.5 font-medium">
+            <span className="text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5 font-medium">
               <span className="w-2 h-2 rounded-full bg-indigo-500" />
               Tempo Estudado:
             </span>
-            <span className="font-black text-slate-900 dark:text-white font-[var(--font-inter)] tabular-nums">
+            <span className="font-black text-zinc-900 dark:text-white font-[var(--font-inter)] tabular-nums">
               {studyHoursFormatted}
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-slate-500 dark:text-zinc-400 flex items-center gap-1.5 font-medium">
-              <span className="w-2 h-2 rounded-full bg-slate-400 dark:bg-zinc-500" />
+            <span className="text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5 font-medium">
+              <span className="w-2 h-2 rounded-full bg-zinc-400 dark:bg-zinc-500" />
               Média Móvel:
             </span>
-            <span className="font-bold text-slate-700 dark:text-zinc-300 font-[var(--font-inter)] tabular-nums">
+            <span className="font-bold text-zinc-700 dark:text-zinc-300 font-[var(--font-inter)] tabular-nums">
               {trendHours}h / dia
             </span>
           </div>
@@ -349,7 +349,7 @@ const CustomTimeBarTooltip: React.FC<CustomTimeBarTooltipProps> = ({ active, pay
               <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 font-medium">
                 Questões Feitas:
               </span>
-              <span className="font-bold text-slate-900 dark:text-white font-sans tabular-nums">
+              <span className="font-bold text-zinc-900 dark:text-white font-sans tabular-nums">
                 {data.resolvidas} ({data.acertos} acertos)
               </span>
             </div>
@@ -456,11 +456,11 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
   }> = {
     clinica: {
       icon: Stethoscope,
-      bgLight: 'bg-blue-500/10',
-      bgDark: 'dark:bg-blue-500/20',
-      textColor: 'text-blue-600 dark:text-blue-400',
-      borderLight: 'border-blue-500/30',
-      borderDark: 'dark:border-blue-500/40'
+      bgLight: 'bg-[var(--accent-subtle)]',
+      bgDark: 'bg-[var(--accent-subtle)]',
+      textColor: 'text-[var(--primary-color)]',
+      borderLight: 'border-[var(--accent-border)]',
+      borderDark: 'border-[var(--accent-border)]'
     },
     cirurgia: {
       icon: Scissors,
@@ -1273,7 +1273,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
             onClick={() => setActiveSubTab('overview')}
             className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer touch-manipulation ${activeSubTab === 'overview'
                 ? 'text-white shadow-lg'
-                : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-800/40'
+                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/40'
               }`}
             style={activeSubTab === 'overview' ? { backgroundColor: accentConfig.primaryHex } : undefined}
           >
@@ -1286,7 +1286,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
             onClick={() => setActiveSubTab('specialties')}
             className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer touch-manipulation ${activeSubTab === 'specialties'
                 ? 'text-white shadow-lg'
-                : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-800/40'
+                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/40'
               }`}
             style={activeSubTab === 'specialties' ? { backgroundColor: accentConfig.primaryHex } : undefined}
           >
@@ -1299,7 +1299,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
             onClick={() => setActiveSubTab('weaknesses')}
             className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer touch-manipulation ${activeSubTab === 'weaknesses'
                 ? 'text-white shadow-lg'
-                : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-800/40'
+                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/40'
               }`}
             style={activeSubTab === 'weaknesses' ? { backgroundColor: accentConfig.primaryHex } : undefined}
           >
@@ -1320,7 +1320,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
             onClick={() => setActiveSubTab('time')}
             className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer touch-manipulation ${activeSubTab === 'time'
                 ? 'text-white shadow-lg'
-                : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-800/40'
+                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/40'
               }`}
             style={activeSubTab === 'time' ? { backgroundColor: accentConfig.primaryHex } : undefined}
           >
@@ -1352,24 +1352,24 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                   return !prev;
                 });
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--bg-card)] border border-[var(--card-border)] text-slate-700 dark:text-zinc-200 hover:border-slate-400 dark:hover:border-zinc-700 transition-colors cursor-pointer shadow-xs"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--bg-card)] border border-[var(--card-border)] text-zinc-700 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors cursor-pointer shadow-xs"
               title="Filtrar por data no calendário ou atalhos"
             >
               <span>{getPeriodDisplayLabel()}</span>
-              <ChevronDown className="w-3 h-3 text-slate-400 dark:text-zinc-500" />
+              <ChevronDown className="w-3 h-3 text-zinc-400 dark:text-zinc-500" />
             </button>
 
             {isCalendarOpen && (
               <div className="fixed inset-x-3 top-[calc(4.5rem+env(safe-area-inset-top,0px))] sm:absolute sm:inset-x-auto sm:left-0 sm:top-full z-40 sm:mt-1.5 sm:w-76 bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl shadow-2xl p-4 space-y-3.5 animate-in fade-in zoom-in-95 duration-150">
                 <div className="flex items-center justify-between pb-2 border-b border-[var(--card-border)]">
-                  <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5 font-heading">
+                  <span className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-1.5 font-heading">
                     <Calendar className="w-3.5 h-3.5 text-emerald-500" />
                     Filtrar por Período
                   </span>
                   <button
                     type="button"
                     onClick={() => setIsCalendarOpen(false)}
-                    className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-md cursor-pointer"
+                    className="text-zinc-400 hover:text-zinc-600 dark:hover:text-white p-1 rounded-md cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -1377,7 +1377,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
 
                 {/* Presets rápidos */}
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block mb-1.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block mb-1.5">
                     Atalhos de Estudo
                   </span>
                   <div className="grid grid-cols-2 gap-1.5 text-xs">
@@ -1400,7 +1400,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                           }}
                           className={`px-2.5 py-1.5 rounded-lg text-left text-xs font-medium transition-colors cursor-pointer ${isSel
                               ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-bold'
-                              : 'bg-slate-100 dark:bg-zinc-900/70 border border-slate-200/80 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-800'
+                              : 'bg-zinc-100 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800'
                             }`}
                         >
                           {preset.label}
@@ -1412,26 +1412,26 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
 
                 {/* Intervalo Personalizado no Calendário */}
                 <div className="pt-2 border-t border-[var(--card-border)] space-y-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">
                     Intervalo no Calendário
                   </span>
                   <div className="grid grid-cols-1 xs:grid-cols-2 gap-2 text-xs">
                     <div>
-                      <label className="text-[10px] text-slate-500 dark:text-zinc-400 block mb-0.5">De:</label>
+                      <label className="text-[10px] text-zinc-500 dark:text-zinc-400 block mb-0.5">De:</label>
                       <input
                         type="date"
                         value={tempStartDate}
                         onChange={(e) => setTempStartDate(e.target.value)}
-                        className="w-full px-2 py-1 text-xs rounded-lg bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-800 dark:text-zinc-200 focus:outline-none focus:border-emerald-500"
+                        className="w-full px-2 py-1 text-xs rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-emerald-500"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] text-slate-500 dark:text-zinc-400 block mb-0.5">Até:</label>
+                      <label className="text-[10px] text-zinc-500 dark:text-zinc-400 block mb-0.5">Até:</label>
                       <input
                         type="date"
                         value={tempEndDate}
                         onChange={(e) => setTempEndDate(e.target.value)}
-                        className="w-full px-2 py-1 text-xs rounded-lg bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-800 dark:text-zinc-200 focus:outline-none focus:border-emerald-500"
+                        className="w-full px-2 py-1 text-xs rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-emerald-500"
                       />
                     </div>
                   </div>
@@ -1463,7 +1463,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
             value={filters.modalidade}
             onChange={(e) => onFilterChange({ ...filters, modalidade: e.target.value as Modalidade })}
             aria-label="Modalidade de estudo"
-            className="bg-[var(--bg-card)] border border-[var(--card-border)] text-xs font-medium rounded-xl px-3 py-1.5 text-slate-800 dark:text-zinc-200 focus:outline-none focus:border-[var(--primary-color)] cursor-pointer"
+            className="bg-[var(--bg-card)] border border-[var(--card-border)] text-xs font-medium rounded-xl px-3 py-1.5 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-[var(--primary-color)] cursor-pointer"
           >
             <option value="Residência">Residência Médica</option>
             <option value="Revalida">Revalida</option>
@@ -1480,9 +1480,9 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                   return !prev;
                 });
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--bg-card)] border border-[var(--card-border)] text-slate-700 dark:text-zinc-300 hover:border-slate-400 dark:hover:border-zinc-700 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--bg-card)] border border-[var(--card-border)] text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors cursor-pointer"
             >
-              <Filter className="w-3 h-3 text-slate-400 dark:text-zinc-500" />
+              <Filter className="w-3 h-3 text-zinc-400 dark:text-zinc-500" />
               <span>
                 {filters.institutions.length > 0
                   ? `${filters.institutions.length} Inst.`
@@ -1490,19 +1490,19 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     ? filters.banca
                     : 'Todas'}
               </span>
-              <ChevronDown className="w-3 h-3 text-slate-500 dark:text-zinc-400" />
+              <ChevronDown className="w-3 h-3 text-zinc-500 dark:text-zinc-400" />
             </button>
 
             {isFilterDropdownOpen && (
               <div className="fixed inset-x-3 top-[calc(4.5rem+env(safe-area-inset-top,0px))] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full z-40 sm:mt-1.5 sm:w-72 bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl shadow-2xl p-3.5 space-y-3 animate-in fade-in zoom-in-95 duration-150">
                 <div>
-                  <label className="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block mb-1">
+                  <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider block mb-1">
                     Banca Examinadora
                   </label>
                   <select
                     value={filters.banca}
                     onChange={(e) => onFilterChange({ ...filters, banca: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs font-medium rounded-lg px-2.5 py-1.5 text-slate-800 dark:text-zinc-200 focus:outline-none"
+                    className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-medium rounded-lg px-2.5 py-1.5 text-zinc-800 dark:text-zinc-200 focus:outline-none"
                   >
                     {mockBancas.map((b) => (
                       <option key={b} value={b}>
@@ -1514,14 +1514,14 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider">
+                    <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                       Instituições ({filters.institutions.length || 'Todas'})
                     </label>
                     {filters.institutions.length > 0 && (
                       <button
                         type="button"
                         onClick={() => onFilterChange({ ...filters, institutions: [] })}
-                        className="text-[10px] text-blue-600 dark:text-blue-400 hover:underline cursor-pointer font-semibold"
+                        className="text-[10px] text-[var(--primary-color)] hover:underline cursor-pointer font-semibold"
                       >
                         Limpar
                       </button>
@@ -1532,7 +1532,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     value={instSearch}
                     onChange={(e) => setInstSearch(e.target.value)}
                     placeholder="Buscar instituição..."
-                    className="w-full px-2.5 py-1.5 text-xs rounded-lg bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-800 dark:text-zinc-200 placeholder:text-slate-400 dark:placeholder:text-zinc-500 mb-1.5 focus:outline-none"
+                    className="w-full px-2.5 py-1.5 text-xs rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 mb-1.5 focus:outline-none"
                   />
                   <div className="max-h-36 overflow-y-auto space-y-1 pr-1">
                     {filteredInstitutions.slice(0, 30).map((inst) => {
@@ -1541,12 +1541,12 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                         <label
                           key={inst}
                           onClick={() => toggleInstitution(inst)}
-                          className="flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1A1A20] cursor-pointer text-xs text-slate-700 dark:text-zinc-300"
+                          className="flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-[#1A1A20] cursor-pointer text-xs text-zinc-700 dark:text-zinc-300"
                         >
                           <div
                             className={`w-3.5 h-3.5 rounded border flex items-center justify-center transition-colors ${isChecked
                                 ? 'text-white shadow-xs'
-                                : 'border-slate-300 dark:border-zinc-600'
+                                : 'border-zinc-300 dark:border-zinc-600'
                               }`}
                             style={isChecked ? {
                               backgroundColor: accentConfig.primaryHex,
@@ -1579,7 +1579,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
             type="button"
             onClick={onResetFilters}
             title="Redefinir filtros"
-            className="p-2 rounded-xl text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white bg-[var(--bg-card)] border border-[var(--card-border)] hover:border-slate-400 dark:hover:border-zinc-700 transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white bg-[var(--bg-card)] border border-[var(--card-border)] hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
@@ -1622,9 +1622,9 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
 
           {/* Banner de Orientação do Modo Figma (Visão Geral) */}
           {isCustomizingOverview && (
-            <div className="flex items-center justify-between px-4 py-2.5 bg-blue-500/10 border border-blue-500/30 rounded-2xl text-xs text-blue-600 dark:text-blue-400 animate-in fade-in duration-200">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-[var(--accent-subtle)] border border-[var(--accent-border)] rounded-2xl text-xs text-[var(--primary-color)] animate-in fade-in duration-200">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-blue-500 animate-pulse shrink-0" />
+                <Layers className="w-4 h-4 text-[var(--primary-color)] animate-pulse shrink-0" />
                 <span>
                   <strong>Personalização da Visão Geral Ativa:</strong> Clique em um card para selecionar, arraste no centro para mover e use as alças laterais ou botões de predefinição para redimensionar colunas e altura.
                 </span>
@@ -1635,7 +1635,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                   autoConformStatsLayout();
                   setIsDashboardCustomizing(false);
                 }}
-                className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-xs cursor-pointer shrink-0 transition-colors"
+                className="px-3 py-1 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-white rounded-lg font-bold text-[11px] shadow-xs cursor-pointer shrink-0 transition-colors"
               >
                 Concluir
               </button>
@@ -1663,10 +1663,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     onToggleVisibility={toggleOverviewVisibility}
                   >
                     {/* Card 1: Volume Resolvido */}
-                    <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors">
+                    <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
                       <div>
                         <div className="flex items-center justify-between mb-3">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                             Volume Resolvido
                           </span>
                           <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
@@ -1674,17 +1674,17 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                             {activeMetrics.trendVolume}
                           </span>
                         </div>
-                        <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums">
+                        <div className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums">
                           <AnimatedCounter value={activeMetrics.answered} />
                         </div>
-                        <p className="text-xs text-slate-600 dark:text-zinc-400">
+                        <p className="text-xs text-zinc-600 dark:text-zinc-400">
                           <AnimatedCounter value={activeMetrics.unique} /> únicas e{' '}
-                          <span className="text-slate-800 dark:text-zinc-200 font-medium"><AnimatedCounter value={activeMetrics.ineditas} /> inéditas</span>
+                          <span className="text-zinc-800 dark:text-zinc-200 font-medium"><AnimatedCounter value={activeMetrics.ineditas} /> inéditas</span>
                         </p>
                       </div>
-                      <div className="mt-5 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                      <div className="mt-5 w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
                         <div
-                          className="h-full rounded-full transition-all duration-700 ease-out bg-slate-400 dark:bg-zinc-500"
+                          className="h-full rounded-full transition-all duration-700 ease-out bg-zinc-400 dark:bg-zinc-500"
                           style={{
                             width: `${Math.min(100, Math.round((activeMetrics.answered / 500) * 100))}%`
                           }}
@@ -1709,10 +1709,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     onToggleVisibility={toggleOverviewVisibility}
                   >
                     {/* Card 2: Acertos Líquidos */}
-                    <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors">
+                    <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
                       <div>
                         <div className="flex items-center justify-between mb-3">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                             Acertos Líquidos
                           </span>
                           <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
@@ -1723,11 +1723,11 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                         <div className="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 tracking-tight mb-1 font-sans tabular-nums">
                           <AnimatedCounter value={activeMetrics.correct} />
                         </div>
-                        <p className="text-xs text-slate-600 dark:text-zinc-400">
+                        <p className="text-xs text-zinc-600 dark:text-zinc-400">
                           <span className="text-rose-600 dark:text-rose-400 font-medium"><AnimatedCounter value={activeMetrics.incorrect} /> erros</span> mapeados no período
                         </p>
                       </div>
-                      <div className="mt-5 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                      <div className="mt-5 w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
                         <div
                           className="bg-emerald-500 h-full rounded-full transition-all duration-700 ease-out"
                           style={{ width: `${Math.min(100, activeMetrics.accuracy)}%` }}
@@ -1752,10 +1752,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     onToggleVisibility={toggleOverviewVisibility}
                   >
                     {/* Card 3: Aproveitamento (com marcador de meta em 80%) */}
-                    <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors">
+                    <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
                       <div>
                         <div className="flex items-center justify-between mb-3">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                             Aproveitamento
                           </span>
                           <span
@@ -1772,22 +1772,22 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                             {activeMetrics.trendAproveitamento}
                           </span>
                         </div>
-                        <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums">
+                        <div className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums">
                           <AnimatedCounter value={activeMetrics.accuracy} decimals={1} suffix="%" />
                         </div>
-                        <p className="text-xs text-slate-600 dark:text-zinc-400">
+                        <p className="text-xs text-zinc-600 dark:text-zinc-400">
                           Taxa bruta (meta:{' '}
                           <span className="text-emerald-600 dark:text-emerald-400 font-medium">≥ 80% ideal</span>)
                         </p>
                       </div>
-                      <div className="mt-5 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full relative">
+                      <div className="mt-5 w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full relative">
                         <div
                           className="bg-emerald-500 h-full rounded-full transition-all duration-700 ease-out"
                           style={{ width: `${Math.min(100, activeMetrics.accuracy)}%` }}
                         />
                         <div
                           title="Meta de 80%"
-                          className="w-0.5 h-3 bg-slate-900 dark:bg-white absolute -top-0.5 rounded shadow-xs"
+                          className="w-0.5 h-3 bg-zinc-900 dark:bg-white absolute -top-0.5 rounded shadow-xs"
                           style={{ left: '80%' }}
                         />
                       </div>
@@ -1810,10 +1810,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     onToggleVisibility={toggleOverviewVisibility}
                   >
                     {/* Card 4: Ritmo Médio */}
-                    <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-slate-400 dark:hover:border-zinc-700 transition-colors">
+                    <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
                       <div>
                         <div className="flex items-center justify-between mb-3">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                             Ritmo Médio
                           </span>
                           <span
@@ -1824,16 +1824,16 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                             Ideal &lt; 2m 30s
                           </span>
                         </div>
-                        <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums">
+                        <div className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums">
                           <AnimatedCounter value={activeMetrics.ritmoMedioSeconds} formatAsTime />
                         </div>
-                        <p className="text-xs text-slate-600 dark:text-zinc-400">
+                        <p className="text-xs text-zinc-600 dark:text-zinc-400">
                           {activeMetrics.ritmoMedioSeconds > 0
                             ? 'Tempo médio / questão'
                             : 'Sem sessões cronometradas no período'}
                         </p>
                       </div>
-                      <div className="mt-5 w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                      <div className="mt-5 w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
                         <div
                           className="h-full rounded-full transition-all duration-700 ease-out"
                           style={{
@@ -1865,18 +1865,18 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         {/* Título limpo 'Evolução' e Pílulas Rápidas de Período */}
                         <div className="flex flex-wrap items-center gap-3">
-                          <h2 className="text-base font-bold text-slate-900 dark:text-white font-heading tracking-tight">
+                          <h2 className="text-base font-bold text-zinc-900 dark:text-white font-heading tracking-tight">
                             Evolução
                           </h2>
 
                           {/* Seletor rápido de janelas: 30D (Padrão), 3M, 6M, Livre */}
-                          <div className="flex items-center bg-slate-100 dark:bg-zinc-900/90 p-0.5 rounded-xl border border-slate-200/80 dark:border-zinc-800 text-xs">
+                          <div className="flex items-center bg-zinc-100 dark:bg-zinc-900/90 p-0.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 text-xs">
                             <button
                               type="button"
                               onClick={() => onFilterChange({ ...filters, period: '30d' })}
                               className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '30d'
-                                  ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
-                                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                                  ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                                 }`}
                             >
                               30 Dias
@@ -1885,8 +1885,8 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                               type="button"
                               onClick={() => onFilterChange({ ...filters, period: '3m' })}
                               className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '3m'
-                                  ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
-                                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                                  ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                                 }`}
                             >
                               3 Meses
@@ -1895,8 +1895,8 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                               type="button"
                               onClick={() => onFilterChange({ ...filters, period: '6m' })}
                               className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '6m'
-                                  ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
-                                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                                  ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                                 }`}
                             >
                               6 Meses
@@ -1905,8 +1905,8 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                               type="button"
                               onClick={() => setIsCalendarOpen(true)}
                               className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer flex items-center gap-1 ${filters.period === 'custom'
-                                  ? 'bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
-                                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                                  ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                                 }`}
                             >
                               <Calendar className="w-3 h-3" />
@@ -1917,16 +1917,16 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
 
                         {/* Legenda Estática de Questões */}
                         <div className="flex items-center gap-3.5 text-xs flex-wrap">
-                          <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300 font-medium">
+                          <span className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 font-medium">
                             <span className="w-2.5 h-2.5 rounded-xs bg-emerald-500" />
                             Acertos (Topo)
                           </span>
-                          <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300 font-medium">
+                          <span className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 font-medium">
                             <span className="w-2.5 h-2.5 rounded-xs bg-rose-500" />
                             Erros (Base)
                           </span>
-                          <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300 font-medium">
-                            <span className="w-3.5 h-0.5 bg-slate-400 dark:bg-zinc-400 opacity-60" />
+                          <span className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 font-medium">
+                            <span className="w-3.5 h-0.5 bg-zinc-400 dark:bg-zinc-400 opacity-60" />
                             Tendência
                           </span>
                         </div>
@@ -2060,7 +2060,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
           {/* Coluna Esquerda: Gráfico Donut de 6 Fatias [Imagem 1] */}
           <div className="lg:col-span-4 bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-6 flex flex-col justify-between">
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">Distribuição por Grande Área</h2>
+              <h2 className="text-base font-bold text-zinc-900 dark:text-white">Distribuição por Grande Área</h2>
             </div>
 
             <div className={`h-64 w-full relative my-4 flex items-center justify-center ${!isPieAnimationDone ? 'pointer-events-none' : ''}`}>
@@ -2106,10 +2106,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-6">
                 {hoveredPieIndex !== null && donutData[hoveredPieIndex] ? (
                   <>
-                    <span className="text-[11px] font-semibold text-slate-600 dark:text-zinc-400 line-clamp-1 max-w-[130px]">
+                    <span className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 line-clamp-1 max-w-[130px]">
                       {donutData[hoveredPieIndex].name}
                     </span>
-                    <span className="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5 font-sans tabular-nums">
+                    <span className="text-2xl font-extrabold text-zinc-900 dark:text-white mt-0.5 font-sans tabular-nums">
                       {donutData[hoveredPieIndex].value}
                     </span>
                     <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
@@ -2118,13 +2118,13 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                   </>
                 ) : (
                   <>
-                    <span className="text-[11px] uppercase tracking-wider font-bold text-slate-500 dark:text-zinc-500">
+                    <span className="text-[11px] uppercase tracking-wider font-bold text-zinc-500 dark:text-zinc-500">
                       Volume Total
                     </span>
-                    <span className="text-3xl font-extrabold text-slate-900 dark:text-white mt-0.5 font-sans tabular-nums">
+                    <span className="text-3xl font-extrabold text-zinc-900 dark:text-white mt-0.5 font-sans tabular-nums">
                       {totalSpecialtiesVolume === 1 && activeMetrics.answered === 0 ? 0 : totalSpecialtiesVolume}
                     </span>
-                    <span className="text-[11px] text-slate-600 dark:text-zinc-400">6 Especialidades</span>
+                    <span className="text-[11px] text-zinc-600 dark:text-zinc-400">6 Especialidades</span>
                   </>
                 )}
               </div>
@@ -2134,18 +2134,18 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
             <div className="pt-3 border-t border-[var(--card-border)]">
               <div
                 onClick={() => setIsLegendExpanded(!isLegendExpanded)}
-                className="flex items-center justify-between text-xs py-1 px-1 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer select-none"
+                className="flex items-center justify-between text-xs py-1 px-1 text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer select-none"
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                     Detalhamento por Área
                   </span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 font-sans tabular-nums font-semibold">
+                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 font-sans tabular-nums font-semibold">
                     6
                   </span>
                 </div>
                 <div
-                  className="w-6 h-6 rounded-md flex items-center justify-center bg-slate-100 dark:bg-zinc-800 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"
+                  className="w-6 h-6 rounded-md flex items-center justify-center bg-zinc-100 dark:bg-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors"
                   title={isLegendExpanded ? 'Recolher áreas' : 'Expandir áreas'}
                 >
                   {isLegendExpanded ? (
@@ -2165,7 +2165,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     return (
                       <div
                         key={item.id}
-                        className="rounded-lg transition-colors hover:bg-slate-50 dark:hover:bg-zinc-800/30"
+                        className="rounded-lg transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/30"
                       >
                         <div
                           onMouseEnter={() => setHoveredPieIndex(idx)}
@@ -2175,7 +2175,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                         >
                           <div className="flex items-center gap-2.5 truncate">
                             <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: item.cor }} />
-                            <span className="text-slate-800 dark:text-zinc-200 font-medium truncate">{item.nome}</span>
+                            <span className="text-zinc-800 dark:text-zinc-200 font-medium truncate">{item.nome}</span>
                           </div>
                           <div className="flex items-center gap-2.5 shrink-0">
                             {(() => {
@@ -2189,11 +2189,11 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                                 </span>
                               );
                             })()}
-                            <span className="text-slate-500 dark:text-zinc-400 font-sans tabular-nums">{item.resolvidas} q.</span>
-                            <span className="font-bold text-slate-900 dark:text-white w-12 text-right font-sans tabular-nums">
+                            <span className="text-zinc-500 dark:text-zinc-400 font-sans tabular-nums">{item.resolvidas} q.</span>
+                            <span className="font-bold text-zinc-900 dark:text-white w-12 text-right font-sans tabular-nums">
                               {item.resolvidas > 0 ? pct : '0.0'}%
                             </span>
-                            <div className="w-4 h-4 flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-zinc-200">
+                            <div className="w-4 h-4 flex items-center justify-center text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200">
                               {isItemExpanded ? (
                                 <ChevronUp className="w-3.5 h-3.5" />
                               ) : (
@@ -2206,7 +2206,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                         {/* Detalhamento inline ao expandir a especialidade individual */}
                         {isItemExpanded && (
                           <div className="pl-5 pr-2 pb-2 pt-1 space-y-1.5 border-l-2 ml-3 my-1" style={{ borderColor: item.cor }}>
-                            <div className="text-[10px] font-semibold text-slate-500 dark:text-zinc-400 flex items-center justify-between">
+                            <div className="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 flex items-center justify-between">
                               <span>{item.acertos} acertos · {item.erros} erros</span>
                               <span
                                 className="font-bold"
@@ -2218,7 +2218,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                               </span>
                             </div>
                             {item.temas.slice(0, 3).map((t, tIdx) => (
-                              <div key={tIdx} className="flex items-center justify-between text-[11px] text-slate-600 dark:text-zinc-400">
+                              <div key={tIdx} className="flex items-center justify-between text-[11px] text-zinc-600 dark:text-zinc-400">
                                 <span className="truncate pr-2">{t.nome}</span>
                                 <span className="tabular-nums font-semibold shrink-0">{t.resolvidas} q. ({t.taxa.toFixed(0)}%)</span>
                               </div>
@@ -2251,7 +2251,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
           <div className="lg:col-span-8 bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <div className="mb-5">
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">Quadro Geral & Aproveitamento por Especialidade</h2>
+                <h2 className="text-base font-bold text-zinc-900 dark:text-white">Quadro Geral & Aproveitamento por Especialidade</h2>
               </div>
 
               {/* Grid com os 6 Cards em 2 Colunas e 3 Linhas */}
@@ -2259,10 +2259,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                 {specialtiesBreakdown.map((area) => {
                   const cfg = SPECIALTY_CARD_CONFIG[area.id] || {
                     icon: Stethoscope,
-                    bgLight: 'bg-slate-500/10',
+                    bgLight: 'bg-zinc-500/10',
                     bgDark: 'dark:bg-zinc-800',
-                    textColor: 'text-slate-700 dark:text-zinc-300',
-                    borderLight: 'border-slate-300',
+                    textColor: 'text-zinc-700 dark:text-zinc-300',
+                    borderLight: 'border-zinc-300',
                     borderDark: 'dark:border-zinc-700'
                   };
                   const IconComp = cfg.icon;
@@ -2279,7 +2279,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                         setDrawerTemaSearch('');
                         setIsSpecialtyDrawerOpen(true);
                       }}
-                      className="group p-4 sm:p-4.5 rounded-xl bg-slate-50/70 hover:bg-slate-100/90 dark:bg-zinc-900/40 dark:hover:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-3.5 shadow-2xs hover:shadow-xs"
+                      className="group p-4 sm:p-4.5 rounded-xl bg-zinc-50/70 hover:bg-zinc-100/90 dark:bg-zinc-900/40 dark:hover:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-3.5 shadow-2xs hover:shadow-xs"
                     >
                       {/* Topo do Card: Ícone com contraste UX + Título da Especialidade + Total Feitas à Direita (Estilo Imagem 2) */}
                       <div className="flex items-center justify-between gap-3">
@@ -2294,14 +2294,14 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                           >
                             <IconComp className="w-5 h-5" strokeWidth={2.2} />
                           </div>
-                          <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+                          <h3 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-white truncate">
                             {area.nome}
                           </h3>
                         </div>
 
                         {/* Total feitas e Horas de Estudo alinhados à direita (Estilo Imagem 2) */}
                         <div className="flex flex-col items-end shrink-0">
-                          <span className="text-xs text-slate-500 dark:text-zinc-400 font-sans tabular-nums font-medium">
+                          <span className="text-xs text-zinc-500 dark:text-zinc-400 font-sans tabular-nums font-medium">
                             {area.resolvidas} {area.resolvidas === 1 ? 'feita' : 'feitas'}
                           </span>
                           {(() => {
@@ -2321,7 +2321,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
 
                       {/* Barra de Progresso Dual (Estilo Imagem 2) */}
                       <div className="space-y-2">
-                        <div className="w-full bg-slate-200 dark:bg-zinc-800 h-2 rounded-full overflow-hidden flex">
+                        <div className="w-full bg-zinc-200 dark:bg-zinc-800 h-2 rounded-full overflow-hidden flex">
                           {hasQuestions ? (
                             <>
                               <div
@@ -2348,7 +2348,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                             <span className="text-emerald-600 dark:text-emerald-400 font-medium font-sans tabular-nums">
                               {area.acertos} {area.acertos === 1 ? 'acerto' : 'acertos'}
                             </span>
-                            <span className="text-slate-300 dark:text-zinc-600 font-bold">·</span>
+                            <span className="text-zinc-300 dark:text-zinc-600 font-bold">·</span>
                             <span className="text-rose-600 dark:text-rose-400 font-medium font-sans tabular-nums">
                               {area.erros} {area.erros === 1 ? 'erro' : 'erros'}
                             </span>
@@ -2357,7 +2357,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                           {/* Badge de Porcentagem à direita (Estilo Imagem 2) */}
                           <span
                             className={`font-bold font-sans tabular-nums px-2.5 py-0.5 rounded-full border text-xs shrink-0 ${!hasQuestions
-                                ? 'text-slate-400 dark:text-zinc-500 border-slate-200/80 dark:border-zinc-800 bg-slate-100/60 dark:bg-zinc-900/60'
+                                ? 'text-zinc-400 dark:text-zinc-500 border-zinc-200/80 dark:border-zinc-800 bg-zinc-100/60 dark:bg-zinc-900/60'
                                 : isGood
                                   ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/25'
                                   : isMedium
@@ -2371,8 +2371,8 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                       </div>
 
                       {/* Rodapé do Card */}
-                      <div className="pt-2 border-t border-slate-200/60 dark:border-zinc-800/60 flex items-center justify-between text-xs">
-                        <span className="text-xs text-slate-500 dark:text-zinc-400 font-medium">
+                      <div className="pt-2 border-t border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-between text-xs">
+                        <span className="text-xs text-zinc-500 dark:text-zinc-400 font-medium">
                           {area.temas.length} {area.temas.length === 1 ? 'tema estudado' : 'temas estudados'}
                         </span>
 
@@ -2389,7 +2389,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-slate-200 dark:border-[#1F1F25] flex flex-wrap items-center justify-between text-[11px] text-slate-500 dark:text-zinc-500 gap-2">
+            <div className="mt-4 pt-3 border-t border-zinc-200 dark:border-[#1F1F25] flex flex-wrap items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-500 gap-2">
               <span>Taxonomia oficial integrada aos filtros do Banco Residência (6 Especialidades).</span>
               <div className="flex items-center gap-3 font-medium">
                 <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
@@ -2442,12 +2442,12 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                   <button
                     type="button"
                     onClick={() => setDataScope(dataScope === 'pessoal' ? 'global' : 'pessoal')}
-                    className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800/40 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white border border-[var(--card-border)] cursor-pointer"
+                    className="text-[10px] font-semibold px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800/40 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white border border-[var(--card-border)] cursor-pointer"
                   >
                     {dataScope === 'pessoal' ? 'Meus Dados' : 'Base Global'}
                   </button>
                 </div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400 mt-0.5">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mt-0.5">
                   Subfocos Críticos (&lt; 60%)
                 </p>
               </div>
@@ -2475,7 +2475,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     <Loader2 className="w-4 h-4 animate-spin text-rose-500" />
                   )}
                 </div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400 mt-0.5">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mt-0.5">
                   Total de Erros Mapeados ({activeMetrics.label})
                 </p>
               </div>
@@ -2490,7 +2490,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                   border: `1px solid ${accentConfig.borderRgba}`
                 }}
               >
-                <Sparkles className="w-5 h-5" />
+                <Layers className="w-5 h-5" />
               </div>
               <div>
                 <div
@@ -2503,7 +2503,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     <Loader2 className="w-4 h-4 animate-spin" style={{ color: accentConfig.primaryHex }} />
                   )}
                 </div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400 mt-0.5">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mt-0.5">
                   Rendimento Médio no Filtro
                 </p>
               </div>
@@ -2516,10 +2516,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-xs">
                   <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-                  <span className="font-semibold text-slate-700 dark:text-zinc-300">Ponto mais crítico detectado:</span>
+                  <span className="font-semibold text-zinc-700 dark:text-zinc-300">Ponto mais crítico detectado:</span>
                   <span className="font-bold text-rose-600 dark:text-rose-400">{hierarchyDetailedStats[0].subfoco}</span>
                 </div>
-                <p className="text-xs text-slate-600 dark:text-zinc-400 pl-4">
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 pl-4">
                   {hierarchyDetailedStats[0].errors} erros acumulados ({hierarchyDetailedStats[0].accuracy.toFixed(1)}% acerto) em {hierarchyDetailedStats[0].specialty} • {hierarchyDetailedStats[0].tema}
                 </p>
               </div>
@@ -2528,7 +2528,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigateToCadernoErros(hierarchyDetailedStats[0].specialty, hierarchyDetailedStats[0].tema)}
-                    className="bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-200 text-xs font-bold px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
+                    className="bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-bold px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
                   >
                     <AlertOctagon className="w-3.5 h-3.5 text-rose-500" />
                     <span>Ver no Caderno</span>
@@ -2571,7 +2571,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${selectedAreaFilter === spec
                         ? 'bg-rose-600 text-white shadow-sm'
-                        : 'bg-slate-100 dark:bg-[#18181C] text-slate-700 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 border border-slate-200 dark:border-[#242429]'
+                        : 'bg-zinc-100 dark:bg-[#18181C] text-zinc-700 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 border border-zinc-200 dark:border-[#242429]'
                       }`}
                   >
                     {spec === 'Medicina Preventiva e Social' ? 'Preventiva' : spec}
@@ -2581,11 +2581,11 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
 
               {/* Status e Busca */}
               <div className="flex flex-wrap items-center gap-2.5">
-                <div className="flex items-center bg-slate-100 dark:bg-[#0C0C0E] p-1 rounded-xl border border-slate-200 dark:border-[#222227] text-xs">
+                <div className="flex items-center bg-zinc-100 dark:bg-[#0C0C0E] p-1 rounded-xl border border-zinc-200 dark:border-[#222227] text-xs">
                   <button
                     type="button"
                     onClick={() => setSelectedStatusFilter('todos')}
-                    className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${selectedStatusFilter === 'todos' ? 'bg-white dark:bg-[#222228] text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
+                    className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${selectedStatusFilter === 'todos' ? 'bg-white dark:bg-[#222228] text-zinc-900 dark:text-white shadow-xs' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                       }`}
                   >
                     Todos
@@ -2595,7 +2595,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     onClick={() => setSelectedStatusFilter('criticos')}
                     className={`px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${selectedStatusFilter === 'criticos'
                         ? 'bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30 font-semibold'
-                        : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                       }`}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
@@ -2606,7 +2606,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     onClick={() => setSelectedStatusFilter('atencao')}
                     className={`px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${selectedStatusFilter === 'atencao'
                         ? 'bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-semibold'
-                        : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                       }`}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
@@ -2615,7 +2615,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                 </div>
 
                 <div className="relative flex-1 sm:w-60">
-                  <Search className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={subfocoSearch}
@@ -2624,7 +2624,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                       setCurrentPage(1);
                     }}
                     placeholder="Buscar subfoco ou tema..."
-                    className="w-full bg-slate-50 dark:bg-[#0C0C0E] border border-slate-200 dark:border-[#222227] focus:border-rose-500/50 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-800 dark:text-zinc-200 placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none"
+                    className="w-full bg-zinc-50 dark:bg-[#0C0C0E] border border-zinc-200 dark:border-[#222227] focus:border-rose-500/50 rounded-xl pl-8 pr-3 py-1.5 text-xs text-zinc-800 dark:text-zinc-200 placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -2637,12 +2637,12 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
               <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-500 flex items-center justify-center mx-auto">
                 <AlertTriangle className="w-6 h-6" />
               </div>
-              <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h4 className="text-sm font-bold text-zinc-900 dark:text-white">
                 {dataScope === 'pessoal'
                   ? 'Nenhum subfoco com erros registrado nesta conta ainda'
                   : 'Nenhum subfoco encontrado com os filtros atuais'}
               </h4>
-              <p className="text-xs text-slate-500 dark:text-zinc-400 max-w-md mx-auto">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto">
                 {dataScope === 'pessoal'
                   ? 'Conforme você resolver questões no Banco de Questões, este Raio-X mapeará os seus pontos fracos automaticamente em tempo real.'
                   : 'Tente alterar os filtros de especialidade ou busca textual.'}
@@ -2652,7 +2652,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                   <button
                     type="button"
                     onClick={() => setDataScope('global')}
-                    className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-700 cursor-pointer"
+                    className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
                   >
                     Ver Base Global de Demonstração
                   </button>
@@ -2673,13 +2673,13 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[var(--card-border)] bg-slate-100/70 dark:bg-zinc-900/40 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                    <tr className="border-b border-[var(--card-border)] bg-zinc-100/70 dark:bg-zinc-900/40 text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                       <th className="py-3.5 pl-5 w-28">Status</th>
                       <th className="py-3.5">Subfoco Clínico & Tema</th>
                       <th className="py-3.5">Grande Área</th>
                       <th
                         onClick={() => handleSort('errors')}
-                        className="py-3.5 cursor-pointer hover:text-slate-900 dark:hover:text-white transition-colors select-none"
+                        className="py-3.5 cursor-pointer hover:text-zinc-900 dark:hover:text-white transition-colors select-none"
                       >
                         <div className="inline-flex items-center gap-1">
                           <span>Erros</span>
@@ -2688,7 +2688,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                       </th>
                       <th
                         onClick={() => handleSort('accuracy')}
-                        className="py-3.5 w-44 cursor-pointer hover:text-slate-900 dark:hover:text-white transition-colors select-none"
+                        className="py-3.5 w-44 cursor-pointer hover:text-zinc-900 dark:hover:text-white transition-colors select-none"
                       >
                         <div className="inline-flex items-center gap-1">
                           <span>Rendimento</span>
@@ -2698,10 +2698,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                       <th className="py-3.5 pr-5 text-right">Ação</th>
                     </tr>
                   </thead>
-                  <tbody className={`divide-y divide-slate-200 dark:divide-[#1A1A20] text-xs transition-opacity duration-200 ${isRaioXTransitioning ? 'opacity-40' : 'opacity-100'
+                  <tbody className={`divide-y divide-zinc-200 dark:divide-[#1A1A20] text-xs transition-opacity duration-200 ${isRaioXTransitioning ? 'opacity-40' : 'opacity-100'
                     }`}>
                     {paginatedSubfocos.map((item) => (
-                      <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-[#17171C] transition-colors group">
+                      <tr key={item.id} className="hover:bg-zinc-50 dark:hover:bg-[#17171C] transition-colors group">
                         <td className="py-4 pl-5">
                           {item.status === 'critico' && (
                             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30">
@@ -2721,28 +2721,28 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                           )}
                         </td>
                         <td className="py-4 pr-4">
-                          <div className="font-bold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
+                          <div className="font-bold text-zinc-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
                             {item.subfoco}
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-zinc-500 mt-0.5">{item.tema}</div>
+                          <div className="text-[11px] text-zinc-500 dark:text-zinc-500 mt-0.5">{item.tema}</div>
                         </td>
                         <td className="py-4">
-                          <div className="font-semibold text-slate-800 dark:text-zinc-200">{item.specialty}</div>
+                          <div className="font-semibold text-zinc-800 dark:text-zinc-200">{item.specialty}</div>
                         </td>
                         <td className="py-4 font-sans tabular-nums">
                           <div className="font-bold text-rose-600 dark:text-rose-400">
                             <AnimatedCounter value={item.errors} /> {item.errors === 1 ? 'erro' : 'erros'}
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-zinc-500">
+                          <div className="text-[11px] text-zinc-500 dark:text-zinc-500">
                             <AnimatedCounter value={item.correct} />/<AnimatedCounter value={item.total} /> q.
                           </div>
                         </td>
                         <td className="py-4">
                           <div className="flex flex-col gap-1.5">
-                            <span className="font-bold text-slate-900 dark:text-white font-sans tabular-nums">
+                            <span className="font-bold text-zinc-900 dark:text-white font-sans tabular-nums">
                               <AnimatedCounter value={item.accuracy} decimals={1} suffix="%" />
                             </span>
-                            <div className="w-32 bg-slate-200 dark:bg-[#1F1F26] h-1.5 rounded-full overflow-hidden">
+                            <div className="w-32 bg-zinc-200 dark:bg-[#1F1F26] h-1.5 rounded-full overflow-hidden">
                               <div
                                 className={`h-full rounded-full transition-all duration-700 ease-out ${item.accuracy < 60 ? 'bg-rose-500' : item.accuracy < 75 ? 'bg-amber-500' : 'bg-emerald-500'
                                   }`}
@@ -2757,7 +2757,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onNavigateToCadernoErros(item.specialty, item.tema)}
-                                className="p-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+                                className="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"
                                 title="Ver no Caderno de Erros"
                               >
                                 <AlertOctagon className="w-3.5 h-3.5 text-rose-500" />
@@ -2790,10 +2790,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
               </div>
 
               {/* Paginação e Contador */}
-              <div className="px-5 py-3.5 border-t border-slate-200 dark:border-[#1F1F25] bg-slate-50 dark:bg-[#101013] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-zinc-500">
+              <div className="px-5 py-3.5 border-t border-zinc-200 dark:border-[#1F1F25] bg-zinc-50 dark:bg-[#101013] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-500">
                 <span>
-                  Mostrando <strong className="text-slate-800 dark:text-zinc-300">{paginatedSubfocos.length}</strong> de{' '}
-                  <strong className="text-slate-800 dark:text-zinc-300">{hierarchyDetailedStats.length}</strong> subfocos mapeados
+                  Mostrando <strong className="text-zinc-800 dark:text-zinc-300">{paginatedSubfocos.length}</strong> de{' '}
+                  <strong className="text-zinc-800 dark:text-zinc-300">{hierarchyDetailedStats.length}</strong> subfocos mapeados
                 </span>
 
                 {totalPages > 1 && (
@@ -2802,18 +2802,18 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                       type="button"
                       onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                       disabled={currentPage === 1}
-                      className="p-1 rounded-lg border border-slate-200 dark:border-zinc-800 disabled:opacity-30 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 cursor-pointer"
+                      className="p-1 rounded-lg border border-zinc-200 dark:border-zinc-800 disabled:opacity-30 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 cursor-pointer"
                     >
                       <ChevronLeft className="w-3.5 h-3.5" />
                     </button>
-                    <span className="font-sans tabular-nums text-slate-600 dark:text-zinc-400 font-semibold">
+                    <span className="font-sans tabular-nums text-zinc-600 dark:text-zinc-400 font-semibold">
                       {currentPage} / {totalPages}
                     </span>
                     <button
                       type="button"
                       onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                       disabled={currentPage === totalPages}
-                      className="p-1 rounded-lg border border-slate-200 dark:border-zinc-800 disabled:opacity-30 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 cursor-pointer"
+                      className="p-1 rounded-lg border border-zinc-200 dark:border-zinc-800 disabled:opacity-30 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 cursor-pointer"
                     >
                       <ChevronRight className="w-3.5 h-3.5" />
                     </button>
@@ -2858,29 +2858,29 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                   <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
                     Sessão de Recuperação Ativa
                   </span>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug">{trainingModal.titulo}</h3>
+                  <h3 className="text-sm font-bold text-zinc-900 dark:text-white leading-snug">{trainingModal.titulo}</h3>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setTrainingModal(null)}
-                className="text-slate-400 dark:text-zinc-500 hover:text-slate-900 dark:hover:text-white p-1 cursor-pointer"
+                className="text-zinc-400 dark:text-zinc-500 hover:text-zinc-900 dark:hover:text-white p-1 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="bg-slate-50 dark:bg-[#18181D] border border-slate-200 dark:border-[#24242C] rounded-xl p-4 space-y-2 text-xs">
+            <div className="bg-zinc-50 dark:bg-[#18181D] border border-zinc-200 dark:border-[#24242C] rounded-xl p-4 space-y-2 text-xs">
               <div className="flex justify-between">
-                <span className="text-slate-500 dark:text-zinc-400">Área / Especialidade:</span>
-                <span className="font-semibold text-slate-800 dark:text-zinc-200">{trainingModal.subtitulo}</span>
+                <span className="text-zinc-500 dark:text-zinc-400">Área / Especialidade:</span>
+                <span className="font-semibold text-zinc-800 dark:text-zinc-200">{trainingModal.subtitulo}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500 dark:text-zinc-400">Erros registrados:</span>
+                <span className="text-zinc-500 dark:text-zinc-400">Erros registrados:</span>
                 <span className="font-bold text-rose-600 dark:text-rose-400 font-sans tabular-nums">{trainingModal.erros} questões</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500 dark:text-zinc-400">Aproveitamento atual:</span>
+                <span className="text-zinc-500 dark:text-zinc-400">Aproveitamento atual:</span>
                 <span className="font-bold text-emerald-600 dark:text-emerald-400 font-sans tabular-nums">
                   {trainingModal.rendimento.toFixed(1)}% (Meta: 80%)
                 </span>
@@ -2888,7 +2888,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
             </div>
 
             <div className="space-y-2">
-              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                 Modo do Caderno Gerado:
               </label>
               <div className="grid grid-cols-2 gap-2 text-xs">
@@ -2896,7 +2896,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                   onClick={() => setTrainingMode('erradas')}
                   className={`p-3 rounded-xl border cursor-pointer transition-all ${trainingMode === 'erradas'
                       ? 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300 font-semibold shadow-xs'
-                      : 'bg-slate-100 dark:bg-[#18181C] border-slate-200 dark:border-[#25252C] text-slate-700 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
+                      : 'bg-zinc-100 dark:bg-[#18181C] border-zinc-200 dark:border-[#25252C] text-zinc-700 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                     }`}
                 >
                   Refazer Erradas + Similares (15 q.)
@@ -2905,7 +2905,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                   onClick={() => setTrainingMode('ineditas')}
                   className={`p-3 rounded-xl border cursor-pointer transition-all ${trainingMode === 'ineditas'
                       ? 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300 font-semibold shadow-xs'
-                      : 'bg-slate-100 dark:bg-[#18181C] border-slate-200 dark:border-[#25252C] text-slate-700 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
+                      : 'bg-zinc-100 dark:bg-[#18181C] border-zinc-200 dark:border-[#25252C] text-zinc-700 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                     }`}
                 >
                   Somente Inéditas do Foco (20 q.)
@@ -2917,7 +2917,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setTrainingModal(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
               >
                 Cancelar
               </button>
@@ -2970,9 +2970,9 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
           />
 
           {/* Painel Central do Drawer com Bordas do Restante da Plataforma */}
-          <div className="relative w-full max-w-2xl lg:max-w-3xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-2xl flex flex-col z-10 max-h-[85vh] sm:max-h-[80vh] overflow-hidden animate-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-2xl lg:max-w-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl flex flex-col z-10 max-h-[85vh] sm:max-h-[80vh] overflow-hidden animate-in zoom-in-95 duration-200">
             {/* Header do Drawer */}
-            <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between shrink-0 bg-slate-50/50 dark:bg-zinc-900/30">
+            <div className="p-4 sm:p-5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between shrink-0 bg-zinc-50/50 dark:bg-zinc-900/30">
               <div className="flex items-center gap-3 min-w-0">
                 {(() => {
                   const cfg = SPECIALTY_CARD_CONFIG[selectedSpecialtyForDrawer.id] || {
@@ -2993,10 +2993,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                   );
                 })()}
                 <div className="min-w-0">
-                  <h3 className="text-base font-black text-slate-900 dark:text-white truncate tracking-tight">
+                  <h3 className="text-base font-black text-zinc-900 dark:text-white truncate tracking-tight">
                     {selectedSpecialtyForDrawer.nome}
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-zinc-400">
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">
                     {selectedSpecialtyForDrawer.temas.length} {selectedSpecialtyForDrawer.temas.length === 1 ? 'tema avaliado' : 'temas avaliados'} • {selectedSpecialtyForDrawer.resolvidas} questões
                   </p>
                 </div>
@@ -3016,7 +3016,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsSpecialtyDrawerOpen(false)}
-                  className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-xl text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                   title="Fechar painel (Esc)"
                 >
                   <X className="w-5 h-5" />
@@ -3025,20 +3025,20 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
             </div>
 
             {/* Barra de Busca & Filtros Rápidos */}
-            <div className="p-3 border-b border-slate-200/80 dark:border-zinc-800/80 bg-slate-50/30 dark:bg-zinc-900/20 space-y-2 shrink-0">
+            <div className="p-3 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/30 dark:bg-zinc-900/20 space-y-2 shrink-0">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-zinc-500" />
+                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500" />
                 <input
                   type="text"
                   value={drawerTemaSearch}
                   onChange={(e) => setDrawerTemaSearch(e.target.value)}
                   placeholder="Buscar tema clínico..."
-                  className="w-full pl-8 pr-3 py-1.5 rounded-lg text-xs bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-800 dark:text-zinc-200 placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-hidden focus:ring-1 focus:ring-rose-500"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-lg text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-hidden focus:ring-1 focus:ring-rose-500"
                 />
               </div>
 
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[11px] font-bold text-slate-500 dark:text-zinc-400">
+                <span className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
                   Filtro:
                 </span>
                 <div className="flex items-center gap-1">
@@ -3046,8 +3046,8 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     type="button"
                     onClick={() => setDrawerTemaFilter('all')}
                     className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${drawerTemaFilter === 'all'
-                        ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
-                        : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-200/60 dark:hover:bg-zinc-800'
+                        ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800'
                       }`}
                   >
                     Todos ({selectedSpecialtyForDrawer.temas.length})
@@ -3057,7 +3057,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     onClick={() => setDrawerTemaFilter('errors')}
                     className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${drawerTemaFilter === 'errors'
                         ? 'bg-rose-600 text-white'
-                        : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-200/60 dark:hover:bg-zinc-800'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800'
                       }`}
                   >
                     Com Erros ({selectedSpecialtyForDrawer.temas.filter((t) => t.erros > 0).length})
@@ -3067,7 +3067,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     onClick={() => setDrawerTemaFilter('good')}
                     className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${drawerTemaFilter === 'good'
                         ? 'bg-emerald-600 text-white'
-                        : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-200/60 dark:hover:bg-zinc-800'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800'
                       }`}
                   >
                     ≥ 75% ({selectedSpecialtyForDrawer.temas.filter((t) => t.taxa >= 75).length})
@@ -3089,12 +3089,12 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
 
                 if (filtered.length === 0) {
                   return (
-                    <div className="py-12 text-center text-xs text-slate-400 space-y-1">
-                      <Target className="w-7 h-7 text-slate-400 mx-auto mb-1 opacity-70" />
-                      <p className="font-bold text-slate-700 dark:text-zinc-300">
+                    <div className="py-12 text-center text-xs text-zinc-400 space-y-1">
+                      <Target className="w-7 h-7 text-zinc-400 mx-auto mb-1 opacity-70" />
+                      <p className="font-bold text-zinc-700 dark:text-zinc-300">
                         Nenhum tema encontrado com este filtro
                       </p>
-                      <p className="text-slate-500 dark:text-zinc-500">
+                      <p className="text-zinc-500 dark:text-zinc-500">
                         {drawerTemaSearch ? 'Tente outro termo na busca.' : 'Ajuste o filtro acima para ver outros tópicos.'}
                       </p>
                     </div>
@@ -3108,14 +3108,14 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                   return (
                     <div
                       key={idx}
-                      className="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 space-y-2.5 transition-colors hover:border-slate-300 dark:hover:border-zinc-700"
+                      className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-2.5 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="space-y-0.5 min-w-0">
-                          <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                          <h4 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white leading-snug">
                             {tema.nome}
                           </h4>
-                          <span className="text-[11px] text-slate-500 dark:text-zinc-400 font-sans tabular-nums block">
+                          <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-sans tabular-nums block">
                             {tema.resolvidas} {tema.resolvidas === 1 ? 'questão' : 'questões'} • {tema.acertos} acertos / {tema.erros} erros
                           </span>
                         </div>
@@ -3133,7 +3133,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                       </div>
 
                       {/* Barra de Aproveitamento do Tema */}
-                      <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
+                      <div className="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all duration-300 ${isHigh ? 'bg-emerald-500' : isMedium ? 'bg-amber-500' : 'bg-rose-500'
                             }`}
@@ -3143,7 +3143,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
 
                       {/* Ação de Treino para o Tema */}
                       <div className="pt-1 flex items-center justify-between">
-                        <span className="text-[10px] text-slate-400 dark:text-zinc-500">
+                        <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
                           {tema.erros > 0 ? `${tema.erros} questões para revisar` : '100% de precisão'}
                         </span>
 
@@ -3159,7 +3159,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                               tema: tema.nome
                             });
                           }}
-                          className="text-xs font-bold inline-flex items-center gap-1 px-2.5 py-1 rounded-lg transition-colors cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-800"
+                          className="text-xs font-bold inline-flex items-center gap-1 px-2.5 py-1 rounded-lg transition-colors cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800"
                           style={{ color: selectedSpecialtyForDrawer.cor }}
                         >
                           <span>Treinar Tema</span>
@@ -3173,7 +3173,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
             </div>
 
             {/* Footer do Drawer */}
-            <div className="p-4 border-t border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900/30 flex items-center justify-between gap-3 shrink-0">
+            <div className="p-4 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30 flex items-center justify-between gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -3195,7 +3195,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setIsSpecialtyDrawerOpen(false)}
-                className="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-800 text-xs font-bold text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               >
                 Fechar
               </button>

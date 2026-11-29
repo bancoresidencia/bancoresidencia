@@ -7,7 +7,7 @@ import {
   Calendar,
   CalendarPlus,
   Clock,
-  Sparkles,
+  Layers,
   RotateCcw,
   Plus,
   AlertOctagon,
@@ -1328,7 +1328,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
               <CalendarDays className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div>
-              <h1 className="font-heading font-black text-xl sm:text-2xl text-slate-900 dark:text-zinc-100 tracking-tight">
+              <h1 className="font-heading font-black text-xl sm:text-2xl text-zinc-900 dark:text-zinc-100 tracking-tight">
                 Agenda
               </h1>
             </div>
@@ -1426,11 +1426,11 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                   type="button"
                   onClick={handleSyncNow}
                   disabled={isSyncingCalendar}
-                  className="p-1.5 rounded-xl text-zinc-400 hover:text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-colors cursor-pointer disabled:opacity-40"
+                  className="p-1.5 rounded-xl text-zinc-400 hover:text-[var(--primary-color)] hover:bg-[var(--accent-subtle)] transition-colors cursor-pointer disabled:opacity-40"
                   title="Sincronizar manualmente agora"
                   aria-label="Sincronizar manualmente agora"
                 >
-                  <RefreshCw className={`w-3.5 h-3.5 ${isSyncingCalendar ? 'animate-spin text-blue-500' : ''}`} />
+                  <RefreshCw className={`w-3.5 h-3.5 ${isSyncingCalendar ? 'animate-spin text-[var(--primary-color)]' : ''}`} />
                 </button>
                 <button
                   type="button"
@@ -1550,7 +1550,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                           )}
                           {/* Quantidade de Questões em destaque cirúrgico */}
                           {sess.questionsCount && sess.questionsCount > 0 ? (
-                            <span className="font-bold text-blue-600 dark:text-blue-400 font-sans">
+                            <span className="font-bold text-[var(--primary-color)] font-sans">
                               • {sess.questionsCount} questões ({sess.correctCount || 0} acertos)
                             </span>
                           ) : (
@@ -1587,11 +1587,11 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
 
           {/* Banner Compacto de Bloco em Andamento (Aparece apenas quando houver atividade ao vivo) */}
           {isCurrentActive && activeSlot && (
-            <div className="p-3.5 rounded-2xl border border-blue-500/40 bg-blue-500/5 dark:bg-blue-950/20 flex items-center justify-between gap-3">
+            <div className="p-3.5 rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-subtle)] flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary-color)]">
                     Em Andamento Agora
                   </span>
                 </div>
@@ -1664,12 +1664,12 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
           onClick={() => setIsGoogleModalOpen(false)}
         >
           <div
-            className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shadow-xs">
+                <div className="w-10 h-10 rounded-2xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] flex items-center justify-center shadow-xs">
                   <GoogleIcon className="w-5 h-5" />
                 </div>
                 <div>
@@ -1696,7 +1696,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                 type="button"
                 onClick={() => setCalendarSyncMode('api')}
                 className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${calendarSyncMode === 'api'
-                  ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs'
+                  ? 'bg-white dark:bg-zinc-900 text-[var(--primary-color)] shadow-xs'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
               >
@@ -1708,7 +1708,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                 type="button"
                 onClick={() => setCalendarSyncMode('ical')}
                 className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${calendarSyncMode === 'ical'
-                  ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs'
+                  ? 'bg-white dark:bg-zinc-900 text-[var(--primary-color)] shadow-xs'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
               >
@@ -1737,7 +1737,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                   <button
                     type="button"
                     onClick={() => startGoogleOAuthRedirect(googleClientId)}
-                    className="text-[11px] text-blue-500 hover:underline cursor-pointer"
+                    className="text-[11px] text-[var(--primary-color)] hover:underline cursor-pointer"
                   >
                     Problemas com popup? Abrir via redirecionamento
                   </button>
@@ -1745,9 +1745,9 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
               </div>
             ) : (
               <div className="space-y-3.5">
-                <div className="p-3.5 rounded-2xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40 text-xs text-zinc-700 dark:text-zinc-300 space-y-2">
-                  <span className="font-bold text-blue-900 dark:text-blue-300 flex items-center gap-1.5">
-                    <Lightbulb className="w-4 h-4 text-blue-500" />
+                <div className="p-3.5 rounded-2xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] text-xs text-zinc-700 dark:text-zinc-300 space-y-2">
+                  <span className="font-bold text-[var(--primary-color)] flex items-center gap-1.5">
+                    <Lightbulb className="w-4 h-4 text-[var(--primary-color)]" />
                     Como obter o link iCal no Google Agenda:
                   </span>
                   <ol className="list-decimal pl-4 space-y-1 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">
@@ -1767,7 +1767,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                     value={googleIcalUrl}
                     onChange={(e) => setGoogleIcalUrl(e.target.value)}
                     placeholder="https://calendar.google.com/calendar/ical/.../basic.ics"
-                    className="w-full px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#18181b] text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    className="w-full px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#18181b] text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)]/30"
                   />
                 </div>
               </div>
@@ -1790,7 +1790,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                       else syncIcalEvents(googleIcalUrl);
                       setIsGoogleModalOpen(false);
                     }}
-                    className="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer transition-all flex items-center justify-center gap-2 shadow-sm"
+                    className="flex-1 py-2.5 rounded-xl bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-white text-xs font-bold cursor-pointer transition-all flex items-center justify-center gap-2 shadow-sm"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${isSyncingCalendar ? 'animate-spin' : ''}`} />
                     <span>Sincronizar</span>
@@ -1812,7 +1812,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                       if (calendarSyncMode === 'api') handleConnectGoogleViaApi();
                       else syncIcalEvents(googleIcalUrl);
                     }}
-                    className="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer transition-all flex items-center justify-center gap-2 shadow-sm"
+                    className="flex-1 py-2.5 rounded-xl bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] disabled:opacity-50 text-white text-xs font-bold cursor-pointer transition-all flex items-center justify-center gap-2 shadow-sm"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${isSyncingCalendar ? 'animate-spin' : ''}`} />
                     <span>Conectar</span>
@@ -1831,7 +1831,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
           onClick={() => setShowDelayModal(false)}
         >
           <div
-            className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
@@ -1925,7 +1925,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
           onClick={() => setShowCreateTaskModal(false)}
         >
           <div
-            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
+            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
@@ -2049,7 +2049,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
           onClick={() => setShowManualStudyModal(false)}
         >
           <div
-            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
+            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
@@ -2090,7 +2090,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                   <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 flex items-center justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <BookOpen className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                        <BookOpen className="w-3.5 h-3.5 text-[var(--primary-color)] shrink-0" />
                         <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 truncate">
                           {manualStudyTaxonomy.subfoco || manualStudyTaxonomy.foco || manualStudyTaxonomy.tema || manualStudyTaxonomy.especialidade}
                         </span>
@@ -2131,7 +2131,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                           loadTaxonomySuggestions(val);
                         }}
                         placeholder="Buscar por tema, doença ou especialidade..."
-                        className="w-full pl-9 pr-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-500 font-medium"
+                        className="w-full pl-9 pr-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)]/30 font-medium"
                       />
                     </div>
 
@@ -2186,7 +2186,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                               }}
                               className="w-full text-left p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors cursor-pointer group"
                             >
-                              <div className="text-xs font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-500">
+                              <div className="text-xs font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-[var(--primary-color)]">
                                 {item.subfoco || item.foco || item.tema || item.especialidade}
                               </div>
                               <div className="text-[10px] text-zinc-400 truncate mt-0.5">
@@ -2258,13 +2258,13 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
           onClick={() => setShowAiCommandModal(false)}
         >
           <div
-            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
+            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-xs">
-                  <Sparkles className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[var(--primary-color)] to-indigo-600 text-white flex items-center justify-center shadow-xs">
+                  <Layers className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-heading text-base font-bold text-zinc-900 dark:text-zinc-100">
@@ -2294,7 +2294,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                   value={aiUserCommand}
                   onChange={(e) => setAiUserCommand(e.target.value)}
                   placeholder='Ex: "O que fazer das 14h às 18h?", "Tive plantão pesado, monte uma rotina mais leve com 20 questões e flashcards"'
-                  className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-500 resize-none font-medium leading-relaxed"
+                  className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)]/30 resize-none font-medium leading-relaxed"
                 />
               </div>
 
@@ -2314,7 +2314,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                       key={pIdx}
                       type="button"
                       onClick={() => setAiUserCommand(presetPrompt)}
-                      className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-600 dark:hover:text-blue-400 border border-zinc-200/80 dark:border-zinc-700 transition-colors cursor-pointer text-left"
+                      className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-[var(--accent-subtle)] hover:text-[var(--primary-color)] border border-zinc-200/80 dark:border-zinc-700 transition-colors cursor-pointer text-left"
                     >
                       💡 {presetPrompt}
                     </button>
@@ -2335,9 +2335,9 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                 type="button"
                 onClick={() => handleAnalyzeScheduleWithAi(aiUserCommand)}
                 disabled={isAnalyzingSchedule}
-                className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer transition-all flex items-center justify-center gap-2 shadow-sm"
+                className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[var(--primary-color)] to-indigo-600 hover:from-[var(--primary-color)] hover:to-indigo-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer transition-all flex items-center justify-center gap-2 shadow-sm"
               >
-                <Sparkles className={`w-3.5 h-3.5 ${isAnalyzingSchedule ? 'animate-spin' : ''}`} />
+                <Layers className={`w-3.5 h-3.5 ${isAnalyzingSchedule ? 'animate-spin' : ''}`} />
                 <span>{isAnalyzingSchedule ? 'Gerando...' : 'Gerar Cronograma IA'}</span>
               </button>
             </div>

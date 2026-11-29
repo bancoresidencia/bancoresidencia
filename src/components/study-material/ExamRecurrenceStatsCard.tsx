@@ -9,7 +9,7 @@ import {
 } from 'recharts';
 import {
   BarChart3,
-  Sparkles,
+  Layers,
   AlertTriangle
 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
@@ -244,7 +244,7 @@ export const ExamRecurrenceStatsCard: React.FC<ExamRecurrenceStatsCardProps> = (
       {/* Destaques das Bancas de Residência Baseados no Censo Real */}
       <div className="p-5 sm:p-6 border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-900/20">
         <div className="flex items-center gap-2 mb-3.5">
-          <Sparkles className="w-4 h-4 text-amber-500" />
+          <Layers className="w-4 h-4 text-amber-500" />
           <h4 className="font-heading font-black text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 uppercase tracking-wider">
             Mandamentos e Destaques das Bancas Examinadoras
           </h4>

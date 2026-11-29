@@ -4,7 +4,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import {
   BookOpen,
   Search,
-  Sparkles,
+  Layers,
   CheckCircle2,
   Clock,
   Play,
@@ -73,11 +73,11 @@ export const SPECIALTY_CONFIGS: SpecialtyConfig[] = [
     hierarchyKey: 'Clínica Médica',
     icon: Stethoscope,
     colorHex: '#3B82F6',
-    bgLight: 'bg-blue-50/80',
-    bgDark: 'dark:bg-blue-950/25',
-    borderLight: 'border-blue-200/80',
-    borderDark: 'dark:border-blue-800/40',
-    accentText: 'text-blue-600 dark:text-blue-400'
+    bgLight: 'bg-[var(--accent-subtle)]',
+    bgDark: 'bg-[var(--accent-subtle)]',
+    borderLight: 'border-[var(--accent-border)]',
+    borderDark: 'border-[var(--accent-border)]',
+    accentText: 'text-[var(--primary-color)]'
   },
   {
     id: 'cirurgia',
@@ -107,7 +107,7 @@ export const SPECIALTY_CONFIGS: SpecialtyConfig[] = [
     id: 'ginecologia',
     name: 'Ginecologia',
     hierarchyKey: 'Ginecologia',
-    icon: Sparkles,
+    icon: Layers,
     colorHex: '#EC4899',
     bgLight: 'bg-pink-50/80',
     bgDark: 'dark:bg-pink-950/25',
@@ -1139,7 +1139,7 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
             onClick={() => setIsSettingsModalOpen(false)}
           >
             <div
-              className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-2xl space-y-4"
+              className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-2xl space-y-4"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between pb-3 border-b border-zinc-200/80 dark:border-zinc-800/80">
@@ -1295,7 +1295,7 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
   return (
     <div className="space-y-6">
       {/* 1. CONTAINER UNIFICADO (HEADER + CONTINUAÇÃO + BUSCA + KPIS FUNDIDOS EM 1 SÓ CARD) */}
-      <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-5 sm:p-6 rounded-3xl shadow-xs space-y-4">
+      <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-5 sm:p-6 rounded-2xl shadow-xs space-y-4">
         {/* Topo: Identificação do Módulo + Ação Primária */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
           <div className="flex items-center gap-3.5">
@@ -1426,33 +1426,33 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
 
         {/* Mini-KPIs embutidos no mesmo card conjunto (quando em Flashcards) */}
         {mode === 'flashcards' && (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-100 dark:border-zinc-800/80">
-            <div className="bg-slate-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-slate-200/70 dark:border-zinc-800/60">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
+            <div className="bg-zinc-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/60">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">
                 Para Hoje
               </span>
-              <div className="text-2xl font-black font-mono text-slate-900 dark:text-zinc-100 mt-0.5">
+              <div className="text-2xl font-black font-mono text-zinc-900 dark:text-zinc-100 mt-0.5">
                 {stats.dueToday}
               </div>
-              <span className="text-[10px] text-slate-400 dark:text-zinc-500">
+              <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
                 revisões pendentes
               </span>
             </div>
 
-            <div className="bg-slate-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-slate-200/70 dark:border-zinc-800/60">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+            <div className="bg-zinc-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/60">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary-color)] block flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary-color)] animate-pulse" />
                 Novos Cards
               </span>
-              <div className="text-2xl font-black font-mono text-blue-600 dark:text-blue-400 mt-0.5">
+              <div className="text-2xl font-black font-mono text-[var(--primary-color)] mt-0.5">
                 {stats.newCards}
               </div>
-              <span className="text-[10px] text-slate-400 dark:text-zinc-500">
+              <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
                 aguardando estudo
               </span>
             </div>
 
-            <div className="bg-slate-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-slate-200/70 dark:border-zinc-800/60">
+            <div className="bg-zinc-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/60">
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block flex items-center gap-1">
                 <CheckCircle2 className="w-3 h-3 text-emerald-500" />
                 Em Revisão
@@ -1460,13 +1460,13 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
               <div className="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">
                 {stats.review}
               </div>
-              <span className="text-[10px] text-slate-400 dark:text-zinc-500">
+              <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
                 consolidados no FSRS
               </span>
             </div>
 
-            <div className="bg-slate-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-slate-200/70 dark:border-zinc-800/60">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block">
+            <div className="bg-zinc-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/60">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">
                 Meta Retenção
               </span>
               <div
@@ -1475,7 +1475,7 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
               >
                 {stats.desiredRetention}%
               </div>
-              <span className="text-[10px] text-slate-400 dark:text-zinc-500">
+              <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
                 precisão esperada
               </span>
             </div>
@@ -1484,33 +1484,33 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
 
         {/* Mini-KPIs embutidos no mesmo card conjunto (quando em Resumos) */}
         {mode === 'resumos' && (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-100 dark:border-zinc-800/80">
-            <div className="bg-slate-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-slate-200/70 dark:border-zinc-800/60">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
+            <div className="bg-zinc-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/60">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">
                 Resumos Clínicos
               </span>
-              <div className="text-2xl font-black font-mono text-slate-900 dark:text-zinc-100 mt-0.5">
+              <div className="text-2xl font-black font-mono text-zinc-900 dark:text-zinc-100 mt-0.5">
                 {totalFocosCount}
               </div>
-              <span className="text-[10px] text-slate-400 dark:text-zinc-500">
+              <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
                 focos mapeados
               </span>
             </div>
 
-            <div className="bg-slate-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-slate-200/70 dark:border-zinc-800/60">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+            <div className="bg-zinc-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/60">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary-color)] block flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary-color)] animate-pulse" />
                 Temas Oficiais
               </span>
-              <div className="text-2xl font-black font-mono text-blue-600 dark:text-blue-400 mt-0.5">
+              <div className="text-2xl font-black font-mono text-[var(--primary-color)] mt-0.5">
                 {totalTemasCount}
               </div>
-              <span className="text-[10px] text-slate-400 dark:text-zinc-500">
+              <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
                 em 6 especialidades
               </span>
             </div>
 
-            <div className="bg-slate-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-slate-200/70 dark:border-zinc-800/60">
+            <div className="bg-zinc-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/60">
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block flex items-center gap-1">
                 <CheckCircle2 className="w-3 h-3 text-emerald-500" />
                 Evidências Oficiais
@@ -1518,13 +1518,13 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
               <div className="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">
                 100%
               </div>
-              <span className="text-[10px] text-slate-400 dark:text-zinc-500">
+              <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
                 diretrizes atualizadas
               </span>
             </div>
 
-            <div className="bg-slate-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-slate-200/70 dark:border-zinc-800/60">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block">
+            <div className="bg-zinc-50 dark:bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/60">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">
                 Tempo Médio
               </span>
               <div
@@ -1533,7 +1533,7 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
               >
                 5 min
               </div>
-              <span className="text-[10px] text-slate-400 dark:text-zinc-500">
+              <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
                 síntese de alto rendimento
               </span>
             </div>
@@ -1544,7 +1544,7 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
       {/* 2. BARRA DE BUSCA E FILTRO DE ESSENCIAIS LOGO ACIMA DAS ESPECIALIDADES */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 dark:text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-zinc-400 dark:text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
@@ -1554,18 +1554,18 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
                 ? 'Buscar flashcards por foco clínico, tema ou pergunta...'
                 : 'Buscar resumos clínicos por tema, diretriz ou foco...'
             }
-            className="w-full pl-10 pr-24 py-3 rounded-2xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-slate-300 dark:focus:ring-zinc-700 shadow-xs transition-all"
+            className="w-full pl-10 pr-24 py-3 rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-300 dark:focus:ring-zinc-700 shadow-xs transition-all"
           />
           <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
             {searchQuery && (
               <>
-                <span className="text-[11px] font-bold text-slate-500 dark:text-zinc-400 hidden sm:inline">
+                <span className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 hidden sm:inline">
                   {totalMatchingFocosCount ?? 0} {totalMatchingFocosCount === 1 ? 'resultado' : 'resultados'}
                 </span>
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 transition-colors cursor-pointer"
+                  className="p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 transition-colors cursor-pointer"
                   title="Limpar busca"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -1581,7 +1581,7 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
             onClick={() => setFilterEssentialOnly((prev) => !prev)}
             className={`px-4 py-3 rounded-2xl text-xs font-bold transition-all border flex items-center justify-center gap-2 cursor-pointer shadow-xs whitespace-nowrap shrink-0 active:scale-98 ${filterEssentialOnly
               ? 'bg-amber-500/15 border-amber-500/40 text-amber-700 dark:text-amber-300 ring-2 ring-amber-500/20'
-              : 'bg-white dark:bg-[#121215] border-slate-200 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:border-slate-300 dark:hover:border-zinc-700'
+              : 'bg-white dark:bg-[#121215] border-zinc-200 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-zinc-700'
               }`}
             title="Alternar entre ver todos os flashcards ou apenas os essenciais de alta incidência"
           >
@@ -1596,7 +1596,7 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
 
       {/* 3. ESPECIALIDADES MÉDICAS EM CARDS (UM EMBAIXO DO OUTRO) */}
       {normalizedQuery && totalMatchingFocosCount === 0 ? (
-        <div className="p-8 text-center rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 space-y-3">
+        <div className="p-8 text-center rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 space-y-3">
           <Search className="w-8 h-8 text-zinc-400 mx-auto" />
           <p className="text-sm font-bold text-zinc-800 dark:text-zinc-200">
             Nenhum {mode === 'flashcards' ? 'flashcard' : 'resumo'} encontrado para &ldquo;{searchQuery}&rdquo;
@@ -1846,7 +1846,7 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
                                             </span>
                                           </div>
 
-                                          <h4 className="text-sm sm:text-base font-heading font-black text-zinc-900 dark:text-zinc-100 leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                          <h4 className="text-sm sm:text-base font-heading font-black text-zinc-900 dark:text-zinc-100 leading-snug group-hover:text-[var(--primary-color)] transition-colors">
                                             {foc.foco}
                                           </h4>
 
@@ -1887,7 +1887,7 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
                                               }
                                               className="px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
                                             >
-                                              <BookOpen className="w-3.5 h-3.5 text-blue-500" />
+                                              <BookOpen className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                                               <span>Ler Resumo</span>
                                             </button>
 

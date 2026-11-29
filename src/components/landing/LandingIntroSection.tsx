@@ -9,7 +9,6 @@ import {
   TrendingUp,
   CheckCircle2,
   Brain,
-  Sparkles,
   Activity,
   LucideIcon
 } from 'lucide-react';
@@ -500,7 +499,7 @@ export const LandingIntroSection: React.FC<LandingIntroSectionProps> = React.mem
               />
               <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800/80">
                 <div className="flex items-center gap-1 text-xs font-black text-amber-600 dark:text-amber-300">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 shrink-0" />
+                  <Layers className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 shrink-0" />
                   <span>Pérola de Prova</span>
                 </div>
                 <span className="text-[10px] text-amber-600 dark:text-amber-400/90 font-mono font-bold">94% Recorrência</span>

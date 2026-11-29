@@ -10,7 +10,7 @@ import {
   Brain,
   RotateCcw,
   Trophy,
-  Sparkles,
+  Layers,
   FileText
 } from 'lucide-react';
 import { StudySession, StudyType } from '@/types/studyTimer';
@@ -37,7 +37,7 @@ const TYPE_ICONS: Record<StudyType, React.ReactNode> = {
   flashcards: <Brain className="w-3.5 h-3.5" />,
   revisao: <RotateCcw className="w-3.5 h-3.5" />,
   simulado: <Trophy className="w-3.5 h-3.5" />,
-  outro: <Sparkles className="w-3.5 h-3.5" />
+  outro: <Layers className="w-3.5 h-3.5" />
 };
 
 const TYPE_LABELS: Record<StudyType, string> = {
@@ -86,14 +86,14 @@ export const DayStudyDetailsModal: React.FC<DayStudyDetailsModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-150 max-h-[90vh] flex flex-col"
+        className="w-full max-w-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-150 max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabeçalho do Modal */}
         <div className="flex items-start justify-between border-b border-zinc-100 dark:border-zinc-800/80 pb-4 shrink-0">
           <div>
             <div className="flex items-center gap-2">
-              <span className="p-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
+              <span className="p-2 rounded-xl bg-[var(--accent-subtle)] text-[var(--primary-color)]">
                 <CalendarDays className="w-5 h-5" />
               </span>
               <div>
@@ -125,11 +125,11 @@ export const DayStudyDetailsModal: React.FC<DayStudyDetailsModalProps> = ({
             </div>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-blue-500/10 border border-blue-500/20">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block mb-0.5">
+          <div className="p-3.5 rounded-2xl bg-[var(--accent-subtle)] border border-[var(--accent-border)]">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary-color)] block mb-0.5">
               Sessões Realizadas
             </span>
-            <div className="text-xl font-black font-[var(--font-inter)] tabular-nums tracking-tight text-blue-700 dark:text-blue-300">
+            <div className="text-xl font-black font-[var(--font-inter)] tabular-nums tracking-tight text-[var(--primary-color)]">
               {sessions.length} {sessions.length === 1 ? 'sessão' : 'sessões'}
             </div>
           </div>
@@ -200,7 +200,7 @@ export const DayStudyDetailsModal: React.FC<DayStudyDetailsModalProps> = ({
                             <span className="text-sm font-black text-zinc-900 dark:text-zinc-100">
                               {topicTitle}
                             </span>
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 inline-flex items-center gap-1">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)] inline-flex items-center gap-1">
                               {TYPE_ICONS[sess.studyType]}
                               <span>{TYPE_LABELS[sess.studyType]}</span>
                             </span>
@@ -242,7 +242,7 @@ export const DayStudyDetailsModal: React.FC<DayStudyDetailsModalProps> = ({
                         <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400 pl-1 gap-2 flex-wrap">
                           {sess.questionsCount && sess.questionsCount > 0 ? (
                             <div className="flex items-center gap-2 font-mono text-[11px] font-semibold flex-wrap">
-                              <span className="text-blue-600 dark:text-blue-400">
+                              <span className="text-[var(--primary-color)]">
                                 {sess.questionsCount} questões resolvidas
                               </span>
                               <span className="text-zinc-300 dark:text-zinc-700">•</span>
@@ -281,7 +281,7 @@ export const DayStudyDetailsModal: React.FC<DayStudyDetailsModalProps> = ({
             <div className="space-y-3 pt-2 border-t border-zinc-100 dark:border-zinc-800/80">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
-                  <CalendarDays className="w-3.5 h-3.5 text-blue-500" />
+                  <CalendarDays className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                   <span>Google Agenda & Plantões Sincronizados ({googleEvents.length})</span>
                 </span>
                 <span className="text-[10px] text-zinc-400 font-medium">Preservados sem conflito</span>
@@ -291,7 +291,7 @@ export const DayStudyDetailsModal: React.FC<DayStudyDetailsModalProps> = ({
                 {googleEvents.map((evt) => (
                   <div
                     key={evt.id}
-                    className="p-3 rounded-xl border border-blue-500/20 bg-blue-500/5 dark:bg-blue-950/20 flex items-center justify-between gap-3 text-xs"
+                    className="p-3 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-subtle)] flex items-center justify-between gap-3 text-xs"
                   >
                     <div className="min-w-0">
                       <span className="font-bold text-zinc-900 dark:text-zinc-100 truncate block">
@@ -303,7 +303,7 @@ export const DayStudyDetailsModal: React.FC<DayStudyDetailsModalProps> = ({
                         </span>
                       )}
                     </div>
-                    <span className="font-mono text-[11px] font-bold text-blue-600 dark:text-blue-400 shrink-0">
+                    <span className="font-mono text-[11px] font-bold text-[var(--primary-color)] shrink-0">
                       {evt.startTime} – {evt.endTime}
                     </span>
                   </div>
@@ -322,7 +322,7 @@ export const DayStudyDetailsModal: React.FC<DayStudyDetailsModalProps> = ({
                 onClose();
                 onNavigateToDayView(dateStr);
               }}
-              className="px-4 py-2 rounded-xl border border-blue-500/30 bg-blue-50/50 dark:bg-blue-950/30 hover:bg-blue-100 dark:hover:bg-blue-900/40 text-blue-600 dark:text-blue-400 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-subtle)] hover:bg-[var(--accent-subtle)] text-[var(--primary-color)] text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
             >
               <CalendarDays className="w-3.5 h-3.5" />
               <span>Ver no Cronograma Diário</span>

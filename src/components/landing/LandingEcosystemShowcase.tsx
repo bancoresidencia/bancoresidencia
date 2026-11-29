@@ -269,7 +269,7 @@ export const LandingEcosystemShowcase: React.FC<LandingEcosystemShowcaseProps> =
 
           {/* Coluna Direita: O Palco Interativo da Imagem 2 */}
           <div className="lg:col-span-7 flex flex-col">
-            <div className="relative overflow-hidden flex-1 rounded-3xl bg-white/94 dark:bg-zinc-950/94 backdrop-blur-md border border-zinc-200/90 dark:border-zinc-800/90 p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-[0_20px_50px_rgba(15,23,42,0.12)] dark:shadow-[0_24px_55px_rgba(0,0,0,0.75)]">
+            <div className="relative overflow-hidden flex-1 rounded-2xl bg-white/94 dark:bg-zinc-950/94 backdrop-blur-md border border-zinc-200/90 dark:border-zinc-800/90 p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-[0_20px_50px_rgba(15,23,42,0.12)] dark:shadow-[0_24px_55px_rgba(0,0,0,0.75)]">
               {/* Friso luminoso sutil no topo (Laser Rim) */}
               <div
                 aria-hidden="true"

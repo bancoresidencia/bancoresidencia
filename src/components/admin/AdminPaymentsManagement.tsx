@@ -195,14 +195,14 @@ export const AdminPaymentsManagement: React.FC = () => {
           <p className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Aprovados</p>
           <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 mt-1">{metrics.approvedOrders}</p>
         </div>
-        <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-blue-500/20 bg-blue-500/5 shadow-xs">
-          <p className="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider">Ticket Médio</p>
-          <p className="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-1">{formatCurrency(metrics.ticketMedio)}</p>
+        <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-[var(--accent-border)] bg-[var(--accent-subtle)] shadow-xs">
+          <p className="text-xs font-semibold text-[var(--primary-color)] uppercase tracking-wider">Ticket Médio</p>
+          <p className="text-2xl font-bold text-[var(--primary-color)] mt-1">{formatCurrency(metrics.ticketMedio)}</p>
         </div>
         <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
           <p className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">PIX vs Cartão</p>
           <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mt-2">
-            <span className="text-emerald-500 font-bold">{metrics.pixCount}</span> PIX • <span className="text-blue-500 font-bold">{metrics.cardCount}</span> Card
+            <span className="text-emerald-500 font-bold">{metrics.pixCount}</span> PIX • <span className="text-[var(--primary-color)] font-bold">{metrics.cardCount}</span> Card
           </p>
         </div>
         <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
@@ -309,7 +309,7 @@ export const AdminPaymentsManagement: React.FC = () => {
                       <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${
                         isPix
                           ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
-                          : 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
+                          : 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]'
                       }`}>
                         {isPix ? <Zap className="w-3 h-3" /> : <CreditCard className="w-3 h-3" />}
                         {isPix ? 'PIX' : 'Cartão'}

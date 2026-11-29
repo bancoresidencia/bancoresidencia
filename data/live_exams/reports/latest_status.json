@@ -1,0 +1,657 @@
+{
+  "generated_at": "2026-11-29T02:55:00+00:00",
+  "institutions": {
+    "ativa": 251,
+    "inativa": 704,
+    "nova_descoberta": 227
+  },
+  "radar_notices_by_portal": {
+    "estrategia": 384,
+    "medevo": 208,
+    "medway": 117
+  },
+  "targets_by_status": {
+    "due_definitivo": 3,
+    "due_preliminar": 577,
+    "scheduled": 297
+  },
+  "targets_by_gap": {
+    "incomplete": 369,
+    "missing": 508
+  },
+  "staged_questions_by_status": {},
+  "ready_to_upload": {
+    "total_batches": 0,
+    "total_questions": 0,
+    "batches": []
+  },
+  "commentary_readiness_alert": {
+    "total_ready_for_commentary": 0,
+    "model": "gemini-4-hydrogen (thinkingLevel: MEDIUM)",
+    "exams": [],
+    "manual_command": "python -m live_exams produce-commentaries --confirm"
+  },
+  "schedule_30d": {
+    "installed": true,
+    "task_name": "BancoResidencia_LiveExams_30d"
+  },
+  "due_or_manual_top30": [
+    {
+      "target_key": "hps|2027|acesso-direto",
+      "institution_canonical": "HPS",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2027-01-22",
+      "data_gabarito_preliminar": "2026-11-23",
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://prefeitura.poa.br/sites/default/files/usu_doc/sites/sms/Edital_Residencia_MFC_2026__1_.docx.pdf"
+    },
+    {
+      "target_key": "fame|2027|acesso-direto",
+      "institution_canonical": "FAME",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-12-08",
+      "data_gabarito_preliminar": "2026-11-24",
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.famerp.br/index.php/diretoria-de-pos-graduacao/coreme/processo-seletivo-coreme-2027-acesso-direto-e-especialidades/"
+    },
+    {
+      "target_key": "fame|2027|r",
+      "institution_canonical": "FAME",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-12-08",
+      "data_gabarito_preliminar": "2026-11-24",
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.famerp.br/index.php/diretoria-de-pos-graduacao/coreme/processo-seletivo-coreme-2027-acesso-direto-e-especialidades/"
+    },
+    {
+      "target_key": "unicesumar|2027|acesso-direto",
+      "institution_canonical": "UniCesumar",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-28",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.unicesumar.edu.br/presencial/residenciamedica/"
+    },
+    {
+      "target_key": "unicesumar|2027|r",
+      "institution_canonical": "UniCesumar",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-28",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.unicesumar.edu.br/presencial/residenciamedica/"
+    },
+    {
+      "target_key": "hevv|2027|r",
+      "institution_canonical": "HEVV",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-28",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://novo.ibgpconcursos.com.br/concurso.jsp?cod=789"
+    },
+    {
+      "target_key": "hospital-evangelico-de-vila-velha|2027|acesso-direto",
+      "institution_canonical": "Hospital Evangélico de Vila Velha",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-28",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://novo.ibgpconcursos.com.br/rest/concurso/download/edital/24345/?file=site%2Fanexos%2F789%2FEdital%20Resid%C3%AAncia%20M%C3%A9dica%20HEVV%2001-2026_final_.pdf"
+    },
+    {
+      "target_key": "hospital-evangelico-de-vila-velha|2027|r",
+      "institution_canonical": "Hospital Evangélico de Vila Velha",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-28",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://novo.ibgpconcursos.com.br/rest/concurso/download/edital/24345/?file=site%2Fanexos%2F789%2FEdital%20Resid%C3%AAncia%20M%C3%A9dica%20HEVV%2001-2026_final_.pdf"
+    },
+    {
+      "target_key": "iams|2027|acesso-direto",
+      "institution_canonical": "IAMS",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-28",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://anexos-r2.selecao.net.br/uploads/301/concursos/283/anexos/3c4a1c9b-cdc7-41e1-bc9d-8beb8599d121.pdf"
+    },
+    {
+      "target_key": "iams|2027|r",
+      "institution_canonical": "IAMS",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-28",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://anexos-r2.selecao.net.br/uploads/301/concursos/283/anexos/3c4a1c9b-cdc7-41e1-bc9d-8beb8599d121.pdf"
+    },
+    {
+      "target_key": "santa-casa-de-campo-mourao|2027|acesso-direto",
+      "institution_canonical": "Santa Casa de Campo Mourão",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-28",
+      "data_gabarito_preliminar": "2026-11-28",
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://santacasacm.com.br/residenciamedica/"
+    },
+    {
+      "target_key": "hsja|2027|acesso-direto",
+      "institution_canonical": "HSJA",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-27",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.hsja.com.br/residencia/views/"
+    },
+    {
+      "target_key": "hospital-vera-cruz|2027|acesso-direto",
+      "institution_canonical": "Hospital Vera Cruz",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-27",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.tekyou.com.br/hvc/selecao2027/residencia_medica/"
+    },
+    {
+      "target_key": "hospital-sao-jose-do-avai|2027|acesso-direto",
+      "institution_canonical": "Hospital São José do Avaí",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-27",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.hsja.com.br/residencia/views/upload/6aba624159463.pdf"
+    },
+    {
+      "target_key": "hospital-sao-jose-do-avai|2027|r",
+      "institution_canonical": "Hospital São José do Avaí",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-27",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.hsja.com.br/residencia/views/upload/6aba624159463.pdf"
+    },
+    {
+      "target_key": "hvc|2027|acesso-direto",
+      "institution_canonical": "HVC",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-27",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.tekyou.com.br/hvc/selecao2027/residencia_medica/"
+    },
+    {
+      "target_key": "hospital-bezerra-de-menezes|2027|acesso-direto",
+      "institution_canonical": "Hospital Bezerra de Menezes",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-26",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.bezerra.org.br/COREME/processos-seletivos.html"
+    },
+    {
+      "target_key": "habm|2027|acesso-direto",
+      "institution_canonical": "HABM",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-26",
+      "data_gabarito_preliminar": "2026-11-27",
+      "data_gabarito_definitivo": "2027-01-08",
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://bezerra.org.br/COREME/Documentos/2027/EDITAL%202027.pdf"
+    },
+    {
+      "target_key": "sms-sjrp|2027|acesso-direto",
+      "institution_canonical": "SMS SJRP",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-25",
+      "data_gabarito_preliminar": "2026-11-25",
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://saude.riopreto.sp.gov.br/portal/?page_id=7111"
+    },
+    {
+      "target_key": "sao-jose-do-rio-preto|2027|acesso-direto",
+      "institution_canonical": "São José do Rio Preto",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-25",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://saude.riopreto.sp.gov.br/portal/?page_id=7111"
+    },
+    {
+      "target_key": "famerp|2027|acesso-direto",
+      "institution_canonical": "FAMERP",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-24",
+      "data_gabarito_preliminar": "2026-11-24",
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.famerp.br/index.php/diretoria-de-pos-graduacao/coreme/processo-seletivo-coreme-2027-acesso-direto-e-especialidades/"
+    },
+    {
+      "target_key": "famerp|2027|r",
+      "institution_canonical": "FAMERP",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-24",
+      "data_gabarito_preliminar": "2026-11-24",
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.famerp.br/index.php/diretoria-de-pos-graduacao/coreme/processo-seletivo-coreme-2027-acesso-direto-e-especialidades/"
+    },
+    {
+      "target_key": "hospital-dos-plantadores-de-cana|2027|acesso-direto",
+      "institution_canonical": "Hospital dos Plantadores de Cana",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-24",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.hpccampos.com.br/centrodeestudos"
+    },
+    {
+      "target_key": "hospital-plantadores-de-cana|2027|acesso-direto",
+      "institution_canonical": "Hospital Plantadores de Cana",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-24",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.hpccampos.com.br/_files/ugd/dcf718_9f68b29e16c84adaa70f64a4707dfa70.pdf"
+    },
+    {
+      "target_key": "hospital-plantadores-de-cana|2027|r",
+      "institution_canonical": "Hospital Plantadores de Cana",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-24",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.hpccampos.com.br/_files/ugd/dcf718_9f68b29e16c84adaa70f64a4707dfa70.pdf"
+    },
+    {
+      "target_key": "vitoria-apart-define-selecao-em-duas-etapas-para|2027|acesso-direto",
+      "institution_canonical": "Vitória Apart define seleção em duas etapas para",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-23",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.hospitalvitoriaapart.com.br/fique-por-dentro/noticias/residencia-medica-2027.htm"
+    },
+    {
+      "target_key": "sms-vitoria|2027|acesso-direto",
+      "institution_canonical": "SMS Vitória",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-23",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://vitoria.es.gov.br/prefeitura/concurso-publico"
+    },
+    {
+      "target_key": "vitoria-apart-hospital|2027|acesso-direto",
+      "institution_canonical": "Vitória Apart Hospital",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-23",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.hospitalvitoriaapart.com.br/data/files/9C/57/D7/3E/9AEC0A106E481B0AB728F9C2/Copia%20de%20edital_residencia_medica_2027%20FINALIZADO.pdf"
+    },
+    {
+      "target_key": "psu-mg|2027|r",
+      "institution_canonical": "PSU-MG",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-22",
+      "data_gabarito_preliminar": "2026-11-22",
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.aremg.org.br/detalhes-do-processo/gabarito-preliminar-de-prova--psu-mg-2027/2415"
+    },
+    {
+      "target_key": "psu-mg|2027|acesso-direto",
+      "institution_canonical": "PSU-MG",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "gap_type": "missing",
+      "existing_count": 0,
+      "data_aplicacao_prova": "2026-11-22",
+      "data_gabarito_preliminar": "2026-11-22",
+      "data_gabarito_definitivo": null,
+      "collection_status": "due_preliminar",
+      "official_exam_url": "https://www.aremg.org.br/detalhes-do-processo/gabarito-preliminar-de-prova--psu-mg-2027/2415"
+    }
+  ],
+  "upcoming_scheduled_top25": [
+    {
+      "institution_canonical": "Hospital Asmigo",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "data_aplicacao_prova": "2026-11-27",
+      "data_gabarito_preliminar": "2026-11-30",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://www.ceremgoias.org.br/processo-seletivo"
+    },
+    {
+      "institution_canonical": "ASMI",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "data_aplicacao_prova": "2026-11-27",
+      "data_gabarito_preliminar": "2026-11-30",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://www.ceremgoias.org.br/dados/editais/edt0000238.pdf"
+    },
+    {
+      "institution_canonical": "ASMI",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "data_aplicacao_prova": "2026-11-27",
+      "data_gabarito_preliminar": "2026-11-30",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://www.ceremgoias.org.br/dados/editais/edt0000238.pdf"
+    },
+    {
+      "institution_canonical": "HEVV",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "data_aplicacao_prova": "2026-11-28",
+      "data_gabarito_preliminar": "2026-11-29",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://www.evangelicovv.com.br/"
+    },
+    {
+      "institution_canonical": "IAMSPE",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "data_aplicacao_prova": "2026-11-28",
+      "data_gabarito_preliminar": "2026-11-30",
+      "data_gabarito_definitivo": "2026-12-15",
+      "official_exam_url": "https://www.avancasp.org.br/informacoes/283/"
+    },
+    {
+      "institution_canonical": "IAMSPE",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "data_aplicacao_prova": "2026-11-28",
+      "data_gabarito_preliminar": "2026-11-30",
+      "data_gabarito_definitivo": "2026-12-15",
+      "official_exam_url": "https://www.avancasp.org.br/informacoes/283/"
+    },
+    {
+      "institution_canonical": "IOG",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "data_aplicacao_prova": "2026-11-28",
+      "data_gabarito_preliminar": "2026-11-30",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://www.iog.net.br/uploads/Edital%20de%20Residencia%20IOG%202027.pdf"
+    },
+    {
+      "institution_canonical": "FMJ",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "data_aplicacao_prova": "2026-11-28",
+      "data_gabarito_preliminar": "2026-12-02",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://fmj.br/wp-content/uploads/2026/08/EdResidMedica_ESPECIALIDADES_2027_Abertura.pdf"
+    },
+    {
+      "institution_canonical": "FMJ",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "data_aplicacao_prova": "2026-11-28",
+      "data_gabarito_preliminar": "2026-12-02",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://fmj.br/wp-content/uploads/2026/08/EdResidMedica_ESPECIALIDADES_2027_Abertura.pdf"
+    },
+    {
+      "institution_canonical": "UNIFESP",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "data_aplicacao_prova": "2026-11-29",
+      "data_gabarito_preliminar": "2026-11-29",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://coreme.unifesp.br/"
+    },
+    {
+      "institution_canonical": "UNIFESP",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "data_aplicacao_prova": "2026-11-29",
+      "data_gabarito_preliminar": "2026-11-29",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://coreme.unifesp.br/"
+    },
+    {
+      "institution_canonical": "PSU-GO",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "data_aplicacao_prova": "2026-11-29",
+      "data_gabarito_preliminar": "2026-11-29",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://www.aremg.org.br/detalhes-do-processo/comunicado--locais-de-prova--psu-go-2027/2418"
+    },
+    {
+      "institution_canonical": "PSU-GO",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "data_aplicacao_prova": "2026-11-29",
+      "data_gabarito_preliminar": "2026-11-29",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://www.aremg.org.br/detalhes-do-processo/comunicado--locais-de-prova--psu-go-2027/2418"
+    },
+    {
+      "institution_canonical": "IDPC",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "data_aplicacao_prova": "2026-11-29",
+      "data_gabarito_preliminar": "2026-11-29",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "http://www.idpc.org.br/"
+    },
+    {
+      "institution_canonical": "IDPC",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "data_aplicacao_prova": "2026-11-29",
+      "data_gabarito_preliminar": "2026-11-29",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "http://www.idpc.org.br/"
+    },
+    {
+      "institution_canonical": "Hospital Pequeno Príncipe",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "data_aplicacao_prova": "2026-11-29",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://cdn.medblog.estrategiaeducacional.com.br/wp-content/uploads/2026/09/EDITAL-30-_2027-AREAS-DE-ATUACAO_RM-ONCO_CP_ANES_PSIQUI.pdf"
+    },
+    {
+      "institution_canonical": "Hospital Pequeno Príncipe",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "data_aplicacao_prova": "2026-11-29",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://cdn.medblog.estrategiaeducacional.com.br/wp-content/uploads/2026/09/EDITAL-30-_2027-AREAS-DE-ATUACAO_RM-ONCO_CP_ANES_PSIQUI.pdf"
+    },
+    {
+      "institution_canonical": "PSU",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "data_aplicacao_prova": "2026-11-29",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://www.aremg.org.br/detalhes-do-processo/editais-divulgados-psu-mg-2027/2378"
+    },
+    {
+      "institution_canonical": "HPP",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "data_aplicacao_prova": "2026-11-29",
+      "data_gabarito_preliminar": "2026-11-30",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://pequenoprincipe.org.br/"
+    },
+    {
+      "institution_canonical": "UNIMED-JP",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "data_aplicacao_prova": "2026-11-29",
+      "data_gabarito_preliminar": "2026-12-01",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://www.unimedjp.com.br/residenciamedica/"
+    },
+    {
+      "institution_canonical": "SUS-BA",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "data_aplicacao_prova": "2026-11-29",
+      "data_gabarito_preliminar": "2026-12-02",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://strixeducacao.com.br/evento/abaem-processo-seletivo-unificado-de-residencia-medica-bahia-2027-1/"
+    },
+    {
+      "institution_canonical": "SUS-BA",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "data_aplicacao_prova": "2026-11-29",
+      "data_gabarito_preliminar": "2026-12-02",
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://strixeducacao.com.br/evento/abaem-processo-seletivo-unificado-de-residencia-medica-bahia-2027-1/"
+    },
+    {
+      "institution_canonical": "Santa Casa de Araçatuba",
+      "exam_year": 2027,
+      "modalidade": "Acesso Direto",
+      "data_aplicacao_prova": "2026-12-02",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://sis.consesp.com.br/site/index.php?pg=concursos/info&codigo=4964"
+    },
+    {
+      "institution_canonical": "Santa Casa de Araçatuba",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "data_aplicacao_prova": "2026-12-02",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "official_exam_url": "https://sis.consesp.com.br/site/index.php?pg=concursos/info&codigo=4964"
+    },
+    {
+      "institution_canonical": "UNES",
+      "exam_year": 2027,
+      "modalidade": "R+",
+      "data_aplicacao_prova": "2026-12-03",
+      "data_gabarito_preliminar": null,
+      "data_gabarito_definitivo": null,
+      "official_exam_url": null
+    }
+  ]
+}

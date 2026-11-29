@@ -147,7 +147,7 @@ export const ScheduleAnalyticsHeader: React.FC<ScheduleAnalyticsHeaderProps> = (
           <div className="p-3.5 sm:p-4 rounded-xl border border-zinc-200/70 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-800/30 flex flex-col justify-between space-y-3">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-950/80 dark:text-blue-400">
+                <div className="p-1.5 rounded-lg bg-[var(--accent-subtle)] text-[var(--primary-color)]">
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
                 <div>
@@ -159,7 +159,7 @@ export const ScheduleAnalyticsHeader: React.FC<ScheduleAnalyticsHeaderProps> = (
                   </p>
                 </div>
               </div>
-              <span className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100">
+              <span className="text-base sm:text-lg font-black tabular-nums text-zinc-900 dark:text-zinc-100">
                 {studiedPercentage}%
               </span>
             </div>
@@ -168,7 +168,7 @@ export const ScheduleAnalyticsHeader: React.FC<ScheduleAnalyticsHeaderProps> = (
             <div className="space-y-1">
               <div className="w-full bg-zinc-200 dark:bg-zinc-700 h-2 rounded-full overflow-hidden">
                 <div
-                  className="bg-blue-600 dark:bg-blue-500 h-full rounded-full transition-all duration-500"
+                  className="bg-[var(--primary-color)] h-full rounded-full transition-all duration-500"
                   style={{ width: `${studiedPercentage}%` }}
                 />
               </div>

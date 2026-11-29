@@ -4,7 +4,7 @@ import { DashboardSkeleton } from '@/components/dashboard/DashboardSkeleton';
 
 export default function DashboardLoading() {
   return (
-    <div data-hippo-startup-pending className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto min-w-0 overflow-x-clip">
+    <div data-hippo-startup-pending className="px-4 sm:px-6 py-4 sm:py-6 max-w-7xl mx-auto min-w-0 overflow-x-clip">
       <DeferredSkeleton delayMs={150}>
         <DashboardSkeleton />
       </DeferredSkeleton>

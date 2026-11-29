@@ -163,7 +163,7 @@ export const OriginalCardsBrowser: React.FC<OriginalCardsBrowserProps> = ({
   return (
     <div className="space-y-4">
       {/* Barra Superior do Navegador de Cartões */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 p-3 sm:p-4 rounded-2xl shadow-xs">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-3 sm:p-4 rounded-2xl shadow-xs">
         <div className="flex items-center gap-3">
           <BackArrowButton
             onClick={onBackToDecks}
@@ -252,7 +252,7 @@ export const OriginalCardsBrowser: React.FC<OriginalCardsBrowserProps> = ({
       </div>
 
       {/* Tabela dos Cartões Criados ou Edições Pessoais em Cartões Oficiais BR */}
-      <div className="bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 rounded-2xl shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl shadow-xs overflow-hidden">
         {browserTab === 'official_edits' ? (
           filteredEditedOfficialEntries.length === 0 ? (
             <div className="p-8 text-center text-zinc-500 text-xs space-y-2">
@@ -273,7 +273,7 @@ export const OriginalCardsBrowser: React.FC<OriginalCardsBrowserProps> = ({
                 >
                   <div className="space-y-1.5 min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[var(--accent-subtle)] text-[var(--primary-color)]">
                         {editedCard.specialty}
                       </span>
                       <span className="text-[11px] text-zinc-500 truncate">
@@ -431,7 +431,7 @@ export const OriginalCardsBrowser: React.FC<OriginalCardsBrowserProps> = ({
           onClick={() => setEditingCard(null)}
         >
           <div 
-            className="w-full max-w-lg rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 p-6 shadow-2xl space-y-4 animate-in fade-in-50 zoom-in-95 duration-200"
+            className="w-full max-w-lg rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 p-6 shadow-2xl space-y-4 animate-in fade-in-50 zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-zinc-800">

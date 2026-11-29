@@ -168,27 +168,27 @@ export const CreateListModal: React.FC<CreateListModalProps> = ({
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-zinc-950/70 backdrop-blur-sm animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-2xl flex flex-col max-h-[90dvh] overflow-hidden"
+        className="w-full max-w-2xl bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl flex flex-col max-h-[90dvh] overflow-hidden"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-list-title"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Topo do Modal */}
-        <div className="flex items-center justify-between p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-between p-5 sm:p-6 border-b border-zinc-100 dark:border-zinc-800">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
+            <div className="w-10 h-10 rounded-2xl bg-[var(--accent-subtle)] flex items-center justify-center text-[var(--primary-color)] border border-[var(--accent-border)]">
               <ListPlus className="w-5 h-5" />
             </div>
             <div>
-              <h3 id="modal-list-title" className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-heading">
+              <h3 id="modal-list-title" className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white font-heading">
                 Criar Lista de Questões Personalizada
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 Selecione as cotas por área/filtro e organize em suas pastas (máximo 200 questões)
               </p>
             </div>
@@ -205,7 +205,7 @@ export const CreateListModal: React.FC<CreateListModalProps> = ({
         <div className="p-5 sm:p-6 space-y-5 overflow-y-auto flex-1">
           {/* 1. Nome da Lista */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+            <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
               Nome da Lista *
             </label>
             <input
@@ -220,13 +220,13 @@ export const CreateListModal: React.FC<CreateListModalProps> = ({
           {/* 2. Seleção de Pasta de Estudos */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+              <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
                 Salvar na Pasta (Hierarquia de até 3 Níveis)
               </label>
               <button
                 type="button"
                 onClick={() => setIsCreatingNewFolder(!isCreatingNewFolder)}
-                className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-[var(--primary-color)] hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <FolderPlus className="w-3.5 h-3.5" />
                 <span>Nova Pasta</span>
@@ -235,7 +235,7 @@ export const CreateListModal: React.FC<CreateListModalProps> = ({
 
             {/* Formulário Rápido de Criação de Pasta */}
             {isCreatingNewFolder && (
-              <form onSubmit={handleQuickCreateFolder} className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-3 animate-in fade-in">
+              <form onSubmit={handleQuickCreateFolder} className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 space-y-3 animate-in fade-in">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <input
                     type="text"
@@ -270,14 +270,14 @@ export const CreateListModal: React.FC<CreateListModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsCreatingNewFolder(false)}
-                    className="px-3 py-1.5 rounded-lg text-xs text-slate-500 hover:text-slate-800 dark:hover:text-white"
+                    className="px-3 py-1.5 rounded-lg text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-white"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
                     disabled={!newFolderName.trim()}
-                    className="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 disabled:opacity-40 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-lg bg-[var(--primary-color)] text-white text-xs font-bold hover:bg-[var(--primary-hover)] disabled:opacity-40 cursor-pointer"
                   >
                     Criar Pasta
                   </button>
@@ -320,42 +320,42 @@ export const CreateListModal: React.FC<CreateListModalProps> = ({
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
                   Quantidade de Questões por Item Selecionado
                 </label>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
                   Defina a cota para cada critério (Máximo de 200 no total)
                 </span>
               </div>
 
               {/* Botões de Presets */}
               <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <span className="text-slate-400">Atalhos:</span>
+                <span className="text-zinc-400">Atalhos:</span>
                 <button
                   type="button"
                   onClick={() => applyPresetToAll(5)}
-                  className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-slate-600 dark:text-slate-300 cursor-pointer"
+                  className="px-2 py-1 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-bold text-zinc-600 dark:text-zinc-300 cursor-pointer"
                 >
                   5 cada
                 </button>
                 <button
                   type="button"
                   onClick={() => applyPresetToAll(10)}
-                  className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-slate-600 dark:text-slate-300 cursor-pointer"
+                  className="px-2 py-1 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-bold text-zinc-600 dark:text-zinc-300 cursor-pointer"
                 >
                   10 cada
                 </button>
                 <button
                   type="button"
                   onClick={() => applyPresetToAll(20)}
-                  className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-slate-600 dark:text-slate-300 cursor-pointer"
+                  className="px-2 py-1 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-bold text-zinc-600 dark:text-zinc-300 cursor-pointer"
                 >
                   20 cada
                 </button>
                 <button
                   type="button"
                   onClick={distributeEqually}
-                  className="px-2 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 font-bold text-blue-700 dark:text-blue-300 cursor-pointer"
+                  className="px-2 py-1 rounded-lg bg-[var(--accent-subtle)] border border-[var(--accent-border)] font-bold text-[var(--primary-color)] cursor-pointer"
                 >
                   Dividir até 200
                 </button>
@@ -369,14 +369,14 @@ export const CreateListModal: React.FC<CreateListModalProps> = ({
                 return (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40"
+                    className="flex items-center justify-between p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40"
                   >
                     <div className="min-w-0 pr-2">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 uppercase tracking-wider shrink-0">
+                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--accent-subtle)] text-[var(--primary-color)] uppercase tracking-wider shrink-0">
                           {item.category}
                         </span>
-                        <span className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">
+                        <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200 truncate">
                           {item.name}
                         </span>
                       </div>
@@ -386,7 +386,7 @@ export const CreateListModal: React.FC<CreateListModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleSetCount(item.id, count - 5)}
-                        className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer touch-manipulation"
+                        className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-800 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer touch-manipulation"
                         title="Diminuir 5 questões"
                       >
                         <Minus className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
@@ -404,7 +404,7 @@ export const CreateListModal: React.FC<CreateListModalProps> = ({
                         type="button"
                         onClick={() => handleSetCount(item.id, count + 5)}
                         disabled={totalSelectedQuestions >= 200}
-                        className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed touch-manipulation"
+                        className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-800 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed touch-manipulation"
                         title="Adicionar 5 questões"
                       >
                         <Plus className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
@@ -418,9 +418,9 @@ export const CreateListModal: React.FC<CreateListModalProps> = ({
         </div>
 
         {/* Rodapé com Total e Ações (Salvar Lista OU Salvar e Resolver) */}
-        <div className="p-4 sm:p-5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 flex flex-wrap items-center justify-between gap-3">
+        <div className="p-4 sm:p-5 border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-slate-500 dark:text-slate-400">Total da Lista:</span>
+            <span className="text-xs text-zinc-500 dark:text-zinc-400">Total da Lista:</span>
             <span
               className={`font-sans font-black text-sm sm:text-base px-2.5 py-0.5 rounded-lg border ${
                 totalSelectedQuestions > 200
@@ -442,7 +442,7 @@ export const CreateListModal: React.FC<CreateListModalProps> = ({
               type="button"
               onClick={onClose}
               disabled={isGenerating}
-              className="px-3.5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-40"
+              className="px-3.5 py-2.5 rounded-2xl text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer disabled:opacity-40"
             >
               Cancelar
             </button>
@@ -460,7 +460,7 @@ export const CreateListModal: React.FC<CreateListModalProps> = ({
                   startSolvingImmediately: false
                 });
               }}
-              className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-xs"
+              className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-xs"
             >
               <Save className="w-3.5 h-3.5 shrink-0" />
               <span>{isGenerating ? 'Salvando...' : 'Salvar Lista'}</span>

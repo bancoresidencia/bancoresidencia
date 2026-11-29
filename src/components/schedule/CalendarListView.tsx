@@ -57,7 +57,7 @@ export const CalendarListView: React.FC<CalendarListViewProps> = ({
               <button
                 type="button"
                 onClick={() => onQuickAddAtDate(day.dateStr)}
-                className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-xs font-semibold text-[var(--primary-color)] hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" /> Adicionar Foco
               </button>

@@ -117,7 +117,7 @@ function DemoSession({ owner }: { owner: string }) {
           {/* Régua Sequencial Canônica de Questões (Círculos 1 e 2) */}
           <div className="flex items-center justify-between gap-3 px-1">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
                 Questões:
               </span>
               <div className="flex items-center gap-2">
@@ -136,12 +136,12 @@ function DemoSession({ owner }: { owner: string }) {
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
                       className={`relative w-8 h-8 sm:w-9 sm:h-9 rounded-full font-sans font-black text-xs sm:text-sm flex items-center justify-center shrink-0 transition-all cursor-pointer ${isCurrent
-                          ? 'text-white shadow-md ring-2 ring-offset-2 ring-blue-500/40'
+                          ? 'text-white shadow-md ring-2 ring-offset-2 ring-[var(--primary-color)]/30'
                           : isAnsweredInSession
                             ? isCorrectInSession
                               ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-700/60'
                               : 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-300 dark:border-rose-700/60'
-                            : 'text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700'
+                            : 'text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700'
                         }`}
                       style={isCurrent ? { backgroundColor: accentConfig.primaryHex } : undefined}
                       title={`Questão ${idx + 1}${isAnsweredInSession
@@ -158,8 +158,8 @@ function DemoSession({ owner }: { owner: string }) {
               </div>
             </div>
 
-            <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Respondidas: <strong className="text-slate-900 dark:text-white font-bold">{answeredCount}</strong>/{total}
+            <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              Respondidas: <strong className="text-zinc-900 dark:text-white font-bold">{answeredCount}</strong>/{total}
             </div>
           </div>
 
@@ -191,7 +191,7 @@ function DemoSession({ owner }: { owner: string }) {
         </div>
 
         {/* Barra Inferior de Navegação entre as Questões */}
-        <div className="w-full mt-6 pt-4 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 touch-manipulation">
+        <div className="w-full mt-6 pt-4 border-t border-zinc-200 dark:border-white/10 flex items-center justify-between gap-3 touch-manipulation">
           <button
             type="button"
             disabled={currentIndex === 0}
@@ -199,17 +199,17 @@ function DemoSession({ owner }: { owner: string }) {
               setCurrentIndex((prev) => Math.max(0, prev - 1));
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-2xl border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-[0.98] disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer shadow-xs touch-manipulation bg-white dark:bg-slate-900"
+            className="flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-2xl border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:scale-[0.98] disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer shadow-xs touch-manipulation bg-white dark:bg-zinc-900"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Anterior</span>
           </button>
 
-          <div className="text-xs text-slate-500 dark:text-slate-400 font-semibold text-center tabular-nums">
+          <div className="text-xs text-zinc-500 dark:text-zinc-400 font-semibold text-center tabular-nums">
             <span className="hidden xs:inline">Questão </span>
-            <strong className="text-slate-900 dark:text-white font-black text-sm">{currentIndex + 1}</strong>
+            <strong className="text-zinc-900 dark:text-white font-black text-sm">{currentIndex + 1}</strong>
             <span> / </span>
-            <strong className="text-slate-900 dark:text-white font-black text-sm">{total}</strong>
+            <strong className="text-zinc-900 dark:text-white font-black text-sm">{total}</strong>
           </div>
 
           {currentIndex >= total - 1 ? (
@@ -248,7 +248,7 @@ function DemoSession({ owner }: { owner: string }) {
           onClick={() => setIsCompletedModalOpen(false)}
         >
           <div
-            className="bg-white dark:bg-[#111622] rounded-3xl border border-slate-200 dark:border-white/10 max-w-md w-full p-6 sm:p-8 shadow-2xl relative"
+            className="bg-white dark:bg-[#111622] rounded-2xl border border-zinc-200 dark:border-white/10 max-w-md w-full p-6 sm:p-8 shadow-2xl relative"
             onClick={(e) => e.stopPropagation()}
           >
             <BackArrowButton
@@ -265,34 +265,34 @@ function DemoSession({ owner }: { owner: string }) {
               >
                 <Award className="w-8 h-8" />
               </div>
-              <h2 className="text-xl font-black text-slate-900 dark:text-white">
+              <h2 className="text-xl font-black text-zinc-900 dark:text-white">
                 Simulado Concluído!
               </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-400">
+              <p className="text-xs text-zinc-600 dark:text-zinc-400">
                 Você finalizou as 2 questões de alto rendimento sobre Urgências Penianas e Priapismo.
               </p>
 
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 flex items-center justify-around my-4">
+              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-white/10 flex items-center justify-around my-4">
                 <div className="text-center">
-                  <span className="text-[11px] uppercase tracking-wider text-slate-400 font-bold block">
+                  <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-bold block">
                     Acertos
                   </span>
                   <span className="text-2xl font-black text-emerald-500">
                     {correctCount}/{total}
                   </span>
                 </div>
-                <div className="h-8 w-px bg-slate-200 dark:bg-slate-800" />
+                <div className="h-8 w-px bg-zinc-200 dark:bg-zinc-800" />
                 <div className="text-center">
-                  <span className="text-[11px] uppercase tracking-wider text-slate-400 font-bold block">
+                  <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-bold block">
                     Aproveitamento
                   </span>
-                  <span className="text-2xl font-black text-blue-500">
+                  <span className="text-2xl font-black text-[var(--primary-color)]">
                     {Math.round((correctCount / total) * 100)}%
                   </span>
                 </div>
               </div>
 
-              <div className="text-left text-xs text-slate-600 dark:text-slate-400 space-y-1 bg-amber-500/10 dark:bg-amber-500/10 border border-amber-500/20 p-3.5 rounded-xl">
+              <div className="text-left text-xs text-zinc-600 dark:text-zinc-400 space-y-1 bg-amber-500/10 dark:bg-amber-500/10 border border-amber-500/20 p-3.5 rounded-xl">
                 <strong className="text-amber-800 dark:text-amber-400 block font-bold mb-1">
                   💡 Take-Home Message Rápida:
                 </strong>
@@ -304,7 +304,7 @@ function DemoSession({ owner }: { owner: string }) {
                 <button
                   type="button"
                   onClick={handleResetSession}
-                  className="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Refazer</span>

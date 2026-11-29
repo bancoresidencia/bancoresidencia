@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { renderFormattedMedicalText } from '@/utils/textSanitizer'
 import Link from 'next/link'
 import { BackArrowButton } from '@/components/ui/BackArrowButton'
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { fetchQuestionsFromSupabase, type ExtendedFilterState } from '@/services/questionService'
 import { getSupabaseInstitutionName } from '@/utils/institutionResolver'
 import { StudyInkLayer } from './StudyInkLayer'
@@ -104,6 +105,7 @@ export function PracticeExam({
   // Risco de assertivas (eliminador de alternativas da prova)
   const [strikethroughs, setStrikethroughs] = useState<Record<string, Record<string, boolean>>>({})
   const [isStrikethroughActive, setIsStrikethroughActive] = useState<boolean>(false)
+  const [confirmAction, setConfirmAction] = useState<'new_attempt' | 'finalize' | null>(null)
 
   // Salvar preferência de modo de rolamento
   const handleToggleViewMode = useCallback((mode: ViewMode) => {
@@ -438,10 +440,10 @@ export function PracticeExam({
     return (
       <div className="min-h-[50vh] flex flex-col items-center justify-center p-8 space-y-4 max-w-lg mx-auto text-center">
         <AlertTriangle className="w-12 h-12 text-amber-500 animate-bounce" />
-        <h3 className="font-heading font-black text-lg text-slate-900 dark:text-white">
+        <h3 className="font-heading font-black text-lg text-zinc-900 dark:text-white">
           Não foi possível abrir o caderno
         </h3>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">
           {message || 'Não encontramos as questões homologadas deste caderno no banco de dados.'}
         </p>
         <button
@@ -450,7 +452,7 @@ export function PracticeExam({
             setMessage('')
             setRetry((r) => r + 1)
           }}
-          className="px-5 py-2.5 bg-blue-600 text-white rounded-2xl font-bold text-sm hover:bg-blue-700 transition-colors cursor-pointer"
+          className="px-5 py-2.5 bg-[var(--primary-color)] text-white rounded-2xl font-bold text-sm hover:bg-[var(--primary-hover)] transition-colors cursor-pointer"
         >
           Tentar novamente
         </button>
@@ -466,7 +468,7 @@ export function PracticeExam({
       {/* ========================================================================= */}
       {/* 1. HEADER OFICIAL DA PROVA COM IDENTIDADE VISUAL DO BANCO */}
       {/* ========================================================================= */}
-      <header className="bento-card bg-white dark:bg-[var(--bg-card)] border border-slate-200 dark:border-slate-800/80 rounded-3xl p-4 sm:p-5 shadow-xs transition-all">
+      <header className="bento-card bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-4 sm:p-5 shadow-xs transition-all">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           {/* Identificação da Prova */}
           <div className="flex items-start gap-3 min-w-0">
@@ -484,17 +486,17 @@ export function PracticeExam({
                 >
                   {attempt.closed ? 'Revisão Oficial' : 'Modo Prova'}
                 </span>
-                <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                <span className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
                   {institution} {year > 0 ? `• ${year}` : ''}
                 </span>
               </div>
-              <h1 className="font-heading font-black text-lg sm:text-xl text-slate-900 dark:text-white">
+              <h1 className="font-heading font-black text-lg sm:text-xl text-zinc-900 dark:text-white">
                 {attempt.examTitle}
               </h1>
-              <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+              <div className="flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
                 <span>{attempt.questions.length} questões</span>
                 <span>•</span>
-                <span className="font-bold text-slate-700 dark:text-slate-300">
+                <span className="font-bold text-zinc-700 dark:text-zinc-300">
                   {answeredCount} de {attempt.questions.length} respondidas ({Math.round((answeredCount / attempt.questions.length) * 100)}%)
                 </span>
               </div>
@@ -504,15 +506,15 @@ export function PracticeExam({
           {/* Ferramentas e Cronômetro */}
           <div className="flex items-center gap-2.5 flex-wrap justify-between md:justify-end">
             {/* Seletor de Modo de Visualização (Rolamento vs Paginado) */}
-            <div className="flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-2xl border border-slate-200 dark:border-slate-700/60">
+            <div className="flex items-center bg-zinc-100 dark:bg-zinc-800/80 p-1 rounded-2xl border border-zinc-200 dark:border-zinc-700/60">
               <button
                 type="button"
                 onClick={() => handleToggleViewMode('paginated')}
                 title="Modo Questão Individual (Paginado)"
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   viewMode === 'paginated'
-                    ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
@@ -525,8 +527,8 @@ export function PracticeExam({
                 title="Modo Rolamento Contínuo (Scroll da Prova Inteira)"
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   viewMode === 'scroll'
-                    ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
                 <ListOrdered className="w-3.5 h-3.5" />
@@ -535,23 +537,23 @@ export function PracticeExam({
             </div>
 
             {/* Ajuste de Tamanho de Fonte */}
-            <div className="flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-2xl border border-slate-200 dark:border-slate-700/60">
+            <div className="flex items-center bg-zinc-100 dark:bg-zinc-800/80 p-1 rounded-2xl border border-zinc-200 dark:border-zinc-700/60">
               <button
                 type="button"
                 onClick={() => setFontSize((s) => (s === 'lg' ? 'base' : 'sm'))}
                 title="Diminuir texto"
-                className="p-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-lg transition-colors cursor-pointer"
+                className="p-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white rounded-lg transition-colors cursor-pointer"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
-              <span className="text-[11px] font-mono font-bold px-1.5 text-slate-700 dark:text-slate-300">
+              <span className="text-[11px] font-mono font-bold px-1.5 text-zinc-700 dark:text-zinc-300">
                 {fontSize === 'sm' ? 'A-' : fontSize === 'lg' ? 'A+' : 'A'}
               </span>
               <button
                 type="button"
                 onClick={() => setFontSize((s) => (s === 'sm' ? 'base' : 'lg'))}
                 title="Aumentar texto"
-                className="p-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-lg transition-colors cursor-pointer"
+                className="p-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white rounded-lg transition-colors cursor-pointer"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
               </button>
@@ -565,7 +567,7 @@ export function PracticeExam({
               className={`p-2 rounded-2xl border transition-all cursor-pointer ${
                 isStrikethroughActive
                   ? 'bg-amber-100 border-amber-300 text-amber-800 dark:bg-amber-950/60 dark:border-amber-700 dark:text-amber-200'
-                  : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  : 'bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
               <Strikethrough className="w-4 h-4" />
@@ -575,10 +577,10 @@ export function PracticeExam({
             <div
               className={`flex items-center gap-2 px-3.5 py-2 rounded-2xl border font-mono font-bold text-xs transition-all ${
                 attempt.closed
-                  ? 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+                  ? 'bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400'
                   : isTimeAlert
                   ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 animate-pulse'
-                  : 'bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800/60 text-blue-700 dark:text-blue-300'
+                  : 'bg-[var(--accent-subtle)] border-[var(--accent-border)] text-[var(--primary-color)]'
               }`}
             >
               <Clock className={`w-4 h-4 ${isTimeAlert ? 'text-rose-600 dark:text-rose-400 animate-spin' : ''}`} />
@@ -593,13 +595,8 @@ export function PracticeExam({
             {attempt.closed ? (
               <button
                 type="button"
-                onClick={() => {
-                  if (window.confirm('Deseja iniciar uma nova tentativa para este caderno?')) {
-                    setNewAttempt(true)
-                    setAttempt(null)
-                  }
-                }}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-xs cursor-pointer"
+                onClick={() => setConfirmAction('new_attempt')}
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl font-bold text-xs text-white bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] transition-colors shadow-xs cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Nova tentativa</span>
@@ -607,16 +604,7 @@ export function PracticeExam({
             ) : (
               <button
                 type="button"
-                onClick={() => {
-                  const unanswered = attempt.questions.length - answeredCount
-                  const msg =
-                    unanswered > 0
-                      ? `Você ainda possui ${unanswered} questão(ões) sem resposta. Deseja realmente finalizar o simulado oficial?`
-                      : 'Deseja encerrar a prova e calcular o resultado oficial?'
-                  if (window.confirm(msg)) {
-                    finalizeExamAttempt(attempt)
-                  }
-                }}
+                onClick={() => setConfirmAction('finalize')}
                 className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl font-bold text-xs text-white bg-rose-600 hover:bg-rose-700 transition-colors shadow-xs cursor-pointer"
               >
                 <Check className="w-3.5 h-3.5" />
@@ -627,7 +615,7 @@ export function PracticeExam({
         </div>
 
         {/* Barra de Progresso de Respostas */}
-        <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full mt-4 overflow-hidden">
+        <div className="w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full mt-4 overflow-hidden">
           <div
             className="h-full transition-all duration-300"
             style={{
@@ -642,15 +630,15 @@ export function PracticeExam({
       {/* 2. PAINEL DE RESULTADO QUANDO O SIMULADO FOR ENCERRADO */}
       {/* ========================================================================= */}
       {attempt.closed && examResults && (
-        <div className="bento-card bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 rounded-3xl p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bento-card bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-1 text-center sm:text-left">
             <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
               Desempenho Geral Homologado
             </span>
-            <h2 className="font-heading font-black text-2xl text-slate-900 dark:text-white">
+            <h2 className="font-heading font-black text-2xl text-zinc-900 dark:text-white">
               {examResults.correct} de {examResults.total} acertos ({examResults.percentage}%)
             </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-400">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">
               Respostas e gabarito oficial liberados abaixo para revisão cirúrgica.
             </p>
           </div>
@@ -717,18 +705,18 @@ export function PracticeExam({
 
           {/* Barra de Navegação Inferior (No Modo Paginado) */}
           {viewMode === 'paginated' && (
-            <div className="bento-card bg-white dark:bg-[var(--bg-card)] border border-slate-200 dark:border-slate-800/80 rounded-3xl p-4 shadow-xs flex items-center justify-between gap-3">
+            <div className="bento-card bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-4 shadow-xs flex items-center justify-between gap-3">
               <button
                 type="button"
                 disabled={attempt.index === 0}
                 onClick={() => updateAttempt({ ...attempt, index: attempt.index - 1 })}
-                className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl border border-zinc-200 dark:border-zinc-700 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
                 <span>Anterior</span>
               </button>
 
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
                 Questão {attempt.index + 1} de {attempt.questions.length}
               </span>
 
@@ -736,7 +724,7 @@ export function PracticeExam({
                 type="button"
                 disabled={attempt.index + 1 === attempt.questions.length}
                 onClick={() => updateAttempt({ ...attempt, index: attempt.index + 1 })}
-                className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl border border-zinc-200 dark:border-zinc-700 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               >
                 <span>Próxima</span>
                 <ChevronRight className="w-4 h-4" />
@@ -747,24 +735,24 @@ export function PracticeExam({
 
         {/* COLUNA DIREITA (1 coluna): CARTÃO-RESPOSTA CANÔNICO STICKY */}
         <div className="lg:col-span-1 lg:sticky lg:top-4 space-y-4">
-          <div className="bento-card bg-white dark:bg-[var(--bg-card)] border border-slate-200 dark:border-slate-800/80 rounded-3xl p-4 sm:p-5 shadow-xs space-y-3">
+          <div className="bento-card bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="font-heading font-black text-sm text-slate-900 dark:text-white">
+              <h3 className="font-heading font-black text-sm text-zinc-900 dark:text-white">
                 Cartão-Resposta
               </h3>
-              <span className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400">
                 {answeredCount}/{attempt.questions.length}
               </span>
             </div>
 
             {/* Legenda rápida */}
-            <div className="flex items-center gap-3 text-[10px] text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-center gap-3 text-[10px] text-zinc-500 dark:text-zinc-400 pb-2 border-b border-zinc-100 dark:border-zinc-800">
               <span className="flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-sm bg-blue-500 dark:bg-blue-600 inline-block" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-[var(--accent-subtle)] inline-block" />
                 Respondida
               </span>
               <span className="flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-sm border border-slate-300 dark:border-slate-600 inline-block" />
+                <span className="w-2.5 h-2.5 rounded-sm border border-zinc-300 dark:border-zinc-600 inline-block" />
                 Em branco
               </span>
             </div>
@@ -783,17 +771,17 @@ export function PracticeExam({
                     type="button"
                     onClick={() => scrollToQuestion(i)}
                     className={`h-8 rounded-xl text-xs font-bold transition-all flex items-center justify-center cursor-pointer ${
-                      isCurrent ? 'ring-2 ring-blue-500 font-black scale-105' : ''
+                      isCurrent ? 'ring-2 ring-[var(--primary-color)]/30 font-black scale-105' : ''
                     } ${
                       attempt.closed
                         ? isCorrect
                           ? 'bg-emerald-500 text-white'
                           : isWrong
                           ? 'bg-rose-500 text-white'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-400'
+                          : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-400'
                         : isAnswered
-                        ? 'bg-blue-600 text-white shadow-xs'
-                        : 'border border-slate-200 dark:border-slate-800 hover:border-slate-300 text-slate-700 dark:text-slate-300 bg-slate-50/50 dark:bg-slate-800/40'
+                        ? 'bg-[var(--primary-color)] text-white shadow-xs'
+                        : 'border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 text-zinc-700 dark:text-zinc-300 bg-zinc-50/50 dark:bg-zinc-800/40'
                     }`}
                   >
                     {i + 1}
@@ -804,6 +792,31 @@ export function PracticeExam({
           </div>
         </div>
       </div>
+
+      <ConfirmDialog
+        isOpen={confirmAction !== null}
+        onClose={() => setConfirmAction(null)}
+        onConfirm={() => {
+          const action = confirmAction
+          setConfirmAction(null)
+          if (action === 'new_attempt') {
+            setNewAttempt(true)
+            setAttempt(null)
+          } else if (action === 'finalize' && attempt) {
+            finalizeExamAttempt(attempt)
+          }
+        }}
+        title={confirmAction === 'new_attempt' ? 'Iniciar nova tentativa' : 'Finalizar prova'}
+        description={
+          confirmAction === 'new_attempt'
+            ? 'Deseja iniciar uma nova tentativa para este caderno?'
+            : attempt && attempt.questions.length - answeredCount > 0
+              ? `Você ainda possui ${attempt.questions.length - answeredCount} questão(ões) sem resposta. Deseja realmente finalizar o simulado oficial?`
+              : 'Deseja encerrar a prova e calcular o resultado oficial?'
+        }
+        confirmLabel={confirmAction === 'new_attempt' ? 'Iniciar' : 'Finalizar'}
+        variant={confirmAction === 'finalize' ? 'destructive' : 'primary'}
+      />
     </div>
   )
 }
@@ -841,7 +854,7 @@ function QuestionCardItem({
     : []
 
   return (
-    <div className="bento-card bg-white dark:bg-[var(--bg-card)] border border-slate-200 dark:border-slate-800/80 rounded-3xl p-5 sm:p-7 shadow-xs relative isolate overflow-hidden transition-all space-y-5">
+    <div className="bento-card bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-5 sm:p-7 shadow-xs relative isolate overflow-hidden transition-all space-y-5">
       {/* Camada de Desenho / Tinta Médica */}
       <StudyInkLayer
         content={`exam:${attemptId}:${question.id}`}
@@ -850,23 +863,23 @@ function QuestionCardItem({
       />
 
       {/* Topo do Card da Questão */}
-      <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-3">
+      <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800/80 pb-3">
         <div className="flex items-center gap-2">
-          <span className="font-heading font-black text-sm text-slate-900 dark:text-white">
+          <span className="font-heading font-black text-sm text-zinc-900 dark:text-white">
             Questão {index + 1}
           </span>
-          <span className="text-xs text-slate-400">de {total}</span>
+          <span className="text-xs text-zinc-400">de {total}</span>
         </div>
 
         {closed && question.correctAnswer && (
-          <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+          <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
             Gabarito Oficial: <strong className="text-emerald-600 dark:text-emerald-400">{question.correctAnswer}</strong>
           </span>
         )}
       </div>
 
       {/* Enunciado Formatado da Questão */}
-      <div data-ink-block="statement" className={`whitespace-pre-line text-slate-800 dark:text-slate-200 leading-relaxed ${statementFontClass}`}>
+      <div data-ink-block="statement" className={`whitespace-pre-line text-zinc-800 dark:text-zinc-200 leading-relaxed ${statementFontClass}`}>
         {renderFormattedMedicalText(question.statement)}
       </div>
 
@@ -880,7 +893,7 @@ function QuestionCardItem({
               src={url}
               alt={`Imagem da questão ${index + 1}`}
               loading="lazy"
-              className="max-h-[460px] max-w-full mx-auto object-contain rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs"
+              className="max-h-[460px] max-w-full mx-auto object-contain rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-xs"
             />
           ))}
         </div>
@@ -915,10 +928,10 @@ function QuestionCardItem({
                       ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100 ring-2 ring-emerald-500'
                       : isSelectedWrong
                       ? 'border-rose-500 bg-rose-50/70 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100 ring-2 ring-rose-500'
-                      : 'border-slate-200 dark:border-slate-800/80 bg-slate-50/30 dark:bg-slate-900/40'
+                      : 'border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/30 dark:bg-zinc-900/40'
                     : isSelected
-                    ? 'border-blue-500 bg-blue-50/60 dark:bg-blue-950/30 ring-2 ring-blue-500'
-                    : 'border-slate-200 dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-900/60'
+                    ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)] ring-2 ring-[var(--primary-color)]/30'
+                    : 'border-zinc-200 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 bg-white dark:bg-zinc-900/60'
                 }`}
               >
                 {/* Letra da Alternativa */}
@@ -930,17 +943,17 @@ function QuestionCardItem({
                         ? 'bg-emerald-600 text-white'
                         : isSelectedWrong
                         ? 'bg-rose-600 text-white'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                        : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
                       : isSelected
-                      ? 'bg-blue-600 text-white shadow-xs'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-slate-200 dark:group-hover:bg-slate-700'
+                      ? 'bg-[var(--primary-color)] text-white shadow-xs'
+                      : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 group-hover:bg-zinc-200 dark:group-hover:bg-zinc-700'
                   }`}
                 >
                   {option.letter}
                 </span>
 
                 {/* Texto da Alternativa com Formatação Médica */}
-                <span data-ink-block={option.letter} className={`text-slate-700 dark:text-slate-300 pt-0.5 leading-relaxed ${statementFontClass} flex-1`}>
+                <span data-ink-block={option.letter} className={`text-zinc-700 dark:text-zinc-300 pt-0.5 leading-relaxed ${statementFontClass} flex-1`}>
                   {renderFormattedMedicalText(option.text)}
                 </span>
 
@@ -965,7 +978,7 @@ function QuestionCardItem({
                     onToggleStrikethrough(option.letter)
                   }}
                   title="Riscar alternativa"
-                  className="absolute right-3 top-3 opacity-0 group-hover:opacity-100 p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+                  className="absolute right-3 top-3 opacity-0 group-hover:opacity-100 p-1 rounded-lg text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all"
                 >
                   <Strikethrough className="w-3.5 h-3.5" />
                 </button>

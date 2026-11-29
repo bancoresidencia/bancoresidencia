@@ -330,7 +330,7 @@ export const AddFlashcardDrawer: React.FC<AddFlashcardDrawerProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-2xl space-y-4 animate-in fade-in-50 zoom-in-95 duration-200 custom-scrollbar"
+        className="w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-2xl space-y-4 animate-in fade-in-50 zoom-in-95 duration-200 custom-scrollbar"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Topo do Drawer Central */}
@@ -412,7 +412,7 @@ export const AddFlashcardDrawer: React.FC<AddFlashcardDrawerProps> = ({
                       ensureDeckFromInput();
                       setIsDeckMenuOpen(false);
                     }}
-                    className="w-full px-3.5 py-2 text-left flex items-center gap-2 text-xs font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 cursor-pointer border-b border-zinc-100 dark:border-zinc-800"
+                    className="w-full px-3.5 py-2 text-left flex items-center gap-2 text-xs font-bold text-[var(--primary-color)] hover:bg-[var(--accent-subtle)] cursor-pointer border-b border-zinc-100 dark:border-zinc-800"
                   >
                     <FolderPlus className="w-4 h-4 shrink-0" />
                     <span className="truncate">

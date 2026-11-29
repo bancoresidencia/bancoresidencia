@@ -10,7 +10,6 @@ import {
   ChevronDown,
   Tag,
   Layers,
-  Sparkles,
   Zap,
   BookOpen,
   Calendar,
@@ -104,7 +103,7 @@ export const OriginalCardsFilterBar: React.FC<OriginalCardsFilterBarProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800/80 p-3 sm:p-4 rounded-2xl shadow-xs space-y-3 transition-all">
+    <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-3 sm:p-4 rounded-2xl shadow-xs space-y-3 transition-all">
       {/* Linha Superior: Indicador, Botão de Adicionar Filtro e Ações */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div className="flex items-center gap-2 flex-wrap">
@@ -150,7 +149,7 @@ export const OriginalCardsFilterBar: React.FC<OriginalCardsFilterBarProps> = ({
               className="px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
               title="Salvar esses critérios como um novo Baralho Personalizado"
             >
-              <FolderPlus className="w-3.5 h-3.5 text-blue-500" />
+              <FolderPlus className="w-3.5 h-3.5 text-[var(--primary-color)]" />
               <span className="hidden sm:inline">Salvar como Baralho</span>
             </button>
           )}
@@ -169,7 +168,7 @@ export const OriginalCardsFilterBar: React.FC<OriginalCardsFilterBarProps> = ({
             }}
             className="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 transition-colors cursor-pointer inline-flex items-center gap-1.5 border border-zinc-200/80 dark:border-zinc-700/80 shadow-2xs"
           >
-            <Plus className="w-3.5 h-3.5 text-blue-500" />
+            <Plus className="w-3.5 h-3.5 text-[var(--primary-color)]" />
             <span>Adicionar Filtro</span>
             <ChevronDown className="w-3 h-3 text-zinc-400" />
           </button>
@@ -189,7 +188,7 @@ export const OriginalCardsFilterBar: React.FC<OriginalCardsFilterBarProps> = ({
                     className="w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 flex items-center justify-between transition-colors cursor-pointer"
                   >
                     <span className="flex items-center gap-2">
-                      <Sparkles className="w-3.5 h-3.5 text-pink-500" />
+                      <Layers className="w-3.5 h-3.5 text-pink-500" />
                       Especialidade
                     </span>
                     <ChevronDown className="w-3 h-3 -rotate-90 text-zinc-400" />
@@ -201,7 +200,7 @@ export const OriginalCardsFilterBar: React.FC<OriginalCardsFilterBarProps> = ({
                     className="w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 flex items-center justify-between transition-colors cursor-pointer"
                   >
                     <span className="flex items-center gap-2">
-                      <Layers className="w-3.5 h-3.5 text-blue-500" />
+                      <Layers className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                       Tema Clínico
                     </span>
                     <ChevronDown className="w-3 h-3 -rotate-90 text-zinc-400" />
@@ -346,7 +345,7 @@ export const OriginalCardsFilterBar: React.FC<OriginalCardsFilterBarProps> = ({
                       <button
                         type="button"
                         onClick={() => handleSelectFilter('status', 'Status', 'Novos')}
-                        className="w-full text-left px-2 py-1.5 rounded-lg text-xs hover:bg-blue-50 dark:hover:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-medium"
+                        className="w-full text-left px-2 py-1.5 rounded-lg text-xs hover:bg-[var(--accent-subtle)] text-[var(--primary-color)] font-medium"
                       >
                         Novos (Sem revisão)
                       </button>
@@ -365,7 +364,7 @@ export const OriginalCardsFilterBar: React.FC<OriginalCardsFilterBarProps> = ({
                       <button
                         type="button"
                         onClick={() => handleSelectFilter('depth', 'Modo', 'Estudo Detalhado')}
-                        className="w-full text-left px-2 py-1.5 rounded-lg text-xs hover:bg-blue-50 dark:hover:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-medium"
+                        className="w-full text-left px-2 py-1.5 rounded-lg text-xs hover:bg-[var(--accent-subtle)] text-[var(--primary-color)] font-medium"
                       >
                         Estudo Detalhado (Conceitos &amp; Fisiopatologia)
                       </button>
@@ -419,13 +418,13 @@ export const OriginalCardsFilterBar: React.FC<OriginalCardsFilterBarProps> = ({
         {activeFilters.map((filter) => (
           <div
             key={filter.id}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/60 shadow-2xs animate-in fade-in duration-150"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)] shadow-2xs animate-in fade-in duration-150"
           >
             <span>{filter.label}</span>
             <button
               type="button"
               onClick={() => onRemoveFilter(filter.id)}
-              className="p-0.5 rounded-md hover:bg-blue-200/60 dark:hover:bg-blue-800/60 transition-colors cursor-pointer text-blue-500 hover:text-blue-800 dark:hover:text-blue-200"
+              className="p-0.5 rounded-md hover:bg-[var(--accent-subtle)] transition-colors cursor-pointer text-[var(--primary-color)] hover:text-[var(--primary-color)]"
               title="Excluir este filtro"
             >
               <X className="w-3 h-3 stroke-[2.5]" />

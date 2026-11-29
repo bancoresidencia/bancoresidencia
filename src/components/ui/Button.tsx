@@ -41,12 +41,12 @@ const variantStyles: Record<ButtonVariant, string> = {
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  xs: 'h-7 px-2.5 text-[11px] gap-1.5 rounded-lg',
-  sm: 'h-8 px-3 text-xs gap-1.5 rounded-lg',
-  md: 'h-9 px-4 text-sm gap-2 rounded-xl min-h-[38px]',
+  xs: 'h-7 px-2.5 text-[11px] gap-1.5 rounded-lg [@media(pointer:coarse)]:min-h-[44px]',
+  sm: 'h-8 px-3 text-xs gap-1.5 rounded-lg [@media(pointer:coarse)]:min-h-[44px]',
+  md: 'h-9 px-4 text-sm gap-2 rounded-xl min-h-[38px] [@media(pointer:coarse)]:min-h-[44px]',
   lg: 'h-11 px-6 text-base gap-2.5 rounded-xl',
-  icon: 'h-9 w-9 p-0 rounded-xl justify-center shrink-0',
-  'icon-sm': 'h-7 w-7 p-0 rounded-lg justify-center shrink-0'
+  icon: 'h-9 w-9 p-0 rounded-xl justify-center shrink-0 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]',
+  'icon-sm': 'h-7 w-7 p-0 rounded-lg justify-center shrink-0 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]'
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(

@@ -1003,10 +1003,10 @@ export const QuestoesView: React.FC = () => {
       />
       {/* Caderno Ativo (se houver) */}
       {activeListId && (
-        <div className="bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-500/40 p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3 text-xs text-blue-900 dark:text-blue-300 shadow-sm shrink-0">
+        <div className="bg-[var(--accent-subtle)] border border-[var(--accent-border)] p-3.5 sm:p-5 rounded-2xl sm:rounded-2xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3 text-xs text-[var(--primary-color)] shadow-sm shrink-0">
           <div className="flex items-center gap-2 min-w-0 flex-1">
-            <span className="font-bold text-blue-700 dark:text-blue-400 shrink-0">Caderno:</span>
-            <strong className="text-slate-900 dark:text-white font-heading text-xs sm:text-sm truncate">
+            <span className="font-bold text-[var(--primary-color)] shrink-0">Caderno:</span>
+            <strong className="text-zinc-900 dark:text-white font-heading text-xs sm:text-sm truncate">
               {lists.find((l) => l.id === activeListId)?.title || 'Caderno de Questões'}
             </strong>
           </div>
@@ -1114,7 +1114,7 @@ export const QuestoesView: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setIsQuestionSequenceOpen((prev) => !prev)}
-                            className="flex items-center gap-2.5 sm:gap-3 p-0.5 sm:px-2.5 sm:py-1 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-900 border border-transparent hover:border-slate-200 dark:hover:border-slate-800 transition-all cursor-pointer group text-left touch-manipulation"
+                            className="flex items-center gap-2.5 sm:gap-3 p-0.5 sm:px-2.5 sm:py-1 rounded-2xl hover:bg-zinc-50 dark:hover:bg-zinc-900 border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800 transition-all cursor-pointer group text-left touch-manipulation"
                             title={
                               isQuestionSequenceOpen
                                 ? 'Ocultar régua de questões (Q)'
@@ -1125,7 +1125,7 @@ export const QuestoesView: React.FC = () => {
                             <div className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center shrink-0">
                               <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
                                 <path
-                                  className="text-slate-200 dark:text-slate-800"
+                                  className="text-zinc-200 dark:text-zinc-800"
                                   strokeWidth="3.2"
                                   stroke="currentColor"
                                   fill="none"
@@ -1141,7 +1141,7 @@ export const QuestoesView: React.FC = () => {
                                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                                 />
                               </svg>
-                              <span className="absolute text-[10px] sm:text-[11px] font-black font-sans tabular-nums text-slate-800 dark:text-slate-100 tracking-tighter">
+                              <span className="absolute text-[10px] sm:text-[11px] font-black font-sans tabular-nums text-zinc-800 dark:text-zinc-100 tracking-tighter">
                                 {progressPercent}%
                               </span>
                             </div>
@@ -1153,11 +1153,11 @@ export const QuestoesView: React.FC = () => {
                                   {answeredCount}/{visibleQuestions.length}
                                 </span>
                                 <ChevronDown
-                                  className={`w-3.5 h-3.5 text-slate-400 group-hover:text-blue-500 transition-transform duration-200 ${isQuestionSequenceOpen ? 'rotate-180 text-blue-500' : ''
+                                  className={`w-3.5 h-3.5 text-zinc-400 group-hover:text-[var(--primary-color)] transition-transform duration-200 ${isQuestionSequenceOpen ? 'rotate-180 text-[var(--primary-color)]' : ''
                                     }`}
                                 />
                               </div>
-                              <span className="text-[10px] sm:text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                              <span className="text-[10px] sm:text-[11px] font-medium text-zinc-400 dark:text-zinc-500">
                                 Progresso
                               </span>
                             </div>
@@ -1180,31 +1180,31 @@ export const QuestoesView: React.FC = () => {
                   </div>
 
                   {/* Direita: Ferramentas de Estudo (Scroll horizontal limpo sem cortar popovers flutuantes) */}
-                  <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0 border-t lg:border-t-0 pt-1.5 lg:pt-0 border-slate-100 dark:border-slate-800 overflow-x-auto max-w-full no-scrollbar">
+                  <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0 border-t lg:border-t-0 pt-1.5 lg:pt-0 border-zinc-100 dark:border-zinc-800 overflow-x-auto max-w-full no-scrollbar">
                     {/* Relógios de Performance: Tempo na Questão e Tempo Total */}
-                    <div className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs shrink-0">
+                    <div className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xs shrink-0">
                       {isTimerVisible ? (
                         <>
                           {/* Tempo na Questão Atual */}
                           <div
-                            className="flex items-center gap-1 text-[11px] font-bold text-slate-700 dark:text-zinc-200"
+                            className="flex items-center gap-1 text-[11px] font-bold text-zinc-700 dark:text-zinc-200"
                             title="Tempo gasto na questão atual (reinicia a cada avanço/retrocesso)"
                           >
-                            <Timer className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                            <Timer className="w-3.5 h-3.5 text-[var(--primary-color)] shrink-0" />
                             <span className="font-mono tabular-nums">{formatTimer(questionTimer)}</span>
-                            <span className="text-[9px] uppercase font-semibold text-slate-400 dark:text-zinc-500">Q</span>
+                            <span className="text-[9px] uppercase font-semibold text-zinc-400 dark:text-zinc-500">Q</span>
                           </div>
 
-                          <span className="text-slate-300 dark:text-zinc-700 font-light">|</span>
+                          <span className="text-zinc-300 dark:text-zinc-700 font-light">|</span>
 
                           {/* Tempo Total Acumulado (Fonte Única da Verdade) */}
                           <div
-                            className="flex items-center gap-1 text-[11px] font-bold text-slate-700 dark:text-zinc-200"
+                            className="flex items-center gap-1 text-[11px] font-bold text-zinc-700 dark:text-zinc-200"
                             title="Tempo total acumulado nesta sessão de estudos"
                           >
                             <Clock className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                             <span className="font-mono tabular-nums">{formatTimer(elapsedSeconds)}</span>
-                            <span className="hidden xs:inline text-[9px] uppercase font-semibold text-slate-400 dark:text-zinc-500">Total</span>
+                            <span className="hidden xs:inline text-[9px] uppercase font-semibold text-zinc-400 dark:text-zinc-500">Total</span>
                           </div>
 
                           {/* Botão Pausar / Retomar (Sincronizado com a Navbar) */}
@@ -1218,10 +1218,10 @@ export const QuestoesView: React.FC = () => {
                               }
                             }}
                             title={timerStatus === 'running' ? 'Pausar contagem' : 'Retomar contagem'}
-                            className="p-0.5 rounded-md hover:bg-slate-200 dark:hover:bg-zinc-800 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+                            className="p-0.5 rounded-md hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"
                           >
                             {timerStatus === 'running' ? (
-                              <Pause className="w-3 h-3 text-slate-600 dark:text-zinc-300" />
+                              <Pause className="w-3 h-3 text-zinc-600 dark:text-zinc-300" />
                             ) : (
                               <Play className="w-3 h-3 fill-current text-emerald-500" />
                             )}
@@ -1232,7 +1232,7 @@ export const QuestoesView: React.FC = () => {
                             type="button"
                             onClick={() => setIsTimerVisible(false)}
                             title="Ocultar relógio (modo sem pressão de tempo)"
-                            className="p-0.5 rounded-md hover:bg-slate-200 dark:hover:bg-zinc-800 text-slate-400 hover:text-slate-600 dark:hover:text-zinc-300 transition-colors cursor-pointer"
+                            className="p-0.5 rounded-md hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors cursor-pointer"
                           >
                             <EyeOff className="w-3 h-3" />
                           </button>
@@ -1242,9 +1242,9 @@ export const QuestoesView: React.FC = () => {
                           type="button"
                           onClick={() => setIsTimerVisible(true)}
                           title="Exibir tempo por questão e tempo total"
-                          className="flex items-center justify-center p-0.5 text-slate-500 hover:text-slate-800 dark:hover:text-zinc-200 transition-colors cursor-pointer"
+                          className="flex items-center justify-center p-0.5 text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors cursor-pointer"
                         >
-                          <Timer className="w-3.5 h-3.5 text-blue-500" />
+                          <Timer className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                         </button>
                       )}
                     </div>
@@ -1258,15 +1258,15 @@ export const QuestoesView: React.FC = () => {
                           setIsTopHighlighterMenuOpen((prev) => !prev);
                         }}
                         title={`Marca-texto ativo: ${HIGHLIGHTER_COLORS[activeHighlighterColor].name}. Clique para alternar cor (M).`}
-                        className="flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl transition-all cursor-pointer shadow-xs group touch-manipulation"
+                        className="flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-xl transition-all cursor-pointer shadow-xs group touch-manipulation"
                       >
-                        <Highlighter className="w-3.5 h-3.5 text-slate-700 dark:text-slate-300 group-hover:scale-110 transition-transform" />
+                        <Highlighter className="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-300 group-hover:scale-110 transition-transform" />
                         <span
                           className="w-3.5 h-3.5 rounded-full border border-black/15 dark:border-white/20 shadow-xs transition-transform"
                           style={{ backgroundColor: HIGHLIGHTER_COLORS[activeHighlighterColor].hex }}
                         />
                         <ChevronDown
-                          className={`w-3 h-3 text-slate-400 transition-transform duration-200 ${isTopHighlighterMenuOpen ? 'rotate-180' : ''
+                          className={`w-3 h-3 text-zinc-400 transition-transform duration-200 ${isTopHighlighterMenuOpen ? 'rotate-180' : ''
                             }`}
                         />
                       </button>
@@ -1289,7 +1289,7 @@ export const QuestoesView: React.FC = () => {
                       }
                       className={`flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] border rounded-xl transition-all cursor-pointer shadow-xs group shrink-0 touch-manipulation ${isStrikethroughActive
                         ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-700/60 text-rose-600 dark:text-rose-400 font-bold ring-2 ring-rose-400/40'
-                        : 'bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                        : 'bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
                         }`}
                     >
                       <Strikethrough className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
@@ -1316,21 +1316,21 @@ export const QuestoesView: React.FC = () => {
                                 ? 'Grande (A+)'
                                 : 'Muito Grande (A++)'
                           }. Clique para alternar.`}
-                        className="flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl transition-all cursor-pointer shadow-xs group touch-manipulation"
+                        className="flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-xl transition-all cursor-pointer shadow-xs group touch-manipulation"
                       >
-                        <Type className="w-3.5 h-3.5 text-slate-700 dark:text-slate-300 group-hover:scale-110 transition-transform" />
-                        <span className="text-[11px] font-black text-blue-600 dark:text-blue-400">
+                        <Type className="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-300 group-hover:scale-110 transition-transform" />
+                        <span className="text-[11px] font-black text-[var(--primary-color)]">
                           {fontSize === 'xs' ? 'A--' : fontSize === 'sm' ? 'A-' : fontSize === 'base' ? 'A' : fontSize === 'lg' ? 'A+' : 'A++'}
                         </span>
                         <ChevronDown
-                          className={`w-3 h-3 text-slate-400 transition-transform duration-200 ${isTopFontSizeMenuOpen ? 'rotate-180' : ''
+                          className={`w-3 h-3 text-zinc-400 transition-transform duration-200 ${isTopFontSizeMenuOpen ? 'rotate-180' : ''
                             }`}
                         />
                       </button>
                     </div>
 
                     {/* Ações de Questão: Favoritar e Reportar */}
-                    <div className="flex items-center gap-0.5 sm:gap-1 text-slate-500 dark:text-slate-400 shrink-0">
+                    <div className="flex items-center gap-0.5 sm:gap-1 text-zinc-500 dark:text-zinc-400 shrink-0">
                       {/* Favoritar */}
                       {currentQuestion && (
                         <button
@@ -1338,9 +1338,9 @@ export const QuestoesView: React.FC = () => {
                           onClick={() => {
                             toggleBookmark(currentQuestion.id);
                           }}
-                          className={`p-2 sm:p-1.5 rounded-xl border border-transparent hover:border-slate-200 dark:hover:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer touch-manipulation ${bookmarkedQuestionIds[currentQuestion.id]
+                          className={`p-2 sm:p-1.5 rounded-xl border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer touch-manipulation ${bookmarkedQuestionIds[currentQuestion.id]
                             ? 'text-amber-500'
-                            : 'text-slate-400 hover:text-amber-500'
+                            : 'text-zinc-400 hover:text-amber-500'
                             }`}
                           title={
                             bookmarkedQuestionIds[currentQuestion.id]
@@ -1365,9 +1365,9 @@ export const QuestoesView: React.FC = () => {
                             setQuestionToReport(currentQuestion);
                             setIsReportDrawerOpen(true);
                           }}
-                          className={`p-2 sm:p-1.5 rounded-xl border border-transparent hover:border-slate-200 dark:hover:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer touch-manipulation ${reportedQuestionIds[currentQuestion.id]
+                          className={`p-2 sm:p-1.5 rounded-xl border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer touch-manipulation ${reportedQuestionIds[currentQuestion.id]
                             ? 'text-amber-500 fill-amber-500'
-                            : 'text-slate-400 hover:text-amber-500'
+                            : 'text-zinc-400 hover:text-amber-500'
                             }`}
                           title="Reportar erro na questão (R)"
                         >
@@ -1382,14 +1382,14 @@ export const QuestoesView: React.FC = () => {
                     </div>
 
                     {/* Seletor de Modo de Visualização: Paginado vs Rolamento Contínuo */}
-                    <div className="flex items-center bg-slate-100 dark:bg-zinc-800/80 p-0.5 rounded-xl border border-slate-200 dark:border-zinc-700/60 shrink-0">
+                    <div className="flex items-center bg-zinc-100 dark:bg-zinc-800/80 p-0.5 rounded-xl border border-zinc-200 dark:border-zinc-700/60 shrink-0">
                       <button
                         type="button"
                         onClick={() => handleToggleViewLayout('paginated')}
                         title="Modo Paginado (1 questão por vez)"
                         className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${viewLayout === 'paginated'
-                            ? 'bg-white dark:bg-zinc-700 text-slate-900 dark:text-white shadow-2xs'
-                            : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                            ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-2xs'
+                            : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                           }`}
                       >
                         <FileText className="w-3.5 h-3.5" />
@@ -1400,8 +1400,8 @@ export const QuestoesView: React.FC = () => {
                         onClick={() => handleToggleViewLayout('scroll')}
                         title="Modo Rolamento Contínuo (Scroll da lista completa)"
                         className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${viewLayout === 'scroll'
-                            ? 'bg-white dark:bg-zinc-700 text-slate-900 dark:text-white shadow-2xs'
-                            : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                            ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-2xs'
+                            : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                           }`}
                       >
                         <ListOrdered className="w-3.5 h-3.5" />
@@ -1413,10 +1413,10 @@ export const QuestoesView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setIsShortcutsModalOpen(true)}
-                      className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer shadow-xs group shrink-0"
+                      className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:text-[var(--primary-color)] hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all cursor-pointer shadow-xs group shrink-0"
                       title="Atalhos do Teclado (?)"
                     >
-                      <Keyboard className="w-4 h-4 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform" />
+                      <Keyboard className="w-4 h-4 text-[var(--primary-color)] group-hover:scale-110 transition-transform" />
                       <span className="hidden md:inline text-xs font-bold">Atalhos</span>
                     </button>
 
@@ -1424,7 +1424,7 @@ export const QuestoesView: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleReturnToFilters}
-                      className="flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer shadow-xs shrink-0 touch-manipulation"
+                      className="flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all cursor-pointer shadow-xs shrink-0 touch-manipulation"
                       title="Filtros de questões"
                     >
                       <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -1476,7 +1476,7 @@ export const QuestoesView: React.FC = () => {
                             borderColor: isSelected ? c.borderHex : 'transparent'
                           }}
                           className={`w-7 h-7 sm:w-6 sm:h-6 rounded-full transition-all cursor-pointer flex items-center justify-center border shrink-0 touch-manipulation ${isSelected
-                            ? 'ring-2 ring-blue-500/60 shadow-xs scale-105'
+                            ? 'ring-2 ring-[var(--primary-color)]/30 shadow-xs scale-105'
                             : 'opacity-90 hover:opacity-100 hover:scale-110 active:scale-95'
                             }`}
                         >
@@ -1512,7 +1512,7 @@ export const QuestoesView: React.FC = () => {
                           title={f.title}
                           className={`px-3 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer shrink-0 touch-manipulation ${isSelected
                             ? 'bg-[var(--primary-color,#2563eb)] text-[var(--primary-contrast,#ffffff)] shadow-xs scale-105'
-                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+                            : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800'
                             }`}
                         >
                           {f.label}
@@ -1524,7 +1524,7 @@ export const QuestoesView: React.FC = () => {
 
                 {/* Régua Sequencial Retrátil de Questões na Íntegra */}
                 {isQuestionSequenceOpen && (
-                  <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-1.5 overflow-hidden min-w-0 animate-in fade-in slide-in-from-top-1 duration-150">
+                  <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center gap-1.5 overflow-hidden min-w-0 animate-in fade-in slide-in-from-top-1 duration-150">
                     {/* Seta Anterior */}
                     <button
                       type="button"
@@ -1533,7 +1533,7 @@ export const QuestoesView: React.FC = () => {
                         setCurrentQuestionIndex((prev) => Math.max(0, prev - 1));
                         setQuestionTimer(0);
                       }}
-                      className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 disabled:cursor-not-allowed shrink-0 transition-colors cursor-pointer"
+                      className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-30 disabled:cursor-not-allowed shrink-0 transition-colors cursor-pointer"
                       title="Questão anterior (← ou K)"
                     >
                       <ChevronLeft className="w-4 h-4" />
@@ -1567,16 +1567,16 @@ export const QuestoesView: React.FC = () => {
                               }
                             }}
                             className={`relative w-8 h-8 sm:w-9 sm:h-9 rounded-full font-sans font-black text-sm sm:text-[15px] flex items-center justify-center shrink-0 transition-all cursor-pointer ${isCurrent
-                              ? 'text-white shadow-md ring-2 ring-offset-1 ring-blue-500/40'
+                              ? 'text-white shadow-md ring-2 ring-offset-1 ring-[var(--primary-color)]/30'
                               : isAnsweredInSession
                                 ? sessionAns?.isWritten && !sessionAns?.selfEvaluated
-                                  ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-300 dark:border-blue-700/60'
+                                  ? 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]'
                                   : isCorrectInSession
                                     ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-700/60'
                                     : 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-300 dark:border-rose-700/60'
                                 : hasHistoricalAnswer
                                   ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/20'
-                                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                                  : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                               }`}
                             style={isCurrent ? { backgroundColor: accentConfig.primaryHex } : undefined}
                             title={`Questão ${idx + 1}${isAnsweredInSession
@@ -1596,7 +1596,7 @@ export const QuestoesView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setBancoMode('filtros')}
-                        className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 text-slate-400 hover:text-blue-500 hover:bg-blue-50/60 dark:hover:bg-blue-950/40 flex items-center justify-center shrink-0 transition-all cursor-pointer shadow-xs ml-0.5"
+                        className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-dashed border-zinc-300 dark:border-zinc-700 hover:border-[var(--accent-border)] text-zinc-400 hover:text-[var(--primary-color)] hover:bg-[var(--accent-subtle)] flex items-center justify-center shrink-0 transition-all cursor-pointer shadow-xs ml-0.5"
                         title="Adicionar questões pelo filtro"
                       >
                         <Plus className="w-3.5 h-3.5" />
@@ -1617,7 +1617,7 @@ export const QuestoesView: React.FC = () => {
                           setQuestionTimer(0);
                         }
                       }}
-                      className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 disabled:cursor-not-allowed shrink-0 transition-colors cursor-pointer"
+                      className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-30 disabled:cursor-not-allowed shrink-0 transition-colors cursor-pointer"
                       title="Próxima questão (→ ou J)"
                     >
                       <ChevronRight className="w-4 h-4" />
@@ -1730,17 +1730,17 @@ export const QuestoesView: React.FC = () => {
                     setQuestionTimer(0);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-2xl border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shadow-xs touch-manipulation"
+                  className="flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-2xl border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shadow-xs touch-manipulation"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>Anterior</span>
                 </button>
 
-                <div className="text-xs text-slate-500 dark:text-slate-400 font-semibold text-center tabular-nums">
+                <div className="text-xs text-zinc-500 dark:text-zinc-400 font-semibold text-center tabular-nums">
                   <span className="hidden xs:inline">Questão </span>
-                  <strong className="text-slate-900 dark:text-white font-black text-sm">{currentQuestionIndex + 1}</strong>
+                  <strong className="text-zinc-900 dark:text-white font-black text-sm">{currentQuestionIndex + 1}</strong>
                   <span> / </span>
-                  <strong className="text-slate-900 dark:text-white font-black text-sm">{visibleQuestions.length}</strong>
+                  <strong className="text-zinc-900 dark:text-white font-black text-sm">{visibleQuestions.length}</strong>
                 </div>
 
                 {currentQuestionIndex >= visibleQuestions.length - 1 ? (
@@ -1775,12 +1775,12 @@ export const QuestoesView: React.FC = () => {
               <HippocampusLoading size="md" message="Carregando caderno de questões..." fullScreen={false} />
             </div>
           ) : (
-            <div className="p-12 text-center bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 space-y-3">
+            <div className="p-12 text-center bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-3">
               <AlertCircle className="w-10 h-10 mx-auto text-amber-500" />
-              <h3 className="font-heading font-black text-lg text-slate-900 dark:text-white">
+              <h3 className="font-heading font-black text-lg text-zinc-900 dark:text-white">
                 {questionLoadError ? 'Não foi possível carregar as questões' : 'Nenhuma questão encontrada'}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-sm mx-auto">
                 {questionLoadError ? 'Tente novamente para consultar o banco de questões.' : 'Não encontramos questões para a combinação de filtros selecionada. Tente ampliar as bancas ou especialidades.'}
               </p>
               <button

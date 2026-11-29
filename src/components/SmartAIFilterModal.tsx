@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Sparkles, Loader2, AlertCircle, ArrowRight } from 'lucide-react';
+import { Layers, Loader2, AlertCircle, ArrowRight } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { AdvancedFilterState } from '@/types';
 import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
@@ -74,7 +74,7 @@ export function SmartAIFilterModal({
       onClick={onClose}
     >
       <div 
-        className="w-full max-w-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Topo do Modal */}
@@ -84,7 +84,7 @@ export function SmartAIFilterModal({
               className="w-8 h-8 rounded-xl flex items-center justify-center shadow-xs"
               style={{ backgroundColor: accentConfig.primaryHex + '18', color: accentConfig.primaryHex }}
             >
-              <Sparkles className="w-4 h-4" />
+              <Layers className="w-4 h-4" />
             </div>
             <div>
               <h3 className="text-base font-bold text-zinc-900 dark:text-white tracking-tight flex items-center gap-1.5">
@@ -189,7 +189,7 @@ export function SmartAIFilterModal({
               </>
             ) : (
               <>
-                <Sparkles className="w-4 h-4" />
+                <Layers className="w-4 h-4" />
                 <span>Gerar Questões com IA</span>
                 <ArrowRight className="w-3.5 h-3.5 ml-0.5" />
               </>

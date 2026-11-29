@@ -368,7 +368,7 @@ export const AnkiReviewHeatmap: React.FC<AnkiReviewHeatmapProps> = ({
       style={{ backgroundColor: isDark ? '#121215' : '#ffffff' }}
       className={`border rounded-2xl p-3 sm:p-4 shadow-xs transition-all relative ${isDark
         ? 'bg-[#121215] border-zinc-800/80 text-zinc-100'
-        : 'bg-white border-slate-200 text-zinc-900'
+        : 'bg-white border-zinc-200 text-zinc-900'
         } ${className}`}
     >
       {/* 1. TOPO ESTILO ANKI: Frase Centralizada + Botão de Minimizar */}
@@ -539,7 +539,7 @@ export const AnkiReviewHeatmap: React.FC<AnkiReviewHeatmapProps> = ({
           </div>
           {hoveredDay.total > 0 && (
             <div className="flex items-center gap-2 pt-0.5 border-t border-zinc-800 text-[10px]">
-              <span className="text-blue-400 font-semibold">
+              <span className="text-[var(--primary-color)] font-semibold">
                 (feitos: {hoveredDay.feitos})
               </span>
               <span className="text-emerald-400 font-semibold">

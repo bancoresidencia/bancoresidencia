@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Sparkles, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { BackArrowButton } from '@/components/ui/BackArrowButton';
 import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
@@ -130,7 +130,7 @@ export const QuestionSessionTransition: React.FC<QuestionSessionTransitionProps>
 
       {/* Card Central em Vidro Jateado */}
       <div
-        className="hippo-glass-capsule backdrop-blur-2xl backdrop-saturate-150 relative z-10 max-w-md w-full rounded-3xl px-6 py-7 sm:px-8 sm:py-8 flex flex-col items-center text-center space-y-5 overflow-hidden"
+        className="hippo-glass-capsule backdrop-blur-2xl backdrop-saturate-150 relative z-10 max-w-md w-full rounded-2xl px-6 py-7 sm:px-8 sm:py-8 flex flex-col items-center text-center space-y-5 overflow-hidden"
         style={{
           WebkitBackdropFilter: 'blur(28px) saturate(190%)',
           backdropFilter: 'blur(28px) saturate(190%)'
@@ -187,7 +187,7 @@ export const QuestionSessionTransition: React.FC<QuestionSessionTransitionProps>
             {progress >= 100 ? (
               <CheckCircle2 className="w-5 h-5 text-emerald-500 dark:text-emerald-400 animate-in zoom-in-50 duration-200" />
             ) : (
-              <Sparkles className="w-4 h-4 text-amber-500 dark:text-amber-400 animate-pulse" />
+              <CheckCircle2 className="w-4 h-4 text-[var(--primary-color)]" />
             )}
           </h2>
 

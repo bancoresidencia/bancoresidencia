@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import {
   Clock,
-  Sparkles,
+  Layers,
   AlertTriangle,
   CheckCircle2,
   Syringe,
@@ -33,7 +33,7 @@ const ALGORITHM_STEPS: AlgorithmStep[] = [
     subtitle: 'Reconhecimento precoce, chamada de ajuda e massagem bimanual contínua',
     mainPoint: '**Massagem Bimanual de Hamilton** contínua + **Sondagem Vesical de Demora (Foley)** mandatória imediata.',
     badge: '1ª Linha Não-Farmacológica',
-    badgeColor: 'bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-500/30',
+    badgeColor: 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border-[var(--accent-border)]',
     actions: [
       '**Código Vermelho:** acionar equipe multidisciplinar e garantir **2 acessos venosos calibrosos (14G ou 16G)**.',
       '**Sondagem Vesical (Foley):** esvaziar a bexiga imediatamente (a repleção vesical impede mecanicamente a contração miometrial).',
@@ -156,7 +156,7 @@ export const HppGoldenHourAlgorithmCard: React.FC = () => {
           </div>
         </div>
 
-        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/15 text-blue-700 dark:text-blue-400 border border-blue-500/20">
+        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]">
           Decisão Sequencial de Prova
         </span>
       </div>
@@ -181,7 +181,7 @@ export const HppGoldenHourAlgorithmCard: React.FC = () => {
                   <span
                     className={`text-[9px] font-black uppercase ${
                       isSelected
-                        ? 'text-blue-600 dark:text-blue-400'
+                        ? 'text-[var(--primary-color)]'
                         : 'text-zinc-400 dark:text-zinc-500'
                     }`}
                   >
@@ -222,10 +222,10 @@ export const HppGoldenHourAlgorithmCard: React.FC = () => {
         </div>
 
         {/* Ponto Principal do Passo (Destaque Imediato) */}
-        <div className="p-3 rounded-xl bg-blue-500/10 dark:bg-blue-500/15 border border-blue-500/25 flex items-start gap-2.5 text-xs text-blue-950 dark:text-blue-200">
-          <Target className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+        <div className="p-3 rounded-xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] flex items-start gap-2.5 text-xs text-[var(--primary-color)]">
+          <Target className="w-4 h-4 text-[var(--primary-color)] shrink-0 mt-0.5" />
           <div className="leading-relaxed">
-            <strong className="font-bold text-blue-700 dark:text-blue-300 mr-1.5 uppercase text-[10px] tracking-wider">
+            <strong className="font-bold text-[var(--primary-color)] mr-1.5 uppercase text-[10px] tracking-wider">
               Ponto Principal:
             </strong>
             <span>
@@ -247,7 +247,7 @@ export const HppGoldenHourAlgorithmCard: React.FC = () => {
             <ul className="space-y-1.5 text-xs text-zinc-700 dark:text-zinc-300">
               {currentStep.actions.map((act, i) => (
                 <li key={i} className="flex items-start gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary-color)] mt-1.5 shrink-0" />
                   <span className="leading-snug">
                     {renderFormattedMedicalText(act, {
                       boldColorClass: 'font-bold text-zinc-900 dark:text-zinc-100'
@@ -259,9 +259,9 @@ export const HppGoldenHourAlgorithmCard: React.FC = () => {
           </div>
 
           {/* Doses e Fármacos */}
-          <div className="lg:col-span-5 p-3.5 rounded-xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-800/40 space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 flex items-center gap-1.5">
-              <Syringe className="w-3.5 h-3.5 text-blue-500" />
+          <div className="lg:col-span-5 p-3.5 rounded-xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] space-y-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary-color)] flex items-center gap-1.5">
+              <Syringe className="w-3.5 h-3.5 text-[var(--primary-color)]" />
               Doses & Dispositivos de Escolha:
             </span>
             <div className="space-y-2">
@@ -270,7 +270,7 @@ export const HppGoldenHourAlgorithmCard: React.FC = () => {
                   <div className="font-bold text-zinc-900 dark:text-zinc-100 flex items-center justify-between">
                     <span>{d.name}</span>
                   </div>
-                  <div className="font-mono text-[11px] text-blue-700 dark:text-blue-300 font-semibold">
+                  <div className="font-mono text-[11px] text-[var(--primary-color)] font-semibold">
                     {d.dose}
                   </div>
                   {d.warning && (
@@ -287,7 +287,7 @@ export const HppGoldenHourAlgorithmCard: React.FC = () => {
 
         {/* Pegadinha de Prova */}
         <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-300 leading-snug">
-          <Sparkles className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+          <Layers className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
           <div className="leading-relaxed">
             <strong className="font-bold text-amber-950 dark:text-amber-200 mr-1.5">
               Pegadinha de Prova do Passo {currentStep.stepNumber}:

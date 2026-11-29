@@ -78,7 +78,7 @@ export const SimuladoPriapismoHeader: React.FC<SimuladoPriapismoHeaderProps> = (
   const accents: AccentColor[] = ['blue', 'green', 'orange', 'purple', 'red', 'rose', 'neutral'];
 
   return (
-    <header className="sticky top-0 z-40 w-full backdrop-blur-md border-b bg-white/90 dark:bg-[#090D14]/90 border-slate-200 dark:border-white/10 transition-colors">
+    <header className="sticky top-0 z-40 w-full backdrop-blur-md border-b bg-white/90 dark:bg-[#090D14]/90 border-zinc-200 dark:border-white/10 transition-colors">
       <div className="max-w-5xl mx-auto px-2.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3">
         {/* Voltar + Logo Oficial Hippocampus e Título da Plataforma */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -111,10 +111,10 @@ export const SimuladoPriapismoHeader: React.FC<SimuladoPriapismoHeaderProps> = (
             </div>
 
             <div className="flex flex-col min-w-0">
-              <span className="font-black text-sm sm:text-base tracking-tight text-slate-900 dark:text-white leading-tight truncate">
+              <span className="font-black text-sm sm:text-base tracking-tight text-zinc-900 dark:text-white leading-tight truncate">
                 Hippocampus
               </span>
-              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate hidden xs:inline">
+              <span className="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 truncate hidden xs:inline">
                 Urologia • Urgências Penianas
               </span>
             </div>
@@ -135,8 +135,8 @@ export const SimuladoPriapismoHeader: React.FC<SimuladoPriapismoHeaderProps> = (
         {/* Barra de Ferramentas Otimizada para Mobile e Desktop */}
         <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           {/* Cronômetro Compacto e Responsivo */}
-          <div className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-white/10 text-[11px] sm:text-xs font-mono font-bold text-slate-700 dark:text-slate-300">
-            <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-500 shrink-0" />
+          <div className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-900/90 border border-zinc-200 dark:border-white/10 text-[11px] sm:text-xs font-mono font-bold text-zinc-700 dark:text-zinc-300">
+            <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-zinc-500 shrink-0" />
             <span className="tabular-nums">{formatTime(seconds)}</span>
             <button
               onClick={() => setIsRunning((r) => !r)}
@@ -157,11 +157,11 @@ export const SimuladoPriapismoHeader: React.FC<SimuladoPriapismoHeaderProps> = (
           </div>
 
           {/* Ajuste de Fonte (visível a partir de telas médias) */}
-          <div className="hidden sm:flex items-center border border-slate-200 dark:border-white/10 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-900/90 text-xs">
+          <div className="hidden sm:flex items-center border border-zinc-200 dark:border-white/10 rounded-lg overflow-hidden bg-zinc-100 dark:bg-zinc-900/90 text-xs">
             <button
               onClick={handleDecreaseFont}
               disabled={fontSize === 'xs'}
-              className="px-2 py-1.5 hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-40 font-bold"
+              className="px-2 py-1.5 hover:bg-zinc-200 dark:hover:bg-zinc-800 disabled:opacity-40 font-bold"
               title="Diminuir fonte"
             >
               A-
@@ -169,7 +169,7 @@ export const SimuladoPriapismoHeader: React.FC<SimuladoPriapismoHeaderProps> = (
             <button
               onClick={handleIncreaseFont}
               disabled={fontSize === 'xl'}
-              className="px-2 py-1.5 hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-40 font-bold border-l border-slate-200 dark:border-white/10"
+              className="px-2 py-1.5 hover:bg-zinc-200 dark:hover:bg-zinc-800 disabled:opacity-40 font-bold border-l border-zinc-200 dark:border-white/10"
               title="Aumentar fonte"
             >
               A+
@@ -183,14 +183,14 @@ export const SimuladoPriapismoHeader: React.FC<SimuladoPriapismoHeaderProps> = (
                 setShowColorPicker((v) => !v);
                 setShowAccentPicker(false);
               }}
-              className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors"
+              className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-zinc-900/90 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition-colors"
               title="Marca-texto"
               aria-label="Selecionar cor do marca-texto"
             >
               <Highlighter className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </button>
             {showColorPicker && (
-              <div className="absolute right-0 top-10 sm:top-11 p-2 rounded-xl bg-white dark:bg-[#111622] border border-slate-200 dark:border-white/15 shadow-2xl flex items-center gap-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+              <div className="absolute right-0 top-10 sm:top-11 p-2 rounded-xl bg-white dark:bg-[#111622] border border-zinc-200 dark:border-white/15 shadow-2xl flex items-center gap-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
                 {colors.map((c) => (
                   <button
                     key={c.id}
@@ -210,7 +210,7 @@ export const SimuladoPriapismoHeader: React.FC<SimuladoPriapismoHeaderProps> = (
                     onClearHighlights();
                     setShowColorPicker(false);
                   }}
-                  className="ml-1 text-[10px] px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-white"
+                  className="ml-1 text-[10px] px-2 py-1 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 hover:text-white"
                 >
                   Limpar
                 </button>
@@ -225,14 +225,14 @@ export const SimuladoPriapismoHeader: React.FC<SimuladoPriapismoHeaderProps> = (
                 setShowAccentPicker((v) => !v);
                 setShowColorPicker(false);
               }}
-              className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors"
+              className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-zinc-900/90 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition-colors"
               title="Alterar cor de destaque"
               aria-label="Alterar cor de destaque"
             >
               <Palette className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </button>
             {showAccentPicker && (
-              <div className="absolute right-0 top-10 sm:top-11 p-2 rounded-xl bg-white dark:bg-[#111622] border border-slate-200 dark:border-white/15 shadow-2xl flex items-center gap-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+              <div className="absolute right-0 top-10 sm:top-11 p-2 rounded-xl bg-white dark:bg-[#111622] border border-zinc-200 dark:border-white/15 shadow-2xl flex items-center gap-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
                 {accents.map((acc) => {
                   const cfg = getEffectiveAccentConfig(acc, mode);
                   return (
@@ -257,11 +257,11 @@ export const SimuladoPriapismoHeader: React.FC<SimuladoPriapismoHeaderProps> = (
           {/* Alternar Tema Escuro / Claro */}
           <button
             onClick={toggleMode}
-            className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors"
+            className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-zinc-900/90 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition-colors"
             title={mode === 'dark' ? 'Alternar para tema claro' : 'Alternar para tema escuro'}
             aria-label="Alternar tema"
           >
-            {mode === 'dark' ? <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400" /> : <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-700" />}
+            {mode === 'dark' ? <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400" /> : <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-700" />}
           </button>
 
           {/* Botão QR Code (com texto no desktop, compacto no mobile) */}

@@ -134,42 +134,42 @@ export const HppFourTsCard: React.FC = () => {
         </div>
 
         {/* Card 3: TECIDO */}
-        <div className="rounded-2xl border border-blue-500/30 bg-blue-500/5 dark:bg-blue-500/5 p-4 sm:p-5 flex flex-col justify-between space-y-4">
+        <div className="rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-subtle)] p-4 sm:p-5 flex flex-col justify-between space-y-4">
           <div className="space-y-3">
-            <div className="flex items-center justify-between border-b border-blue-500/20 pb-2.5 min-h-[46px]">
+            <div className="flex items-center justify-between border-b border-[var(--accent-border)] pb-2.5 min-h-[46px]">
               <div className="flex items-center gap-1.5 min-w-0">
-                <Layers className="w-4 h-4 shrink-0 text-blue-600 dark:text-blue-400" />
-                <span className="font-heading font-black text-sm text-blue-700 dark:text-blue-400 whitespace-nowrap">
+                <Layers className="w-4 h-4 shrink-0 text-[var(--primary-color)]" />
+                <span className="font-heading font-black text-sm text-[var(--primary-color)] whitespace-nowrap">
                   3. TECIDO
                 </span>
               </div>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-500/15 text-blue-700 dark:text-blue-400 shrink-0">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[var(--accent-subtle)] text-[var(--primary-color)] shrink-0">
                 ~10% das causas
               </span>
             </div>
 
-            <div className="text-xs font-bold text-blue-600 dark:text-blue-400">
+            <div className="text-xs font-bold text-[var(--primary-color)]">
               ★ Padrão Clínico: Restos e Acretismo (PAS)
             </div>
 
             <ul className="text-xs space-y-2 text-zinc-700 dark:text-zinc-300 leading-relaxed">
               <li className="flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary-color)] mt-1.5 shrink-0" />
                 <span><strong>Exame Cardinal:</strong> Placenta deitada incompleta, cotilédone ausente ou retenção de membranas.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary-color)] mt-1.5 shrink-0" />
                 <span><strong>Fator de Risco Máximo:</strong> Cesárea anterior associada a placenta prévia (suspeita imediata de acretismo).</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary-color)] mt-1.5 shrink-0" />
                 <span><strong>Conduta Dirigida:</strong> Curagem/curetagem sob anestesia. Se acretismo confirmado, laparotomia imediata.</span>
               </li>
             </ul>
           </div>
 
-          <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/25 text-xs text-blue-900 dark:text-blue-300 font-medium leading-snug">
-            <strong className="block font-bold text-blue-950 dark:text-blue-200 mb-0.5">
+          <div className="p-3 rounded-xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] text-xs text-[var(--primary-color)] font-medium leading-snug">
+            <strong className="block font-bold text-[var(--primary-color)] mb-0.5">
               ✓ Prova:
             </strong>
             Diante de suspeita de acretismo placentário, nunca force a tração ou curagem pelo risco de hemorragia cataclísmica!

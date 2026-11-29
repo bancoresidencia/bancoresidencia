@@ -66,7 +66,6 @@ import {
   Layers,
   Building2,
   Calendar,
-  Sparkles,
   Target,
   BookOpen,
   ListPlus,
@@ -1054,7 +1053,7 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
   }, [filters]);
 
   return (
-    <div className="text-slate-900 dark:text-slate-100 flex flex-col flex-1 min-h-0 space-y-3.5 sm:space-y-4 font-sans select-none">
+    <div className="text-zinc-900 dark:text-zinc-100 flex flex-col flex-1 min-h-0 space-y-3.5 sm:space-y-4 font-sans select-none">
       {/* =========================================================================
           1. HEADER SUPERIOR / CARD PRINCIPAL (ESTILO IMAGEM 1)
          ========================================================================= */}
@@ -1127,7 +1126,7 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
               onClick={() => setShowSmartFilterModal(true)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer shadow-2xs hover:border-[var(--primary-color)]/40"
             >
-              <Sparkles className="w-3.5 h-3.5" style={{ color: accentConfig.primaryHex }} />
+              <SlidersHorizontal className="w-3.5 h-3.5" style={{ color: accentConfig.primaryHex }} />
               <span>Filtro IA</span>
             </button>
 
@@ -1251,7 +1250,7 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
             COLUNA DA ESQUERDA (57%): ESPECIALIDADES, TEMAS E SUBFOCOS
            ----------------------------------------------------------------------- */}
         <div
-          className={`rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 flex-col shadow-sm bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)] overflow-hidden h-[58dvh] min-h-[360px] lg:h-full lg:min-h-0 ${mobileTab === 'conteudo' ? 'flex' : 'hidden lg:flex'
+          className={`rounded-2xl sm:rounded-2xl p-3.5 sm:p-4 flex-col shadow-sm bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)] overflow-hidden h-[58dvh] min-h-[360px] lg:h-full lg:min-h-0 ${mobileTab === 'conteudo' ? 'flex' : 'hidden lg:flex'
             }`}
         >
           {/* Topo do Card de Conteúdo */}
@@ -1291,7 +1290,7 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
 
           {/* Campo de Busca Rápida na Árvore Clínica */}
           <div className="relative mb-2 shrink-0">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500" />
             <input
               type="text"
               value={hierarchySearch}
@@ -1303,7 +1302,7 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
               <button
                 type="button"
                 onClick={() => setHierarchySearch('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-white"
               >
                 <X className="w-3 h-3" />
               </button>
@@ -1739,7 +1738,7 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
             COLUNA DA DIREITA (43%): BANCO, STATUS, DIFICULDADE, ANOS (ESTILO IMAGEM 1 & 2)
            ----------------------------------------------------------------------- */}
         <div
-          className={`rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 flex-col shadow-sm bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)] overflow-hidden h-[58dvh] min-h-[360px] lg:h-full lg:min-h-0 ${mobileTab === 'bancas' ? 'flex' : 'hidden lg:flex'
+          className={`rounded-2xl sm:rounded-2xl p-3.5 sm:p-4 flex-col shadow-sm bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)] overflow-hidden h-[58dvh] min-h-[360px] lg:h-full lg:min-h-0 ${mobileTab === 'bancas' ? 'flex' : 'hidden lg:flex'
             }`}
         >
           {/* Topo do Card da Direita */}
@@ -2696,7 +2695,7 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
           style={{ backgroundColor: isDark ? 'rgba(9, 9, 11, 0.85)' : 'rgba(15, 23, 42, 0.65)', backdropFilter: 'blur(8px)' }}
         >
           <div
-            className="rounded-3xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl flex flex-col bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 text-zinc-900 dark:text-zinc-100"
+            className="rounded-2xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl flex flex-col bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 text-zinc-900 dark:text-zinc-100"
             style={{
               maxHeight: '88vh'
             }}

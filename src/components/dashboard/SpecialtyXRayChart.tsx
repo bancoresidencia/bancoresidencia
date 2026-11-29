@@ -14,7 +14,7 @@ import {
   Tooltip,
   CartesianGrid
 } from 'recharts';
-import { BarChart2, Calendar, Play, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { BarChart2, Calendar, Play, SlidersHorizontal, Layers } from 'lucide-react';
 
 export interface SpecialtyDonutDatum {
   id: string;
@@ -375,7 +375,7 @@ export const SpecialtyXRayChart: React.FC<SpecialtyXRayChartProps> = ({
                 className="w-9 h-9 rounded-xl flex items-center justify-center border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xs"
                 style={{ color: selectedArea.colorHex }}
               >
-                <Sparkles className="w-4 h-4" />
+                <Layers className="w-4 h-4" />
               </div>
               <p className="text-xs sm:text-sm font-bold text-zinc-800 dark:text-zinc-200">
                 {selectedAreaId === 'geral'

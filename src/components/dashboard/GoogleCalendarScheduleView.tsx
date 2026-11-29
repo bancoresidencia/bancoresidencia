@@ -7,7 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  Sparkles,
+  Layers,
   Plus,
   Check,
   X,
@@ -261,9 +261,9 @@ export const GoogleCalendarScheduleView: React.FC<GoogleCalendarScheduleViewProp
     const isHospital = isHospitalOrDutyEvent(slot);
     if (isHospital) {
       return {
-        cardBg: 'bg-slate-500/10 dark:bg-slate-900/50 border-l-4 border-slate-500 hover:bg-slate-500/15',
-        badgeBg: 'bg-slate-500/15 text-slate-700 dark:text-slate-300 border-slate-500/25',
-        dotColor: 'bg-slate-500'
+        cardBg: 'bg-zinc-500/10 dark:bg-zinc-900/50 border-l-4 border-zinc-500 hover:bg-zinc-500/15',
+        badgeBg: 'bg-zinc-500/15 text-zinc-700 dark:text-zinc-300 border-zinc-500/25',
+        dotColor: 'bg-zinc-500'
       };
     }
     if (slot.isCalendarTask) {
@@ -275,9 +275,9 @@ export const GoogleCalendarScheduleView: React.FC<GoogleCalendarScheduleViewProp
     }
     if (slot.isStudySession) {
       return {
-        cardBg: 'bg-blue-500/10 dark:bg-blue-950/25 border-l-4 border-blue-600 hover:bg-blue-500/15',
-        badgeBg: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30',
-        dotColor: 'bg-blue-600'
+        cardBg: 'bg-[var(--accent-subtle)] border-l-4 border-[var(--accent-border)] hover:bg-[var(--primary-hover)]/15',
+        badgeBg: 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border-[var(--accent-border)]',
+        dotColor: 'bg-[var(--primary-color)]'
       };
     }
     if (slot.source === 'google') {
@@ -310,9 +310,9 @@ export const GoogleCalendarScheduleView: React.FC<GoogleCalendarScheduleViewProp
     }
     // Default Estudo / Treino TRI
     return {
-      cardBg: 'bg-blue-500/10 dark:bg-blue-950/30 border-l-4 border-blue-600 hover:bg-blue-500/15',
-      badgeBg: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30',
-      dotColor: 'bg-blue-600'
+      cardBg: 'bg-[var(--accent-subtle)] border-l-4 border-[var(--accent-border)] hover:bg-[var(--primary-hover)]/15',
+      badgeBg: 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border-[var(--accent-border)]',
+      dotColor: 'bg-[var(--primary-color)]'
     };
   };
 
@@ -380,7 +380,7 @@ export const GoogleCalendarScheduleView: React.FC<GoogleCalendarScheduleViewProp
                   type="button"
                   onClick={() => setViewMode(tab.id as CalendarViewMode)}
                   className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${active
-                    ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-2xs'
+                    ? 'bg-white dark:bg-zinc-900 text-[var(--primary-color)] shadow-2xs'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                     }`}
                 >
@@ -412,7 +412,7 @@ export const GoogleCalendarScheduleView: React.FC<GoogleCalendarScheduleViewProp
                   type="button"
                   onClick={() => setTimelineFilter(f.id as 'todos' | 'tarefas' | 'estudos' | 'google')}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${isActive
-                    ? 'bg-blue-600 text-white shadow-2xs'
+                    ? 'bg-[var(--primary-color)] text-white shadow-2xs'
                     : 'bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700 hover:text-zinc-900 dark:hover:text-white'
                     }`}
                 >
@@ -429,7 +429,7 @@ export const GoogleCalendarScheduleView: React.FC<GoogleCalendarScheduleViewProp
                 type="button"
                 onClick={onSyncAllTasksToGoogle}
                 disabled={isBatchSyncing}
-                className="px-2.5 py-1.5 rounded-xl border border-blue-500/30 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                className="px-2.5 py-1.5 rounded-xl border border-[var(--accent-border)] text-[var(--primary-color)] hover:bg-[var(--accent-subtle)] text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
                 title="Sincronizar blocos adicionados ao Google Agenda"
               >
                 <GoogleIcon className="w-3.5 h-3.5" />
@@ -540,7 +540,7 @@ export const GoogleCalendarScheduleView: React.FC<GoogleCalendarScheduleViewProp
           }}
         >
           <div
-            className="relative w-full max-w-md rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-2xl p-6 space-y-5 animate-in zoom-in-95 duration-200"
+            className="relative w-full max-w-md rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-2xl p-6 space-y-5 animate-in zoom-in-95 duration-200"
             role="dialog"
             aria-modal="true"
             aria-labelledby="add-drawer-title"
@@ -594,10 +594,10 @@ export const GoogleCalendarScheduleView: React.FC<GoogleCalendarScheduleViewProp
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-heading font-bold text-sm text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    <span className="font-heading font-bold text-sm text-zinc-900 dark:text-zinc-100 group-hover:text-[var(--primary-color)] transition-colors">
                       Novo Bloco de Estudo
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 uppercase tracking-wider">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[var(--accent-subtle)] text-[var(--primary-color)] uppercase tracking-wider">
                       Estudo
                     </span>
                   </div>
@@ -731,7 +731,7 @@ const DayView: React.FC<DayViewProps> = ({
   if (dayFilteredEvents.length === 0) {
     return (
       <div className="p-8 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30 text-center space-y-3">
-        <div className="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center mx-auto shadow-2xs">
+        <div className="w-12 h-12 rounded-2xl bg-[var(--accent-subtle)] text-[var(--primary-color)] flex items-center justify-center mx-auto shadow-2xs">
           <Calendar className="w-6 h-6" />
         </div>
         <div className="max-w-md mx-auto space-y-1">
@@ -779,9 +779,9 @@ const DayView: React.FC<DayViewProps> = ({
           <button
             type="button"
             onClick={onOpenAiCommand}
-            className="px-3.5 py-2 rounded-xl border border-blue-500/30 bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 text-xs font-bold flex items-center gap-1.5 shadow-2xs cursor-pointer transition-all"
+            className="px-3.5 py-2 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--primary-color)] text-xs font-bold flex items-center gap-1.5 shadow-2xs cursor-pointer transition-all"
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Layers className="w-3.5 h-3.5" />
             <span>Mentor IA</span>
           </button>
         </div>
@@ -810,7 +810,7 @@ const DayView: React.FC<DayViewProps> = ({
                   {/* Card do Bloco estilo Google Agenda (empilhado no mobile para não esmagar o título) */}
                   <div
                     className={`p-3.5 sm:p-4 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 ${style.cardBg} ${isCurrentActive
-                      ? 'ring-2 ring-blue-500/50 shadow-md'
+                      ? 'ring-2 ring-[var(--primary-color)]/30 shadow-md'
                       : isPast
                         ? 'opacity-70'
                         : 'shadow-2xs'
@@ -840,7 +840,7 @@ const DayView: React.FC<DayViewProps> = ({
 
                           {/* Badges de Categoria: Distinção Clara entre Obrigação vs Sessão de Estudo */}
                           {slot.isStudySession ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]">
                               <Clock className="w-2.5 h-2.5" />
                               Sessão de Estudo
                             </span>
@@ -864,7 +864,7 @@ const DayView: React.FC<DayViewProps> = ({
 
                           {/* Quantidade de Questões em Destaque */}
                           {slot.questionsCount !== undefined && slot.questionsCount > 0 && (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-600/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 font-mono">
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)] font-mono">
                               {slot.questionsCount}Q ({slot.correctCount || 0} acertos)
                             </span>
                           )}
@@ -878,7 +878,7 @@ const DayView: React.FC<DayViewProps> = ({
 
                           {slot.isAiSuggested && (
                             <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
-                              <Sparkles className="w-2.5 h-2.5" />
+                              <Layers className="w-2.5 h-2.5" />
                               Sugerido por IA
                             </span>
                           )}
@@ -917,7 +917,7 @@ const DayView: React.FC<DayViewProps> = ({
                             type="button"
                             onClick={() => onExportSlotToGoogle(slot)}
                             disabled={exportingSlotId === slot.id}
-                            className="px-2 py-1.5 rounded-lg border border-blue-500/25 bg-blue-50/50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 hover:bg-blue-100/70 text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer disabled:opacity-50"
+                            className="px-2 py-1.5 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--primary-color)] hover:bg-[var(--accent-subtle)] text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer disabled:opacity-50"
                             title="Salvar no Google Agenda"
                           >
                             <GoogleIcon className="w-3 h-3" />
@@ -1016,7 +1016,7 @@ const WeekView: React.FC<WeekViewProps> = ({
               </span>
               <div
                 className={`w-7 h-7 mx-auto rounded-full flex items-center justify-center font-bold text-xs mt-0.5 ${isToday
-                  ? 'bg-blue-600 text-white shadow-2xs'
+                  ? 'bg-[var(--primary-color)] text-white shadow-2xs'
                   : 'text-zinc-800 dark:text-zinc-200'
                   }`}
               >
@@ -1046,7 +1046,7 @@ const WeekView: React.FC<WeekViewProps> = ({
               key={colIdx}
               onClick={() => onSelectDate(d)}
               className={`p-1.5 rounded-xl border border-dashed flex flex-col gap-1.5 cursor-pointer transition-all ${isToday
-                ? 'border-blue-500/40 bg-blue-50/20 dark:bg-blue-950/20'
+                ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)]'
                 : 'border-zinc-200/60 dark:border-zinc-800/60 hover:border-zinc-300 dark:hover:border-zinc-700'
                 }`}
             >
@@ -1113,7 +1113,7 @@ const YearView: React.FC<YearViewProps> = ({
               key={mIdx}
               onClick={() => onSelectDate(new Date(currentYear, mIdx, 1))}
               className={`p-3 rounded-2xl border cursor-pointer transition-all ${isCurrentMonth
-                ? 'border-blue-500/40 bg-blue-50/15 dark:bg-blue-950/20'
+                ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)]'
                 : 'border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
                 }`}
             >
@@ -1156,16 +1156,16 @@ const YearView: React.FC<YearViewProps> = ({
                         onSelectDate(new Date(currentYear, mIdx, dayNum));
                       }}
                       className={`py-0.5 rounded relative cursor-pointer ${isToday
-                        ? 'bg-blue-600 text-white font-bold'
+                        ? 'bg-[var(--primary-color)] text-white font-bold'
                         : hasEvents
-                          ? 'font-bold text-blue-600 dark:text-blue-400 bg-blue-500/10 hover:bg-blue-500/20'
+                          ? 'font-bold text-[var(--primary-color)] bg-[var(--accent-subtle)] hover:bg-[var(--primary-hover)]/20'
                           : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                         }`}
                       title={`${dayNum} de ${mName}${hasEvents ? ' (Possui compromissos)' : ''}`}
                     >
                       {dayNum}
                       {hasEvents && !isToday && (
-                        <span className="w-1 h-1 rounded-full bg-blue-500 absolute bottom-0.5 left-1/2 -translate-x-1/2" />
+                        <span className="w-1 h-1 rounded-full bg-[var(--primary-color)] absolute bottom-0.5 left-1/2 -translate-x-1/2" />
                       )}
                     </span>
                   );

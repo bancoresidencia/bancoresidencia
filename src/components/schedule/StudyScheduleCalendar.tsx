@@ -267,7 +267,7 @@ export const StudyScheduleCalendar: React.FC<StudyScheduleCalendarProps> = ({
               <div
                 key={col.dateStr}
                 className={`flex flex-col p-3 space-y-2.5 ${
-                  col.isToday ? 'bg-blue-50/20 dark:bg-blue-950/10' : 'bg-transparent'
+                  col.isToday ? 'bg-[var(--accent-subtle)]' : 'bg-transparent'
                 }`}
               >
                 <div className="flex items-center justify-between pb-2 border-b border-zinc-200/60 dark:border-zinc-800/60">

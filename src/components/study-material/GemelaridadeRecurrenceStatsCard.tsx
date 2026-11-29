@@ -10,7 +10,7 @@ import {
 import {
   BarChart3,
   TrendingUp,
-  Sparkles,
+  Layers,
   Info
 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
@@ -334,8 +334,8 @@ export const GemelaridadeRecurrenceStatsCard: React.FC<Props> = ({ topic = 'cori
           <div>
             <h3 className="font-heading font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
               {currentDataset.title}
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-                <Sparkles className="w-3 h-3" /> Censo Oficial
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]">
+                <Layers className="w-3 h-3" /> Censo Oficial
               </span>
             </h3>
             <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
@@ -412,7 +412,7 @@ export const GemelaridadeRecurrenceStatsCard: React.FC<Props> = ({ topic = 'cori
 
           <div className="mt-2 text-center">
             <span className="text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center justify-center gap-1.5">
-              <TrendingUp className="w-3.5 h-3.5 text-blue-500" />
+              <TrendingUp className="w-3.5 h-3.5 text-[var(--primary-color)]" />
               Total mapeado no tema: <strong>{currentDataset.totalQuestions} questões</strong>
             </span>
           </div>
@@ -465,7 +465,7 @@ export const GemelaridadeRecurrenceStatsCard: React.FC<Props> = ({ topic = 'cori
                           ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/20'
                           : item.priority === 'Alta'
                             ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20'
-                            : 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/20'
+                            : 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]'
                       }`}
                     >
                       {item.priority}

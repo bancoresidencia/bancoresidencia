@@ -5,7 +5,6 @@ import React, { useEffect, useState, useMemo, useRef } from 'react';
 import {
   Clock,
   Calendar,
-  Sparkles,
   CheckCircle2,
   AlertTriangle,
   Play,
@@ -46,7 +45,7 @@ const MermaidDiagram = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="p-6 my-4 rounded-xl border border-dashed border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900/50 flex items-center justify-center text-xs text-slate-400 animate-pulse">
+      <div className="p-6 my-4 rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50 flex items-center justify-center text-xs text-zinc-400 animate-pulse">
         Carregando esquema decisório...
       </div>
     )
@@ -868,7 +867,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
     const nextIdx = (activeKeyPointIndex + 1) % totalKeyPoints;
 
     return (
-      <div className="my-10 p-5 sm:p-6 rounded-3xl bg-zinc-50/70 dark:bg-zinc-900/40 border border-zinc-200/90 dark:border-zinc-800 space-y-4">
+      <div className="my-10 p-5 sm:p-6 rounded-2xl bg-zinc-50/70 dark:bg-zinc-900/40 border border-zinc-200/90 dark:border-zinc-800 space-y-4">
         {/* Cabeçalho do Carrossel de Pontos-Chave */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -1376,7 +1375,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
           elements.push(
             <div
               key={`diff-${key}`}
-              className="my-8 rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#121215] overflow-hidden shadow-xs"
+              className="my-8 rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#121215] overflow-hidden shadow-xs"
             >
               <div className="px-5 py-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3 bg-zinc-50/60 dark:bg-zinc-900/50">
                 <div className="flex items-center gap-2.5">
@@ -1395,7 +1394,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
                     </p>
                   </div>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-500/15 text-blue-700 dark:text-blue-400 border border-blue-500/30">
+                <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]">
                   Diferencial Canônico
                 </span>
               </div>
@@ -1485,7 +1484,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
           elements.push(
             <div
               key={`score-${key}`}
-              className="my-8 rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#121215] overflow-hidden shadow-xs"
+              className="my-8 rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#121215] overflow-hidden shadow-xs"
             >
               <div className="px-5 py-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3 bg-zinc-50/60 dark:bg-zinc-900/50">
                 <div className="flex items-center gap-2.5">
@@ -1644,7 +1643,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         elements.push(
           <div
             key={`math-cases-${key}`}
-            className="my-6 p-5 sm:p-6 rounded-3xl bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200/90 dark:border-zinc-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5 not-prose"
+            className="my-6 p-5 sm:p-6 rounded-2xl bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200/90 dark:border-zinc-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5 not-prose"
           >
             <div className="flex items-center gap-3 shrink-0">
               <div
@@ -1947,7 +1946,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
             key={index}
             className="my-4 p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 dark:bg-emerald-500/10 text-emerald-900 dark:text-emerald-300 text-xs sm:text-sm flex gap-3 items-start"
           >
-            <Sparkles className="w-5 h-5 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
+            <BookOpen className="w-5 h-5 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
             <div className="space-y-1">
               <strong className="block font-bold">Atualização de Diretriz Oficial</strong>
               <div>{renderInlineFormatting(trimmed.replace('> [!IMPORTANT]', '').trim(), consumedIds)}</div>
@@ -2169,7 +2168,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
       </div>
 
       {/* Cabeçalho do Material Limpo (Largura total harmonizada com o restante do site) */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 shadow-xs space-y-3">
+      <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 shadow-xs space-y-3">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <Badge variant="secondary" size="sm">
             {material.specialty}
@@ -2273,14 +2272,14 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
-              <span className="font-heading font-black text-sm text-slate-900 dark:text-white flex items-center gap-2">
+              <span className="font-heading font-black text-sm text-zinc-900 dark:text-white flex items-center gap-2">
                 <BookOpen className="w-4 h-4" />
                 <span>Navegação no Resumo</span>
               </span>
               <button
                 type="button"
                 onClick={() => setIsMobileTocOpen(false)}
-                className="w-10 h-10 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-zinc-200 cursor-pointer"
+                className="w-10 h-10 flex items-center justify-center rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
                 aria-label="Fechar sumário"
               >
                 <X className="w-5 h-5" />
@@ -2327,14 +2326,14 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         onTouchEnd={() => {
           window.setTimeout(() => handleArticleMouseUp(), 60);
         }}
-        className={`p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 shadow-xs prose prose-zinc dark:prose-invert max-w-none relative isolate overflow-hidden ${selectionColorClass}`}
+        className={`p-4 sm:p-8 rounded-2xl sm:rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 shadow-xs prose prose-zinc dark:prose-invert max-w-none relative isolate overflow-hidden ${selectionColorClass}`}
       >
         <StudyInkLayer content={`material:${material.id}`} />
         {renderMarkdownContent(material.markdownContent)}
       </article>
 
       {/* Rodapé de Ação */}
-      <div className="p-6 rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="p-6 rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
           <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
             Fixar este conteúdo na memória

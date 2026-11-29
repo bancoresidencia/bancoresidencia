@@ -5,7 +5,7 @@ import {
   ArrowRight,
   Brain,
   GitBranch,
-  Sparkles,
+  Layers,
   LucideIcon
 } from 'lucide-react';
 
@@ -83,7 +83,7 @@ export const ANATOMICAL_SCENES: JourneyScene[] = [
   {
     id: 'hippocampus',
     structure: 'Hipocampo',
-    icon: Sparkles,
+    icon: Layers,
     phases: [
       {
         title: 'A estrela da consolidação.',
@@ -340,7 +340,7 @@ export const LandingUnifiedBrainCard = memo(function LandingUnifiedBrainCard({
       ========================================================================= */}
       <article
         aria-label={`Estrutura Neuroanatômica: ${currentScene.structure}`}
-        className="relative overflow-hidden w-full rounded-3xl border p-5 sm:p-6 lg:p-7 text-left select-none transition-colors duration-200 transform-gpu will-change-[transform,opacity] contain-paint border-zinc-200/90 dark:border-zinc-800/90 bg-white/94 dark:bg-zinc-950/94 backdrop-blur-md shadow-[0_20px_50px_rgba(15,23,42,0.12)] dark:shadow-[0_24px_55px_rgba(0,0,0,0.75)]"
+        className="relative overflow-hidden w-full rounded-2xl border p-5 sm:p-6 lg:p-7 text-left select-none transition-colors duration-200 transform-gpu will-change-[transform,opacity] contain-paint border-zinc-200/90 dark:border-zinc-800/90 bg-white/94 dark:bg-zinc-950/94 backdrop-blur-md shadow-[0_20px_50px_rgba(15,23,42,0.12)] dark:shadow-[0_24px_55px_rgba(0,0,0,0.75)]"
       >
         {/* Friso luminoso sutil no topo (Laser Rim Highlight) */}
         <div

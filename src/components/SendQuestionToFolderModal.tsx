@@ -85,18 +85,18 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/70 backdrop-blur-sm animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-2xl flex flex-col max-h-[88dvh] overflow-hidden"
+        className="w-full max-w-lg bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl flex flex-col max-h-[88dvh] overflow-hidden"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-send-folder-title"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabeçalho */}
-        <div className="flex items-center justify-between p-5 border-b border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-between p-5 border-b border-zinc-100 dark:border-zinc-800">
           <div className="flex items-center gap-2.5">
             <div
               className="w-9 h-9 rounded-2xl flex items-center justify-center border shadow-xs"
@@ -109,10 +109,10 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
               <FolderPlus className="w-4 h-4" />
             </div>
             <div>
-              <h3 id="modal-send-folder-title" className="text-base font-bold text-slate-900 dark:text-white font-heading">
+              <h3 id="modal-send-folder-title" className="text-base font-bold text-zinc-900 dark:text-white font-heading">
                 Salvar Questão em uma Pasta
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 Selecione a pasta onde deseja guardar esta questão para revisar depois
               </p>
             </div>
@@ -127,18 +127,18 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
 
         {/* Card Resumo da Questão */}
         <div className="px-5 pt-4">
-          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 text-xs">
+          <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3 text-xs">
             <div className="space-y-0.5 truncate">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-slate-900 dark:text-white">{question.code}</span>
-                <span className="text-slate-400">•</span>
-                <span className="text-slate-600 dark:text-slate-400">{question.institution} ({question.year})</span>
+                <span className="font-bold text-zinc-900 dark:text-white">{question.code}</span>
+                <span className="text-zinc-400">•</span>
+                <span className="text-zinc-600 dark:text-zinc-400">{question.institution} ({question.year})</span>
               </div>
-              <p className="text-[11px] text-slate-500 truncate">
+              <p className="text-[11px] text-zinc-500 truncate">
                 {question.especialidade} {question.tema ? `› ${question.tema}` : ''}
               </p>
             </div>
-            <span className="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">
+            <span className="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--accent-subtle)] text-[var(--primary-color)]">
               {question.difficulty || 'Média'}
             </span>
           </div>
@@ -155,7 +155,7 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
         {/* Árvore de Pastas (3 Níveis) */}
         <div className="p-5 space-y-3 overflow-y-auto flex-1">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-slate-700 dark:text-slate-300">
+            <span className="font-bold text-zinc-700 dark:text-zinc-300">
               Pastas do Aluno (Hierarquia até 3 Níveis):
             </span>
             <button
@@ -171,7 +171,7 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
 
           {/* Form Rápido de Criar Pasta */}
           {isCreatingNewFolder && (
-            <form onSubmit={handleQuickCreate} className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-2.5 animate-in fade-in">
+            <form onSubmit={handleQuickCreate} className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 space-y-2.5 animate-in fade-in">
               <input
                 type="text"
                 value={newFolderName}
@@ -204,14 +204,14 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
                 <button
                   type="button"
                   onClick={() => setIsCreatingNewFolder(false)}
-                  className="px-3 py-1 rounded-lg text-xs text-slate-500 hover:text-slate-800 dark:hover:text-white"
+                  className="px-3 py-1 rounded-lg text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-white"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={!newFolderName.trim()}
-                  className="px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 disabled:opacity-40"
+                  className="px-3 py-1 rounded-lg bg-[var(--primary-color)] text-white text-xs font-bold hover:bg-[var(--primary-hover)] disabled:opacity-40"
                 >
                   Criar Pasta
                 </button>
@@ -220,9 +220,9 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
           )}
 
           {/* Renderização da Árvore de 3 Níveis */}
-          <div className="space-y-1.5 border border-slate-200 dark:border-slate-800 rounded-2xl p-2 bg-slate-50/40 dark:bg-slate-950/30">
+          <div className="space-y-1.5 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-2 bg-zinc-50/40 dark:bg-zinc-950/30">
             {rootFolders.length === 0 ? (
-              <p className="text-xs text-slate-400 text-center py-4">Nenhuma pasta criada ainda. Clique em &quot;Nova Pasta&quot; acima para começar!</p>
+              <p className="text-xs text-zinc-400 text-center py-4">Nenhuma pasta criada ainda. Clique em &quot;Nova Pasta&quot; acima para começar!</p>
             ) : (
               rootFolders.map((root) => {
                 const subfolders = getSubfolders(root.id);
@@ -234,10 +234,10 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
                     {/* Nível 1 - Pasta Maior */}
                     <div
                       onClick={() => handleSelectFolder(root)}
-                      className={`flex items-center justify-between p-2 rounded-xl text-xs cursor-pointer transition-all hover:bg-slate-100 dark:hover:bg-slate-900 ${
+                      className={`flex items-center justify-between p-2 rounded-xl text-xs cursor-pointer transition-all hover:bg-zinc-100 dark:hover:bg-zinc-900 ${
                         isRootSaved
                           ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-300 dark:border-emerald-700'
-                          : 'text-slate-700 dark:text-slate-200 font-semibold'
+                          : 'text-zinc-700 dark:text-zinc-200 font-semibold'
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
@@ -248,7 +248,7 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
                               e.stopPropagation();
                               toggleFolder(root.id);
                             }}
-                            className="w-8 h-8 -ml-1.5 -my-1 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800 shrink-0 touch-manipulation"
+                            className="w-8 h-8 -ml-1.5 -my-1 rounded-lg flex items-center justify-center text-zinc-400 hover:text-zinc-700 dark:hover:text-white hover:bg-zinc-200/60 dark:hover:bg-zinc-800 shrink-0 touch-manipulation"
                             aria-label={isOpen ? 'Recolher subpastas' : 'Expandir subpastas'}
                           >
                             {isOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
@@ -256,9 +256,9 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
                         ) : (
                           <span className="w-3.5" />
                         )}
-                        <FolderIcon className="w-4 h-4 text-blue-500 shrink-0" />
+                        <FolderIcon className="w-4 h-4 text-[var(--primary-color)] shrink-0" />
                         <span className="truncate">{root.name}</span>
-                        <span className="text-[10px] text-slate-400 font-normal hidden xs:inline">(Nível 1)</span>
+                        <span className="text-[10px] text-zinc-400 font-normal hidden xs:inline">(Nível 1)</span>
                       </div>
                       <div className="shrink-0 flex items-center gap-1.5">
                         {isRootSaved && (
@@ -266,13 +266,13 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
                             <Check className="w-2.5 h-2.5" /> Salva
                           </span>
                         )}
-                        <span className="text-[10px] text-slate-400 hover:text-blue-500">Enviar →</span>
+                        <span className="text-[10px] text-zinc-400 hover:text-[var(--primary-color)]">Enviar →</span>
                       </div>
                     </div>
 
                     {/* Nível 2 - Subpastas */}
                     {isOpen && subfolders.length > 0 && (
-                      <div className="pl-6 space-y-1 border-l-2 border-slate-200 dark:border-slate-800 ml-3">
+                      <div className="pl-6 space-y-1 border-l-2 border-zinc-200 dark:border-zinc-800 ml-3">
                         {subfolders.map((sub) => {
                           const subSubfolders = getSubfolders(sub.id);
                           const isSubOpen = openFolderIds[sub.id];
@@ -282,10 +282,10 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
                             <div key={sub.id} className="space-y-1">
                               <div
                                 onClick={() => handleSelectFolder(sub)}
-                                className={`flex items-center justify-between p-1.5 px-2 rounded-lg text-xs cursor-pointer transition-all hover:bg-slate-100 dark:hover:bg-slate-900 ${
+                                className={`flex items-center justify-between p-1.5 px-2 rounded-lg text-xs cursor-pointer transition-all hover:bg-zinc-100 dark:hover:bg-zinc-900 ${
                                   isSubSaved
                                     ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-300 dark:border-emerald-700'
-                                    : 'text-slate-600 dark:text-slate-300'
+                                    : 'text-zinc-600 dark:text-zinc-300'
                                 }`}
                               >
                                 <div className="flex items-center gap-2 min-w-0">
@@ -296,7 +296,7 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
                                         e.stopPropagation();
                                         toggleFolder(sub.id);
                                       }}
-                                      className="w-8 h-8 -ml-1.5 -my-1 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800 shrink-0 touch-manipulation"
+                                      className="w-8 h-8 -ml-1.5 -my-1 rounded-lg flex items-center justify-center text-zinc-400 hover:text-zinc-700 dark:hover:text-white hover:bg-zinc-200/60 dark:hover:bg-zinc-800 shrink-0 touch-manipulation"
                                       aria-label={isSubOpen ? 'Recolher subpastas' : 'Expandir subpastas'}
                                     >
                                       {isSubOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
@@ -306,7 +306,7 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
                                   )}
                                   <FolderIcon className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                                   <span className="truncate">{sub.name}</span>
-                                  <span className="text-[10px] text-slate-400 font-normal hidden xs:inline">(Nível 2)</span>
+                                  <span className="text-[10px] text-zinc-400 font-normal hidden xs:inline">(Nível 2)</span>
                                 </div>
                                 <div className="shrink-0 flex items-center gap-1.5">
                                   {isSubSaved && (
@@ -314,23 +314,23 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
                                       <Check className="w-2.5 h-2.5" /> Salva
                                     </span>
                                   )}
-                                  <span className="text-[10px] text-slate-400 hover:text-blue-500">Enviar →</span>
+                                  <span className="text-[10px] text-zinc-400 hover:text-[var(--primary-color)]">Enviar →</span>
                                 </div>
                               </div>
 
                               {/* Nível 3 - Sub-subpastas */}
                               {isSubOpen && subSubfolders.length > 0 && (
-                                <div className="pl-6 space-y-1 border-l-2 border-slate-200 dark:border-slate-800 ml-3">
+                                <div className="pl-6 space-y-1 border-l-2 border-zinc-200 dark:border-zinc-800 ml-3">
                                   {subSubfolders.map((sub3) => {
                                     const isSub3Saved = savedFolderIds.includes(sub3.id);
                                     return (
                                       <div
                                         key={sub3.id}
                                         onClick={() => handleSelectFolder(sub3)}
-                                        className={`flex items-center justify-between p-1.5 px-2 rounded-lg text-xs cursor-pointer transition-all hover:bg-slate-100 dark:hover:bg-slate-900 ${
+                                        className={`flex items-center justify-between p-1.5 px-2 rounded-lg text-xs cursor-pointer transition-all hover:bg-zinc-100 dark:hover:bg-zinc-900 ${
                                           isSub3Saved
                                             ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-300 dark:border-emerald-700'
-                                            : 'text-slate-500 dark:text-slate-400'
+                                            : 'text-zinc-500 dark:text-zinc-400'
                                         }`}
                                       >
                                         <div className="flex items-center gap-2 min-w-0">
@@ -344,7 +344,7 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
                                               <Check className="w-2.5 h-2.5" /> Salva
                                             </span>
                                           )}
-                                          <span className="text-[10px] text-slate-400 hover:text-purple-500">Enviar →</span>
+                                          <span className="text-[10px] text-zinc-400 hover:text-purple-500">Enviar →</span>
                                         </div>
                                       </div>
                                     );
@@ -364,11 +364,11 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
         </div>
 
         {/* Rodapé */}
-        <div className="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex justify-end">
+        <div className="p-4 border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             Fechar
           </button>

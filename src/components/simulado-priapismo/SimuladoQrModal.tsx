@@ -63,26 +63,26 @@ export const SimuladoQrModal: React.FC<SimuladoQrModalProps> = ({ isOpen, onClos
             <QrCode className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">QR Code de Acesso</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Escaneie com a câmera do celular</p>
+            <h3 className="text-base font-bold text-zinc-900 dark:text-white">QR Code de Acesso</h3>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">Escaneie com a câmera do celular</p>
           </div>
         </div>
 
         {/* QR Code Container */}
-        <div className="flex flex-col items-center justify-center p-4 my-2 rounded-xl bg-white border border-slate-200 dark:border-slate-800 shadow-inner">
+        <div className="flex flex-col items-center justify-center p-4 my-2 rounded-xl bg-white border border-zinc-200 dark:border-zinc-800 shadow-inner">
           <img
             src="/qr-priapismo.svg"
             alt="QR Code Simulado Priapismo"
             className="w-48 h-48 object-contain"
           />
-          <span className="text-[11px] font-semibold text-slate-500 mt-2 tracking-wide uppercase">
+          <span className="text-[11px] font-semibold text-zinc-500 mt-2 tracking-wide uppercase">
             Acesso Direto • 2 Questões
           </span>
         </div>
 
         {/* URL Box */}
-        <div className="mt-4 flex items-center gap-2 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-xs">
-          <span className="truncate flex-1 font-mono text-slate-700 dark:text-slate-300 select-all">
+        <div className="mt-4 flex items-center gap-2 p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-xs">
+          <span className="truncate flex-1 font-mono text-zinc-700 dark:text-zinc-300 select-all">
             {url}
           </span>
           <button

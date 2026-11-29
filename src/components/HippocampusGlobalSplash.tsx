@@ -25,7 +25,7 @@ export function HippocampusGlobalSplash() {
         observer.disconnect();
         setIsExiting(true);
       }
-    }, 2200);
+    }, 350);
 
     const wordmarkAnimations = wordmarkRef.current?.getAnimations() ?? [];
     void Promise.allSettled(wordmarkAnimations.map((animation) => animation.finished)).then(() => {
@@ -56,9 +56,9 @@ export function HippocampusGlobalSplash() {
       <noscript><style>{'.hippo-opening-splash { display: none; }'}</style></noscript>
       <style>{`
         .hippo-opening-splash {
-          --hippo-opening-fade: 240ms;
+          --hippo-opening-fade: 180ms;
           transition:
-            opacity var(--hippo-opening-fade) ease-in-out,
+            opacity var(--hippo-opening-fade) ease-out,
             visibility 0s linear var(--hippo-opening-fade);
         }
 
@@ -70,8 +70,8 @@ export function HippocampusGlobalSplash() {
 
         .hippo-opening-brand {
           --hippo-opening-symbol-width: 64px;
-          --hippo-opening-draw-duration: 1450ms;
-          --hippo-opening-slide: 450ms cubic-bezier(0.4, 0, 0.2, 1) var(--hippo-opening-draw-duration) both;
+          --hippo-opening-draw-duration: 160ms;
+          --hippo-opening-slide: 100ms cubic-bezier(0.4, 0, 0.2, 1) var(--hippo-opening-draw-duration) both;
           animation: hippo-opening-center var(--hippo-opening-slide);
         }
 

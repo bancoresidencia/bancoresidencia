@@ -10,7 +10,6 @@ import {
   Trophy,
   ArrowRight,
   Play,
-  Sparkles,
   Zap,
   Sun,
   Sunset,
@@ -42,7 +41,8 @@ import {
   BookmarkPlus,
   RefreshCw,
   Plus,
-  LayoutGrid,  Eye,
+  LayoutGrid,
+  Eye,
   EyeOff,
   ZoomIn,
 } from 'lucide-react';
@@ -86,7 +86,7 @@ import { searchDirectExams, getFeaturedInstitutions } from '@/services/officialE
 import { OfficialExamModalityKey, OfficialInstitution, OfficialExamItem } from '@/types/officialExams';
 import { useDashboardLayout } from '@/hooks/useDashboardLayout';
 import { DEFAULT_HOME_CARDS } from './dashboard/dashboardDefaults';
-import { CLINICAL_TIPS_DATABASE, ClinicalTipItem } from '@/data/clinicalTipsData';
+import type { ClinicalTipItem } from '@/data/clinicalTipsData';
 import { CRITICAL_SUBTOPICS_MAP, DETAILED_MNEMONICS_MAP } from '@/data/dashboardMnemonicsData';
 
 import { FigmaCardWrapper } from './dashboard/FigmaCardWrapper';
@@ -666,6 +666,32 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
   const [studyResumeTab, setStudyResumeTab] = useState<'cadernos' | 'provas' | 'simulados'>('provas');
 
   // Dica do Dia: Seleciona 1 dica diária determinística baseada no que o aluno já estudou (resumos, flashcards ou questões)
+  // Catálogo de dicas clínicas carregado sob demanda (tira 797 KB do bundle síncrono inicial)
+  const [clinicalTipsDb, setClinicalTipsDb] = useState<ClinicalTipItem[]>(() => [
+    {
+      id: 'tip-loading-placeholder',
+      category: 'criterios',
+      categoryLabel: 'Revisão Rápida',
+      title: 'Carregando dica do dia...',
+      specialty: 'Clínica Médica',
+      tema: 'Revisão Clínica',
+      provenanceDefault: 'Diretrizes Oficiais',
+      chips: [],
+      rule: 'Sincronizando catálogo de dicas clínicas de alto rendimento.'
+    }
+  ]);
+  useEffect(() => {
+    let cancelled = false;
+    void import('@/data/clinicalTipsData').then((mod) => {
+      if (!cancelled && mod.CLINICAL_TIPS_DATABASE.length > 0) {
+        setClinicalTipsDb(mod.CLINICAL_TIPS_DATABASE);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const activeClinicalTip = React.useMemo<ClinicalTipItem>(() => {
     const seenTopics = new Set<string>();
 
@@ -724,9 +750,9 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
     } catch (_) { }
 
     // Filtra prioritariamente dicas dos subfocos, focos e temas estudados (com fallback suave)
-    let pool = CLINICAL_TIPS_DATABASE;
+    let pool = clinicalTipsDb;
     if (seenTopics.size > 0) {
-      const filtered = CLINICAL_TIPS_DATABASE.filter((tip) => {
+      const filtered = clinicalTipsDb.filter((tip) => {
         const spec = tip.specialty.toLowerCase();
         const tema = tip.tema ? tip.tema.toLowerCase() : '';
         const foco = tip.foco ? tip.foco.toLowerCase() : '';
@@ -750,8 +776,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
     const dayOfYear = Math.floor((now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / 86400000);
     const dayIndex = Math.abs(dayOfYear) % pool.length;
 
-    return pool[dayIndex] || CLINICAL_TIPS_DATABASE[0];
-  }, [userAnswers, allLists]);
+    return pool[dayIndex] || clinicalTipsDb[0];
+  }, [userAnswers, allLists, clinicalTipsDb]);
 
   // Identificação do caderno mais recente com fallback automático para o último não terminado
   const activeCaderno = React.useMemo(() => {
@@ -854,10 +880,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
       label: 'Clínica Médica',
       filterName: 'Clínica Médica',
       icon: Stethoscope,
-      colorHex: '#3B82F6',
-      bgLight: 'bg-blue-500/10',
-      textClass: 'text-blue-600 dark:text-blue-400',
-      borderClass: 'border-blue-500/20'
+      colorHex: '#0284C7',
+      bgLight: 'bg-sky-500/10',
+      textClass: 'text-sky-600 dark:text-sky-400',
+      borderClass: 'border-sky-500/20'
     },
     {
       id: 'cirurgia',
@@ -916,7 +942,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
     if (total === 0) return { label: 'Sem dados', color: 'text-zinc-400 dark:text-zinc-500 bg-zinc-500/10 border-zinc-500/20' };
     if (total < 10) return { label: 'Calibrando', color: 'text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/80 border-zinc-200 dark:border-zinc-700/60' };
     if (accuracy >= 75) return { label: 'Forte', color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20' };
-    if (accuracy >= 60) return { label: 'Regular', color: 'text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/20' };
+    if (accuracy >= 60) return { label: 'Regular', color: 'text-[var(--primary-color)] bg-[var(--accent-subtle)] border-[var(--accent-border)]' };
     return { label: 'Reforçar', color: 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20' };
   };
 
@@ -1234,13 +1260,13 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
   const [devSearchQuery, setDevSearchQuery] = useState<string>('');
   const [devSpecialtyFilter, setDevSpecialtyFilter] = useState<string>('Todas');
 
-  const displayedClinicalTip = (devCardIndex !== null && CLINICAL_TIPS_DATABASE[devCardIndex])
-    ? CLINICAL_TIPS_DATABASE[devCardIndex]
+  const displayedClinicalTip = (devCardIndex !== null && clinicalTipsDb[devCardIndex])
+    ? clinicalTipsDb[devCardIndex]
     : activeClinicalTip;
 
   const currentTipIndex = devCardIndex !== null
     ? devCardIndex
-    : CLINICAL_TIPS_DATABASE.findIndex(t => t.id === activeClinicalTip?.id);
+    : clinicalTipsDb.findIndex(t => t.id === activeClinicalTip?.id);
 
   // 3.1. Estado de favoritar Dica do Dia no FSRS (persistido no localStorage)
   const [savedTipState, setSavedTipState] = useState<boolean>(() => {
@@ -3024,18 +3050,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
               >
                 <section
                   style={staggerStyle}
-                  className="relative overflow-hidden bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)] rounded-2xl p-5 sm:p-7 shadow-xs min-h-[154px] sm:min-h-[172px] flex flex-col justify-between"
+                  className="relative overflow-hidden bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)] rounded-2xl p-4 sm:p-5 shadow-xs min-h-[154px] sm:min-h-[164px] flex flex-col justify-between"
                 >
-                  <div
-                    className="absolute -right-16 -top-16 w-80 h-80 rounded-full blur-3xl opacity-12 pointer-events-none"
-                    style={{ backgroundColor: accentConfig.primaryHex }}
-                  />
-                  <div
-                    className="absolute -left-12 -bottom-12 w-64 h-64 rounded-full blur-3xl opacity-8 pointer-events-none"
-                    style={{ backgroundColor: accentConfig.timeAccent?.hex || accentConfig.primaryHex }}
-                  />
 
-                  <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-6">
+                  <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5">
                     <div className="space-y-2 flex-1 min-w-0">
                       {/* Ícone de Período (Manhã, Tarde ou Noite) & Plano */}
                       <div className="flex items-center gap-2">
@@ -3064,7 +3082,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                       </div>
 
                       {/* Título Conversacional Direto com o Nome do Aluno */}
-                      <h1 className="font-heading text-2xl sm:text-3xl lg:text-[32px] font-black tracking-[-0.035em] text-zinc-950 dark:text-white leading-tight">
+                      <h1 className="font-heading text-2xl sm:text-[26px] font-extrabold tracking-[-0.028em] text-zinc-950 dark:text-white leading-tight">
                         <span>{greeting.text}, </span>
                         <span
                           className="inline-block"
@@ -3205,8 +3223,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                           </div>
                         </div>
 
-                        <div className="text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
-                          <Sparkles className="w-3 h-3 text-amber-500" />
+                        <div className="text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5 tabular-nums">
+                          <Activity className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                           <span>
                             Ritmo Semanal: <strong>{weeklyAnswered} / {weeklyTarget} Questões</strong> ({weeklyPct}% concluído)
                           </span>
@@ -3262,9 +3280,9 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         >
                           <Flame className="w-4 h-4 fill-current" />
                         </div>
-                        <h2 className="text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wider">
+                        <span className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-[0.06em]">
                           Sequência
-                        </h2>
+                        </span>
                       </div>
 
                       <Button
@@ -3661,9 +3679,9 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         >
                           <Award className="w-4 h-4" />
                         </div>
-                        <h2 className="text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wider">
+                        <span className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-[0.06em]">
                           Aproveitamento
-                        </h2>
+                        </span>
                       </div>
 
                       {/* Seletor Interativo de Período com Sliding Pill 60fps */}
@@ -3677,8 +3695,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                           type="button"
                           onClick={() => setAccuracyPeriod('geral')}
                           className={`relative z-10 text-[10px] px-2 py-0.5 rounded-md font-bold transition-colors cursor-pointer text-center ${accuracyPeriod === 'geral'
-                              ? ''
-                              : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
+                            ? ''
+                            : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
                             }`}
                           style={accuracyPeriod === 'geral' ? { color: activePillColor } : undefined}
                         >
@@ -3688,8 +3706,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                           type="button"
                           onClick={() => setAccuracyPeriod('7d')}
                           className={`relative z-10 text-[10px] px-2 py-0.5 rounded-md font-bold transition-colors cursor-pointer text-center ${accuracyPeriod === '7d'
-                              ? ''
-                              : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
+                            ? ''
+                            : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
                             }`}
                           style={accuracyPeriod === '7d' ? { color: activePillColor } : undefined}
                         >
@@ -3819,9 +3837,9 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         >
                           <Medal className={`w-4 h-4 transition-transform duration-300 ${isMedalAnimating ? 'scale-125' : ''}`} />
                         </div>
-                        <h2 className="text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wider">
+                        <span className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-[0.06em]">
                           Percentil Oficial
-                        </h2>
+                        </span>
                       </div>
                       {!isPercentileCalibrating ? (
                         <Badge variant="default" size="sm" className="font-sans">
@@ -4014,9 +4032,9 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                     </div>
 
                     <div>
-                      <h4 className="font-heading text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+                      <h2 className="font-heading text-[15px] font-bold tracking-[-0.016em] text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
                         <span>Praticar {recommendedArea.label}</span>
-                      </h4>
+                      </h2>
                       <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed mt-0.5 card-height-compact-hide">
                         {recommendedArea.hasData
                           ? 'Foco prioritário de alavancagem para elevar seu percentil.'
@@ -4065,7 +4083,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                     <div className="pt-2.5 space-y-2 border-t border-zinc-100 dark:border-zinc-800/80 animate-in fade-in duration-200">
                       <div className="flex items-center justify-between text-[11px]">
                         <span className="font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
-                          <Target className="w-3.5 h-3.5 text-blue-500" />
+                          <Target className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                           Subtemas de Maior Incidência na Banca
                         </span>
                         <span className="text-[10px] text-zinc-400">Radar de Incidência</span>
@@ -4081,10 +4099,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                             key={idx}
                             type="button"
                             onClick={() => handlePracticeArea(recommendedArea.filterName)}
-                            className="p-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800 text-left hover:border-blue-400 transition-colors flex flex-col justify-between cursor-pointer"
+                            className="p-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800 text-left hover:border-[var(--accent-border)] transition-colors flex flex-col justify-between cursor-pointer"
                           >
                             <span className="font-bold text-zinc-800 dark:text-zinc-200 truncate">{sub.title}</span>
-                            <span className="text-[9px] text-blue-600 dark:text-blue-400 font-semibold mt-1">{sub.badge}</span>
+                            <span className="text-[9px] text-[var(--primary-color)] font-semibold mt-1 tabular-nums">{sub.badge}</span>
                           </button>
                         ))}
                       </div>
@@ -4149,9 +4167,9 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                     {pendingErrorsCount > 0 ? (
                       <div className="space-y-2">
                         <div>
-                          <h4 className="font-heading text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+                          <h2 className="font-heading text-[15px] font-bold tracking-[-0.016em] text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
                             <span>Revisão Ativa de Erros</span>
-                          </h4>
+                          </h2>
                           <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed mt-0.5">
                             {mostCriticalArea
                               ? `Foco prioritário: ${mostCriticalArea.name} (${mostCriticalArea.count} erros registrados).`
@@ -4294,9 +4312,9 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                             >
                               <CalendarDays className="w-4 h-4" />
                             </div>
-                            <h2 className="text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wider">
+                            <span className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-[0.06em]">
                               Agenda de Estudos
-                            </h2>
+                            </span>
                           </div>
 
                           <div className="flex items-center gap-2">
@@ -4306,8 +4324,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                                 Agora em andamento
                               </span>
                             ) : upcomingActivity ? (
-                              <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-                                <Clock className="w-3 h-3 text-blue-500" />
+                              <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]">
+                                <Clock className="w-3 h-3 text-[var(--primary-color)]" />
                                 Próxima atividade
                               </span>
                             ) : isAllCompleted ? (
@@ -4480,7 +4498,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
               <FigmaCardWrapper
                 compactIcon={<Brain aria-hidden="true" />}
                 compactContent={<><small className="mini-two-lines" title={displayedClinicalTip.title}>{displayedClinicalTip.title}</small>{displayedClinicalTip.chips[0] && <button className="mini-action mini-answer" aria-expanded={!!(revealedTipItems[0] || revealAllTipItems)} onClick={e => toggleRevealTipItem(0, e)}>{revealedTipItems[0] || revealAllTipItems ? displayedClinicalTip.chips[0].value : displayedClinicalTip.chips[0].label + " · Revelar"}</button>}</>}
-                summary={CLINICAL_TIPS_DATABASE[currentTipIndex]?.title ?? "Dica do dia"}
+                summary={clinicalTipsDb[currentTipIndex]?.title ?? "Dica do dia"}
                 key={cardConfig.id}
                 config={dynamicTipConfig}
                 isCustomizing={isCustomizing}
@@ -4509,7 +4527,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                           DEV PREVIEW
                         </span>
                         <span className="text-[11px] font-bold text-zinc-800 dark:text-zinc-200">
-                          Card <span className="text-amber-600 dark:text-amber-400 font-mono">#{currentTipIndex + 1}</span> de {CLINICAL_TIPS_DATABASE.length}
+                          Card <span className="text-amber-600 dark:text-amber-400 font-mono">#{currentTipIndex + 1}</span> de {clinicalTipsDb.length}
                         </span>
                         {devCardIndex !== null && (
                           <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-700 dark:text-amber-300 font-semibold border border-amber-500/30">
@@ -4524,7 +4542,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            const nextIdx = (currentTipIndex - 1 + CLINICAL_TIPS_DATABASE.length) % CLINICAL_TIPS_DATABASE.length;
+                            const nextIdx = (currentTipIndex - 1 + clinicalTipsDb.length) % clinicalTipsDb.length;
                             setDevCardIndex(nextIdx);
                           }}
                           className="px-2 py-1 rounded-lg text-xs font-bold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:border-amber-500 hover:text-amber-500 transition-colors flex items-center gap-0.5 cursor-pointer shadow-2xs"
@@ -4544,7 +4562,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                           className="text-xs font-semibold bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 rounded-lg px-2 py-1 max-w-[190px] sm:max-w-[260px] truncate focus:outline-none focus:ring-1 focus:ring-amber-500 cursor-pointer shadow-2xs"
                           title="Selecione qualquer um dos 385 cards para inspecionar"
                         >
-                          {CLINICAL_TIPS_DATABASE.map((tip, idx) => (
+                          {clinicalTipsDb.map((tip, idx) => (
                             <option key={tip.id} value={idx}>
                               #{idx + 1} [{tip.specialty.slice(0, 4)}] {tip.title}
                             </option>
@@ -4556,7 +4574,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            const nextIdx = (currentTipIndex + 1) % CLINICAL_TIPS_DATABASE.length;
+                            const nextIdx = (currentTipIndex + 1) % clinicalTipsDb.length;
                             setDevCardIndex(nextIdx);
                           }}
                           className="px-2 py-1 rounded-lg text-xs font-bold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:border-amber-500 hover:text-amber-500 transition-colors flex items-center gap-0.5 cursor-pointer shadow-2xs"
@@ -4577,7 +4595,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                           title="Abrir Catálogo Completo com Busca de todos os 385 cards"
                         >
                           <LayoutGrid className="w-3.5 h-3.5" />
-                          <span className="font-extrabold">Ver Todos ({CLINICAL_TIPS_DATABASE.length})</span>
+                          <span className="font-extrabold">Ver Todos ({clinicalTipsDb.length})</span>
                         </button>
 
                         {/* Botão Resetar para a Dica do Dia do Estudante */}
@@ -4626,8 +4644,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                               setShowDevBar((prev) => !prev);
                             }}
                             className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition-all cursor-pointer flex items-center gap-1 shadow-2xs ${showDevBar
-                                ? 'bg-amber-500 text-black border-amber-500'
-                                : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-amber-500 border-zinc-200 dark:border-zinc-700'
+                              ? 'bg-amber-500 text-black border-amber-500'
+                              : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-amber-500 border-zinc-200 dark:border-zinc-700'
                               }`}
                             title={showDevBar ? "Ocultar ferramentas de DEV" : "Modo DEV: Inspecionar 385 cards"}
                           >
@@ -4726,8 +4744,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                                     </div>
                                     <span
                                       className={`inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md transition-all shrink-0 ${isRevealed
-                                          ? 'text-amber-600 dark:text-amber-400 bg-amber-500/10'
-                                          : 'text-zinc-500 dark:text-zinc-400 bg-zinc-200/70 dark:bg-zinc-800/80 hover:bg-amber-500/15 hover:text-amber-600 dark:hover:text-amber-400'
+                                        ? 'text-amber-600 dark:text-amber-400 bg-amber-500/10'
+                                        : 'text-zinc-500 dark:text-zinc-400 bg-zinc-200/70 dark:bg-zinc-800/80 hover:bg-amber-500/15 hover:text-amber-600 dark:hover:text-amber-400'
                                         }`}
                                     >
                                       <span>{isRevealed ? 'Ocultar' : 'Revelar'}</span>
@@ -4780,8 +4798,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                                   </div>
                                   <span
                                     className={`inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md transition-all shrink-0 ${isRevealed
-                                        ? 'text-amber-600 dark:text-amber-400 bg-amber-500/10'
-                                        : 'text-zinc-500 dark:text-zinc-400 bg-zinc-200/70 dark:bg-zinc-800/80 hover:bg-amber-500/15 hover:text-amber-600 dark:hover:text-amber-400'
+                                      ? 'text-amber-600 dark:text-amber-400 bg-amber-500/10'
+                                      : 'text-zinc-500 dark:text-zinc-400 bg-zinc-200/70 dark:bg-zinc-800/80 hover:bg-amber-500/15 hover:text-amber-600 dark:hover:text-amber-400'
                                       }`}
                                   >
                                     <span>{isRevealed ? 'Ocultar' : 'Revelar'}</span>
@@ -4828,7 +4846,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         </div>
                       ) : (
                         <span className="flex items-center gap-1.5 text-[11px] text-amber-600 dark:text-amber-400 font-semibold">
-                          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                          <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
                           <span>Ver conduta & detalhes</span>
                         </span>
                       )}
@@ -4857,7 +4875,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                 onToggleVisibility={toggleVisibility}
               >
                 {/* 4. RAIO-X DAS 6 GRANDES ÁREAS (Lazy-loaded + IntersectionObserver para zero Forced Reflow inicial) */}
-                <section className="w-full bento-card bg-white dark:bg-[#121215] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl p-4 sm:p-6 shadow-xs space-y-4 min-h-0 h-full overflow-hidden flex flex-col justify-between">
+                <section className="w-full bento-card bg-white dark:bg-[#121215] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4 min-h-0 h-full overflow-hidden flex flex-col justify-between">
                   <div className="flex items-center justify-between gap-2 pb-2 border-b border-zinc-100 dark:border-zinc-800/80">
                     <div className="flex items-center gap-2">
                       <div
@@ -4870,9 +4888,9 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         <BarChart2 className="w-4 h-4" />
                       </div>
                       <div>
-                        <h2 className="text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wider block">
+                        <span className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-[0.06em] block">
                           Raio-X das 6 Grandes Áreas
-                        </h2>
+                        </span>
                         <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
                           Desempenho por especialidade clínica
                         </p>
@@ -4902,7 +4920,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                     <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 space-y-2 animate-in fade-in duration-200">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5">
-                          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                          <BarChart2 className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                           Desempenho Detalhado por Grande Área
                         </span>
                         <span className="text-[10px] text-zinc-400">Taxa de Acertos vs Meta (75%)</span>
@@ -4981,10 +4999,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                       <span
                         aria-hidden="true"
                         className={`pointer-events-none absolute inset-y-1 left-1 w-[calc((100%-8px)/3)] rounded-lg shadow-xs transition-transform duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] ${studyResumeTab === 'cadernos'
-                            ? 'translate-x-0'
-                            : studyResumeTab === 'provas'
-                              ? 'translate-x-full'
-                              : 'translate-x-[200%]'
+                          ? 'translate-x-0'
+                          : studyResumeTab === 'provas'
+                            ? 'translate-x-full'
+                            : 'translate-x-[200%]'
                           }`}
                         style={{ backgroundColor: accentConfig.primaryHex }}
                       />
@@ -4994,8 +5012,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         aria-selected={studyResumeTab === 'cadernos'}
                         onClick={() => setStudyResumeTab('cadernos')}
                         className={`relative z-10 rounded-lg px-2.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${studyResumeTab === 'cadernos'
-                            ? 'text-[var(--primary-contrast,#ffffff)]'
-                            : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                          ? 'text-[var(--primary-contrast,#ffffff)]'
+                          : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                           }`}
                       >
                         <FolderOpen className="w-3.5 h-3.5 shrink-0" />
@@ -5008,8 +5026,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         aria-selected={studyResumeTab === 'provas'}
                         onClick={() => setStudyResumeTab('provas')}
                         className={`relative z-10 rounded-lg px-2.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${studyResumeTab === 'provas'
-                            ? 'text-[var(--primary-contrast,#ffffff)]'
-                            : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                          ? 'text-[var(--primary-contrast,#ffffff)]'
+                          : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                           }`}
                       >
                         <FileCheck2 className="w-3.5 h-3.5 shrink-0" />
@@ -5023,8 +5041,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         aria-selected={studyResumeTab === 'simulados'}
                         onClick={() => setStudyResumeTab('simulados')}
                         className={`relative z-10 rounded-lg px-2.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${studyResumeTab === 'simulados'
-                            ? 'text-[var(--primary-contrast,#ffffff)]'
-                            : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                          ? 'text-[var(--primary-contrast,#ffffff)]'
+                          : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                           }`}
                       >
                         <Target className="w-3.5 h-3.5 shrink-0" />
@@ -5087,7 +5105,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                                     {item.lastQuestionIndex !== undefined && item.lastQuestionIndex > 0 && (
                                       <>
                                         <span>•</span>
-                                        <span className="font-semibold text-blue-600 dark:text-blue-400">
+                                        <span className="font-semibold text-[var(--primary-color)]">
                                           Parou na questão {item.lastQuestionIndex + 1}
                                         </span>
                                       </>
@@ -5437,7 +5455,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
           />
 
           {/* Card Modal Centralizado */}
-          <div className={`relative w-full ${activeCentralDrawer === 'agenda_detalhada' ? 'max-w-3xl xl:max-w-4xl max-h-[90vh]' : 'max-w-2xl max-h-[85vh]'} bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-2xl flex flex-col z-10 animate-in zoom-in-95 duration-200 overflow-hidden`}>
+          <div className={`relative w-full ${activeCentralDrawer === 'agenda_detalhada' ? 'max-w-3xl xl:max-w-4xl max-h-[90vh]' : 'max-w-2xl max-h-[85vh]'} bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl flex flex-col z-10 animate-in zoom-in-95 duration-200 overflow-hidden`}>
 
             {/* 1. CABEÇALHO DO DRAWER CENTRAL */}
             <div className="p-4 sm:p-5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between shrink-0 bg-zinc-50/60 dark:bg-zinc-900/40">
@@ -5456,10 +5474,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                   {activeCentralDrawer === 'flashcards' && <Brain className="w-5 h-5" />}
                   {activeCentralDrawer === 'treinar_recomendacao' && <Play className="w-5 h-5" />}
                   {(activeCentralDrawer === 'mnemonico_detalhado' || activeCentralDrawer === 'dica_dia_detalhada') && <Lightbulb className="w-5 h-5 text-amber-500" />}
-                  {activeCentralDrawer === 'agenda_detalhada' && <CalendarDays className="w-5 h-5 text-blue-500" />}
+                  {activeCentralDrawer === 'agenda_detalhada' && <CalendarDays className="w-5 h-5" />}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-heading text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                  <h2 className="font-heading text-base sm:text-lg font-bold tracking-[-0.022em] text-zinc-900 dark:text-white flex items-center gap-2">
                     {activeCentralDrawer === 'cadernos' && 'Histórico de Cadernos de Questões'}
                     {activeCentralDrawer === 'provas' && 'Histórico e Catálogo de Provas Oficiais'}
                     {activeCentralDrawer === 'simulados' && 'Histórico de Simulados Oficiais'}
@@ -5475,12 +5493,12 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                     {activeCentralDrawer === 'agenda_detalhada' && (
                       <>
                         <span>Agenda e Cronograma de Estudos</span>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 hidden sm:inline-block">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)] hidden sm:inline-block">
                           Cronograma do Dia
                         </span>
                       </>
                     )}
-                  </h3>
+                  </h2>
                   <p className="text-xs text-zinc-500 dark:text-zinc-400">
                     {activeCentralDrawer === 'cadernos' && 'Acesse todos os seus cadernos personalizados e continue seus estudos'}
                     {activeCentralDrawer === 'provas' && 'Provas oficiais na íntegra de Residência Médica e Revalida'}
@@ -6015,7 +6033,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                               <div className="min-w-0 flex-1 space-y-1.5">
                                 <div className="flex flex-wrap items-center gap-1.5">
                                   {errItem.specialty && (
-                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]">
                                       {errItem.specialty}
                                     </span>
                                   )}
@@ -6103,8 +6121,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
               {activeCentralDrawer === 'treinar_recomendacao' && (
                 <div className="p-4 sm:p-6 space-y-5 overflow-y-auto custom-scrollbar flex-1">
                   {/* Radar da Banca Alvo */}
-                  <div className="p-4 rounded-2xl border border-blue-500/25 bg-blue-500/5 space-y-2">
-                    <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold text-xs uppercase tracking-wider">
+                  <div className="p-4 rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-subtle)] space-y-2">
+                    <div className="flex items-center gap-2 text-[var(--primary-color)] font-bold text-xs uppercase tracking-wider">
                       <Target className="w-4 h-4" />
                       <span>Radar da Banca • {targetExamName || 'ENARE 2026'}</span>
                     </div>
@@ -6113,7 +6131,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                       Recuperar 5 acertos nesta especialidade eleva sua posição estimada em até <strong>+8 percentis</strong>.
                     </p>
                     <div className="pt-1 flex flex-wrap items-center gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
-                      <span className="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 font-medium">
+                      <span className="px-2 py-0.5 rounded-md bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)] font-medium">
                         Alta Relevância TRI
                       </span>
                       <span>• Incidência confirmada nos últimos 4 anos da banca</span>
@@ -6301,7 +6319,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                   {/* 1. Regra de Ouro da Banca (Tirada da frente do card e detalhada aqui) */}
                   <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 space-y-1.5">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                      <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
                       Regra de Ouro da Decisão Clínica
                     </span>
                     <p className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 leading-relaxed">
@@ -6619,14 +6637,14 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                           </span>
                         </div>
 
-                        <div className="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex flex-col justify-between">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block">
+                        <div className="p-3 rounded-2xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] flex flex-col justify-between">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary-color)] block">
                             Novos Cards
                           </span>
-                          <span className="text-xl sm:text-2xl font-black font-mono text-blue-600 dark:text-blue-400 mt-1">
+                          <span className="text-xl sm:text-2xl font-black font-mono tabular-nums text-[var(--primary-color)] mt-1">
                             {flashcardsStats.newCards}
                           </span>
-                          <span className="text-[10px] text-blue-500/80">
+                          <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
                             aguardando estudo
                           </span>
                         </div>
@@ -6702,7 +6720,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                                 </div>
 
                                 {card.comment && (
-                                  <p className="text-[11px] text-blue-700 dark:text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded-md inline-block border border-blue-500/20">
+                                  <p className="text-[11px] text-[var(--primary-color)] bg-[var(--accent-subtle)] px-2 py-0.5 rounded-md inline-block border border-[var(--accent-border)]">
                                     Nota: {card.comment}
                                   </p>
                                 )}
@@ -6883,18 +6901,18 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
           onClick={() => setIsGoogleModalOpen(false)}
         >
           <div
-            className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shadow-xs">
+                <div className="w-10 h-10 rounded-xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] flex items-center justify-center shadow-xs">
                   <GoogleIcon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-heading text-base font-bold text-zinc-900 dark:text-zinc-100">
+                  <h2 className="font-heading text-base font-bold text-zinc-900 dark:text-zinc-100">
                     Conectar Google Agenda
-                  </h3>
+                  </h2>
                   <p className="text-xs text-zinc-500 dark:text-zinc-400">
                     Sincronize sua rotina médica e internato
                   </p>
@@ -6903,6 +6921,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setIsGoogleModalOpen(false)}
+                aria-label="Fechar"
                 className="p-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-white rounded-xl transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -6910,12 +6929,12 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
             </div>
 
             {/* Seletor de Modo de Sincronização: Google vs Link iCal */}
-            <div className="flex p-1 bg-zinc-100 dark:bg-zinc-800/80 rounded-2xl gap-1">
+            <div className="flex p-1 bg-zinc-100 dark:bg-zinc-800/80 rounded-xl gap-1">
               <button
                 type="button"
                 onClick={() => setCalendarSyncMode('api')}
-                className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${calendarSyncMode === 'api'
-                  ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs'
+                className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${calendarSyncMode === 'api'
+                  ? 'bg-white dark:bg-zinc-900 text-[var(--primary-color)] shadow-xs'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
               >
@@ -6926,8 +6945,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setCalendarSyncMode('ical')}
-                className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${calendarSyncMode === 'ical'
-                  ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs'
+                className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${calendarSyncMode === 'ical'
+                  ? 'bg-white dark:bg-zinc-900 text-[var(--primary-color)] shadow-xs'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
               >
@@ -6969,8 +6988,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    <div className="p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40 text-xs space-y-1.5">
-                      <div className="font-bold text-blue-900 dark:text-blue-300 flex items-center gap-1.5">
+                    <div className="p-4 rounded-xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] text-xs space-y-1.5">
+                      <div className="font-bold text-[var(--primary-color)] flex items-center gap-1.5">
                         <GoogleIcon className="w-4 h-4" />
                         <span>Sincronização Direta com Google Agenda</span>
                       </div>
@@ -6983,7 +7002,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                       type="button"
                       disabled={isSyncingCalendar || !googleClientId.trim()}
                       onClick={handleConnectGoogleViaApi}
-                      className="w-full py-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-900 dark:text-white text-xs font-bold flex items-center justify-center gap-2.5 transition-all shadow-sm cursor-pointer disabled:opacity-50 hover:shadow-md"
+                      className="w-full py-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-900 dark:text-white text-xs font-bold flex items-center justify-center gap-2.5 transition-all shadow-xs cursor-pointer disabled:opacity-50"
                     >
                       <GoogleIcon className="w-4 h-4" />
                       <span>{isSyncingCalendar ? 'Abrindo autenticação Google...' : 'Continuar com o Google'}</span>
@@ -7004,7 +7023,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                       <button
                         type="button"
                         onClick={handleConnectGoogleViaRedirect}
-                        className="text-[11px] text-blue-500 hover:text-blue-600 dark:hover:text-blue-400 underline cursor-pointer"
+                        className="text-[11px] text-[var(--primary-color)] hover:underline cursor-pointer"
                         title="Usar redirecionamento de tela inteira em vez de janela popup"
                       >
                         Problemas com popup? Abrir por redirecionamento
@@ -7023,17 +7042,17 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                 </p>
 
                 {/* Passo a passo oficial */}
-                <div className="p-3.5 rounded-2xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40 text-xs text-zinc-700 dark:text-zinc-300 space-y-2">
-                  <span className="font-bold text-blue-900 dark:text-blue-300 flex items-center gap-1.5">
-                    <Lightbulb className="w-4 h-4 text-blue-500" />
+                <div className="p-3.5 rounded-xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] text-xs text-zinc-700 dark:text-zinc-300 space-y-2">
+                  <span className="font-bold text-[var(--primary-color)] flex items-center gap-1.5">
+                    <Lightbulb className="w-4 h-4 text-[var(--primary-color)]" />
                     Como obter o link iCal no Google Agenda:
                   </span>
                   <ol className="list-decimal pl-4 space-y-1.5 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-300">
                     <li>
-                      Abra o <a href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 underline font-semibold hover:opacity-80">Google Agenda</a> no computador.
+                      Abra o <a href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer" className="text-[var(--primary-color)] underline font-semibold hover:opacity-80">Google Agenda</a> no computador.
                     </li>
                     <li>
-                      No canto superior direito, clique em <strong>Configurações</strong> ⚙️.
+                      No canto superior direito, clique em <strong>Configurações</strong>.
                     </li>
                     <li>
                       No painel à esquerda, em <em>&ldquo;Configurações das minhas agendas&rdquo;</em>, clique no nome da agenda que você quer usar.
@@ -7056,7 +7075,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                       Endereço secreto no formato iCal (.ics)
                     </label>
                   </div>
-                  <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#18181b] focus-within:border-blue-500 transition-colors">
+                  <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#18181b] focus-within:border-[var(--primary-color)] transition-colors">
                     <GoogleIcon className="w-4 h-4 shrink-0" />
                     <input
                       type="url"
@@ -7145,18 +7164,18 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
           onClick={() => setShowDelayModal(false)}
         >
           <div
-            className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-500 shadow-xs">
+                <div className="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-500 shadow-xs">
                   <RotateCcw className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-heading text-base font-bold text-zinc-900 dark:text-zinc-100">
+                  <h2 className="font-heading text-base font-bold text-zinc-900 dark:text-zinc-100">
                     Atrasei
-                  </h3>
+                  </h2>
                   <p className="text-xs text-zinc-500 dark:text-zinc-400">
                     Reajuste os blocos pendentes de hoje sem sobrecarga
                   </p>
@@ -7251,18 +7270,18 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
           onClick={() => setShowAddManualModal(false)}
         >
           <div
-            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
+            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-[var(--accent-subtle,rgba(37,99,235,0.10))] border border-[var(--accent-border,rgba(37,99,235,0.35))] flex items-center justify-center text-[var(--primary-color,#2563eb)] shadow-xs">
+                <div className="w-10 h-10 rounded-xl bg-[var(--accent-subtle,rgba(37,99,235,0.10))] border border-[var(--accent-border,rgba(37,99,235,0.35))] flex items-center justify-center text-[var(--primary-color,#2563eb)] shadow-xs">
                   <Plus className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-heading text-base font-bold text-zinc-900 dark:text-zinc-100">
+                  <h2 className="font-heading text-base font-bold text-zinc-900 dark:text-zinc-100">
                     Adicionar Bloco de Estudo
-                  </h3>
+                  </h2>
                   <p className="text-xs text-zinc-500 dark:text-zinc-400">
                     Crie um horário dedicado na sua grade de hoje
                   </p>
@@ -7390,18 +7409,18 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
           onClick={() => setShowAiCommandModal(false)}
         >
           <div
-            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
+            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-xs">
-                  <Sparkles className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] text-[var(--primary-color)] flex items-center justify-center shadow-xs">
+                  <SlidersHorizontal className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-heading text-base font-bold text-zinc-900 dark:text-zinc-100">
+                  <h2 className="font-heading text-base font-bold text-zinc-900 dark:text-zinc-100">
                     Otimizador de Rotina (Mentor IA)
-                  </h3>
+                  </h2>
                   <p className="text-xs text-zinc-500 dark:text-zinc-400">
                     Comande a IA para planejar exatamente o que você precisa
                   </p>
@@ -7410,6 +7429,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setShowAiCommandModal(false)}
+                aria-label="Fechar"
                 className="p-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-white rounded-xl transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -7426,7 +7446,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                   value={aiUserCommand}
                   onChange={(e) => setAiUserCommand(e.target.value)}
                   placeholder='Ex: "O que fazer das 14h às 18h?", "Tive plantão pesado, monte uma rotina mais leve com 20 questões e flashcards", "Encaixe 30 questões de GO e revisão de erros hoje"'
-                  className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-500 resize-none font-medium leading-relaxed"
+                  className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)] resize-none font-medium leading-relaxed"
                 />
               </div>
 
@@ -7446,18 +7466,18 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                       key={pIdx}
                       type="button"
                       onClick={() => setAiUserCommand(presetPrompt)}
-                      className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-600 dark:hover:text-blue-400 border border-zinc-200/80 dark:border-zinc-700 transition-colors cursor-pointer text-left"
+                      className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-[var(--accent-subtle)] hover:text-[var(--primary-color)] border border-zinc-200/80 dark:border-zinc-700 transition-colors cursor-pointer text-left"
                     >
-                      💡 {presetPrompt}
+                      {presetPrompt}
                     </button>
                   ))}
                 </div>
               </div>
 
               {/* Informações de contexto */}
-              <div className="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-xs text-blue-900 dark:text-blue-200 space-y-1">
-                <p className="font-semibold flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-500" />
+              <div className="p-3 rounded-xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] text-xs text-zinc-900 dark:text-zinc-100 space-y-1">
+                <p className="font-semibold flex items-center gap-1.5 text-[var(--primary-color)]">
+                  <Target className="w-3.5 h-3.5" />
                   Como a IA planeja seu horário:
                 </p>
                 <p className="text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-300">
@@ -7467,22 +7487,27 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
             </div>
 
             <div className="pt-2 flex items-center gap-2.5">
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="sm"
                 onClick={() => setShowAiCommandModal(false)}
-                className="flex-1 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 text-xs font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer transition-colors"
+                className="flex-1"
               >
                 Cancelar
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
+                variant="primary"
+                size="sm"
                 onClick={() => handleAnalyzeScheduleWithAi(aiUserCommand)}
                 disabled={isAnalyzingSchedule}
-                className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer transition-all flex items-center justify-center gap-2 shadow-sm"
+                isLoading={isAnalyzingSchedule}
+                leftIcon={<SlidersHorizontal className="w-3.5 h-3.5" />}
+                className="flex-1"
               >
-                <Sparkles className={`w-3.5 h-3.5 ${isAnalyzingSchedule ? 'animate-spin' : ''}`} />
-                <span>{isAnalyzingSchedule ? 'Gerando...' : 'Gerar Cronograma IA'}</span>
-              </button>
+                {isAnalyzingSchedule ? 'Gerando...' : 'Gerar Cronograma'}
+              </Button>
             </div>
           </div>
         </div>
@@ -7593,7 +7618,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                     DEV PREVIEW
                   </span>
                   <h3 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 truncate">
-                    Catálogo de Dicas & Decorebas ({CLINICAL_TIPS_DATABASE.length} Cards Mapeados)
+                    Catálogo de Dicas & Decorebas ({clinicalTipsDb.length} Cards Mapeados)
                   </h3>
                 </div>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -7636,13 +7661,13 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
               {/* Filtro por Especialidade com Contadores */}
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar text-xs">
                 {[
-                  { label: 'Todas', count: CLINICAL_TIPS_DATABASE.length },
-                  { label: 'Clínica Médica', count: CLINICAL_TIPS_DATABASE.filter(c => c.specialty === 'Clínica Médica').length },
-                  { label: 'Cirurgia Geral', count: CLINICAL_TIPS_DATABASE.filter(c => c.specialty === 'Cirurgia Geral').length },
-                  { label: 'Pediatria', count: CLINICAL_TIPS_DATABASE.filter(c => c.specialty === 'Pediatria').length },
-                  { label: 'Ginecologia', count: CLINICAL_TIPS_DATABASE.filter(c => c.specialty === 'Ginecologia').length },
-                  { label: 'Obstetrícia', count: CLINICAL_TIPS_DATABASE.filter(c => c.specialty === 'Obstetrícia').length },
-                  { label: 'Medicina Preventiva e Social', count: CLINICAL_TIPS_DATABASE.filter(c => c.specialty.includes('Preventiva')).length },
+                  { label: 'Todas', count: clinicalTipsDb.length },
+                  { label: 'Clínica Médica', count: clinicalTipsDb.filter(c => c.specialty === 'Clínica Médica').length },
+                  { label: 'Cirurgia Geral', count: clinicalTipsDb.filter(c => c.specialty === 'Cirurgia Geral').length },
+                  { label: 'Pediatria', count: clinicalTipsDb.filter(c => c.specialty === 'Pediatria').length },
+                  { label: 'Ginecologia', count: clinicalTipsDb.filter(c => c.specialty === 'Ginecologia').length },
+                  { label: 'Obstetrícia', count: clinicalTipsDb.filter(c => c.specialty === 'Obstetrícia').length },
+                  { label: 'Medicina Preventiva e Social', count: clinicalTipsDb.filter(c => c.specialty.includes('Preventiva')).length },
                 ].map((spec) => {
                   const isSelected = devSpecialtyFilter === spec.label;
                   return (
@@ -7651,8 +7676,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                       type="button"
                       onClick={() => setDevSpecialtyFilter(spec.label)}
                       className={`px-2.5 py-1 rounded-lg font-bold text-xs shrink-0 transition-all cursor-pointer flex items-center gap-1.5 ${isSelected
-                          ? 'bg-amber-500 text-black shadow-xs'
-                          : 'bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 border border-zinc-200/80 dark:border-zinc-700/60'
+                        ? 'bg-amber-500 text-black shadow-xs'
+                        : 'bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 border border-zinc-200/80 dark:border-zinc-700/60'
                         }`}
                     >
                       <span>{spec.label === 'Medicina Preventiva e Social' ? 'Preventiva' : spec.label}</span>
@@ -7670,7 +7695,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
             <div className="p-3 sm:p-5 overflow-y-auto custom-scrollbar flex-1 space-y-3 bg-zinc-50/40 dark:bg-[#0c0c0e]">
               {(() => {
                 const q = devSearchQuery.toLowerCase().trim();
-                const filtered = CLINICAL_TIPS_DATABASE.map((card, originalIdx) => ({ card, originalIdx })).filter(({ card }) => {
+                const filtered = clinicalTipsDb.map((card, originalIdx) => ({ card, originalIdx })).filter(({ card }) => {
                   // Filtro por especialidade
                   if (devSpecialtyFilter !== 'Todas') {
                     if (devSpecialtyFilter === 'Medicina Preventiva e Social') {
@@ -7721,8 +7746,8 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                             setShowDevTipModal(false);
                           }}
                           className={`p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between space-y-2.5 group ${isCurrent
-                              ? 'bg-amber-500/10 border-amber-500 ring-1 ring-amber-500'
-                              : 'bg-white dark:bg-[#121215] border-zinc-200/90 dark:border-zinc-800/90 hover:border-amber-500/40 hover:shadow-md'
+                            ? 'bg-amber-500/10 border-amber-500 ring-1 ring-amber-500'
+                            : 'bg-white dark:bg-[#121215] border-zinc-200/90 dark:border-zinc-800/90 hover:border-amber-500/40 hover:shadow-md'
                             }`}
                         >
                           <div className="space-y-1.5">

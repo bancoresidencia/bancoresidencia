@@ -17,7 +17,7 @@ export default function PoliticaPrivacidadePage() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-[#0a0a0c] text-zinc-800 dark:text-zinc-200 py-12 px-4 sm:px-6 lg:px-8 font-sans selection:bg-blue-500/20">
+    <div className="min-h-screen bg-zinc-50 dark:bg-[#0a0a0c] text-zinc-800 dark:text-zinc-200 py-12 px-4 sm:px-6 lg:px-8 font-sans selection:bg-[var(--accent-subtle)]">
       <div className="max-w-4xl mx-auto space-y-8">
 
         {/* Botão Voltar */}
@@ -26,13 +26,13 @@ export default function PoliticaPrivacidadePage() {
         </div>
 
         {/* Cabeçalho */}
-        <div className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-3xl p-6 sm:p-10 shadow-xs space-y-4">
+        <div className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-10 shadow-xs space-y-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400 shadow-xs">
+            <div className="w-12 h-12 rounded-2xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--primary-color)] shadow-xs">
               <Shield className="w-6 h-6" />
             </div>
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--primary-color)]">
                 Segurança e Transparência
               </span>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
@@ -50,9 +50,9 @@ export default function PoliticaPrivacidadePage() {
         <div className="space-y-6">
 
           {/* 1. Identificação e Finalidade */}
-          <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-3xl p-6 sm:p-8 space-y-3">
+          <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-8 space-y-3">
             <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-[var(--primary-color)] shrink-0" />
               1. Identificação e Finalidade da Plataforma
             </h2>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -61,9 +61,9 @@ export default function PoliticaPrivacidadePage() {
           </section>
 
           {/* 2. Integração com o Google Calendar API (Exigência Oficial Google) */}
-          <section className="bg-white dark:bg-[#121215] border border-blue-500/30 dark:border-blue-500/20 rounded-3xl p-6 sm:p-8 space-y-4 shadow-sm bg-gradient-to-b from-blue-500/[0.02] to-transparent">
+          <section className="bg-white dark:bg-[#121215] border border-[var(--accent-border)] rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm bg-gradient-to-b from-[var(--primary-color)]/[0.02] to-transparent">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--primary-color)] shrink-0">
                 <Calendar className="w-5 h-5" />
               </div>
               <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
@@ -88,7 +88,7 @@ export default function PoliticaPrivacidadePage() {
 
               <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800 space-y-1.5">
                 <h3 className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
-                  <Lock className="w-4 h-4 text-blue-500" />
+                  <Lock className="w-4 h-4 text-[var(--primary-color)]" />
                   Gravação de Eventos (Escrita)
                 </h3>
                 <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -108,7 +108,7 @@ export default function PoliticaPrivacidadePage() {
                   href="https://developers.google.com/terms/api-services-user-data-policy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold underline text-blue-600 dark:text-blue-400 inline-flex items-center gap-0.5"
+                  className="font-bold underline text-[var(--primary-color)] inline-flex items-center gap-0.5"
                 >
                   Política de Dados do Usuário dos Serviços de API do Google
                   <ExternalLink className="w-2.5 h-2.5 ml-0.5" />
@@ -119,9 +119,9 @@ export default function PoliticaPrivacidadePage() {
           </section>
 
           {/* 3. Não Compartilhamento e Não Venda de Dados */}
-          <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-3xl p-6 sm:p-8 space-y-3">
+          <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-8 space-y-3">
             <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-              <Shield className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
+              <Shield className="w-5 h-5 text-[var(--primary-color)] shrink-0" />
               3. Proteção e Não Compartilhamento de Dados
             </h2>
             <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -138,9 +138,9 @@ export default function PoliticaPrivacidadePage() {
           </section>
 
           {/* 4. Armazenamento e Segurança */}
-          <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-3xl p-6 sm:p-8 space-y-3">
+          <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-8 space-y-3">
             <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-              <Lock className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
+              <Lock className="w-5 h-5 text-[var(--primary-color)] shrink-0" />
               4. Armazenamento Seguro e Criptografia
             </h2>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -149,7 +149,7 @@ export default function PoliticaPrivacidadePage() {
           </section>
 
           {/* 5. Como Revogar o Acesso à Sua Agenda */}
-          <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-3xl p-6 sm:p-8 space-y-3">
+          <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-8 space-y-3">
             <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
               5. Como Desconectar ou Revogar o Acesso
@@ -167,7 +167,7 @@ export default function PoliticaPrivacidadePage() {
                   href="https://myaccount.google.com/permissions"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold underline text-blue-600 dark:text-blue-400"
+                  className="font-bold underline text-[var(--primary-color)]"
                 >
                   myaccount.google.com/permissions
                 </a>{' '}
@@ -177,9 +177,9 @@ export default function PoliticaPrivacidadePage() {
           </section>
 
           {/* 6. Contato com o Encarregado de Dados (DPO) */}
-          <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-3xl p-6 sm:p-8 space-y-3">
+          <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-8 space-y-3">
             <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-              <Mail className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
+              <Mail className="w-5 h-5 text-[var(--primary-color)] shrink-0" />
               6. Canal de Atendimento e Dúvidas
             </h2>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">

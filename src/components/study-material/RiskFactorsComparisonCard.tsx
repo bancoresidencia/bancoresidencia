@@ -5,7 +5,7 @@ import {
   AlertTriangle,
   ShieldCheck,
   Flame,
-  Sparkles
+  Layers
 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 
@@ -147,7 +147,7 @@ export const RiskFactorsComparisonCard: React.FC = () => {
           {/* Pegadinha Clássica do Tabagismo Integrada com Destaque */}
           <div className="p-3.5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-300 text-xs space-y-1">
             <div className="flex items-center gap-1.5 font-bold text-amber-700 dark:text-amber-400">
-              <Sparkles className="w-3.5 h-3.5" />
+              <Layers className="w-3.5 h-3.5" />
               <span>Pegadinha Clássica de Banca: Tabagismo</span>
             </div>
             <p className="text-[11px] text-zinc-700 dark:text-zinc-300 leading-relaxed">
