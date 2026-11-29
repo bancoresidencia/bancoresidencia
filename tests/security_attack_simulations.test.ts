@@ -1070,7 +1070,7 @@ console.log('[ATAQUE 30] Bloqueio de Divulgação de Schema/Stacktrace via CWE-2
 {
   // 1. Simula erro interno de banco vazando nomes de tabelas e hash de senhas
   const internalDbError = new Error('PostgresError: syntax error at or near "SELECT" in column "password_hash" of table "public.profiles"');
-  
+
   // Em produção, safeErrorMessage DEVE ocultar qualquer detalhe interno e retornar fallback genérico
   const originalNodeEnv = process.env.NODE_ENV;
   try {

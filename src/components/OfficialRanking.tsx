@@ -142,10 +142,10 @@ export function OfficialRanking({
 
   const totals = counts
     ? {
-        league: counts.eligibleCount,
-        volume: counts.volumeCount,
-        xp: counts.volumeCount,
-      }
+      league: counts.eligibleCount,
+      volume: counts.volumeCount,
+      xp: counts.volumeCount,
+    }
     : undefined;
 
   const rows = data?.candidates.filter((candidate) => candidate.rank > 3) ?? [];
@@ -156,9 +156,8 @@ export function OfficialRanking({
         title="Liga Nacional & Ranking"
         subtitle={
           summary
-            ? `Placar provisório da Liga ${summary.leagueMonth} • fecha em ${summary.daysRemainingInMonth} ${
-                summary.daysRemainingInMonth === 1 ? 'dia' : 'dias'
-              }`
+            ? `Placar provisório da Liga ${summary.leagueMonth} • fecha em ${summary.daysRemainingInMonth} ${summary.daysRemainingInMonth === 1 ? 'dia' : 'dias'
+            }`
             : 'Classificação mensal dinâmica por Teoria de Resposta ao Item (TRI)'
         }
         icon={<Trophy className="size-5" strokeWidth={1.75} />}

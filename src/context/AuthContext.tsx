@@ -153,7 +153,7 @@ function migrateGuestAnswersToUser(userId: string, supabaseClient: SupabaseBrows
     try {
       const existingRaw = localStorage.getItem(userKey);
       if (existingRaw) existingUserAnswers = JSON.parse(existingRaw);
-    } catch {}
+    } catch { }
 
     const merged = { ...guestAnswers, ...existingUserAnswers };
     localStorage.setItem(userKey, JSON.stringify(merged));
@@ -181,7 +181,7 @@ function migrateGuestAnswersToUser(userId: string, supabaseClient: SupabaseBrows
       supabaseClient
         .from('user_answers')
         .upsert(payload, { onConflict: 'user_id,question_id' })
-        .then(() => {}, () => {});
+        .then(() => { }, () => { });
     }
 
     localStorage.removeItem('bancoresidencia_user_answers_guest');
@@ -224,11 +224,11 @@ function migrateGuestFlashcardsToUser(userId: string, supabaseClient: SupabaseBr
             supabaseClient
               .from('user_flashcard_progress')
               .upsert(payload, { onConflict: 'user_id,card_id' })
-              .then(() => {}, () => {});
+              .then(() => { }, () => { });
           }
           localStorage.removeItem('bancoresidencia_flashcards_progress_v1');
         }
-      } catch {}
+      } catch { }
     }
 
     // 2. Migra Logs Diários do Heatmap
@@ -257,11 +257,11 @@ function migrateGuestFlashcardsToUser(userId: string, supabaseClient: SupabaseBr
             supabaseClient
               .from('user_flashcard_daily_logs')
               .upsert(payload, { onConflict: 'user_id,date' })
-              .then(() => {}, () => {});
+              .then(() => { }, () => { });
           }
           localStorage.removeItem('bancoresidencia_daily_review_logs_v1');
         }
-      } catch {}
+      } catch { }
     }
 
     // 3. Migra Baralhos Autorais de Visitante
@@ -289,11 +289,11 @@ function migrateGuestFlashcardsToUser(userId: string, supabaseClient: SupabaseBr
             supabaseClient
               .from('user_flashcard_decks')
               .upsert(payload, { onConflict: 'id' })
-              .then(() => {}, () => {});
+              .then(() => { }, () => { });
           }
           localStorage.removeItem('bancoresidencia_custom_flashcard_decks');
         }
-      } catch {}
+      } catch { }
     }
 
     // 4. Migra Cartões Criados pelo Visitante
@@ -325,11 +325,11 @@ function migrateGuestFlashcardsToUser(userId: string, supabaseClient: SupabaseBr
             supabaseClient
               .from('user_created_flashcards')
               .upsert(payload, { onConflict: 'id' })
-              .then(() => {}, () => {});
+              .then(() => { }, () => { });
           }
           localStorage.removeItem('bancoresidencia_user_created_cards');
         }
-      } catch {}
+      } catch { }
     }
   } catch (err) {
     console.warn('[AuthContext] Erro na migração de flashcards do visitante:', err);
@@ -377,12 +377,12 @@ function migrateGuestAgendaToUser(userId: string, supabaseClient: SupabaseBrowse
             supabaseClient
               .from('user_study_sessions')
               .upsert(payload, { onConflict: 'id' })
-              .then(() => {}, () => {});
+              .then(() => { }, () => { });
           }
           localStorage.removeItem('bancoresidencia_study_sessions_guest');
           localStorage.removeItem('bancoresidencia_study_sessions');
         }
-      } catch {}
+      } catch { }
     }
 
     // 2. Migra Tarefas Agendadas da Agenda
@@ -420,12 +420,12 @@ function migrateGuestAgendaToUser(userId: string, supabaseClient: SupabaseBrowse
             supabaseClient
               .from('user_scheduled_tasks')
               .upsert(payload, { onConflict: 'id' })
-              .then(() => {}, () => {});
+              .then(() => { }, () => { });
           }
           localStorage.removeItem('bancoresidencia_user_scheduled_tasks_guest');
           localStorage.removeItem('bancoresidencia_user_scheduled_tasks');
         }
-      } catch {}
+      } catch { }
     }
   } catch (err) {
     console.warn('[AuthContext] Erro na migração de agenda do visitante:', err);
@@ -451,7 +451,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             } else {
               localStorage.removeItem(STORAGE_CACHED_USER_KEY);
             }
-          } catch {}
+          } catch { }
         }
         return next;
       });
@@ -611,7 +611,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setIsLoading(false);
         }
       }
-    } catch {}
+    } catch { }
 
     async function initSession() {
       try {
@@ -914,7 +914,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           keysToRemove.forEach((k) => localStorage.removeItem(k));
         }
         sessionStorage.removeItem('bancoresidencia_gcal_oauth_state');
-      } catch {}
+      } catch { }
     }
 
     try {
@@ -970,7 +970,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const metadataUpdate: Record<string, string> = {};
         if (data.targetExamName) metadataUpdate.target_exam_name = data.targetExamName;
         if (data.targetExamDate) metadataUpdate.target_exam_date = data.targetExamDate;
-        await supabase.auth.updateUser({ data: metadataUpdate }).catch(() => {});
+        await supabase.auth.updateUser({ data: metadataUpdate }).catch(() => { });
         if (typeof window !== 'undefined') {
           if (data.targetExamName) {
             localStorage.setItem(`user_target_exam_name_${user.id}`, data.targetExamName);
@@ -1067,10 +1067,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const isAdmin = Boolean(
     user &&
-      (user.role === 'admin' ||
-        user.role === 'curator' ||
-        user.role === 'curador' ||
-        user.role === 'superadmin')
+    (user.role === 'admin' ||
+      user.role === 'curator' ||
+      user.role === 'curador' ||
+      user.role === 'superadmin')
   );
 
   return (
