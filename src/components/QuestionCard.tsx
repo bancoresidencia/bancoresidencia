@@ -38,6 +38,7 @@ import { studyAnnotationsService } from '@/services/studyAnnotationsService';
 import { useSubscription } from '@/hooks/useSubscription';
 import { QuestionComments } from './QuestionComments';
 import { SendQuestionToFolderModal } from './SendQuestionToFolderModal';
+import { QuestionFlashcardModal } from './flashcards/QuestionFlashcardModal';
 import { Folder } from '@/types';
 import { renderFormattedMedicalText, sanitizeMedicalText, unpackStructuredCommentary } from '@/utils/textSanitizer';
 import { isDiscursiveQuestionType, normalizeOfficialAnswerKey } from '@/utils/discursiveResolution';
@@ -468,6 +469,14 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
   useEffect(() => {
     setShowPreviousDraft(false);
   }, [question.id, solveAttempt]);
+
+  // Modal de criação de flashcards a partir da questão
+  const [isFlashcardModalOpen, setIsFlashcardModalOpen] = useState(false);
+  const [createdFlashcardsCount, setCreatedFlashcardsCount] = useState(0);
+  useEffect(() => {
+    setIsFlashcardModalOpen(false);
+    setCreatedFlashcardsCount(0);
+  }, [question.id]);
 
   // Anotações clínicas pessoais da questão (Modo Normal de Estudo)
   const [isNoteOpen, setIsNoteOpen] = useState(false);
@@ -1394,7 +1403,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
         if (e.key === 'Escape') setActiveZoomImage(null);
         return;
       }
-      if (isFolderModalOpen) return;
+      if (isFolderModalOpen || isFlashcardModalOpen) return;
 
       // Tecla Backspace ou Delete: Riscar / Cortar a alternativa selecionada pelo teclado (ou sob o mouse)
       if (e.key === 'Backspace' || e.key === 'Delete') {
@@ -1492,7 +1501,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isAnswered, pendingSelected, question, isFolderModalOpen, hoveredOptionLetter, activeZoomImage]);
+  }, [isAnswered, pendingSelected, question, isFolderModalOpen, isFlashcardModalOpen, hoveredOptionLetter, activeZoomImage]);
 
   // Mapeamento dinâmico de 5 níveis de fontes ergonômicas com alta visibilidade médica
   const statementSizeClass =
@@ -1680,12 +1689,12 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
             {isAnswered ? (
               <div
                 className={`flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold rounded-xl border shadow-xs transition-all ${isAnuladaQuestion
-                    ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-300'
-                    : isWrittenPendingSelfEval
-                      ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)] text-[var(--primary-color)]'
-                      : isUserCorrect
-                        ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300'
-                        : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/60 text-rose-800 dark:text-rose-300'
+                  ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-300'
+                  : isWrittenPendingSelfEval
+                    ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)] text-[var(--primary-color)]'
+                    : isUserCorrect
+                      ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300'
+                      : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/60 text-rose-800 dark:text-rose-300'
                   }`}
               >
                 {isAnuladaQuestion ? (
@@ -1735,10 +1744,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
               /* Resolvida em sessão anterior histórica */
               <div
                 className={`flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold rounded-xl border shadow-xs transition-all ${isAnuladaQuestion
-                    ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-300'
-                    : previousIsCorrect
-                      ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300'
-                      : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/60 text-rose-800 dark:text-rose-300'
+                  ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-300'
+                  : previousIsCorrect
+                    ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300'
+                    : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/60 text-rose-800 dark:text-rose-300'
                   }`}
               >
                 {isAnuladaQuestion ? (
@@ -1768,8 +1777,36 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
             )}
           </div>
 
-          {/* Canto Superior Direito: Ações (Detalhes, Rever Rascunho, Salvar na Pasta, Anotação) + Contador da Questão */}
+          {/* Canto Superior Direito: Ações (Criar Flashcards, Detalhes, Rever Rascunho, Salvar na Pasta, Anotação) + Contador da Questão */}
           <div className="flex items-center gap-2">
+            {/* Botão Criar Flashcards (simples, ao lado de Visualizar detalhes) */}
+            <Button
+              type="button"
+              variant={createdFlashcardsCount > 0 ? 'secondary' : 'outline'}
+              size="xs"
+              onClick={() => setIsFlashcardModalOpen(true)}
+              className="h-8 px-2.5 text-[11px] font-bold rounded-xl shadow-xs whitespace-nowrap text-zinc-700 dark:text-zinc-200"
+              style={createdFlashcardsCount > 0 ? {
+                backgroundColor: accentConfig.bgRgba,
+                borderColor: accentConfig.borderRgba,
+                color: accentConfig.primaryHex
+              } : undefined}
+              title="Criar flashcards a partir desta questão"
+              aria-label="Criar Flashcards"
+              leftIcon={
+                <Layers
+                  className="w-3.5 h-3.5 text-zinc-400"
+                  style={createdFlashcardsCount > 0 ? { color: accentConfig.primaryHex } : undefined}
+                />
+              }
+            >
+              {createdFlashcardsCount > 0 ? (
+                <span className="tabular-nums">Criar Flashcards ({createdFlashcardsCount})</span>
+              ) : (
+                'Criar Flashcards'
+              )}
+            </Button>
+
             {/* Botão para Revelar/Ocultar detalhes da questão (Apenas Ícone) */}
             <Button
               type="button"
@@ -1800,8 +1837,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                 size="xs"
                 onClick={() => setShowPreviousDraft(prev => !prev)}
                 className={`h-8 px-2.5 text-[11px] font-bold rounded-xl shadow-xs cursor-pointer whitespace-nowrap transition-all ${showPreviousDraft
-                    ? 'bg-amber-500/20 text-amber-600 dark:text-amber-300 border-amber-500/40 ring-1 ring-amber-500/30'
-                    : 'text-zinc-600 dark:text-zinc-300'
+                  ? 'bg-amber-500/20 text-amber-600 dark:text-amber-300 border-amber-500/40 ring-1 ring-amber-500/30'
+                  : 'text-zinc-600 dark:text-zinc-300'
                   }`}
                 title={showPreviousDraft ? 'Ocultar rascunhos da tentativa anterior' : 'Rever rascunhos da tentativa anterior'}
               >
@@ -2097,24 +2134,24 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                       data-ink-option={optLetter}
                       title={`Alternativa ${optLetter} (tecla ${['A', 'B', 'C', 'D', 'E'].indexOf(optLetter) + 1})`}
                       className={`${badgeSizeClass} rounded-xl flex items-center justify-center font-extrabold shrink-0 mt-0.5 shadow-xs transition-colors ${isAnswered && isResolutionLoading
-                          ? (isPending
-                            ? (historicalAnswer && typeof historicalAnswer.isCorrect === 'boolean'
-                              ? (historicalAnswer.isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white')
-                              : 'bg-[var(--primary-color,#2563eb)] text-[var(--primary-contrast,#ffffff)] animate-pulse')
-                            : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-400 border border-zinc-200 dark:border-zinc-700')
-                          : isAnswered && isCorrect
-                            ? 'bg-emerald-600 text-white'
-                            : isAnswered && isPending && isAnuladaQuestion
-                              ? 'bg-amber-600 text-white'
-                              : isAnswered && isPending && !resolvedCorrectAnswer
-                                ? 'bg-[var(--primary-color,#2563eb)] text-[var(--primary-contrast,#ffffff)] shadow-sm'
-                                : isAnswered && isPending && !isCorrect
-                                  ? 'bg-rose-600 text-white'
-                                  : isEliminated
-                                    ? 'bg-zinc-100 dark:bg-zinc-900 text-zinc-400 line-through'
-                                    : isPending
-                                      ? 'shadow-sm'
-                                      : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700'
+                        ? (isPending
+                          ? (historicalAnswer && typeof historicalAnswer.isCorrect === 'boolean'
+                            ? (historicalAnswer.isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white')
+                            : 'bg-[var(--primary-color,#2563eb)] text-[var(--primary-contrast,#ffffff)] animate-pulse')
+                          : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-400 border border-zinc-200 dark:border-zinc-700')
+                        : isAnswered && isCorrect
+                          ? 'bg-emerald-600 text-white'
+                          : isAnswered && isPending && isAnuladaQuestion
+                            ? 'bg-amber-600 text-white'
+                            : isAnswered && isPending && !resolvedCorrectAnswer
+                              ? 'bg-[var(--primary-color,#2563eb)] text-[var(--primary-contrast,#ffffff)] shadow-sm'
+                              : isAnswered && isPending && !isCorrect
+                                ? 'bg-rose-600 text-white'
+                                : isEliminated
+                                  ? 'bg-zinc-100 dark:bg-zinc-900 text-zinc-400 line-through'
+                                  : isPending
+                                    ? 'shadow-sm'
+                                    : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700'
                         }`}
                       style={!isAnswered && isPending ? {
                         backgroundColor: accentConfig.primaryHex,
@@ -2157,8 +2194,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                       <span
                         data-ink-block={optLetter} data-highlightable="true"
                         className={`${optionSizeClass} flex-1 pt-0.5 font-medium transition-all select-text ${isEliminated && !isAnswered
-                            ? 'line-through text-zinc-400 dark:text-zinc-500 opacity-60 italic'
-                            : ''
+                          ? 'line-through text-zinc-400 dark:text-zinc-500 opacity-60 italic'
+                          : ''
                           }`}
                       >
                         {renderHighlightedText(option.text, optLetter)}
@@ -2182,8 +2219,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                             : 'Riscar alternativa (descartar distrator)'
                         }
                         className={`w-10 h-10 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg text-xs transition-all cursor-pointer touch-manipulation ${isEliminated
-                            ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 font-bold border border-rose-300 dark:border-rose-800'
-                            : 'text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 opacity-70 sm:opacity-60 hover:opacity-100'
+                          ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 font-bold border border-rose-300 dark:border-rose-800'
+                          : 'text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 opacity-70 sm:opacity-60 hover:opacity-100'
                           }`}
                       >
                         <Strikethrough className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
@@ -2234,8 +2271,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                             toggleOptionExplanation(optLetter);
                           }}
                           className={`flex items-center gap-1 text-[11px] font-bold px-2 py-1 rounded-lg transition-colors cursor-pointer border ${isExplanationExpanded
-                              ? 'text-[var(--primary-contrast,#ffffff)] border-transparent shadow-xs'
-                              : 'border-[var(--accent-border,rgba(37,99,235,0.35))] text-[var(--primary-color,#2563eb)] hover:bg-[var(--accent-subtle,rgba(37,99,235,0.1))]'
+                            ? 'text-[var(--primary-contrast,#ffffff)] border-transparent shadow-xs'
+                            : 'border-[var(--accent-border,rgba(37,99,235,0.35))] text-[var(--primary-color,#2563eb)] hover:bg-[var(--accent-subtle,rgba(37,99,235,0.1))]'
                             }`}
                           style={isExplanationExpanded ? { backgroundColor: accentConfig.primaryHex } : { backgroundColor: accentConfig.bgRgba }}
                           title="Clique para ver ou ocultar a justificativa desta alternativa"
@@ -2257,8 +2294,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                   >
                     <div
                       className={`p-3.5 sm:p-4 rounded-xl border ${isCorrect
-                          ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-200'
-                          : 'bg-zinc-50 dark:bg-zinc-900/90 border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200'
+                        ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-200'
+                        : 'bg-zinc-50 dark:bg-zinc-900/90 border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200'
                         }`}
                     >
                       <div className="flex items-center gap-1.5 font-bold mb-1.5">
@@ -2294,8 +2331,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                   isLoading={isSubmittingAnswer}
                   title={pendingSelected ? 'Resolver questão' : 'Selecione uma alternativa'}
                   className={`w-full sm:w-auto min-h-[44px] text-xs font-extrabold touch-manipulation ${pendingSelected && !isSubmittingAnswer
-                      ? 'shadow-md'
-                      : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-400 cursor-not-allowed'
+                    ? 'shadow-md'
+                    : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-400 cursor-not-allowed'
                     }`}
                   style={
                     pendingSelected && !isSubmittingAnswer
@@ -2422,8 +2459,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                   disabled={isSavingSelfEval}
                   onClick={() => handleWrittenSelfEval(true)}
                   className={`border-transparent text-xs font-bold transition-all ${writtenSelfEval === 'correct'
-                      ? 'bg-emerald-600 text-white ring-2 ring-emerald-400/50'
-                      : 'bg-emerald-600/85 hover:bg-emerald-600 text-white opacity-90'
+                    ? 'bg-emerald-600 text-white ring-2 ring-emerald-400/50'
+                    : 'bg-emerald-600/85 hover:bg-emerald-600 text-white opacity-90'
                     }`}
                   leftIcon={<CheckCircle2 className="w-3.5 h-3.5" />}
                 >
@@ -2436,8 +2473,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                   disabled={isSavingSelfEval}
                   onClick={() => handleWrittenSelfEval(false)}
                   className={`border-transparent text-xs font-bold transition-all ${writtenSelfEval === 'review'
-                      ? 'bg-rose-600 text-white ring-2 ring-rose-400/50'
-                      : 'bg-rose-600/85 hover:bg-rose-600 text-white opacity-90'
+                    ? 'bg-rose-600 text-white ring-2 ring-rose-400/50'
+                    : 'bg-rose-600/85 hover:bg-rose-600 text-white opacity-90'
                     }`}
                   leftIcon={<XCircle className="w-3.5 h-3.5" />}
                 >
@@ -2685,6 +2722,15 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
           savedFolderIds={savedFolderIds}
         />
       )}
+
+      {/* Modal de Criação de Flashcards da Questão (Manual em sequência + Sugestões semânticas) */}
+      <QuestionFlashcardModal
+        isOpen={isFlashcardModalOpen}
+        onClose={() => setIsFlashcardModalOpen(false)}
+        question={activeQuestion}
+        isAnswered={isAnswered}
+        onCardsCreated={(delta) => setCreatedFlashcardsCount((prev) => prev + delta)}
+      />
 
       {/* Lightbox Modal de Imagem Médica (ECG, Tomografia, Raio-X, etc.) */}
       {activeZoomImage && (

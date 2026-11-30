@@ -742,6 +742,9 @@ export const QuestoesView: React.FC = () => {
         return;
       }
 
+      // Modal de criação de flashcards aberto: não dispara atalhos da página por trás
+      if (document.querySelector('[data-flashcard-modal="true"]')) return;
+
       // Atalho Esc ou Alt + ArrowLeft para retornar aos filtros
       if (e.key === 'Escape' || (e.altKey && e.key === 'ArrowLeft')) {
         if (!isShortcutsModalOpen && !isReportDrawerOpen && !isCreateCadernoModalOpen) {
