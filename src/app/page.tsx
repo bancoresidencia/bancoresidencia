@@ -164,7 +164,8 @@ export default function RootHomePage() {
 
   const handleDemoLogin = useCallback(() => handleOpenAuth('login'), [handleOpenAuth]);
 
-  useOverlayDismiss({ isOpen: Boolean(authModal), onClose: handleCloseAuth });
+  // enableHistory: false evita window.history.back() no fechamento do modal abortar window.location.replace('/dashboard')
+  useOverlayDismiss({ isOpen: Boolean(authModal), onClose: handleCloseAuth, enableHistory: false });
 
   return (
     <>
@@ -220,12 +221,14 @@ export default function RootHomePage() {
                   selectedPlanTitle={authModal.planTitle}
                   onClose={handleCloseAuth}
                   onSuccess={() => {
-                    handleCloseAuth();
                     try {
                       sessionStorage.removeItem('pending_checkout_plan');
                       localStorage.removeItem('pending_checkout_plan');
                     } catch { }
-                    window.location.replace('/dashboard');
+                    if (!hasTriggeredRedirectRef.current) {
+                      hasTriggeredRedirectRef.current = true;
+                      window.location.replace('/dashboard');
+                    }
                   }}
                 />
               </div>

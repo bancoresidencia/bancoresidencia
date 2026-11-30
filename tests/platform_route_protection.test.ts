@@ -118,6 +118,10 @@ assert.ok(
   'Home deve executar redirecionamento determinístico para /dashboard com contingência manual'
 );
 assert.ok(
+  homePageSource.includes('enableHistory: false'),
+  'Modal de autenticação na Home deve desabilitar enableHistory em useOverlayDismiss para não abortar /dashboard via history.back()'
+);
+assert.ok(
   proxySource.includes("pathname === '/' && user && supabase"),
   'proxy.ts deve redirecionar usuários já autenticados em "/" diretamente no servidor'
 );
