@@ -845,9 +845,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
       });
 
+      const existingAccountMessage =
+        'Este e-mail já está cadastrado. Faça login ou recupere sua senha.';
+
       if (error) {
         if (error.code === 'user_already_exists' || error.code === 'email_exists') {
-          return { status: 'confirmation-required', email: normalizedEmail };
+          return { status: 'error', message: existingAccountMessage };
         }
         return {
           status: 'error',
@@ -855,6 +858,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             ? 'Aguarde alguns instantes antes de tentar novamente.'
             : 'Não foi possível concluir o cadastro. Revise seus dados e tente novamente.'
         };
+      }
+
+      // Quando "Confirm email" está ativo no Supabase, o signUp com e-mail já cadastrado
+      // retorna um usuário ofuscado sem erro, com session=null e identities=[].
+      if (Array.isArray(res.user?.identities) && res.user.identities.length === 0) {
+        return { status: 'error', message: existingAccountMessage };
       }
 
       if (!res.session) {
