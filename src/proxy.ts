@@ -41,12 +41,12 @@ function buildCsp(nonce: string): string {
     // 'wasm-unsafe-eval' incluído globalmente (MercadoPago usa WASM em /checkout).
     // 'unsafe-eval' apenas em dev (Next.js Fast Refresh).
     `script-src 'nonce-${nonce}' 'strict-dynamic'` +
-      (isDev ? " 'unsafe-eval'" : '') +
-      " 'wasm-unsafe-eval'" +
-      ' https://sdk.mercadopago.com https://http2.mlstatic.com https://accounts.google.com https://www.googletagmanager.com https://connect.facebook.net',
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    (isDev ? " 'unsafe-eval'" : '') +
+    " 'wasm-unsafe-eval'" +
+    ' https://sdk.mercadopago.com https://http2.mlstatic.com https://accounts.google.com https://www.googletagmanager.com https://connect.facebook.net',
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
     "style-src-attr 'unsafe-inline'",
-    "style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data: https://fonts.gstatic.com",
     `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.mercadopago.com https://www.mercadopago.com https://http2.mlstatic.com https://secure-fields.mercadopago.com https://api-static.mercadopago.com https://www.mercadolibre.com https://api.mercadolibre.com https://accounts.google.com https://www.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net${connectExtra}`,

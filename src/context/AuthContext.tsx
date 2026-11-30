@@ -27,6 +27,7 @@ interface AuthContextType {
   isLoading: boolean;
   login: (email: string, password: string) => Promise<PasswordAuthResult>;
   loginWithGoogle: () => Promise<{ success: boolean; message?: string }>;
+  loginWithGoogleIdToken: (idToken: string, nonce?: string) => Promise<{ success: boolean; message?: string }>;
   register: (data: {
     name: string;
     email: string;
@@ -765,6 +766,49 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const loginWithGoogleIdToken = async (
+    idToken: string,
+    nonce?: string
+  ): Promise<{ success: boolean; message?: string }> => {
+    try {
+      if (!idToken) {
+        return { success: false, message: 'Token de autenticação Google inválido.' };
+      }
+
+      if (typeof window !== 'undefined') {
+        try {
+          localStorage.removeItem('pending_checkout_plan');
+          sessionStorage.removeItem('pending_checkout_plan');
+        } catch { }
+      }
+
+      const { data, error } = await supabase.auth.signInWithIdToken({
+        provider: 'google',
+        token: idToken,
+        ...(nonce ? { nonce } : {})
+      });
+
+      if (error) {
+        return { success: false, message: 'Não foi possível autenticar com o Google. Tente novamente.' };
+      }
+
+      const sessionUser = data.session?.user;
+      if (!sessionUser) {
+        return { success: false, message: 'Não foi possível iniciar a sessão.' };
+      }
+
+      const account = await mapSupabaseUserToAccount(sessionUser);
+      setPersistedUser(account);
+      localStorage.removeItem(STORAGE_CURRENT_USER_KEY);
+      migrateGuestAnswersToUser(sessionUser.id, supabase);
+      migrateGuestFlashcardsToUser(sessionUser.id, supabase);
+      migrateGuestAgendaToUser(sessionUser.id, supabase);
+      return { success: true };
+    } catch {
+      return { success: false, message: 'Falha ao conectar com o serviço de autenticação Google.' };
+    }
+  };
+
   const register = async (data: {
     name: string;
     email: string;
@@ -1082,6 +1126,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isLoading,
         login,
         loginWithGoogle,
+        loginWithGoogleIdToken,
         register,
         logout,
         updateProfile,
