@@ -24,6 +24,10 @@ export async function updateSession(request: NextRequest) {
     return { supabaseResponse, user: null, supabase: null };
   }
 
+  const isHttpsRequest =
+    request.nextUrl.protocol === 'https:' ||
+    request.headers.get('x-forwarded-proto') === 'https';
+
   const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {
       getAll() {
@@ -35,7 +39,12 @@ export async function updateSession(request: NextRequest) {
           request
         });
         cookiesToSet.forEach(({ name, value, options }) =>
-          supabaseResponse.cookies.set(name, value, options)
+          supabaseResponse.cookies.set(name, value, {
+            ...options,
+            path: options?.path ?? '/',
+            sameSite: options?.sameSite ?? 'lax',
+            secure: options?.secure ?? isHttpsRequest
+          })
         );
       }
     }

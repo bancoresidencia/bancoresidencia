@@ -151,7 +151,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
       const res = await login(email, password);
       if (res.status === 'authenticated') {
         setSuccessMsg('Login realizado com sucesso! Redirecionando...');
-        if (onSuccess) setTimeout(() => onSuccess(selectedPlanTitle), 500);
+        onSuccess?.(selectedPlanTitle);
       } else if (res.status === 'confirmation-required') {
         requestEmailConfirmation(res.email);
       } else {
@@ -206,7 +206,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
           body: JSON.stringify({ isAdultOrSupervised: true }),
         }).catch(() => { });
         setSuccessMsg('Conta criada com sucesso! Redirecionando para a configuração do seu perfil...');
-        if (onSuccess) setTimeout(() => onSuccess(selectedPlanTitle, true), 600);
+        onSuccess?.(selectedPlanTitle, true);
       } else if (res.status === 'confirmation-required') {
         requestEmailConfirmation(res.email);
       } else {
@@ -226,9 +226,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
       const res = await loginWithGoogleIdToken(idToken, nonce);
       if (res.success) {
         setSuccessMsg('Login realizado com sucesso! Redirecionando...');
-        if (onSuccess) {
-          setTimeout(() => onSuccess(selectedPlanTitle), 400);
-        }
+        onSuccess?.(selectedPlanTitle);
       } else {
         setErrorMsg(res.message || 'Falha ao autenticar com o Google.');
         setGoogleLoading(false);

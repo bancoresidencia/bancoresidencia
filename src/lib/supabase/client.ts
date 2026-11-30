@@ -17,12 +17,23 @@ export function createClient(): SupabaseClient {
     throw new Error('Supabase URL and Anon Key must be configured in environment variables.');
   }
 
+  const isSecureContext =
+    typeof window !== 'undefined'
+      ? window.location.protocol === 'https:'
+      : process.env.NODE_ENV === 'production';
+
+  const cookieOptions = {
+    path: '/',
+    sameSite: 'lax' as const,
+    secure: isSecureContext
+  };
+
   if (typeof window === 'undefined') {
-    return createBrowserClient(supabaseUrl, supabaseAnonKey);
+    return createBrowserClient(supabaseUrl, supabaseAnonKey, { cookieOptions });
   }
 
   if (!client) {
-    client = createBrowserClient(supabaseUrl, supabaseAnonKey);
+    client = createBrowserClient(supabaseUrl, supabaseAnonKey, { cookieOptions });
   }
 
   return client;

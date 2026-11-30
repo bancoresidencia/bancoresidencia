@@ -299,6 +299,34 @@ export async function proxy(request: NextRequest) {
     }
   }
 
+  // 8.5. Redirecionamento server-side na raiz "/" para usuários já autenticados
+  // Elimina o flash/travamento de "Preparando seu ambiente..." em reloads ou visitas diretas.
+  if (pathname === '/' && user && supabase) {
+    const sp = request.nextUrl.searchParams;
+    const keepOnRoot =
+      sp.has('tab') ||
+      sp.has('error') ||
+      sp.has('code') ||
+      sp.get('landing') === '1';
+
+    if (!keepOnRoot) {
+      const { data: deletionCheck } = await supabase
+        .from('profiles')
+        .select('deleted_at')
+        .eq('id', user.id)
+        .maybeSingle();
+
+      const url = request.nextUrl.clone();
+      url.pathname = deletionCheck?.deleted_at ? '/reativar-conta' : '/dashboard';
+      url.search = '';
+      const redirectResponse = NextResponse.redirect(url);
+      supabaseResponse.cookies.getAll().forEach((cookie) => {
+        redirectResponse.cookies.set(cookie);
+      });
+      return redirectResponse;
+    }
+  }
+
   // 9. Proteção das páginas da plataforma do estudante (exige estar autenticado e conta não pendente de exclusão)
   if (isProtectedPlatformPath(pathname)) {
     if (!user || !supabase) {

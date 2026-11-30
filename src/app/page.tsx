@@ -1,13 +1,13 @@
 'use client';
 
-import { Suspense, useCallback, useEffect, useState, type SyntheticEvent } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState, type SyntheticEvent } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { HippocampusLoading } from '@/components/HippocampusLoading';
 import { HippocampusStartupStatus } from '@/components/HippocampusStartupStatus';
 import { LandingPage } from '@/components/LandingPage';
 import { isPlanId, type PlanId } from '@/config/plans';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth, hasSupabaseAuthCookie } from '@/context/AuthContext';
 import { captureReferralFromUrl } from '@/utils/referralCapture';
 import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
 
@@ -63,7 +63,7 @@ function HomeNavigation({
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user, isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const isSignedIn = Boolean(isAuthenticated && user);
 
   useEffect(() => {
@@ -100,23 +100,47 @@ function HomeNavigation({
     }
   }, [isSignedIn, onAuthRequest, searchParams]);
 
-  useEffect(() => {
-    if (isLoading || !isSignedIn || legacyRoutes.has(searchParams.get('tab') ?? '')) return;
-
-    try {
-      sessionStorage.removeItem('pending_checkout_plan');
-      localStorage.removeItem('pending_checkout_plan');
-    } catch { }
-
-    window.location.replace('/dashboard');
-  }, [isLoading, isSignedIn, searchParams]);
-
   return null;
 }
 
 export default function RootHomePage() {
   const { user, isAuthenticated, isLoading } = useAuth();
   const [authModal, setAuthModal] = useState<AuthRequest | null>(null);
+  const [showRedirectFallback, setShowRedirectFallback] = useState(false);
+  const hasTriggeredRedirectRef = useRef(false);
+  const isSignedIn = Boolean(isAuthenticated && user);
+
+  // Redirecionamento determinístico fora de <Suspense>: sempre alinhado à mesma condição
+  // que exibe "Preparando seu ambiente...", eliminando qualquer travamento por isLoading.
+  useEffect(() => {
+    if (!isSignedIn) {
+      hasTriggeredRedirectRef.current = false;
+      return;
+    }
+
+    if (typeof window === 'undefined') return;
+    const tabParam = new URLSearchParams(window.location.search).get('tab') ?? '';
+    if (legacyRoutes.has(tabParam)) return;
+
+    try {
+      sessionStorage.removeItem('pending_checkout_plan');
+      localStorage.removeItem('pending_checkout_plan');
+    } catch { }
+
+    if (!hasTriggeredRedirectRef.current && hasSupabaseAuthCookie()) {
+      hasTriggeredRedirectRef.current = true;
+      window.location.replace('/dashboard');
+    }
+
+    // Watchdog de segurança: caso o navegador retenha a página > 3s, oferece ação manual imediata
+    const fallbackTimer = window.setTimeout(() => {
+      setShowRedirectFallback(true);
+    }, 3000);
+
+    return () => {
+      window.clearTimeout(fallbackTimer);
+    };
+  }, [isSignedIn]);
 
   const handleOpenAuth = useCallback((mode: AuthMode = 'login', planTitle?: string) => {
     setAuthModal({ mode, planTitle });
@@ -148,8 +172,27 @@ export default function RootHomePage() {
         <HomeNavigation onAuthRequest={setAuthModal} />
       </Suspense>
 
-      {isAuthenticated && user ? (
-        <HippocampusStartupStatus message="Preparando seu ambiente..." />
+      {isSignedIn ? (
+        <div className="relative flex min-h-dvh flex-1 flex-col bg-[#09090b]">
+          <HippocampusStartupStatus message="Preparando seu ambiente..." />
+          {showRedirectFallback && (
+            <div className="fixed inset-x-0 bottom-10 z-20 flex flex-col items-center gap-3 px-4">
+              <a
+                href="/dashboard"
+                className="rounded-xl bg-white px-5 py-2.5 text-xs font-semibold text-zinc-900 shadow-sm transition-colors hover:bg-zinc-200"
+              >
+                Continuar para o Dashboard
+              </a>
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="text-xs font-medium text-zinc-400 underline-offset-4 hover:text-zinc-200 hover:underline cursor-pointer"
+              >
+                Recarregar sessão
+              </button>
+            </div>
+          )}
+        </div>
       ) : (
         <div
           className="min-h-screen bg-[var(--bg-page)] text-[var(--foreground)] flex flex-col font-inter"

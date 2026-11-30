@@ -1,9 +1,9 @@
 'use client';
 
-import React, { Suspense, useEffect } from 'react';
+import React, { Suspense, useEffect, useRef } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { AuthScreen } from '@/components/AuthScreen';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth, hasSupabaseAuthCookie } from '@/context/AuthContext';
 import { HippocampusStartupStatus } from '@/components/HippocampusStartupStatus';
 import { sanitizeInternalRedirectPath } from '@/utils/security';
 
@@ -13,6 +13,7 @@ function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user, isAuthenticated, isLoading } = useAuth();
+  const hasRedirectedRef = useRef(false);
 
   const rawNext = searchParams.get('next');
   const nextRoute = sanitizeInternalRedirectPath(rawNext, {
@@ -21,10 +22,11 @@ function LoginContent() {
   });
 
   useEffect(() => {
-    if (!isLoading && isAuthenticated && user) {
+    if (isAuthenticated && user && hasSupabaseAuthCookie() && !hasRedirectedRef.current) {
+      hasRedirectedRef.current = true;
       window.location.replace(nextRoute);
     }
-  }, [isLoading, isAuthenticated, user, nextRoute]);
+  }, [isAuthenticated, user, nextRoute]);
 
   if (isLoading) {
     return checkingAccess;

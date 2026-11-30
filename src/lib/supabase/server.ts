@@ -10,6 +10,10 @@ export async function createClient() {
     throw new Error('Supabase URL and Anon Key must be configured in environment variables.');
   }
 
+  const useSecureCookie =
+    process.env.NODE_ENV === 'production' &&
+    !process.env.NEXT_PUBLIC_APP_URL?.startsWith('http://localhost');
+
   return createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {
       getAll() {
@@ -18,7 +22,12 @@ export async function createClient() {
       setAll(cookiesToSet) {
         try {
           cookiesToSet.forEach(({ name, value, options }) => {
-            cookieStore.set(name, value, options);
+            cookieStore.set(name, value, {
+              ...options,
+              path: options?.path ?? '/',
+              sameSite: options?.sameSite ?? 'lax',
+              secure: options?.secure ?? useSecureCookie
+            });
           });
         } catch {
           // The `setAll` method was called from a Server Component.

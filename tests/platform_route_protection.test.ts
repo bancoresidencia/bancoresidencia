@@ -1,4 +1,6 @@
 import assert from 'node:assert';
+import fs from 'node:fs';
+import path from 'node:path';
 
 // Testa a lógica exata de proteção de rotas da plataforma implementada no proxy.ts
 const PROTECTED_PLATFORM_ROUTES: readonly string[] = [
@@ -87,4 +89,47 @@ assert.strictEqual(authQuestoes.action, 'next', 'Usuário autenticado DEVE ter a
 const unauthLanding = simulateProxyRouteGuard('/', null);
 assert.strictEqual(unauthLanding.action, 'next', 'Acesso anônimo à landing page "/" DEVE ser liberado normalmente');
 
-console.log('✅ Todos os testes de proteção de rotas da plataforma foram aprovados com sucesso!');
+// 4. Invariantes de segurança e anti-travamento do fluxo de login
+const rootDir = process.cwd();
+const authContextSource = fs.readFileSync(path.join(rootDir, 'src/context/AuthContext.tsx'), 'utf-8');
+const homePageSource = fs.readFileSync(path.join(rootDir, 'src/app/page.tsx'), 'utf-8');
+const proxySource = fs.readFileSync(path.join(rootDir, 'src/proxy.ts'), 'utf-8');
+const browserClientSource = fs.readFileSync(path.join(rootDir, 'src/lib/supabase/client.ts'), 'utf-8');
+const serverClientSource = fs.readFileSync(path.join(rootDir, 'src/lib/supabase/server.ts'), 'utf-8');
+const middlewareClientSource = fs.readFileSync(path.join(rootDir, 'src/lib/supabase/middleware.ts'), 'utf-8');
+
+assert.strictEqual(
+  /onAuthStateChange\s*\(\s*async\b/.test(authContextSource),
+  false,
+  'onAuthStateChange NÃO pode ser async com await em queries Supabase (risco de deadlock no Web Lock do GoTrueClient)'
+);
+assert.ok(
+  authContextSource.includes('hasSupabaseAuthCookie()'),
+  'AuthContext deve verificar a existência do cookie sb- antes de hidratar cache otimista do localStorage'
+);
+assert.strictEqual(
+  authContextSource.includes('bancoresidencia-kappa.vercel.app'),
+  false,
+  'AuthContext não deve manter domínio legado de preview como fallback de OAuth'
+);
+assert.ok(
+  homePageSource.includes('window.location.replace(\'/dashboard\')') &&
+    homePageSource.includes('href="/dashboard"'),
+  'Home deve executar redirecionamento determinístico para /dashboard com contingência manual'
+);
+assert.ok(
+  proxySource.includes("pathname === '/' && user && supabase"),
+  'proxy.ts deve redirecionar usuários já autenticados em "/" diretamente no servidor'
+);
+for (const [label, src] of [
+  ['client.ts', browserClientSource],
+  ['server.ts', serverClientSource],
+  ['middleware.ts', middlewareClientSource]
+] as const) {
+  assert.ok(
+    src.includes('secure:') && src.includes("sameSite:"),
+    `Supabase ${label} deve configurar explicitamente sameSite e secure nos cookies de sessão`
+  );
+}
+
+console.log('✅ Todos os testes de proteção de rotas e invariantes de login foram aprovados com sucesso!');

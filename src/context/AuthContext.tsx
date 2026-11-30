@@ -15,6 +15,112 @@ const STORAGE_CURRENT_USER_KEY = 'bancoresidencia_current_user';
 
 const STORAGE_CACHED_USER_KEY = 'bancoresidencia_cached_user_session';
 
+const AUTH_PROFILE_TIMEOUT_MS = 5000;
+const AUTH_SESSION_TIMEOUT_MS = 6000;
+
+interface MinimalSupabaseUser {
+  id: string;
+  email?: string;
+  created_at?: string;
+  user_metadata?: Record<string, unknown>;
+  app_metadata?: Record<string, unknown>;
+}
+
+export function hasSupabaseAuthCookie(): boolean {
+  if (typeof document === 'undefined') return false;
+  try {
+    return document.cookie
+      .split(';')
+      .some((entry) => {
+        const name = entry.trim().split('=')[0] || '';
+        return name.startsWith('sb-') || name.includes('auth-token');
+      });
+  } catch {
+    return false;
+  }
+}
+
+function buildFallbackAccountFromSessionUser(supabaseUser: MinimalSupabaseUser): UserAccount {
+  const name =
+    (supabaseUser.user_metadata?.name as string) ||
+    (supabaseUser.user_metadata?.full_name as string) ||
+    (supabaseUser.email ? supabaseUser.email.split('@')[0] : 'Médico Residente');
+
+  const avatarUrl =
+    (supabaseUser.user_metadata?.avatar_url as string) ||
+    (supabaseUser.user_metadata?.picture as string) ||
+    '';
+
+  const subscriptionPlan =
+    (supabaseUser.app_metadata?.subscription_plan as 'free' | 'pro' | 'premium') || 'free';
+  const subscriptionStatus =
+    (supabaseUser.app_metadata?.subscription_status as
+      | 'active'
+      | 'trialing'
+      | 'canceled'
+      | 'past_due'
+      | 'inactive'
+      | 'refunded') || 'inactive';
+  const subscriptionDuration =
+    (supabaseUser.app_metadata?.subscription_duration as
+      | 'monthly'
+      | 'semiannual'
+      | 'annual'
+      | 'biennial') || undefined;
+  const subscriptionExpiresAt =
+    (supabaseUser.app_metadata?.subscription_expires_at as string) || undefined;
+  const guaranteeExpiresAt =
+    (supabaseUser.app_metadata?.guarantee_expires_at as string) || undefined;
+
+  return {
+    id: supabaseUser.id,
+    name,
+    email: supabaseUser.email || '',
+    role: 'student',
+    avatarUrl,
+    specialtyTarget: (supabaseUser.user_metadata?.specialty_target as string) || 'Clínica Médica',
+    college: (supabaseUser.user_metadata?.college as string) || '',
+    graduationYear: (supabaseUser.user_metadata?.graduation_year as number) || 2026,
+    dailyGoal: 30,
+    targetExamName: (supabaseUser.user_metadata?.target_exam_name as string) || undefined,
+    targetExamDate: (supabaseUser.user_metadata?.target_exam_date as string) || undefined,
+    subscriptionPlan,
+    subscriptionStatus,
+    subscriptionDuration,
+    subscriptionExpiresAt,
+    guaranteeExpiresAt,
+    createdAt: supabaseUser.created_at || new Date().toISOString()
+  };
+}
+
+function resolveWithTimeout<T>(promise: PromiseLike<T>, ms: number): Promise<T | null> {
+  return new Promise((resolve) => {
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (!settled) {
+        settled = true;
+        resolve(null);
+      }
+    }, ms);
+
+    Promise.resolve(promise)
+      .then((value) => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          resolve(value);
+        }
+      })
+      .catch(() => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          resolve(null);
+        }
+      });
+  });
+}
+
 type PasswordAuthResult =
   | { status: 'authenticated' }
   | { status: 'confirmation-required'; email: string }
@@ -460,13 +566,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     []
   );
 
-  const mapSupabaseUserToAccount = useCallback(async (supabaseUser: { id: string; email?: string; created_at?: string; user_metadata?: Record<string, unknown>; app_metadata?: Record<string, unknown> }): Promise<UserAccount> => {
+  const mapSupabaseUserToAccount = useCallback(async (supabaseUser: MinimalSupabaseUser): Promise<UserAccount> => {
     try {
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', supabaseUser.id)
-        .maybeSingle();
+      const profileResponse = await resolveWithTimeout(
+        supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', supabaseUser.id)
+          .maybeSingle(),
+        AUTH_PROFILE_TIMEOUT_MS
+      );
+      const profile = profileResponse?.data ?? null;
 
       const rawRole = profile?.role || 'student';
       const role: 'admin' | 'curator' | 'curador' | 'superadmin' | 'student' =
@@ -571,30 +681,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         createdAt: profile?.created_at || supabaseUser.created_at || new Date().toISOString()
       };
     } catch {
-      const name =
-        (supabaseUser.user_metadata?.name as string) ||
-        (supabaseUser.user_metadata?.full_name as string) ||
-        'Médico Residente';
-
-      const avatarUrl =
-        (supabaseUser.user_metadata?.avatar_url as string) ||
-        (supabaseUser.user_metadata?.picture as string) ||
-        '';
-
-      return {
-        id: supabaseUser.id,
-        name,
-        email: supabaseUser.email || '',
-        role: 'student',
-        avatarUrl,
-        specialtyTarget: 'Clínica Médica',
-        college: '',
-        graduationYear: 2026,
-        dailyGoal: 30,
-        targetExamName: (supabaseUser.user_metadata?.target_exam_name as string) || undefined,
-        targetExamDate: (supabaseUser.user_metadata?.target_exam_date as string) || undefined,
-        createdAt: supabaseUser.created_at || new Date().toISOString()
-      };
+      return buildFallbackAccountFromSessionUser(supabaseUser);
     }
   }, [supabase]);
 
@@ -602,15 +689,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     let isMounted = true;
 
-    // Leitura síncrona do cache do localStorage no cliente pós-hidratação para evitar qualquer flash
+    // Hidratação otimista apenas se houver cookie de sessão Supabase real no navegador.
+    // Evita usuário fantasma na UI e loops / -> /dashboard -> / quando cookies expiraram ou foram limpos.
     try {
-      const cached = localStorage.getItem(STORAGE_CACHED_USER_KEY);
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        if (parsed && typeof parsed === 'object' && parsed.id) {
-          setUser(parsed as UserAccount);
-          setIsLoading(false);
+      if (hasSupabaseAuthCookie()) {
+        const cached = localStorage.getItem(STORAGE_CACHED_USER_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && typeof parsed === 'object' && parsed.id) {
+            setUser(parsed as UserAccount);
+            setIsLoading(false);
+          }
         }
+      } else {
+        localStorage.removeItem(STORAGE_CACHED_USER_KEY);
       }
     } catch { }
 
@@ -643,14 +735,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           }
         }
 
-        // 2. Busca a sessão existente
-        const { data: { session } } = await supabase.auth.getSession();
+        // 2. Busca a sessão existente com timeout defensivo (imune a Web Lock preso)
+        const sessionResponse = await resolveWithTimeout(
+          supabase.auth.getSession(),
+          AUTH_SESSION_TIMEOUT_MS
+        );
+        const session = sessionResponse?.data?.session ?? null;
 
         if (session?.user && isMounted) {
           const account = await mapSupabaseUserToAccount(session.user);
           if (isMounted) setPersistedUser(account);
-        } else if (isMounted) {
-          // Remove resquícios de credenciais de demonstração ou sessões antigas
+        } else if (isMounted && sessionResponse !== null) {
+          // Só limpa estado quando getSession respondeu sem sessão (não por timeout transitório)
           localStorage.removeItem(STORAGE_CURRENT_USER_KEY);
           setPersistedUser(null);
         }
@@ -663,20 +759,40 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     initSession();
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+    // IMPORTANTE: callback de onAuthStateChange deve ser síncrono (sem await em queries Supabase)
+    // para evitar deadlock no Web Lock interno do @supabase/auth-js.
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (session?.user) {
+        const sessionUser = session.user;
         if (event !== 'INITIAL_SESSION') {
-          const account = await mapSupabaseUserToAccount(session.user);
-          if (isMounted) setPersistedUser(account);
+          if (isMounted) {
+            setPersistedUser((prev) =>
+              prev && prev.id === sessionUser.id ? prev : buildFallbackAccountFromSessionUser(sessionUser)
+            );
+            setIsLoading(false);
+          }
+
+          setTimeout(() => {
+            if (!isMounted) return;
+            void mapSupabaseUserToAccount(sessionUser).then((account) => {
+              if (isMounted) {
+                setPersistedUser(account);
+                setIsLoading(false);
+              }
+            });
+          }, 0);
         }
-        const uid = session.user.id;
+        const uid = sessionUser.id;
         setTimeout(() => {
           migrateGuestAnswersToUser(uid, supabase);
           migrateGuestFlashcardsToUser(uid, supabase);
           migrateGuestAgendaToUser(uid, supabase);
         }, 0);
       } else if (event === 'SIGNED_OUT') {
-        if (isMounted) setPersistedUser(null);
+        if (isMounted) {
+          setPersistedUser(null);
+          setIsLoading(false);
+        }
         localStorage.removeItem(STORAGE_CURRENT_USER_KEY);
         localStorage.removeItem(STORAGE_CACHED_USER_KEY);
       }
@@ -686,7 +802,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       isMounted = false;
       subscription.unsubscribe();
     };
-  }, [supabase, mapSupabaseUserToAccount]);
+  }, [supabase, mapSupabaseUserToAccount, setPersistedUser]);
 
   const login = async (email: string, password: string): Promise<PasswordAuthResult> => {
     const normalizedEmail = email.trim().toLowerCase();
@@ -716,6 +832,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       const account = await mapSupabaseUserToAccount(sessionUser);
       setPersistedUser(account);
+      setIsLoading(false);
       localStorage.removeItem(STORAGE_CURRENT_USER_KEY);
       migrateGuestAnswersToUser(sessionUser.id, supabase);
       migrateGuestFlashcardsToUser(sessionUser.id, supabase);
@@ -729,12 +846,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const loginWithGoogle = async (): Promise<{ success: boolean; message?: string }> => {
     try {
       // Define URL de retorno com prioridade para o domínio de produção oficial
-      let redirectUrl = 'https://bancoresidencia-kappa.vercel.app';
+      const canonicalAppUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://hippocampusresidencia.com.br').replace(/\/$/, '');
+      let redirectUrl = canonicalAppUrl;
       if (typeof window !== 'undefined') {
         if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
           redirectUrl = window.location.origin;
         } else {
-          redirectUrl = window.location.origin || 'https://bancoresidencia-kappa.vercel.app';
+          redirectUrl = window.location.origin || canonicalAppUrl;
         }
       }
 
@@ -799,6 +917,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       const account = await mapSupabaseUserToAccount(sessionUser);
       setPersistedUser(account);
+      setIsLoading(false);
       localStorage.removeItem(STORAGE_CURRENT_USER_KEY);
       migrateGuestAnswersToUser(sessionUser.id, supabase);
       migrateGuestFlashcardsToUser(sessionUser.id, supabase);
@@ -872,6 +991,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       const account = await mapSupabaseUserToAccount(res.session.user);
       setPersistedUser(account);
+      setIsLoading(false);
       return { status: 'authenticated' };
     } catch {
       return { status: 'error', message: 'Falha ao conectar com o serviço de cadastro.' };
