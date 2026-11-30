@@ -22,9 +22,9 @@ function LoginContent() {
 
   useEffect(() => {
     if (!isLoading && isAuthenticated && user) {
-      router.replace(nextRoute);
+      window.location.replace(nextRoute);
     }
-  }, [isLoading, isAuthenticated, user, nextRoute, router]);
+  }, [isLoading, isAuthenticated, user, nextRoute]);
 
   if (isLoading) {
     return checkingAccess;
@@ -41,7 +41,7 @@ function LoginContent() {
               sessionStorage.removeItem('pending_checkout_plan');
               localStorage.removeItem('pending_checkout_plan');
             } catch { }
-            router.push(nextRoute);
+            window.location.replace(nextRoute);
           }}
         />
       </div>

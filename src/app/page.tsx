@@ -108,14 +108,13 @@ function HomeNavigation({
       localStorage.removeItem('pending_checkout_plan');
     } catch { }
 
-    router.replace('/dashboard');
-  }, [isLoading, isSignedIn, router, searchParams]);
+    window.location.replace('/dashboard');
+  }, [isLoading, isSignedIn, searchParams]);
 
   return null;
 }
 
 export default function RootHomePage() {
-  const router = useRouter();
   const { user, isAuthenticated, isLoading } = useAuth();
   const [authModal, setAuthModal] = useState<AuthRequest | null>(null);
 
@@ -183,7 +182,7 @@ export default function RootHomePage() {
                       sessionStorage.removeItem('pending_checkout_plan');
                       localStorage.removeItem('pending_checkout_plan');
                     } catch { }
-                    router.push('/dashboard');
+                    window.location.replace('/dashboard');
                   }}
                 />
               </div>
