@@ -232,6 +232,9 @@ export function startGoogleOAuthPopup(
     return () => {};
   }
 
+  const popupOpenedAt = Date.now();
+  let coopSevered = false;
+
   requestServerOAuthState('popup')
     .then((oauthState) => {
       const params = new URLSearchParams({
@@ -279,33 +282,35 @@ export function startGoogleOAuthPopup(
   };
   window.addEventListener('message', onMessage);
 
-  // 2. Escuta o evento 'storage' — disparado quando a página de callback salva o token
+  // 2. Escuta o evento 'storage' — disparado quando a página de callback confirma conexão segura no servidor
   const onStorageChange = (e: StorageEvent) => {
     if (resolved) return;
 
-    if (e.key === 'bancoresidencia_google_access_token' && e.newValue) {
+    if (e.key === 'bancoresidencia_google_popup_auth_timestamp' && e.newValue) {
+      const account = localStorage.getItem('bancoresidencia_google_calendar_account') || 'connected_server';
       cleanup();
       try { popup.close(); } catch { /* popup pode já estar fechado */ }
-      onSuccess(e.newValue);
+      onSuccess(account);
     }
   };
   window.addEventListener('storage', onStorageChange);
 
-  // 3. Polling contínuo resiliente: detecta token ou encerramento do popup
+  // 3. Polling contínuo resiliente: detecta confirmação da callback ou encerramento do popup
   const pollTimer = setInterval(() => {
     if (resolved) {
       clearInterval(pollTimer);
       return;
     }
 
-    // Checagem ativa se o popup gravou o token (imune a atrasos de eventos)
+    // Checagem ativa se a callback gravou a confirmação no servidor (imune a COOP / postMessage bloqueado)
     try {
-      const savedToken = localStorage.getItem('bancoresidencia_google_access_token');
+      const isConnected = localStorage.getItem('bancoresidencia_google_calendar_connected') === 'true';
       const authTs = localStorage.getItem('bancoresidencia_google_popup_auth_timestamp');
-      if (savedToken && authTs && (Date.now() - Number(authTs)) < 60000) {
+      if (isConnected && authTs && (Date.now() - Number(authTs)) < 60000) {
+        const account = localStorage.getItem('bancoresidencia_google_calendar_account') || 'connected_server';
         cleanup();
         try { popup.close(); } catch { /* ignore */ }
-        onSuccess(savedToken);
+        onSuccess(account);
         return;
       }
     } catch {
@@ -314,33 +319,42 @@ export function startGoogleOAuthPopup(
 
     try {
       if (popup.closed) {
-        clearInterval(pollTimer);
+        // Chrome/Edge com COOP em accounts.google.com desconecta popup.closed logo após abrir,
+        // mesmo com a janela ainda aberta. Nesse caso, mantém escuta de localStorage/polling.
+        if (Date.now() - popupOpenedAt < 4000) {
+          coopSevered = true;
+        } else if (!coopSevered) {
+          clearInterval(pollTimer);
 
-        // Dá 1500ms de tolerância para a callback page concluir a gravação antes de decidir
-        setTimeout(() => {
-          if (resolved) return;
+          // Dá 1500ms de tolerância para a callback page concluir a gravação antes de decidir
+          setTimeout(() => {
+            if (resolved) return;
 
-          const token = localStorage.getItem('bancoresidencia_google_access_token');
-          const isConnected = localStorage.getItem('bancoresidencia_google_calendar_connected') === 'true';
-          const authTs = localStorage.getItem('bancoresidencia_google_popup_auth_timestamp');
-          const isRecentlyAuthenticated = Boolean(
-            token && (
-              isConnected ||
-              (authTs && (Date.now() - Number(authTs)) < 60000)
-            )
-          );
+            const isConnected = localStorage.getItem('bancoresidencia_google_calendar_connected') === 'true';
+            const authTs = localStorage.getItem('bancoresidencia_google_popup_auth_timestamp');
+            const isRecentlyAuthenticated = Boolean(
+              isConnected && authTs && (Date.now() - Number(authTs)) < 60000
+            );
 
-          if (token && isRecentlyAuthenticated) {
-            cleanup();
-            onSuccess(token);
-          } else {
-            cleanup();
-            onError(new Error('popup_closed'));
-          }
-        }, 1500);
+            if (isRecentlyAuthenticated) {
+              const account = localStorage.getItem('bancoresidencia_google_calendar_account') || 'connected_server';
+              cleanup();
+              onSuccess(account);
+            } else {
+              cleanup();
+              onError(new Error('popup_closed'));
+            }
+          }, 1500);
+        }
       }
     } catch {
       // Erro ao verificar popup.closed (cross-origin) — ignora
+    }
+
+    // Timeout de segurança caso o usuário abandone o popup após COOP
+    if (Date.now() - popupOpenedAt > 180000) {
+      cleanup();
+      onError(new Error('popup_closed'));
     }
   }, 300);
 
