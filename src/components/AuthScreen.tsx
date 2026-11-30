@@ -186,11 +186,11 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
       return;
     }
     if (!isOver18) {
-      setErrorMsg('Você precisa confirmar ter 18 anos ou mais para criar sua conta.');
+      setErrorMsg('Você precisa declarar ser maior de idade ou possuir autorização e supervisão dos pais/responsáveis legais.');
       return;
     }
     if (!acceptedTerms) {
-      setErrorMsg('Você precisa aceitar os Termos de Uso e Política de Privacidade.');
+      setErrorMsg('Você precisa aceitar os Termos de Uso, Política de Privacidade e Política de Reembolso.');
       return;
     }
 
@@ -204,6 +204,11 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
       });
 
       if (res.status === 'authenticated') {
+        void fetch('/api/account/consent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ isAdultOrSupervised: isOver18 }),
+        }).catch(() => {});
         setSuccessMsg('Conta criada com sucesso! Redirecionando para a configuração do seu perfil...');
         if (onSuccess) setTimeout(() => onSuccess(selectedPlanTitle, true), 600);
       } else if (res.status === 'confirmation-required') {
@@ -641,14 +646,16 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
               {/* Checkboxes de Maioridade e Termos de Uso */}
               <div className="space-y-2 pt-1.5 border-t border-zinc-100 dark:border-zinc-800/80">
-                <label className="flex items-center gap-2.5 cursor-pointer text-[11px] sm:text-xs text-zinc-600 dark:text-zinc-300 touch-manipulation py-0.5">
+                <label className="flex items-start gap-2.5 cursor-pointer text-[11px] sm:text-xs text-zinc-600 dark:text-zinc-300 touch-manipulation py-0.5">
                   <input
                     type="checkbox"
                     checked={isOver18}
                     onChange={(e) => setIsOver18(e.target.checked)}
-                    className="w-4 h-4 rounded text-[var(--primary-color)] focus:ring-[var(--primary-color)]/30 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-900 cursor-pointer shrink-0"
+                    className="w-4 h-4 rounded text-[var(--primary-color)] focus:ring-[var(--primary-color)]/30 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-900 cursor-pointer mt-0.5 shrink-0"
                   />
-                  <span>Tenho 18 anos ou mais</span>
+                  <span>
+                    Declaro ser maior de idade ou, se menor, possuir autorização e supervisão de meus pais ou responsáveis legais
+                  </span>
                 </label>
 
                 <label className="flex items-start gap-2.5 cursor-pointer text-[11px] sm:text-xs text-zinc-600 dark:text-zinc-300 touch-manipulation py-0.5">
@@ -667,8 +674,8 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       className="font-bold underline text-[var(--primary-color)]"
                     >
                       Termos de Uso
-                    </Link>{' '}
-                    e{' '}
+                    </Link>
+                    ,{' '}
                     <Link
                       href="/privacidade"
                       target="_blank"
@@ -676,6 +683,15 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       className="font-bold underline text-[var(--primary-color)]"
                     >
                       Política de Privacidade
+                    </Link>{' '}
+                    e{' '}
+                    <Link
+                      href="/reembolso"
+                      target="_blank"
+                      onClick={(e) => e.stopPropagation()}
+                      className="font-bold underline text-[var(--primary-color)]"
+                    >
+                      Política de Reembolso
                     </Link>
                   </span>
                 </label>

@@ -33,6 +33,7 @@ import {
 } from 'lucide-react';
 import { StudentAmbassadorSettings } from '@/components/StudentAmbassadorSettings';
 import { LeagueProfilePrivacyPanel } from '@/components/profile/LeagueProfilePrivacyPanel';
+import { LgpdDataAndDeletionPanel } from '@/components/profile/LgpdDataAndDeletionPanel';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { getAmbassadorStats } from '@/config/ambassadorConfig';
 import { getAccountTargetExam, saveAccountTargetExam } from '@/utils/userTargetExam';
@@ -756,6 +757,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
 
       {/* ================= ABA 2: SEGURANÇA & SENHA ================= */}
       {activeTab === 'password' && (
+        <div className="space-y-6">
         <form onSubmit={handleSavePassword} className="space-y-6">
           <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200/90 dark:border-zinc-800/80 p-6 rounded-2xl shadow-xs space-y-4">
             <h2 className="text-xs font-extrabold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
@@ -848,6 +850,8 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
             </div>
           </div>
         </form>
+        <LgpdDataAndDeletionPanel />
+        </div>
       )}
 
       {/* ================= ABA 3: METAS & PREFERÊNCIAS DE ESTUDO ================= */}

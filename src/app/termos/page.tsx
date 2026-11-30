@@ -1,107 +1,178 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowLeft, FileText, ShieldCheck, CheckCircle2, CreditCard, Lock, Scale } from 'lucide-react';
+import {
+  FileText,
+  UserCheck,
+  CheckCircle2,
+  Lock,
+  Trophy,
+  CreditCard,
+  Scale,
+  ShieldCheck,
+  BookOpen,
+} from 'lucide-react';
+import { LegalPageShell } from '@/components/legal/LegalPageShell';
+import { LEGAL_ENTITY, LEGAL_VERSIONS } from '@/config/legal';
 
 export const metadata: Metadata = {
   title: 'Termos de Uso | Hippocampus',
-  description: 'Termos e condições de uso da plataforma acadêmica Hippocampus — Questões de Residência Médica.'
+  description:
+    'Termos e condições de uso da plataforma educacional Hippocampus (RDG SOLUÇÕES) — maioridade, licença de uso, renovação recorrente, reembolso e LGPD.',
 };
+
+const cardClass =
+  'bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-8 space-y-3';
 
 export default function TermosDeUsoPage() {
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-[#09090b] text-zinc-800 dark:text-zinc-200 py-12 px-4 sm:px-6 lg:px-8 font-sans">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <div>
-          <Link
-            href="/"
-            aria-label="Voltar"
-            title="Voltar"
-            className="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800/80 dark:hover:bg-zinc-700/80 border border-zinc-200/80 dark:border-zinc-700/60 text-zinc-700 dark:text-zinc-200 shadow-xs transition-all active:scale-95"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+    <LegalPageShell
+      currentPath="/termos"
+      eyebrow="Contrato e Transparência Acadêmica"
+      title="Termos de Uso"
+      icon={<FileText className="w-6 h-6" />}
+      subtitle={
+        <p>
+          Estes Termos regulam o acesso e a utilização da plataforma educacional <strong>{LEGAL_ENTITY.brandName}</strong>{' '}
+          (<code>{LEGAL_ENTITY.siteUrl}</code>), operada por <strong>{LEGAL_ENTITY.companyName}</strong> (CNPJ{' '}
+          <strong>{LEGAL_ENTITY.cnpj}</strong>, sede em {LEGAL_ENTITY.headquarters}), em conformidade com o Código Civil,
+          o Marco Civil da Internet (Lei nº 12.965/2014), o Código de Defesa do Consumidor (Lei nº 8.078/1990) e a LGPD
+          (Lei nº 13.709/2018).
+        </p>
+      }
+    >
+      <section className={cardClass}>
+        <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+          <UserCheck className="w-5 h-5 text-[var(--primary-color)] shrink-0" />
+          1. Aceite, Maioridade e Menores de Idade
+        </h2>
+        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          Ao criar uma conta ou contratar qualquer plano na plataforma, você declara ter lido e aceito integralmente estes
+          Termos de Uso, a{' '}
+          <Link href="/privacidade" className="font-bold underline text-[var(--primary-color)]">
+            Política de Privacidade
           </Link>
+          , a{' '}
+          <Link href="/cookies" className="font-bold underline text-[var(--primary-color)]">
+            Política de Cookies
+          </Link>{' '}
+          e a{' '}
+          <Link href="/reembolso" className="font-bold underline text-[var(--primary-color)]">
+            Política de Pagamento, Cancelamento e Reembolso
+          </Link>
+          .
+        </p>
+        <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+          <strong>Declaração de Capacidade Civil:</strong> O usuário declara ser <strong>maior de idade</strong> (18 anos
+          ou mais) e plenamente capaz. <strong>Caso seja menor de idade</strong>, declara expressamente que o cadastro e a
+          aquisição do plano foram realizados <strong>mediante autorização e supervisão de seus pais ou responsáveis legais</strong>,
+          que responderão integralmente pelos atos praticados na plataforma e pelas obrigações assumidas.
         </div>
+      </section>
 
-        <header className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-10 shadow-xs space-y-4">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--primary-color)]">
-              <FileText className="w-6 h-6" />
-            </div>
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--primary-color)]">
-                Contrato e Transparência Acadêmica
-              </span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
-                Termos de Uso
-              </h1>
-            </div>
-          </div>
-          <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Estes Termos regulam o acesso e a utilização da plataforma educacional <strong>Hippocampus</strong> (banco de questões comentadas, simulados, flashcards FSRS, resumos clínicos e métricas de estudo para estudantes de medicina e médicos), em conformidade com a legislação brasileira vigente, o Marco Civil da Internet (Lei nº 12.965/2014) e o Código de Defesa do Consumidor (Lei nº 8.078/1990).
-          </p>
-        </header>
+      <section className={cardClass}>
+        <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+          <CheckCircle2 className="w-5 h-5 text-[var(--primary-color)] shrink-0" />
+          2. Finalidade Educacional e Escopo Médico
+        </h2>
+        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          O conteúdo disponibilizado no Hippocampus destina-se exclusivamente à preparação científica e treinamento
+          acadêmico para provas de Residência Médica, Revalida e Título de Especialista (R+). As resoluções comentadas,
+          flashcards e resumos refletem diretrizes médicas vigentes à época das provas e <strong>não substituem o julgamento
+          clínico individualizado</strong> nem protocolos assistenciais no atendimento direto a pacientes.
+        </p>
+      </section>
 
-        <main className="space-y-5">
-          <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-8 space-y-3">
-            <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-[var(--primary-color)] shrink-0" />
-              1. Finalidade Educacional e Escopo Médico
-            </h2>
-            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              O conteúdo disponibilizado no Hippocampus destina-se exclusivamente à preparação científica e treinamento acadêmico para provas de Residência Médica, Revalidação de Diploma (Revalida) e Título de Especialista (R+). As resoluções comentadas e os resumos refletem diretrizes médicas oficiais vigentes à época das provas e não substituem o julgamento clínico individualizado no atendimento direto a pacientes.
-            </p>
-          </section>
+      <section className={cardClass}>
+        <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+          <Lock className="w-5 h-5 text-[var(--primary-color)] shrink-0" />
+          3. Licença de Acesso Individual e Condutas Proibidas
+        </h2>
+        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          A conta do aluno é pessoal, individual e intransferível, permitindo sincronização em seus dispositivos pessoais.
+          É vedado o compartilhamento de credenciais com terceiros, a extração automatizada de dados (<em>scraping</em>),
+          a engenharia reversa ou a reprodução comercial não autorizada de comentários, flashcards, resumos e códigos
+          autorais da plataforma.
+        </p>
+      </section>
 
-          <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-8 space-y-3">
-            <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-              <Lock className="w-5 h-5 text-[var(--primary-color)] shrink-0" />
-              2. Licença de Acesso Individual e Intransferível
-            </h2>
-            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              A conta do aluno é pessoal, individual e intransferível, permitindo sincronização entre seus dispositivos pessoais (computador, tablet e smartphone). É vedado o compartilhamento simultâneo de credenciais com terceiros, a extração automatizada de dados (scraping) ou a reprodução comercial não autorizada de comentários, flashcards e materiais autorais da plataforma.
-            </p>
-          </section>
+      <section className={cardClass}>
+        <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+          <Trophy className="w-5 h-5 text-[var(--primary-color)] shrink-0" />
+          4. Comunidade, Liga TRI e Integridade
+        </h2>
+        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          O aluno pode interagir em comentários de questões e participar da Liga TRI (com opção de ativar o modo privado a
+          qualquer momento nas Configurações). Para garantir isonomia, contas com indícios objetivos de automação ou
+          manipulação artificial de desempenho podem passar por auditoria de integridade, quarentena ou suspensão no
+          ranking.
+        </p>
+      </section>
 
-          <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-8 space-y-3">
-            <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-              <CreditCard className="w-5 h-5 text-emerald-500 shrink-0" />
-              3. Planos, Pagamentos e Garantia Incondicional de 7 Dias
-            </h2>
-            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Os pagamentos são processados em ambiente criptografado via parceiro homologado (Mercado Pago), com liberação imediata após confirmação. Nos termos do Art. 49 do Código de Defesa do Consumidor, o assinante dispõe do prazo incondicional de <strong>7 (sete) dias corridos</strong> a contar da contratação inicial para solicitar o cancelamento e reembolso integral de 100% do valor pago, diretamente pelo painel da conta ou pelos canais oficiais de atendimento.
-            </p>
-          </section>
+      <section className={cardClass}>
+        <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+          <BookOpen className="w-5 h-5 text-[var(--primary-color)] shrink-0" />
+          5. Ferramentas de Inteligência Artificial e Programa de Embaixadores
+        </h2>
+        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          Recursos assistidos por IA (como mentoria de desempenho, filtro inteligente e otimização de cronograma) atuam
+          como apoio pedagógico complementar. No Programa de Embaixadores, comissões são validadas somente após a
+          confirmação do pagamento do indicado e o término do prazo legal de garantia de {LEGAL_VERSIONS.refundGuaranteeDays} dias,
+          sendo vedada autoindicação ou fraude.
+        </p>
+      </section>
 
-          <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-8 space-y-3">
-            <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-              <Scale className="w-5 h-5 text-[var(--primary-color)] shrink-0" />
-              4. Privacidade e Proteção de Dados (LGPD)
-            </h2>
-            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              O tratamento de dados pessoais, métricas de estudo e integrações opcionais de calendário obedece rigorosamente à Lei Geral de Proteção de Dados (Lei nº 13.709/2018), conforme detalhado em nossa{' '}
-              <Link href="/privacidade" className="font-bold underline text-[var(--primary-color)]">
-                Política de Privacidade
-              </Link>
-              .
-            </p>
-          </section>
+      <section className={cardClass}>
+        <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+          <CreditCard className="w-5 h-5 text-emerald-500 shrink-0" />
+          6. Planos, Renovação Recorrente e Direito de Estorno em 7 Dias
+        </h2>
+        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          Os planos são processados via Mercado Pago com <strong>renovação recorrente</strong>. O aluno tem direito ao{' '}
+          <strong>estorno integral em até {LEGAL_VERSIONS.refundGuaranteeDays} (sete) dias corridos</strong> tanto na
+          contratação inicial (Art. 49 do CDC) quanto em eventual renovação caso tenha esquecido de cancelar previamente.
+          Consulte todas as regras na{' '}
+          <Link href="/reembolso" className="font-bold underline text-[var(--primary-color)]">
+            Política de Pagamento, Cancelamento e Reembolso
+          </Link>
+          .
+        </p>
+      </section>
 
-          <section className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-8 space-y-2">
-            <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-emerald-500 shrink-0" />
-              5. Suporte ao Estudante
-            </h2>
-            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Em caso de dúvidas técnicas, financeiras ou acadêmicas, nossa equipe atende prontamente pelos canais oficiais de suporte indicados na página inicial e no painel interno do estudante.
-            </p>
-          </section>
-        </main>
+      <section className={cardClass}>
+        <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+          <Scale className="w-5 h-5 text-[var(--primary-color)] shrink-0" />
+          7. Propriedade Intelectual, Privacidade e Foro
+        </h2>
+        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          A marca, interface, algoritmos psicométricos (TRI) e materiais autorais do Hippocampus pertencem à{' '}
+          <strong>{LEGAL_ENTITY.companyName}</strong>. O tratamento de dados pessoais e o fluxo de exclusão de conta (com
+          janela de reversão de {LEGAL_VERSIONS.deletionGraceDays} dias) obedecem à nossa{' '}
+          <Link href="/privacidade" className="font-bold underline text-[var(--primary-color)]">
+            Política de Privacidade
+          </Link>
+          . Fica eleito o foro da Comarca de <strong>São Paulo/SP</strong>, ressalvado o foro do domicílio do consumidor
+          quando aplicável nos termos do CDC.
+        </p>
+      </section>
 
-        <footer className="text-center pt-4 text-xs text-zinc-500 dark:text-zinc-400">
-          <p>© {new Date().getFullYear()} Hippocampus — Questões de Residência Médica. Todos os direitos reservados.</p>
-        </footer>
-      </div>
-    </div>
+      <section className={cardClass}>
+        <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+          <ShieldCheck className="w-5 h-5 text-emerald-500 shrink-0" />
+          8. Canais Oficiais de Atendimento
+        </h2>
+        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          Em caso de dúvidas técnicas, financeiras ou jurídicas, entre em contato pelo e-mail{' '}
+          <a href={`mailto:${LEGAL_ENTITY.supportEmail}`} className="font-bold underline text-[var(--primary-color)]">
+            {LEGAL_ENTITY.supportEmail}
+          </a>{' '}
+          ou consulte nossa página de{' '}
+          <Link href="/atendimento" className="font-bold underline text-[var(--primary-color)]">
+            Canais de Atendimento
+          </Link>
+          .
+        </p>
+      </section>
+    </LegalPageShell>
   );
 }

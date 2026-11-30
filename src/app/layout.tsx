@@ -78,6 +78,7 @@ import { AuthProvider } from "@/context/AuthContext";
 import { SubscriptionProvider } from "@/context/SubscriptionContext";
 import { ToastProvider } from "@/components/Toast";
 import { HippocampusGlobalSplash } from "@/components/HippocampusGlobalSplash";
+import { CookieConsentAndAnalytics } from "@/components/legal/CookieConsentAndAnalytics";
 
 export default async function RootLayout({
   children,
@@ -228,7 +229,10 @@ export default async function RootLayout({
           <AuthProvider>
             <div className="flex-1 flex flex-col">
               <SubscriptionProvider>
-                <ToastProvider>{children}</ToastProvider>
+                <ToastProvider>
+                  {children}
+                  <CookieConsentAndAnalytics nonce={nonce} />
+                </ToastProvider>
               </SubscriptionProvider>
             </div>
           </AuthProvider>

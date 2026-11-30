@@ -263,14 +263,53 @@ export const LandingFaqAndFooter: React.FC<LandingFaqAndFooterProps> = ({
                 href="/privacidade"
                 className="hover:text-zinc-950 dark:hover:text-white transition-colors"
               >
-                Política de Privacidade (LGPD)
+                Privacidade (LGPD)
               </Link>
+              <Link
+                href="/cookies"
+                className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+              >
+                Cookies
+              </Link>
+              <Link
+                href="/reembolso"
+                className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+              >
+                Pagamento e Reembolso
+              </Link>
+              <Link
+                href="/atendimento"
+                className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+              >
+                Atendimento
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  if (typeof window !== 'undefined') {
+                    window.dispatchEvent(new CustomEvent('hippocampus:open-cookie-settings'));
+                  }
+                }}
+                className="hover:text-zinc-950 dark:hover:text-white transition-colors cursor-pointer"
+              >
+                Preferências de Cookies
+              </button>
             </div>
           </div>
 
           <div className="pt-5 border-t border-zinc-200/70 dark:border-zinc-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-400 text-center sm:text-left">
-            <p>© {new Date().getFullYear()} Hippocampus — Questões de Residência Médica. Todos os direitos reservados.</p>
-            <p>Preparação científica para Residência Médica, Revalida e R+.</p>
+            <p>
+              © {new Date().getFullYear()} Hippocampus — RDG SOLUÇÕES (CNPJ 59.494.975/0001-66 • São Paulo/SP). Todos os direitos reservados.
+            </p>
+            <p>
+              Suporte e LGPD:{' '}
+              <a
+                href="mailto:suporte@hippocampusresidencia.com.br"
+                className="font-semibold hover:text-zinc-950 dark:hover:text-white underline"
+              >
+                suporte@hippocampusresidencia.com.br
+              </a>
+            </p>
           </div>
         </div>
       </footer>
