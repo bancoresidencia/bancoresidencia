@@ -63,7 +63,6 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
   const [name, setName] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [isOver18, setIsOver18] = useState(true);
   const [acceptedTerms, setAcceptedTerms] = useState(true);
 
   // UI States
@@ -185,10 +184,6 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
       setErrorMsg('As senhas digitadas não coincidem. Por favor, repita a mesma senha.');
       return;
     }
-    if (!isOver18) {
-      setErrorMsg('Você precisa declarar ser maior de idade ou possuir autorização e supervisão dos pais/responsáveis legais.');
-      return;
-    }
     if (!acceptedTerms) {
       setErrorMsg('Você precisa aceitar os Termos de Uso, Política de Privacidade e Política de Reembolso.');
       return;
@@ -207,8 +202,8 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
         void fetch('/api/account/consent', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ isAdultOrSupervised: isOver18 }),
-        }).catch(() => {});
+          body: JSON.stringify({ isAdultOrSupervised: true }),
+        }).catch(() => { });
         setSuccessMsg('Conta criada com sucesso! Redirecionando para a configuração do seu perfil...');
         if (onSuccess) setTimeout(() => onSuccess(selectedPlanTitle, true), 600);
       } else if (res.status === 'confirmation-required') {
@@ -306,8 +301,8 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               type="button"
               onClick={() => handleToggleMode('login')}
               className={`flex-1 min-h-[42px] py-2 sm:py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer touch-manipulation flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap ${mode === 'login' || mode === 'forgot'
-                  ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs'
-                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs'
+                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                 }`}
             >
               <Lock className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
@@ -317,8 +312,8 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               type="button"
               onClick={() => handleToggleMode('register')}
               className={`flex-1 min-h-[42px] py-2 sm:py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer touch-manipulation flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap ${mode === 'register'
-                  ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs'
-                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs'
+                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                 }`}
             >
               <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
@@ -631,8 +626,8 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                   </div>
                   <p
                     className={`text-[10px] transition-colors ${password && !passwordValidation.isValid
-                        ? 'text-amber-600 dark:text-amber-400 font-medium'
-                        : 'text-emerald-600 dark:text-emerald-400 font-medium'
+                      ? 'text-amber-600 dark:text-amber-400 font-medium'
+                      : 'text-emerald-600 dark:text-emerald-400 font-medium'
                       }`}
                   >
                     {password && passwordValidation.isValid ? (
@@ -644,20 +639,8 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                 </div>
               )}
 
-              {/* Checkboxes de Maioridade e Termos de Uso */}
+              {/* Checkbox de Termos de Uso e Privacidade */}
               <div className="space-y-2 pt-1.5 border-t border-zinc-100 dark:border-zinc-800/80">
-                <label className="flex items-start gap-2.5 cursor-pointer text-[11px] sm:text-xs text-zinc-600 dark:text-zinc-300 touch-manipulation py-0.5">
-                  <input
-                    type="checkbox"
-                    checked={isOver18}
-                    onChange={(e) => setIsOver18(e.target.checked)}
-                    className="w-4 h-4 rounded text-[var(--primary-color)] focus:ring-[var(--primary-color)]/30 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-900 cursor-pointer mt-0.5 shrink-0"
-                  />
-                  <span>
-                    Declaro ser maior de idade ou, se menor, possuir autorização e supervisão de meus pais ou responsáveis legais
-                  </span>
-                </label>
-
                 <label className="flex items-start gap-2.5 cursor-pointer text-[11px] sm:text-xs text-zinc-600 dark:text-zinc-300 touch-manipulation py-0.5">
                   <input
                     type="checkbox"

@@ -16,9 +16,11 @@ export interface CookieConsentState {
   updatedAt: string;
 }
 
+const GTM_ID = (process.env.NEXT_PUBLIC_GTM_ID || 'GTM-FVTFP67T').trim();
 const GA_MEASUREMENT_ID = (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '').trim();
 const META_PIXEL_ID = (process.env.NEXT_PUBLIC_META_PIXEL_ID || '').trim();
 
+const SAFE_GTM_ID_REGEX = /^GTM-[A-Z0-9]{4,20}$/;
 const SAFE_GA_ID_REGEX = /^G-[A-Z0-9]{6,20}$/;
 const SAFE_PIXEL_ID_REGEX = /^\d{6,24}$/;
 
@@ -53,6 +55,19 @@ function saveConsent(analytics: boolean, marketing: boolean): CookieConsentState
   };
   try {
     localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(next));
+    const win = window as unknown as { dataLayer?: unknown[] };
+    if (Array.isArray(win.dataLayer)) {
+      win.dataLayer.push([
+        'consent',
+        'update',
+        {
+          analytics_storage: analytics ? 'granted' : 'denied',
+          ad_storage: marketing ? 'granted' : 'denied',
+          ad_user_data: marketing ? 'granted' : 'denied',
+          ad_personalization: marketing ? 'granted' : 'denied',
+        },
+      ]);
+    }
   } catch {
     // Ignore storage quota errors in restricted browsing modes
   }
@@ -114,6 +129,10 @@ export function CookieConsentAndAnalytics({ nonce }: { nonce?: string }) {
     setShowPreferences(false);
   };
 
+  const canLoadGtm =
+    hydrated &&
+    Boolean(consent?.analytics || consent?.marketing) &&
+    SAFE_GTM_ID_REGEX.test(GTM_ID);
   const canLoadGa =
     hydrated && Boolean(consent?.analytics) && SAFE_GA_ID_REGEX.test(GA_MEASUREMENT_ID);
   const canLoadMeta =
@@ -121,6 +140,36 @@ export function CookieConsentAndAnalytics({ nonce }: { nonce?: string }) {
 
   return (
     <>
+      {canLoadGtm && (
+        <>
+          <Script
+            id="hippocampus-gtm-init"
+            strategy="afterInteractive"
+            nonce={nonce}
+            dangerouslySetInnerHTML={{
+              __html: `
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('consent', 'default', {
+                  analytics_storage: '${consent?.analytics ? 'granted' : 'denied'}',
+                  ad_storage: '${consent?.marketing ? 'granted' : 'denied'}',
+                  ad_user_data: '${consent?.marketing ? 'granted' : 'denied'}',
+                  ad_personalization: '${consent?.marketing ? 'granted' : 'denied'}'
+                });
+                gtag('js', new Date());
+                window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+              `,
+            }}
+          />
+          <Script
+            id="hippocampus-gtm-src"
+            src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+            strategy="afterInteractive"
+            nonce={nonce}
+          />
+        </>
+      )}
+
       {canLoadGa && (
         <>
           <Script
@@ -171,60 +220,53 @@ export function CookieConsentAndAnalytics({ nonce }: { nonce?: string }) {
         <div
           role="dialog"
           aria-label="Aviso de privacidade e cookies"
-          className="fixed bottom-4 left-4 right-4 z-[90] max-w-2xl mx-auto rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-2xl p-4 sm:p-5 animate-in fade-in slide-in-from-bottom-4 duration-200"
+          className="fixed bottom-3 left-3 right-3 z-[90] max-w-5xl mx-auto rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 shadow-2xl px-4 py-3 sm:px-5 sm:py-3.5 animate-in fade-in slide-in-from-bottom-4 duration-200"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <div className="flex items-start gap-3 flex-1">
-              <div className="w-9 h-9 rounded-xl bg-[var(--accent-subtle)] text-[var(--primary-color)] flex items-center justify-center shrink-0 mt-0.5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="flex items-center gap-3 flex-1 min-w-0">
+              <div className="w-8 h-8 rounded-xl bg-[var(--accent-subtle)] text-[var(--primary-color)] flex items-center justify-center shrink-0">
                 <Cookie className="w-4 h-4" />
               </div>
-              <div className="space-y-1 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                <p className="font-bold text-zinc-900 dark:text-white text-xs sm:text-sm">
-                  Sua privacidade e controle de cookies
-                </p>
-                <p>
-                  Utilizamos cookies essenciais para autenticação e segurança, além de cookies analíticos (Google
-                  Analytics) e de marketing (Google Ads e Meta Pixel) mediante seu consentimento. Saiba mais na{' '}
-                  <Link href="/cookies" className="font-semibold underline text-[var(--primary-color)]">
-                    Política de Cookies
-                  </Link>{' '}
-                  e na{' '}
-                  <Link href="/privacidade" className="font-semibold underline text-[var(--primary-color)]">
-                    Política de Privacidade
-                  </Link>
-                  .
-                </p>
-              </div>
+              <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-snug">
+                Usamos cookies essenciais para segurança e login, além de cookies analíticos e de marketing mediante seu
+                consentimento. Consulte a{' '}
+                <Link href="/cookies" className="font-semibold underline text-[var(--primary-color)]">
+                  Política de Cookies
+                </Link>{' '}
+                e a{' '}
+                <Link href="/privacidade" className="font-semibold underline text-[var(--primary-color)]">
+                  Política de Privacidade
+                </Link>
+                .
+              </p>
             </div>
 
-            <div className="flex flex-wrap sm:flex-col items-stretch gap-2 shrink-0">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowPreferences(true);
+                  setShowBanner(false);
+                }}
+                className="px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <Settings2 className="w-3.5 h-3.5" />
+                <span>Gerenciar cookies</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleRejectOptional}
+                className="px-3.5 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Rejeitar
+              </button>
               <button
                 type="button"
                 onClick={handleAcceptAll}
-                className="px-4 py-2 rounded-xl bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-contrast)] text-xs font-bold transition-colors cursor-pointer"
+                className="px-4 py-1.5 rounded-xl bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-contrast)] text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
               >
-                Aceitar todos
+                Aceitar
               </button>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleRejectOptional}
-                  className="flex-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 text-xs font-semibold transition-colors cursor-pointer"
-                >
-                  Apenas essenciais
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowPreferences(true);
-                    setShowBanner(false);
-                  }}
-                  className="px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
-                >
-                  <Settings2 className="w-3.5 h-3.5" />
-                  <span>Personalizar</span>
-                </button>
-              </div>
             </div>
           </div>
         </div>
