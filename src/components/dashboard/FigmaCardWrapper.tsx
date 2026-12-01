@@ -481,7 +481,7 @@ export const FigmaCardWrapper: React.FC<FigmaCardWrapperProps> = ({
               e.stopPropagation();
             }
           }}
-          className={`h-full w-full flex flex-col flex-1 transition-all duration-200 card-fluid-container overflow-hidden min-w-0 max-w-full ${
+          className={`h-full w-full flex flex-col flex-1 transition-all duration-200 card-fluid-container ${activeHeight ? 'overflow-hidden' : 'overflow-visible'} min-w-0 max-w-full ${
             activeSpan <= 3
               ? 'card-xs text-[11px] p-0.5'
               : activeSpan <= 5

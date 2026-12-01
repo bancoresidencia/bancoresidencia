@@ -3439,7 +3439,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         <BarChart2 className="w-3.5 h-3.5" style={{ color: accentConfig.primaryHex }} />
                         <span>Volume de Questões (7 dias)</span>
                       </span>
-                      <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">
+                      <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium whitespace-nowrap shrink-0">
                         Total: <strong className="text-zinc-800 dark:text-zinc-200 font-sans font-bold tabular-nums">{weeklyDays.reduce((sum, d) => sum + d.answered, 0)} Q</strong>
                       </span>
                     </div>
