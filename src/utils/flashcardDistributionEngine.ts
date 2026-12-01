@@ -3,6 +3,25 @@ import { CsvFlashcardPreview } from '@/types/flashcards';
 import { normalizeText } from './specialtyMatcher';
 
 /**
+ * Calcula a cota de flashcards por subfoco a partir do total de questões no censo.
+ */
+export function getCardQuota(totalQuestions: number): number {
+  if (totalQuestions >= 50) return 60;
+  if (totalQuestions >= 20) return 30;
+  if (totalQuestions >= 5) return 15;
+  return 0;
+}
+
+/**
+ * Calibra a dificuldade inicial (D0) do FSRS a partir do índice de acerto no censo.
+ */
+export function calibrateD0(acertoPct: number): number {
+  if (acertoPct >= 0.8) return 3.0;
+  if (acertoPct >= 0.5) return 5.0;
+  return 7.5;
+}
+
+/**
  * Determina se um cartão tem profundidade de 'study' (detalhado/conceitual)
  * ou 'review' (direto/rápido/high-yield).
  */

@@ -196,8 +196,8 @@ Para superar os limites de requisição (*Rate Limits*) e prevenir saturação d
   * Lote D: Complicações e Profilaxias (15 cards)
 
 ### 7.2. Estratégia de Rate-Limiting e Backoff Exponencial
-* **Provedor Primário:** Google AI Studio (Gemini 1.5 Flash - Free Tier) respeitando o teto de 15 requisições por minuto através de fila com espaçamento de 4 segundos entre micro-lotes.
-* **Fallback Automático:** Caso o AI Studio retorne status HTTP 429 ou 503, o pipeline faz failover transparente para o **Google Cloud Vertex AI** (Gemini 1.5 Flash na cota paga dos \$300 de crédito), aplicando jitter aleatório de 1 a 3 segundos.
+* **Provedor Primário:** Google AI Studio (`gemini-2.5-flash` via `gemini-flash-latest`) respeitando o teto de 15 requisições por minuto através de fila com espaçamento de 4 segundos entre micro-lotes.
+* **Fallback Automático:** Caso o AI Studio retorne status HTTP 429 ou 503, o pipeline faz failover transparente para o **Google Cloud Vertex AI** (`gemini-2.5-flash` na cota paga), aplicando jitter aleatório de 1 a 3 segundos.
 
 ### 7.3. Desacoplamento da Geração e Timeout
 * As rotas de geração pesada utilizam arquitetura assíncrona ou *Server-Sent Events (SSE)* / Background Tasks, impedindo que a rota Next.js atinja o limite de execução de 60 segundos (`maxDuration`).
@@ -276,4 +276,103 @@ flowchart LR
 2. **Durante a revisão do Flashcard:** Se o estudante marcar `Again`, o verso exibe o botão `"Consultar Resumo Completo"`, abrindo a gaveta lateral com o resumo clínico posicionado exatamente na seção do subfoco.
 
 ---
-*Plano Mestre Canônico de Flashcards Multimodais & FSRS v5 homologado e integrado a todas as especialidades da plataforma Banco Residência.*
+
+## 11. Contratos de Integração com as Fases Adjacentes
+
+Esta seção formaliza as dependências bidirecionais entre a Fase 3 (Flashcards FSRS) e as Fases 1 e 2 do motor da plataforma. Nenhuma mudança de schema ou de lógica de distribuição deve ser feita sem verificar os contratos abaixo.
+
+---
+
+### 11.1. Contrato com Fase 1 — Motor Censitário (`focus_exam_analytics`)
+
+A Fase 3 consome `focus_exam_analytics` para calcular a **cota de cartões por subfoco** via `getCardQuota`, e calibrar a dificuldade inicial $D_0$ via `banca_breakdown`.
+
+**Campos consumidos pela Fase 3:**
+
+| Campo em `focus_exam_analytics` | Uso na Fase 3 | Obrigatório |
+|---|---|---|
+| `total_questions` | Entrada de `getCardQuota()` | ✅ Sim |
+| `donut_slices[].percentage` | Proporção de cartões por subfoco (Hare-Niemeyer) | ✅ Sim |
+| `donut_slices[].name` | Nome do subfoco (chave de agrupamento dos cartões) | ✅ Sim |
+| `banca_breakdown[banca].acerto_pct` | Calibração de $D_0$ inicial por subfoco | ✅ Sim |
+| `status` | Fase 3 só processa registros com `status = 'certified'` | ✅ Sim |
+
+**Função `getCardQuota` (spec canônica):**
+
+```typescript
+// src/utils/flashcardDistributionEngine.ts
+export function getCardQuota(totalQuestions: number): number {
+  if (totalQuestions >= 50) return 60;
+  if (totalQuestions >= 20) return 30;
+  if (totalQuestions >= 5)  return 15;
+  return 0; // subfoco abaixo de N_min — nenhum card gerado
+}
+```
+
+**Calibração de $D_0$ a partir de `banca_breakdown`:**
+
+```typescript
+function calibrateD0(acertoPct: number): number {
+  if (acertoPct >= 0.80) return 3.0; // Fácil
+  if (acertoPct >= 0.50) return 5.0; // Médio
+  return 7.5;                         // Difícil (pegadinha clássica)
+}
+```
+
+> [!IMPORTANT]
+> Se `focus_exam_analytics` não possuir registro `status = 'certified'` para um dado foco, a Fase 3 deve **bloquear a geração** e logar erro: `[FLASHCARD_ENGINE] Censo não certificado para foco={slug}. Geração abortada.`
+
+---
+
+### 11.2. Contrato com Fase 2 — Resumos Clínicos Canônicos (`study_materials`)
+
+Cada flashcard gerado é **fact-checked contra o Resumo Clínico Canônico** do seu foco (Nível 3 do Quality Gate).
+
+**Campos consumidos pela Fase 3:**
+
+| Campo em `study_materials` | Uso na Fase 3 | Obrigatório |
+|---|---|---|
+| `id` | Referência `study_material_id` gravada em cada card | ✅ Sim |
+| `content` / `body` | Fonte para Fact-Checking semântico (Nível 3) | ✅ Sim |
+| `status` | Fase 3 só usa resumos com `status = 'published'` | ✅ Sim |
+| `foco` / `especialidade` | Chave de cruzamento com o subfoco do card | ✅ Sim |
+
+**Fluxo de Fact-Checking (Nível 3):**
+
+```
+Para cada micro-lote gerado:
+  1. Busca o Resumo Canônico: SELECT * FROM study_materials WHERE foco = ? AND status = 'published'
+  2. Envia card + resumo para o LLM com prompt de verificação de contradição
+  3. Se contradição detectada → card rejeitado → micro-lote regenerado (máx. MAX_AUTOFIX_ITERATIONS = 3)
+  4. Se não houver resumo publicado → warning logado, card aprovado com flag `fact_check_skipped = true`
+```
+
+**Botão `Again → "Consultar Resumo Completo"`:**
+
+Quando o estudante marca `Again` em qualquer flashcard, o verso exibe CTA navegando para o resumo com `study_material_id`:
+
+```typescript
+// URL de deep-link para seção exata do resumo
+const resumoUrl = `/resumos/${card.study_material_id}#${card.subfoco_slug}`;
+```
+
+---
+
+### 11.3. Calibração $D_0$ por Banca (`banca_breakdown`)
+
+A Fase 3 pode calibrar a dificuldade inicial por banca específica quando o aluno já escolheu sua banca-alvo:
+
+```typescript
+// Se o aluno tem banca-alvo definida no perfil
+const bancaAcerto = analytics.banca_breakdown[userTargetBanca]?.acerto_pct;
+const d0 = bancaAcerto !== undefined
+  ? calibrateD0(bancaAcerto)
+  : calibrateD0(analytics.banca_breakdown['Todas']?.acerto_pct ?? 0.65);
+```
+
+> [!NOTE]
+> `validate_census_integrity.mjs` não é gate de CI/CD — é um worker/cron pós-deploy informativo. A Fase 3 não deve aguardar sua execução para gerar cartões; deve apenas verificar `status = 'certified'` na tabela `focus_exam_analytics`.
+
+---
+
+*Plano Mestre Canônico de Flashcards Multimodais & FSRS v5 — v3.1.0 — homologado e integrado a todas as especialidades da plataforma Banco Residência.*

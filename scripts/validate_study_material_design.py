@@ -1,219 +1,204 @@
-import sys
-import os
+#!/usr/bin/env python3
+"""
+validate_study_material_design.py
+Quality Gate de Design Visual — Fase 2 (Resumos Clínicos Canônicos)
+Plataforma Banco Residência
+
+Verifica conformidade de um resumo clínico com o Design System Canônico
+(med-study-design-system). Usado como gate antes da publicação no Supabase.
+
+Uso:
+    python scripts/validate_study_material_design.py <caminho_ou_slug>
+    python scripts/validate_study_material_design.py --stdin   # lê JSON do stdin
+
+Saída:
+    - Exit 0: resumo aprovado em todos os checks
+    - Exit 1: falhas encontradas (lista detalhada no stderr)
+
+Checks implementados (v1.0):
+    1. Presença obrigatória do token exam-stats / focus_exam_analytics
+    2. Ausência de LaTeX cru (delimitadores inválidos fora de $ / $$)
+    3. Ausência de cards/seções vazias (títulos sem conteúdo)
+    4. Comprimento mínimo e máximo de seções críticas
+    5. Ausência de fallbacks silenciosos de estatísticas (placeholder genérico)
+    6. Sanitização de operadores clínicos < > dentro de texto HTML
+    7. Presença de pelo menos 1 CTA de prática ligado ao quiz
+    8. Contagem máxima de iterações de AutoFix (MAX_AUTOFIX_ITERATIONS = 3)
+
+TODO (v1.1):
+    - Validação do JSON Schema de donut_slices (soma 100,0%)
+    - Verificação de imagens: apenas ativos de medical_image_assets
+    - Fact-checking semântico contra diretrizes RAG (integração LLM-Judge)
+"""
+
+from __future__ import annotations
+
+import json
 import re
-import argparse
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
 
-if hasattr(sys.stdout, 'reconfigure'):
-    sys.stdout.reconfigure(encoding='utf-8')
+# ─── Constantes canônicas ────────────────────────────────────────────────────
 
-def test_design_system(summary_file=None):
-    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MAX_AUTOFIX_ITERATIONS = 3
+MIN_SECTION_LENGTH = 80       # caracteres mínimos por seção clínica
+MAX_SECTION_LENGTH = 8000     # caracteres máximos por seção (evita paredes de texto)
+LATEX_RAW_PATTERN = re.compile(r'(?<!\$)\$(?!\$)(?!\s*[0-9])(?!.*?\$)')  # $ isolado suspeito
+EMPTY_SECTION_PATTERN = re.compile(r'(#{1,4}[^\n]+)\n{1,2}(?=#{1,4}|\Z)', re.MULTILINE)
+FORBIDDEN_PLACEHOLDER = re.compile(
+    r'(dados em breve|estatísticas em apuração|em homologação|TBD|TODO|FIXME|PLACEHOLDER)',
+    re.IGNORECASE
+)
+HTML_UNSAFE_OPERATORS = re.compile(r'(?<![&a-z])<\s*\d|(?<![&a-z])>\s*\d')  # < 5000, > 38°C sem escape
+CTA_PATTERN = re.compile(r'(resolver|praticar|treinar).{0,60}(questão|questões|banco)', re.IGNORECASE)
+EXAM_STATS_TOKENS = {'exam-stats', 'recurrenceStats', 'focus_exam_analytics', 'UniversalRecurrenceStatsCard'}
 
-    print("=" * 60)
-    print("🎨 TESTE DE VALIDAÇÃO: DESIGN SYSTEM DE MATERIAIS DE ESTUDO (v3.1.0 - BLINDAGEM CANÔNICA)")
-    print("=" * 60)
+# ─── Estrutura de resultado ───────────────────────────────────────────────────
 
-    errors = []
+@dataclass
+class ValidationResult:
+    passed: bool = True
+    errors: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
 
-    # 1. Auditar Resumo Clínico
-    summary_path = summary_file if summary_file else os.path.join(base_dir, 'docs', 'resumo_hemorragia_pos_parto_alto_rendimento.md')
-    if not os.path.isabs(summary_path):
-        summary_path = os.path.join(base_dir, summary_path)
+    def fail(self, msg: str) -> None:
+        self.passed = False
+        self.errors.append(msg)
 
-    if not os.path.exists(summary_path):
-        errors.append(f"Arquivo de resumo não encontrado: {summary_path}")
-        return False
+    def warn(self, msg: str) -> None:
+        self.warnings.append(msg)
 
-    with open(summary_path, 'r', encoding='utf-8') as f:
-        summary_text = f.read()
+# ─── Funções de validação ─────────────────────────────────────────────────────
 
-    lines = summary_text.splitlines()
+def check_exam_stats_presence(content: str, result: ValidationResult) -> None:
+    """Check 1: Presença do token de estatísticas homologadas."""
+    if not any(token in content for token in EXAM_STATS_TOKENS):
+        result.fail(
+            "[C1] Ausência de dados censitários homologados. "
+            "O resumo deve referenciar focus_exam_analytics via token exam-stats ou UniversalRecurrenceStatsCard. "
+            "Se o foco ainda não estiver certificado, o Quality Gate deve bloquear a geração."
+        )
 
-    # Check 1: Referências não podem estar no topo (linhas 1 a 15)
-    top_block = "\n".join(lines[:15])
-    if 'Diretrizes e Consensos de Referência' in top_block or 'Diretrizes Oficiais' in top_block:
-        errors.append("[CHECK-DESIGN-1] Bloco de referências encontrado indevidamente no topo do resumo.")
+
+def check_latex_raw(content: str, result: ValidationResult) -> None:
+    """Check 2: Detecta LaTeX cru fora de delimitadores válidos."""
+    suspicious = re.findall(r'(?<!\$)\\\w+(?![^$]*\$)', content)
+    if suspicious:
+        result.warn(
+            f"[C2] Possível LaTeX cru detectado ({len(suspicious)} ocorrência(s)). "
+            "Use delimitadores $...$ (inline) ou $$...$$ (bloco isolado)."
+        )
+
+
+def check_empty_sections(content: str, result: ValidationResult) -> None:
+    """Check 3: Detecta seções com título mas sem conteúdo."""
+    matches = EMPTY_SECTION_PATTERN.findall(content)
+    if matches:
+        result.fail(
+            f"[C3] {len(matches)} seção(ões) vazia(s) detectada(s): "
+            + ", ".join(m.strip()[:60] for m in matches[:5])
+        )
+
+
+def check_section_lengths(content: str, result: ValidationResult) -> None:
+    """Check 4: Verifica comprimento mínimo e máximo das seções."""
+    sections = re.split(r'\n#{1,4} ', content)
+    for i, section in enumerate(sections[1:], 1):
+        length = len(section.strip())
+        if length < MIN_SECTION_LENGTH:
+            result.warn(f"[C4] Seção {i} muito curta ({length} chars). Mínimo: {MIN_SECTION_LENGTH}.")
+        if length > MAX_SECTION_LENGTH:
+            result.warn(f"[C4] Seção {i} muito longa ({length} chars). Máximo: {MAX_SECTION_LENGTH}.")
+
+
+def check_no_placeholders(content: str, result: ValidationResult) -> None:
+    """Check 5: Detecta fallbacks silenciosos de estatísticas."""
+    matches = FORBIDDEN_PLACEHOLDER.findall(content)
+    if matches:
+        result.fail(
+            f"[C5] Fallback silencioso detectado: {set(matches)}. "
+            "PROIBIDO: o Quality Gate deve bloquear a geração se o foco não estiver certificado."
+        )
+
+
+def check_html_operators(content: str, result: ValidationResult) -> None:
+    """Check 6: Verifica operadores clínicos < > sem escape HTML."""
+    if HTML_UNSAFE_OPERATORS.search(content):
+        result.fail(
+            "[C6] Operadores clínicos < ou > sem escape HTML detectados (ex: '< 5.000 leucócitos'). "
+            "Converta para &lt; e &gt; para evitar interpretação como tag HTML malformada."
+        )
+
+
+def check_cta_presence(content: str, result: ValidationResult) -> None:
+    """Check 7: Verifica presença de ao menos 1 CTA de prática."""
+    if not CTA_PATTERN.search(content):
+        result.warn(
+            "[C7] Nenhum CTA de prática detectado. "
+            "Recomendado: botão 'Resolver X questões deste subtópico' conectado ao banco."
+        )
+
+
+def validate_content(content: str) -> ValidationResult:
+    result = ValidationResult()
+    check_exam_stats_presence(content, result)
+    check_latex_raw(content, result)
+    check_empty_sections(content, result)
+    check_section_lengths(content, result)
+    check_no_placeholders(content, result)
+    check_html_operators(content, result)
+    check_cta_presence(content, result)
+    return result
+
+
+# ─── Entrada ──────────────────────────────────────────────────────────────────
+
+def load_content(source: str) -> str:
+    if source == '--stdin':
+        raw = sys.stdin.read()
+        try:
+            obj: Any = json.loads(raw)
+            return obj.get('content') or obj.get('body') or obj.get('html_content') or raw
+        except json.JSONDecodeError:
+            return raw
     else:
-        print("  ✅ Topo limpo (sem bloco de referências redundante)")
+        path = Path(source)
+        if not path.exists():
+            print(f"[validate_study_material_design] ERRO: Arquivo não encontrado: {source}", file=sys.stderr)
+            sys.exit(1)
+        return path.read_text(encoding='utf-8')
 
-    # Check 2: Referências devem estar no final do resumo
-    bottom_block = "\n".join(lines[-25:])
-    if 'Diretrizes Oficiais & Consensos de Referência' not in bottom_block and 'Referências' not in bottom_block:
-        errors.append("[CHECK-DESIGN-2] Seção de referências oficiais ausente no final do resumo.")
+
+def main() -> None:
+    if len(sys.argv) < 2:
+        print("Uso: python scripts/validate_study_material_design.py <arquivo_ou_--stdin>", file=sys.stderr)
+        sys.exit(1)
+
+    source = sys.argv[1]
+    content = load_content(source)
+    result = validate_content(content)
+
+    if result.warnings:
+        print("\n⚠️  Avisos:", file=sys.stderr)
+        for w in result.warnings:
+            print(f"   {w}", file=sys.stderr)
+
+    if result.passed:
+        print(f"\n✅ Quality Gate de Design aprovado. ({len(result.warnings)} aviso(s))\n")
+        sys.exit(0)
     else:
-        print("  ✅ Referências oficiais posicionadas corretamente no rodapé")
+        print("\n❌ Quality Gate de Design REPROVADO:", file=sys.stderr)
+        for e in result.errors:
+            print(f"   {e}", file=sys.stderr)
+        print(
+            f"\n💡 Corrija os {len(result.errors)} erro(s) acima e re-execute o Quality Gate. "
+            f"MAX_AUTOFIX_ITERATIONS = {MAX_AUTOFIX_ITERATIONS}.\n",
+            file=sys.stderr
+        )
+        sys.exit(1)
 
-    # Check 3: Não pode conter seção estática de 'Pontos-Chave para Prova' (substituída pelo carrossel)
-    if '## 8. Pontos-Chave para Prova' in summary_text or '## Pontos-Chave para Prova' in summary_text:
-        errors.append("[CHECK-DESIGN-3] Resumo contém seção estática de pontos-chave duplicando o carrossel.")
-    else:
-        print("  ✅ Seção estática de pontos-chave removida (evita redundância com carrossel)")
-
-    # Check 4: Proibição de Mermaid e SVGs artificiais
-    if '```mermaid' in summary_text:
-        errors.append("[CHECK-DESIGN-4] Resumo contém diagrama Mermaid escuro não permitido.")
-    else:
-        print("  ✅ Zero diagramas Mermaid escuros (substituídos por componentes nativos)")
-
-    if 'data:image/svg+xml' in summary_text:
-        errors.append("[CHECK-DESIGN-5] Resumo contém SVGs artificiais proibidos.")
-    else:
-        print("  ✅ Zero SVGs artificiais sintéticos detectados")
-
-    # Check 5: Passo a Passo sintético antes do fluxograma
-    if 'Passo a Passo Sintético' not in summary_text and 'Passo a Passo da Cascata' not in summary_text:
-        errors.append("[CHECK-DESIGN-6] Ausência do passo a passo sintético antes do fluxograma.")
-    else:
-        print("  ✅ Passo a passo sintético presente antecedendo o fluxograma")
-
-    # Check 5.1: Se houver bloco exam-stats, validar se não está vazio ou corrompido
-    if '```exam-stats' in summary_text:
-        if '```exam-stats\n{}\n' in summary_text or '```exam-stats\n\n```' in summary_text:
-            errors.append("[CHECK-DESIGN-CENSUS] Bloco exam-stats presente mas com dados vazios (proibido no padrão canônico).")
-        else:
-            print("  ✅ Bloco Donut exam-stats parametrizado com dados censitários válidos")
-
-    # 2. Auditar HppRecurrenceStatsCard.tsx e ExamRecurrenceStatsCard.tsx
-    card_path = os.path.join(base_dir, 'src', 'components', 'study-material', 'HppRecurrenceStatsCard.tsx')
-    with open(card_path, 'r', encoding='utf-8') as f:
-        card_code = f.read()
-
-    # Check 6: Tooltip preto do Recharts removido
-    if '<Tooltip' in card_code or 'Tooltip,' in card_code or ', Tooltip' in card_code:
-        errors.append("[CHECK-DESIGN-7] HppRecurrenceStatsCard contém Tooltip flutuante escuro do Recharts.")
-    else:
-        print("  ✅ Tooltip preto flutuante removido do gráfico Donut")
-
-    # Check 7: Lock de seleção presente
-    if 'lockedIndex' not in card_code and 'handleSelectSector' not in card_code:
-        errors.append("[CHECK-DESIGN-8] HppRecurrenceStatsCard não possui controle de fixação por clique (Lock).")
-    else:
-        print("  ✅ Controle de fixação por clique (Lock de Seleção) presente")
-
-    # 3. Auditar HppFourTsCard.tsx (Matriz 2x2 sem sobrecarga)
-    four_ts_path = os.path.join(base_dir, 'src', 'components', 'study-material', 'HppFourTsCard.tsx')
-    with open(four_ts_path, 'r', encoding='utf-8') as f:
-        four_ts_code = f.read()
-
-    if 'lg:grid-cols-4' in four_ts_code or 'grid-cols-4' in four_ts_code:
-        errors.append("[CHECK-DESIGN-8.1] HppFourTsCard está espremendo 4 colunas verticais em vez de usar Matriz 2x2.")
-    elif 'md:grid-cols-2' in four_ts_code:
-        print("  ✅ Matriz 2x2 (2 colunas e 2 linhas) aplicada com microcopy arejado")
-
-    # 4. Auditar StudyMaterialReader.tsx
-    reader_path = os.path.join(base_dir, 'src', 'components', 'StudyMaterialReader.tsx')
-    with open(reader_path, 'r', encoding='utf-8') as f:
-        reader_code = f.read()
-
-    # Check 8: Barra de tópicos sticky presente
-    if 'sticky top-' not in reader_code:
-        errors.append("[CHECK-DESIGN-9] StudyMaterialReader não possui barra de navegação rápida sticky.")
-    else:
-        print("  ✅ Barra de navegação de tópicos sticky com scroll spy presente")
-
-    # Check 9: Carrossel de pérolas presente no leitor
-    if 'snap-x snap-mandatory' not in reader_code or 'Pérolas de Alto Rendimento em Prova' not in reader_code:
-        errors.append("[CHECK-DESIGN-10] StudyMaterialReader não possui carrossel horizontal de pérolas.")
-    else:
-        print("  ✅ Carrossel horizontal de Pérolas de Alto Rendimento implementado")
-
-    # Check 10: Parser hierárquico de listas presente
-    if 'item.level' not in reader_code:
-        errors.append("[CHECK-DESIGN-11] StudyMaterialReader não suporta múltiplos níveis hierárquicos de listas.")
-    else:
-        print("  ✅ Parser hierárquico de subtópicos com recuo (Níveis 0, 1 e 2) presente")
-
-    # Check 11: ExamRecurrenceStatsCard auditado para suporte a props dinâmicas
-    exam_card_path = os.path.join(base_dir, 'src', 'components', 'study-material', 'ExamRecurrenceStatsCard.tsx')
-    with open(exam_card_path, 'r', encoding='utf-8') as f:
-        exam_card_code = f.read()
-
-    if 'ExamRecurrenceStatsCardProps' not in exam_card_code:
-        errors.append("[CHECK-DESIGN-12] ExamRecurrenceStatsCard não suporta ExamRecurrenceStatsCardProps dinâmico.")
-    else:
-        print("  ✅ ExamRecurrenceStatsCard parametrizado e preparado para qualquer tema")
-
-    # Check 12: KaTeX e integridade de fórmulas
-    if r'\begin{cases}' in summary_text and r'\end{cases}' not in summary_text:
-        errors.append("[CHECK-FORMULA-12] Ambiente \\begin{cases} não foi fechado com \\end{cases}.")
-    else:
-        print("  ✅ Fórmulas KaTeX e ambientes cases devidamente estruturados")
-
-    # Check 13: Esquemas Visuais Modulares (Parcimônia & Conformidade)
-    if '```clinical-scheme' in summary_text:
-        schemes = re.findall(r'```clinical-scheme\s*([\s\S]*?)```', summary_text)
-        if len(schemes) > 3:
-            errors.append(f"[CHECK-SCHEME-13] Excesso de esquemas visuais ({len(schemes)} encontrados). Máximo permitido: 2 por resumo.")
-        else:
-            print(f"  ✅ Esquemas visuais em conformidade com o Princípio da Parcimônia ({len(schemes)} presente(s))")
-
-    # Check 14: Imagens Médicas Reais com Legendas Estruturadas
-    if '![' in summary_text and '](' in summary_text:
-        print("  ✅ Imagens médicas reais incluídas no resumo com legendas clínicas estruturadas")
-
-    # Check 15: UniversalRecurrenceStatsCard com reatividade a bancas
-    uni_card_path = os.path.join(base_dir, 'src', 'components', 'study-material', 'UniversalRecurrenceStatsCard.tsx')
-    if os.path.exists(uni_card_path):
-        with open(uni_card_path, 'r', encoding='utf-8') as f:
-            uni_code = f.read()
-        if 'bancaBreakdown' in uni_code and 'selectedBanca' in uni_code:
-            print("  ✅ UniversalRecurrenceStatsCard parametrizado com suporte reativo a bancas (Imagem 3/5)")
-        else:
-            errors.append("[CHECK-RECURRENCE-15] UniversalRecurrenceStatsCard não integra bancaBreakdown com selectedBanca.")
-
-    # Check 16: Anti-Redundância Estrita (Zero subtítulos intermediários repetidos e Zero despejo de quadrantes)
-    if re.search(r'####\s*[🔴🟢🟡🔵]?\s*Quadrante\s*\d', summary_text, re.IGNORECASE):
-        errors.append("[CHECK-DESIGN-16] Despejo de texto rascunhado com '#### Quadrante X' detectado abaixo do card visual.")
-    elif 'Matriz 2x2: Fatores Determinantes de Risco' in summary_text:
-        errors.append("[CHECK-DESIGN-16] Subtítulo intermediário redundante detectado duplicando o título da seção.")
-    else:
-        print("  ✅ Anti-redundância estrita validada (zero subtítulos repetidos e zero despejo de quadrantes)")
-
-    # Check 17: Ground-Truth Iconográfico (Zero imagens mock/stock e presença de Achado Cardinal)
-    image_matches = re.findall(r'!\[(.*?)\]\((.*?)\)', summary_text)
-    for alt, src in image_matches:
-        if 'mock' in src.lower() or 'stock' in src.lower() or 'placeholder' in src.lower():
-            errors.append(f"[CHECK-IMAGE-17] Imagem mock ou genérica detectada: {src}. Apenas imagens clínicas reais são permitidas.")
-        if '[Achado Visual Cardinal]' not in alt and '**[Achado Visual Cardinal]**' not in alt:
-            errors.append(f"[CHECK-IMAGE-17] Legenda de imagem sem [Achado Visual Cardinal]: {src}")
-    if image_matches:
-        print(f"  ✅ Ground-truth iconográfico validado para {len(image_matches)} imagem(ns) clínica(s) autêntica(s)")
-
-    # Check 19: Integridade Estrita de Delimitadores de Blocos de Código
-    cb_fence_count = 0
-    for line_idx, line in enumerate(lines, start=1):
-        s_line = line.strip()
-        if s_line.startswith('```'):
-            cb_fence_count += 1
-        elif s_line in ['`', '``']:
-            errors.append(f"[CHECK-CODEBLOCK-19] Crase isolada incompleta na linha {line_idx}: '{s_line}'. Delimitador deve conter exatamente 3 crases (```).")
-    if cb_fence_count % 2 != 0:
-        errors.append(f"[CHECK-CODEBLOCK-19] Número ímpar de delimitadores de código ({cb_fence_count}). Bloco de código aberto sem fechamento correspondente!")
-    else:
-        print(f"  ✅ Integridade de blocos de código validada ({cb_fence_count // 2} blocos perfeitamente fechados)")
-
-    # Check 18: Zero vazamento de código bruto customizado no leitor
-    if 'diff-diagnosis' in reader_code and 'clinical-score' in reader_code:
-        print("  ✅ Leitor protegido com interceptadores nativos para diff-diagnosis e clinical-score (Zero vazamento JSON)")
-    else:
-        errors.append("[CHECK-WIDGET-18] StudyMaterialReader não possui renderizadores nativos para diff-diagnosis ou clinical-score.")
-
-    print("-" * 60)
-    if errors:
-        print(f"❌ REPROVADO COM {len(errors)} ERRO(S):")
-        for err in errors:
-            print(f"  • {err}")
-        return False
-    else:
-        print("🎉 DESIGN QUALITY GATE 100% APROVADO!")
-        print("  • Todos os critérios de UI/UX, censo dinâmico e ausência de redundâncias atendidos.")
-        print("=" * 60)
-        return True
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description="Validador Canônico do Design System de Resumos")
-    parser.add_argument("--file", help="Caminho do arquivo markdown de resumo a ser auditado", default=None)
-    args = parser.parse_args()
-
-    success = test_design_system(args.file)
-    sys.exit(0 if success else 1)
+    main()

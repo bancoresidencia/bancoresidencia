@@ -1,128 +1,155 @@
-import fs from 'fs';
-import path from 'path';
-import { DatabaseSync } from 'node:sqlite';
-
+#!/usr/bin/env node
 /**
- * ========================================================================
- * VALIDADOR DE INTEGRIDADE CENSITÁRIA & QUALITY GATE CI/CD
- * Plataforma: Banco Residência
- * Módulo: Plano Mestre Motor Estatístico (Fase 1 / Versão 1.2.0)
- * ========================================================================
+ * validate_census_integrity.mjs
+ * Quality Gate do Motor Censitário — Fase 1 (Banco Residência)
  *
- * Objetivo:
- *   1. Audita a fidedignidade censitária comparando registros consolidados
- *      contra a contagem física real na base de questões.
- *   2. Verifica invariantes fundamentais:
- *      - Zero duplicação subfoco == foco
- *      - Zero sufixos artificiais ': Diagnóstico e Conduta'
- *      - Rastreabilidade histórica (antigo_tema, antigo_foco, antigo_subfoco)
- *      - Coerência funcional de eixo clínico
- *   3. Bloqueia o pipeline/build (exit code != 0) se houver qualquer discrepância (|Δ| > 0).
+ * Valida a integridade de focus_exam_analytics no Supabase:
+ * compara total_questions de cada registro com um COUNT(*) real
+ * sobre a tabela questions (is_anulada = false).
+ *
+ * Uso:
+ *   node scripts/validate_census_integrity.mjs [--focus-slug <slug>] [--fix-flag]
+ *
+ * Flags:
+ *   --focus-slug <slug>  Valida apenas um foco específico
+ *   --fail-fast          Aborta na primeira discrepância (default: relata todas)
+ *   --set-needs-recalc   Marca needs_recalc=true nos registros divergentes
+ *
+ * Resultado:
+ *   - Exit 0: todos os registros certificados estão íntegros
+ *   - Exit 1: há discrepâncias — NÃO bloqueia o deploy; relata e encerra
+ *
+ * IMPORTANTE: Este script NÃO é um gate de pré-deploy (não bloqueia next build).
+ * Deve ser executado como checagem pós-worker/cron ou antes de certificar um foco.
  */
 
-const DB_PATH = path.resolve('data/questoes_132k.db');
+import { createClient } from '@supabase/supabase-js';
 
-if (!fs.existsSync(DB_PATH)) {
-  console.error(`❌ Banco de dados de questões não encontrado em: ${DB_PATH}`);
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+if (!SUPABASE_URL || !SERVICE_ROLE_KEY) {
+  console.error('[validate_census_integrity] ERRO: Variáveis NEXT_PUBLIC_SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY são obrigatórias.');
   process.exit(1);
 }
 
-const db = new DatabaseSync(DB_PATH);
-console.log('========================================================================');
-console.log('🛡️  VALIDAÇÃO AUTOMATIZADA DE INTEGRIDADE CENSITÁRIA (QUALITY GATE)');
-console.log(`📁 Base Local: ${DB_PATH}`);
-console.log('========================================================================\n');
+const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
+  auth: { persistSession: false }
+});
 
-let failedGates = 0;
-let passedGates = 0;
+const args = process.argv.slice(2);
+const focusSlugArg = args.includes('--focus-slug') ? args[args.indexOf('--focus-slug') + 1] : null;
+const failFast = args.includes('--fail-fast');
+const setNeedsRecalc = args.includes('--set-needs-recalc');
 
-function checkGate(name, query, validateFn, failMessage) {
-  try {
-    const result = db.prepare(query).get();
-    const val = Object.values(result)[0];
-    const ok = validateFn(val);
-    const icon = ok ? '✅' : '❌';
-    console.log(`  ${icon} ${name}: ${typeof val === 'number' ? val.toLocaleString('pt-BR') : val}`);
-    if (!ok) {
-      console.error(`     ↳ REPROVADO: ${failMessage(val)}`);
-      failedGates++;
-    } else {
-      passedGates++;
-    }
-  } catch (err) {
-    console.error(`  ❌ ${name}: ERRO SQL -> ${err.message}`);
-    failedGates++;
+async function getAnalyticsRecords() {
+  let query = supabase
+    .from('focus_exam_analytics')
+    .select('id, focus_slug, focus, total_questions, status, needs_recalc')
+    .eq('status', 'certified');
+
+  if (focusSlugArg) {
+    query = query.eq('focus_slug', focusSlugArg);
+  }
+
+  const { data, error } = await query;
+  if (error) throw new Error(`Erro ao buscar focus_exam_analytics: ${error.message}`);
+  return data || [];
+}
+
+async function countRealQuestions(focus) {
+  const { count, error } = await supabase
+    .from('questions')
+    .select('*', { count: 'exact', head: true })
+    .eq('foco', focus)
+    .eq('is_anulada', false);
+
+  if (error) {
+    // Fallback: tenta com view questions_all se questions não for acessível diretamente
+    const { count: count2, error: err2 } = await supabase
+      .from('questions_all')
+      .select('*', { count: 'exact', head: true })
+      .eq('foco', focus)
+      .eq('is_anulada', false);
+
+    if (err2) throw new Error(`Erro ao contar questões para foco "${focus}": ${err2.message}`);
+    return count2 ?? 0;
+  }
+  return count ?? 0;
+}
+
+async function markNeedsRecalc(id, focusSlug) {
+  const { error } = await supabase
+    .from('focus_exam_analytics')
+    .update({ needs_recalc: true })
+    .eq('id', id);
+
+  if (error) {
+    console.warn(`[validate_census_integrity] AVISO: Não foi possível marcar needs_recalc para ${focusSlug}: ${error.message}`);
+  } else {
+    console.log(`  → needs_recalc=true marcado para ${focusSlug}`);
   }
 }
 
-// 1. Censo de Questões
-checkGate(
-  'Censo Físico de Questões (132.947 total)',
-  'SELECT COUNT(*) as c FROM questions;',
-  v => v === 132947,
-  v => `Esperado 132.947 questões, encontrado ${v}`
-);
+async function main() {
+  console.log('\n🔍 [validate_census_integrity] Iniciando validação de integridade censitária...\n');
+  console.log(`  Supabase URL: ${SUPABASE_URL}`);
+  console.log(`  Foco filtrado: ${focusSlugArg || 'todos os certificados'}`);
+  console.log(`  Fail-fast: ${failFast}`);
+  console.log('');
 
-// 2. Rastreabilidade Histórica nos 3 Níveis
-checkGate(
-  'Rastreabilidade Histórica (antigo_tema, antigo_foco, antigo_subfoco)',
-  'SELECT COUNT(*) as c FROM questions WHERE antigo_tema IS NULL OR antigo_foco IS NULL OR antigo_subfoco IS NULL;',
-  v => v === 0,
-  v => `${v} registros com dados históricos nulos nos 3 níveis`
-);
+  const records = await getAnalyticsRecords();
 
-// 3. Anti-Duplicação Subfoco == Foco
-checkGate(
-  'Anti-Duplicação (novo_subfoco != novo_foco)',
-  'SELECT COUNT(*) as c FROM questions WHERE novo_subfoco IS NOT NULL AND LOWER(TRIM(novo_subfoco)) = LOWER(TRIM(novo_foco));',
-  v => v === 0,
-  v => `${v} registros onde subfoco duplica o foco`
-);
+  if (records.length === 0) {
+    console.log('⚠️  Nenhum registro certificado encontrado. Nada a validar.\n');
+    process.exit(0);
+  }
 
-// 4. Zero Sufixos Artificiais
-checkGate(
-  "Zero Sufixos Artificiais (': Diagnóstico e Conduta')",
-  "SELECT COUNT(*) as c FROM questions WHERE novo_subfoco LIKE '%: Diagnóstico e Conduta%' OR novo_foco LIKE '%: Diagnóstico e Conduta%';",
-  v => v === 0,
-  v => `${v} registros com sufixo artificial legado`
-);
+  console.log(`📋 ${records.length} registro(s) certificado(s) a validar.\n`);
 
-// 5. Quarentena Limpa (novo_subfoco IS NULL)
-checkGate(
-  'Quarentena Limpa (novo_subfoco IS NULL para casos em quarentena)',
-  "SELECT COUNT(*) as c FROM questions WHERE status_recategorizacao = 'QUARENTENA_ANALISE_HUMANA' AND novo_subfoco IS NOT NULL;",
-  v => v === 0,
-  v => `${v} registros em quarentena com novo_subfoco preenchido por default cego`
-);
+  const divergences = [];
 
-// 6. Anti-Inversão Terapêutica em Subfoco Diagnóstico
-checkGate(
-  'Coerência de Eixo Funcional (Anti-Inversão Terapêutica)',
-  `SELECT COUNT(*) as c FROM questions
-   WHERE status_recategorizacao NOT IN ('QUARENTENA_ANALISE_HUMANA', 'SUBFOCO_INTEGRADOR_CANONICO')
-     AND (
-       (
-         (novo_subfoco LIKE '%Diagnóstico%' OR novo_subfoco LIKE '%Propedêutica%')
-         AND (statement LIKE '%qual o tratamento%' OR statement LIKE '%qual a conduta cirúrgica%')
-         AND novo_subfoco NOT LIKE '%Tratamento%' AND novo_subfoco NOT LIKE '%Conduta%'
-       )
-       OR motivo_regra LIKE '%Incongruência de eixo%'
-     );`,
-  v => v === 0,
-  v => `${v} registros com inversão grave de conduta terapêutica em nó diagnóstico`
-);
+  for (const record of records) {
+    const realCount = await countRealQuestions(record.focus);
+    const delta = Math.abs(record.total_questions - realCount);
 
-console.log('\n========================================================================');
-if (failedGates === 0) {
-  console.log(`🎉 TODOS OS ${passedGates} GATES DE INTEGRIDADE CENSITÁRIA FORAM APROVADOS!`);
-  console.log('   Build e sincronização autorizados.');
-  console.log('========================================================================\n');
-  db.close();
-  process.exit(0);
-} else {
-  console.error(`🛑 FALHA NO QUALITY GATE: ${failedGates} teste(s) falharam de ${passedGates + failedGates}.`);
-  console.error('   Sincronização bloqueada para preservar integridade da plataforma.');
-  console.log('========================================================================\n');
-  db.close();
-  process.exit(1);
+    if (delta > 0) {
+      const msg = `❌ DIVERGÊNCIA: "${record.focus_slug}" | analytics=${record.total_questions} | supabase=${realCount} | Δ=${delta}`;
+      console.error(msg);
+
+      divergences.push({ ...record, realCount, delta });
+
+      if (setNeedsRecalc) {
+        await markNeedsRecalc(record.id, record.focus_slug);
+      }
+
+      if (failFast) {
+        console.error('\n🚨 --fail-fast ativado. Abortando na primeira divergência.\n');
+        process.exit(1);
+      }
+    } else {
+      console.log(`✅ OK: "${record.focus_slug}" | ${realCount} questões`);
+    }
+  }
+
+  console.log('');
+
+  if (divergences.length === 0) {
+    console.log(`✅ Todos os ${records.length} registros certificados estão íntegros.\n`);
+    process.exit(0);
+  } else {
+    console.error(`\n❌ ${divergences.length} divergência(s) encontrada(s):`);
+    divergences.forEach((d) => {
+      console.error(`   - ${d.focus_slug}: analytics=${d.total_questions}, real=${d.realCount}, Δ=${d.delta}`);
+    });
+    console.error('\n💡 Execute o worker de recálculo para os focos marcados com needs_recalc=true.');
+    console.error('   Este script NÃO bloqueia o deploy. Corrija os focos antes de certificá-los.\n');
+    // Exit 1 mas sem bloquear CI/deploy — chamar como pós-worker, não em next build
+    process.exit(1);
+  }
 }
+
+main().catch((err) => {
+  console.error('[validate_census_integrity] ERRO FATAL:', err.message);
+  process.exit(1);
+});

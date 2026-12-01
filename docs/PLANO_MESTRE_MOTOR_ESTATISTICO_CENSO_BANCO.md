@@ -57,9 +57,9 @@ flowchart TD
     subgraph SKILL_CENSUS ["2. Skill census-statistician (Cálculo Determinístico)"]
         DBQuestoes --> Scanner["Varredura Censitária Direta no Banco\n(Zero Truncamento / Sem limit)"]
         Scanner --> NLPCluster["Higienização Semântica Contextualizada\n(Taxonomia Oficial hierarquiaCompletaFiltros.json)"]
-        NLPCluster --> TimeWeight["Curva Temporal Progressiva Anual\nW(ano) = 1.0 + 0.35*(ano - 2020)"]
-        TimeWeight --> HareNiemeyer["Fechamento Matemático por Maior Resto\n(Hare-Niemeyer: 100,0% estrito)"]
-        HareNiemeyer --> DynamicTail["Cauda Longa Dinâmica Parcimoniosa\n(Apenas se > 5 subfocos e cauda > 5%)"]
+        NLPCluster --> TimeWeight["Curva Temporal Progressiva Anual\nW(ano) = 1.0 + 0.35*(ano - 2020)\nFallback: W=1.0 para year IS NULL"]
+        TimeWeight --> DynamicTail["Cauda Longa Dinâmica Parcimoniosa\n(ANTES do Hare-Niemeyer: se > 5 subfocos e cauda > 5%)\nDesempate: maior Score W, depois ordem alfabética"]
+        DynamicTail --> HareNiemeyer["Fechamento Matemático por Maior Resto\n(Hare-Niemeyer: 100,0% estrito)"]
     end
 
     subgraph SKILL_PERICIA ["3. Mineração Pericial de Banca (Grounded)"]
@@ -101,6 +101,8 @@ Para superar os saltos abruptos de degraus rígidos ($1\times, 2\times, 3\times$
 
 $$W(\text{ano}) = 1.0 + 0.35 \times (\text{ano} - 2020) \quad \text{para ano} \ge 2020$$
 
+> **Fallback para `year IS NULL`:** $W = 1.0$ (equivalente ao histórico base ≤ 2020). Questões sem ano cadastrado nunca são descartadas, mas não recebem boost de recência.
+
 | Ano da Prova | Peso de Relevância ($W$) | Perfil Metodológico |
 | :---: | :---: | :--- |
 | **2026** | **3.10** | Provas contemporâneas vigentes / Diretrizes mais recentes |
@@ -109,16 +111,16 @@ $$W(\text{ano}) = 1.0 + 0.35 \times (\text{ano} - 2020) \quad \text{para ano} \g
 | **2023** | **2.05** | Transição de diretrizes e bancas |
 | **2022** | **1.70** | Retomada presencial de concursos |
 | **2021** | **1.35** | Período pandêmico |
-| **$\le 2020$** | **1.00** | Histórico clássico de base |
+| **$\le 2020$ ou NULL** | **1.00** | Histórico clássico de base |
 
 #### B. Separação de Papéis: Donut Reflete Volume Real, Peso Define Relevância & Badges
 * **Fatias e Percentuais do Donut:** São calculados sobre a **contagem física de questões reais** no banco. Isso garante que a matemática visual seja 100% intuitiva para o estudante ($66 \div 249 = 26.5\%$).
 * **Score Ponderado ($W$):** Utilizado estritamente para **desempatar e ordenar o ranking de importância** dos subfocos.
-* **Badges de Tendência:** Calculados pela **Taxa de Recência**:
+* **Badges de Tendência:** Calculados pela **Taxa de Recência**, exigindo $N_{\text{subfoco}} \ge 5$ questões (evita `1/1 = 100%` virar tendência):
   $$\text{Taxa de Recência} = \frac{\text{Questões}_{2024-2026}}{\text{Total de Questões do Subfoco}}$$
-  * $\text{Taxa} \ge 25\% \rightarrow$ `🔥 Em Alta (2024–2026)`
-  * $\text{Taxa} \le 8\% \rightarrow$ `📉 Clássico em Queda`
-  * Entre $8\%$ e $25\% \rightarrow$ `🏛️ Clássico Estável`
+  * $\text{Taxa} \ge 25\%$ **e** $N_{\text{subfoco}} \ge 5 \rightarrow$ `🔥 Em Alta (2024–2026)`
+  * $\text{Taxa} \le 8\%$ **e** $N_{\text{subfoco}} \ge 5 \rightarrow$ `📉 Clássico em Queda`
+  * Demais casos (entre $8\%$–$25\%$ **ou** $N_{\text{subfoco}} < 5$) $\rightarrow$ `🏛️ Clássico Estável`
 
 #### C. Fechamento Matemático por Maior Resto (Algoritmo de Hare-Niemeyer)
 Para eliminar a distorção do Top 1 (que anteriormente absorvia sobras de arredondamento), os percentuais são fechados pelo método de Hamilton / Hare-Niemeyer:
@@ -126,7 +128,8 @@ Para eliminar a distorção do Top 1 (que anteriormente absorvia sobras de arred
 2. Atribui-se a parte inteira truncada em uma casa decimal: $p_i = \lfloor 10 \cdot q_i \rfloor / 10$.
 3. Calcula-se a discrepância $D = 100.0 - \sum p_i$.
 4. Os décimos residuais ($0.1\%$) são distribuídos, um a um, para os subfocos que possuem os **maiores restos fracionários** ($q_i - p_i$).
-5. **Resultado:** Fechamento perfeito em $100.0\%$ sem privilegiar nem punir arbitrariamente o Top 1.
+5. **Critério de desempate determinístico:** em caso de empate de restos fracionários, desempata-se pelo **maior Score Ponderado $W$**; se ainda houver empate, usa-se **ordem alfabética crescente do nome do subfoco**.
+6. **Resultado:** Fechamento perfeito em $100.0\%$ sem privilegiar nem punir arbitrariamente o Top 1; execuções determinísticas geram sempre o mesmo hash SHA-256.
 
 #### D. Cauda Longa Dinâmica (Parcimônia de Subfocos)
 * O agrupamento *"Demais Critérios & Diagnósticos Menores"* **não é obrigatório**.
@@ -325,4 +328,65 @@ Script oficial `scripts/validate_census_integrity.mjs`:
 
 ---
 
-*Plano Mestre Canônico do Motor Estatístico (Versão 1.2.0) homologado oficialmente como a Fase 1 da plataforma Banco Residência.*
+## 8. Contratos de Integração com as Fases Adjacentes
+
+### 8.1. Contrato de Leitura — Fase 2 (Resumos Clínicos)
+
+O pipeline de geração de resumos consome `focus_exam_analytics` como **consumidor passivo, nunca como produtor**:
+
+| Campo | Obrigatório | Descrição |
+| :--- | :---: | :--- |
+| `focus_slug` | ✅ | Chave de busca (`eq('focus_slug', slug)`) |
+| `status` | ✅ | Deve ser `'certified'` — geração bloqueada se `draft` |
+| `donut_slices` | ✅ | Array de fatias normalizadas em 100,0% pelo Hare-Niemeyer |
+| `banca_breakdown` | ✅ | Estratificação por banca para o componente reativo |
+| `total_questions` | ✅ | Exibido no subtítulo do componente |
+| `top_traps` | ✅ | `howItCharges` + `trapAlert` por banca, homologados |
+| `audit_trail` | ❌ | **NÃO enviado ao frontend** (excluído pelo SELECT público via RLS) |
+
+```typescript
+// Exemplo canônico de consumo pelo pipeline de resumos
+const { data: analytics } = await supabase
+  .from('focus_exam_analytics')
+  .select('focus_slug, focus, total_questions, donut_slices, banca_breakdown, top_traps, timeframe_range, status')
+  .eq('focus_slug', focusSlug)
+  .eq('status', 'certified')
+  .single();
+
+if (!analytics) throw new Error(`[Fase 2] Foco "${focusSlug}" não certificado. Bloqueando geração.`);
+```
+
+### 8.2. Contrato de Leitura — Fase 3 (Flashcards FSRS v5)
+
+O dimensionador de micro-lotes de flashcards consome `focus_exam_analytics` para calcular a cota proporcional de cards por subfoco:
+
+| Campo | Uso |
+| :--- | :--- |
+| `total_questions` | Determina o porte do foco (Pequeno/Médio/Grande) e a faixa de cards |
+| `donut_slices[].percentage` | Distribui a cota de cards proporcionalmente entre subfocos |
+| `donut_slices[].name` | Nomeia o subfoco alvo de cada micro-lote |
+| `banca_breakdown[banca].topSubfocos[].questionCount` | Usado na calibração inicial $D_0$ do FSRS (% acerto censo) |
+
+```typescript
+// Dimensionamento dinâmico de cards por foco
+function getCardQuota(totalQuestions: number): { min: number; max: number } {
+  if (totalQuestions < 150) return { min: 25, max: 35 };
+  if (totalQuestions <= 400) return { min: 40, max: 60 };
+  return { min: 70, max: 100 };
+}
+```
+
+### 8.3. Mecanismo de Atualização e `needs_recalc`
+
+Quando o trigger CDC marcar `needs_recalc = TRUE`:
+1. Worker incremental recalcula **apenas os focos afetados**.
+2. Atualiza `donut_slices`, `banca_breakdown`, `top_traps` e `total_questions`.
+3. Regenera o `audit_hash` SHA-256 e recertifica com `status = 'certified'`.
+4. As Fases 2 e 3 lêem automaticamente os dados atualizados na próxima geração (JOIN em tempo real via `focus_slug`).
+
+> [!IMPORTANT]
+> `validate_census_integrity.mjs` deve ser executado **como checagem pós-worker** (não como gate de pré-deploy/`next build`). Seu código de saída 1 indica discrepâncias a corrigir, mas **nunca deve bloquear o pipeline de CI/CD da aplicação web**.
+
+---
+
+*Plano Mestre Canônico do Motor Estatístico (Versão 1.3.0) — atualizado em 2026-11-29 após revisão EGM.*

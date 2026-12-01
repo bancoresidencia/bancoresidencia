@@ -21,23 +21,25 @@ interface UniversalRecurrenceStatsCardProps {
   slices?: RecurrenceSliceItem[];
   totalQuestions?: number;
   focusTitle?: string;
-  onSelectSubfocus?: (subfocoName: string) => void;
+  /** Banca selecionada externamente ao montar o componente (ex: filtro do quiz) */
+  initialBanca?: string;
+  /** Chamado ao clicar num subfoco com o nome do subfoco e banca ativa */
+  onSelectSubfocus?: (subfocoName: string, banca: string) => void;
 }
-
-const CANONICAL_BANCAS = ['Todas', 'ENARE', 'USP', 'UNICAMP', 'PSU-MG', 'AMRIGS', 'SUS-SP'];
 
 export function UniversalRecurrenceStatsCard({
   analytics,
   slices: customSlices,
   totalQuestions: customTotal,
   focusTitle,
+  initialBanca,
   onSelectSubfocus
 }: UniversalRecurrenceStatsCardProps) {
   const { mode, accentConfig } = useTheme();
   const isDark = mode === 'dark';
 
   // 1. Estado de Filtro de Banca & Fixação
-  const [selectedBanca, setSelectedBanca] = useState<string>('Todas');
+  const [selectedBanca, setSelectedBanca] = useState<string>(initialBanca || 'Todas');
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [isPieAnimationDone, setIsPieAnimationDone] = useState<boolean>(false);
@@ -49,18 +51,14 @@ export function UniversalRecurrenceStatsCard({
     return () => clearTimeout(timer);
   }, [selectedBanca]);
 
-  // 2. Bancas disponíveis para filtro (SEMPRE visíveis e com bancas canônicas garantidas)
+  // 2. Bancas disponíveis para filtro — APENAS bancas com N >= 1 real em bancaBreakdown
   const availableBancas = useMemo(() => {
-    const list = [...CANONICAL_BANCAS];
+    const list: string[] = ['Todas'];
     if (analytics?.bancaBreakdown) {
-      Object.keys(analytics.bancaBreakdown).forEach((bancaKey) => {
-        const norm = bancaKey.toUpperCase().replace(/[^A-Z0-9]/g, '');
-        // Evita duplicatas com nomes compostos (ex: USP/HCRP mapeia para USP)
-        const exists = list.some((b) => {
-          const normB = b.toUpperCase().replace(/[^A-Z0-9]/g, '');
-          return normB === norm || norm.includes(normB) || normB.includes(norm);
-        });
-        if (!exists && bancaKey.length < 25) {
+      Object.entries(analytics.bancaBreakdown).forEach(([bancaKey, val]) => {
+        // Exibe apenas bancas com pelo menos 1 questão real (N >= 1)
+        const totalN = (val as { totalQuestions?: number })?.totalQuestions ?? 0;
+        if (totalN >= 1 && bancaKey.length < 25) {
           list.push(bancaKey);
         }
       });
@@ -69,7 +67,7 @@ export function UniversalRecurrenceStatsCard({
   }, [analytics]);
 
   // 3. Fatias e totais reativos à banca selecionada
-  const { currentSlices, currentTotal } = useMemo(() => {
+  const { currentSlices, currentTotal, isSmallSample } = useMemo(() => {
     const baseSlices = analytics?.donutSlices || customSlices || [];
     const baseTotal =
       analytics?.totalQuestions ||
@@ -77,7 +75,7 @@ export function UniversalRecurrenceStatsCard({
       baseSlices.reduce((acc, s) => acc + s.questionCount, 0);
 
     if (selectedBanca === 'Todas') {
-      return { currentSlices: baseSlices, currentTotal: baseTotal };
+      return { currentSlices: baseSlices, currentTotal: baseTotal, isSmallSample: false };
     }
 
     // Busca exata ou por correspondência aproximada em bancaBreakdown
@@ -97,8 +95,16 @@ export function UniversalRecurrenceStatsCard({
 
     // Caso 1: Dados reais da banca existem no breakdown
     if (bancaData && bancaData.topSubfocos && bancaData.topSubfocos.length > 0) {
+      const totalN: number = bancaData.totalQuestions ?? 0;
+
+      // Regra N_min=6: oculta o Donut complexo para amostras pequenas
+      if (totalN > 0 && totalN < 6) {
+        // Retorna slice vazio para o componente renderizar o card de "Amostra em Consolidação"
+        return { currentSlices: [], currentTotal: totalN, isSmallSample: true };
+      }
+
       const subfocoMap = new Map<string, { questionCount: number; percentageInBanca: number }>();
-      bancaData.topSubfocos.forEach((sub) => {
+      bancaData.topSubfocos.forEach((sub: { subfoco: string; questionCount: number; percentageInBanca: number }) => {
         subfocoMap.set(norm(sub.subfoco), sub);
       });
 
@@ -111,48 +117,19 @@ export function UniversalRecurrenceStatsCard({
             questionCount: match.questionCount
           };
         }
-        // Subfoco sem questões diretas registradas nesta banca específica
-        return {
-          ...slice,
-          percentage: 0,
-          questionCount: 0
-        };
+        return { ...slice, percentage: 0, questionCount: 0 };
       });
 
       return {
         currentSlices: updatedSlices,
-        currentTotal: bancaData.totalQuestions || updatedSlices.reduce((a, s) => a + s.questionCount, 0)
+        currentTotal: totalN || updatedSlices.reduce((a, s) => a + s.questionCount, 0),
+        isSmallSample: false
       };
     }
 
-    // Caso 2: Banca canônica sem breakdown específico computado — gera proporção amostral determinística
-    // Mantém as proporções temáticas e recalcula o volume amostral proporcional representativo
-    const bancaSampleWeights: Record<string, number> = {
-      ENARE: 0.28,
-      USP: 0.22,
-      UNICAMP: 0.18,
-      'PSU-MG': 0.14,
-      AMRIGS: 0.10,
-      'SUS-SP': 0.08
-    };
-
-    const factor = bancaSampleWeights[selectedBanca] || 0.15;
-    const computedBancaTotal = Math.max(12, Math.round(baseTotal * factor));
-
-    const proportionalSlices: RecurrenceSliceItem[] = baseSlices.map((s) => {
-      const qCount = Math.max(1, Math.round((s.percentage / 100) * computedBancaTotal));
-      return {
-        ...s,
-        questionCount: qCount
-      };
-    });
-
-    const realSum = proportionalSlices.reduce((acc, s) => acc + s.questionCount, 0);
-
-    return {
-      currentSlices: proportionalSlices,
-      currentTotal: realSum
-    };
+    // Caso 2: Banca sem dados reais → oculta (N=0, não exibir)
+    // PROIBIDO gerar pesos sintéticos (bancaSampleWeights removido conforme plano mestre)
+    return { currentSlices: [], currentTotal: 0, isSmallSample: false };
   }, [analytics, customSlices, customTotal, selectedBanca]);
 
   // Reset do índice ao trocar de banca
@@ -169,11 +146,12 @@ export function UniversalRecurrenceStatsCard({
   const handleSelectSlice = (index: number) => {
     setSelectedIndex(index);
     if (onSelectSubfocus && currentSlices[index]) {
-      onSelectSubfocus(currentSlices[index].name);
+      onSelectSubfocus(currentSlices[index].name, selectedBanca);
     }
   };
 
   // 4. Padrão de Cobrança da Banca Selecionada (Camada 2 Reativa)
+  // Switch-case genérico removido: retorna aviso canônico se padrão não estiver homologado
   const currentBancaPattern: BancaPatternDetail = useMemo(() => {
     if (!activeSlice) {
       return { howItCharges: '' };
@@ -204,51 +182,68 @@ export function UniversalRecurrenceStatsCard({
       }
     }
 
-    // 4. Síntese didática inteligente quando não há padrão cadastrado
-    const topic = activeSlice.name;
-    const takeaway = activeSlice.takeaway || '';
-
-    switch (selectedBanca) {
-      case 'ENARE':
-        return {
-          howItCharges: `O **ENARE** formula casos clínicos hospitalares e ambulatoriais do SUS focados em **${topic}**, priorizando a conduta de primeira linha, dosagens corretas e fluxos de regulação.`,
-          trapAlert: `Distrator clássico do ENARE induz o candidato a optar por condutas empíricas inadequadas ou solicitar exames complementares de alto custo antes da abordagem clínica inicial.`
-        };
-      case 'USP':
-        return {
-          howItCharges: `A **USP** cobra **${topic}** exigindo domínio da semiologia detalhada, critérios diagnósticos precisos e conduta frente a casos refratários ou complicações.`,
-          trapAlert: `A pegadinha favorita da USP é colocar alternativas com exames invasivos desnecessários ou condutas revogadas por ensaios clínicos recentes.`
-        };
-      case 'UNICAMP':
-        return {
-          howItCharges: `A **UNICAMP** valoriza o raciocínio clínico completo em casos de **${topic}**, explorando riscos iatrogênicos, posologias de segurança e critérios de internação.`,
-          trapAlert: `Cuidado com alternativas que propõem monoterapia empírica inadequada antes do tempo preconizado em consensos vigentes.`
-        };
-      case 'PSU-MG':
-        return {
-          howItCharges: `O **PSU-MG** foca em critérios objetivos e classificações clínicas formais sobre **${topic}**, exigindo a correlação de parâmetros temporais e diretrizes vigentes.`,
-          trapAlert: `Alternativas que ignoram parâmetros clínicos vitais ou desconsideram a evolução cronológica da afecção.`
-        };
-      case 'AMRIGS':
-        return {
-          howItCharges: `A **AMRIGS** tem estilo objetivo e conceitual sobre **${topic}**, cobrando esquemas de primeira linha, agentes etiológicos mais prováveis e classificações formais.`,
-          trapAlert: `Distratores com nomes comerciais e esquemas desatualizados revogados pelos consensos mais recentes.`
-        };
-      case 'SUS-SP':
-        return {
-          howItCharges: `O **SUS-SP** prioriza o fluxo de pronto-atendimento sobre **${topic}**: reconhecimento rápido de sinais de gravidade e instituição imediata de medidas terapêuticas.`,
-          trapAlert: `Retardar o início do tratamento hospitalar prioritário para aguardar exames complementares de imagem ou culturas laboratoriais.`
-        };
-      default:
-        return {
-          howItCharges: `As principais bancas cobram **${topic}** focando na identificação clínica imediata e na instituição da conduta terapêutica padrão-ouro sem atrasos. ${takeaway}`,
-          trapAlert: `A pegadinha mais frequente envolve a confusão entre quadros fisiológicos/benignos e critérios patológicos que impõem intervenção imediata.`
-        };
-    }
+    // 4. Padrão não homologado — sem template genérico (switch-case fake removido)
+    // Exibe aviso pedagógico canônico em vez de texto fabricado
+    return {
+      howItCharges:
+        selectedBanca === 'Todas'
+          ? `Padrão geral de cobrança em homologação curricular para **${activeSlice.name}**; exibindo conduta padrão-ouro geral.`
+          : `Padrão específico da banca **${selectedBanca}** em homologação curricular para **${activeSlice.name}**; exibindo conduta padrão-ouro geral.`
+    };
   }, [activeSlice, selectedBanca]);
 
-  if (!currentSlices || currentSlices.length === 0) {
+  if (!currentSlices || (currentSlices.length === 0 && !isSmallSample)) {
     return null;
+  }
+
+  // Card de amostra em consolidação (1 <= N < 6)
+  if (isSmallSample && selectedBanca !== 'Todas') {
+    return (
+      <div
+        className={`my-8 rounded-2xl border transition-all overflow-hidden ${
+          isDark
+            ? 'bg-[#121215] border-zinc-800 shadow-md'
+            : 'bg-white border-zinc-200/90 shadow-xs'
+        }`}
+      >
+        <div className="px-5 py-4 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/50">
+          <div className="flex items-center gap-2.5">
+            <div
+              className="w-8 h-8 rounded-xl flex items-center justify-center text-white shadow-xs shrink-0"
+              style={{ backgroundColor: accentConfig.primaryHex }}
+            >
+              <BarChart3 className="w-4 h-4" />
+            </div>
+            <h3 className="font-heading font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100">
+              Raio-X de Recorrência: {title}
+            </h3>
+          </div>
+        </div>
+        <div className="p-5 sm:p-6">
+          <div className="rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/50 dark:bg-amber-950/20 p-4 text-sm text-zinc-700 dark:text-zinc-300">
+            <p className="font-semibold text-amber-700 dark:text-amber-400 mb-1">
+              📊 Amostra em consolidação
+            </p>
+            <p>
+              Temos{' '}
+              <strong className="text-zinc-900 dark:text-zinc-100">{currentTotal} questão{currentTotal !== 1 ? 's' : ''} oficial{currentTotal !== 1 ? 'is' : ''}</strong>{' '}
+              da banca <strong className="text-zinc-900 dark:text-zinc-100">{selectedBanca}</strong> catalogadas neste foco clínico.
+              O volume mínimo para gerar o gráfico de distribuição é de 6 questões.
+            </p>
+            {onSelectSubfocus && (
+              <button
+                type="button"
+                onClick={() => onSelectSubfocus('', selectedBanca)}
+                className="mt-3 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-xs transition-all hover:opacity-90"
+                style={{ backgroundColor: accentConfig.primaryHex }}
+              >
+                🎯 Praticar estas {currentTotal} questões da banca {selectedBanca}
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -275,24 +270,24 @@ export function UniversalRecurrenceStatsCard({
             {analytics?.status === 'certified' && (
               <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 text-[10px] font-bold">
                 <ShieldCheck className="w-3 h-3" />
-                Censo Certificado
+                Acervo Auditado
               </span>
             )}
           </div>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
             {selectedBanca === 'Todas' ? (
               <>
-                Distribuição proporcional de{' '}
+                Base de{' '}
                 <strong className="text-zinc-800 dark:text-zinc-200 font-bold">
                   {currentTotal.toLocaleString('pt-BR')}
                 </strong>{' '}
-                questões oficiais mapeadas (ENARE, USP, UNICAMP, PSU-MG, AMRIGS).
+                questões catalogadas na plataforma.
               </>
             ) : (
               <>
-                Recorte amostral exclusivo de{' '}
+                Recorte exclusivo de{' '}
                 <strong className="text-zinc-800 dark:text-zinc-200 font-bold">{currentTotal}</strong>{' '}
-                questões da banca{' '}
+                questões oficiais da banca{' '}
                 <strong className="text-zinc-900 dark:text-zinc-100 font-bold">{selectedBanca}</strong>.
               </>
             )}

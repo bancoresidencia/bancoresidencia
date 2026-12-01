@@ -4,887 +4,3170 @@ export type Json =
   | boolean
   | null
   | { [key: string]: Json | undefined }
-  | Json[];
+  | Json[]
 
-export type UserRole = 'student' | 'admin' | 'curador' | 'curator' | 'superadmin';
-
-export interface Database {
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "14.18"
+  }
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
   public: {
     Tables: {
-      profiles: {
+      ambassador_referrals: {
         Row: {
-          id: string;
-          name: string;
-          email: string;
-          role: UserRole;
-          specialty_target: string | null;
-          college: string | null;
-          graduation_year: number | null;
-          daily_goal: number;
-          phone: string | null;
-          state: string | null;
-          avatar_url: string | null;
-          target_exam_name: string | null;
-          target_exam_date: string | null;
-          preferences: Json | null;
-          subscription_plan: 'free' | 'pro' | 'premium';
-          subscription_status: 'active' | 'trialing' | 'canceled' | 'past_due' | 'inactive' | 'refunded';
-          subscription_duration: 'monthly' | 'semiannual' | 'annual' | 'biennial' | null;
-          subscription_started_at: string | null;
-          subscription_expires_at: string | null;
-          guarantee_expires_at: string | null;
-          created_at: string;
-          updated_at: string;
-        };
+          commission_amount: number
+          commission_percent: number
+          confirmed_at: string
+          created_at: string | null
+          discount_applied: number
+          id: string
+          matures_at: string
+          net_amount: number
+          order_id: string | null
+          plan_amount: number
+          plan_id: string
+          plan_name: string
+          referral_code: string
+          referred_user_id: string | null
+          referrer_id: string
+          retention_days: number
+          status: string
+          student_email_masked: string
+          student_name: string
+          updated_at: string | null
+        }
         Insert: {
-          id: string;
-          name: string;
-          email: string;
-          role?: UserRole;
-          specialty_target?: string | null;
-          college?: string | null;
-          graduation_year?: number | null;
-          daily_goal?: number;
-          phone?: string | null;
-          state?: string | null;
-          avatar_url?: string | null;
-          target_exam_name?: string | null;
-          target_exam_date?: string | null;
-          preferences?: Json | null;
-          subscription_plan?: 'free' | 'pro' | 'premium';
-          subscription_status?: 'active' | 'trialing' | 'canceled' | 'past_due' | 'inactive' | 'refunded';
-          subscription_duration?: 'monthly' | 'semiannual' | 'annual' | 'biennial' | null;
-          subscription_started_at?: string | null;
-          subscription_expires_at?: string | null;
-          guarantee_expires_at?: string | null;
-          created_at?: string;
-          updated_at?: string;
-        };
+          commission_amount: number
+          commission_percent?: number
+          confirmed_at?: string
+          created_at?: string | null
+          discount_applied?: number
+          id?: string
+          matures_at?: string
+          net_amount: number
+          order_id?: string | null
+          plan_amount: number
+          plan_id: string
+          plan_name: string
+          referral_code: string
+          referred_user_id?: string | null
+          referrer_id: string
+          retention_days?: number
+          status?: string
+          student_email_masked: string
+          student_name: string
+          updated_at?: string | null
+        }
         Update: {
-          id?: string;
-          name?: string;
-          email?: string;
-          role?: UserRole;
-          specialty_target?: string | null;
-          college?: string | null;
-          graduation_year?: number | null;
-          daily_goal?: number;
-          phone?: string | null;
-          state?: string | null;
-          avatar_url?: string | null;
-          target_exam_name?: string | null;
-          target_exam_date?: string | null;
-          preferences?: Json | null;
-          subscription_plan?: 'free' | 'pro' | 'premium';
-          subscription_status?: 'active' | 'trialing' | 'canceled' | 'past_due' | 'inactive' | 'refunded';
-          subscription_duration?: 'monthly' | 'semiannual' | 'annual' | 'biennial' | null;
-          subscription_started_at?: string | null;
-          subscription_expires_at?: string | null;
-          guarantee_expires_at?: string | null;
-          created_at?: string;
-          updated_at?: string;
-        };
-      };
-      user_answers: {
+          commission_amount?: number
+          commission_percent?: number
+          confirmed_at?: string
+          created_at?: string | null
+          discount_applied?: number
+          id?: string
+          matures_at?: string
+          net_amount?: number
+          order_id?: string | null
+          plan_amount?: number
+          plan_id?: string
+          plan_name?: string
+          referral_code?: string
+          referred_user_id?: string | null
+          referrer_id?: string
+          retention_days?: number
+          status?: string
+          student_email_masked?: string
+          student_name?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ambassador_referrals_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      audit_logs: {
         Row: {
-          id: string;
-          user_id: string;
-          question_id: string;
-          selected_option: string;
-          is_correct: boolean;
-          time_spent_seconds: number;
-          answered_at: string;
-          specialty: string | null;
-          tema: string | null;
-          foco: string | null;
-          subfoco: string | null;
-          difficulty: string | null;
-          banca: string | null;
-          year: number | null;
-          error_reason: string | null;
-          student_notes: string | null;
-          status_retrial: 'pendente' | 'recuperado' | null;
-          attempts: Json;
-        };
+          action: string
+          created_at: string
+          entity_id: string
+          entity_type: string
+          id: string
+          ip_address: string | null
+          new_values: Json | null
+          old_values: Json | null
+          reason: string | null
+          user_agent: string | null
+          user_email: string | null
+          user_id: string | null
+          user_role: string
+        }
         Insert: {
-          id?: string;
-          user_id: string;
-          question_id: string;
-          selected_option: string;
-          is_correct?: boolean;
-          time_spent_seconds?: number;
-          answered_at?: string;
-          specialty?: string | null;
-          tema?: string | null;
-          foco?: string | null;
-          subfoco?: string | null;
-          difficulty?: string | null;
-          banca?: string | null;
-          year?: number | null;
-          error_reason?: string | null;
-          student_notes?: string | null;
-          status_retrial?: 'pendente' | 'recuperado' | null;
-          attempts?: Json;
-        };
+          action: string
+          created_at?: string
+          entity_id: string
+          entity_type: string
+          id?: string
+          ip_address?: string | null
+          new_values?: Json | null
+          old_values?: Json | null
+          reason?: string | null
+          user_agent?: string | null
+          user_email?: string | null
+          user_id?: string | null
+          user_role?: string
+        }
         Update: {
-          id?: string;
-          user_id?: string;
-          question_id?: string;
-          selected_option?: string;
-          is_correct?: boolean;
-          time_spent_seconds?: number;
-          answered_at?: string;
-          specialty?: string | null;
-          tema?: string | null;
-          foco?: string | null;
-          subfoco?: string | null;
-          difficulty?: string | null;
-          banca?: string | null;
-          year?: number | null;
-          error_reason?: string | null;
-          student_notes?: string | null;
-          status_retrial?: 'pendente' | 'recuperado' | null;
-          attempts?: Json;
-        };
-      };
-      user_bookmarks: {
+          action?: string
+          created_at?: string
+          entity_id?: string
+          entity_type?: string
+          id?: string
+          ip_address?: string | null
+          new_values?: Json | null
+          old_values?: Json | null
+          reason?: string | null
+          user_agent?: string | null
+          user_email?: string | null
+          user_id?: string | null
+          user_role?: string
+        }
+        Relationships: []
+      }
+      focus_exam_analytics: {
         Row: {
-          id: string;
-          user_id: string;
-          question_id: string;
-          bookmarked_at: string;
-        };
+          audit_hash: string | null
+          audit_trail: Json | null
+          banca_breakdown: Json
+          certified_at: string | null
+          donut_slices: Json
+          focus: string
+          focus_slug: string
+          id: string
+          last_recalculated_at: string | null
+          needs_recalc: boolean
+          specialty: string
+          status: string
+          theme: string
+          timeframe_range: string
+          top_traps: Json
+          total_questions: number
+          version: number
+        }
         Insert: {
-          id?: string;
-          user_id: string;
-          question_id: string;
-          bookmarked_at?: string;
-        };
+          audit_hash?: string | null
+          audit_trail?: Json | null
+          banca_breakdown?: Json
+          certified_at?: string | null
+          donut_slices?: Json
+          focus: string
+          focus_slug: string
+          id?: string
+          last_recalculated_at?: string | null
+          needs_recalc?: boolean
+          specialty: string
+          status?: string
+          theme: string
+          timeframe_range?: string
+          top_traps?: Json
+          total_questions: number
+          version?: number
+        }
         Update: {
-          id?: string;
-          user_id?: string;
-          question_id?: string;
-          bookmarked_at?: string;
-        };
-      };
-      user_folders: {
+          audit_hash?: string | null
+          audit_trail?: Json | null
+          banca_breakdown?: Json
+          certified_at?: string | null
+          donut_slices?: Json
+          focus?: string
+          focus_slug?: string
+          id?: string
+          last_recalculated_at?: string | null
+          needs_recalc?: boolean
+          specialty?: string
+          status?: string
+          theme?: string
+          timeframe_range?: string
+          top_traps?: Json
+          total_questions?: number
+          version?: number
+        }
+        Relationships: []
+      }
+      focus_exam_analytics_history: {
         Row: {
-          id: string;
-          user_id: string;
-          name: string;
-          parent_id: string | null;
-          color: string;
-          created_at: string;
-          updated_at: string;
-        };
+          analytics_id: string | null
+          archived_at: string | null
+          audit_hash: string | null
+          donut_slices: Json
+          history_id: string
+          reason_for_update: string | null
+          total_questions: number
+          version: number
+        }
         Insert: {
-          id: string;
-          user_id: string;
-          name: string;
-          parent_id?: string | null;
-          color?: string;
-          created_at?: string;
-          updated_at?: string;
-        };
+          analytics_id?: string | null
+          archived_at?: string | null
+          audit_hash?: string | null
+          donut_slices: Json
+          history_id?: string
+          reason_for_update?: string | null
+          total_questions: number
+          version: number
+        }
         Update: {
-          id?: string;
-          user_id?: string;
-          name?: string;
-          parent_id?: string | null;
-          color?: string;
-          created_at?: string;
-          updated_at?: string;
-        };
-      };
-      user_lists: {
+          analytics_id?: string | null
+          archived_at?: string | null
+          audit_hash?: string | null
+          donut_slices?: Json
+          history_id?: string
+          reason_for_update?: string | null
+          total_questions?: number
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "focus_exam_analytics_history_analytics_id_fkey"
+            columns: ["analytics_id"]
+            isOneToOne: false
+            referencedRelation: "focus_exam_analytics"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      image_triage: {
         Row: {
-          id: string;
-          user_id: string;
-          folder_id: string | null;
-          title: string;
-          question_ids: string[];
-          total_questions: number;
-          completed_questions: number;
-          last_studied_at: string | null;
-          in_progress: boolean;
-          progress_percentage: number;
-          filters: Json | null;
-          created_at: string;
-          updated_at: string;
-        };
+          approved_images: Json
+          code: string | null
+          created_at: string
+          notes: string | null
+          original_images: Json
+          question_id: string
+          reviewed_at: string | null
+          source_table: string
+          status: string
+          updated_at: string
+        }
         Insert: {
-          id: string;
-          user_id: string;
-          folder_id?: string | null;
-          title: string;
-          question_ids?: string[];
-          total_questions?: number;
-          completed_questions?: number;
-          last_studied_at?: string | null;
-          in_progress?: boolean;
-          progress_percentage?: number;
-          filters?: Json | null;
-          created_at?: string;
-          updated_at?: string;
-        };
+          approved_images?: Json
+          code?: string | null
+          created_at?: string
+          notes?: string | null
+          original_images?: Json
+          question_id: string
+          reviewed_at?: string | null
+          source_table: string
+          status?: string
+          updated_at?: string
+        }
         Update: {
-          id?: string;
-          user_id?: string;
-          folder_id?: string | null;
-          title?: string;
-          question_ids?: string[];
-          total_questions?: number;
-          completed_questions?: number;
-          last_studied_at?: string | null;
-          in_progress?: boolean;
-          progress_percentage?: number;
-          filters?: Json | null;
-          created_at?: string;
-          updated_at?: string;
-        };
-      };
-      study_materials: {
+          approved_images?: Json
+          code?: string | null
+          created_at?: string
+          notes?: string | null
+          original_images?: Json
+          question_id?: string
+          reviewed_at?: string | null
+          source_table?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      league_integrity_audit_log: {
         Row: {
-          id: string;
-          focus_id: string | null;
-          title: string;
-          specialty: string;
-          theme: string;
-          focus: string;
-          read_time_minutes: number;
-          last_updated_year: number;
-          guideline_badge: string;
-          summary_snippet: string | null;
-          markdown_content: string;
-          key_points: Json;
-          status: 'draft' | 'published' | 'archived';
-          created_at: string;
-          updated_at: string;
-        };
+          admin_id: string
+          created_at: string
+          flag_id: string
+          id: string
+          new_status: string
+          notes: string | null
+          previous_status: string | null
+          user_id: string
+        }
         Insert: {
-          id: string;
-          focus_id?: string | null;
-          title: string;
-          specialty: string;
-          theme: string;
-          focus: string;
-          read_time_minutes?: number;
-          last_updated_year?: number;
-          guideline_badge?: string;
-          summary_snippet?: string | null;
-          markdown_content: string;
-          key_points?: Json;
-          status?: 'draft' | 'published' | 'archived';
-          created_at?: string;
-          updated_at?: string;
-        };
+          admin_id: string
+          created_at?: string
+          flag_id: string
+          id?: string
+          new_status: string
+          notes?: string | null
+          previous_status?: string | null
+          user_id: string
+        }
         Update: {
-          id?: string;
-          focus_id?: string | null;
-          title?: string;
-          specialty?: string;
-          theme?: string;
-          focus?: string;
-          read_time_minutes?: number;
-          last_updated_year?: number;
-          guideline_badge?: string;
-          summary_snippet?: string | null;
-          markdown_content?: string;
-          key_points?: Json;
-          status?: 'draft' | 'published' | 'archived';
-          created_at?: string;
-          updated_at?: string;
-        };
-      };
-      user_study_progress: {
+          admin_id?: string
+          created_at?: string
+          flag_id?: string
+          id?: string
+          new_status?: string
+          notes?: string | null
+          previous_status?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "league_integrity_audit_log_flag_id_fkey"
+            columns: ["flag_id"]
+            isOneToOne: false
+            referencedRelation: "league_integrity_flags"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      league_integrity_flags: {
         Row: {
-          user_id: string;
-          material_id: string;
-          last_read_at: string;
-          read_time_minutes: number;
-          is_completed: boolean;
-          notes: string | null;
-        };
+          admin_notes: string | null
+          auto_quarantined: boolean
+          cooldown_until: string | null
+          detected_at: string
+          evidence: Json
+          id: string
+          league_month: string
+          reasons: Json
+          reviewed_at: string | null
+          reviewed_by: string | null
+          risk_score: number
+          status: string
+          updated_at: string
+          user_id: string
+        }
         Insert: {
-          user_id: string;
-          material_id: string;
-          last_read_at?: string;
-          read_time_minutes?: number;
-          is_completed?: boolean;
-          notes?: string | null;
-        };
+          admin_notes?: string | null
+          auto_quarantined?: boolean
+          cooldown_until?: string | null
+          detected_at?: string
+          evidence?: Json
+          id?: string
+          league_month: string
+          reasons?: Json
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          risk_score?: number
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
         Update: {
-          user_id?: string;
-          material_id?: string;
-          last_read_at?: string;
-          read_time_minutes?: number;
-          is_completed?: boolean;
-          notes?: string | null;
-        };
-      };
-      user_flashcard_progress: {
+          admin_notes?: string | null
+          auto_quarantined?: boolean
+          cooldown_until?: string | null
+          detected_at?: string
+          evidence?: Json
+          id?: string
+          league_month?: string
+          reasons?: Json
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          risk_score?: number
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      league_monthly_snapshots: {
         Row: {
-          user_id: string;
-          card_id: string;
-          state: 'new' | 'learning' | 'review' | 'relearning';
-          repetitions: number;
-          interval_days: number;
-          step_index: number;
-          scheduled_days: number;
-          ease_factor: number;
-          stability: number;
-          difficulty: number;
-          retrievability: number;
-          next_review_date: string;
-          lapses: number;
-          last_rating: 'again' | 'hard' | 'good' | 'easy' | null;
-          last_reviewed_at: string | null;
-        };
+          closed_at: string
+          component_b: number
+          component_c: number
+          component_p: number
+          id: string
+          league_month: string
+          league_score: number
+          league_tier: string
+          percentile: number
+          rank_position: number
+          total_eligible: number
+          user_id: string
+          valid_month_answers: number
+        }
         Insert: {
-          user_id: string;
-          card_id: string;
-          state?: 'new' | 'learning' | 'review' | 'relearning';
-          repetitions?: number;
-          interval_days?: number;
-          step_index?: number;
-          scheduled_days?: number;
-          ease_factor?: number;
-          stability?: number;
-          difficulty?: number;
-          retrievability?: number;
-          next_review_date?: string;
-          lapses?: number;
-          last_rating?: 'again' | 'hard' | 'good' | 'easy' | null;
-          last_reviewed_at?: string | null;
-        };
+          closed_at?: string
+          component_b?: number
+          component_c?: number
+          component_p?: number
+          id?: string
+          league_month: string
+          league_score?: number
+          league_tier: string
+          percentile?: number
+          rank_position: number
+          total_eligible: number
+          user_id: string
+          valid_month_answers?: number
+        }
         Update: {
-          user_id?: string;
-          card_id?: string;
-          state?: 'new' | 'learning' | 'review' | 'relearning';
-          repetitions?: number;
-          interval_days?: number;
-          step_index?: number;
-          scheduled_days?: number;
-          ease_factor?: number;
-          stability?: number;
-          difficulty?: number;
-          retrievability?: number;
-          next_review_date?: string;
-          lapses?: number;
-          last_rating?: 'again' | 'hard' | 'good' | 'easy' | null;
-          last_reviewed_at?: string | null;
-        };
-      };
-      user_flashcard_decks: {
-        Row: {
-          id: string;
-          user_id: string;
-          title: string;
-          description: string | null;
-          card_ids: string[];
-          deck_type: string;
-          config: Json;
-          created_at: string;
-          updated_at: string;
-        };
-        Insert: {
-          id: string;
-          user_id: string;
-          title: string;
-          description?: string | null;
-          card_ids?: string[];
-          deck_type?: string;
-          config?: Json;
-          created_at?: string;
-          updated_at?: string;
-        };
-        Update: {
-          id?: string;
-          user_id?: string;
-          title?: string;
-          description?: string | null;
-          card_ids?: string[];
-          deck_type?: string;
-          config?: Json;
-          created_at?: string;
-          updated_at?: string;
-        };
-      };
-      user_created_flashcards: {
-        Row: {
-          id: string;
-          user_id: string;
-          front: string;
-          back: string;
-          specialty: string | null;
-          theme: string | null;
-          focus: string | null;
-          subfocus: string | null;
-          sub_subfocus: string | null;
-          deck_id: string | null;
-          source_question_id: string | null;
-          comment: string | null;
-          image_front_url: string | null;
-          image_url: string | null;
-          priority: string;
-          study_depth: 'study' | 'review' | 'both' | null;
-          tags: string[];
-          created_at: string;
-          updated_at: string;
-        };
-        Insert: {
-          id: string;
-          user_id: string;
-          front: string;
-          back: string;
-          specialty?: string | null;
-          theme?: string | null;
-          focus?: string | null;
-          subfocus?: string | null;
-          sub_subfocus?: string | null;
-          deck_id?: string | null;
-          source_question_id?: string | null;
-          comment?: string | null;
-          image_front_url?: string | null;
-          image_url?: string | null;
-          priority?: string;
-          study_depth?: 'study' | 'review' | 'both' | null;
-          tags?: string[];
-          created_at?: string;
-          updated_at?: string;
-        };
-        Update: {
-          id?: string;
-          user_id?: string;
-          front?: string;
-          back?: string;
-          specialty?: string | null;
-          theme?: string | null;
-          focus?: string | null;
-          subfocus?: string | null;
-          sub_subfocus?: string | null;
-          deck_id?: string | null;
-          source_question_id?: string | null;
-          comment?: string | null;
-          image_front_url?: string | null;
-          image_url?: string | null;
-          priority?: string;
-          study_depth?: 'study' | 'review' | 'both' | null;
-          tags?: string[];
-          created_at?: string;
-          updated_at?: string;
-        };
-      };
+          closed_at?: string
+          component_b?: number
+          component_c?: number
+          component_p?: number
+          id?: string
+          league_month?: string
+          league_score?: number
+          league_tier?: string
+          percentile?: number
+          rank_position?: number
+          total_eligible?: number
+          user_id?: string
+          valid_month_answers?: number
+        }
+        Relationships: []
+      }
       orders: {
         Row: {
-          id: string;
-          user_id: string;
-          mp_order_id: string | null;
-          mp_payment_id: string | null;
-          plan_id: string;
-          plan_name: string;
-          amount: number;
-          currency: string;
-          installments: number;
-          payment_method: string | null;
-          status: string;
-          qr_code: string | null;
-          qr_code_base64: string | null;
-          ticket_url: string | null;
-          refund_id: string | null;
-          refund_requested_at: string | null;
-          refunded_at: string | null;
-          guarantee_expires_at: string | null;
-          raw_data: Json | null;
-          created_at: string;
-          updated_at: string;
-        };
+          access_until: string | null
+          amount: number
+          approved_at: string | null
+          created_at: string | null
+          currency: string | null
+          guarantee_expires_at: string | null
+          id: string
+          installments: number | null
+          mp_order_id: string | null
+          mp_payment_id: string | null
+          payment_method: string | null
+          plan_id: string
+          plan_name: string
+          qr_code: string | null
+          qr_code_base64: string | null
+          raw_data: Json | null
+          refund_id: string | null
+          refund_requested_at: string | null
+          refunded_at: string | null
+          status: string
+          ticket_url: string | null
+          updated_at: string | null
+          user_id: string
+        }
         Insert: {
-          id?: string;
-          user_id: string;
-          mp_order_id?: string | null;
-          mp_payment_id?: string | null;
-          plan_id: string;
-          plan_name: string;
-          amount: number;
-          currency?: string;
-          installments?: number;
-          payment_method?: string | null;
-          status?: string;
-          qr_code?: string | null;
-          qr_code_base64?: string | null;
-          ticket_url?: string | null;
-          refund_id?: string | null;
-          refund_requested_at?: string | null;
-          refunded_at?: string | null;
-          guarantee_expires_at?: string | null;
-          raw_data?: Json | null;
-          created_at?: string;
-          updated_at?: string;
-        };
+          access_until?: string | null
+          amount: number
+          approved_at?: string | null
+          created_at?: string | null
+          currency?: string | null
+          guarantee_expires_at?: string | null
+          id?: string
+          installments?: number | null
+          mp_order_id?: string | null
+          mp_payment_id?: string | null
+          payment_method?: string | null
+          plan_id: string
+          plan_name: string
+          qr_code?: string | null
+          qr_code_base64?: string | null
+          raw_data?: Json | null
+          refund_id?: string | null
+          refund_requested_at?: string | null
+          refunded_at?: string | null
+          status?: string
+          ticket_url?: string | null
+          updated_at?: string | null
+          user_id: string
+        }
         Update: {
-          id?: string;
-          user_id?: string;
-          mp_order_id?: string | null;
-          mp_payment_id?: string | null;
-          plan_id?: string;
-          plan_name?: string;
-          amount?: number;
-          currency?: string;
-          installments?: number;
-          payment_method?: string | null;
-          status?: string;
-          qr_code?: string | null;
-          qr_code_base64?: string | null;
-          ticket_url?: string | null;
-          refund_id?: string | null;
-          refund_requested_at?: string | null;
-          refunded_at?: string | null;
-          guarantee_expires_at?: string | null;
-          raw_data?: Json | null;
-          created_at?: string;
-          updated_at?: string;
-        };
-      };
+          access_until?: string | null
+          amount?: number
+          approved_at?: string | null
+          created_at?: string | null
+          currency?: string | null
+          guarantee_expires_at?: string | null
+          id?: string
+          installments?: number | null
+          mp_order_id?: string | null
+          mp_payment_id?: string | null
+          payment_method?: string | null
+          plan_id?: string
+          plan_name?: string
+          qr_code?: string | null
+          qr_code_base64?: string | null
+          raw_data?: Json | null
+          refund_id?: string | null
+          refund_requested_at?: string | null
+          refunded_at?: string | null
+          status?: string
+          ticket_url?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      platform_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          value: Json
+        }
+        Insert: {
+          key: string
+          updated_at?: string
+          value?: Json
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: Json
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          college: string | null
+          created_at: string | null
+          daily_goal: number | null
+          email: string
+          google_calendar_connected: boolean | null
+          google_calendar_email: string | null
+          google_calendar_last_sync: string | null
+          graduation_year: number | null
+          guarantee_expires_at: string | null
+          id: string
+          name: string
+          phone: string | null
+          preferences: Json | null
+          public_profile_enabled: boolean
+          ranking_opt_out: boolean
+          referral_code: string | null
+          referred_by_code: string | null
+          role: string
+          specialty_target: string | null
+          state: string | null
+          subscription_duration: string | null
+          subscription_expires_at: string | null
+          subscription_plan: string | null
+          subscription_started_at: string | null
+          subscription_status: string | null
+          target_exam_date: string | null
+          target_exam_name: string | null
+          updated_at: string | null
+          username: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          college?: string | null
+          created_at?: string | null
+          daily_goal?: number | null
+          email: string
+          google_calendar_connected?: boolean | null
+          google_calendar_email?: string | null
+          google_calendar_last_sync?: string | null
+          graduation_year?: number | null
+          guarantee_expires_at?: string | null
+          id: string
+          name: string
+          phone?: string | null
+          preferences?: Json | null
+          public_profile_enabled?: boolean
+          ranking_opt_out?: boolean
+          referral_code?: string | null
+          referred_by_code?: string | null
+          role?: string
+          specialty_target?: string | null
+          state?: string | null
+          subscription_duration?: string | null
+          subscription_expires_at?: string | null
+          subscription_plan?: string | null
+          subscription_started_at?: string | null
+          subscription_status?: string | null
+          target_exam_date?: string | null
+          target_exam_name?: string | null
+          updated_at?: string | null
+          username?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          college?: string | null
+          created_at?: string | null
+          daily_goal?: number | null
+          email?: string
+          google_calendar_connected?: boolean | null
+          google_calendar_email?: string | null
+          google_calendar_last_sync?: string | null
+          graduation_year?: number | null
+          guarantee_expires_at?: string | null
+          id?: string
+          name?: string
+          phone?: string | null
+          preferences?: Json | null
+          public_profile_enabled?: boolean
+          ranking_opt_out?: boolean
+          referral_code?: string | null
+          referred_by_code?: string | null
+          role?: string
+          specialty_target?: string | null
+          state?: string | null
+          subscription_duration?: string | null
+          subscription_expires_at?: string | null
+          subscription_plan?: string | null
+          subscription_started_at?: string | null
+          subscription_status?: string | null
+          target_exam_date?: string | null
+          target_exam_name?: string | null
+          updated_at?: string | null
+          username?: string | null
+        }
+        Relationships: []
+      }
+      question_comment_likes: {
+        Row: {
+          comment_id: string
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          comment_id: string
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          comment_id?: string
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "question_comment_likes_comment_id_fkey"
+            columns: ["comment_id"]
+            isOneToOne: false
+            referencedRelation: "question_comments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      question_comments: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          likes: number
+          question_id: string
+          user_avatar: string | null
+          user_id: string | null
+          user_name: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id: string
+          likes?: number
+          question_id: string
+          user_avatar?: string | null
+          user_id?: string | null
+          user_name?: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          likes?: number
+          question_id?: string
+          user_avatar?: string | null
+          user_id?: string | null
+          user_name?: string
+        }
+        Relationships: []
+      }
       question_reports: {
         Row: {
-          id: string;
-          user_id: string | null;
-          user_name: string | null;
-          user_email: string | null;
-          question_id: string;
-          reason: string;
-          details: string | null;
-          status: 'pending' | 'in_review' | 'resolved' | 'dismissed';
-          admin_notes: string | null;
-          resolved_at: string | null;
-          resolved_by: string | null;
-          created_at: string;
-        };
+          admin_notes: string | null
+          created_at: string
+          details: string | null
+          id: string
+          question_id: string
+          reason: string
+          resolved_at: string | null
+          resolved_by: string | null
+          status: string
+          user_email: string | null
+          user_id: string | null
+          user_name: string | null
+        }
         Insert: {
-          id?: string;
-          user_id?: string | null;
-          user_name?: string | null;
-          user_email?: string | null;
-          question_id: string;
-          reason?: string;
-          details?: string | null;
-          status?: 'pending' | 'in_review' | 'resolved' | 'dismissed';
-          admin_notes?: string | null;
-          resolved_at?: string | null;
-          resolved_by?: string | null;
-          created_at?: string;
-        };
+          admin_notes?: string | null
+          created_at?: string
+          details?: string | null
+          id?: string
+          question_id: string
+          reason?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          status?: string
+          user_email?: string | null
+          user_id?: string | null
+          user_name?: string | null
+        }
         Update: {
-          id?: string;
-          user_id?: string | null;
-          user_name?: string | null;
-          user_email?: string | null;
-          question_id?: string;
-          reason?: string;
-          details?: string | null;
-          status?: 'pending' | 'in_review' | 'resolved' | 'dismissed';
-          admin_notes?: string | null;
-          resolved_at?: string | null;
-          resolved_by?: string | null;
-          created_at?: string;
-        };
-      };
+          admin_notes?: string | null
+          created_at?: string
+          details?: string | null
+          id?: string
+          question_id?: string
+          reason?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          status?: string
+          user_email?: string | null
+          user_id?: string | null
+          user_name?: string | null
+        }
+        Relationships: []
+      }
       questions: {
         Row: {
-          id: string;
-          code: string | null;
-          institution: string | null;
-          banca: string | null;
-          year: number | null;
-          tipo_prova: string | null;
-          modalidade: string | null;
-          especialidade: string | null;
-          tema: string | null;
-          foco: string | null;
-          subfoco: string | null;
-          difficulty: string | null;
-          type: string | null;
-          is_anulada: boolean;
-          statement: string;
-          options: Json;
-          images: string[] | null;
-          correct_answer?: string | null;
-          commentary?: string | null;
-          created_at: string;
-        };
+          banca: string | null
+          code: string | null
+          commentary: string | null
+          correct_answer: string | null
+          created_at: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gabarito: boolean | null
+          id: string
+          images: Json | null
+          institution: string | null
+          is_anulada: boolean | null
+          modalidade: string | null
+          options: Json
+          statement: string
+          sub_subfoco: string | null
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          year: number | null
+        }
         Insert: {
-          id?: string;
-          code?: string | null;
-          institution?: string | null;
-          banca?: string | null;
-          year?: number | null;
-          tipo_prova?: string | null;
-          modalidade?: string | null;
-          especialidade?: string | null;
-          tema?: string | null;
-          foco?: string | null;
-          subfoco?: string | null;
-          difficulty?: string | null;
-          type?: string | null;
-          is_anulada?: boolean;
-          statement: string;
-          options: Json;
-          images?: string[] | null;
-          correct_answer?: string | null;
-          commentary?: string | null;
-          created_at?: string;
-        };
+          banca?: string | null
+          code?: string | null
+          commentary?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json
+          statement: string
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          year?: number | null
+        }
         Update: {
-          id?: string;
-          code?: string | null;
-          institution?: string | null;
-          banca?: string | null;
-          year?: number | null;
-          tipo_prova?: string | null;
-          modalidade?: string | null;
-          especialidade?: string | null;
-          tema?: string | null;
-          foco?: string | null;
-          subfoco?: string | null;
-          difficulty?: string | null;
-          type?: string | null;
-          is_anulada?: boolean;
-          statement?: string;
-          options?: Json;
-          images?: string[] | null;
-          correct_answer?: string | null;
-          commentary?: string | null;
-          created_at?: string;
-        };
-      };
-      user_study_sessions: {
+          banca?: string | null
+          code?: string | null
+          commentary?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json
+          statement?: string
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      questions_direto: {
         Row: {
-          id: string;
-          user_id: string;
-          start_time: string;
-          end_time: string;
-          duration_seconds: number;
-          taxonomy: Json;
-          study_type: string;
-          questions_count: number;
-          correct_count: number;
-          incorrect_count: number;
-          accuracy: number | null;
-          session_source: string;
-          notes: string | null;
-          created_at: string;
-          updated_at: string;
-        };
+          banca: string | null
+          banca_organizadora: string | null
+          code: string | null
+          commentary: string | null
+          commentary_tier: string | null
+          correct_answer: string | null
+          created_at: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gabarito: boolean | null
+          id: string
+          images: Json | null
+          institution: string | null
+          is_anulada: boolean | null
+          macrorregiao: string | null
+          modalidade: string | null
+          options: Json | null
+          programa_rplus: string | null
+          statement: string
+          study_gold_fingerprint: string | null
+          sub_subfoco: string | null
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          updated_at: string | null
+          year: number | null
+        }
         Insert: {
-          id: string;
-          user_id: string;
-          start_time: string;
-          end_time: string;
-          duration_seconds?: number;
-          taxonomy?: Json;
-          study_type?: string;
-          questions_count?: number;
-          correct_count?: number;
-          incorrect_count?: number;
-          accuracy?: number | null;
-          session_source?: string;
-          notes?: string | null;
-          created_at?: string;
-          updated_at?: string;
-        };
+          banca?: string | null
+          banca_organizadora?: string | null
+          code?: string | null
+          commentary?: string | null
+          commentary_tier?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          macrorregiao?: string | null
+          modalidade?: string | null
+          options?: Json | null
+          programa_rplus?: string | null
+          statement: string
+          study_gold_fingerprint?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          updated_at?: string | null
+          year?: number | null
+        }
         Update: {
-          id?: string;
-          user_id?: string;
-          start_time?: string;
-          end_time?: string;
-          duration_seconds?: number;
-          taxonomy?: Json;
-          study_type?: string;
-          questions_count?: number;
-          correct_count?: number;
-          incorrect_count?: number;
-          accuracy?: number | null;
-          session_source?: string;
-          notes?: string | null;
-          created_at?: string;
-          updated_at?: string;
-        };
-      };
-      user_scheduled_tasks: {
+          banca?: string | null
+          banca_organizadora?: string | null
+          code?: string | null
+          commentary?: string | null
+          commentary_tier?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          macrorregiao?: string | null
+          modalidade?: string | null
+          options?: Json | null
+          programa_rplus?: string | null
+          statement?: string
+          study_gold_fingerprint?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          updated_at?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      questions_expansion_direto: {
         Row: {
-          id: string;
-          user_id: string;
-          title: string;
-          category: string;
-          date: string;
-          start_time: string;
-          end_time: string;
-          start_minutes: number;
-          end_minutes: number;
-          source: string;
-          description: string | null;
-          is_calendar_task: boolean;
-          is_completed: boolean;
-          created_at: string;
-          updated_at: string;
-        };
+          banca: string | null
+          code: string | null
+          commentary: string | null
+          correct_answer: string | null
+          created_at: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gabarito: boolean | null
+          id: string
+          images: Json | null
+          institution: string | null
+          is_anulada: boolean | null
+          modalidade: string | null
+          options: Json | null
+          statement: string
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          year: number | null
+        }
         Insert: {
-          id: string;
-          user_id: string;
-          title: string;
-          category?: string;
-          date: string;
-          start_time: string;
-          end_time: string;
-          start_minutes: number;
-          end_minutes: number;
-          source?: string;
-          description?: string | null;
-          is_calendar_task?: boolean;
-          is_completed?: boolean;
-          created_at?: string;
-          updated_at?: string;
-        };
+          banca?: string | null
+          code?: string | null
+          commentary?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement: string
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          year?: number | null
+        }
         Update: {
-          id?: string;
-          user_id?: string;
-          title?: string;
-          category?: string;
-          date?: string;
-          start_time?: string;
-          end_time?: string;
-          start_minutes?: number;
-          end_minutes?: number;
-          source?: string;
-          description?: string | null;
-          is_calendar_task?: boolean;
-          is_completed?: boolean;
-          created_at?: string;
-          updated_at?: string;
-        };
-      };
+          banca?: string | null
+          code?: string | null
+          commentary?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement?: string
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      questions_expansion_r_plus: {
+        Row: {
+          banca: string | null
+          code: string | null
+          commentary: string | null
+          correct_answer: string | null
+          created_at: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gabarito: boolean | null
+          id: string
+          images: Json | null
+          institution: string | null
+          is_anulada: boolean | null
+          modalidade: string | null
+          options: Json | null
+          statement: string
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          year: number | null
+        }
+        Insert: {
+          banca?: string | null
+          code?: string | null
+          commentary?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement: string
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          year?: number | null
+        }
+        Update: {
+          banca?: string | null
+          code?: string | null
+          commentary?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement?: string
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      questions_expansion_revalida: {
+        Row: {
+          banca: string | null
+          code: string | null
+          commentary: string | null
+          correct_answer: string | null
+          created_at: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gabarito: boolean | null
+          id: string
+          images: Json | null
+          institution: string | null
+          is_anulada: boolean | null
+          modalidade: string | null
+          options: Json | null
+          statement: string
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          year: number | null
+        }
+        Insert: {
+          banca?: string | null
+          code?: string | null
+          commentary?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement: string
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          year?: number | null
+        }
+        Update: {
+          banca?: string | null
+          code?: string | null
+          commentary?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement?: string
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      questions_expansion_titulo_especialista: {
+        Row: {
+          banca: string | null
+          code: string | null
+          commentary: string | null
+          correct_answer: string | null
+          created_at: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gabarito: boolean | null
+          id: string
+          images: Json | null
+          institution: string | null
+          is_anulada: boolean | null
+          modalidade: string | null
+          options: Json | null
+          statement: string
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          year: number | null
+        }
+        Insert: {
+          banca?: string | null
+          code?: string | null
+          commentary?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement: string
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          year?: number | null
+        }
+        Update: {
+          banca?: string | null
+          code?: string | null
+          commentary?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement?: string
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      questions_revalida: {
+        Row: {
+          banca: string | null
+          banca_organizadora: string | null
+          code: string | null
+          commentary: string | null
+          commentary_tier: string | null
+          correct_answer: string | null
+          created_at: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gabarito: boolean | null
+          id: string
+          images: Json | null
+          institution: string | null
+          is_anulada: boolean | null
+          macrorregiao: string | null
+          modalidade: string | null
+          options: Json | null
+          programa_rplus: string | null
+          statement: string
+          study_gold_fingerprint: string | null
+          sub_subfoco: string | null
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          updated_at: string | null
+          year: number | null
+        }
+        Insert: {
+          banca?: string | null
+          banca_organizadora?: string | null
+          code?: string | null
+          commentary?: string | null
+          commentary_tier?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          macrorregiao?: string | null
+          modalidade?: string | null
+          options?: Json | null
+          programa_rplus?: string | null
+          statement: string
+          study_gold_fingerprint?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          updated_at?: string | null
+          year?: number | null
+        }
+        Update: {
+          banca?: string | null
+          banca_organizadora?: string | null
+          code?: string | null
+          commentary?: string | null
+          commentary_tier?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          macrorregiao?: string | null
+          modalidade?: string | null
+          options?: Json | null
+          programa_rplus?: string | null
+          statement?: string
+          study_gold_fingerprint?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          updated_at?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      questions_revalida_base: {
+        Row: {
+          banca: string | null
+          code: string | null
+          commentary: string | null
+          correct_answer: string | null
+          created_at: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gabarito: boolean | null
+          id: string
+          images: Json | null
+          institution: string | null
+          is_anulada: boolean | null
+          modalidade: string | null
+          options: Json | null
+          statement: string
+          sub_subfoco: string | null
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          year: number | null
+        }
+        Insert: {
+          banca?: string | null
+          code?: string | null
+          commentary?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement: string
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          year?: number | null
+        }
+        Update: {
+          banca?: string | null
+          code?: string | null
+          commentary?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement?: string
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      questions_rplus: {
+        Row: {
+          banca: string | null
+          banca_organizadora: string | null
+          code: string | null
+          commentary: string | null
+          commentary_tier: string | null
+          correct_answer: string | null
+          created_at: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gabarito: boolean | null
+          id: string
+          images: Json | null
+          institution: string | null
+          is_anulada: boolean | null
+          macrorregiao: string | null
+          modalidade: string | null
+          options: Json | null
+          programa_rplus: string | null
+          statement: string
+          study_gold_fingerprint: string | null
+          sub_subfoco: string | null
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          updated_at: string | null
+          year: number | null
+        }
+        Insert: {
+          banca?: string | null
+          banca_organizadora?: string | null
+          code?: string | null
+          commentary?: string | null
+          commentary_tier?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          macrorregiao?: string | null
+          modalidade?: string | null
+          options?: Json | null
+          programa_rplus?: string | null
+          statement: string
+          study_gold_fingerprint?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          updated_at?: string | null
+          year?: number | null
+        }
+        Update: {
+          banca?: string | null
+          banca_organizadora?: string | null
+          code?: string | null
+          commentary?: string | null
+          commentary_tier?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          macrorregiao?: string | null
+          modalidade?: string | null
+          options?: Json | null
+          programa_rplus?: string | null
+          statement?: string
+          study_gold_fingerprint?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          updated_at?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      questions_titulo: {
+        Row: {
+          banca: string | null
+          banca_organizadora: string | null
+          code: string | null
+          commentary: string | null
+          commentary_tier: string | null
+          correct_answer: string | null
+          created_at: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gabarito: boolean | null
+          id: string
+          images: Json | null
+          institution: string | null
+          is_anulada: boolean | null
+          macrorregiao: string | null
+          modalidade: string | null
+          options: Json | null
+          programa_rplus: string | null
+          statement: string
+          study_gold_fingerprint: string | null
+          sub_subfoco: string | null
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          updated_at: string | null
+          year: number | null
+        }
+        Insert: {
+          banca?: string | null
+          banca_organizadora?: string | null
+          code?: string | null
+          commentary?: string | null
+          commentary_tier?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          macrorregiao?: string | null
+          modalidade?: string | null
+          options?: Json | null
+          programa_rplus?: string | null
+          statement: string
+          study_gold_fingerprint?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          updated_at?: string | null
+          year?: number | null
+        }
+        Update: {
+          banca?: string | null
+          banca_organizadora?: string | null
+          code?: string | null
+          commentary?: string | null
+          commentary_tier?: string | null
+          correct_answer?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          macrorregiao?: string | null
+          modalidade?: string | null
+          options?: Json | null
+          programa_rplus?: string | null
+          statement?: string
+          study_gold_fingerprint?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          updated_at?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      rate_limit_counters: {
+        Row: {
+          count: number
+          id: string
+          reset_at: number
+          updated_at: string
+        }
+        Insert: {
+          count?: number
+          id: string
+          reset_at: number
+          updated_at?: string
+        }
+        Update: {
+          count?: number
+          id?: string
+          reset_at?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      student_question_ink: {
+        Row: {
+          attempt_number: number
+          created_at: string
+          document_id: string
+          strokes: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          attempt_number?: number
+          created_at?: string
+          document_id: string
+          strokes?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          attempt_number?: number
+          created_at?: string
+          document_id?: string
+          strokes?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      study_answer_submissions: {
+        Row: {
+          answered_at: string
+          attempt_id: string
+          question_id: string
+          user_id: string
+        }
+        Insert: {
+          answered_at: string
+          attempt_id: string
+          question_id: string
+          user_id: string
+        }
+        Update: {
+          answered_at?: string
+          attempt_id?: string
+          question_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      study_materials: {
+        Row: {
+          created_at: string
+          focus: string
+          focus_id: string | null
+          guideline_badge: string | null
+          id: string
+          key_points: Json | null
+          last_updated_year: number | null
+          markdown_content: string
+          read_time_minutes: number | null
+          specialty: string
+          status: string
+          summary_snippet: string | null
+          theme: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          focus: string
+          focus_id?: string | null
+          guideline_badge?: string | null
+          id: string
+          key_points?: Json | null
+          last_updated_year?: number | null
+          markdown_content: string
+          read_time_minutes?: number | null
+          specialty: string
+          status?: string
+          summary_snippet?: string | null
+          theme: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          focus?: string
+          focus_id?: string | null
+          guideline_badge?: string | null
+          id?: string
+          key_points?: Json | null
+          last_updated_year?: number | null
+          markdown_content?: string
+          read_time_minutes?: number | null
+          specialty?: string
+          status?: string
+          summary_snippet?: string | null
+          theme?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      study_question_index: {
+        Row: {
+          banca: string | null
+          banca_organizadora: string | null
+          catalog_modality: string
+          code: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gold_commentary: boolean
+          has_image: boolean
+          id: string
+          institution: string | null
+          is_anulada: boolean | null
+          macrorregiao: string | null
+          programa_rplus: string | null
+          sub_subfoco: string | null
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          year: number | null
+        }
+        Insert: {
+          banca?: string | null
+          banca_organizadora?: string | null
+          catalog_modality: string
+          code?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gold_commentary?: boolean
+          has_image: boolean
+          id: string
+          institution?: string | null
+          is_anulada?: boolean | null
+          macrorregiao?: string | null
+          programa_rplus?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          year?: number | null
+        }
+        Update: {
+          banca?: string | null
+          banca_organizadora?: string | null
+          catalog_modality?: string
+          code?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gold_commentary?: boolean
+          has_image?: boolean
+          id?: string
+          institution?: string | null
+          is_anulada?: boolean | null
+          macrorregiao?: string | null
+          programa_rplus?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      user_answers: {
+        Row: {
+          answered_at: string
+          attempts: Json | null
+          banca: string | null
+          difficulty: string | null
+          error_reason: string | null
+          first_answered_at: string | null
+          first_is_correct: boolean | null
+          foco: string | null
+          id: string
+          is_correct: boolean
+          question_id: string
+          reviewed_at: string | null
+          selected_option: string | null
+          specialty: string | null
+          status_retrial: string | null
+          student_notes: string | null
+          subfoco: string | null
+          tema: string | null
+          time_spent_seconds: number | null
+          user_id: string
+          written_answer: string | null
+          year: number | null
+        }
+        Insert: {
+          answered_at?: string
+          attempts?: Json | null
+          banca?: string | null
+          difficulty?: string | null
+          error_reason?: string | null
+          first_answered_at?: string | null
+          first_is_correct?: boolean | null
+          foco?: string | null
+          id?: string
+          is_correct?: boolean
+          question_id: string
+          reviewed_at?: string | null
+          selected_option?: string | null
+          specialty?: string | null
+          status_retrial?: string | null
+          student_notes?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          time_spent_seconds?: number | null
+          user_id: string
+          written_answer?: string | null
+          year?: number | null
+        }
+        Update: {
+          answered_at?: string
+          attempts?: Json | null
+          banca?: string | null
+          difficulty?: string | null
+          error_reason?: string | null
+          first_answered_at?: string | null
+          first_is_correct?: boolean | null
+          foco?: string | null
+          id?: string
+          is_correct?: boolean
+          question_id?: string
+          reviewed_at?: string | null
+          selected_option?: string | null
+          specialty?: string | null
+          status_retrial?: string | null
+          student_notes?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          time_spent_seconds?: number | null
+          user_id?: string
+          written_answer?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      user_bookmarks: {
+        Row: {
+          bookmarked_at: string
+          id: string
+          question_id: string
+          user_id: string
+        }
+        Insert: {
+          bookmarked_at?: string
+          id?: string
+          question_id: string
+          user_id: string
+        }
+        Update: {
+          bookmarked_at?: string
+          id?: string
+          question_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_calendar_integrations: {
+        Row: {
+          access_token: string | null
+          account_email: string | null
+          created_at: string | null
+          ical_url: string | null
+          id: string
+          last_sync_at: string | null
+          provider: string
+          refresh_token: string | null
+          scope: string | null
+          sync_mode: string
+          token_expires_at: string | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          access_token?: string | null
+          account_email?: string | null
+          created_at?: string | null
+          ical_url?: string | null
+          id?: string
+          last_sync_at?: string | null
+          provider?: string
+          refresh_token?: string | null
+          scope?: string | null
+          sync_mode?: string
+          token_expires_at?: string | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          access_token?: string | null
+          account_email?: string | null
+          created_at?: string | null
+          ical_url?: string | null
+          id?: string
+          last_sync_at?: string | null
+          provider?: string
+          refresh_token?: string | null
+          scope?: string | null
+          sync_mode?: string
+          token_expires_at?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_created_flashcards: {
+        Row: {
+          back: string
+          comment: string | null
+          created_at: string
+          deck_id: string
+          focus: string | null
+          front: string
+          id: string
+          image_front_url: string | null
+          image_url: string | null
+          priority: string | null
+          source_question_id: string | null
+          specialty: string | null
+          sub_subfocus: string | null
+          subfocus: string | null
+          theme: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          back: string
+          comment?: string | null
+          created_at?: string
+          deck_id?: string
+          focus?: string | null
+          front: string
+          id: string
+          image_front_url?: string | null
+          image_url?: string | null
+          priority?: string | null
+          source_question_id?: string | null
+          specialty?: string | null
+          sub_subfocus?: string | null
+          subfocus?: string | null
+          theme?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          back?: string
+          comment?: string | null
+          created_at?: string
+          deck_id?: string
+          focus?: string | null
+          front?: string
+          id?: string
+          image_front_url?: string | null
+          image_url?: string | null
+          priority?: string | null
+          source_question_id?: string | null
+          specialty?: string | null
+          sub_subfocus?: string | null
+          subfocus?: string | null
+          theme?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_flashcard_daily_logs: {
         Row: {
-          user_id: string;
-          date: string;
-          total: number;
-          feitos: number;
-          revisao: number;
-          duration_seconds: number;
-          updated_at: string;
-        };
+          date: string
+          duration_seconds: number
+          feitos: number
+          revisao: number
+          total: number
+          updated_at: string
+          user_id: string
+        }
         Insert: {
-          user_id: string;
-          date: string;
-          total?: number;
-          feitos?: number;
-          revisao?: number;
-          duration_seconds?: number;
-          updated_at?: string;
-        };
+          date: string
+          duration_seconds?: number
+          feitos?: number
+          revisao?: number
+          total?: number
+          updated_at?: string
+          user_id: string
+        }
         Update: {
-          user_id?: string;
-          date?: string;
-          total?: number;
-          feitos?: number;
-          revisao?: number;
-          duration_seconds?: number;
-          updated_at?: string;
-        };
-      };
+          date?: string
+          duration_seconds?: number
+          feitos?: number
+          revisao?: number
+          total?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_flashcard_decks: {
+        Row: {
+          card_ids: string[] | null
+          config: Json
+          created_at: string
+          deck_type: string
+          description: string | null
+          id: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          card_ids?: string[] | null
+          config?: Json
+          created_at?: string
+          deck_type?: string
+          description?: string | null
+          id: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          card_ids?: string[] | null
+          config?: Json
+          created_at?: string
+          deck_type?: string
+          description?: string | null
+          id?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_flashcard_progress: {
+        Row: {
+          card_id: string
+          difficulty: number | null
+          ease_factor: number | null
+          interval_days: number | null
+          lapses: number | null
+          last_reviewed_at: string | null
+          next_review_date: string
+          repetitions: number | null
+          retrievability: number | null
+          stability: number | null
+          state: string
+          user_id: string
+        }
+        Insert: {
+          card_id: string
+          difficulty?: number | null
+          ease_factor?: number | null
+          interval_days?: number | null
+          lapses?: number | null
+          last_reviewed_at?: string | null
+          next_review_date?: string
+          repetitions?: number | null
+          retrievability?: number | null
+          stability?: number | null
+          state?: string
+          user_id: string
+        }
+        Update: {
+          card_id?: string
+          difficulty?: number | null
+          ease_factor?: number | null
+          interval_days?: number | null
+          lapses?: number | null
+          last_reviewed_at?: string | null
+          next_review_date?: string
+          repetitions?: number | null
+          retrievability?: number | null
+          stability?: number | null
+          state?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_flashcard_reviews: {
         Row: {
-          id: string;
-          user_id: string;
-          card_id: string;
-          rating: 'again' | 'hard' | 'good' | 'easy';
-          state_before: string | null;
-          state_after: string | null;
-          interval_days: number;
-          duration_seconds: number;
-          reviewed_at: string;
-        };
+          card_id: string
+          duration_seconds: number | null
+          id: string
+          interval_days: number | null
+          rating: string
+          reviewed_at: string
+          state_after: string | null
+          state_before: string | null
+          user_id: string
+        }
         Insert: {
-          id?: string;
-          user_id: string;
-          card_id: string;
-          rating: 'again' | 'hard' | 'good' | 'easy';
-          state_before?: string | null;
-          state_after?: string | null;
-          interval_days?: number;
-          duration_seconds?: number;
-          reviewed_at?: string;
-        };
+          card_id: string
+          duration_seconds?: number | null
+          id?: string
+          interval_days?: number | null
+          rating: string
+          reviewed_at?: string
+          state_after?: string | null
+          state_before?: string | null
+          user_id: string
+        }
         Update: {
-          id?: string;
-          user_id?: string;
-          card_id?: string;
-          rating?: 'again' | 'hard' | 'good' | 'easy';
-          state_before?: string | null;
-          state_after?: string | null;
-          interval_days?: number;
-          duration_seconds?: number;
-          reviewed_at?: string;
-        };
-      };
+          card_id?: string
+          duration_seconds?: number | null
+          id?: string
+          interval_days?: number | null
+          rating?: string
+          reviewed_at?: string
+          state_after?: string | null
+          state_before?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_focus_progress: {
+        Row: {
+          created_at: string
+          especialidade: string
+          first_studied_at: string | null
+          foco: string
+          focus_key: string
+          id: string
+          is_studied: boolean
+          last_reviewed_at: string | null
+          next_review_date: string | null
+          notes: string | null
+          review_count: number
+          tema: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          especialidade: string
+          first_studied_at?: string | null
+          foco: string
+          focus_key: string
+          id: string
+          is_studied?: boolean
+          last_reviewed_at?: string | null
+          next_review_date?: string | null
+          notes?: string | null
+          review_count?: number
+          tema: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          especialidade?: string
+          first_studied_at?: string | null
+          foco?: string
+          focus_key?: string
+          id?: string
+          is_studied?: boolean
+          last_reviewed_at?: string | null
+          next_review_date?: string | null
+          notes?: string | null
+          review_count?: number
+          tema?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_folders: {
+        Row: {
+          color: string | null
+          created_at: string
+          id: string
+          name: string
+          parent_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          color?: string | null
+          created_at?: string
+          id: string
+          name: string
+          parent_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          color?: string | null
+          created_at?: string
+          id?: string
+          name?: string
+          parent_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_folders_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "user_folders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_lists: {
+        Row: {
+          completed_questions: number
+          created_at: string
+          filters: Json | null
+          folder_id: string | null
+          id: string
+          in_progress: boolean
+          last_studied_at: string | null
+          progress_percentage: number
+          question_ids: string[]
+          title: string
+          total_questions: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed_questions?: number
+          created_at?: string
+          filters?: Json | null
+          folder_id?: string | null
+          id: string
+          in_progress?: boolean
+          last_studied_at?: string | null
+          progress_percentage?: number
+          question_ids?: string[]
+          title: string
+          total_questions?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed_questions?: number
+          created_at?: string
+          filters?: Json | null
+          folder_id?: string | null
+          id?: string
+          in_progress?: boolean
+          last_studied_at?: string | null
+          progress_percentage?: number
+          question_ids?: string[]
+          title?: string
+          total_questions?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_lists_folder_id_fkey"
+            columns: ["folder_id"]
+            isOneToOne: false
+            referencedRelation: "user_folders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_schedule_items: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          especialidade: string
+          foco: string
+          id: string
+          is_completed: boolean
+          item_type: string
+          notes: string | null
+          order_index: number
+          schedule_id: string
+          scheduled_date: string
+          tema: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          especialidade: string
+          foco: string
+          id: string
+          is_completed?: boolean
+          item_type?: string
+          notes?: string | null
+          order_index?: number
+          schedule_id: string
+          scheduled_date: string
+          tema: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          especialidade?: string
+          foco?: string
+          id?: string
+          is_completed?: boolean
+          item_type?: string
+          notes?: string | null
+          order_index?: number
+          schedule_id?: string
+          scheduled_date?: string
+          tema?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_schedule_items_schedule_id_fkey"
+            columns: ["schedule_id"]
+            isOneToOne: false
+            referencedRelation: "user_study_schedules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_scheduled_tasks: {
+        Row: {
+          category: string
+          created_at: string
+          date: string
+          description: string | null
+          end_minutes: number
+          end_time: string
+          id: string
+          is_calendar_task: boolean
+          is_completed: boolean
+          source: string
+          start_minutes: number
+          start_time: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          date: string
+          description?: string | null
+          end_minutes: number
+          end_time: string
+          id: string
+          is_calendar_task?: boolean
+          is_completed?: boolean
+          source?: string
+          start_minutes: number
+          start_time: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          date?: string
+          description?: string | null
+          end_minutes?: number
+          end_time?: string
+          id?: string
+          is_calendar_task?: boolean
+          is_completed?: boolean
+          source?: string
+          start_minutes?: number
+          start_time?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_study_highlights: {
         Row: {
-          id: string;
-          user_id: string;
-          material_id: string;
-          text_quote: string;
-          prefix: string | null;
-          suffix: string | null;
-          color: string;
-          style: string;
-          note: string | null;
-          created_at: string;
-          updated_at: string;
-        };
+          color: string
+          created_at: string
+          id: string
+          material_id: string
+          note: string | null
+          prefix: string | null
+          style: string
+          suffix: string | null
+          text_quote: string
+          updated_at: string
+          user_id: string
+        }
         Insert: {
-          id: string;
-          user_id: string;
-          material_id: string;
-          text_quote: string;
-          prefix?: string | null;
-          suffix?: string | null;
-          color?: string;
-          style?: string;
-          note?: string | null;
-          created_at?: string;
-          updated_at?: string;
-        };
+          color?: string
+          created_at?: string
+          id: string
+          material_id: string
+          note?: string | null
+          prefix?: string | null
+          style?: string
+          suffix?: string | null
+          text_quote: string
+          updated_at?: string
+          user_id: string
+        }
         Update: {
-          id?: string;
-          user_id?: string;
-          material_id?: string;
-          text_quote?: string;
-          prefix?: string | null;
-          suffix?: string | null;
-          color?: string;
-          style?: string;
-          note?: string | null;
-          created_at?: string;
-          updated_at?: string;
-        };
-      };
-    };
+          color?: string
+          created_at?: string
+          id?: string
+          material_id?: string
+          note?: string | null
+          prefix?: string | null
+          style?: string
+          suffix?: string | null
+          text_quote?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_study_progress: {
+        Row: {
+          is_completed: boolean | null
+          last_read_at: string
+          material_id: string
+          notes: string | null
+          read_time_minutes: number | null
+          user_id: string
+        }
+        Insert: {
+          is_completed?: boolean | null
+          last_read_at?: string
+          material_id: string
+          notes?: string | null
+          read_time_minutes?: number | null
+          user_id: string
+        }
+        Update: {
+          is_completed?: boolean | null
+          last_read_at?: string
+          material_id?: string
+          notes?: string | null
+          read_time_minutes?: number | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_study_schedules: {
+        Row: {
+          auto_revision_intervals: Json
+          created_at: string
+          daily_focus_target: number
+          id: string
+          is_active: boolean
+          settings: Json
+          start_date: string
+          target_exam: string | null
+          target_exam_date: string | null
+          title: string
+          updated_at: string
+          user_id: string
+          weekly_study_days: Json
+        }
+        Insert: {
+          auto_revision_intervals?: Json
+          created_at?: string
+          daily_focus_target?: number
+          id: string
+          is_active?: boolean
+          settings?: Json
+          start_date?: string
+          target_exam?: string | null
+          target_exam_date?: string | null
+          title?: string
+          updated_at?: string
+          user_id: string
+          weekly_study_days?: Json
+        }
+        Update: {
+          auto_revision_intervals?: Json
+          created_at?: string
+          daily_focus_target?: number
+          id?: string
+          is_active?: boolean
+          settings?: Json
+          start_date?: string
+          target_exam?: string | null
+          target_exam_date?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+          weekly_study_days?: Json
+        }
+        Relationships: []
+      }
+      user_study_sessions: {
+        Row: {
+          accuracy: number | null
+          correct_count: number
+          created_at: string
+          duration_seconds: number
+          end_time: string
+          id: string
+          incorrect_count: number
+          notes: string | null
+          questions_count: number
+          session_source: string
+          start_time: string
+          study_type: string
+          taxonomy: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          accuracy?: number | null
+          correct_count?: number
+          created_at?: string
+          duration_seconds?: number
+          end_time: string
+          id: string
+          incorrect_count?: number
+          notes?: string | null
+          questions_count?: number
+          session_source?: string
+          start_time: string
+          study_type?: string
+          taxonomy?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          accuracy?: number | null
+          correct_count?: number
+          created_at?: string
+          duration_seconds?: number
+          end_time?: string
+          id?: string
+          incorrect_count?: number
+          notes?: string | null
+          questions_count?: number
+          session_source?: string
+          start_time?: string
+          study_type?: string
+          taxonomy?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+    }
     Views: {
-      [_ in never]: never;
-    };
+      question_facets: {
+        Row: {
+          banca: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gabarito: boolean | null
+          is_anulada: boolean | null
+          modalidade: string | null
+          subfoco: string | null
+          tema: string | null
+          total_count: number | null
+          type: string | null
+          year: number | null
+        }
+        Relationships: []
+      }
+      study_question_catalog: {
+        Row: {
+          banca: string | null
+          banca_organizadora: string | null
+          catalog_modality: string | null
+          code: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          id: string | null
+          images: Json | null
+          institution: string | null
+          is_anulada: boolean | null
+          macrorregiao: string | null
+          modalidade: string | null
+          options: Json | null
+          programa_rplus: string | null
+          statement: string | null
+          sub_subfoco: string | null
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          year: number | null
+        }
+        Relationships: []
+      }
+      view_questions_acesso_direto: {
+        Row: {
+          banca: string | null
+          code: string | null
+          created_at: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gabarito: boolean | null
+          id: string | null
+          images: Json | null
+          institution: string | null
+          is_anulada: boolean | null
+          modalidade: string | null
+          options: Json | null
+          statement: string | null
+          sub_subfoco: string | null
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          updated_at: string | null
+          year: number | null
+        }
+        Insert: {
+          banca?: string | null
+          code?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string | null
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          updated_at?: string | null
+          year?: number | null
+        }
+        Update: {
+          banca?: string | null
+          code?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string | null
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          updated_at?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      view_questions_all: {
+        Row: {
+          banca: string | null
+          code: string | null
+          created_at: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gabarito: boolean | null
+          id: string | null
+          images: Json | null
+          institution: string | null
+          is_anulada: boolean | null
+          modalidade: string | null
+          options: Json | null
+          statement: string | null
+          sub_subfoco: string | null
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          updated_at: string | null
+          year: number | null
+        }
+        Relationships: []
+      }
+      view_questions_revalida: {
+        Row: {
+          banca: string | null
+          code: string | null
+          created_at: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gabarito: boolean | null
+          id: string | null
+          images: Json | null
+          institution: string | null
+          is_anulada: boolean | null
+          modalidade: string | null
+          options: Json | null
+          statement: string | null
+          sub_subfoco: string | null
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          updated_at: string | null
+          year: number | null
+        }
+        Insert: {
+          banca?: string | null
+          code?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string | null
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          updated_at?: string | null
+          year?: number | null
+        }
+        Update: {
+          banca?: string | null
+          code?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string | null
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          updated_at?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      view_questions_rplus: {
+        Row: {
+          banca: string | null
+          code: string | null
+          created_at: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gabarito: boolean | null
+          id: string | null
+          images: Json | null
+          institution: string | null
+          is_anulada: boolean | null
+          modalidade: string | null
+          options: Json | null
+          statement: string | null
+          sub_subfoco: string | null
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          updated_at: string | null
+          year: number | null
+        }
+        Insert: {
+          banca?: string | null
+          code?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string | null
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          updated_at?: string | null
+          year?: number | null
+        }
+        Update: {
+          banca?: string | null
+          code?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string | null
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          updated_at?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      view_questions_titulo: {
+        Row: {
+          banca: string | null
+          code: string | null
+          created_at: string | null
+          difficulty: string | null
+          especialidade: string | null
+          foco: string | null
+          has_gabarito: boolean | null
+          id: string | null
+          images: Json | null
+          institution: string | null
+          is_anulada: boolean | null
+          modalidade: string | null
+          options: Json | null
+          statement: string | null
+          sub_subfoco: string | null
+          subfoco: string | null
+          tema: string | null
+          tipo_prova: string | null
+          type: string | null
+          updated_at: string | null
+          year: number | null
+        }
+        Insert: {
+          banca?: string | null
+          code?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string | null
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          updated_at?: string | null
+          year?: number | null
+        }
+        Update: {
+          banca?: string | null
+          code?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          especialidade?: string | null
+          foco?: string | null
+          has_gabarito?: boolean | null
+          id?: string | null
+          images?: Json | null
+          institution?: string | null
+          is_anulada?: boolean | null
+          modalidade?: string | null
+          options?: Json | null
+          statement?: string | null
+          sub_subfoco?: string | null
+          subfoco?: string | null
+          tema?: string | null
+          tipo_prova?: string | null
+          type?: string | null
+          updated_at?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+    }
     Functions: {
-      is_admin: {
-        Args: Record<PropertyKey, never>;
-        Returns: boolean;
-      };
-      get_questions_stats: {
-        Args: Record<PropertyKey, never>;
-        Returns: Json;
-      };
-    };
+      admin_stage2_cleanup_shard: {
+        Args: { p_id_max: string; p_id_min: string }
+        Returns: Json
+      }
+      batch_update_taxonomy: { Args: { p_rows: Json }; Returns: number }
+      classify_commentary_tier: {
+        Args: {
+          p_commentary: string
+          p_has_gabarito?: boolean
+          p_options?: Json
+          p_type?: string
+        }
+        Returns: string
+      }
+      get_faceted_question_counts: {
+        Args: {
+          p_bancas?: string[]
+          p_dificuldades?: string[]
+          p_especialidades?: string[]
+          p_modalidades?: string[]
+          p_ocultar_anuladas?: boolean
+          p_status?: string
+          p_tipos?: string[]
+          p_ultimos_5_anos?: boolean
+          p_user_id?: string
+          p_years?: number[]
+        }
+        Returns: Json
+      }
+      get_leaderboard: {
+        Args: {
+          p_banca?: string
+          p_institution?: string
+          p_limit?: number
+          p_modalidade?: string
+          p_offset?: number
+        }
+        Returns: {
+          accuracy_percentage: number
+          adjusted_score: number
+          banca_foco: string
+          candidate_id: string
+          college: string
+          formatted_percentile: string
+          is_current_user: boolean
+          is_official: boolean
+          percentile: number
+          rank: number
+          ranking_status: string
+          specialty_target: string
+          student_name: string
+          total_answered: number
+          total_correct: number
+          updated_at: string
+        }[]
+      }
+      get_questions_stats: { Args: never; Returns: Json }
+      is_admin: { Args: never; Returns: boolean }
+      is_approved_study_question: {
+        Args: {
+          annulled: boolean
+          answer: string
+          approval: string
+          commentary: string
+          has_answer: boolean
+          tier: string
+        }
+        Returns: boolean
+      }
+      is_curator_or_admin: { Args: never; Returns: boolean }
+      is_gold_standard_commentary:
+        | { Args: { p_commentary: string; p_options?: Json }; Returns: boolean }
+        | {
+            Args: {
+              p_commentary: string
+              p_has_gabarito: boolean
+              p_options: Json
+              p_type: string
+            }
+            Returns: boolean
+          }
+      is_super_admin: { Args: never; Returns: boolean }
+      persist_study_answer: {
+        Args: {
+          p_answer: Json
+          p_attempt_id: string
+          p_daily_limit?: number
+          p_question_id: string
+          p_student_id: string
+        }
+        Returns: Json
+      }
+      query_study_questions: {
+        Args: {
+          p_filters?: Json
+          p_mode?: string
+          p_page?: number
+          p_size?: number
+        }
+        Returns: Json
+      }
+      rate_limit_cleanup: { Args: never; Returns: number }
+      rate_limit_increment: {
+        Args: { p_id: string; p_window_s: number }
+        Returns: number
+      }
+      record_checkout_commission: {
+        Args: {
+          p_code: string
+          p_days: number
+          p_order: string
+          p_original: number
+          p_percent: number
+        }
+        Returns: undefined
+      }
+      refresh_question_facets: { Args: never; Returns: undefined }
+      settle_checkout_order: {
+        Args: {
+          p_amount: number
+          p_approved: string
+          p_days: number
+          p_order: string
+          p_payment: string
+          p_plan: string
+          p_status: string
+          p_user: string
+        }
+        Returns: boolean
+      }
+      stage_study_gold_approvals: {
+        Args: { p_candidates: Json; p_modality: string }
+        Returns: {
+          question_id: string
+          result: string
+        }[]
+      }
+      study_gold_fingerprint: {
+        Args: { annulled: boolean; answer: string; commentary: string }
+        Returns: string
+      }
+      toggle_question_comment_like: {
+        Args: { p_comment_id: string }
+        Returns: Json
+      }
+      unpack_legacy_json_options: {
+        Args: { p_alt_comments: Json; p_options: Json }
+        Returns: Json
+      }
+    }
     Enums: {
-      user_role: UserRole;
-    };
-  };
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
 }
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
+  public: {
+    Enums: {},
+  },
+} as const

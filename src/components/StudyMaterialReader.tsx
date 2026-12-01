@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { StudyInkLayer } from '@/components/StudyInkLayer';
 import React, { useEffect, useState, useMemo, useRef } from 'react';
@@ -70,16 +70,31 @@ interface StudyMaterialReaderProps {
   material: StudyMaterialItem;
   onBack: () => void;
   onPracticeFlashcards?: (material: StudyMaterialItem) => void;
+  /** Rota base do banco de questÃµes para o CTA do UniversalRecurrenceStatsCard (default: '/banco') */
+  quizBasePath?: string;
 }
 
 export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
   material,
   onBack,
-  onPracticeFlashcards
+  onPracticeFlashcards,
+  quizBasePath = '/banco'
 }) => {
   const { accentConfig } = useTheme();
   const { user } = useAuth();
   const { status: timerStatus, recordActivitySession } = useStudyTimer();
+
+  /** Navega para o banco de questÃµes com filtros de subfoco e banca prÃ©-aplicados */
+  const handleNavigateToQuiz = (subfocoName: string, banca: string) => {
+    const params = new URLSearchParams();
+    if (material.specialty) params.set('especialidade', material.specialty);
+    if (material.theme) params.set('tema', material.theme);
+    if (material.focus) params.set('foco', material.focus);
+    if (subfocoName) params.set('subfoco', subfocoName);
+    if (banca && banca !== 'Todas') params.set('banca', banca);
+    const url = `${quizBasePath}?${params.toString()}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
   const articleRef = useRef<HTMLElement | null>(null);
   const timerStatusRef = useRef(timerStatus);
   const recordActivityRef = useRef(recordActivitySession);
@@ -111,7 +126,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
     };
   }, [material]);
 
-  // Estados de Grifos & Destaques de Texto (Modo Instantâneo Fluido)
+  // Estados de Grifos & Destaques de Texto (Modo InstantÃ¢neo Fluido)
   const [highlights, setHighlights] = useState<StudyHighlight[]>([]);
   const [isHighlighterActive, setIsHighlighterActive] = useState<boolean>(true);
   const [activeHighlighterColor, setActiveHighlighterColor] = useState<HighlighterColor>('yellow');
@@ -144,12 +159,12 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
     onAction?: () => void;
   } | null>(null);
 
-  // Estados do Modo Oclusão Ativa (Cloze / Blur Mode)
+  // Estados do Modo OclusÃ£o Ativa (Cloze / Blur Mode)
   const [isClozeMode, setIsClozeMode] = useState<boolean>(false);
   const [revealAllCloze, setRevealAllCloze] = useState<boolean>(false);
   const [revealedClozeIds, setRevealedClozeIds] = useState<Set<string>>(new Set());
 
-  // Carregamento inicial e reconciliação em nuvem de grifos do material (multi-dispositivo)
+  // Carregamento inicial e reconciliaÃ§Ã£o em nuvem de grifos do material (multi-dispositivo)
   useEffect(() => {
     let active = true;
     if (material?.id) {
@@ -366,8 +381,8 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
       id: '',
       front,
       back,
-      comment: `Fonte: Resumo Oficial - ${material.title} (${material.specialty} • ${material.theme})`,
-      specialty: material.specialty || 'Clínica Médica',
+      comment: `Fonte: Resumo Oficial - ${material.title} (${material.specialty} â€¢ ${material.theme})`,
+      specialty: material.specialty || 'ClÃ­nica MÃ©dica',
       theme: material.theme || 'Geral',
       focus: material.focus || material.theme || 'Geral',
       deckId: 'deck-padrao',
@@ -389,7 +404,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
       textQuote: trimmed,
       color: 'purple',
       style: 'highlight',
-      note: `⚡ Flashcard criado: "${trimmed}"`,
+      note: `âš¡ Flashcard criado: "${trimmed}"`,
       createdAt: new Date().toISOString()
     };
     const updated = studyAnnotationsService.addHighlight(
@@ -403,7 +418,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
     window.getSelection()?.removeAllRanges();
 
     setToastAction({
-      message: 'Salvo em Cartões Originais → Baralho Padrão!',
+      message: 'Salvo em CartÃµes Originais â†’ Baralho PadrÃ£o!',
       actionLabel: 'Personalizar',
       onAction: () => {
         setDrawerPrefill({
@@ -437,7 +452,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
       cardId: undefined,
       front,
       back: trimmed,
-      specialty: material.specialty || 'Clínica Médica',
+      specialty: material.specialty || 'ClÃ­nica MÃ©dica',
       tema: material.theme || 'Geral',
       foco: material.focus || material.theme || 'Geral',
       comment: `Fonte: Resumo Oficial - ${material.title}`
@@ -497,7 +512,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
     });
   };
 
-  // Formatador de expressões matemáticas e clínicas (LaTeX -> Símbolos UTF-8 limpos)
+  // Formatador de expressÃµes matemÃ¡ticas e clÃ­nicas (LaTeX -> SÃ­mbolos UTF-8 limpos)
   const formatMedicalMath = (raw: string): string => {
     if (!raw) return '';
     let text = raw;
@@ -510,52 +525,52 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
       text = text.replace(/\\(?:mathbf|textbf|mathrm|mathit|text)\{([^{}]*)\}/g, '$1');
     }
 
-    // Desempacota recursivamente frações \frac{num}{den} com suporte a chaves aninhadas
+    // Desempacota recursivamente fraÃ§Ãµes \frac{num}{den} com suporte a chaves aninhadas
     while (/\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/.test(text)) {
       text = text.replace(/\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, '($1 / $2)');
     }
 
-    // Limpeza de operadores e símbolos matemáticos (suporta barras simples ou duplas)
+    // Limpeza de operadores e sÃ­mbolos matemÃ¡ticos (suporta barras simples ou duplas)
     text = text
-      .replace(/\\{1,2}(?:le|leq)\b/g, '≤')
-      .replace(/\\{1,2}(?:ge|geq)\b/g, '≥')
-      .replace(/\\{1,2}approx\b/g, '≈')
-      .replace(/\\{1,2}(?:to|rightarrow)\b/g, '→')
-      .replace(/\\{1,2}(?:implies|Longrightarrow|Rightarrow)\b/g, ' ⟹ ')
-      .replace(/\\{1,2}(?:iff|Longleftrightarrow|Leftrightarrow)\b/g, ' ⟺ ')
+      .replace(/\\{1,2}(?:le|leq)\b/g, 'â‰¤')
+      .replace(/\\{1,2}(?:ge|geq)\b/g, 'â‰¥')
+      .replace(/\\{1,2}approx\b/g, 'â‰ˆ')
+      .replace(/\\{1,2}(?:to|rightarrow)\b/g, 'â†’')
+      .replace(/\\{1,2}(?:implies|Longrightarrow|Rightarrow)\b/g, ' âŸ¹ ')
+      .replace(/\\{1,2}(?:iff|Longleftrightarrow|Leftrightarrow)\b/g, ' âŸº ')
       .replace(/\\{1,2}(?:quad|qquad)\b/g, '   ')
       .replace(/\\{1,2}lor\b/g, ' ou ')
       .replace(/\\{1,2}land\b/g, ' e ')
       .replace(/\{,\}/g, ',')
-      .replace(/\\{1,2}cdot\b/g, '·')
-      .replace(/\\{1,2}neq\b/g, '≠')
-      .replace(/\\{1,2}infty\b/g, '∞')
-      .replace(/\\{1,2}Delta\b/g, 'Δ')
+      .replace(/\\{1,2}cdot\b/g, 'Â·')
+      .replace(/\\{1,2}neq\b/g, 'â‰ ')
+      .replace(/\\{1,2}infty\b/g, 'âˆž')
+      .replace(/\\{1,2}Delta\b/g, 'Î”')
       .replace(/\\{1,2}left[([{|.]/g, '')
       .replace(/\\{1,2}right[)\]}|.]/g, '')
-      .replace(/\\{1,2}downarrow\b/g, '↓')
-      .replace(/\\{1,2}uparrow\b/g, '↑')
-      .replace(/\\{1,2}pm\b/g, '±')
-      .replace(/\\{1,2}times\b/g, '×')
-      .replace(/\\{1,2}mu\b/g, 'µ')
+      .replace(/\\{1,2}downarrow\b/g, 'â†“')
+      .replace(/\\{1,2}uparrow\b/g, 'â†‘')
+      .replace(/\\{1,2}pm\b/g, 'Â±')
+      .replace(/\\{1,2}times\b/g, 'Ã—')
+      .replace(/\\{1,2}mu\b/g, 'Âµ')
       .replace(/\\{1,2}%/g, '%')
-      .replace(/\^?\\{1,2}circ\s*C?\b/g, '°C')
-      .replace(/\\{1,2}circ\b/g, '°')
+      .replace(/\^?\\{1,2}circ\s*C?\b/g, 'Â°C')
+      .replace(/\\{1,2}circ\b/g, 'Â°')
       .replace(/\\{1,2}begin\{cases\}/g, '')
       .replace(/\\{1,2}end\{cases\}/g, '')
-      .replace(/\\\\/g, '   •   ')
+      .replace(/\\\\/g, '   â€¢   ')
       .replace(/\\{1,2},/g, ' ')
       .replace(/_\{?(\d+)\}?/g, (_, d) => {
         const subs: Record<string, string> = {
-          '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄',
-          '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉'
+          '0': 'â‚€', '1': 'â‚', '2': 'â‚‚', '3': 'â‚ƒ', '4': 'â‚„',
+          '5': 'â‚…', '6': 'â‚†', '7': 'â‚‡', '8': 'â‚ˆ', '9': 'â‚‰'
         };
         return d.split('').map((c: string) => subs[c] || c).join('');
       })
       .replace(/\^\{?(\d+)\}?/g, (_, d) => {
         const sups: Record<string, string> = {
-          '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
-          '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'
+          '0': 'â°', '1': 'Â¹', '2': 'Â²', '3': 'Â³', '4': 'â´',
+          '5': 'âµ', '6': 'â¶', '7': 'â·', '8': 'â¸', '9': 'â¹'
         };
         return d.split('').map((c: string) => sups[c] || c).join('');
       })
@@ -662,7 +677,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
                 {matched}
                 {hl.note && (
                   <span className="ml-1 inline-flex items-center text-[10px] text-amber-500 font-bold select-none" title={`Nota: ${hl.note}`}>
-                    📝
+                    ðŸ“
                   </span>
                 )}
               </span>
@@ -685,7 +700,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
                 {matched}
                 {hl.note && (
                   <span className="ml-1 inline-flex items-center text-[10px] text-amber-500 font-bold select-none" title={`Nota: ${hl.note}`}>
-                    📝
+                    ðŸ“
                   </span>
                 )}
               </span>
@@ -713,7 +728,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
                   className="ml-1 inline-flex items-center text-[10px] text-black font-bold select-none"
                   title={`Nota: ${hl.note}`}
                 >
-                  📝
+                  ðŸ“
                 </span>
               )}
             </mark>
@@ -753,7 +768,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
   const renderInlineFormatting = (rawText: string, consumedIds: Set<string> = new Set()) => {
     const text = formatMedicalMath(rawText);
 
-    // Divisão por negrito (**), itálico (*), ou código inline (`)
+    // DivisÃ£o por negrito (**), itÃ¡lico (*), ou cÃ³digo inline (`)
     const regex = /(\*\*.*?\*\*|\*.*?\*|`.*?`)/g;
     const parts = text.split(regex);
 
@@ -844,7 +859,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
     setActiveKeyPointIndex((prev) => (prev + 1) % totalKeyPoints);
   };
 
-  // Navegação por teclado (Seta Esquerda / Seta Direita) em loop infinito
+  // NavegaÃ§Ã£o por teclado (Seta Esquerda / Seta Direita) em loop infinito
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (totalKeyPoints <= 1) return;
@@ -858,7 +873,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [totalKeyPoints]);
 
-  // Renderizador do Carrossel de Pontos-Chave das Provas (Card central em foco com animação suave, loop infinito)
+  // Renderizador do Carrossel de Pontos-Chave das Provas (Card central em foco com animaÃ§Ã£o suave, loop infinito)
   const renderKeyPointsCarousel = () => {
     if (!material.keyPoints || material.keyPoints.length === 0) return null;
 
@@ -872,10 +887,10 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-heading font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100">
-              Pérolas de Alto Rendimento em Prova
+              PÃ©rolas de Alto Rendimento em Prova
             </h3>
             <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-              Regras de ouro e armadilhas cruciais das bancas examinadoras (use as setas ← / → do teclado)
+              Regras de ouro e armadilhas cruciais das bancas examinadoras (use as setas â† / â†’ do teclado)
             </p>
           </div>
 
@@ -895,14 +910,14 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
               type="button"
               onClick={handleNextKeyPoint}
               className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-all cursor-pointer shadow-xs active:scale-95"
-              aria-label="Próximo ponto-chave"
+              aria-label="PrÃ³ximo ponto-chave"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Carrossel em Loop Infinito: Card central em foco com transição suave, anterior e próximo nas laterais */}
+        {/* Carrossel em Loop Infinito: Card central em foco com transiÃ§Ã£o suave, anterior e prÃ³ximo nas laterais */}
         <div
           onTouchStart={(e) => {
             setTouchStartX(e.touches[0].clientX);
@@ -921,7 +936,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
           }}
           className="flex items-stretch justify-center gap-3 sm:gap-4 md:gap-5 py-4 overflow-hidden relative select-none snap-x snap-mandatory"
         >
-          {/* Card Anterior (ex.: Último Card antes do Card 1 em loop) */}
+          {/* Card Anterior (ex.: Ãšltimo Card antes do Card 1 em loop) */}
           <div
             key={`prev-${prevIdx}`}
             onClick={handlePrevKeyPoint}
@@ -939,7 +954,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
             </p>
           </div>
 
-          {/* Card Central em Foco com Transição Suave e Cor do Tema */}
+          {/* Card Central em Foco com TransiÃ§Ã£o Suave e Cor do Tema */}
           <div
             key={`curr-${currIdx}`}
             className={`flex flex-col justify-start shrink-0 w-full max-w-[340px] sm:max-w-[420px] md:max-w-[480px] p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#121215] border-2 shadow-md scale-100 opacity-100 space-y-3 min-h-[180px] transition-all duration-500 ease-out animate-in fade-in ${slideDirection === 'right' ? 'slide-in-from-right-4' : 'slide-in-from-left-4'
@@ -961,12 +976,12 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
             </p>
           </div>
 
-          {/* Próximo Card (ex.: Card 2 depois do Card 1 em loop) */}
+          {/* PrÃ³ximo Card (ex.: Card 2 depois do Card 1 em loop) */}
           <div
             key={`next-${nextIdx}`}
             onClick={handleNextKeyPoint}
             className="hidden sm:flex flex-col justify-start shrink-0 w-[240px] md:w-[280px] lg:w-[320px] p-4 sm:p-5 rounded-2xl bg-white/50 dark:bg-[#121215]/50 border border-zinc-200/60 dark:border-zinc-800/60 scale-95 opacity-35 blur-[0.5px] hover:opacity-70 cursor-pointer transition-all duration-500 ease-out space-y-3 min-h-[170px]"
-            title="Clique para ir ao próximo card"
+            title="Clique para ir ao prÃ³ximo card"
           >
             <div
               className="w-6 h-6 rounded-full text-white font-black text-xs flex items-center justify-center shadow-xs opacity-80 shrink-0"
@@ -983,7 +998,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
     );
   };
 
-  // Renderizador principal de Markdown com substituição por componentes nativos
+  // Renderizador principal de Markdown com substituiÃ§Ã£o por componentes nativos
   const renderMarkdownContent = (content: string) => {
     const consumedIds = new Set<string>();
     const lines = content.split(/\r?\n/);
@@ -1045,7 +1060,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
       const fullCode = codeBlockLines.join('\n').trim();
       const lang = codeBlockLang.toLowerCase();
 
-      // Interceptação por componentes nativos ricos integrados ao tema do site
+      // InterceptaÃ§Ã£o por componentes nativos ricos integrados ao tema do site
       if (
         lang === 'clinical-scheme' ||
         lang === 'visual-scheme'
@@ -1067,8 +1082,8 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         }
       } else if (
         lang === 'hpp-exam-stats' ||
-        fullCode.includes('Recorrência Temática de Hemorragia Pós-Parto') ||
-        fullCode.includes('Recorrência Temática de HPP')
+        fullCode.includes('RecorrÃªncia TemÃ¡tica de Hemorragia PÃ³s-Parto') ||
+        fullCode.includes('RecorrÃªncia TemÃ¡tica de HPP')
       ) {
         elements.push(<HppRecurrenceStatsCard key={`hpp-stats-${key}`} />);
       } else if (
@@ -1085,7 +1100,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         elements.push(<HppGoldenHourAlgorithmCard key={`hpp-golden-${key}`} />);
       } else if (
         lang === 'gem-stats-corionicidade' ||
-        fullCode.includes('Recorrência Temática de Classificação e Diagnóstico de Gemelares')
+        fullCode.includes('RecorrÃªncia TemÃ¡tica de ClassificaÃ§Ã£o e DiagnÃ³stico de Gemelares')
       ) {
         let parsedData: (NonNullable<React.ComponentProps<typeof UniversalRecurrenceStatsCard>['analytics']> & {
           donutSlices?: React.ComponentProps<typeof UniversalRecurrenceStatsCard>['slices'];
@@ -1107,6 +1122,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
               key={`universal-stats-${key}`}
               analytics={material.recurrenceStats}
               focusTitle={material.focus}
+              onSelectSubfocus={handleNavigateToQuiz}
             />
           );
         } else if (parsedData && Array.isArray(parsedData.donutSlices || parsedData.items)) {
@@ -1117,6 +1133,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
               slices={parsedData.donutSlices || parsedData.items}
               totalQuestions={parsedData.totalQuestions}
               focusTitle={material?.focus || parsedData.focus || parsedData.title}
+              onSelectSubfocus={handleNavigateToQuiz}
             />
           );
         } else {
@@ -1124,7 +1141,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         }
       } else if (
         lang === 'gem-stats-complicacoes' ||
-        fullCode.includes('Recorrência Temática de Complicações da Gemelaridade')
+        fullCode.includes('RecorrÃªncia TemÃ¡tica de ComplicaÃ§Ãµes da Gemelaridade')
       ) {
         let parsedData: (NonNullable<React.ComponentProps<typeof UniversalRecurrenceStatsCard>['analytics']> & {
           donutSlices?: React.ComponentProps<typeof UniversalRecurrenceStatsCard>['slices'];
@@ -1146,6 +1163,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
               key={`universal-stats-${key}`}
               analytics={material.recurrenceStats}
               focusTitle={material.focus}
+              onSelectSubfocus={handleNavigateToQuiz}
             />
           );
         } else if (parsedData && Array.isArray(parsedData.donutSlices || parsedData.items)) {
@@ -1156,6 +1174,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
               slices={parsedData.donutSlices || parsedData.items}
               totalQuestions={parsedData.totalQuestions}
               focusTitle={material?.focus || parsedData.focus || parsedData.title}
+              onSelectSubfocus={handleNavigateToQuiz}
             />
           );
         } else {
@@ -1163,7 +1182,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         }
       } else if (
         lang === 'gem-stats-stff' ||
-        fullCode.includes('Recorrência Temática de Síndrome da Transfusão Feto-Fetal')
+        fullCode.includes('RecorrÃªncia TemÃ¡tica de SÃ­ndrome da TransfusÃ£o Feto-Fetal')
       ) {
         let parsedData: (NonNullable<React.ComponentProps<typeof UniversalRecurrenceStatsCard>['analytics']> & {
           donutSlices?: React.ComponentProps<typeof UniversalRecurrenceStatsCard>['slices'];
@@ -1185,6 +1204,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
               key={`universal-stats-${key}`}
               analytics={material.recurrenceStats}
               focusTitle={material.focus}
+              onSelectSubfocus={handleNavigateToQuiz}
             />
           );
         } else if (parsedData && Array.isArray(parsedData.donutSlices || parsedData.items)) {
@@ -1195,6 +1215,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
               slices={parsedData.donutSlices || parsedData.items}
               totalQuestions={parsedData.totalQuestions}
               focusTitle={material?.focus || parsedData.focus || parsedData.title}
+              onSelectSubfocus={handleNavigateToQuiz}
             />
           );
         } else {
@@ -1202,7 +1223,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         }
       } else if (
         lang === 'gem-stats-parto' ||
-        fullCode.includes('Recorrência Temática de Parto em Gestação Múltipla')
+        fullCode.includes('RecorrÃªncia TemÃ¡tica de Parto em GestaÃ§Ã£o MÃºltipla')
       ) {
         let parsedData: (NonNullable<React.ComponentProps<typeof UniversalRecurrenceStatsCard>['analytics']> & {
           donutSlices?: React.ComponentProps<typeof UniversalRecurrenceStatsCard>['slices'];
@@ -1224,6 +1245,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
               key={`universal-stats-${key}`}
               analytics={material.recurrenceStats}
               focusTitle={material.focus}
+              onSelectSubfocus={handleNavigateToQuiz}
             />
           );
         } else if (parsedData && Array.isArray(parsedData.donutSlices || parsedData.items)) {
@@ -1234,6 +1256,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
               slices={parsedData.donutSlices || parsedData.items}
               totalQuestions={parsedData.totalQuestions}
               focusTitle={material?.focus || parsedData.focus || parsedData.title}
+              onSelectSubfocus={handleNavigateToQuiz}
             />
           );
         } else {
@@ -1241,8 +1264,8 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         }
       } else if (
         lang === 'exam-stats' ||
-        fullCode.includes('Recorrência Estatística em Provas') ||
-        fullCode.includes('Frequência Relativa de Cobrança')
+        fullCode.includes('RecorrÃªncia EstatÃ­stica em Provas') ||
+        fullCode.includes('FrequÃªncia Relativa de CobranÃ§a')
       ) {
         let parsedData: (NonNullable<React.ComponentProps<typeof UniversalRecurrenceStatsCard>['analytics']> & {
           donutSlices?: React.ComponentProps<typeof UniversalRecurrenceStatsCard>['slices'];
@@ -1268,6 +1291,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
               key={`universal-stats-${key}`}
               analytics={material.recurrenceStats}
               focusTitle={material.focus}
+              onSelectSubfocus={handleNavigateToQuiz}
             />
           );
         } else if (parsedData && Array.isArray(rawSlices) && rawSlices.length > 0) {
@@ -1278,6 +1302,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
               slices={rawSlices}
               totalQuestions={parsedData.totalQuestions}
               focusTitle={material?.focus || parsedData.focus || parsedData.title}
+              onSelectSubfocus={handleNavigateToQuiz}
             />
           );
         } else if (parsedData && Array.isArray(parsedData.items) && parsedData.items.length > 0) {
@@ -1290,7 +1315,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
             />
           );
         } else {
-          // Se não há dados válidos do censo, aponta como erro no resumo (tolerância zero no plano canônico)
+          // Se nÃ£o hÃ¡ dados vÃ¡lidos do censo, aponta como erro no resumo (tolerÃ¢ncia zero no plano canÃ´nico)
           elements.push(
             <ExamRecurrenceStatsCard key={`exam-stats-${key}`} data={[]} />
           );
@@ -1303,13 +1328,13 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         elements.push(<RiskFactorsComparisonCard key={`risk-factors-${key}`} />);
       } else if (
         lang === 'topography-symptoms' ||
-        fullCode.includes('Localização do Mioma') ||
+        fullCode.includes('LocalizaÃ§Ã£o do Mioma') ||
         fullCode.includes('Submucosos (FIGO 0, 1, 2)')
       ) {
         elements.push(<TopographicSymptomsCard key={`topography-${key}`} />);
       } else if (
         lang === 'diagnostic-pipeline' ||
-        fullCode.includes('Suspeita Clínica de Mioma') ||
+        fullCode.includes('Suspeita ClÃ­nica de Mioma') ||
         fullCode.includes('EXAME INICIAL DE ESCOLHA')
       ) {
         elements.push(<DiagnosticPipelineCard key={`pipeline-${key}`} />);
@@ -1321,7 +1346,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         elements.push(<DegenerationsCard key={`degenerations-${key}`} />);
       } else if (
         lang === 'treatment-algorithm' ||
-        fullCode.includes('Inicio["Paciente com Diagnóstico de Miomatose Uterina"]') ||
+        fullCode.includes('Inicio["Paciente com DiagnÃ³stico de Miomatose Uterina"]') ||
         fullCode.includes('CONTROLE_SANGRAMENTO')
       ) {
         elements.push(<TreatmentAlgorithmCard key={`treatment-${key}`} />);
@@ -1336,7 +1361,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         lang === 'figo' ||
         fullCode.includes('SEROSA UTERINA') ||
         fullCode.includes('CAVIDADE ENDOMETRIAL') ||
-        fullCode.includes('Classificação FIGO')
+        fullCode.includes('ClassificaÃ§Ã£o FIGO')
       ) {
         elements.push(<FigoAnatomicalDiagram key={`figo-${key}`} />);
       } else if (lang === 'mermaid') {
@@ -1349,7 +1374,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
           <MermaidDiagram
             key={`mermaid-${key}`}
             code={fullCode}
-            title={diagramTitle || 'Esquema Visual de Decisão Clínica'}
+            title={diagramTitle || 'Esquema Visual de DecisÃ£o ClÃ­nica'}
           />
         );
       } else if (lang === 'diff-diagnosis') {
@@ -1387,10 +1412,10 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
                   </div>
                   <div>
                     <h3 className="font-heading font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100">
-                      {diffData.title || 'Diagnóstico Diferencial Comparativo'}
+                      {diffData.title || 'DiagnÃ³stico Diferencial Comparativo'}
                     </h3>
                     <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                      Critérios discriminativos de prova e condutas homologadas
+                      CritÃ©rios discriminativos de prova e condutas homologadas
                     </p>
                   </div>
                 </div>
@@ -1420,7 +1445,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
                       <div className="mt-3 space-y-1.5 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
                         {ent.feverDuration && (
                           <div>
-                            <strong className="text-zinc-800 dark:text-zinc-200">Curva Térmica:</strong> {ent.feverDuration}
+                            <strong className="text-zinc-800 dark:text-zinc-200">Curva TÃ©rmica:</strong> {ent.feverDuration}
                           </div>
                         )}
                         {ent.uterineSigns && (
@@ -1430,7 +1455,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
                         )}
                         {ent.lochia && (
                           <div>
-                            <strong className="text-zinc-800 dark:text-zinc-200">Lóquios:</strong> {ent.lochia}
+                            <strong className="text-zinc-800 dark:text-zinc-200">LÃ³quios:</strong> {ent.lochia}
                           </div>
                         )}
                         {ent.hallmark && (
@@ -1445,7 +1470,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
                     {ent.keyConduct && (
                       <div className="pt-2 border-t border-zinc-200/60 dark:border-zinc-800/80 text-xs">
                         <span className="text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block mb-0.5">
-                          Conduta Padrão-Ouro
+                          Conduta PadrÃ£o-Ouro
                         </span>
                         <span className="font-semibold text-zinc-800 dark:text-zinc-200 leading-snug">
                           {ent.keyConduct}
@@ -1496,10 +1521,10 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
                   </div>
                   <div>
                     <h3 className="font-heading font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100">
-                      {scoreData.title || 'Escore Clínico & Protocolo'}
+                      {scoreData.title || 'Escore ClÃ­nico & Protocolo'}
                     </h3>
                     <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                      Critérios de estratificação e conduta imediata
+                      CritÃ©rios de estratificaÃ§Ã£o e conduta imediata
                     </p>
                   </div>
                 </div>
@@ -1513,10 +1538,10 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
                       <tr className="bg-zinc-100/80 dark:bg-zinc-900/80 border-b border-zinc-200/80 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 font-bold">
-                        <th className="p-3">Parâmetro</th>
+                        <th className="p-3">ParÃ¢metro</th>
                         <th className="p-3">Normalidade</th>
                         <th className="p-3">Gatilho de Alerta</th>
-                        <th className="p-3">Significado Clínico</th>
+                        <th className="p-3">Significado ClÃ­nico</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800 bg-white dark:bg-[#121215]">
@@ -1590,7 +1615,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         ? rawMath.slice(2, -2).trim()
         : rawMath.replace(/^\$+/, '').replace(/\$+$/, '').trim();
 
-      // Extrai lado esquerdo e fração com suporte a chaves aninhadas (\text{...})
+      // Extrai lado esquerdo e fraÃ§Ã£o com suporte a chaves aninhadas (\text{...})
       const eqIdx = mathContent.indexOf('=');
       if (eqIdx !== -1 && mathContent.includes('\\frac')) {
         const leftRaw = mathContent.slice(0, eqIdx).trim();
@@ -1629,12 +1654,12 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         }
       }
 
-      // Suporte avançado e flexível a ambiente cases: \begin{cases} ... \end{cases}
+      // Suporte avanÃ§ado e flexÃ­vel a ambiente cases: \begin{cases} ... \end{cases}
       // Suporta \implies, \iff, \Longleftrightarrow, etc. com barras simples ou duplas
-      const casesMatch = mathContent.match(/^(.*?)(?:\\{1,2}(?:implies|iff|Longrightarrow|Longleftrightarrow|Rightarrow|Leftrightarrow)|⟹|⟺)\s*\\{1,2}begin\{cases\}([\s\S]*?)\\{1,2}end\{cases\}\s*$/);
+      const casesMatch = mathContent.match(/^(.*?)(?:\\{1,2}(?:implies|iff|Longrightarrow|Longleftrightarrow|Rightarrow|Leftrightarrow)|âŸ¹|âŸº)\s*\\{1,2}begin\{cases\}([\s\S]*?)\\{1,2}end\{cases\}\s*$/);
       if (casesMatch) {
         const entity = formatMedicalMath(casesMatch[1]);
-        const operatorSymbol = mathContent.includes('iff') || mathContent.includes('⟺') ? '⟺' : '⟹';
+        const operatorSymbol = mathContent.includes('iff') || mathContent.includes('âŸº') ? 'âŸº' : 'âŸ¹';
         const rawItems = casesMatch[2].split(/\\{2,4}/);
         const items = rawItems
           .map(it => formatMedicalMath(it).trim())
@@ -1654,7 +1679,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
               </div>
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 block">
-                  Definição / Algoritmo Canônico
+                  DefiniÃ§Ã£o / Algoritmo CanÃ´nico
                 </span>
                 <span className="font-heading font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100">
                   {entity}
@@ -1692,7 +1717,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         return;
       }
 
-      // Bloco padrão de fórmula caso não seja fração nem cases
+      // Bloco padrÃ£o de fÃ³rmula caso nÃ£o seja fraÃ§Ã£o nem cases
       const formatted = formatMedicalMath(mathContent);
       elements.push(
         <div
@@ -1740,7 +1765,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
                     className="ml-5 sm:ml-6 pl-3 sm:pl-4 border-l-2 border-zinc-200 dark:border-zinc-700/60 my-1 flex items-start gap-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed"
                   >
                     <span className="text-zinc-400 dark:text-zinc-500 font-mono text-xs shrink-0 select-none mt-0.5">
-                      ↳
+                      â†³
                     </span>
                     <div className="flex-1">{renderInlineFormatting(item.text, consumedIds)}</div>
                   </div>
@@ -1793,7 +1818,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
     lines.forEach((line, index) => {
       const trimmed = line.trim();
 
-      // Detecção de blocos de código (```)
+      // DetecÃ§Ã£o de blocos de cÃ³digo (```)
       if (trimmed.startsWith('```')) {
         flushAllLists(`pre-cb-${index}`);
         if (inCodeBlock) {
@@ -1812,7 +1837,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         return;
       }
 
-      // Detecção de blocos matemáticos multilinha ($$)
+      // DetecÃ§Ã£o de blocos matemÃ¡ticos multilinha ($$)
       if (trimmed === '$$') {
         flushAllLists(`pre-mb-${index}`);
         if (inMathBlock) {
@@ -1833,7 +1858,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         return;
       }
 
-      // Detecção de Imagens em Markdown: ![Alt](url)
+      // DetecÃ§Ã£o de Imagens em Markdown: ![Alt](url)
       const imgMatch = trimmed.match(/^!\[(.*?)\]\((.*?)\)$/);
       if (imgMatch) {
         flushAllLists(`pre-img-${index}`);
@@ -1858,7 +1883,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         return;
       }
 
-      // Detecção de Tabelas Markdown
+      // DetecÃ§Ã£o de Tabelas Markdown
       if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
         flushAllLists(`pre-table-${index}`);
         const cols = trimmed.slice(1, -1).split('|');
@@ -1866,7 +1891,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
           inTable = true;
           tableHeaders = cols;
         } else if (cols.some((c) => c.includes('---'))) {
-          // Linha divisória da tabela
+          // Linha divisÃ³ria da tabela
         } else {
           tableRows.push(cols);
         }
@@ -1875,7 +1900,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         flushTable(`flush-${index}`);
       }
 
-      // Detecção de Bloco Matemático de Fórmula em linha única: $$...$$ ou fórmulas de fração isoladas
+      // DetecÃ§Ã£o de Bloco MatemÃ¡tico de FÃ³rmula em linha Ãºnica: $$...$$ ou fÃ³rmulas de fraÃ§Ã£o isoladas
       if (
         (trimmed.startsWith('$$') && trimmed.endsWith('$$') && trimmed.length > 4) ||
         (trimmed.includes('\\frac') && trimmed.includes('='))
@@ -1886,18 +1911,18 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         return;
       }
 
-      // Títulos Markdown: Elimina repetição do título principal já presente no cabeçalho do leitor
+      // TÃ­tulos Markdown: Elimina repetiÃ§Ã£o do tÃ­tulo principal jÃ¡ presente no cabeÃ§alho do leitor
       if (trimmed.startsWith('# ')) {
-        // Todo H1 no topo do markdown é ignorado pois o cabeçalho do componente já renderiza o H1 oficial
+        // Todo H1 no topo do markdown Ã© ignorado pois o cabeÃ§alho do componente jÃ¡ renderiza o H1 oficial
         return;
       } else if (trimmed.startsWith('## ')) {
         const rawTitle = trimmed.replace('## ', '').trim();
         const isReferencesSection =
           rawTitle.toLowerCase().includes('diretrizes') ||
           rawTitle.toLowerCase().includes('referencias') ||
-          rawTitle.toLowerCase().includes('referências');
+          rawTitle.toLowerCase().includes('referÃªncias');
 
-        // Se for a seção de referências e ainda não renderizou os pontos-chave, insere o carrossel ANTES das referências!
+        // Se for a seÃ§Ã£o de referÃªncias e ainda nÃ£o renderizou os pontos-chave, insere o carrossel ANTES das referÃªncias!
         if (isReferencesSection && !hasRenderedKeyPoints) {
           flushAllLists(`pre-keypoints-${index}`);
           elements.push(
@@ -1948,7 +1973,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
           >
             <BookOpen className="w-5 h-5 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
             <div className="space-y-1">
-              <strong className="block font-bold">Atualização de Diretriz Oficial</strong>
+              <strong className="block font-bold">AtualizaÃ§Ã£o de Diretriz Oficial</strong>
               <div>{renderInlineFormatting(trimmed.replace('> [!IMPORTANT]', '').trim(), consumedIds)}</div>
             </div>
           </div>
@@ -1962,7 +1987,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
           >
             <AlertTriangle className="w-4 h-5 shrink-0 text-rose-600 dark:text-rose-400 mt-0.5" />
             <div className="space-y-1">
-              <strong className="block font-bold">Ponto Crítico / Armadilha da Banca</strong>
+              <strong className="block font-bold">Ponto CrÃ­tico / Armadilha da Banca</strong>
               <div>{renderInlineFormatting(trimmed.replace(/> \[(?:!WARNING|!CAUTION)\]/, '').trim(), consumedIds)}</div>
             </div>
           </div>
@@ -1978,7 +2003,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
           </blockquote>
         );
       } else {
-        // Listas com marcadores hierárquicos (Indentação)
+        // Listas com marcadores hierÃ¡rquicos (IndentaÃ§Ã£o)
         const ulMatch = line.match(/^(\s*)([\*\-])\s+(.+)$/);
         if (ulMatch) {
           flushOrderedList(`pre-ul-${index}`);
@@ -2016,7 +2041,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
     }
     if (inTable) flushTable('final');
 
-    // Se o resumo não possuía seção formal de referências, renderiza os pontos-chave aqui
+    // Se o resumo nÃ£o possuÃ­a seÃ§Ã£o formal de referÃªncias, renderiza os pontos-chave aqui
     if (!hasRenderedKeyPoints) {
       elements.push(
         <React.Fragment key="keypoints-carousel-fallback">
@@ -2047,7 +2072,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
     });
   }, [material.markdownContent]);
 
-  // Scroll Spy com Observer ajustado para não conflitar com a barra superior
+  // Scroll Spy com Observer ajustado para nÃ£o conflitar com a barra superior
   const [activeSectionSlug, setActiveSectionSlug] = useState<string>('');
   const [isMobileTocOpen, setIsMobileTocOpen] = useState<boolean>(false);
 
@@ -2058,7 +2083,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
   const [readingProgress, setReadingProgress] = useState<number>(0);
   const pillRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
-  // Cálculo da barra de progresso de leitura
+  // CÃ¡lculo da barra de progresso de leitura
   useEffect(() => {
     const handleScroll = () => {
       const total = document.documentElement.scrollHeight - window.innerHeight;
@@ -2091,7 +2116,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
     return () => observer.disconnect();
   }, [sectionPills]);
 
-  // Animação suave e automática para centralizar o botão ativo na barra de tópicos sem precisar rolar manualmente
+  // AnimaÃ§Ã£o suave e automÃ¡tica para centralizar o botÃ£o ativo na barra de tÃ³picos sem precisar rolar manualmente
   useEffect(() => {
     if (activeSectionSlug && pillRefs.current[activeSectionSlug]) {
       pillRefs.current[activeSectionSlug]?.scrollIntoView({
@@ -2122,7 +2147,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
 
   return (
     <div className="space-y-6 w-full max-w-7xl mx-auto">
-      {/* Barra Superior de Ações */}
+      {/* Barra Superior de AÃ§Ãµes */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-4">
         <BackArrowButton
           onClick={onBack}
@@ -2132,7 +2157,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         />
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* Barra de Controle de Marca-Texto Instantâneo (Fluidez Máxima) */}
+          {/* Barra de Controle de Marca-Texto InstantÃ¢neo (Fluidez MÃ¡xima) */}
           <StudyHighlighterBar
             isHighlighterActive={isHighlighterActive}
             onToggleHighlighter={() => setIsHighlighterActive((prev) => !prev)}
@@ -2144,7 +2169,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
             onClearAllHighlights={handleClearAllHighlights}
           />
 
-          {/* Modo Treino / Oclusão Ativa */}
+          {/* Modo Treino / OclusÃ£o Ativa */}
           <ClozeStudyToggle
             isClozeMode={isClozeMode}
             onToggleClozeMode={() => setIsClozeMode((prev) => !prev)}
@@ -2173,11 +2198,11 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
           <Badge variant="secondary" size="sm">
             {material.specialty}
           </Badge>
-          <span className="text-zinc-400">•</span>
+          <span className="text-zinc-400">â€¢</span>
           <span className="text-zinc-500 dark:text-zinc-400 font-medium">{material.theme}</span>
           {material.guidelineBadge && (
             <>
-              <span className="text-zinc-400">•</span>
+              <span className="text-zinc-400">â€¢</span>
               <Badge variant="success" size="sm" className="gap-1 font-bold">
                 <CheckCircle2 className="w-3 h-3" />
                 {material.guidelineBadge}
@@ -2208,7 +2233,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         style={{ width: `${readingProgress}%` }}
       />
 
-      {/* Barra de Navegação Rápida Sticky com Scroll Spy (Desktop/Tablet) */}
+      {/* Barra de NavegaÃ§Ã£o RÃ¡pida Sticky com Scroll Spy (Desktop/Tablet) */}
       {sectionPills.length > 0 && (
         <div className="hidden md:block sticky top-[calc(4rem+env(safe-area-inset-top,0px))] z-20 p-2 sm:p-2.5 rounded-none bg-white/95 dark:bg-[#121215]/95 backdrop-blur-md border border-zinc-200/90 dark:border-zinc-800/80 shadow-xs transition-all">
           <div className="flex items-center gap-2 overflow-x-auto pb-0.5 scrollbar-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
@@ -2243,7 +2268,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         </div>
       )}
 
-      {/* Botão Flutuante do Sumário Clínico para Telas Mobile (acima da barra inferior com safe-area) */}
+      {/* BotÃ£o Flutuante do SumÃ¡rio ClÃ­nico para Telas Mobile (acima da barra inferior com safe-area) */}
       {sectionPills.length > 0 && (
         <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] right-4 z-40 md:hidden">
           <button
@@ -2256,12 +2281,12 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
             }}
           >
             <BookOpen className="w-4 h-4" />
-            <span>Sumário ({sectionPills.length})</span>
+            <span>SumÃ¡rio ({sectionPills.length})</span>
           </button>
         </div>
       )}
 
-      {/* Bottom Sheet do Sumário Clínico para Telas Mobile */}
+      {/* Bottom Sheet do SumÃ¡rio ClÃ­nico para Telas Mobile */}
       {isMobileTocOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex flex-col justify-end md:hidden animate-in fade-in"
@@ -2274,7 +2299,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
             <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
               <span className="font-heading font-black text-sm text-zinc-900 dark:text-white flex items-center gap-2">
                 <BookOpen className="w-4 h-4" />
-                <span>Navegação no Resumo</span>
+                <span>NavegaÃ§Ã£o no Resumo</span>
               </span>
               <button
                 type="button"
@@ -2319,7 +2344,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         </div>
       )}
 
-      {/* Corpo Formatado do Material (Largura total expandida e confortável no mobile) */}
+      {/* Corpo Formatado do Material (Largura total expandida e confortÃ¡vel no mobile) */}
       <article
         ref={articleRef}
         onMouseUp={handleArticleMouseUp}
@@ -2336,10 +2361,10 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
       <div className="p-6 rounded-2xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
           <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-            Fixar este conteúdo na memória
+            Fixar este conteÃºdo na memÃ³ria
           </h4>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            Pratique os cartões de repetição espaçada derivados deste resumo clínico.
+            Pratique os cartÃµes de repetiÃ§Ã£o espaÃ§ada derivados deste resumo clÃ­nico.
           </p>
         </div>
 
@@ -2351,12 +2376,12 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
             style={{ backgroundColor: accentConfig.primaryHex }}
           >
             <Play className="w-4 h-4 fill-current" />
-            <span>Iniciar Prática de Flashcards</span>
+            <span>Iniciar PrÃ¡tica de Flashcards</span>
           </button>
         ) : null}
       </div>
 
-      {/* Barra Flutuante de Marcação de Texto */}
+      {/* Barra Flutuante de MarcaÃ§Ã£o de Texto */}
       {activeEditingHighlight && (
         <HighlightDetailPopover
           highlight={activeEditingHighlight.highlight}
@@ -2387,7 +2412,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         isOpen={isAddCardDrawerOpen}
         onClose={() => setIsAddCardDrawerOpen(false)}
         onCardSaved={(_savedCard, deckName) => {
-          showToast(`Salvo em Cartões Originais → ${deckName || 'Baralho Padrão'}!`);
+          showToast(`Salvo em CartÃµes Originais â†’ ${deckName || 'Baralho PadrÃ£o'}!`);
         }}
         editingCardId={drawerPrefill.cardId}
         initialFront={drawerPrefill.front}
@@ -2398,7 +2423,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
         initialComment={drawerPrefill.comment}
       />
 
-      {/* Caderno Lateral de Destaques & Anotações */}
+      {/* Caderno Lateral de Destaques & AnotaÃ§Ãµes */}
 
 
       {/* Toast Flutuante (acima da barra inferior mobile) */}

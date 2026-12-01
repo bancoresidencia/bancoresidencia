@@ -294,4 +294,59 @@ Com o pipeline integrado na rota `/api/ai/study-generator` e focado 100% em resu
 * **Custo Total Estimado de IA:** ~\$20 a \$30 USD (consumindo menos de 10% dos \$300 de crédito do GCP na Vertex AI).
 
 ---
-*Plano Mestre Canônico de Resumos Clínicos v3.0.0 homologado para o Banco Residência.*
+
+## 8. Contratos de Integração com as Fases Adjacentes
+
+### 8.1. Contrato com a Fase 1 (Motor Censitário)
+
+> [!IMPORTANT]
+> O Resumo Clínico é **consumidor passivo** de `focus_exam_analytics`. Ele nunca calcula estatísticas em tempo de execução. Se o foco não estiver com `status = 'certified'`, o Quality Gate **bloqueia** a geração.
+
+**Campos consumidos de `focus_exam_analytics`:**
+
+| Campo | Uso no Resumo |
+| :--- | :--- |
+| `donut_slices` | Alimenta o `UniversalRecurrenceStatsCard` e define a prioridade das seções clínicas (≥30% = Crítica) |
+| `banca_breakdown` | Popula os filtros reativos de banca no componente |
+| `top_traps` | Fornece `howItCharges` e `trapAlert` verificados por banca |
+| `total_questions` | Exibido no subtítulo do componente e no microcopy pedagógico |
+| `timeframe_range` | Exibido como "Base: 2017–2026" no cabeçalho |
+
+**Estratégia de leitura:**
+```typescript
+// No pipeline /api/ai/study-generator
+const { data: analytics } = await supabase
+  .from('focus_exam_analytics')
+  .select('focus_slug, focus, total_questions, donut_slices, banca_breakdown, top_traps, timeframe_range, status')
+  .eq('focus_slug', focusSlug)
+  .eq('status', 'certified')
+  .single();
+
+if (!analytics) {
+  // Tolerância Zero: não gera o resumo sem dados certificados
+  throw new Error(`[Fase 2] Foco "${focusSlug}" sem censo certificado. Execute o Motor Censitário primeiro.`);
+}
+```
+
+### 8.2. Contrato com a Fase 3 (Flashcards)
+
+O Resumo Clínico serve como **referência de Fact-Checking** (Quality Gate Nível 3) dos flashcards gerados pela Fase 3:
+
+- O pipeline de flashcards recebe o `study_material_id` do resumo publicado e cruza semanticamente as condutas, dosagens e critérios diagnósticos do card contra o resumo.
+- O campo `comment` de cada flashcard deve ser harmonioso com o texto correspondente da seção do resumo (tolerância zero a contradições).
+- O botão `"Consultar Resumo Completo"` exibido ao marcar `Again` abre o resumo do foco com scroll automático até a seção do subfoco do card.
+
+### 8.3. Script de Quality Gate de Design
+
+O script `scripts/validate_study_material_design.py` deve ser executado como etapa automática do pipeline de geração, antes da entrega ao painel admin:
+
+```bash
+# Execução no pipeline /api/ai/study-generator (pós-geração, pré-draft)
+python scripts/validate_study_material_design.py --stdin <<< "$RESUMO_JSON"
+# Exit 0: aprova → envia para AdminDraft
+# Exit 1: reprovado → aciona loop AutoFix (máximo MAX_AUTOFIX_ITERATIONS = 3)
+```
+
+---
+
+*Plano Mestre Canônico de Resumos Clínicos v3.1.0 — atualizado em 2026-11-29 após revisão EGM.*
