@@ -406,7 +406,7 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
       </div>
 
       {/* Navegação entre Abas de Configurações */}
-      <div className="flex bg-zinc-100 dark:bg-zinc-900/90 p-1.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 gap-1 overflow-x-auto scrollbar-none">
+      <div className="flex flex-wrap bg-zinc-100 dark:bg-zinc-900/90 p-1.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 gap-1">
         <button
           type="button"
           onClick={() => {

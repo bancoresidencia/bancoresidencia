@@ -101,12 +101,12 @@ export const HeaderStudyTimer: React.FC = () => {
       <div ref={containerRef} className="relative flex items-center shrink-0 min-w-0 max-w-full">
         {/* ── ESTADO 1: INATIVO (SELEÇÃO + BOTÃO INICIAR) ── */}
         {status === 'idle' && (
-          <div className="flex items-center gap-1 sm:gap-1.5 bg-zinc-100/80 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-1 shadow-2xs touch-manipulation">
+          <div className="flex items-center gap-1 sm:gap-1.5 bg-zinc-100/80 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-0.5 sm:p-1 shadow-2xs touch-manipulation">
             {/* Seletor com Busca por Digitação */}
             <button
               type="button"
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="px-2 sm:px-2.5 py-1.5 min-h-[34px] text-xs font-semibold rounded-xl text-zinc-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition-colors flex items-center gap-1 sm:gap-1.5 max-w-[92px] sm:max-w-[200px] truncate cursor-pointer touch-manipulation"
+              className="px-1.5 sm:px-2.5 py-1.5 min-h-[34px] text-xs font-semibold rounded-xl text-zinc-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition-colors flex items-center gap-1 sm:gap-1.5 max-w-[84px] sm:max-w-[200px] truncate cursor-pointer touch-manipulation"
               title={currentTopicDisplay ? `Matéria selecionada: ${selectedTaxonomy.rawLabel || currentTopicDisplay}` : 'Escolha o assunto'}
             >
               <BookOpen className="w-3.5 h-3.5 text-[var(--primary-color)] shrink-0" />
@@ -136,14 +136,14 @@ export const HeaderStudyTimer: React.FC = () => {
 
         {/* ── ESTADO 2: EM EXECUÇÃO (RODANDO AO VIVO) ── */}
         {status === 'running' && (
-          <div className="flex items-center gap-1 sm:gap-2 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-1 pr-1 sm:pr-1.5 shadow-2xs animate-in fade-in duration-150 max-w-full min-w-0">
+          <div className="flex items-center gap-0.5 sm:gap-2 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-0.5 sm:p-1 pr-0.5 sm:pr-1.5 shadow-2xs animate-in fade-in duration-150 max-w-full min-w-0">
             {/* Ponto Pulsante & Display hh:mm:ss */}
-            <div className="flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2 py-1 shrink-0">
-              <span className="relative flex h-2 w-2 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-1.5 px-1 sm:px-2 py-1 shrink-0">
+              <span className="relative hidden sm:flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              <span className="font-[var(--font-inter)] text-[11px] sm:text-sm font-black tabular-nums tracking-tight text-emerald-700 dark:text-emerald-300">
+              <span className="font-[var(--font-inter)] text-[10px] sm:text-sm font-black tabular-nums tracking-tight text-emerald-700 dark:text-emerald-300">
                 {formattedTime}
               </span>
             </div>
@@ -170,7 +170,7 @@ export const HeaderStudyTimer: React.FC = () => {
             <button
               type="button"
               onClick={pauseTimer}
-              className="min-h-[32px] min-w-[32px] px-2 sm:px-2.5 py-1 rounded-xl bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-contrast)] text-xs font-bold flex items-center justify-center gap-1 transition-all cursor-pointer shadow-xs active:scale-95 touch-manipulation shrink-0"
+              className="min-h-[30px] min-w-[30px] sm:min-h-[32px] sm:min-w-[32px] px-1.5 sm:px-2.5 py-1 rounded-xl bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-contrast)] text-xs font-bold flex items-center justify-center gap-1 transition-all cursor-pointer shadow-xs active:scale-95 touch-manipulation shrink-0"
               title="Pausar cronômetro"
               aria-label="Pausar cronômetro"
             >

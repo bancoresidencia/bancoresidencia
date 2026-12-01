@@ -55,7 +55,7 @@ export const Drawer: React.FC<DrawerProps> = ({
       />
       <div
         className={cn(
-          'relative z-10 flex h-full w-full flex-col bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] text-[var(--fg-primary)] shadow-2xl',
+          'relative z-10 flex h-dvh max-h-dvh w-full max-w-[92vw] sm:max-w-full flex-col bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] text-[var(--fg-primary)] shadow-2xl pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)]',
           side === 'right'
             ? 'border-l border-[var(--border-default)] rounded-l-2xl'
             : 'border-r border-[var(--border-default)] rounded-r-2xl',

@@ -31,7 +31,7 @@
   --radius-card: 1rem;       /* 16px — rounded-2xl */
   --radius-pill: 9999px;     /* rounded-full */
 
-  /* Escala Tipográfica Travada (Inter) */
+  /* Escala Tipográfica Travada (Inter) — Desktop/Tablet (sm+) */
   --ds-h1-size: 1.5rem;      /* 24px */
   --ds-h2-size: 1.125rem;    /* 18px */
   --ds-h3-size: 0.9375rem;   /* 15px */
@@ -39,10 +39,25 @@
   --ds-body-reading: 0.9375rem; /* 15px */
   --ds-body-ui: 0.875rem;    /* 14px */
   --ds-overline-size: 0.6875rem; /* 11px */
+  --ds-kpi-size: 1.5rem;     /* 24px */
 
   /* Motion curto e determinístico (GPU-only) */
   --ds-duration-fast: 150ms;
   --ds-duration-base: 200ms;
+}
+
+/* Escala Tipográfica Mobile (< 640px) — Proporcional e legível em smartphones Android/iOS */
+@media (max-width: 639px) {
+  :root {
+    --ds-h1-size: 1.25rem;        /* 20px */
+    --ds-h2-size: 1rem;           /* 16px */
+    --ds-h3-size: 0.875rem;       /* 14px */
+    --ds-h4-size: 0.8125rem;      /* 13px */
+    --ds-body-reading: 0.875rem;  /* 14px */
+    --ds-body-ui: 0.8125rem;      /* 13px */
+    --ds-overline-size: 0.625rem; /* 10px */
+    --ds-kpi-size: 1.25rem;       /* 20px */
+  }
 }
 
 .dark {

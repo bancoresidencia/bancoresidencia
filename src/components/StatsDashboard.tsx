@@ -1266,8 +1266,8 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
           BARRA SUPERIOR: NAVEGAÇÃO DE ABAS + PERÍODO + FILTROS DE BANCAS
       ========================================================================== */}
       <div className="md:sticky md:top-[calc(4rem+env(safe-area-inset-top,0px))] z-20 -mx-4 px-4 sm:-mx-6 sm:px-6 py-3 bg-[var(--bg-page)]/95 dark:bg-[#09090b]/95 backdrop-blur-md border-b border-[var(--card-border)] shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3 transition-colors">
-        {/* Lado Esquerdo: Abas Principais Segmentadas (scroll horizontal limpo sem cortar Tempo de Estudo no mobile) */}
-        <div className="flex items-center gap-1.5 bg-[var(--bg-card)] p-1.5 rounded-xl border border-[var(--card-border)] w-full lg:w-fit max-w-full overflow-x-auto scrollbar-none">
+        {/* Lado Esquerdo: Abas Principais Segmentadas (quebra limpa no mobile sem cortar Tempo de Estudo) */}
+        <div className="flex flex-wrap items-center gap-1.5 bg-[var(--bg-card)] p-1.5 rounded-xl border border-[var(--card-border)] w-full lg:w-fit max-w-full">
           <button
             type="button"
             onClick={() => setActiveSubTab('overview')}

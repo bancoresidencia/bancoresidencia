@@ -235,7 +235,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
   ];
 
   return (
-    <div ref={containerRef} className="relative flex-1 min-w-0 max-w-2xl mx-0.5 sm:mx-4">
+    <div ref={containerRef} className="relative flex items-center shrink-0 sm:shrink sm:flex-1 min-w-0 max-w-2xl mx-0 sm:mx-4">
       {/* Backdrop mobile quando a busca está expandida */}
       {isOpen && (
         <div
@@ -247,12 +247,28 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
         />
       )}
 
+      {/* Gatilho compacto no mobile (< 640px) para evitar colapso/overflow na topbar */}
+      {!isOpen && (
+        <button
+          type="button"
+          onClick={() => {
+            setIsOpen(true);
+            setTimeout(() => inputRef.current?.focus(), 20);
+          }}
+          aria-label="Abrir pesquisa global"
+          title="Buscar questões, temas ou bancas"
+          className="sm:hidden h-9 w-9 rounded-xl flex items-center justify-center bg-zinc-100/90 dark:bg-zinc-900/90 border border-zinc-200/90 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer shrink-0 touch-manipulation"
+        >
+          <Search className="w-4 h-4" />
+        </button>
+      )}
+
       {/* Barra de Pesquisa (expande para largura total no topo em telas mobile ao focar) */}
       <div
-        className={`flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-4 py-2 rounded-2xl border transition-all duration-200 touch-manipulation ${
+        className={`items-center gap-2 sm:gap-2.5 px-2.5 sm:px-4 py-2 rounded-2xl border transition-all duration-200 touch-manipulation ${
           isOpen
-            ? 'fixed inset-x-2.5 top-[calc(0.5rem+env(safe-area-inset-top,0px))] z-50 sm:static sm:inset-auto sm:z-auto bg-white dark:bg-[var(--bg-card)] ring-2 shadow-xl sm:shadow-lg'
-            : 'bg-zinc-100/90 dark:bg-zinc-900/90 hover:bg-zinc-100 dark:hover:bg-zinc-900 border-zinc-200/90 dark:border-zinc-800'
+            ? 'flex fixed inset-x-2.5 top-[calc(0.5rem+env(safe-area-inset-top,0px))] z-50 sm:static sm:inset-auto sm:z-auto sm:w-full bg-white dark:bg-[var(--bg-card)] ring-2 shadow-xl sm:shadow-lg'
+            : 'hidden sm:flex sm:w-full bg-zinc-100/90 dark:bg-zinc-900/90 hover:bg-zinc-100 dark:hover:bg-zinc-900 border-zinc-200/90 dark:border-zinc-800'
         }`}
         style={{
           borderColor: isOpen ? accentConfig.primaryHex : undefined,

@@ -1778,7 +1778,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
           </div>
 
           {/* Canto Superior Direito: Ações (Criar Flashcards, Detalhes, Rever Rascunho, Salvar na Pasta, Anotação) + Contador da Questão */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0 max-w-full">
             {/* Botão Criar Flashcards (simples, ao lado de Visualizar detalhes) */}
             <Button
               type="button"

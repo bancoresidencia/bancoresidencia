@@ -23,11 +23,11 @@ export const KpiCard: React.FC<KpiCardProps> = ({
   return (
     <div
       className={cn(
-        'rounded-2xl border border-[var(--border-default)] bg-[var(--bg-card)] p-4 sm:p-5 flex flex-col justify-between gap-2',
+        'min-w-0 max-w-full rounded-2xl border border-[var(--border-default)] bg-[var(--bg-card)] p-3.5 sm:p-5 flex flex-col justify-between gap-1.5 sm:gap-2',
         className
       )}
     >
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2 min-w-0">
         <span className="ds-overline truncate">{label}</span>
         {icon && (
           <span
@@ -42,8 +42,8 @@ export const KpiCard: React.FC<KpiCardProps> = ({
         )}
       </div>
 
-      <div className="flex items-baseline gap-2">
-        <span className="ds-kpi text-2xl font-extrabold text-[var(--fg-primary)]">
+      <div className="flex items-baseline gap-2 min-w-0">
+        <span className="ds-kpi text-xl sm:text-2xl font-extrabold text-[var(--fg-primary)] truncate">
           {value}
         </span>
         {delta && (

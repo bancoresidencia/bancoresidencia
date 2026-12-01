@@ -28,7 +28,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             'border border-zinc-200 dark:border-zinc-800 transition-all duration-150',
             'focus-visible:outline-none focus-visible:border-[var(--primary-color,#2563eb)] focus-visible:ring-2 focus-visible:ring-[var(--glow-color,rgba(37,99,235,0.25))]',
             'disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-zinc-100 dark:disabled:bg-zinc-900',
-            size === 'sm' ? 'h-8 text-xs px-3' : 'h-10 text-sm px-3.5',
+            size === 'sm' ? 'h-8 text-xs px-3' : 'h-10 text-base sm:text-sm px-3.5',
             leftIcon && (size === 'sm' ? 'pl-8' : 'pl-9'),
             rightIcon && (size === 'sm' ? 'pr-8' : 'pr-9'),
             Boolean(error) && 'border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/20',

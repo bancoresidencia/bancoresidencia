@@ -171,7 +171,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   const isUserFree = !user?.subscriptionPlan || user?.subscriptionPlan === 'free' || isSubscriptionExpired;
 
   return (
-    <div className="min-h-screen bg-[var(--bg-page,#fafafa)] dark:bg-[var(--background,#09090b)] text-[var(--foreground,#18181b)] flex font-sans transition-colors duration-200">
+    <div className="min-h-dvh max-w-full overflow-x-clip bg-[var(--bg-page,#fafafa)] dark:bg-[var(--background,#09090b)] text-[var(--foreground,#18181b)] flex font-sans transition-colors duration-200">
       {/* 1. Barra Lateral de Navegação (Desktop) */}
       <Sidebar
         modalidade={performanceFilters.modalidade}
@@ -185,7 +185,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       <div className="flex-1 flex flex-col min-w-0 overflow-x-clip">
         {/* Cabeçalho Fixo Superior com Glassmorphism */}
         <header className="sticky top-0 z-30 bg-[var(--bg-card,#ffffff)]/85 dark:bg-[var(--card,#121215)]/85 backdrop-blur-md border-b border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)]/80 transition-colors duration-200 pt-[env(safe-area-inset-top,0px)]">
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="max-w-7xl mx-auto px-2 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1 sm:gap-3 min-w-0">
             {/* Botão Mobile para abrir navegação */}
             <div className="md:hidden flex items-center shrink-0">
               <Button
@@ -250,7 +250,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
             />
 
             {/* Controles da Direita: Tema + Botão PRO Sóbrio + Perfil */}
-            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
               <ThemeSelector compact={true} />
 
               {/* Botão Ver Planos */}
@@ -259,7 +259,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                   <Button
                     variant="primary"
                     size="sm"
-                    className="px-2.5 sm:px-3 shadow-sm font-bold touch-manipulation"
+                    className="px-2 sm:px-3 text-[11px] sm:text-xs shadow-sm font-bold touch-manipulation"
                     title="Conhecer Planos e Desbloquear Acesso Completo"
                   >
                     <span className="tracking-tight whitespace-nowrap">
@@ -616,7 +616,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
           onClick={() => setMobileMenuOpen(false)}
         >
           <div
-            className="w-76 max-w-[84vw] h-full bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] px-4 pt-[max(1rem,env(safe-area-inset-top,0px))] pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] shadow-2xl overflow-y-auto overscroll-contain"
+            className="w-76 max-w-[84vw] h-dvh max-h-dvh bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] px-4 pt-[max(1rem,env(safe-area-inset-top,0px))] pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] shadow-2xl overflow-y-auto overscroll-contain"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3.5 border-b border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)]">

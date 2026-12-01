@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="988dfaa2-d422-4120-a3ce-02cd2e52354f" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/AGENTS.md" beforeDir="false" afterPath="$PROJECT_DIR$/AGENTS.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/gabaritos_rescue/web_gabaritos_candidates.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/gabaritos_rescue/web_gabaritos_candidates.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/images_para_correcao/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/images_para_correcao/manifest.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/image_triage_guard.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/image_triage_guard.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/image_triage_server.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/image_triage_server.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/rescue_gabaritos_web.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/rescue_gabaritos_web.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(platform)/questoes/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(platform)/questoes/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/api/student/bootstrap/route.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/api/student/bootstrap/route.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/AdvancedQuestionFilters.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/AdvancedQuestionFilters.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/PracticeExam.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/PracticeExam.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/StatsDashboard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/StatsDashboard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/StudentHomeDashboard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/StudentHomeDashboard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/context/StudentDataContext.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/context/StudentDataContext.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/canonicalBancasDirectory.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/canonicalBancasDirectory.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/canonicalInstitutions.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/canonicalInstitutions.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/certifiedExamsQuestions/part0.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/certifiedExamsQuestions/part0.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/certifiedExamsQuestions/part1.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/certifiedExamsQuestions/part1.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/certifiedExamsQuestions/part2.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/certifiedExamsQuestions/part2.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/certifiedExamsQuestions/part3.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/certifiedExamsQuestions/part3.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/certifiedExamsQuestions/part4.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/certifiedExamsQuestions/part4.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/certifiedExamsQuestions/part5.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/certifiedExamsQuestions/part5.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/certifiedExamsSummary.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/certifiedExamsSummary.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/officialExamsData.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/officialExamsData.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/services/questionService.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/questionService.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/exams_api.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/tests/exams_api.test.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/provas_quality_gate.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/tests/provas_quality_gate.test.ts" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000000068492794" />
+      <entry key="MS500" value="1.0379318288632084" />
+      <entry key="S2" value="2.5740179456214283" />
+      <entry key="S5" value="6.562443542035993" />
+      <entry key="S10" value="11.124199936030042" />
+      <entry key="S30" value="20.652123684314926" />
+      <entry key="S60" value="28.14013349276632" />
+      <entry key="M2" value="35.30827893036593" />
+      <entry key="M5" value="43.22228730491384" />
+      <entry key="M10" value="49.83233848777402" />
+      <entry key="M15" value="55.72596094300018" />
+      <entry key="M30" value="77.93129285188779" />
+      <entry key="H1" value="124.64961838142537" />
+      <entry key="H2" value="182.1206212985886" />
+      <entry key="H4" value="229.20676795507782" />
+      <entry key="D1" value="283.1634783266047" />
+      <entry key="W1" value="294.1192127492336" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="1.3287769594163726E-242" />
+      <entry key="S5" value="1.775745961261898E-97" />
+      <entry key="S10" value="4.21396008673777E-49" />
+      <entry key="S30" value="7.497160457950792E-17" />
+      <entry key="S60" value="8.65861447227602E-9" />
+      <entry key="M2" value="9.30516765000459E-5" />
+      <entry key="M5" value="0.024412953911639203" />
+      <entry key="M10" value="0.1589327763512268" />
+      <entry key="M15" value="0.30950274102990866" />
+      <entry key="M30" value="0.677993941715739" />
+      <entry key="H1" value="1.1072634473247678" />
+      <entry key="H2" value="1.4677194257499677" />
+      <entry key="H4" value="1.7072614892918445" />
+      <entry key="D1" value="1.946973916616508" />
+      <entry key="W1" value="1.992313157377159" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9075191614554408" />
+      <entry key="MS500" value="1.0179571859875727" />
+      <entry key="S2" value="2.5617008904856373" />
+      <entry key="S5" value="6.550256644369459" />
+      <entry key="S10" value="11.113885330909381" />
+      <entry key="S30" value="20.645406103214082" />
+      <entry key="S60" value="28.135508023091585" />
+      <entry key="M2" value="35.305480877766506" />
+      <entry key="M5" value="43.245195597196975" />
+      <entry key="M10" value="49.99017420945819" />
+      <entry key="M15" value="56.03447350511862" />
+      <entry key="M30" value="78.60835449879131" />
+      <entry key="H1" value="125.75602459419952" />
+      <entry key="H2" value="183.5876906600229" />
+      <entry key="H4" value="230.91361694480665" />
+      <entry key="D1" value="285.1103671221462" />
+      <entry key="W1" value="296.11151327609275" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MqwDYV2OazwrO3dmeeW1oxlAyD" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.air.settings.ai.providers&quot;
+  }
+}</component>
+  <component name="RunManager" selected="npm.Next.js: server-side">
+    <configuration name="Next.js: debug client-side" type="JavascriptDebugType" uri="http://localhost:3000/">
+      <method v="2" />
+    </configuration>
+    <configuration name="Next.js: server-side" type="js.build_tools.npm">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="dev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="988dfaa2-d422-4120-a3ce-02cd2e52354f" name="Changes" comment="" />
+      <created>1796091289523</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796091289523</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
+</project>

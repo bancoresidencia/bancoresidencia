@@ -1023,8 +1023,8 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
         />
 
         {/* Seletor de Modo: Cartões do HR vs. Cartões Originais vs. Personalizados */}
-        <div className="flex items-center justify-between border-b border-zinc-200/80 dark:border-zinc-800/80 pb-2 pt-1 gap-2">
-          <div className="flex items-center gap-1.5 min-w-max overflow-x-auto scrollbar-none">
+        <div className="flex items-start sm:items-center justify-between border-b border-zinc-200/80 dark:border-zinc-800/80 pb-2 pt-1 gap-2 min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
             <button
               type="button"
               onClick={() => setFlashcardTab('br')}

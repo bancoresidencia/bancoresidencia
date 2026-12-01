@@ -119,7 +119,7 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
         onPointerDown={(e) => e.stopPropagation()}
         aria-label={open ? 'Desativar Caneta Médica' : 'Ativar Caneta Médica'}
         title={open ? 'Desativar barra da caneta' : 'Ativar barra da caneta médica (S Pen)'}
-        className={`fixed bottom-5 right-5 z-[55] w-12 h-12 rounded-full shadow-[0_12px_36px_rgba(0,0,0,0.6)] flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer ${
+        className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:bottom-5 right-3.5 md:right-5 z-[55] w-11 h-11 sm:w-12 sm:h-12 rounded-full shadow-[0_12px_36px_rgba(0,0,0,0.6)] flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer ${
           open
             ? 'bg-emerald-600 hover:bg-emerald-500 border border-emerald-400 text-white ring-4 ring-emerald-500/25 scale-105'
             : 'bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-300 hover:text-white backdrop-blur-md hover:scale-105'

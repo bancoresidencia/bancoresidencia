@@ -12,8 +12,8 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          'rounded-2xl bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] text-[var(--foreground,#18181b)] border border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)] transition-all duration-200',
-          !noPadding && 'p-4 sm:p-5',
+          'min-w-0 max-w-full rounded-2xl bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] text-[var(--foreground,#18181b)] border border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)] transition-all duration-200',
+          !noPadding && 'p-3.5 sm:p-5',
           variant === 'interactive' &&
             'hover:border-zinc-400 dark:hover:border-zinc-600 hover:shadow-sm cursor-pointer active:scale-[0.995]',
           variant === 'bordered' && 'border-2',

@@ -1207,8 +1207,8 @@ export const QuestoesView: React.FC = () => {
                     </button>
                   </div>
 
-                  {/* Direita: Ferramentas de Estudo (Scroll horizontal limpo sem cortar popovers flutuantes) */}
-                  <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0 border-t lg:border-t-0 pt-1.5 lg:pt-0 border-zinc-100 dark:border-zinc-800 overflow-x-auto max-w-full no-scrollbar">
+                  {/* Direita: Ferramentas de Estudo (Quebra de linha limpa no mobile, sem corte lateral) */}
+                  <div className="flex flex-wrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0 border-t lg:border-t-0 pt-1.5 lg:pt-0 border-zinc-100 dark:border-zinc-800 max-w-full">
                     {/* Relógios de Performance: Tempo na Questão e Tempo Total */}
                     <div className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xs shrink-0">
                       {isTimerVisible ? (

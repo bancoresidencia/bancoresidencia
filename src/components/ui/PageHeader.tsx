@@ -26,16 +26,16 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
       <div className="flex items-start gap-3 min-w-0">
         {icon && (
           <div
-            className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--primary-color)]"
+            className="mt-0.5 flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--primary-color)]"
             aria-hidden="true"
           >
             {icon}
           </div>
         )}
-        <div className="min-w-0">
-          <h1 className="ds-h1 truncate">{title}</h1>
+        <div className="min-w-0 flex-1">
+          <h1 className="ds-h1 break-words">{title}</h1>
           {subtitle && (
-            <p className="mt-0.5 text-sm text-[var(--fg-muted)] leading-snug">
+            <p className="mt-0.5 text-xs sm:text-sm text-[var(--fg-muted)] leading-snug">
               {subtitle}
             </p>
           )}

@@ -32,7 +32,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             id={selectId}
             className={cn(
               'w-full appearance-none rounded-xl border bg-[var(--bg-input,#ffffff)] dark:bg-[var(--bg-input,#18181b)]',
-              'px-3 py-2 pr-9 text-sm text-[var(--fg-primary)] transition-colors duration-150',
+              'px-3 py-2 pr-9 text-base sm:text-sm text-[var(--fg-primary)] transition-colors duration-150',
               'focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]/30 focus:border-[var(--primary-color)]',
               'disabled:cursor-not-allowed disabled:opacity-50',
               error

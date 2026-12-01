@@ -30,7 +30,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           id={textareaId}
           className={cn(
             'w-full rounded-xl border bg-[var(--bg-input,#ffffff)] dark:bg-[var(--bg-input,#18181b)]',
-            'px-3 py-2 text-sm text-[var(--fg-primary)] placeholder:text-zinc-400 dark:placeholder:text-zinc-500',
+            'px-3 py-2 text-base sm:text-sm text-[var(--fg-primary)] placeholder:text-zinc-400 dark:placeholder:text-zinc-500',
             'transition-colors duration-150',
             'focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]/30 focus:border-[var(--primary-color)]',
             'disabled:cursor-not-allowed disabled:opacity-50',

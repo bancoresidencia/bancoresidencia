@@ -3082,7 +3082,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                       </div>
 
                       {/* Título Conversacional Direto com o Nome do Aluno */}
-                      <h1 className="font-heading text-2xl sm:text-[26px] font-extrabold tracking-[-0.028em] text-zinc-950 dark:text-white leading-tight">
+                      <h1 className="font-heading text-xl sm:text-[26px] font-extrabold tracking-[-0.028em] text-zinc-950 dark:text-white leading-tight break-words">
                         <span>{greeting.text}, </span>
                         <span
                           className="inline-block"
@@ -3142,24 +3142,24 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                     </div>
 
                     {/* KPIs Laterais com Superfície Padrão Landing Page */}
-                    <div className="flex flex-row sm:flex-col lg:flex-row items-center gap-2.5 shrink-0">
+                    <div className="grid grid-cols-2 sm:flex sm:flex-col lg:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 w-full sm:w-auto shrink-0 min-w-0">
                       {/* Tempo Estudado Hoje */}
                       <div
                         onClick={() => onNavigate('stats')}
                         title="Tempo de estudo acumulado hoje no cronômetro da agenda. Clique para abrir seu desempenho detalhado."
-                        className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-zinc-50/90 dark:bg-zinc-900/70 border border-zinc-200/90 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all cursor-pointer shadow-xs min-w-[140px]"
+                        className="flex items-center gap-2 sm:gap-3 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-zinc-50/90 dark:bg-zinc-900/70 border border-zinc-200/90 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all cursor-pointer shadow-xs min-w-0 sm:min-w-[140px]"
                       >
                         <div
-                          className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 shadow-2xs"
+                          className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0 shadow-2xs"
                           style={{
                             backgroundColor: accentConfig.bgRgba,
                             color: accentConfig.primaryHex
                           }}
                         >
-                          <Clock className="w-4 h-4" />
+                          <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         </div>
-                        <div>
-                          <div className="text-sm sm:text-base font-black font-sans tracking-tight leading-none text-zinc-900 dark:text-zinc-100 tabular-nums">
+                        <div className="min-w-0 flex-1">
+                          <div className="text-xs sm:text-base font-black font-sans tracking-tight leading-none text-zinc-900 dark:text-zinc-100 tabular-nums truncate">
                             {formattedTodayStudy}
                           </div>
                           <div className="text-[10px] sm:text-[11px] font-medium text-zinc-500 dark:text-zinc-400 flex items-center gap-1 leading-none mt-1 truncate">
@@ -3173,24 +3173,24 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                       </div>
 
                       {/* Prova Alvo */}
-                      <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-zinc-50/90 dark:bg-zinc-900/70 border border-zinc-200/90 dark:border-zinc-800 min-w-[140px] shadow-xs">
+                      <div className="flex items-center gap-2 sm:gap-3 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-zinc-50/90 dark:bg-zinc-900/70 border border-zinc-200/90 dark:border-zinc-800 min-w-0 sm:min-w-[140px] shadow-xs">
                         <div
-                          className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 shadow-2xs"
+                          className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0 shadow-2xs"
                           style={{
                             backgroundColor: accentConfig.timeAccent?.bgRgba || accentConfig.bgRgba,
                             color: accentConfig.timeAccent?.hex || accentConfig.primaryHex
                           }}
                         >
-                          <CalendarDays className="w-4 h-4" />
+                          <CalendarDays className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         </div>
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <div
-                            className="text-sm sm:text-base font-black font-sans tracking-tight leading-none"
+                            className="text-xs sm:text-base font-black font-sans tracking-tight leading-none truncate"
                             style={{ color: accentConfig.timeAccent?.hex || accentConfig.primaryHex }}
                           >
                             {targetDaysLeft === 1 ? '1 dia' : `${targetDaysLeft} dias`}
                           </div>
-                          <div className="text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400 font-medium truncate max-w-[120px] mt-1" title={targetExamName}>
+                          <div className="text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400 font-medium truncate max-w-full sm:max-w-[120px] mt-1" title={targetExamName}>
                             p/ {targetExamName}
                           </div>
                         </div>
@@ -3353,10 +3353,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         </div>
                       </form>
                     ) : (
-                      <div className="sequence-progress pt-2 pb-1 flex items-center gap-3.5 sm:gap-5">
+                      <div className="sequence-progress pt-2 pb-1 flex items-center gap-2.5 sm:gap-5 min-w-0">
                         {/* Bloco Sequência à Esquerda: Número ao lado de Dia / Consecutivo empilhados */}
-                        <div className="flex items-center gap-2.5 shrink-0">
-                          <span className="text-3xl sm:text-4xl font-black font-sans tracking-tight text-zinc-900 dark:text-zinc-100 leading-none tabular-nums">
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="text-2xl sm:text-4xl font-black font-sans tracking-tight text-zinc-900 dark:text-zinc-100 leading-none tabular-nums">
                             {stats.streakDays}
                           </span>
                           <div className="flex flex-col justify-center leading-none">

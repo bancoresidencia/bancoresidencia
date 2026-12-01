@@ -49,7 +49,7 @@ export const ThemeSelector: React.FC<{ compact?: boolean }> = ({ compact = false
           aria-haspopup="true"
           title={`Personalizar tema e cores (Tema ativo: ${currentAccent.label})`}
           aria-label={`Personalizar tema e cores (Tema ativo: ${currentAccent.label})`}
-          className="h-9 min-h-[36px] px-2.5 rounded-full flex items-center justify-center gap-1.5 bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)] hover:border-zinc-300 dark:hover:border-zinc-700 transition-all cursor-pointer shadow-xs hover:scale-105 active:scale-95 shrink-0"
+          className="h-8 sm:h-9 min-h-[34px] px-2 sm:px-2.5 rounded-full flex items-center justify-center gap-1 sm:gap-1.5 bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)] hover:border-zinc-300 dark:hover:border-zinc-700 transition-all cursor-pointer shadow-xs hover:scale-105 active:scale-95 shrink-0"
         >
           <span
             className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full shadow-xs border border-black/10 dark:border-white/20 transition-transform shrink-0"

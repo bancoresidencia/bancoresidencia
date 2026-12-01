@@ -108,7 +108,7 @@ export const FocusChecklistHeader: React.FC<FocusChecklistHeaderProps> = ({
 
         {/* Controles à direita (somente no Checklist Oficial) */}
         {checklistMode === 'official' && (
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
             {(onExpandAll || onCollapseAll) && (
               <button
                 type="button"
@@ -164,7 +164,7 @@ export const FocusChecklistHeader: React.FC<FocusChecklistHeaderProps> = ({
           </div>
 
           {/* Filtros de Status + Alta Incidência */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
+          <div className="flex flex-wrap items-center gap-1.5 min-w-0 max-w-full">
             {(['all', 'pending', 'studied', 'with_revision'] as const).map((st) => (
               <button
                 key={st}
