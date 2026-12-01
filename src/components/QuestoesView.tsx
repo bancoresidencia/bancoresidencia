@@ -46,6 +46,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { useSubscription } from '@/context/SubscriptionContext';
 import { useStudentData } from '@/context/StudentDataContext';
 import { useStudyTimer } from '@/context/StudyTimerContext';
+import { useImmersiveMode } from '@/context/ImmersiveModeContext';
 import { deduceStudyTaxonomy } from '@/utils/taxonomyDeduction';
 import {
   fetchQuestionsFromSupabase,
@@ -125,6 +126,8 @@ export const QuestoesView: React.FC = () => {
   // Modo do Banco: 'filtros' | 'resolucao' | 'resultado'
   const initialMode = searchParams.get('mode') === 'resolucao' ? 'resolucao' : 'filtros';
   const [bancoMode, setBancoMode] = useState<'resolucao' | 'filtros' | 'resultado'>(initialMode);
+  const { setIsImmersiveSolving } = useImmersiveMode();
+  const [isMobileToolbarExpanded, setIsMobileToolbarExpanded] = useState(false);
 
   // Modo de Exibição de Resolução: Paginado (1 questão por vez) vs Rolamento Contínuo (scroll de prova)
   const [viewLayout, setViewLayout] = useState<'paginated' | 'scroll'>(() => {
@@ -600,6 +603,18 @@ export const QuestoesView: React.FC = () => {
   const visibleQuestions = useMemo(() => {
     return supabaseQuestions;
   }, [supabaseQuestions]);
+
+  // Ativa o modo imersivo (oculta a barra superior do AppShell) apenas durante a resolução ativa
+  useEffect(() => {
+    const isSolving = bancoMode === 'resolucao' && visibleQuestions.length > 0;
+    setIsImmersiveSolving(isSolving);
+    if (!isSolving) {
+      setIsMobileToolbarExpanded(false);
+    }
+    return () => {
+      setIsImmersiveSolving(false);
+    };
+  }, [bancoMode, visibleQuestions.length, setIsImmersiveSolving]);
 
   // Auto-Prefetch da próxima página em segundo plano (Pilar 1 da Arquitetura Híbrida)
   // Quando o aluno estiver na questão 14 de 20 (a 6 questões do fim do buffer atual),
@@ -1115,17 +1130,73 @@ export const QuestoesView: React.FC = () => {
         <div className="space-y-5 animate-in fade-in duration-200">
           {visibleQuestions.length > 0 ? (
             <>
-              {/* BARRA SUPERIOR SEQUENCIAL (ERGONÔMICA MOBILE & SEM CLIPPING DE POPOVERS) */}
-              <div className="relative sticky top-[calc(4rem+env(safe-area-inset-top,0px))] z-20 bg-white/95 dark:bg-[#121215]/95 backdrop-blur-md border border-zinc-200/90 dark:border-zinc-800/80 rounded-2xl px-2.5 sm:px-4 py-2 sm:py-2.5 shadow-sm flex flex-col gap-2 transition-colors touch-manipulation">
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 lg:gap-3">
-                  {/* Esquerda: Botão Voltar + Progresso Circular Retrátil + Botão Finalizar rápido no Mobile */}
+              {/* BARRA SUPERIOR SEQUENCIAL (MODO IMERSIVO: RECOLHIDA POR PADRÃO NO MOBILE + CRONÔMETRO DESTACADO NO PC) */}
+              <div className="relative sticky top-[max(0.5rem,env(safe-area-inset-top,0px))] z-20 bg-white/95 dark:bg-[#121215]/95 backdrop-blur-md border border-zinc-200/90 dark:border-zinc-800/80 rounded-2xl px-2.5 sm:px-4 py-1.5 sm:py-2.5 shadow-sm flex flex-col gap-2 transition-colors touch-manipulation">
+                {/* Micro-barra compacta exclusiva para Mobile (< md): Voltar + Resumo/Cronômetro + Expandir Ferramentas */}
+                <div className="flex md:hidden items-center justify-between gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={handleReturnToFilters}
+                    className="w-9 h-9 flex items-center justify-center rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800/80 dark:hover:bg-zinc-700/80 border border-zinc-200/80 dark:border-zinc-700/60 text-zinc-700 dark:text-zinc-200 transition-all cursor-pointer shadow-xs group shrink-0 active:scale-95 touch-manipulation"
+                    title="Voltar aos Filtros (Esc)"
+                    aria-label="Voltar"
+                  >
+                    <ArrowLeft className="w-4 h-4 text-zinc-600 dark:text-zinc-300 group-hover:-translate-x-0.5 transition-transform" />
+                  </button>
+
+                  {(() => {
+                    const answeredCount = visibleQuestions.filter((q) => !!sessionAnswers[q.id]).length;
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => setIsMobileToolbarExpanded((prev) => !prev)}
+                        className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-xs font-bold text-zinc-800 dark:text-zinc-100 min-w-0 truncate cursor-pointer active:scale-98 touch-manipulation"
+                        title="Expandir ou recolher barra de progresso e ferramentas"
+                      >
+                        <span className="tabular-nums font-extrabold">
+                          {answeredCount}/{visibleQuestions.length}
+                        </span>
+                        {isTimerVisible && (
+                          <>
+                            <span className="text-zinc-300 dark:text-zinc-700">•</span>
+                            <span className="inline-flex items-center gap-1 font-mono tabular-nums text-emerald-600 dark:text-emerald-400 font-extrabold">
+                              {timerStatus === 'running' && (
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                              )}
+                              {formatTimer(elapsedSeconds)}
+                            </span>
+                          </>
+                        )}
+                      </button>
+                    );
+                  })()}
+
+                  <button
+                    type="button"
+                    onClick={() => setIsMobileToolbarExpanded((prev) => !prev)}
+                    aria-expanded={isMobileToolbarExpanded}
+                    className={`flex items-center gap-1.5 px-2.5 h-9 rounded-xl border text-xs font-bold transition-all cursor-pointer shrink-0 active:scale-95 touch-manipulation ${
+                      isMobileToolbarExpanded
+                        ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)] text-[var(--primary-color)]'
+                        : 'bg-zinc-100 dark:bg-zinc-800/80 border-zinc-200/80 dark:border-zinc-700/60 text-zinc-700 dark:text-zinc-200'
+                    }`}
+                    title={isMobileToolbarExpanded ? 'Ocultar barra de ferramentas' : 'Mostrar barra de ferramentas e progresso'}
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5" />
+                    <span>{isMobileToolbarExpanded ? 'Ocultar' : 'Barra'}</span>
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isMobileToolbarExpanded ? 'rotate-180' : ''}`} />
+                  </button>
+                </div>
+
+                <div className={`${isMobileToolbarExpanded ? 'flex border-t border-zinc-100 dark:border-zinc-800 pt-2' : 'hidden md:flex'} flex-col lg:flex-row lg:items-center justify-between gap-2 lg:gap-3`}>
+                  {/* Esquerda: Botão Voltar (Desktop) + Progresso Circular Retrátil + Botão Finalizar rápido no Mobile */}
                   <div className="flex items-center justify-between lg:justify-start gap-2 sm:gap-3">
                     <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                      {/* Botão de Retorno à Página Anterior */}
+                      {/* Botão de Retorno à Página Anterior (Desktop md+, pois mobile já tem na micro-barra) */}
                       <button
                         type="button"
                         onClick={handleReturnToFilters}
-                        className="w-9 h-9 flex items-center justify-center rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800/80 dark:hover:bg-zinc-700/80 border border-zinc-200/80 dark:border-zinc-700/60 text-zinc-700 dark:text-zinc-200 transition-all cursor-pointer shadow-xs group shrink-0 active:scale-95 touch-manipulation"
+                        className="hidden md:flex w-9 h-9 items-center justify-center rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800/80 dark:hover:bg-zinc-700/80 border border-zinc-200/80 dark:border-zinc-700/60 text-zinc-700 dark:text-zinc-200 transition-all cursor-pointer shadow-xs group shrink-0 active:scale-95 touch-manipulation"
                         title="Voltar aos Filtros (Esc)"
                         aria-label="Voltar"
                       >
@@ -1209,30 +1280,47 @@ export const QuestoesView: React.FC = () => {
 
                   {/* Direita: Ferramentas de Estudo (Quebra de linha limpa no mobile, sem corte lateral) */}
                   <div className="flex flex-wrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0 border-t lg:border-t-0 pt-1.5 lg:pt-0 border-zinc-100 dark:border-zinc-800 max-w-full">
-                    {/* Relógios de Performance: Tempo na Questão e Tempo Total */}
-                    <div className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xs shrink-0">
+                    {/* Relógios de Performance em Destaque (substitui o cronômetro do header no modo imersivo) */}
+                    <div
+                      className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl border shadow-xs shrink-0 transition-colors ${
+                        !isTimerVisible
+                          ? 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800'
+                          : timerStatus === 'running'
+                            ? 'bg-emerald-500/10 border-emerald-500/35'
+                            : timerStatus === 'paused'
+                              ? 'bg-amber-500/10 border-amber-500/35'
+                              : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800'
+                      }`}
+                    >
                       {isTimerVisible ? (
                         <>
                           {/* Tempo na Questão Atual */}
                           <div
-                            className="flex items-center gap-1 text-[11px] font-bold text-zinc-700 dark:text-zinc-200"
+                            className="flex items-center gap-1 text-xs font-bold text-zinc-700 dark:text-zinc-200"
                             title="Tempo gasto na questão atual (reinicia a cada avanço/retrocesso)"
                           >
                             <Timer className="w-3.5 h-3.5 text-[var(--primary-color)] shrink-0" />
-                            <span className="font-mono tabular-nums">{formatTimer(questionTimer)}</span>
-                            <span className="text-[9px] uppercase font-semibold text-zinc-400 dark:text-zinc-500">Q</span>
+                            <span className="font-mono tabular-nums font-extrabold">{formatTimer(questionTimer)}</span>
+                            <span className="text-[9px] uppercase font-bold text-zinc-400 dark:text-zinc-500">Q</span>
                           </div>
 
                           <span className="text-zinc-300 dark:text-zinc-700 font-light">|</span>
 
-                          {/* Tempo Total Acumulado (Fonte Única da Verdade) */}
+                          {/* Tempo Total Acumulado (Destaque Principal) */}
                           <div
-                            className="flex items-center gap-1 text-[11px] font-bold text-zinc-700 dark:text-zinc-200"
+                            className="flex items-center gap-1.5 text-xs sm:text-sm font-black text-emerald-700 dark:text-emerald-300"
                             title="Tempo total acumulado nesta sessão de estudos"
                           >
-                            <Clock className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                            <span className="font-mono tabular-nums">{formatTimer(elapsedSeconds)}</span>
-                            <span className="hidden xs:inline text-[9px] uppercase font-semibold text-zinc-400 dark:text-zinc-500">Total</span>
+                            {timerStatus === 'running' ? (
+                              <span className="relative flex h-2 w-2 shrink-0">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                              </span>
+                            ) : (
+                              <Clock className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                            )}
+                            <span className="font-mono tabular-nums tracking-tight">{formatTimer(elapsedSeconds)}</span>
+                            <span className="hidden xs:inline text-[9px] uppercase font-bold text-emerald-600/80 dark:text-emerald-400/80">Total</span>
                           </div>
 
                           {/* Botão Pausar / Retomar (Sincronizado com a Navbar) */}

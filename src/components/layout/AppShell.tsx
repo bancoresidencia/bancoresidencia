@@ -50,6 +50,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useSubscription } from '@/context/SubscriptionContext';
 import { useStudentData } from '@/context/StudentDataContext';
+import { useImmersiveMode } from '@/context/ImmersiveModeContext';
 import { ActiveTab } from '@/types';
 import { AdminTabToggle } from '@/components/layout/AdminTabToggle';
 import { TabFeatureGuard } from '@/components/layout/TabFeatureGuard';
@@ -69,6 +70,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   const pathname = usePathname();
   const { user, isAdmin, logout } = useAuth();
   const { accentConfig } = useTheme();
+  const { isImmersiveSolving } = useImmersiveMode();
   const {
     plan,
     isUpgradeModalOpen,
@@ -89,8 +91,14 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
 
   useOverlayDismiss({
     isOpen: mobileMenuOpen,
-    onClose: () => setMobileMenuOpen(false)
+    onClose: () => setMobileMenuOpen(false),
+    enableHistory: false
   });
+
+  // Fecha o drawer mobile apenas após a mudança de rota para não abortar o <Link> durante o toque
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
 
   // Bloqueia rolagem do body quando drawer mobile estiver aberto
   useEffect(() => {
@@ -183,8 +191,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
 
       {/* 2. Container Principal à Direita da Sidebar */}
       <div className="flex-1 flex flex-col min-w-0 overflow-x-clip">
-        {/* Cabeçalho Fixo Superior com Glassmorphism */}
-        <header className="sticky top-0 z-30 bg-[var(--bg-card,#ffffff)]/85 dark:bg-[var(--card,#121215)]/85 backdrop-blur-md border-b border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)]/80 transition-colors duration-200 pt-[env(safe-area-inset-top,0px)]">
+        {/* Cabeçalho Fixo Superior com Glassmorphism (ocultado no modo imersivo de resolução) */}
+        {!isImmersiveSolving && (
+          <header className="sticky top-0 z-30 bg-[var(--bg-card,#ffffff)]/85 dark:bg-[var(--card,#121215)]/85 backdrop-blur-md border-b border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)]/80 transition-colors duration-200 pt-[env(safe-area-inset-top,0px)]">
           <div className="max-w-7xl mx-auto px-2 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1 sm:gap-3 min-w-0">
             {/* Botão Mobile para abrir navegação */}
             <div className="md:hidden flex items-center shrink-0">
@@ -518,7 +527,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
               )}
             </div>
           </div>
-        </header>
+          </header>
+        )}
 
         {/* 3. Conteúdo da Página da Rota Ativa */}
         <main className="flex-1 min-w-0 pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:pb-0">
@@ -616,10 +626,10 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
           onClick={() => setMobileMenuOpen(false)}
         >
           <div
-            className="w-76 max-w-[84vw] h-dvh max-h-dvh bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] px-4 pt-[max(1rem,env(safe-area-inset-top,0px))] pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] shadow-2xl overflow-y-auto overscroll-contain"
+            className="w-76 max-w-[84vw] h-dvh max-h-dvh flex flex-col bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] px-4 pt-[max(1rem,env(safe-area-inset-top,0px))] pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-3.5 border-b border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)]">
+            <div className="shrink-0 flex items-center justify-between pb-3.5 border-b border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)]">
               <Logo variant="full" className="h-7 w-auto max-w-[160px] shrink-0" />
               <BackArrowButton
                 onClick={() => setMobileMenuOpen(false)}
@@ -627,14 +637,16 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 ariaLabel="Voltar"
               />
             </div>
-            <div className="pt-3">
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pt-3">
               <Sidebar
                 isCollapsed={false}
                 isMobileDrawer={true}
                 modalidade={performanceFilters.modalidade}
                 streakDays={stats.streakDays}
                 pendingErrorsCount={pendingErrorsCount}
-                onNavigate={() => setMobileMenuOpen(false)}
+                onNavigate={() => {
+                  window.setTimeout(() => setMobileMenuOpen(false), 150);
+                }}
               />
             </div>
           </div>
