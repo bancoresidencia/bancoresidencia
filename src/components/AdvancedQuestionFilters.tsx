@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useDeferredValue, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import {
   AdvancedFilterState,
   QuestionStatus,
@@ -66,7 +67,6 @@ import {
   Layers,
   Building2,
   Calendar,
-  Target,
   BookOpen,
   ListPlus,
   Play,
@@ -74,12 +74,8 @@ import {
   SlidersHorizontal,
   MapPin,
   PieChart,
-  Scale,
-  Plus,
-  Minus,
   Shuffle,
-  Clock,
-  Loader2
+  Clock
 } from 'lucide-react';
 import {
   clinicalHierarchy,
@@ -95,9 +91,11 @@ import {
 } from '@/services/questionService';
 import { useTheme } from '@/context/ThemeContext';
 import { Button, Badge } from '@/components/ui';
-import { SmartAIFilterModal } from './SmartAIFilterModal';
-import { BancaRaioXModal } from './BancaRaioXModal';
 import { FolderBranchSelectorPopover } from './FolderBranchSelectorPopover';
+import {
+  QuestionDistributionDrawer,
+  type DistributionItem
+} from './QuestionDistributionDrawer';
 
 interface AdvancedQuestionFiltersProps {
   filters: AdvancedFilterState;
@@ -108,7 +106,7 @@ interface AdvancedQuestionFiltersProps {
   onRetry?: () => void;
   totalFiltered: number | null;
   isLoading?: boolean;
-  onCreateListFromFilter: () => void;
+  onCreateListFromFilter?: () => void;
   folders?: Folder[];
   onCreateFolder?: (name: string, parentId: string | null) => Promise<void> | void;
   onSelectDirectQuestion?: (questionId: string) => void;
@@ -227,7 +225,6 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
   onRetry,
   totalFiltered,
   isLoading = false,
-  onCreateListFromFilter,
   folders = [],
   onCreateFolder,
   onStartSequentialSolving,
@@ -242,8 +239,6 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
   const [showCustomQtd, setShowCustomQtd] = useState<boolean>(false);
   const [isOptionsOpen, setIsOptionsOpen] = useState<boolean>(false);
   const [isYearsOpen, setIsYearsOpen] = useState<boolean>(false);
-  const [showSmartFilterModal, setShowSmartFilterModal] = useState<boolean>(false);
-  const [showRaioXModal, setShowRaioXModal] = useState<boolean>(false);
   const [isFilterTransitioning, setIsFilterTransitioning] = useState<boolean>(false);
   const [isStartingQuestions, setIsStartingQuestions] = useState<boolean>(false);
   const [isCreateListMode, setIsCreateListMode] = useState<boolean>(false);
@@ -296,21 +291,6 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
   ]);
 
   const isCountLoading = isLoading || isFilterTransitioning;
-
-  const handleApplyAIFilters = (aiFilters: Partial<AdvancedFilterState>) => {
-    onChange({
-      ...filters,
-      ...aiFilters,
-      especialidades: aiFilters.especialidades !== undefined ? aiFilters.especialidades : filters.especialidades,
-      temas: aiFilters.temas !== undefined ? aiFilters.temas : filters.temas,
-      focos: aiFilters.focos !== undefined ? aiFilters.focos : filters.focos,
-      subfocos: aiFilters.subfocos !== undefined ? aiFilters.subfocos : filters.subfocos,
-      instituicoes: aiFilters.instituicoes !== undefined ? aiFilters.instituicoes : filters.instituicoes,
-      anos: aiFilters.anos !== undefined ? aiFilters.anos : filters.anos,
-      dificuldade: aiFilters.dificuldade !== undefined ? aiFilters.dificuldade : filters.dificuldade,
-      search: aiFilters.search !== undefined ? aiFilters.search : filters.search
-    });
-  };
 
   // Resumo dinâmico de opções selecionadas no card de Dificuldade, Formato e Opções
   const activeOptionsSummary = useMemo(() => {
@@ -448,90 +428,193 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
     ? (failed ? null : '…')
     : count.toLocaleString('pt-BR');
 
-  // Identificação dinâmica de filtros selecionados para cotas (evitando duplicar pai e filho)
-  const itemsToConfigure = useMemo(() => {
-    const list: Array<{ id: string; name: string; category: string }> = [];
-    const selectedSpecs = new Set(filters.especialidades || []);
+  // Identificação dinâmica de TODOS os filtros clínicos selecionados para distribuição
+  // (permite combinar livremente especialidade, tema, foco, subfoco e 4º nível sem excluir filhos nem pais)
+  const itemsToConfigure = useMemo((): DistributionItem[] => {
+    const list: DistributionItem[] = [];
 
     if (filters.especialidades && filters.especialidades.length > 0) {
-      filters.especialidades.forEach((esp) => list.push({ id: esp, name: esp, category: 'Especialidade' }));
+      filters.especialidades.forEach((esp) => {
+        list.push({
+          id: `esp:${esp}`,
+          name: esp,
+          category: 'Especialidade',
+          availableCount: countForPath([esp])
+        });
+      });
     }
 
     if (filters.temas && filters.temas.length > 0) {
       filters.temas.forEach((tem) => {
         const parentEsp = clinicalHierarchy.find((h) => h.temas.some((t) => t.tema === tem));
-        if (!parentEsp || !selectedSpecs.has(parentEsp.especialidade)) {
-          list.push({ id: tem, name: tem, category: 'Tema' });
-        }
+        list.push({
+          id: `tema:${tem}`,
+          name: tem,
+          category: 'Tema',
+          availableCount: parentEsp ? countForPath([parentEsp.especialidade, tem]) : null
+        });
       });
     }
 
     if (filters.focos && filters.focos.length > 0) {
-      const selectedTemas = new Set(filters.temas || []);
       filters.focos.forEach((foc) => {
-        let parentEsp = '';
-        let parentTem = '';
-        clinicalHierarchy.forEach((h) => {
-          h.temas.forEach((t) => {
+        let matchedCount: number | null = null;
+        for (const h of clinicalHierarchy) {
+          for (const t of h.temas) {
             if (t.focos.some((f) => f.foco === foc)) {
-              parentEsp = h.especialidade;
-              parentTem = t.tema;
+              matchedCount = countForPath([h.especialidade, t.tema, foc]);
+              break;
             }
-          });
-        });
-        if (!selectedSpecs.has(parentEsp) && !selectedTemas.has(parentTem)) {
-          list.push({ id: foc, name: foc, category: 'Foco' });
+          }
+          if (matchedCount !== null) break;
         }
+        list.push({
+          id: `foco:${foc}`,
+          name: foc,
+          category: 'Foco',
+          availableCount: matchedCount
+        });
       });
     }
 
     if (filters.subfocos && filters.subfocos.length > 0) {
-      filters.subfocos.forEach((sub) => list.push({ id: sub, name: sub, category: 'Subfoco' }));
+      filters.subfocos.forEach((sub) => {
+        let matchedCount: number | null = null;
+        for (const h of clinicalHierarchy) {
+          for (const t of h.temas) {
+            for (const f of t.focos) {
+              if (f.subfocos.some((sf) => getSubfocoName(sf) === sub)) {
+                matchedCount = countForPath([h.especialidade, t.tema, f.foco, sub]);
+                break;
+              }
+            }
+            if (matchedCount !== null) break;
+          }
+          if (matchedCount !== null) break;
+        }
+        list.push({
+          id: `subfoco:${sub}`,
+          name: sub,
+          category: 'Subfoco',
+          availableCount: matchedCount
+        });
+      });
     }
 
     if (filters.subSubfocos && filters.subSubfocos.length > 0) {
-      filters.subSubfocos.forEach((ss) => list.push({ id: ss, name: formatSubSubfocoDisplay(ss), category: '4º Nível' }));
+      filters.subSubfocos.forEach((ss) => {
+        list.push({
+          id: `subsub:${ss}`,
+          name: formatSubSubfocoDisplay(ss),
+          category: '4º Nível',
+          availableCount: null
+        });
+      });
     }
 
     return list;
-  }, [filters.especialidades, filters.temas, filters.focos, filters.subfocos, filters.subSubfocos]);
+  }, [filters.especialidades, filters.temas, filters.focos, filters.subfocos, filters.subSubfocos, facetedCounts]);
 
-  // Retorna cotas balanceadas automáticas ou personalizadas
-  const getEffectiveQuotas = (): Record<string, number> => {
-    if (itemsToConfigure.length === 0) return {};
-    if (itemsToConfigure.length === 1) {
-      return { [itemsToConfigure[0].name]: resolveCount };
+  const isDefaultAreasMode = itemsToConfigure.length === 0;
+
+  const distributionItems: DistributionItem[] = useMemo(() => {
+    if (itemsToConfigure.length > 0) {
+      return itemsToConfigure;
     }
-    const hasManual = itemsToConfigure.some((it) => typeof quotasByItem[it.name] === 'number' && quotasByItem[it.name] > 0);
-    if (hasManual) {
-      return quotasByItem;
-    }
-    const baseCount = Math.floor(resolveCount / itemsToConfigure.length);
-    const remainder = resolveCount % itemsToConfigure.length;
+    return clinicalHierarchy.map((h) => ({
+      id: `esp:${h.especialidade}`,
+      name: h.especialidade,
+      category: 'Especialidade',
+      availableCount: countForPath([h.especialidade])
+    }));
+  }, [itemsToConfigure, facetedCounts]);
+
+  const buildBalancedQuotas = (items: DistributionItem[], total: number): Record<string, number> => {
+    if (items.length === 0) return {};
+    const baseCount = Math.floor(total / items.length);
+    const remainder = total % items.length;
     const balanced: Record<string, number> = {};
-    itemsToConfigure.forEach((item, idx) => {
+    items.forEach((item, idx) => {
       balanced[item.name] = baseCount + (idx < remainder ? 1 : 0);
     });
     return balanced;
   };
 
+  const hasCustomQuotas = useMemo(() => {
+    return distributionItems.some((it) => typeof quotasByItem[it.name] === 'number');
+  }, [distributionItems, quotasByItem]);
+
+  // Cotas exibidas no painel de Distribuição
+  const displayedDistributionQuotas = useMemo((): Record<string, number> => {
+    if (distributionItems.length === 0) return {};
+    if (distributionItems.length === 1) {
+      return { [distributionItems[0].name]: resolveCount };
+    }
+    if (hasCustomQuotas) {
+      const mapped: Record<string, number> = {};
+      distributionItems.forEach((item) => {
+        mapped[item.name] = typeof quotasByItem[item.name] === 'number' ? quotasByItem[item.name] : 0;
+      });
+      return mapped;
+    }
+    return buildBalancedQuotas(distributionItems, resolveCount);
+  }, [distributionItems, resolveCount, hasCustomQuotas, quotasByItem]);
+
+  // Retorna cotas efetivas para envio ao motor de sessão
+  const getEffectiveQuotas = (): Record<string, number> => {
+    if (itemsToConfigure.length === 0) return {};
+    if (itemsToConfigure.length === 1) {
+      return { [itemsToConfigure[0].name]: resolveCount };
+    }
+    if (hasCustomQuotas) {
+      return displayedDistributionQuotas;
+    }
+    return buildBalancedQuotas(distributionItems, resolveCount);
+  };
+
+  const handleSelectTotalPreset = (nextTotal: number) => {
+    const clamped = Math.max(1, Math.min(200, nextTotal));
+    setResolveCount(clamped);
+    setShowCustomQtd(false);
+    if (hasCustomQuotas && distributionItems.length > 0) {
+      setQuotasByItem(buildBalancedQuotas(distributionItems, clamped));
+    }
+  };
+
   const handleEquilibrarCotas = () => {
-    if (itemsToConfigure.length === 0) return;
-    const baseCount = Math.floor(resolveCount / itemsToConfigure.length);
-    const remainder = resolveCount % itemsToConfigure.length;
-    const balanced: Record<string, number> = {};
-    itemsToConfigure.forEach((item, idx) => {
-      balanced[item.name] = baseCount + (idx < remainder ? 1 : 0);
-    });
-    setQuotasByItem(balanced);
+    if (distributionItems.length === 0) return;
+    setQuotasByItem(buildBalancedQuotas(distributionItems, resolveCount));
+  };
+
+  const handleResetDistribution = () => {
+    setQuotasByItem({});
   };
 
   const handleQuotaChange = (itemName: string, val: number) => {
-    const clamped = Math.max(0, Math.min(resolveCount, val));
-    setQuotasByItem((prev) => ({
-      ...prev,
-      [itemName]: clamped
-    }));
+    const safeVal = Math.max(0, Math.min(200, val));
+    const nextMap: Record<string, number> = { ...displayedDistributionQuotas, [itemName]: safeVal };
+
+    const rawSum = Object.values(nextMap).reduce((a, b) => a + b, 0);
+    if (rawSum > 200) {
+      nextMap[itemName] = Math.max(0, safeVal - (rawSum - 200));
+    }
+
+    const finalSum = Object.values(nextMap).reduce((a, b) => a + b, 0);
+    setQuotasByItem(nextMap);
+
+    if (finalSum > 0) {
+      setResolveCount(finalSum);
+    }
+
+    // Se estava sem filtro clínico ativo (modo 6 grandes áreas), seleciona automaticamente as áreas com cota > 0
+    if (isDefaultAreasMode) {
+      const activeAreas = distributionItems
+        .filter((it) => (nextMap[it.name] ?? 0) > 0)
+        .map((it) => it.name);
+      if (activeAreas.length > 0) {
+        onChange({ ...filters, especialidades: activeAreas });
+      }
+    }
   };
 
   // Busca na árvore clínica
@@ -1109,35 +1192,68 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
             </button>
           </div>
 
-          {/* Botões de Ação Secundária: Filtro IA, Raio-X da Banca, Minhas Listas */}
+          {/* Ação Rápida: Minhas Listas */}
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setShowSmartFilterModal(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer shadow-2xs hover:border-[var(--primary-color)]/40"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" style={{ color: accentConfig.primaryHex }} />
-              <span>Filtro IA</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setShowRaioXModal(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer shadow-2xs hover:border-[var(--primary-color)]/40"
-            >
-              <Target className="w-3.5 h-3.5" style={{ color: accentConfig.primaryHex }} />
-              <span>Raio-X da Banca</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onCreateListFromFilter}
+            <Link
+              href="/listas"
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer shadow-2xs hover:border-[var(--primary-color)]/40"
             >
               <BookOpen className="w-3.5 h-3.5" style={{ color: accentConfig.primaryHex }} />
               <span>Minhas Listas</span>
-            </button>
+            </Link>
           </div>
+        </div>
+
+        {/* Centro: Filtros Selecionados pelo Estudante (sem subcard para manter leveza visual) */}
+        <div className="flex-1 min-w-0 w-full md:w-auto px-1 flex flex-col justify-center gap-1.5">
+          {activeTags.length > 0 && (
+            <>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-zinc-500 dark:text-zinc-400">
+                  <SlidersHorizontal className="w-3 h-3 shrink-0" style={{ color: accentConfig.primaryHex }} />
+                  <span>Filtros selecionados ({activeTags.length})</span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onReset}
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer shrink-0"
+                  title="Limpar todos os filtros"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  <span>Limpar tudo</span>
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5 max-h-20 overflow-y-auto custom-scrollbar pr-0.5">
+                {activeTags.map((t) => (
+                  <Badge
+                    key={t.id}
+                    variant="theme"
+                    size="sm"
+                    className="inline-flex items-center gap-1 max-w-full"
+                    style={{
+                      backgroundColor: accentConfig.bgRgba,
+                      borderColor: accentConfig.borderRgba,
+                      color: accentConfig.primaryHex
+                    }}
+                  >
+                    <span className="truncate max-w-[160px] sm:max-w-[200px]">{t.label}</span>
+                    <button
+                      type="button"
+                      onClick={t.onRemove}
+                      className="hover:opacity-75 cursor-pointer ml-0.5 text-xs font-bold leading-none touch-manipulation"
+                      style={{ color: accentConfig.primaryHex }}
+                      title={`Remover filtro ${t.label}`}
+                      aria-label={`Remover filtro ${t.label}`}
+                    >
+                      ✕
+                    </button>
+                  </Badge>
+                ))}
+              </div>
+            </>
+          )}
         </div>
 
         {/* Lado Direito: Quantidade Encontrada (Transição Dinâmica, Fluida e Sem 'questões') */}
@@ -2251,74 +2367,36 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
           className={`fixed bottom-[calc(3.0625rem+max(env(safe-area-inset-bottom,0px),0.45rem))] md:bottom-0 right-0 z-30 transition-all duration-300 ${isSidebarCollapsed ? 'left-0 md:left-20' : 'left-0 md:left-64'
             } bg-[var(--bg-card,#ffffff)]/96 dark:bg-[var(--card,#121215)]/96 backdrop-blur-md border-t border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)] px-2.5 sm:px-6 py-2 sm:py-3 md:pb-[max(0.75rem,env(safe-area-inset-bottom,0.75rem))] shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-8px_25px_rgba(0,0,0,0.6)] select-none`}
         >
-          <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2 sm:gap-3 w-full">
-            {/* Linha 1 no Mobile / Lado Esquerdo no Desktop: Filtros Ativos + Tags + Limpar */}
-            <div className="flex items-center justify-between lg:justify-start gap-2 flex-1 min-w-0">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-300 shrink-0">
-                <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" style={{ color: accentConfig.primaryHex }} />
-                <span className="whitespace-nowrap">Filtros ({activeTags.length}):</span>
-              </div>
-
-              {/* Tags Ativas Removíveis (altura compacta no mobile para não empurrar a barra) */}
-              <div className="flex flex-wrap items-center gap-1.5 max-h-14 sm:max-h-24 overflow-y-auto custom-scrollbar py-0.5 flex-1 min-w-0">
-                {activeTags.map((t) => (
-                  <Badge
-                    key={t.id}
-                    variant="theme"
-                    size="sm"
-                    className="inline-flex items-center gap-1"
-                    style={{
-                      backgroundColor: accentConfig.bgRgba,
-                      borderColor: accentConfig.borderRgba,
-                      color: accentConfig.primaryHex
-                    }}
-                  >
-                    <span className="truncate max-w-[120px] sm:max-w-[140px]">{t.label}</span>
-                    <button
-                      type="button"
-                      onClick={t.onRemove}
-                      className="hover:opacity-75 cursor-pointer ml-0.5 text-xs font-bold leading-none touch-manipulation"
-                      style={{ color: accentConfig.primaryHex }}
-                      title={`Remover filtro ${t.label}`}
-                    >
-                      ✕
-                    </button>
-                  </Badge>
-                ))}
-              </div>
-
-              {activeTags.length > 0 && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="xs"
-                  onClick={onReset}
-                  className="text-[11px] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white shrink-0"
-                  title="Limpar todos os filtros"
-                  leftIcon={<RotateCcw className="w-3 h-3" />}
-                >
-                  <span className="hidden sm:inline">Limpar</span>
-                </Button>
-              )}
-            </div>
-
-            {/* Linha 2 no Mobile / Lado Direito no Desktop (flex-wrap para zero overflow em 360px) */}
-            <div className="flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-1.5 sm:gap-2.5 shrink-0 w-full lg:w-auto">
-              {/* Cotas (se houver) */}
-              {itemsToConfigure.length > 1 && (
-                <Button
-                  type="button"
-                  variant={isCotasDrawerOpen ? 'primary' : 'secondary'}
-                  size="xs"
-                  onClick={() => setIsCotasDrawerOpen(!isCotasDrawerOpen)}
-                  className="shrink-0"
-                  title="Personalizar cotas por filtro"
-                  leftIcon={<PieChart className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />}
-                >
-                  <span className="hidden sm:inline">Cotas</span>
-                  <span>({itemsToConfigure.length})</span>
-                </Button>
-              )}
+          <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-3 w-full">
+            {/* Esquerda: Distribuição (sempre visível) + Seletor de Quantidade */}
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+              {/* Botão Distribuição (sempre visível) */}
+              <Button
+                type="button"
+                variant={isCotasDrawerOpen ? 'primary' : 'secondary'}
+                size="xs"
+                onClick={() => setIsCotasDrawerOpen(!isCotasDrawerOpen)}
+                className="shrink-0"
+                style={
+                  isCotasDrawerOpen
+                    ? { backgroundColor: accentConfig.primaryHex, borderColor: accentConfig.primaryHex }
+                    : hasCustomQuotas
+                      ? { borderColor: accentConfig.borderRgba, backgroundColor: accentConfig.bgRgba, color: accentConfig.primaryHex }
+                      : undefined
+                }
+                title="Definir quantas questões de cada filtro ou grande área"
+                leftIcon={
+                  <PieChart
+                    className="w-3.5 h-3.5"
+                    style={{ color: isCotasDrawerOpen ? '#ffffff' : accentConfig.primaryHex }}
+                  />
+                }
+              >
+                <span>Distribuição</span>
+                {itemsToConfigure.length > 0 && (
+                  <span className="tabular-nums opacity-85">({itemsToConfigure.length})</span>
+                )}
+              </Button>
 
               {/* Seletor de Quantidade */}
               <div className="flex items-center gap-1 text-xs text-zinc-600 dark:text-zinc-400 shrink-0">
@@ -2327,11 +2405,8 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
                   <button
                     key={num}
                     type="button"
-                    onClick={() => {
-                      setResolveCount(num);
-                      setShowCustomQtd(false);
-                    }}
-                    className={`px-2 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${resolveCount === num && !showCustomQtd
+                    onClick={() => handleSelectTotalPreset(num)}
+                    className={`px-2 py-1 rounded-md text-xs font-bold tabular-nums transition-all cursor-pointer ${resolveCount === num && !showCustomQtd
                       ? 'text-white shadow-xs'
                       : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white bg-zinc-100 dark:bg-zinc-900 sm:bg-transparent'
                       }`}
@@ -2355,7 +2430,7 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
                     borderColor: (showCustomQtd || ![20, 50, 100].includes(resolveCount)) ? accentConfig.primaryHex : undefined
                   }}
                 >
-                  +
+                  {![20, 50, 100].includes(resolveCount) && !showCustomQtd ? resolveCount : '+'}
                 </button>
 
                 {showCustomQtd && (
@@ -2365,14 +2440,18 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
                     max={200}
                     value={resolveCount}
                     onChange={(e) => {
-                      const val = parseInt(e.target.value) || 0;
-                      setResolveCount(Math.max(1, Math.min(200, val)));
+                      const val = parseInt(e.target.value, 10) || 1;
+                      handleSelectTotalPreset(val);
                     }}
-                    className="w-12 text-center font-bold text-xs bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-md py-1 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)]"
+                    className="w-14 text-center font-bold text-base sm:text-xs tabular-nums bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-md py-1 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)]"
                     placeholder="Qtd"
                   />
                 )}
               </div>
+            </div>
+
+            {/* Direita: Ordem, Criar Lista e Iniciar */}
+            <div className="flex flex-wrap sm:flex-nowrap items-center justify-end gap-1.5 sm:gap-2.5 shrink-0 w-full sm:w-auto">
 
               {/* Modo: Mais Recentes vs Aleatório */}
               <div className="inline-flex items-center rounded-xl p-0.5 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shrink-0">
@@ -2496,177 +2575,40 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
       )}
 
       {/* =========================================================================
-          DRAWER / MINI-SELETOR DE COTAS EXPANSÍVEL (BOTTOM-SHEET NO MOBILE SEM COLISÃO)
+          PAINEL DE DISTRIBUIÇÃO DE QUESTÕES (SEMPRE DISPONÍVEL)
          ========================================================================= */}
-      {isCotasDrawerOpen && itemsToConfigure.length > 1 && (
-        <>
-          <div
-            className="fixed inset-0 z-45 bg-black/50 backdrop-blur-2xs md:hidden"
-            onClick={() => setIsCotasDrawerOpen(false)}
-          />
-          <div
-            className="fixed inset-x-3 bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] md:inset-x-auto md:bottom-16 md:right-6 md:w-[480px] max-h-[72dvh] z-50 bg-white dark:bg-[#121215] backdrop-blur-xl border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-4 flex flex-col text-zinc-900 dark:text-zinc-100 animate-in slide-in-from-bottom-3 duration-200"
-            style={{ boxShadow: '0 20px 50px rgba(0,0,0,0.45)' }}
-          >
-          {/* Header */}
-          <div className="flex items-center justify-between pb-2.5 border-b border-zinc-200 dark:border-zinc-800">
-            <div className="flex items-center gap-2">
-              <PieChart className="w-4 h-4 text-amber-500 dark:text-amber-400" />
-              <div>
-                <h4 className="text-xs font-bold text-zinc-900 dark:text-white tracking-tight">Distribuição por Filtro Selecionado</h4>
-                <p className="text-[10px] text-zinc-500 dark:text-zinc-400">Escolha a quantidade de cada filtro ou equilibre igualmente</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={handleEquilibrarCotas}
-                className="flex items-center gap-1 text-[11px] font-semibold px-2 py-1 rounded-lg border transition-colors cursor-pointer"
-                style={{
-                  backgroundColor: accentConfig.bgRgba,
-                  borderColor: accentConfig.borderRgba,
-                  color: accentConfig.primaryHex
-                }}
-                title="Dividir igualmente o total entre todos os filtros selecionados"
-              >
-                <Scale className="w-3 h-3" style={{ color: accentConfig.primaryHex }} />
-                <span>Equilibrar (Round-Robin)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsCotasDrawerOpen(false)}
-                className="p-1 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* Resumo de alocação */}
-          <div className="text-[11px] text-zinc-400 py-2 flex items-center justify-between">
-            <span>
-              Total alocado:{' '}
-              <strong className="text-amber-400 font-mono font-bold">
-                {Object.values(getEffectiveQuotas()).reduce((a, b) => a + b, 0)}
-              </strong>{' '}
-              de <strong className="text-white font-mono">{resolveCount}</strong> questões
-            </span>
-            <span className="text-[10px] text-emerald-400 font-semibold bg-emerald-950/40 border border-emerald-800/60 px-1.5 py-0.5 rounded">
-              Intercalação Ativa
-            </span>
-          </div>
-
-          {/* Lista de Filtros com Sliders e Steppers */}
-          <div className="overflow-y-auto max-h-[46vh] space-y-2.5 py-1.5 pr-1 custom-scrollbar">
-            {itemsToConfigure.map((it) => {
-              const effective = getEffectiveQuotas();
-              const currentCount = typeof effective[it.name] === 'number' ? effective[it.name] : 0;
-              const pct = resolveCount > 0 ? Math.round((currentCount / resolveCount) * 100) : 0;
-
-              return (
-                <div key={it.id} className="p-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-1.5 truncate max-w-[70%]">
-                      <span className="text-[9.5px] uppercase font-bold px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700/60 shrink-0">
-                        {it.category}
-                      </span>
-                      <span className="font-semibold text-zinc-200 truncate">{it.name}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="text-xs font-mono font-bold text-amber-400">{currentCount} q</span>
-                      <span className="text-[10px] text-zinc-500 font-mono">({pct}%)</span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="range"
-                      min={0}
-                      max={resolveCount}
-                      value={currentCount}
-                      onChange={(e) => handleQuotaChange(it.name, parseInt(e.target.value) || 0)}
-                      className="flex-1 h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-amber-500"
-                    />
-                    <div className="flex items-center gap-0.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => handleQuotaChange(it.name, Math.max(0, currentCount - 5))}
-                        className="w-6 h-6 flex items-center justify-center rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white transition-colors cursor-pointer"
-                        title="-5 questões"
-                      >
-                        <Minus className="w-3 h-3" />
-                      </button>
-                      <input
-                        type="number"
-                        min={0}
-                        max={resolveCount}
-                        value={currentCount}
-                        onChange={(e) => handleQuotaChange(it.name, parseInt(e.target.value) || 0)}
-                        className="w-11 text-center text-xs font-bold bg-zinc-950 border border-zinc-700 rounded py-0.5 text-white focus:outline-none"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => handleQuotaChange(it.name, Math.min(resolveCount, currentCount + 5))}
-                        className="w-6 h-6 flex items-center justify-center rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white transition-colors cursor-pointer"
-                        title="+5 questões"
-                      >
-                        <Plus className="w-3 h-3" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Footer do Drawer com Iniciar Imediato */}
-          <div className="pt-2.5 border-t border-zinc-800 flex items-center justify-between">
-            <button
-              type="button"
-              onClick={() => setIsCotasDrawerOpen(false)}
-              className="text-xs font-medium text-zinc-400 hover:text-white cursor-pointer"
-            >
-              Recolher
-            </button>
-            <button
-              type="button"
-              disabled={isStartingQuestions}
-              onClick={async () => {
-                setIsCotasDrawerOpen(false);
-                if (isCreateListMode) {
-                  setIsLocationSelectorOpen(true);
-                  return;
-                }
-                try {
-                  setIsStartingQuestions(true);
-                  const effectiveQuotas = getEffectiveQuotas();
-                  await onStartSequentialSolving?.(resolveCount, effectiveQuotas, filters);
-                } finally {
-                  setTimeout(() => setIsStartingQuestions(false), 2000);
-                }
-              }}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-white font-bold text-xs transition-colors cursor-pointer shadow-md hover:opacity-95 ${isStartingQuestions ? 'opacity-80 cursor-wait' : ''
-                }`}
-              style={{
-                backgroundColor: accentConfig.primaryHex
-              }}
-            >
-              {isStartingQuestions ? (
-                <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-white" />
-                  <span>Iniciando...</span>
-                </>
-              ) : (
-                <>
-                  <Play className="w-3.5 h-3.5 fill-white" />
-                  <span>{isCreateListMode ? 'Criar e Iniciar com estas Cotas' : 'Iniciar com estas Cotas'}</span>
-                </>
-              )}
-            </button>
-          </div>
-          </div>
-        </>
-      )}
+      <QuestionDistributionDrawer
+        isOpen={isCotasDrawerOpen}
+        onClose={() => setIsCotasDrawerOpen(false)}
+        items={distributionItems}
+        quotas={displayedDistributionQuotas}
+        totalCount={resolveCount}
+        hasCustomQuotas={hasCustomQuotas}
+        primaryHex={accentConfig.primaryHex}
+        bgRgba={accentConfig.bgRgba}
+        borderRgba={accentConfig.borderRgba}
+        isCreateListMode={isCreateListMode}
+        isStarting={isStartingQuestions}
+        maxAvailableTotal={displayedQuestionCount}
+        onChangeItemQuota={handleQuotaChange}
+        onSelectTotalPreset={handleSelectTotalPreset}
+        onBalanceEqually={handleEquilibrarCotas}
+        onResetCustom={handleResetDistribution}
+        onStartWithDistribution={async () => {
+          setIsCotasDrawerOpen(false);
+          if (isCreateListMode) {
+            setIsLocationSelectorOpen(true);
+            return;
+          }
+          try {
+            setIsStartingQuestions(true);
+            const effectiveQuotas = getEffectiveQuotas();
+            await onStartSequentialSolving?.(resolveCount, effectiveQuotas, filters);
+          } finally {
+            setIsStartingQuestions(false);
+          }
+        }}
+      />
 
       {/* =========================================================================
           MODAL: CATÁLOGO DE INSTITUIÇÕES E BANCAS POR ESTADO (UF) (ESTILO IMAGEM 1)
@@ -2822,42 +2764,6 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
           </div>
         </div>
       )}
-      {/* Modal de Filtro com Inteligência Artificial */}
-      <SmartAIFilterModal
-        isOpen={showSmartFilterModal}
-        onClose={() => setShowSmartFilterModal(false)}
-        initialCount={resolveCount}
-        onApplyAndStart={async (aiFilters, quantity) => {
-          setShowSmartFilterModal(false);
-          const finalCount = quantity && quantity > 0 ? quantity : resolveCount;
-          setResolveCount(finalCount);
-
-          const mergedFilters: AdvancedFilterState = {
-            ...filters,
-            ...aiFilters,
-            especialidades: aiFilters.especialidades !== undefined ? aiFilters.especialidades : filters.especialidades,
-            temas: aiFilters.temas !== undefined ? aiFilters.temas : filters.temas,
-            focos: aiFilters.focos !== undefined ? aiFilters.focos : filters.focos,
-            subfocos: aiFilters.subfocos !== undefined ? aiFilters.subfocos : filters.subfocos,
-            instituicoes: aiFilters.instituicoes !== undefined ? aiFilters.instituicoes : filters.instituicoes,
-            anos: aiFilters.anos !== undefined ? aiFilters.anos : filters.anos,
-            dificuldade: aiFilters.dificuldade !== undefined ? aiFilters.dificuldade : filters.dificuldade,
-            search: aiFilters.search !== undefined ? aiFilters.search : filters.search
-          };
-
-          onChange(mergedFilters);
-          await onStartSequentialSolving?.(finalCount, undefined, mergedFilters);
-        }}
-      />
-
-      {/* Modal de Raio-X da Banca */}
-      <BancaRaioXModal
-        isOpen={showRaioXModal}
-        onClose={() => setShowRaioXModal(false)}
-        onApplyFilters={handleApplyAIFilters}
-        initialBanca={filters.instituicoes[0] || 'ENARE'}
-      />
-
       {/* Seletor de Ramificação de Pasta ao acionar Criar e Iniciar */}
       <FolderBranchSelectorPopover
         isOpen={isLocationSelectorOpen}

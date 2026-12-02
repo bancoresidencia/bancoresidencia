@@ -38,13 +38,26 @@ function requestIds(filters: ExtendedFilterState, limit: number, quota?: string,
   });
 }
 
+function getQuotaSpecificityDepth(quota: string, filters: ExtendedFilterState): number {
+  if (filters.subSubfocos?.includes(quota)) return 5;
+  if (filters.subfocos?.includes(quota)) return 4;
+  if (filters.focos?.includes(quota)) return 3;
+  if (filters.temas?.includes(quota)) return 2;
+  if (filters.especialidades?.includes(quota)) return 1;
+  return 0;
+}
+
 export async function generateStratifiedQuiz(
   quotas: Record<string, number>,
   filters: ExtendedFilterState,
   targetLimit: number = 50
 ): Promise<string[]> {
   const limit = Math.min(200, Math.max(1, targetLimit));
-  const entries = Object.entries(quotas).filter(([, count]) => Number.isInteger(count) && count > 0);
+  // Ordena da cota mais específica (subfoco/foco) para a mais ampla (especialidade)
+  // para garantir atendimento exato sem duplicatas quando pai e filho coexistem
+  const entries = Object.entries(quotas)
+    .filter(([, count]) => Number.isInteger(count) && count > 0)
+    .sort(([a], [b]) => getQuotaSpecificityDepth(b, filters) - getQuotaSpecificityDepth(a, filters));
   if (!entries.length) return (await requestIds(filters, limit)).ids;
 
   const selected = new Set<string>();

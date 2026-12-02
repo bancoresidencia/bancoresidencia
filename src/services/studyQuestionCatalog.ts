@@ -77,8 +77,7 @@ function resolveClinicalPaths(filters: ExtendedFilterState): (string | null)[][]
       return paths.length > 0 ? paths : [selection];
     });
   const paths = [...explicit, ...inherited];
-  return normalizeClinicalPaths(paths.filter((path) => !paths.some((child) =>
-    path.length < child.length && path.every((part, index) => part === null || part === child[index]))));
+  return normalizeClinicalPaths(paths);
 }
 
 export function normalizeStudyQuery(
