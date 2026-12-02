@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Trophy } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { PageContainer } from '@/components/ui/PageContainer';
@@ -47,6 +47,7 @@ function StudentRanking({ userId }: { userId: string }) {
     completedRequest: null,
     error: false,
   }));
+  const queryCacheRef = useRef<Map<string, LeaderboardResponse>>(new Map());
 
   const filters = new URLSearchParams({ limit: String(PAGE_SIZE), platformScores: 'false' });
   const banca = performanceFilters.banca === 'Todas' ? '' : performanceFilters.banca;
@@ -64,14 +65,32 @@ function StudentRanking({ userId }: { userId: string }) {
   const requestKey = `${query}:${selection.revision}`;
 
   useEffect(() => {
+    const cachedResponse = !selection.refresh ? queryCacheRef.current.get(query) : undefined;
+    if (cachedResponse) {
+      setState((previous) => {
+        const scopes = new Map(previous.scopes);
+        scopes.delete(scopeKey);
+        scopes.set(scopeKey, cachedResponse);
+        return { scopes, latest: { data: cachedResponse, filterKey }, completedRequest: requestKey, error: false };
+      });
+      return;
+    }
+
     const controller = new AbortController();
     async function loadRanking() {
       try {
-        const response = await fetch(`/api/ranking?${query}`, { signal: controller.signal, cache: 'no-store' });
+        const response = await fetch(`/api/ranking?${query}`, { signal: controller.signal });
         if (!response.ok) throw new Error('Ranking indisponível.');
         const data: LeaderboardResponse = await response.json();
         if (controller.signal.aborted) return;
         if (!data.success) throw new Error('Ranking indisponível.');
+
+        queryCacheRef.current.set(query, data);
+        if (queryCacheRef.current.size > MAX_CACHED_SCOPES * 2) {
+          const oldest = queryCacheRef.current.keys().next().value;
+          if (oldest) queryCacheRef.current.delete(oldest);
+        }
+
         setState((previous) => {
           const scopes = new Map(previous.scopes);
           scopes.delete(scopeKey);
@@ -96,7 +115,7 @@ function StudentRanking({ userId }: { userId: string }) {
     }
     void loadRanking();
     return () => controller.abort();
-  }, [query, requestKey, scopeKey, filterKey, userId]);
+  }, [query, requestKey, scopeKey, filterKey, userId, selection.refresh]);
 
   function changeSelection(changes: Partial<Omit<Selection, 'revision'>>) {
     setSelection((previous) => ({ ...previous, refresh: false, ...changes, revision: previous.revision + 1 }));
@@ -132,8 +151,7 @@ export default function RankingPage() {
     return (
       <PageContainer>
         <PageHeader
-          title="Liga Nacional & Ranking"
-          subtitle="Carregando classificação mensal..."
+          title="Ranking"
           icon={<Trophy className="size-5" strokeWidth={1.75} />}
         />
       </PageContainer>

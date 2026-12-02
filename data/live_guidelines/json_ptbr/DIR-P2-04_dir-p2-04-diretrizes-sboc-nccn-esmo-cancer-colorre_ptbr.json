@@ -1,0 +1,1180 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T19:13:43+00:00",
+  "source_type": "official_pdf",
+  "document_sha256": "d50f5b380f38420a58ee06e6f4032d6cb1e37e69a572934faa351a88d3a60b43",
+  "page_count": 38,
+  "character_count": 86730,
+  "metadata": {
+    "id": "gl_dir_p2_04",
+    "checklist_id": "DIR-P2-04",
+    "slug": "dir-p2-04-diretrizes-sboc-nccn-esmo-cancer-colorretal-pulmao-gastrico-e-estadiamento-tnm-ajcc",
+    "title": "Diretrizes SBOC / NCCN / ESMO: Câncer Colorretal, Pulmão, Gástrico e Estadiamento TNM (AJCC)",
+    "organization": "SBOC / NCCN / ESMO",
+    "category": "sociedade_internacional",
+    "priority": "P2",
+    "target_edition": "2025/2026",
+    "original_language": "en",
+    "official_url": "https://sboc.org.br/wp-content/uploads/2026/04/Diretrizes-SBOC-2026-Bexiga-v4-VERS%E2%94%9CaO-FINAL.pdf",
+    "doi": null,
+    "especialidade": "Clínica Médica",
+    "tema": "Oncologia Clínica",
+    "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P2\\DIR-P2-04_dir-p2-04-diretrizes-sboc-nccn-esmo-cancer-co_d50f5b38.pdf",
+    "title_ptbr": "Diretrizes SBOC / NCCN / ESMO: Câncer Colorretal, Pulmão, Gástrico e Estadiamento TNM (AJCC)"
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Introdução / Cabeçalho Oficial",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "D I R E T R I Z E S _ D E"
+    },
+    {
+      "section_index": 2,
+      "title": "BEXIGA",
+      "page_start": 1,
+      "page_end": 2,
+      "content": "Diretrizes de tratamentos oncológicos 2026\nBexiga\nApresentação\nEsta diretriz tem como objetivo apoiar as decisões clínicas no tratamento de\ntumores de bexiga. As diretrizes seguem níveis pré-definidos de evidência\ncientífica e força por trás de cada recomendação (Sistema Grade). Não são\nobjetivos dessas diretrizes recomendações a respeito de considerações fisiopatológicas sobre as doenças. Cada opção terapêutica recomendada foi\navaliada quanto à relevância clínica, mas também quanto ao impacto econômico. Assim, algumas alternativas podem ser recomendadas dentro de um\ncenário de restrição orçamentária no sistema público de saúde brasileiro."
+    },
+    {
+      "section_index": 3,
+      "title": "AUTORES",
+      "page_start": 2,
+      "page_end": 6,
+      "content": "Coordenação\nComitê de Tumores Genitourinários SBOC\nDr. Diogo Assed Bastos\nDr. Andrey Soares\nDr. Denis Leonardo Fontes Jardim\nDra. Mariane Fontes Dias\nDr. Nildevande Firmino Lima Junior\nDra. Suelen Patricia dos Santos Martins\nDr. André Deeke Sasse\nDiretrizes de tratamentos oncológicos da Sociedade Brasileira de Oncologia Clínica - SBOC | Capítulo \"Bexiga\" DATA DE PUBLICAÇÃO\n17/05/2026 PRESIDENTE Dra. Clarissa Baldotto PRESIDENTE ELEITO Dr. Fábio Franke PRESIDENTE DE HONRA Dra. Angélica Nogueira\nDIRETORIA Dr. André Sasse, Dra. Daniele Assad, Dra. Danielle Laperche, Dr. Helano Carioca, Dr. Marcela Crosara, Dr. Max Senna\nMano, Dr. Rodrigo Guedes, Dr. Romualdo Barroso, Dr. William William CONSELHO FISCAL Dra. Aknar Calabrich, Dra. Ana Amélia Viana\ne Dr. José Aurílio Rocha ORGANIZAÇÃO E EDIÇÃO Rafael Luis Moura Lima do Carmo (DUO Consultoria e Design) PROJETO GRÁFICO Bruno\nde Jorge (DUO Consultoria e Design) CONTATO SBOC Av. Paulista, 2073, Horsa II, cj. 1003 - Conjunto Nacional - CEP: 01311-300 - São\nPaulo/SP TELEFONES (11) 3179.0090, (11) 3192.9284\n2\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nLista de abreviaturas\n5-FU            5-Fluorouracil\nAJCC         American Joint Committee on Cancer\nAnvisa        Agência Nacional de Vigilância Sanitária\nAsco         American Society of Clinical Oncology\nAUC          Área sob a curva\nBCG            Bacillus Calmette-Guérin\nBICC1        Gene Bicaudal C Homolog 1\nCDDP          Cisplatina\nCIS          Carcinoma in situ\nClCr           Clearance de creatinina\nCTC-AE      Common Terminology Criteria - Adverse Events\nDE           Doença estável\nEAU          European Association of Urology\nECOG          Eastern Cooperative Oncology Group\nEortc         European Organisation for Research and Treatment of Cancer\nEV           Endovenoso\nFGFR           Fibroblast Growth Factor Receptor\nFR            Força de recomendação\nHER2       Human Epidermal Growth Factor Receptor 2\n(Receptor 2 do Fator de Crescimento Epidérmico Humano)\nHR           Hazard ratio\nIC              Intervalo de confiança\nIHQ           Imuno-histoquímica\nIVCF           Índice de Vulnerabilidade Clínico-funcional\nKPS           Karnofsky Performance Scale\nLFN           Linfonodos\nNCCN          National Comprehensive Cancer Network\nNE             Nível de evidência\nNYHA       New York Heart Association\nPD           Progressão de doença\nPD-L1        Programmed cell death-ligand 1\nPS           Performance status\nQT            Quimioterapia\nRC           Resposta completa\nRP           Resposta parcial\nRPC          Resposta patológica completa\nRT             Radioterapia\nRTOG          Radiation Therapy Oncology Group\nRTU          Ressecção transuretral\nSG            Sobrevida global\nSLD           Sobrevida livre de doença\nSLE           Sobrevida livre de eventos\nSLP           Sobrevida livre de progressão\nTACC3        Transforming Acidic Coiled-Coil Containing Protein 3\nT-DXd         Trastuzumabe deruxtecana\nUK             United Kingdom (Reino Unido)\nVO            Via oral\n3\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nEstadiamento\nAJCC1\nTumor primário\nT        Definição\nTx      Não avaliável\nT0     Sem evidência de tumor primário\nTa      Carcinoma papilar não-invasivo\nTis      Carcinoma in situ: “flat tumor”\nT1       Invasão do tecido conjuntivo subepitelial\nT2       Invasão da camada muscular própria\nT2a    Invasão da camada muscular própria superficial (1/2 interna)\nT2b    Invasão da camada muscular própria profunda (1/2 externa)\nT3       Invasão do tecido perivesical\nT3a    Invasão microscópica do tecido perivesical\nT3b    Invasão macroscópica do tecido perivesical\nInvasão de qualquer um dos órgãos: próstata, vesículas seminais,  T4             útero, vagina, parede pélvica ou parede abdominal\nT4a    Invasão da próstata, vesículas seminais, vagina ou do útero\nT4b    Invasão da parede pélvica ou abdominal\n4\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nLinfonodos\nN       Definição\nNx     Não avaliável\nN0    Sem metástase para LFN regionais\nMetástase em 1 LFN na pelve verdadeira (perivesical, obturatório,  N1             ilíaca interna ou externa ou pré-sacral)\nN2     Metástases em múltiplos LFN na pelve verdadeira\nN3     Metástases em LFN da cadeia ilíaca comum\nMetástases\nM        Definição\nMx     Não avaliável\nM0      Ausência de metástases à distância\nM1      Presença de metástases à distância\nM1a    Metástase à distância em LFN (além da cadeia ilíaca comum)\nM1b     Metástases à distância não-LFN\n5\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nAgrupamento TNM\nEstádio            T            N          M\n0a                 Ta             N0            M0\n0is                    Tis             N0            M0"
+    },
+    {
+      "section_index": 4,
+      "title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "content": "II               T2a/T2b           N0            M0\nIII                T1-T4a           N0-N3           M0\nT3a/T3b/T4a         N0            M0\nIIIA\nT1-T4a           N1            M0\nIIIB              T1-T4a           N2/N3          M0\nIV\nT4b             Qualquer          M0\nIVA\nQualquer           Qualquer          M1a\nIVB             Qualquer           Qualquer          M1b\n6\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nClassificação de risco de\ntumores superficiais\nClassificação OMS 2004/20162,3\nGrupo de risco            Critérios\nTumor primário, único, TaT1 LG/G1, diâmetro < 3\ncm, sem CIS, em paciente ≤ 70 anos\nBaixo risco\nTumor primário Ta LG/G1 sem CIS com no\nmáximo UM fator clínico adicional\nPacientes sem CIS que não se encaixam nos  Risco intermediário                        grupos de baixo, alto ou muito alto risco\nTodos os T1 HG/G3 sem CIS, exceto os do grupo\nde muito alto risco.\nTodos os pacientes com CIS, exceto os do grupo\nde muito alto risco\nAlto risco                  Com fatores clínicos adicionais:\n- Ta LG/G2 ou T1G1, sem CIS,\ncom todos os 3 fatores clínicos adicionais\n- Ta HG/G3 ou T1 LG, sem CIS,\ncom pelo menos 2 fatores clínicos adicionais\n- T1G2, sem CIS,\ncom pelo menos 1 fator clínico adicional\nCom fatores clínicos adicionais:\n- Ta HG/G3 e CIS\ncom todos os 3 fatores clínicos adicionais\n- T1G2 e CIS\nMuito alto risco       com pelo menos 2 fatores clínicos adicionais\n- T1 HG/G3 e CIS\ncom pelo menos 1 fator clínico adicional\n- T1 HG/G3 sem CIS\ncom todos os 3 fatores clínicos adicionais\nFatores de risco clínico adicionais:\n- Idade > 70 anos;\n- Tumores papilares múltiplos;\n- Diâmetro do tumor > 3 cm.\nPacientes com tumor recorrente devem ser classificados nos grupos intermediário, alto ou muito alto risco, conforme fatores prognósticos.\n7\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nExames para estadiamento\nExames de imagem\nExame/                    Pontos positivos          Pontos negativos         Recomendação  procedimento\nTC tórax e                  - Avaliação abrangente          - Exposição à radiação          - Método de primeira\nabdome total      do tórax, abdome e pelve    ionizante                     linha para estadiamento\n(com fase                                                                                   inicial e seguimento\nexcretora)4                                      - A fase excretora                   - Necessidade de\npossibilita exclusão de      contraste iodado                    - A fase excretora\ntumores uroteliais do        (risco de alergia ou         fundamental para\ntrato urinário superior       nefrotoxicidade)            detectar possíveis\nlesões uroteliais em\nureteres e pelve renal.                                      - Boa disponibilidade\ne menor custo em\ncomparação à RM                                                                - Usar com cautela em\npacientes com função\nrenal comprometida ou\nalergia a iodo\nRM de pelve              - Excelente definição              - Custo mais elevado que      - Alternativa para\n(incluindo          anatômica de partes       a TC                     estadiamento\nmultiparamétrica   moles                                                   pélvico quando há\ne VI-RADS)5                                                               contraindicação ao                                                                                     - Disponibilidade limitada                                                                              contraste iodado ou                                      - Útil para avaliar        em alguns centros                                                                       necessidade de melhor                     extensão local do tumor                                                                       detalhamento das                      (parede vesical e órgãos                                                                                     - Necessita equipe          estruturas pélvicas                      adjacentes)                                                  especializada\n(particularmente para                                                                                                                                   - RM multiparamétrica                                      - Livre de radiação           interpretar VI-RADS)                                                                              (VI-RADS): idealmente                       ionizante                                                                         antes da RTU, em casos\nem que diferenciar\n- A RM multiparamétrica                            tumor superficial (T1) de\n(VI-RADS) melhora a                                  invasão muscular (T2)\nacurácia na distinção                               é crucial para a decisão\nentre T1 e T2                                            terapêutica\nPET/CT FDG6             - Maior sensibilidade             - Especificidade                     - Considerar em\nna avaliação linfonodal     semelhante à da            situações selecionadas\n(comparado à TC)        TC (falsos-positivos      em que se suspeita de\npossíveis)                metástases distantes ou\ndúvidas específicas no                                      - Possibilidade                                                                       estadiamento                   de detectar focos                  - Evidência limitada\nmetastáticos ocultos       quanto ao uso\nsistemático no                       - Ainda não é\nestadiamento de           padrão universal no\nmetástases distantes      estadiamento inicial\nno carcinoma de bexiga    de todos os casos de\nmúsculo-invasivo          carcinoma de bexiga\nmúsculo-invasivo\n- Alto custo\n8\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nExame/                    Pontos positivos          Pontos negativos         Recomendação  procedimento\nCistoscopia com       - Padrão-ouro para                 - Exame invasivo, requer        "
+    },
+    {
+      "section_index": 5,
+      "title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "content": "resposta completa\nRC ou RP         ou parcial\nOU\nProtocolo UK: RT\nEstratégia de                              64 Gy (toda a bexiga)\npreservação          RTU máxima     Long-Arrow-Alt-Right\nde bexiga              RT + QT\n(NE moderada/FR forte)\nCistectomia radical\nPD ou DE\n24\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nDoença avançada\nQT 1ª linha\nElegíveis à cisplatina:\n- Enfortumabe vedotina + Pembrolizumabe NE ALTO/FR FORTE ;44\n- GC seguido de Avelumabe manutenção NE ALTO/FR FORTE ;45-47\n- MVACdd seguido de Avelumabe manutenção NE ALTO/FR FORTE ;45,48,49\n- GC + Nivolumabe NE ALTO/FR FORTE .50\nInelegíveis à cisplatina:\n- Enfortumabe vedotina + Pembrolizumabe NE ALTO/FR FORTE ;44\n- Gencitabina + Carboplatina seguido de Avelumabe NE ALTO/FR FORTE ;45,46\n- Pembrolizumabe (se PD-L1 positivo) NE ALTO/FR FORTE .51\nConsiderações e bases científicas para recomendações\nNa doença avançada, a avaliação molecular pode identificar subgrupos de pacientes candidatos a terapias alvo, incluindo o uso de erdafitinibe em tumores com alterações ativadoras em FGFR2/FGFR3 e terapias anti-HER2 em tumores HER2-positivos. No estudo que fundamentou a aprovação do erdafitinibe, foram consideradas elegíveis as mutações FGFR3 R248C, S249C, G370C e Y373C, bem como as fusões FGFR3-TACC3, FGFR3-BAIAP2L1, FGFR2-BICC1 e FGFR2-CASP7. De forma semelhante, no estudo Destiny-PanTumor02, a expressão de HER2 foi avaliada por imuno-histoquímica utilizando os critérios de escore do câncer gástrico, considerando IHQ 3+ ou IHQ 2+ como positivos, com maiores taxas de resposta observadas em tumores IHQ 3+, população que fundamentou a indicação tumoral agnóstica de trastuzumabe deruxtecana.\nRecomenda-se, quando disponível, a realização de testes moleculares para alterações em FGFR2/FGFR3 e a avaliação da expressão de HER2 por imuno-histoquímica utilizando os critérios de escore do câncer gástrico em pacientes com doença urotelial avançada, com o objetivo de identificar potenciais alvos terapêuticos.\nPara pacientes elegíveis, regimes contendo cisplatina devem ser utilizados como primeira linha de tratamento.52\nMVAC tem sido o regime clássico para tratamento, mas tanto GC quanto MVAC alta intensidade de dose são preferíveis por melhor perfil de toxicidade ou melhor taxa de resposta, respectivamente.\nPCG tem melhor taxa de resposta em relação a GC, mas às custas de maior toxicidade e sem ganho de sobrevida significativo.\nQuando resposta é importante, tanto MVAC alta intensidade de dose quanto PCG podem ser alternativas úteis.\nO estudo fase III Javelin Bladder 100 randomizou 700 pacientes com câncer de bexiga localmente avançado ou metastático para receber gencitabina e platina (cisplatina ou carboplatina) com ou sem manutenção com\n25\nDiretrizes de tratamentos oncológicos 2026\nBexiga\no avelumabe. A SG (objetivo primário deste estudo) foi de 71% para o braço da imunoterapia versus 58,4% para o grupo placebo (HR 0,56; p=0,001). A mediana de SG foi de 21,4 meses versus 14,3 meses, respectivamente.\nAlgumas considerações importantes: apenas pacientes que não progridem a QT devem receber o tratamento de manutenção. O benefício de SG ocorreu independentemente do status do PD-L1.45\nAlém da opção de iniciar com QT à base de platina e fazer manutenção com avelumabe para os pacientes não-progressores, há duas novas alternativas que trazem a imunoterapia upfront para a 1ª linha.\nO estudo de fase III EV 302 comparou a combinação de enfortumabe vedotina e pembrolizumabe com a QT baseada em platina (gencitabina associada à cisplatina ou carboplatina, conforme elegibilidade) em pacientes com carcinoma urotelial localmente avançado ou metastático previamente não tratado. No braço experimental, os pacientes receberam enfortumabe vedotina (1,25 mg/kg EV D1 e D8) associado a pembrolizumabe (200 mg EV D1) a cada 3 semanas. No braço controle, os pacientes receberam gencitabina (1000 mg/m² no D1 e D8) combinada com cisplatina (70 mg/m² EV D1) ou carboplatina.\nOs desfechos primários foram a SLP e a SG. Com seguimento mediano de 17,2 meses, a mediana da SLP foi de 12,5 meses no grupo enfortumabe vedotina + pembrolizumabe, em comparação com 6,3 meses no grupo de QT (HR 0,45; IC 95% 0,38-0,54; p<0,001). Já a mediana da SG foi de 31,5 meses no grupo experimental versus 16,1 meses no grupo controle (HR 0,47; IC 95% 0,38 a 0,58; p<0,001). A taxa de resposta global foi significativamente maior no grupo que recebeu a combinação, atingindo 67,7% contra 44,4% no grupo de QT, com uma taxa de resposta completa de 29,1% versus 12,5%, respectivamente.\nA combinação de enfortumabe vedotina e pembrolizumabe demonstrou um benefício clínico expressivo, com prolongamento significativo tanto da SLP quanto da SG, e apresentou um perfil de segurança comparável com a QT, evidenciando sua relevância como nova opção terapêutica na primeira linha para pacientes com carcinoma urotelial avançado.44\nA outra possibilidade é fazer nivolumabe juntamente com QT GC por até 6 ciclos seguido de nivolumabe manutenção. Isto se deve ao estudo Checkmate 901, que randomizou 608 pacientes para QT com GC versus a mesma QT com nivolumabe. Os resultados mostraram aumento da SG (mediana 21,7 versus 18,9 meses; HR, 0,78; P=0,02) e aumento de SLP (mediana 7,9 versus 7,6 meses; HR, 0.72; P=0,001).50\nQuando o paciente não for elegível à cisplatina e o tumor expressa PD-L1, tratamento com imunoterapia é uma boa opção devido a melhor perfil de toxicidade, mas as evidências atuais se baseiam em estudos fase II.\nEstudos randomizados estão em andamento, mas existe aprovação para uso nesta indicação por diversas agências reguladoras, inclusive a Anvisa.\nPara pacientes inelegíveis a cisplatina e com tumores sem expressão de PD-L1, diversos regimes podem ser utilizados. Gem/Carbo mostrou melhor taxa de resposta (41 versus 30%) em relação à M-CAVI, mas sem ganho de sobrevida. Regimes sem platina também são opção.\n26\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nFluxograma pa"
+    },
+    {
+      "section_index": 6,
+      "title": "ANEXO 1",
+      "page_start": 37,
+      "page_end": 38,
+      "content": "Sistema Grade de níveis de evidência\ne força da recomendação\nNíveis de evidência\nNível         Definição                   Implicações              Fonte de informação\n- Ensaios clínicos bem\ndelineados, com amostra                                      É improvável que            Há forte confiança de que                                   representativa.                                              trabalhos adicionais irão  Alto        o verdadeiro efeito esteja                                                        - Em alguns casos, estudos                                              modificar a confiança na              próximo daquele estimado.                              observacionais bem                                              estimativa do efeito.                                                                          delineados, com achados\nconsistentes*.\nTrabalhos futuros                                                                                                                            - Ensaios clínicos com                                         poderão modificar a                                                                          limitações leves**.            Há confiança moderada no    confiança na estimativa  Moderado                                                                                                       - Estudos observacionais bem                  efeito estimado.            de efeito, podendo,                                                                          delineados, com achados                                                    inclusive, modificar a                                                                           consistentes*.                                                estimativa.\nTrabalhos futuros                  - Ensaios clínicos com\nprovavelmente terão        limitações moderadas**.           A confiança no efeito é  Baixo                         um impacto importante         - Estudos observacionais                 limitada.                              em nossa confiança na     comparativos: coorte e caso\nestimativa de efeito.         controle.\n- Ensaios clínicos com\nlimitações graves**.\nA confiança na estimativa                                                       - Estudos observacionais\nMuito       de efeito é muito limitada.     Qualquer estimativa de     comparativos presença de\nbaixo      Há importante grau de         efeito é incerta.             limitações**.\nincerteza nos achados.                                                           - Estudos observacionais não\ncomparados***.\n- Opinião de especialistas.\nForça de recomendação\nPúblico alvo    Forte                             Fraca (condicional)\nA recomendação deve ser                                            É necessário debate substancial e envolvimento  Gestores       adotada como política de saúde                                              das partes interessadas                na maioria das situações\nA maioria dos indivíduos\ndesejaria que a intervenção        Grande parte dos indivíduos desejaria que a\nPacientes      fosse indicada e apenas um         intervenção fosse indicada; contudo alguns\npequeno número não aceitaria       indivíduos não aceitariam essa recomendação\nessa recomendação\nO profissional deve reconhecer que diferentes             A maioria dos pacientes  Profissionais                                     escolhas serão apropriadas para cada paciente                deve receber a intervenção  de saúde                                         para definir uma decisão consistente com os seus               recomendada                                                       valores e preferências\nFonte: Elaboração Grade working group - <htp://www.gradeworkinggroup.org>. *Estudos de coorte sem limitações metodológicas, com\nachados consistentes apresentando tamanho de efeito grande e/ou gradiente dose resposta. **Limitações: vieses no delineamento do\nestudo, inconsistência nos resultados, desfechos substitutos ou validade externa comprometida. ***Séries e relatos de casos."
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 4,
+      "headers": [
+        "T",
+        "Definição"
+      ],
+      "rows": [
+        [
+          "Tx",
+          "Não avaliável"
+        ],
+        [
+          "T0",
+          "Sem evidência de tumor primário"
+        ],
+        [
+          "Ta",
+          "Carcinoma papilar não-invasivo"
+        ],
+        [
+          "Tis",
+          "Carcinoma in situ: “flat tumor”"
+        ],
+        [
+          "T1",
+          "Invasão do tecido conjuntivo subepitelial"
+        ],
+        [
+          "T2",
+          "Invasão da camada muscular própria"
+        ],
+        [
+          "T2a",
+          "Invasão da camada muscular própria superficial (1/2 interna)"
+        ],
+        [
+          "T2b",
+          "Invasão da camada muscular própria profunda (1/2 externa)"
+        ],
+        [
+          "T3",
+          "Invasão do tecido perivesical"
+        ],
+        [
+          "T3a",
+          "Invasão microscópica do tecido perivesical"
+        ],
+        [
+          "T3b",
+          "Invasão macroscópica do tecido perivesical"
+        ],
+        [
+          "T4",
+          "Invasão de qualquer um dos órgãos: próstata, vesículas seminais, útero, vagina, parede pélvica ou parede abdominal"
+        ],
+        [
+          "T4a",
+          "Invasão da próstata, vesículas seminais, vagina ou do útero"
+        ],
+        [
+          "T4b",
+          "Invasão da parede pélvica ou abdominal"
+        ]
+      ]
+    },
+    {
+      "table_index": 2,
+      "page": 5,
+      "headers": [
+        "N",
+        "Definição"
+      ],
+      "rows": [
+        [
+          "Nx",
+          "Não avaliável"
+        ],
+        [
+          "N0",
+          "Sem metástase para LFN regionais"
+        ],
+        [
+          "N1",
+          "Metástase em 1 LFN na pelve verdadeira (perivesical, obturatório, ilíaca interna ou externa ou pré-sacral)"
+        ],
+        [
+          "N2",
+          "Metástases em múltiplos LFN na pelve verdadeira"
+        ],
+        [
+          "N3",
+          "Metástases em LFN da cadeia ilíaca comum"
+        ]
+      ]
+    },
+    {
+      "table_index": 3,
+      "page": 5,
+      "headers": [
+        "M",
+        "Definição"
+      ],
+      "rows": [
+        [
+          "Mx",
+          "Não avaliável"
+        ],
+        [
+          "M0",
+          "Ausência de metástases à distância"
+        ],
+        [
+          "M1",
+          "Presença de metástases à distância"
+        ],
+        [
+          "M1a",
+          "Metástase à distância em LFN (além da cadeia ilíaca comum)"
+        ],
+        [
+          "M1b",
+          "Metástases à distância não-LFN"
+        ]
+      ]
+    },
+    {
+      "table_index": 4,
+      "page": 6,
+      "headers": [
+        "Estádio",
+        "T",
+        "N",
+        "M"
+      ],
+      "rows": [
+        [
+          "0a",
+          "Ta",
+          "N0",
+          "M0"
+        ],
+        [
+          "0is",
+          "Tis",
+          "N0",
+          "M0"
+        ],
+        [
+          "I",
+          "T1",
+          "N0",
+          "M0"
+        ],
+        [
+          "II",
+          "T2a/T2b",
+          "N0",
+          "M0"
+        ],
+        [
+          "III",
+          "T1-T4a",
+          "N0-N3",
+          "M0"
+        ],
+        [
+          "IIIA",
+          "T3a/T3b/T4a",
+          "N0",
+          "M0"
+        ],
+        [
+          "",
+          "T1-T4a",
+          "N1",
+          "M0"
+        ],
+        [
+          "IIIB",
+          "T1-T4a",
+          "N2/N3",
+          "M0"
+        ],
+        [
+          "IV",
+          "",
+          "",
+          ""
+        ],
+        [
+          "IVA",
+          "T4b",
+          "Qualquer",
+          "M0"
+        ],
+        [
+          "",
+          "Qualquer",
+          "Qualquer",
+          "M1a"
+        ],
+        [
+          "IVB",
+          "Qualquer",
+          "Qualquer",
+          "M1b"
+        ]
+      ]
+    },
+    {
+      "table_index": 5,
+      "page": 7,
+      "headers": [
+        "Grupo de risco",
+        "Critérios"
+      ],
+      "rows": [
+        [
+          "Baixo risco",
+          "Tumor primário, único, TaT1 LG/G1, diâmetro < 3 cm, sem CIS, em paciente ≤ 70 anos Tumor primário Ta LG/G1 sem CIS com no máximo UM fator clínico adicional"
+        ],
+        [
+          "Risco intermediário",
+          "Pacientes sem CIS que não se encaixam nos grupos de baixo, alto ou muito alto risco"
+        ],
+        [
+          "Alto risco",
+          "Todos os T1 HG/G3 sem CIS, exceto os do grupo de muito alto risco. Todos os pacientes com CIS, exceto os do grupo de muito alto risco Com fatores clínicos adicionais: - Ta LG/G2 ou T1G1, sem CIS, com todos os 3 fatores clínicos adicionais - Ta HG/G3 ou T1 LG, sem CIS, com pelo menos 2 fatores clínicos adicionais - T1G2, sem CIS, com pelo menos 1 fator clínico adicional"
+        ],
+        [
+          "Muito alto risco",
+          "Com fatores clínicos adicionais: - Ta HG/G3 e CIS com todos os 3 fatores clínicos adicionais - T1G2 e CIS com pelo menos 2 fatores clínicos adicionais - T1 HG/G3 e CIS com pelo menos 1 fator clínico adicional - T1 HG/G3 sem CIS com todos os 3 fatores clínicos adicionais"
+        ]
+      ]
+    },
+    {
+      "table_index": 6,
+      "page": 8,
+      "headers": [
+        "Exame/ procedimento",
+        "Pontos positivos",
+        "Pontos negativos",
+        "Recomendação"
+      ],
+      "rows": [
+        [
+          "TC tórax e abdome total (com fase excretora)4",
+          "- Avaliação abrangente do tórax, abdome e pelve - A fase excretora possibilita exclusão de tumores uroteliais do trato urinário superior - Boa disponibilidade e menor custo em comparação à RM",
+          "- Exposição à radiação ionizante - Necessidade de contraste iodado (risco de alergia ou nefrotoxicidade)",
+          "- Método de primeira linha para estadiamento inicial e seguimento - A fase excretora fundamental para detectar possíveis lesões uroteliais em ureteres e pelve renal. - Usar com cautela em pacientes com função renal comprometida ou alergia a iodo"
+        ],
+        [
+          "RM de pelve (incluindo multiparamétrica e VI-RADS)5",
+          "- Excelente definição anatômica de partes moles - Útil para avaliar extensão local do tumor (parede vesical e órgãos adjacentes) - Livre de radiação ionizante - A RM multiparamétrica (VI-RADS) melhora a acurácia na distinção entre T1 e T2",
+          "- Custo mais elevado que a TC - Disponibilidade limitada em alguns centros - Necessita equipe especializada (particularmente para interpretar VI-RADS)",
+          "- Alternativa para estadiamento pélvico quando há contraindicação ao contraste iodado ou necessidade de melhor detalhamento das estruturas pélvicas - RM multiparamétrica (VI-RADS): idealmente antes da RTU, em casos em que diferenciar tumor superficial (T1) de invasão muscular (T2) é crucial para a decisão terapêutica"
+        ],
+        [
+          "PET/CT FDG6",
+          "- Maior sensibilidade na avaliação linfonodal (comparado à TC) - Possibilidade de detectar focos metastáticos ocultos",
+          "- Especificidade semelhante à da TC (falsos-positivos possíveis) - Evidência limitada quanto ao uso sistemático no estadiamento de metástases distantes no carcinoma de bexiga músculo-invasivo - Alto custo",
+          "- Considerar em situações selecionadas em que se suspeita de metástases distantes ou dúvidas específicas no estadiamento - Ainda não é padrão universal no estadiamento inicial de todos os casos de carcinoma de bexiga músculo-invasivo"
+        ]
+      ]
+    },
+    {
+      "table_index": 7,
+      "page": 9,
+      "headers": [
+        "Exame/ procedimento",
+        "Pontos positivos",
+        "Pontos negativos",
+        "Recomendação"
+      ],
+      "rows": [
+        [
+          "Cistoscopia com biópsia",
+          "- Padrão-ouro para confirmação diagnóstica - Permite visualização direta da bexiga e coleta de fragmentos para histopatologia",
+          "- Exame invasivo, requer sedação ou anestesia - Risco (baixo) de sangramento e perfuração. - Não substitui avaliação sistêmica por imagem",
+          "- Deve ser sempre realizada em pacientes com achados suspeitos - A amostra deve conter camada muscular para estadiamento preciso e ser enviada ao patologista em recipiente separado - O laudo deve incluir localização, número e tamanho das lesões, padrão morfológico (papilífero/sólido) e presença de anormalidades na mucosa"
+        ],
+        [
+          "RTU de lesões vesicais7",
+          "- Remove a lesão e permite avaliação histológica de todas as camadas vesicais - Diagnóstica e potencialmente terapêutica em tumores superficiais",
+          "- Em doença de alto grau, pode haver até 33–53% de lesão residual - Necessidade de 2ª RTU em casos de ressecção incompleta ou doença de alto grau",
+          "- Fundamental para estadiamento e determinação do grau de invasão muscular - Nova RTU em 4 a 6 semanas é recomendada em tumores de alto grau ou suspeita de doença residual - O laudo deve incluir localização, número e tamanho das lesões, padrão morfológico e anormalidades na mucosa, garantindo estadiamento acurado"
+        ]
+      ]
+    },
+    {
+      "table_index": 8,
+      "page": 10,
+      "headers": [
+        "Classificação",
+        "Descrição"
+      ],
+      "rows": [
+        [
+          "Negativo para carcinoma urotelial de alto grau",
+          "Ausência de células suspeitas"
+        ],
+        [
+          "Células uroteliais atípicas",
+          "Alterações morfológicas inespecíficas"
+        ],
+        [
+          "Suspeito para carcinoma de alto grau",
+          "Alterações morfológicas sugestivas de malignidade"
+        ],
+        [
+          "Carcinoma urotelial de alto grau (HGUC)",
+          "Presença de células neoplásicas malignas"
+        ]
+      ]
+    },
+    {
+      "table_index": 9,
+      "page": 11,
+      "headers": [
+        "Gencitabina + CDDP (GC)",
+        ""
+      ],
+      "rows": [
+        [
+          "Padrão Cisplatina 70 mg/m² EV D1 Gencitabina 1.000 mg/m² EV D1, D8 e D15",
+          "A cada 4 semanas"
+        ],
+        [
+          "Alternativa Cisplatina 35 mg/m2 EV D1 e D8 Gencitabina 1.000 mg/m2 EV D1 e D8",
+          "A cada 3 semanas"
+        ],
+        [
+          "Gencitabina + Platina + Nivolumabe",
+          ""
+        ],
+        [
+          "Gencitabina 1.000 mg/m² EV D1 e D8 Cisplatina 70 mg/m² EV D1 Nivolumabe 360 mg EV D1",
+          "A cada 3 semanas até 6 ciclos e, ao término de GC, manutenção com Nivolumabe 480 mg EV D1 a cada 4 semanas por até 2 anos"
+        ],
+        [
+          "MVAC dose densa (MVACdd)",
+          ""
+        ],
+        [
+          "Metotrexato 30 mg/m² EV D1",
+          "A cada 2 semanas"
+        ],
+        [
+          "Vimblastina 3 mg/m² EV D2",
+          ""
+        ],
+        [
+          "Doxorrubicina 30 mg/m² EV D2",
+          ""
+        ],
+        [
+          "Cisplatina 70 mg/m² EV D2",
+          ""
+        ],
+        [
+          "Filgrastima 300 mcg SC D3 ao D9",
+          ""
+        ],
+        [
+          "GC + Durvalumabe (Niagara)",
+          ""
+        ],
+        [
+          "Gencitabina 1.000 mg/m² EV D1 e D8",
+          "A cada 3 semanas, 4 ciclos; após a cistectomia, manter durvalumabe a cada 4 semanas por 8 ciclos"
+        ],
+        [
+          "Cisplatina 70 mg/m² EV D1 (se ClCr 40-59 mL/min: 35 mg/m² EV D1 e D8)",
+          ""
+        ],
+        [
+          "Durvalumabe 1.500 mg EV D1",
+          ""
+        ],
+        [
+          "CDDP + RT",
+          ""
+        ],
+        [
+          "Cisplatina 70 mg/m² EV D1 e D22 da RT (+ 1 dose adicional, se prosseguir QT/RT)",
+          ""
+        ]
+      ]
+    },
+    {
+      "table_index": 10,
+      "page": 12,
+      "headers": [
+        "5-FU + Mitomicina + RT",
+        ""
+      ],
+      "rows": [
+        [
+          "5-Fluorouracil 500 mg/m² EV D1 a D5 e D16 a D20 da RT",
+          ""
+        ],
+        [
+          "Mitomicina-C 12 mg/m² EV D1 da RT.",
+          ""
+        ],
+        [
+          "Gencitabina + RT",
+          ""
+        ],
+        [
+          "Gencitabina 100 mg/m² EV D1, D8, D15, D22, D28 (concomitante à RT)",
+          ""
+        ],
+        [
+          "Gencitabina + Carboplatina",
+          ""
+        ],
+        [
+          "Carboplatina AUC 5 EV D1",
+          "A cada 3 semanas"
+        ],
+        [
+          "Gencitabina 1.000 mg/m² EV D1 e D8",
+          ""
+        ],
+        [
+          "Gencitabina + Paclitaxel",
+          ""
+        ],
+        [
+          "Paclitaxel 150 mg/m² EV D1",
+          "A cada 2 semanas"
+        ],
+        [
+          "Gencitabina 2.500 mg/m² EV D1",
+          ""
+        ],
+        [
+          "Suporte com Filgrastima, se necessário",
+          ""
+        ],
+        [
+          "Carboplatina + Paclitaxel",
+          ""
+        ],
+        [
+          "Paclitaxel 200 mg/m² EV D1",
+          "A cada 3 semanas"
+        ],
+        [
+          "Carboplatina AUC 5 EV D1",
+          ""
+        ],
+        [
+          "Atezolizumabe",
+          ""
+        ],
+        [
+          "Atezolizumabe 1.200 mg EV D1",
+          "A cada 3 semanas"
+        ],
+        [
+          "Pembrolizumabe",
+          ""
+        ],
+        [
+          "Pembrolizumabe 200 mg EV D1",
+          "A cada 3 semanas"
+        ],
+        [
+          "Alternativa Pembrolizumabe 400 mg EV D1",
+          "A cada 6 semanas"
+        ],
+        [
+          "Nivolumabe",
+          ""
+        ],
+        [
+          "Nivolumabe 240 mg EV D1",
+          "A cada 2 semanas"
+        ],
+        [
+          "Alternativa Nivolumabe 480 mg EV",
+          "A cada 4 semanas"
+        ]
+      ]
+    },
+    {
+      "table_index": 11,
+      "page": 13,
+      "headers": [
+        "Vinflunina",
+        ""
+      ],
+      "rows": [
+        [
+          "Vinflunina 320 mg/m² EV D1 (A dose pode ser reduzida para 280 mg/m² se ECOG 2)",
+          "A cada 3 semanas"
+        ],
+        [
+          "Erdafitinibe",
+          ""
+        ],
+        [
+          "Erdafitinibe 8-9 mg/dia VO",
+          "Continuamente"
+        ],
+        [
+          "Avelumabe (manutenção)",
+          ""
+        ],
+        [
+          "Avelumabe 800 mg EV D1 (após 4-6 ciclos de QT baseada em platina)",
+          "A cada 2 semanas"
+        ],
+        [
+          "Enfortumabe vedotina",
+          ""
+        ],
+        [
+          "Enfortumabe vedotina 1,25 mg/kg/dose EV D1, D8 e D15",
+          "A cada 28 dias"
+        ],
+        [
+          "Enfortumabe vedotina + Pembrolizumabe",
+          ""
+        ],
+        [
+          "Enfortumabe vedotina 1,25 mg/kg EV D1 e D8 Pembrolizumabe 200 mg D1",
+          "A cada 3 semanas"
+        ],
+        [
+          "Trastuzumabe-deruxtecana",
+          ""
+        ],
+        [
+          "Trastuzumabe-deruxtecana 5,4 mg/kg EV D1",
+          "A cada 3 semanas"
+        ]
+      ]
+    },
+    {
+      "table_index": 12,
+      "page": 15,
+      "headers": [
+        "Categoria",
+        "Critérios"
+      ],
+      "rows": [
+        [
+          "Refratário a BCG",
+          "- Se um tumor T1 HG/G3 estiver presente em 3 meses - Se um tumor Ta HG/G3 estiver presente após 3 meses e/ou aos 6 meses, após reindução ou primeiro ciclo de manutenção Se CIS (sem tumor papilífero concomitante) estiver presente em 3 meses e persistir em 6 meses, após reindução ou primeiro ciclo de manutenção. Se pacientes com CIS estiverem presentes em 3 meses, um ciclo adicional de BCG pode alcançar resposta completa em mais de 50% dos casos Se um tumor de alto grau (HG) surgir durante a terapia de manutenção com BCG.*"
+        ],
+        [
+          "Recorrente a BCG",
+          "Recorrência de HG/G3 após termino da manutenção de BCG, apesar da resposta inicial."
+        ],
+        [
+          "Não responsivo a BCG",
+          "Os tumores não responsivos ao BCG incluem todos os tumores refratários ao BCG e aqueles que apresentam recorrência T1/Ta de alto grau <6 meses após a conclusão de uma exposição adequada** ao BCG, ou que desenvolvem CIS < 12 meses após a conclusão de uma exposição adequada ao BCG"
+        ],
+        [
+          "Exposto a BCG",
+          "- Ta HG/G3 ou CIS na avaliação de 3 meses após indução - Recidiva tardia após BCG adequado** ou inadequado"
+        ],
+        [
+          "Intolerância a BCG",
+          "Efeitos adversos graves que impedem a continuidade do tratamento"
+        ]
+      ]
+    },
+    {
+      "table_index": 13,
+      "page": 16,
+      "headers": [
+        "Categoria",
+        ""
+      ],
+      "rows": [
+        [
+          "Não responsivo a BCG",
+          "Cistectomia radical (preferível) Tratamentos sistêmicos: - Pembrolizumabe IV 200 mg IV a cada 3 semanas ou 400 mg IV a cada 6 semanas por 24 meses. Pode ser considerado para o tratamento de pacientes com NMIBC (carcinoma urotelial não invasivo de alto risco) não responsivos ao BCG e que apresentem Tis (com ou sem componente papilífero), ou que apresentem apenas tumores papilíferos Ta/T1 de alto grau sem Tis, desde que recusem ou sejam inelegíveis à cistectomia. Tratamentos intravesicais: - Gencitabina 1 g + Docetaxel 37,5 mg seguido de manutenção mensal por 12-24 meses;11,12 - Gencitabina 2 g IV semanal por 6 semanas seguido de manutenção mensal por 10 meses.13,14 Ensaios clínicos com novas terapias Estratégias de preservação de bexiga em pacientes inelegíveis ou que recusam cistectomia radical"
+        ],
+        [
+          "Recorrência tardia (TaT1 HG > 6 meses ou CIS > 12 meses após BCG)",
+          "Cistectomia radical ou novo curso de BCG, dependendo do perfil do paciente Estratégias de preservação de bexiga Ensaios clínicos"
+        ],
+        [
+          "Recorrência de tumores baixo grau após BCG em pacientes de risco intermediário",
+          "Novo curso de BCG ou quimioterapia intravesical Ensaios clínicos"
+        ]
+      ]
+    },
+    {
+      "table_index": 14,
+      "page": 37,
+      "headers": [
+        "Nível",
+        "Definição",
+        "Implicações",
+        "Fonte de informação"
+      ],
+      "rows": [
+        [
+          "Alto",
+          "Há forte confiança de que o verdadeiro efeito esteja próximo daquele estimado.",
+          "É improvável que trabalhos adicionais irão modificar a confiança na estimativa do efeito.",
+          "- Ensaios clínicos bem delineados, com amostra representativa. - Em alguns casos, estudos observacionais bem delineados, com achados consistentes*."
+        ],
+        [
+          "Moderado",
+          "Há confiança moderada no efeito estimado.",
+          "Trabalhos futuros poderão modificar a confiança na estimativa de efeito, podendo, inclusive, modificar a estimativa.",
+          "- Ensaios clínicos com limitações leves**. - Estudos observacionais bem delineados, com achados consistentes*."
+        ],
+        [
+          "Baixo",
+          "A confiança no efeito é limitada.",
+          "Trabalhos futuros provavelmente terão um impacto importante em nossa confiança na estimativa de efeito.",
+          "- Ensaios clínicos com limitações moderadas**. - Estudos observacionais comparativos: coorte e caso controle."
+        ],
+        [
+          "Muito baixo",
+          "A confiança na estimativa de efeito é muito limitada. Há importante grau de incerteza nos achados.",
+          "Qualquer estimativa de efeito é incerta.",
+          "- Ensaios clínicos com limitações graves**. - Estudos observacionais comparativos presença de limitações**. - Estudos observacionais não comparados***. - Opinião de especialistas."
+        ]
+      ]
+    },
+    {
+      "table_index": 15,
+      "page": 37,
+      "headers": [
+        "Público alvo",
+        "Forte",
+        "Fraca (condicional)"
+      ],
+      "rows": [
+        [
+          "Gestores",
+          "A recomendação deve ser adotada como política de saúde na maioria das situações",
+          "É necessário debate substancial e envolvimento das partes interessadas"
+        ],
+        [
+          "Pacientes",
+          "A maioria dos indivíduos desejaria que a intervenção fosse indicada e apenas um pequeno número não aceitaria essa recomendação",
+          "Grande parte dos indivíduos desejaria que a intervenção fosse indicada; contudo alguns indivíduos não aceitariam essa recomendação"
+        ],
+        [
+          "Profissionais de saúde",
+          "A maioria dos pacientes deve receber a intervenção recomendada",
+          "O profissional deve reconhecer que diferentes escolhas serão apropriadas para cada paciente para definir uma decisão consistente com os seus valores e preferências"
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [
+    {
+      "filename": "dir-p2-04_p1_fig1_938de97d18d0.webp",
+      "local_path": "D:\\bancoresidencia\\data\\live_guidelines\\images_webp\\DIR-P2-04\\dir-p2-04_p1_fig1_938de97d18d0.webp",
+      "page": 1,
+      "width": 745,
+      "height": 559,
+      "sha256_12": "938de97d18d0",
+      "caption_hint": null
+    },
+    {
+      "filename": "dir-p2-04_p38_fig1_4175b2cf0273.webp",
+      "local_path": "D:\\bancoresidencia\\data\\live_guidelines\\images_webp\\DIR-P2-04\\dir-p2-04_p38_fig1_4175b2cf0273.webp",
+      "page": 38,
+      "width": 812,
+      "height": 1123,
+      "sha256_12": "4175b2cf0273",
+      "caption_hint": null
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 2,
+      "section_title": "BEXIGA",
+      "page_start": 1,
+      "page_end": 2,
+      "text": "Diretrizes de tratamentos oncológicos 2026\nBexiga\nApresentação\nEsta diretriz tem como objetivo apoiar as decisões clínicas no tratamento de\ntumores de bexiga. As diretrizes seguem níveis pré-definidos de evidência\ncientífica e força por trás de cada recomendação (Sistema Grade). Não são\nobjetivos dessas diretrizes recomendações a respeito de considerações fi­\nsiopatológicas sobre as doenças. Cada opção terapêutica recomendada foi\navaliada quanto à relevância clínica, mas também quanto ao impacto econô­\nmico. Assim, algumas alternativas podem ser recomendadas dentro de um\ncenário de restrição orçamentária no sistema público de saúde brasileiro."
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 3,
+      "section_title": "AUTORES",
+      "page_start": 2,
+      "page_end": 6,
+      "text": "Coordenação\nComitê de Tumores Genitourinários SBOC\nDr. Diogo Assed Bastos\nDr. Andrey Soares\nDr. Denis Leonardo Fontes Jardim\nDra. Mariane Fontes Dias\nDr. Nildevande Firmino Lima Junior\nDra. Suelen Patricia dos Santos Martins\nDr. André Deeke Sasse\nDiretrizes de tratamentos oncológicos da Sociedade Brasileira de Oncologia Clínica - SBOC | Capítulo \"Bexiga\" DATA DE PUBLICAÇÃO\n17/05/2026 PRESIDENTE Dra. Clarissa Baldotto PRESIDENTE ELEITO Dr. Fábio Franke PRESIDENTE DE HONRA Dra. Angélica Nogueira\nDIRETORIA Dr. André Sasse, Dra. Daniele Assad, Dra. Danielle Laperche, Dr. Helano Carioca, Dra. Marcela Crosara, Dr. Max Senna\nMano, Dr. Rodrigo Guedes, Dr. Romualdo Barroso, Dr. William William CONSELHO FISCAL Dra. Aknar Calabrich, Dra. Ana Amélia Viana\ne Dr. José Aurílio Rocha ORGANIZAÇÃO E EDIÇÃO Rafael Luis Moura Lima do Carmo (DUO Consultoria e Design) PROJETO GRÁFICO Bruno\nde Jorge (DUO Consultoria e Design) CONTATO SBOC Av. Paulista, 2073, Horsa II, cj. 1003 - Conjunto Nacional - CEP: 01311-300 - São\nPaulo/SP TELEFONES (11) 3179.0090, (11) 3192.9284\n2\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nLista de abreviaturas\n5-FU            5-Fluorouracil\nAJCC         American Joint Committee on Cancer\nAnvisa        Agência Nacional de Vigilância Sanitária\nAsco         American Society of Clinical Oncology\nAUC          Área sob a curva\nBCG            Bacillus Calmette-Guérin\nBICC1        Gene Bicaudal C Homolog 1\nCDDP          Cisplatina\nCIS          Carcinoma in situ\nClCr           Clearance de creatinina\nCTC-AE      Common Terminology Criteria - Adverse Events\nDE           Doenç"
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 3,
+      "section_title": "AUTORES",
+      "page_start": 2,
+      "page_end": 6,
+      "text": "Gene Bicaudal C Homolog 1\nCDDP          Cisplatina\nCIS          Carcinoma in situ\nClCr           Clearance de creatinina\nCTC-AE      Common Terminology Criteria - Adverse Events\nDE           Doença estável\nEAU          European Association of Urology\nECOG          Eastern Cooperative Oncology Group\nEortc         European Organisation for Research and Treatment of Cancer\nEV           Endovenoso\nFGFR           Fibroblast Growth Factor Receptor\nFR            Força de recomendação\nHER2       Human Epidermal Growth Factor Receptor 2\n(Receptor 2 do Fator de Crescimento Epidérmico Humano)\nHR           Hazard ratio\nIC              Intervalo de confiança\nIHQ           Imuno-histoquímica\nIVCF           Índice de Vulnerabilidade Clínico-funcional\nKPS           Karnofsky Performance Scale\nLFN           Linfonodos\nNCCN          National Comprehensive Cancer Network\nNE             Nível de evidência\nNYHA       New York Heart Association\nPD           Progressão de doença\nPD-L1        Programmed cell death-ligand 1\nPS           Performance status\nQT            Quimioterapia\nRC           Resposta completa\nRP           Resposta parcial\nRPC          Resposta patológica completa\nRT             Radioterapia\nRTOG          Radiation Therapy Oncology Group\nRTU          Ressecção transuretral\nSG            Sobrevida global\nSLD           Sobrevida livre de doença\nSLE           Sobrevida livre de eventos\nSLP           Sobrevida livre de progressão\nTACC3        Transforming Acidic Coiled-Coil Containing Protein 3\nT-DXd         Trastuzumabe deruxtecana\nUK             United Kingdom (Reino Unido)\nVO"
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 3,
+      "section_title": "AUTORES",
+      "page_start": 2,
+      "page_end": 6,
+      "text": "ntos\nSLP           Sobrevida livre de progressão\nTACC3        Transforming Acidic Coiled-Coil Containing Protein 3\nT-DXd         Trastuzumabe deruxtecana\nUK             United Kingdom (Reino Unido)\nVO            Via oral\n3\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nEstadiamento\nAJCC1\nTumor primário\nT        Definição\nTx      Não avaliável\nT0     Sem evidência de tumor primário\nTa      Carcinoma papilar não-invasivo\nTis      Carcinoma in situ: “flat tumor”\nT1       Invasão do tecido conjuntivo subepitelial\nT2       Invasão da camada muscular própria\nT2a    Invasão da camada muscular própria superficial (1/2 interna)\nT2b    Invasão da camada muscular própria profunda (1/2 externa)\nT3       Invasão do tecido perivesical\nT3a    Invasão microscópica do tecido perivesical\nT3b    Invasão macroscópica do tecido perivesical\nInvasão de qualquer um dos órgãos: próstata, vesículas seminais,  T4             útero, vagina, parede pélvica ou parede abdominal\nT4a    Invasão da próstata, vesículas seminais, vagina ou do útero\nT4b    Invasão da parede pélvica ou abdominal\n4\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nLinfonodos\nN       Definição\nNx     Não avaliável\nN0    Sem metástase para LFN regionais\nMetástase em 1 LFN na pelve verdadeira (perivesical, obturatório,  N1             ilíaca interna ou externa ou pré-sacral)\nN2     Metástases em múltiplos LFN na pelve verdadeira\nN3     Metástases em LFN da cadeia ilíaca comum\nMetástases\nM        Definição\nMx     Não avaliável\nM0      Ausência de metástases à distância\nM1      Presença de metástases à distância\nM1a    Metástase à"
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 3,
+      "section_title": "AUTORES",
+      "page_start": 2,
+      "page_end": 6,
+      "text": "Metástases em LFN da cadeia ilíaca comum\nMetástases\nM        Definição\nMx     Não avaliável\nM0      Ausência de metástases à distância\nM1      Presença de metástases à distância\nM1a    Metástase à distância em LFN (além da cadeia ilíaca comum)\nM1b     Metástases à distância não-LFN\n5\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nAgrupamento TNM\nEstádio            T            N          M\n0a                 Ta             N0            M0\n0is                    Tis             N0            M0"
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "II               T2a/T2b           N0            M0\nIII                T1-T4a           N0-N3           M0\nT3a/T3b/T4a         N0            M0\nIIIA\nT1-T4a           N1            M0\nIIIB              T1-T4a           N2/N3          M0\nIV\nT4b             Qualquer          M0\nIVA\nQualquer           Qualquer          M1a\nIVB             Qualquer           Qualquer          M1b\n6\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nClassificação de risco de\ntumores superficiais\nClassificação OMS 2004/20162,3\nGrupo de risco            Critérios\nTumor primário, único, TaT1 LG/G1, diâmetro < 3\ncm, sem CIS, em paciente ≤ 70 anos\nBaixo risco\nTumor primário Ta LG/G1 sem CIS com no\nmáximo UM fator clínico adicional\nPacientes sem CIS que não se encaixam nos  Risco intermediário                        grupos de baixo, alto ou muito alto risco\nTodos os T1 HG/G3 sem CIS, exceto os do grupo\nde muito alto risco.\nTodos os pacientes com CIS, exceto os do grupo\nde muito alto risco\nAlto risco                  Com fatores clínicos adicionais:\n- Ta LG/G2 ou T1G1, sem CIS,\ncom todos os 3 fatores clínicos adicionais\n- Ta HG/G3 ou T1 LG, sem CIS,\ncom pelo menos 2 fatores clínicos adicionais\n- T1G2, sem CIS,\ncom pelo menos 1 fator clínico adicional\nCom fatores clínicos adicionais:\n- Ta HG/G3 e CIS\ncom todos os 3 fatores clínicos adicionais\n- T1G2 e CIS\nMuito alto risco       com pelo menos 2 fatores clínicos adicionais\n- T1 HG/G3 e CIS\ncom pelo menos 1 fator clínico adicional\n- T1 HG/G3 sem CIS\ncom todos os 3 fatores clínicos adicionais\nFatores de risco clínico adicionais:\n- Idade > 70 anos;\n- Tumores"
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "os adicionais\n- T1 HG/G3 e CIS\ncom pelo menos 1 fator clínico adicional\n- T1 HG/G3 sem CIS\ncom todos os 3 fatores clínicos adicionais\nFatores de risco clínico adicionais:\n- Idade > 70 anos;\n- Tumores papilares múltiplos;\n- Diâmetro do tumor > 3 cm.\nPacientes com tumor recorrente devem ser classificados nos grupos intermedi­\nário, alto ou muito alto risco, conforme fatores prognósticos.\n7\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nExames para estadiamento\nExames de imagem\nExame/                    Pontos positivos          Pontos negativos         Recomendação  procedimento\nTC tórax e                  - Avaliação abrangente          - Exposição à radiação          - Método de primeira\nabdome total      do tórax, abdome e pelve    ionizante                     linha para estadiamento\n(com fase                                                                                   inicial e seguimento\nexcretora)4                                      - A fase excretora                   - Necessidade de\npossibilita exclusão de      contraste iodado                    - A fase excretora\ntumores uroteliais do        (risco de alergia ou         fundamental para\ntrato urinário superior       nefrotoxicidade)            detectar possíveis\nlesões uroteliais em\nureteres e pelve renal.                                      - Boa disponibilidade\ne menor custo em\ncomparação à RM                                                                - Usar com cautela em\npacientes com função\nrenal comprometida ou\nalergia a iodo\nRM de pelve              - Excelente definição              - Custo"
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "- Usar com cautela em\npacientes com função\nrenal comprometida ou\nalergia a iodo\nRM de pelve              - Excelente definição              - Custo mais elevado que      - Alternativa para\n(incluindo          anatômica de partes       a TC                     estadiamento\nmultiparamétrica   moles                                                   pélvico quando há\ne VI-RADS)5                                                               contraindicação ao                                                                                     - Disponibilidade limitada                                                                              contraste iodado ou                                      - Útil para avaliar        em alguns centros                                                                       necessidade de melhor                     extensão local do tumor                                                                       detalhamento das                      (parede vesical e órgãos                                                                                     - Necessita equipe          estruturas pélvicas                      adjacentes)                                                  especializada\n(particularmente para                                                                                                                                   - RM multiparamétrica                                      - Livre de radiação           interpretar VI-RADS)"
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "- RM multiparamétrica                                      - Livre de radiação           interpretar VI-RADS)                                                                              (VI-RADS): idealmente                       ionizante                                                                         antes da RTU, em casos\nem que diferenciar\n- A RM multiparamétrica                            tumor superficial (T1) de\n(VI-RADS) melhora a                                  invasão muscular (T2)\nacurácia na distinção                               é crucial para a decisão\nentre T1 e T2                                            terapêutica\nPET/CT FDG6             - Maior sensibilidade             - Especificidade                     - Considerar em\nna avaliação linfonodal     semelhante à da            situações selecionadas\n(comparado à TC)        TC (falsos-positivos      em que se suspeita de\npossíveis)                metástases distantes ou\ndúvidas específicas no                                      - Possibilidade                                                                       estadiamento                   de detectar focos                  - Evidência limitada\nmetastáticos ocultos       quanto ao uso\nsistemático no                       - Ainda não é\nestadiamento de           padrão universal no\nmetástases distantes      estadiamento inicial\nno carcinoma de bexiga    de todos os casos de\nmúsculo-invasivo          carcinoma de bexiga\nmúsculo-invasivo\n- Alto custo\n8\nDiretrizes de tratamentos oncológicos 2026"
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "antes      estadiamento inicial\nno carcinoma de bexiga    de todos os casos de\nmúsculo-invasivo          carcinoma de bexiga\nmúsculo-invasivo\n- Alto custo\n8\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nExame/                    Pontos positivos          Pontos negativos         Recomendação  procedimento\nCistoscopia com       - Padrão-ouro para                 - Exame invasivo, requer        - Deve ser sempre\nbiópsia            confirmação diagnóstica   sedação ou anestesia       realizada em pacientes\ncom achados suspeitos\n- Permite visualização           - Risco (baixo) de\ndireta da bexiga e coleta    sangramento e                       - A amostra deve conter\nde fragmentos para         perfuração.             camada muscular\nhistopatologia                                        para estadiamento\npreciso e ser enviada                                                                                     - Não substitui avaliação                                                                 ao patologista em                                                 sistêmica por imagem                                                                                   recipiente separado\n- O laudo deve incluir\nlocalização, número e\ntamanho das lesões,\npadrão morfológico\n(papilífero/sólido)\ne presença de\nanormalidades na\nmucosa\nRTU de lesões           - Remove a lesão e                 - Em doença de alto grau,      - Fundamental para\nvesicais7           permite avaliação         pode haver até 33–53%     estadiamento e\nhistológica de todas as     de lesão residual           determ"
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "- Em doença de alto grau,      - Fundamental para\nvesicais7           permite avaliação         pode haver até 33–53%     estadiamento e\nhistológica de todas as     de lesão residual           determinação do grau de\ncamadas vesicais                                    invasão muscular\n- Necessidade de 2ª RTU\n- Diagnóstica e         em casos de ressecção         - Nova RTU em 4 a 6\npotencialmente            incompleta ou doença     semanas é recomendada\nterapêutica em tumores    de alto grau           em tumores de alto grau\nsuperficiais                                     ou suspeita de doença\nresidual\n- O laudo deve incluir\nlocalização, número e\ntamanho das lesões,\npadrão morfológico\ne anormalidades na\nmucosa, garantindo\nestadiamento acurado\n9\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nAnatomia patológica\nCitologia urinária:\n- Tem grande sensibilidade para diagnóstico de tumores de alto grau e CIS;\n- A especificidade do exame chega a 90% com examinadores experientes.8\n- A citologia urinária negativa não exclui a presença de tumor;\nNão há marcador urinário específico para o diagnóstico de carcinoma invasivo\nde bexiga (BC).\nClassificação de citologia urinária - Sistema de Paris (atualização 2022)9\nClassificação                        Descrição\nNegativo para carcinoma urotelial                                     Ausência de células suspeitas  de alto grau\nAlterações morfológicas  Células uroteliais atípicas                                          inespecíficas\nAlterações morfológicas sugestivas  Suspeito para carcinoma de alto grau                                  d"
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "ológicas  Células uroteliais atípicas                                          inespecíficas\nAlterações morfológicas sugestivas  Suspeito para carcinoma de alto grau                                  de malignidade\nCarcinoma urotelial de alto grau       Presença de células neoplásicas\n(HGUC)                            malignas\nDefinição de condição física e\nelegibilidade à cisplatina10\nPresença de qualquer dos seguintes critérios torna o paciente inelegível à cisplatina:\n- ClCr < 60 mL/min;\n- Insuficiência cardíaca classe funcional ≥ III (NYHA);\n- ECOG ≥ 2 ou KPS ≤ 60-70%;\n- Neuropatia periférica ≥ grau 2 (CTC-AE v4);\n- Perda auditiva ≥ grau 2 (CTC-AE v4).\n10\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nTratamento\nDoses dos esquemas de tratamento\nGencitabina + CDDP (GC)\nPadrão\nCisplatina 70 mg/m² EV D1               A cada 4 semanas\nGencitabina 1.000 mg/m² EV D1, D8 e D15\nAlternativa\nCisplatina 35 mg/m2 EV D1 e D8           A cada 3 semanas\nGencitabina 1.000 mg/m2 EV D1 e D8\nGencitabina + Platina + Nivolumabe\nA cada 3 semanas até 6\nciclos e, ao término de  Gencitabina 1.000 mg/m² EV D1 e D8                                             GC, manutenção com   Cisplatina 70 mg/m² EV D1                                           Nivolumabe 480 mg EV  Nivolumabe 360 mg EV D1                                      D1 a cada 4 semanas por\naté 2 anos\nMVAC dose densa (MVACdd)\nMetotrexato 30 mg/m² EV D1\nVimblastina 3 mg/m² EV D2\nDoxorrubicina 30 mg/m² EV D2            A cada 2 semanas\nCisplatina 70 mg/m² EV D2\nFilgrastima 300 mcg SC D3 ao D9\nGC + Durvalumabe (Niagara)\nGencitabina 1.000"
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "30 mg/m² EV D1\nVimblastina 3 mg/m² EV D2\nDoxorrubicina 30 mg/m² EV D2            A cada 2 semanas\nCisplatina 70 mg/m² EV D2\nFilgrastima 300 mcg SC D3 ao D9\nGC + Durvalumabe (Niagara)\nGencitabina 1.000 mg/m² EV D1 e D8\nA cada 3 semanas, 4 ciclos;\nCisplatina 70 mg/m² EV D1 (se ClCr 40-59      após a cistectomia, manter\nmL/min: 35 mg/m² EV D1 e D8)               durvalumabe a cada 4\nsemanas por 8 ciclos\nDurvalumabe 1.500 mg EV D1\nCDDP + RT\nCisplatina 70 mg/m² EV D1 e D22 da RT\n(+ 1 dose adicional, se prosseguir QT/RT)\n11\nDiretrizes de tratamentos oncológicos 2026\nBexiga\n5-FU + Mitomicina + RT\n5-Fluorouracil 500 mg/m² EV D1 a D5 e D16 a D20 da RT\nMitomicina-C 12 mg/m² EV D1 da RT.\nGencitabina + RT\nGencitabina 100 mg/m² EV D1, D8, D15, D22, D28 (concomitante à RT)\nGencitabina + Carboplatina\nCarboplatina AUC 5 EV D1\nA cada 3 semanas\nGencitabina 1.000 mg/m² EV D1 e D8\nGencitabina + Paclitaxel\nPaclitaxel 150 mg/m² EV D1\nGencitabina 2.500 mg/m² EV D1           A cada 2 semanas\nSuporte com Filgrastima, se necessário\nCarboplatina + Paclitaxel\nPaclitaxel 200 mg/m² EV D1\nA cada 3 semanas\nCarboplatina AUC 5 EV D1\nAtezolizumabe\nAtezolizumabe 1.200 mg EV D1            A cada 3 semanas\nPembrolizumabe\nPembrolizumabe 200 mg EV D1            A cada 3 semanas\nAlternativa                                   A cada 6 semanas  Pembrolizumabe 400 mg EV D1\nNivolumabe\nNivolumabe 240 mg EV D1               A cada 2 semanas\nAlternativa                                   A cada 4 semanas  Nivolumabe 480 mg EV\n12\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nVinflunina\nVinflunina 320 mg/m² EV D1 (A dose"
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "A cada 2 semanas\nAlternativa                                   A cada 4 semanas  Nivolumabe 480 mg EV\n12\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nVinflunina\nVinflunina 320 mg/m² EV D1 (A dose pode                                   A cada 3 semanas  ser reduzida para 280 mg/m² se ECOG 2)\nErdafitinibe\nErdafitinibe 8-9 mg/dia VO                   Continuamente\nAvelumabe (manutenção)\nAvelumabe 800 mg EV D1 (após 4-6 ciclos                                   A cada 2 semanas  de QT baseada em platina)\nEnfortumabe vedotina\nEnfortumabe vedotina 1,25 mg/kg/dose                                   A cada 28 dias  EV D1, D8 e D15\nEnfortumabe vedotina + Pembrolizumabe\nEnfortumabe vedotina 1,25 mg/kg EV\nD1 e D8                            A cada 3 semanas\nPembrolizumabe 200 mg D1\nTrastuzumabe-deruxtecana\nTrastuzumabe-deruxtecana 5,4 mg/kg EV D1   A cada 3 semanas\n13\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nDoença localizada\nDoença não-músculo invasiva (tumores superficiais)\nBaixo risco:\n- Instilação intravesical única de quimioterápico após RTU NE ALTO/FR FORTE .\nRisco intermediário:\n- Instilação intravesical de BCG por 1 ano NE ALTO/FR FORTE .\nAlto risco:\n- Instilação intravesical de BCG por 1 a 3 anos NE ALTO/FR FORTE ;\n- Duração de acordo com custo e disponibilidade de BCG.\nMuito alto risco:\n- Considerar cistectomia imediata;\n- Em caso de falha da adjuvância com BCG, considerar cistectomia imediata.\nContraindicações absolutas ao uso da BCG intravesical:\n- Nas duas primeiras semanas após a RTU;\n- Em pacientes com hematúria macroscópica;\n- Após cateterização uretral trau"
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "derar cistectomia imediata.\nContraindicações absolutas ao uso da BCG intravesical:\n- Nas duas primeiras semanas após a RTU;\n- Em pacientes com hematúria macroscópica;\n- Após cateterização uretral traumática;\n- Em pacientes com infecção do trato urinário (sintomáticos).\nIndicações de cistectomia radical precoce para CBNMI:\n- Estadiamento subestimado na RTU (27-51% dos pacientes são reclassifi­\ncados como doença muscular invasiva na CR);\n- Progressão da doença para estádio muscular invasivo;\n- Pacientes com tumores não responsivos BCG;\n- Cistectomia radical precoce melhora a sobrevida livre de doença em 5 anos\n(> 80%) se realizada antes da progressão para tumor músculo-invasivo.\n14\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nClassificação de falha à BCG\nCategoria      Critérios\n- Se um tumor T1 HG/G3 estiver presente em 3 meses\n- Se um tumor Ta HG/G3 estiver presente após 3 meses e/ou aos 6 meses, após\nreindução ou primeiro ciclo de manutenção\nRefratário\na BCG       Se CIS (sem tumor papilífero concomitante) estiver presente em 3 meses e persistir\nem 6 meses, após reindução ou primeiro ciclo de manutenção. Se pacientes com CIS\nestiverem presentes em 3 meses, um ciclo adicional de BCG pode alcançar resposta\ncompleta em mais de 50% dos casos\nSe um tumor de alto grau (HG) surgir durante a terapia de manutenção com BCG.*\nRecorrente                Recorrência de HG/G3 após termino da manutenção de BCG, apesar da resposta inicial.  a BCG\nOs tumores não responsivos ao BCG incluem todos os tumores refratários ao BCG e  Não                aqueles que apresentam recorrência T1/Ta"
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "no da manutenção de BCG, apesar da resposta inicial.  a BCG\nOs tumores não responsivos ao BCG incluem todos os tumores refratários ao BCG e  Não                aqueles que apresentam recorrência T1/Ta de alto grau <6 meses após a conclusão  responsivo              de uma exposição adequada** ao BCG, ou que desenvolvem CIS < 12 meses após a  a BCG                conclusão de uma exposição adequada ao BCG\n- Ta HG/G3 ou CIS na avaliação de 3 meses após indução\nExposto a\nBCG\n- Recidiva tardia após BCG adequado** ou inadequado\nIntolerância                  Efeitos adversos graves que impedem a continuidade do tratamento  a BCG\n*Recorrências de tumores de baixo grau após BCG não são consideradas falha do tratamento.\n** Tratamento adequado com BCG é definido como a conclusão de pelo menos 5 das 6 doses de um ciclo\ninicial de indução, mais, no mínimo, 2 das 6 doses de um segundo ciclo de indução ou 2 das 3 doses da terapia\nde manutenção.\n15\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nRecomendações de manejo de falha a BCG\nCategoria\nCistectomia radical (preferível)\nTratamentos sistêmicos:\n- Pembrolizumabe IV 200 mg IV a cada 3 semanas ou 400 mg IV a cada\n6 semanas por 24 meses. Pode ser considerado para o tratamento de\npacientes com NMIBC (carcinoma urotelial não invasivo de alto risco)\nnão responsivos ao BCG e que apresentem Tis (com ou sem componente\npapilífero), ou que apresentem apenas tumores papilíferos Ta/T1 de alto\ngrau sem Tis, desde que recusem ou sejam inelegíveis à cistectomia.\nNão responsivo a BCG                          Tratamentos intravesicais:\n- Gencitabina 1"
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "em apenas tumores papilíferos Ta/T1 de alto\ngrau sem Tis, desde que recusem ou sejam inelegíveis à cistectomia.\nNão responsivo a BCG                          Tratamentos intravesicais:\n- Gencitabina 1 g + Docetaxel 37,5 mg seguido de manutenção mensal por\n12-24 meses;11,12\n- Gencitabina 2 g IV semanal por 6 semanas seguido de manutenção mensal\npor 10 meses.13,14\nEnsaios clínicos com novas terapias\nEstratégias de preservação de bexiga em pacientes inelegíveis ou que\nrecusam cistectomia radical\nCistectomia radical ou novo curso de BCG, dependendo do perfil do paciente\nRecorrência tardia (TaT1\nHG > 6 meses ou CIS >     Estratégias de preservação de bexiga\n12 meses após BCG)\nEnsaios clínicos\nRecorrência de tumores   Novo curso de BCG ou quimioterapia intravesical\nbaixo grau após BCG\nem pacientes de risco\nintermediário             Ensaios clínicos\nConsiderações e bases científicas para recomendações\nTrês meta-análises, com cerca de 1.476 a 3.103 pacientes, demonstra­\nram que a instilação vesical após a RTU reduziu a recorrência em até 13%\nquando comparada à cirurgia sem adjuvância.\nNão há um  quimioterápico com  eficácia  superior demonstrada.\nMitomicina C, gencitabina e doxorrubicina apresentaram os mesmos re­\nsultados. Recomenda-se instilação única de QT intravesical em casos de\nsuspeita de doença não-músculo invasiva na avaliação endoscópica.15 A\ninstilação pós-RTU deve ser feita em até 24h após o procedimento, não\npodendo ser realizada quando há ocorrência de perfuração vesical. A droga\ndeve ser mantida por cerca de 1-2 horas.16,17\nExistem cinco estudos de revisão que corrob"
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "em até 24h após o procedimento, não\npodendo ser realizada quando há ocorrência de perfuração vesical. A droga\ndeve ser mantida por cerca de 1-2 horas.16,17\nExistem cinco estudos de revisão que corroboram a utilização da BCG\nintravesical adjuvante após a RTU com resultado superior na prevenção de\nrecorrência quando comparado à RTU isolada ou RTU associada à insti­\nlação com quimioterápico. Observou-se diminuição ou adiamento da pro­\ngressão tumoral com uso da BCG.18 Não há consenso acerca do melhor\nesquema a ser utilizado (número, manutenção, duração ou dose). A Eortc\nindica a dose full (120 mg) durante 3 anos como padrão para os tumores\nde alto risco. A dose de 1/3 (40 mg) durante um ano, para os tumores de\n16\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nrisco intermediário, é o preconizado, pois não há justificativa para se man­\nter esta terapia por mais tempo nos pacientes de risco intermediário, uma\nvez que não se observou superioridade neste grupo de pacientes. Não há\ndiferença na toxicidade das duas doses. Em comparação aos dois esque­\nmas de tratamento nos pacientes de alto risco, a dose full durante três\nanos, apresentou menos recorrência em comparação ao esquema de 1/3\ne um ano, porém sem mudança na melhora na progressão e sobrevida em\num seguimento mais longo. Para escolha de utilização entre os dois esque­\nmas de doses disponíveis, deve-se levar em conta também o custo, a sen­\nsibilidade individual, a acessibilidade ao tratamento e a adesão ao mesmo.\nEm pacientes com NMIBC de alto risco associado a CIS, com ou sem\ntumores papilíferos, que apresentaram falha"
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "o custo, a sen­\nsibilidade individual, a acessibilidade ao tratamento e a adesão ao mesmo.\nEm pacientes com NMIBC de alto risco associado a CIS, com ou sem\ntumores papilíferos, que apresentaram falha à terapia com BCG, pode-se\nconsiderar tratamento intravesical com gencitabina isolada ou combinação\nsequencial de gencitabina e docetaxel.19-21\nA instilação intravesical sequencial de gencitabina seguida de docetaxel\ntem demonstrado taxas de resposta clínica duradouras em pacientes com\nNMIBC recorrente após BCG, particularmente em indivíduos inelegíveis ou\nque recusam cistectomia radical, constituindo uma alternativa terapêutica\nde preservação vesical nesse contexto.19 Estudo de fase II em 96 pacientes\ncom estas características tiveram taxa de resposta completa de 41% (IC 95%\n31-51) e mediana de duração de resposta de 16,2 meses. 46% dos pacientes\ncom resposta completa permaneceram assim por no mínimo 12 meses.22\nMais recentemente, um outro braço deste mesmo estudo, agora em 132 pa­\ncientes com tumores papiliferos exclusivamente não-invasivos (Ta de alto\ngrau ou T1 de qualquer grau) sem CIS e que falharam BCG tiveram SLD de\n42% em 12 meses com 23% dos pacientes submetidos a cistectomia após\ncessarem pembrolizumabe. No entanto, a aprovação em bula no Brasil se\nrestringe aos pacientes com câncer de bexiga não-músculo invasivo, de alto\nrisco, não responsivo ao BCG, CIS com ou sem tumores papilares, e que se­\njam inelegíveis ou optaram por não se submeter à cistectomia.23\n17\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nFluxograma para tratamento da doença não-músculo invasiva"
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "res papilares, e que se­\njam inelegíveis ou optaram por não se submeter à cistectomia.23\n17\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nFluxograma para tratamento da doença não-músculo invasiva\nBaixo risco            RTU + QT\n(NE alto/FR forte)            intravesical (1x)\nRisco intermediário                                               RTU             BCG 1 ano                              (NE alto/FR forte)\nDoença não-músculo\ninvasiva\nAlto risco                                             RTU            BCG 3 anos                              (NE alto/FR forte)\nRecomendações\nConsiderar           de manejo na                            Muito alto risco                                                      cistectomia imediata          falha a BCG\n(tabela acima)\n18\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nDoença músculo-invasiva\nTratamento cirúrgico:\nCistectomia radical + linfadenectomia pélvica bilateral.\nTratamento neoadjuvante NE ALTO/FR FORTE :\nPacientes elegíveis:\n- Tumores T2-T4a e/ou N1;\n- Elegíveis à cisplatina.\nEsquemas de QT:\n- GC + Durvalumabe (Niagara) 4 ciclos neoadjuvante seguido de 8 ciclos\nde Durvalumabe adjuvante;\n- MVACdd 3 a 6 ciclos;\n- GC 4 ciclos.\nConsiderações e bases científicas para recomendações\nEstudo Fase III com 317 pacientes que investigou MVAC neoadjuvante\nà cirurgia versus cirurgia isolada mostrou ganho de sobrevida em 5 anos\nde 43% para 57% (p = 0,06). O ganho de sobrevida média de foi 46 meses\ncom cirurgia isolada para 77 meses com quimioterapia seguido de cirurgia.\nMeta-análise com 3005 pacientes mostrou que poliquimioterapia"
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "para 57% (p = 0,06). O ganho de sobrevida média de foi 46 meses\ncom cirurgia isolada para 77 meses com quimioterapia seguido de cirurgia.\nMeta-análise com 3005 pacientes mostrou que poliquimioterapia baseada\nem cisplatina aumenta a sobrevida em 5 anos em 5% (de 45 para 50%) e\nreduz o risco de morte em 14% (HR 0,86; IC 95% 0,77-0,95; p = 0,003).24\nEstudo fase III que investigou a efetividade de CMV (cisplatina, me­\ntotrexate e vimblastina) em 976 pacientes mostrou, em seguimento de\n8 anos, redução de mortalidade de 16% (HR 0,84; IC 95% 0,72-0,99; p =\n0,037), com aumento da sobrevida em 10 anos de 30 para 36%.25\nEstudos Fase II com HD-MVAC mostraram eficácia em termos de taxa\nde resposta completa com QT neoadjuvante. O guideline do NCCN reco­\nmenda o uso de HD-MVAC baseado em estudo Fase  III que comparou\nMVAC clássico com HD-MVAC em doença avançada que mostrou melhor\neficácia e menos efeitos colaterais com HD-MVAC.26,27\nEstudo Fase III em doença avançada que comparou MVAC e GC mos­\ntrando benefício de sobrevida similar em ambos os braços, mas com me­\nnor toxicidade no braço que recebeu GC. Guideline do NCCN recomenda\nGC por 4 ciclos a cada 21 dias (diferentemente do estudo original, cada 28\ndias), baseado em estudo retrospectivo em neoadjuvância, que mostrou\nRPC em 26% dos pacientes que receberam GC versus 28% para MVAC em\ncontrole histórico.28\nMais recentemente, um estudo de fase III em terapia peri-operatória\ncomparou os resultados de MVAC dose densa (a cada 2 semanas x 6 ci­\nclos) e GC (cada 3 semanas x 4 ciclos) em 493 pacientes submetidos a\ncistectomia radical. Cerca d"
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "ase III em terapia peri-operatória\ncomparou os resultados de MVAC dose densa (a cada 2 semanas x 6 ci­\nclos) e GC (cada 3 semanas x 4 ciclos) em 493 pacientes submetidos a\ncistectomia radical. Cerca de 89% destes pacientes receberam terapia neo­\nadjuvante e neste grupo. A SG em 5 anos foi melhor no braço de MVACdd\nem relação a GC (66% versus 57%, HR 0,71), assim como morte por câncer\n19\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nde bexiga em 5 anos (24% versus 38%; HR 0,55). Os ciclos de QT neste\nestudo foram mais numerosos que os estudos prévios com MVACdd e\nnão responde a pergunta de quantos ciclos de MVACdd são necessários.\nRecomendamos pelo menos 3 e no máximo 6 ciclos.29\nOs tratamentos, tanto neoadjuvante como adjuvante, apresentam os be­\nnefícios expostos apenas em pacientes elegíveis a receber cisplatina. Os re­\nsultados não são intercambiáveis para esquemas baseados em carboplatina.\nO estudo de fase  III Niagara avaliou o impacto do durvalumabe no\ntratamento perioperatório do carcinoma urotelial musculo invasivo em\npacientes elegíveis para cisplatina. Os participantes foram randomizados\npara durvalumabe e QT neoadjuvante com gencitabina (1.000 mg/m² nos\ndias 1 e 8) e cisplatina (70 mg/m² no dia 1) associada ao inibidor de che­\nckpoint, durvalumabe (1.500 mg a cada 3 semanas por 4 ciclos), seguida\nde cistectomia radical e adjuvância com durvalumabe (1.500 mg a cada 4\nsemanas por 8 ciclos). O grupo controle recebeu apenas QT neoadjuvante\ncom gencitabina e cisplatina, seguida de cistectomia radical, sem trata­\nmento adjuvante.30\nOs principais desfechos avaliados"
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "a 4\nsemanas por 8 ciclos). O grupo controle recebeu apenas QT neoadjuvante\ncom gencitabina e cisplatina, seguida de cistectomia radical, sem trata­\nmento adjuvante.30\nOs principais desfechos avaliados foram a SLE e a SG. Em 24 meses,\na taxa estimada de SLE foi de 67,8% no grupo durvalumabe versus 59,8%\nno grupo controle (HR 0,68; IC 95% 0,56–0,82; p<0,001). Da mesma forma,\na SG em 24 meses foi de 82,2% no grupo durvalumabe contra 75,2% no\ngrupo controle (HR 0,75; IC 95% 0,59–0,93; p=0,01), indicando um benefício\nsignificativo na redução do risco de morte.30\nA segurança do tratamento foi avaliada e demonstrou perfil semelhan­\nte entre os grupos. Eventos adversos de graus 3 ou 4 ocorreram em 40,6%\ndos pacientes tratados com durvalumabe e em 40,9% dos pacientes do\ngrupo controle. Eventos adversos graves relacionados ao tratamento ocor­\nreram em 0,6% dos casos em ambos os grupos. Além disso, a cistectomia\nradical foi realizada em 88,0% dos pacientes no grupo durvalumabe e em\n83,2% no grupo controle, demonstrando que a adição de imunoterapia não\ncomprometeu a viabilidade cirúrgica.30\nRecentemente foram apresentados os resultados dos estudos de fase\nIII Keynote-B15 (EV-304) e Keynote-905 (EV-303) que investigaram o uso\nperioperatório da combinação enfortumabe vedotina e pembrolizumabe\nem pacientes com carcinoma urotelial músculo invasivo não metastático\ncandidatos à cistectomia radical, incluindo populações elegíveis e inelegí­\nveis à cisplatina.31,32 Os resultados apresentados demonstraram benefícios\nclínicos relevantes, com aumento significativo das taxas de resposta pato­\nlógi"
+    },
+    {
+      "chunk_index": 24,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "al, incluindo populações elegíveis e inelegí­\nveis à cisplatina.31,32 Os resultados apresentados demonstraram benefícios\nclínicos relevantes, com aumento significativo das taxas de resposta pato­\nlógica completa e melhora de desfechos como sobrevida livre de eventos e\nsobrevida global, sugerindo elevado potencial dessa estratégia terapêutica\nno cenário curativo da doença.\nEntretanto, até o momento, essa abordagem terapêutica ainda não\npossui aprovação regulatória pela Anvisa no Brasil, devendo sua utilização\npermanecer restrita ao contexto de pesquisa clínica ou aguardar avaliação\npelas autoridades regulatórias nacionais.\n20\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nTratamento adjuvante:\nDoença localizada (pT2pN0):\nSem indicação de tratamento adjuvante (em caso de ypT2N0 após QT\nneoadjuvante, o uso de imunoterapia adjuvante com nivolumabe pode\nser considerado).\nDoença de alto risco (T3-4 e/ou N+) sem neoadjuvância:\n- GC 4 ciclos NE BAIXO/FR FORTE ;\n- MVACdd 3-4 ciclos NE BAIXO/FR FORTE ;\n- Nivolumabe por 1 ano (em caso de ypT2-4 e/ou ypN+ com doença\nresidual músculo-invasiva após QT neoadjuvante) NE BAIXO/FR FORTE .\nPacientes que receberam GC + Durvalumabe neoadjuvante:\n- Durvalumabe 8 ciclos NE ALTO/FR FORTE .\nConsiderações e bases científicas para recomendações\nPermanece controverso o papel da QT adjuvante. Entretanto, pacientes\ncom doença localmente avançada (pT3-4 e/ou com metástase linfonodal)\nsubmetidos à cistectomia radical sem QT neoadjuvante são elegíveis para\nQT adjuvante, se não apresentarem contraindicações clínicas (ECOG ≥ 2,\nneuropatia periférica ≥ gra"
+    },
+    {
+      "chunk_index": 25,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "/ou com metástase linfonodal)\nsubmetidos à cistectomia radical sem QT neoadjuvante são elegíveis para\nQT adjuvante, se não apresentarem contraindicações clínicas (ECOG ≥ 2,\nneuropatia periférica ≥ grau 2, ClCr < 60 mL/min). Para doentes com idade\n> 70 anos, acrescentar o cálculo do índice de vulnerabilidade clinico-fun­\ncional pelo IVCF-20.33\nO racional para essa indicação reside na elevada taxa de recidiva sis­\ntêmica e na alta taxa de mortalidade relacionada ao câncer de bexiga em\n5 anos após cistectomia radical. Estudo fase III demonstrou melhora da\nSLP com a terapia adjuvante (Eortc 30994).34 A Asco publicou um guia de\nconduta para câncer invasivo de bexiga recomendado quimioterapia ad­\njuvante baseada em cisplatina para doentes com doença invasiva de alto\nrisco (T3-T4 ou N+) que não receberam quimioterapia neoadjuvante.35 Nos\npacientes com carcinoma urotelial músculo-invasivo de alto risco submeti­\ndos à cirurgia radical, a imunoterapia adjuvante passou a representar uma\nopção relevante tanto após quimioterapia neoadjuvante com doença resi­\ndual patológica (tipicamente ypT2-4 e/ou ypN+) quanto naqueles não trata­\ndos com neoadjuvância que apresentam doença patológica de maior risco\napós a cirurgia (pT3-4 e/ou pN+), embora os resultados dos estudos não\ntenham sido uniformes. O estudo CheckMate 274 demonstrou benefício\nconsistente com nivolumabe adjuvante por até 1 ano em SLD na população\nglobal e maior magnitude de efeito nos tumores com PD-L1 ≥ 1%, benefício\nque se manteve com seguimento ampliado, entretanto dados finais de so­\nbrevida global ainda são aguardados.36,37"
+    },
+    {
+      "chunk_index": 26,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "D na população\nglobal e maior magnitude de efeito nos tumores com PD-L1 ≥ 1%, benefício\nque se manteve com seguimento ampliado, entretanto dados finais de so­\nbrevida global ainda são aguardados.36,37\nEm paralelo, o estudo Ambassador mostrou ganho significativo em\nSLD com pembrolizumabe adjuvante versus observação em população de\nalto risco após cirurgia radical, incluindo pacientes tratados ou não com QT\nneoadjuvante.38\n21\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nPor outro lado, o IMvigor010 não demonstrou benefício em SLD com\natezolizumabe adjuvante em comparação com observação, reforçando\nque os dados positivos não devem ser extrapolados indistintamente en­\ntre diferentes agentes e estudos. Assim, à luz dos trabalhos disponíveis, a\nimunoterapia adjuvante deve ser considerada para pacientes com alto ris­\nco de recorrência após cistectomia radical, especialmente na presença de\ndoença residual após neoadjuvância ou de estadiamento patológico desfa­\nvorável na ausência de tratamento pré-operatório, com discussão individu­\nalizada do balanço entre benefício esperado e toxicidade imunomediada.39\nNo estudo de fase III IMvigor011, pacientes com carcinoma urotelial\nmúsculo-invasivo submetidos à cistectomia foram monitorados com ctD­\nNA para detecção de doença residual molecular, e aqueles com resulta­\ndo ctDNA positivo foram randomizados para atezolizumabe ou placebo.\nNessa população, o tratamento com atezolizumabe adjuvante demonstrou\nmelhora significativa da SLD e da SG em comparação ao placebo, apoiando\no conceito de terapia adjuvante guiada por ctDNA. O teste de ctDN"
+    },
+    {
+      "chunk_index": 27,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "população, o tratamento com atezolizumabe adjuvante demonstrou\nmelhora significativa da SLD e da SG em comparação ao placebo, apoiando\no conceito de terapia adjuvante guiada por ctDNA. O teste de ctDNA já se\nencontra disponível no Brasil, porém o atezolizumabe não possui aprova­\nção pela Anvisa para uso adjuvante em câncer de bexiga, e o uso do bio­\nmarcador para direcionar outras terapias adjuvantes deve ser interpretado\ncom cautela.40\n22\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nEstratégias de preservação da bexiga\nIndicação:\nCarcinoma urotelial;\nDoença músculo-invasiva;\nLocalizada (ideal T2-T3a), sem metástase à distância;\nNão candidatos à cistectomia radical ou que recusem o tratamento cirúrgico;\nRessecção completa do tumor na RTU (ideal);\nSem hidronefrose ou alteração de função renal (ideal, não obrigatório);\nSem CIS extenso associado (ideal);\nTumor unifocal < 5 cm (ideal);\nBexiga com função preservada.\nTerapia multimodal NE MODERADA/FR FORTE :\nRTU máxima     Long-Arrow-Alt-Right QT + RT     Long-Arrow-Alt-Right Nova citologia urinária + RTU\n(após 40-45 Gy):\n- Se resposta completa ou parcial (Ta ou Tis): prosseguir QT + RT até\ndose de 60-64 Gy;\n- Se ausência de resposta ou progressão: cistectomia radical.\nEsquemas recomendados:\nRT (opções):\n40-45 Gy em toda a bexiga, próstata, uretra proximal e drenagem\nlinfática pélvica;\nSe resposta completa ou parcial, boost de 10-15 Gy em toda a\nbexiga seguido de boost de 10 Gy no tumor (dose total: 64-65 Gy);\n64 Gy em 32 frações em toda a bexiga (protocolo UK).\nQT (opções):\nPreferencial:\n- CDDP + RT.\nPacientes com baixo per"
+    },
+    {
+      "chunk_index": 28,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "0-15 Gy em toda a\nbexiga seguido de boost de 10 Gy no tumor (dose total: 64-65 Gy);\n64 Gy em 32 frações em toda a bexiga (protocolo UK).\nQT (opções):\nPreferencial:\n- CDDP + RT.\nPacientes com baixo performance status ou alteração da função renal:\n- 5-FU + Mitomicina + RT;\n- Gencitabina + RT.\nConsiderações e bases científicas para recomendações\nA cistectomia radical é o tratamento padrão para câncer de bexiga com\ndoença músculo-invasiva. Não existem estudos de fase III que comparem a\n23\nDiretrizes de tratamentos oncológicos 2026\nBexiga\ncistectomia radical com a terapia multimodal com preservação do órgão, e\na comparação entre as séries prospectivas das duas abordagens é signifi­\ncativamente influenciada pelo viés de seleção dos pacientes (habitualmente\npacientes com pior performance status são direcionados para a terapia mul­\ntimodal) e pela diferença do estadiamento cirúrgico em relação ao clínico.\nNa terapia multimodal, QT + RT é mais eficaz que RT isolada NE ALTO/FR FORTE\napós RTU. Compilado de estudos do RTOG,41 grandes séries do Massachusetts\nGeneral Hospital,42 e estudo britânico (BC2001)43 confirmam que a terapia\nmultimodal, incluindo RTU, QT e RT conferem taxa de resposta de cerca de\n70%, 20-30% dos pacientes necessitam cistectomia radical a despeito do\ntratamento e a SG em 5 anos é de aproximadamente 55%.\nNo contexto da terapia multimodal, QT neoadjuvante ou adjuvante à\nRT permanecem em investigação, com resultados de estudos conflitantes.\nFluxograma para tratamento da doença músculo-invasiva\nTratamento                                         Considerar           T2-"
+    },
+    {
+      "chunk_index": 29,
+      "section_index": 4,
+      "section_title": "I                 T1             N0            M0",
+      "page_start": 6,
+      "page_end": 24,
+      "text": "RT permanecem em investigação, com resultados de estudos conflitantes.\nFluxograma para tratamento da doença músculo-invasiva\nTratamento                                         Considerar           T2-T4 e/ou N1                              neoadjuvante                                                                           Nivolumabe             elegíveis à CDDP                                                     Cistectomia radical +                              (NE alto/FR forte)                                     (se doença residual                                                        linfadenectomia                                              - MVACdd                                       músculo-invasiva                                                           pélvica bilateral                                        - GC + Durvalumabe                                 pós-QT neo)\n- GC                                                                          Durvalumabe\n(se GC + Durvalumabe\nna neoadjuvância)                                           ≤ T2N0\nSem tratamento\nadjuvante\nCistectomia radical +\nlinfadenectomia\npélvica bilateral\nTratamento\nadjuvante\n(NE baixo/FR fraca)\n- MVACdd                                          T3-4 ou N+       Doença                                                                - GC                                                              RT 40-45 Gy + boost   músculo-invasiva                                                     - Nivolumabe                                                                        10-15 Gy (bexiga) e"
+    },
+    {
+      "chunk_index": 30,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "resposta completa\nRC ou RP         ou parcial\nOU\nProtocolo UK: RT\nEstratégia de                              64 Gy (toda a bexiga)\npreservação          RTU máxima     Long-Arrow-Alt-Right\nde bexiga              RT + QT\n(NE moderada/FR forte)\nCistectomia radical\nPD ou DE\n24\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nDoença avançada\nQT 1ª linha\nElegíveis à cisplatina:\n- Enfortumabe vedotina + Pembrolizumabe NE ALTO/FR FORTE ;44\n- GC seguido de Avelumabe manutenção NE ALTO/FR FORTE ;45-47\n- MVACdd seguido de Avelumabe manutenção NE ALTO/FR FORTE ;45,48,49\n- GC + Nivolumabe NE ALTO/FR FORTE .50\nInelegíveis à cisplatina:\n- Enfortumabe vedotina + Pembrolizumabe NE ALTO/FR FORTE ;44\n- Gencitabina + Carboplatina seguido de Avelumabe NE ALTO/FR FORTE ;45,46\n- Pembrolizumabe (se PD-L1 positivo) NE ALTO/FR FORTE .51\nConsiderações e bases científicas para recomendações\nNa doença avançada, a avaliação molecular pode identificar subgru­\npos de pacientes candidatos a terapias alvo, incluindo o uso de erdafiti­\nnibe em tumores com alterações ativadoras em FGFR2/FGFR3 e terapias\nanti-HER2 em tumores HER2-positivos. No estudo que fundamentou a\naprovação do erdafitinibe, foram consideradas elegíveis as mutações\nFGFR3 R248C, S249C, G370C e Y373C, bem como as fusões FGFR3-TACC3,\nFGFR3-BAIAP2L1, FGFR2-BICC1 e FGFR2-CASP7. De forma semelhante, no\nestudo Destiny-PanTumor02, a expressão de HER2 foi avaliada por imuno­\n-histoquímica utilizando os critérios de escore do câncer gástrico, conside­\nrando IHQ 3+ ou IHQ 2+ como positivos, com maiores taxas de resposta\nobservadas em tumores IHQ 3+,"
+    },
+    {
+      "chunk_index": 31,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "foi avaliada por imuno­\n-histoquímica utilizando os critérios de escore do câncer gástrico, conside­\nrando IHQ 3+ ou IHQ 2+ como positivos, com maiores taxas de resposta\nobservadas em tumores IHQ 3+, população que fundamentou a indicação\ntumoral agnóstica de trastuzumabe deruxtecana.\nRecomenda-se, quando disponível, a realização de testes moleculares\npara alterações em FGFR2/FGFR3 e a avaliação da expressão de HER2 por\nimuno-histoquímica utilizando os critérios de escore do câncer gástrico\nem pacientes com doença urotelial avançada, com o objetivo de identificar\npotenciais alvos terapêuticos.\nPara pacientes elegíveis, regimes contendo cisplatina devem ser utili­\nzados como primeira linha de tratamento.52\nMVAC tem sido o regime clássico para tratamento, mas tanto GC quan­\nto MVAC alta intensidade de dose são preferíveis por melhor perfil de toxi­\ncidade ou melhor taxa de resposta, respectivamente.\nPCG tem melhor taxa de resposta em relação a GC, mas às custas de\nmaior toxicidade e sem ganho de sobrevida significativo.\nQuando resposta é importante, tanto MVAC alta intensidade de dose\nquanto PCG podem ser alternativas úteis.\nO estudo fase III Javelin Bladder 100 randomizou 700 pacientes com\ncâncer de bexiga localmente avançado ou metastático para receber genci­\ntabina e platina (cisplatina ou carboplatina) com ou sem manutenção com\n25\nDiretrizes de tratamentos oncológicos 2026\nBexiga\no avelumabe. A SG (objetivo primário deste estudo) foi de 71% para o braço\nda imunoterapia versus 58,4% para o grupo placebo (HR 0,56; p=0,001). A\nmediana de SG foi de 21,4 meses versus 14,3 meses"
+    },
+    {
+      "chunk_index": 32,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "iga\no avelumabe. A SG (objetivo primário deste estudo) foi de 71% para o braço\nda imunoterapia versus 58,4% para o grupo placebo (HR 0,56; p=0,001). A\nmediana de SG foi de 21,4 meses versus 14,3 meses, respectivamente.\nAlgumas considerações importantes: apenas pacientes que não progri­\ndem a QT devem receber o tratamento de manutenção. O benefício de SG\nocorreu independentemente do status do PD-L1.45\nAlém da opção de iniciar com QT à base de platina e fazer manutenção\ncom avelumabe para os pacientes não-progressores, há duas novas alter­\nnativas que trazem a imunoterapia upfront para a 1ª linha.\nO estudo de fase III EV 302 comparou a combinação de enfortumabe\nvedotina e pembrolizumabe com a QT baseada em platina (gencitabina as­\nsociada à cisplatina ou carboplatina, conforme elegibilidade) em pacientes\ncom carcinoma urotelial localmente avançado ou metastático previamen­\nte não tratado. No braço experimental, os pacientes receberam enfortu­\nmabe vedotina (1,25 mg/kg EV D1 e D8) associado a pembrolizumabe (200\nmg EV D1) a cada 3 semanas. No braço controle, os pacientes receberam\ngencitabina (1000 mg/m² no D1 e D8) combinada com cisplatina (70 mg/\nm² EV D1) ou carboplatina.\nOs desfechos primários foram a SLP e a SG. Com seguimento mediano\nde 17,2 meses, a mediana da SLP foi de 12,5 meses no grupo enfortumabe\nvedotina + pembrolizumabe, em comparação com 6,3 meses no grupo de\nQT (HR 0,45; IC 95% 0,38-0,54; p<0,001). Já a mediana da SG foi de 31,5\nmeses no grupo experimental versus 16,1 meses no grupo controle (HR\n0,47; IC 95% 0,38 a 0,58; p<0,001). A taxa de resposta global foi"
+    },
+    {
+      "chunk_index": 33,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "R 0,45; IC 95% 0,38-0,54; p<0,001). Já a mediana da SG foi de 31,5\nmeses no grupo experimental versus 16,1 meses no grupo controle (HR\n0,47; IC 95% 0,38 a 0,58; p<0,001). A taxa de resposta global foi significati­\nvamente maior no grupo que recebeu a combinação, atingindo 67,7% con­\ntra 44,4% no grupo de QT, com uma taxa de resposta completa de 29,1%\nversus 12,5%, respectivamente.\nA combinação de enfortumabe vedotina e pembrolizumabe demons­\ntrou um benefício clínico expressivo, com prolongamento significativo tan­\nto da SLP quanto da SG, e apresentou um perfil de segurança comparável\ncom a QT, evidenciando sua relevância como nova opção terapêutica na\nprimeira linha para pacientes com carcinoma urotelial avançado.44\nA outra possibilidade é fazer nivolumabe juntamente com QT GC por\naté 6 ciclos seguido de nivolumabe manutenção. Isto se deve ao estudo\nCheckmate 901, que randomizou 608 pacientes para QT com GC versus\na mesma QT com nivolumabe. Os resultados mostraram aumento da SG\n(mediana 21,7 versus 18,9 meses; HR, 0,78; P=0,02) e aumento de SLP (me­\ndiana 7,9 versus 7,6 meses; HR, 0.72; P=0,001).50\nQuando o paciente não for elegível à cisplatina e o tumor expressa PD-\nL1, tratamento com imunoterapia é uma boa opção devido a melhor perfil\nde toxicidade, mas as evidências atuais se baseiam em estudos fase II.\nEstudos randomizados estão em andamento, mas existe aprovação para\nuso nesta indicação por diversas agências reguladoras, inclusive a Anvisa.\nPara pacientes inelegíveis a cisplatina e com tumores sem expressão\nde PD-L1, diversos regimes podem ser utilizados. Gem/Carbo m"
+    },
+    {
+      "chunk_index": 34,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "nesta indicação por diversas agências reguladoras, inclusive a Anvisa.\nPara pacientes inelegíveis a cisplatina e com tumores sem expressão\nde PD-L1, diversos regimes podem ser utilizados. Gem/Carbo mostrou\nmelhor taxa de resposta (41 versus 30%) em relação à M-CAVI, mas sem\nganho de sobrevida. Regimes sem platina também são opção.\n26\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nFluxograma para tratamento da doença avançada (1ª linha)\nEnfortumabe vedotina + Pembrolizumabe\n(NE alto/FR forte)\nGC      Long-Arrow-Alt-Right Avelumabe\nElegíveis à CDDP                        (NE alto/FR forte)\nGC ± Nivolumabe\n(NE alto/FR forte)\nMVACdd      Long-Arrow-Alt-Right Avelumabe\n(NE alto/FR forte)\nDoença avançada\n- Enfortumabe vedotina + Pembrolizumabe\n(NE alto/FR forte)\n- Gencitabina + Carboplatina Long-Arrow-Alt-RightAvelumabe                               Inelegíveis à CDDP                                                                    (NE alto/FR forte)\n- Pembrolizumabe (se PD-L1 positivo)\n(NE alto/FR forte)\nQT 2ª linha\nApós QT na 1ª linha:\n- Pembrolizumabe;53\n- Atezolizumabe;54\n- Durvalumabe.55\nApós imunoterapia na 1ª linha:\n- Opção preferencial: Enfortumabe-vedotina NE ALTO/FR FORTE ;56\n- Vinflunina NE ALTO/FR FORTE ;57\n- Monoterapia com Paclitaxel, Docetaxel, Pemetrexede ou Paclitaxel ligado\nà albumina.58-60\nMutação FGFR3 ou fusão FGFR2/3:\n- Erdafitinibe.61\nHER2 IHQ 3+:\n- Trastuzumabe-deruxtecana (T-DXd).62\n27\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nConsiderações e bases científicas para recomendações\nPembrolizumabe mostrou aumento de SG em relação à QT (paclitaxe"
+    },
+    {
+      "chunk_index": 35,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "uzumabe-deruxtecana (T-DXd).62\n27\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nConsiderações e bases científicas para recomendações\nPembrolizumabe mostrou aumento de SG em relação à QT (paclitaxel,\ndocetaxel ou vinflunina) e melhor perfil de toxicidade em estudo fase III\ncom ou sem expressão de PD-L1.53\nAtezolizumabe mostrou em estudo fase III menor toxicidade, mas sem\nganho de SG em relação à QT.54\nA aprovação de durvalumabe se baseou em estudo fase II com 191\npacientes mostrando bom perfil de toxicidade com taxas de resposta ob­\njetiva de 17,8% variando entre 5,1% em tumores com baixa expressão de\nPD-L1 e 27,6% em tumores com alta expressão de PD-L1.55\nEm estudo randomizado, enfortumabe-vedotina mostrou ganho signifi­\ncativo de SG quando comparado a QT padrão em pacientes que já haviam\nfalhado platina e imunoterapia.56\nVinflunina em estudo fase III mostrou melhor taxa de resposta, melhor\nSLP quando comparado com cuidados clínicos, mas sem aumento de SG\n(HR 0,88; IC 95% 0,69-1,12; p=0,287).57\nTaxanos em monoterapia são comumente utilizados e foram o braço\ncomparador, junto com vinflunina, ambos em monoterapia, contra imuno­\nterapia nos estudos randomizados de pembrolizumabe e atezolizumabe.\nCombinações com carboplatina ou sem platinas já foram estudadas e\nmostram melhor taxa de resposta, mas sem impacto em sobrevida e po­\ndem sem opção em pacientes com bom performance status.58-60\nErdafitinibe foi aprovado em pacientes que tenham mutação em FGFR3\nou fusão de FGFR2/3 baseado em estudo fase 2 em 99 pacientes que\nmostrou 40% de resposta objetiva em pacientes previamente"
+    },
+    {
+      "chunk_index": 36,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "tus.58-60\nErdafitinibe foi aprovado em pacientes que tenham mutação em FGFR3\nou fusão de FGFR2/3 baseado em estudo fase 2 em 99 pacientes que\nmostrou 40% de resposta objetiva em pacientes previamente tratados.61\nEstudo fase III está em andamento.\nO trastuzumabe deruxtecana está aprovado para pacientes adultos\ncom tumores sólidos irresecáveis ou metastáticos HER2 positivos (IHQ\n3+), incluindo câncer de bexiga, desde que não haja outras opções terapêu­\nticas satisfatórias ou após falha de tratamentos prévios (2ª ou 3ª linha).\nEstudos de Fase II demonstraram benefício clínico, como, por exemplo, no\nestudo de múltiplas coortes Destiny-PanTumor02, em que 27 pacientes\ncom câncer de bexiga avançado ou metastático HER2 positivo (IHQ 3+)\napresentaram taxa de resposta objetiva aproximada de 56,3% com media­\nna de SLP de 7,4 meses. A dose recomendada para essa indicação é de 5,4\nmg/kg, administrada por infusão intravenosa a cada três semanas.\nEsta é uma opção terapêutica promissora, mas é importante ressaltar a\nnecessidade de confirmação de HER2 (IHQ 3+). Por isso, a adoção na prática\nclínica deve envolver avaliação cuidadosa dos benefícios, monitorização mi­\nnuciosa e discussão multidisciplinar, sobretudo para pacientes que já não res­\npondem a outros tratamentos, como QT à base de platina e imunoterapias.62\n28\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nFluxograma para tratamento da doença avançada (2ª linha)\nFGFR -*\nHER2 -**                                      Enfortumabe-\nPD à imunoterapia                                                               vedotina       1ª linha"
+    },
+    {
+      "chunk_index": 37,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "da doença avançada (2ª linha)\nFGFR -*\nHER2 -**                                      Enfortumabe-\nPD à imunoterapia                                                               vedotina       1ª linha                                                                                 (NE alto/FR forte)\nVinflunina\n(NE alto/FR forte)\nFGFR +*        Erdafitinibe                                             Paclitaxel                           (NE moderado/FR forte)                                                                               (NE moderado/FR forte)\nDocetaxel\n(NE moderado/FR forte)\nPemetrexede\nHER2 +**     Trastuzumabe                                   (NE moderado/FR forte)\nderuxtecana                                       Nab-Paclitaxel\n(NE moderado/FR forte)                                (NE moderado/FR forte)\nFGFR -*\nHER2 -**               Imunoterapia\nPD à QT                                        (NE alto/FR forte):\n1ª linha\n- Pembrolizumabe\n- Atezolizumabe\n- Durvalumabe\nFGFR +*        Erdafitinibe\n(NE moderado/FR forte)\nHER2 +**     Trastuzumabe\nderuxtecana\n(NE moderado/FR forte)\n* FGFR3 mutado ou fusão FGFR2/3\n** HER2 IHQ 3+\n29\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nSeguimento\nSeguimento cistoscópico da doença não-músculo invasiva NE MUITO BAIXO/FR FORTE :\nBaixo risco: cistoscopia aos 3 meses, se negativo, após 9 meses e então\nanual por 5 anos;\nAlto risco: cistoscopia + citologia urinária aos 3 meses, se negativo, a cada\n3 meses por 2 anos e então a cada 6 meses até 5 anos e, após, anual.\n30\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nReferê"
+    },
+    {
+      "chunk_index": 38,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "isco: cistoscopia + citologia urinária aos 3 meses, se negativo, a cada\n3 meses por 2 anos e então a cada 6 meses até 5 anos e, após, anual.\n30\nDiretrizes de tratamentos oncológicos 2026\nBexiga\nReferências\n1. Amin MB, Edge S, Greene F, Byrd DR, Brookland RK, Washington MK, et al.,\neditors. AJCC Cancer Staging Manual [Internet]. 8th ed. Springer International\nPublishing; 2017 [cited 2019 Aug 7]. Available from: https://www.springer.com/\ngp/book/9783319406176.\n2. Professionals S-O. EAU Guidelines: Non-muscle-invasive Bladder Cancer\n[Internet]. Uroweb. [cited 2019 Aug 27]. Available from: https://uroweb.org/\nguideline/non-muscle-invasive-bladder-cancer/#6.\n3. Sylvester RJ, Rodríguez O, Hernández V, Turturica D, Bauerová L, Bruins HM,\net al. European Association of Urology (EAU) Prognostic Factor Risk Groups for\nNon–muscle-invasive Bladder Cancer (NMIBC) Incorporating the WHO 2004/2016\nand WHO 1973 Classification Systems for Grade: An Update from the EAU NMIBC\nGuidelines Panel. Eur Urol. 2021 Apr 1;79(4):480–8.\n4. Paik ML, Scolieri MJ, Brown SL, Spirnak JP, Resnick MI. Limitations of compu­\nterized tomography in staging invasive bladder cancer before radical cystectomy.\nJ Urol. 2000 Jun;163(6):1693–6.\n5. Rajesh A, Sokhi HK, Fung R, Mulcahy KA, Bankart MJG. Bladder cancer: evalua­\ntion of staging accuracy using dynamic MRI. Clin Radiol. 2011 Dec;66(12):1140–5.\n6. Coquan E, Gomez-Roca CA, Lambert A, You B, Vansteene D, Bigot F, et al. 2406P\nPhase II trial evaluating the efficacy of pembrolizumab combined with vorinostat in\npatients with recurrent and/or metastatic squamous cell c"
+    },
+    {
+      "chunk_index": 39,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "a CA, Lambert A, You B, Vansteene D, Bigot F, et al. 2406P\nPhase II trial evaluating the efficacy of pembrolizumab combined with vorinostat in\npatients with recurrent and/or metastatic squamous cell carcinoma of the penis:\nSubgroup analysis of the PEVOsq basket trial. Ann Oncol. 2023 Oct 1;34:S1223.\n7. Miladi M, Peyromaure M, Zerbib M, Saïghi D, Debré B. The value of a second\ntransurethral resection in evaluating patients with bladder tumours. Eur Urol.\n2003 Mar;43(3):241–5.\n8. Lokeshwar VB, Habuchi T, Grossman HB, Murphy WM, Hautmann SH, Hemstreet\nGP, et al. Bladder tumor markers beyond cytology: International Consensus Panel\non bladder tumor markers. Urology. 2005 Dec;66(6 Suppl 1):35–63.\n9. Wojcik EM, Kurtycz DFI, Rosenthal DL. We’ll always have Paris The Paris System\nfor Reporting Urinary Cytology 2022. J Am Soc Cytopathol. 2022;11(2):62–6.\n10. Galsky MD, Hahn NM, Rosenberg J, Sonpavde G, Hutson T, Oh WK, et al. A con­\nsensus definition of patients with metastatic urothelial carcinoma who are unfit\nfor cisplatin-based chemotherapy. Lancet Oncol. 2011 Mar;12(3):211–4.\n11. Yim K, Melnick K, Mott SL, Carvalho FLF, Zafar A, Clinton TN, et al. Sequential\nintravesical gemcitabine/docetaxel provides a durable remission in recurrent\nhigh-risk NMIBC following BCG therapy. Urol Oncol Semin Origin Invest. 2023 Nov\n1;41(11):458.e1-458.e7.\n31\nDiretrizes de tratamentos oncológicos 2026\nBexiga\n12. Roumiguié M, Black PC. Sequential Gemcitabine plus Docetaxel Is the\nStandard Second-line Intravesical Therapy for BCG-unresponsive Non-muscle-\ninvasive bladder cancer: Pro. Eur Urol Focus. 2"
+    },
+    {
+      "chunk_index": 40,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "exiga\n12. Roumiguié M, Black PC. Sequential Gemcitabine plus Docetaxel Is the\nStandard Second-line Intravesical Therapy for BCG-unresponsive Non-muscle-\ninvasive bladder cancer: Pro. Eur Urol Focus. 2022 Jul;8(4):1117–20.\n13. Addeo R, Caraglia M, Bellini S, Abbruzzese A, Vincenzi B, Montella L, et al.\nRandomized phase III trial on gemcitabine versus mytomicin in recurrent superfi­\ncial bladder cancer: evaluation of efficacy and tolerance. J Clin Oncol. 2010 Feb\n1;28(4):543–8.\n14. Shelley MD, Wilt TJ, Court J, Coles B, Kynaston H, Mason MD. Intravesical\nbacillus Calmette-Guérin is superior to mitomycin C in reducing tumour recur­\nrence in high-risk superficial bladder cancer: a meta-analysis of randomized trials.\nBJU Int. 2004 Mar;93(4):485–90.\n15. Messing EM, Tangen CM, Lerner SP, Sahasrabudhe DM, Koppie TM, Wood\nDP, et al. Effect of Intravesical Instillation of Gemcitabine vs Saline Immediately\nFollowing Resection of Suspected Low-Grade Non-Muscle-Invasive Bladder\nCancer on Tumor Recurrence: SWOG S0337 Randomized Clinical Trial. JAMA.\n2018 08;319(18):1880–8.\n16. Brausi M, Collette L, Kurth K, van der Meijden AP, Oosterlinck W, Witjes JA, et\nal. Variability in the recurrence rate at first follow-up cystoscopy after TUR in stage\nTa T1 transitional cell carcinoma of the bladder: a combined analysis of seven\nEORTC studies. Eur Urol. 2002 May;41(5):523–31.\n17. Abern MR, Owusu RA, Anderson MR, Rampersaud EN, Inman BA. Perioperative\nintravesical chemotherapy in non-muscle-invasive bladder cancer: a systematic\nreview and meta-analysis. J Natl Compr Canc Netw. 2013 Apr 1;11(4):477–"
+    },
+    {
+      "chunk_index": 41,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "nderson MR, Rampersaud EN, Inman BA. Perioperative\nintravesical chemotherapy in non-muscle-invasive bladder cancer: a systematic\nreview and meta-analysis. J Natl Compr Canc Netw. 2013 Apr 1;11(4):477–84.\n18. Han RF, Pan JG. Can intravesical bacillus Calmette-Guérin reduce recurrence\nin patients with superficial bladder cancer? A meta-analysis of randomized trials.\nUrology. 2006 Jun;67(6):1216–23.\n19. Steinberg RL, Thomas LJ, Brooks N, Mott SL, Vitale A, Crump T, et al. Multi-\nInstitution Evaluation of Sequential Gemcitabine and Docetaxel as Rescue\nTherapy for Nonmuscle Invasive Bladder Cancer. J Urol. 2020 May;203(5):902–9.\n20. Barlow LJ, McKiernan JM, Benson MC. Long-Term Survival Outcomes with\nIntravesical Docetaxel for Recurrent Nonmuscle Invasive Bladder Cancer After\nPrevious Bacillus Calmette-Guérin Therapy. J Urol. 2013 Mar;189(3):834–9.\n21. Di Lorenzo G, Perdonà S, Damiano R, Faiella A, Cantiello F, Pignata S, et al.\nGemcitabine versus bacille Calmette-Guérin after initial bacille Calmette-Guérin\nfailure in non-muscle-invasive bladder cancer: a multicenter prospective rando­\nmized trial. Cancer. 2010 Apr 15;116(8):1893–900.\n22. Balar AV, Kamat AM, Kulkami G, Uchio EM, Boormans JL, Roumiguié, et al.\nPembrolizumab monotherapy for the treatment of high-risk non-muscle-invasive\nbladder cancer unresponsive to BCG (KEYNOTE-057): an open-label, single-arm,\nmulticentre, phase 2 study. Lancet Oncol. 2021 Jul;22(7):919-930.\n32\nDiretrizes de tratamentos oncológicos 2026\nBexiga\n23. Necchi A, Roumiguié M, Esen AA, Lebret T, De Wit R, Shore ND, et al.\nPembrolizumab (pembro) monoth"
+    },
+    {
+      "chunk_index": 42,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "study. Lancet Oncol. 2021 Jul;22(7):919-930.\n32\nDiretrizes de tratamentos oncológicos 2026\nBexiga\n23. Necchi A, Roumiguié M, Esen AA, Lebret T, De Wit R, Shore ND, et al.\nPembrolizumab (pembro) monotherapy for patients (pts) with high-risk non–\nmuscle-invasive bladder cancer (HR NMIBC) unresponsive to bacillus Calmette–\nGuérin (BCG): Results from cohort B of the phase 2 KEYNOTE-057 trial. J Clin\nOncol. 20 de fevereiro de 2023;41(6_suppl):LBA442–LBA442.\n24. Advanced Bladder Cancer (ABC) Meta-analysis Collaboration. Neoadjuvant\nchemotherapy in invasive bladder cancer: update of a systematic review and\nmeta-analysis of individual patient data advanced bladder cancer (ABC) meta-a­\nnalysis collaboration. Eur Urol. 2005 Aug;48(2):202–5; discussion 205-206.\n25. International Collaboration of Trialists, Medical Research Council Advanced\nBladder Cancer Working Party (now the National Cancer Research Institute\nBladder Cancer Clinical Studies Group), European Organisation for Research\nand Treatment of Cancer Genito-Urinary Tract Cancer Group, Australian Bladder\nCancer Study Group, National Cancer Institute of Canada Clinical Trials Group,\nFinnbladder, et al. International phase III trial assessing neoadjuvant cisplatin,\nmethotrexate, and vinblastine chemotherapy for muscle-invasive bladder cancer:\nlong-term results of the BA06 30894 trial. J Clin Oncol. 2011 Jun 1;29(16):2171–7.\n26. Choueiri TK, Jacobus S, Bellmunt J, Qu A, Appleman LJ, Tretter C, et al.\nNeoadjuvant dose-dense methotrexate, vinblastine, doxorubicin, and cisplatin\nwith pegfilgrastim support in muscle-invasive urothelia"
+    },
+    {
+      "chunk_index": 43,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "iri TK, Jacobus S, Bellmunt J, Qu A, Appleman LJ, Tretter C, et al.\nNeoadjuvant dose-dense methotrexate, vinblastine, doxorubicin, and cisplatin\nwith pegfilgrastim support in muscle-invasive urothelial cancer: pathologic, radio­\nlogic, and biomarker correlates. J Clin Oncol. 2014 Jun 20;32(18):1889–94.\n27. Plimack ER, Hoffman-Censits JH, Viterbo R, Trabulsi EJ, Ross EA, Greenberg\nRE, et al. Accelerated methotrexate, vinblastine, doxorubicin, and cisplatin is safe,\neffective, and efficient neoadjuvant treatment for muscle-invasive bladder cancer:\nresults of a multicenter phase II study with molecular correlates of response and\ntoxicity. J Clin Oncol. 2014 Jun 20;32(18):1895–901.\n28. Dash A, Pettus JA, Herr HW, Bochner BH, Dalbagni G, Donat SM, et al. A role for\nneoadjuvant gemcitabine plus cisplatin in muscle-invasive urothelial carcinoma\nof the bladder: a retrospective experience. Cancer. 2008 Nov 1;113(9):2471–7.\n29. Pfister C, Gravis G, Flechon A, Chevreau C, Mahammedi H, Laguerre B, et al.\nPerioperative dose-dense methotrexate, vinblastine, doxorubicin, and cisplatin\nin muscle-invasive bladder cancer (VESPER): survival endpoints at 5 years in an\nopen-label, randomised, phase 3 study. Lancet Oncol. 2024 Feb;25(2):255–64.\n30. Powles, T., et al., Perioperative Durvalumab with Neoadjuvant Chemotherapy\nin Operable Bladder Cancer. N Engl J Med, 2024. 391(19): p. 1773-1786.\n31. Vulsteke C, Adra N, Danchaivijitr P, Sabadash M, Rodriguez-Vida A, Zhang Z,\net al. Perioperative Enfortumab Vedotin and Pembrolizumab in Bladder Cancer. N\nEng J Med. 2026 Apr 1;394(13):1257–69.\n33\nDiretr"
+    },
+    {
+      "chunk_index": 44,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "steke C, Adra N, Danchaivijitr P, Sabadash M, Rodriguez-Vida A, Zhang Z,\net al. Perioperative Enfortumab Vedotin and Pembrolizumab in Bladder Cancer. N\nEng J Med. 2026 Apr 1;394(13):1257–69.\n33\nDiretrizes de tratamentos oncológicos 2026\nBexiga\n32. Galsky MD, Valderrama BP, Maruzzo M, Font Pous A, Ciuleanu TE, Chatzkel\nJA, et al. Neoadjuvant and adjuvant enfortumab vedotin (EV) plus pembrolizumab\n(pembro) for participants with muscle-invasive bladder cancer (MIBC) who are\neligible for cisplatin: Randomized, open-label, phase 3 KEYNOTE-B15 study. J Clin\nOncol. 2026 Mar;44(7_suppl):LBA630–LBA630.\n33. Moraes EN de, Carmo JA do, Moraes FL de, Azevedo RS, Machado\nCJ,  Montilla  DER.   Clinical-Functional   Vulnerability  Index-20   (IVCF-20):\nrapid recognition of  frail older adults. Rev Saude Publica  [Internet]. 2016\n[cited  2019  Aug  27];50(0).  Available  from:  http://www.scielo.br/scielo.\nphp?script=sci_arttext&pid=S0034-89102016000100254&lng=en&tlng=en.\n34. Sternberg CN, Skoneczna I, Kerst JM, Albers P, Fossa SD, Agerbaek M, et al.\nImmediate versus deferred chemotherapy after radical cystectomy in patients\nwith pT3–pT4 or N+ M0 urothelial carcinoma of the bladder (EORTC 30994):\nan intergroup, open-label, randomised phase 3 trial. Lancet Oncol. 2015 Jan\n1;16(1):76–86.\n35. Milowsky MI, Rumble RB, Booth CM, Gilligan T, Eapen LJ, Hauke RJ, et\nal. Guideline on Muscle-Invasive and Metastatic Bladder Cancer (European\nAssociation of Urology Guideline): American Society of Clinical Oncology Clinical\nPractice Guideline Endorsement. J Clin Oncol. 2016 Mar 21;34(16):1945–52.\n36. Bajo"
+    },
+    {
+      "chunk_index": 45,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "Metastatic Bladder Cancer (European\nAssociation of Urology Guideline): American Society of Clinical Oncology Clinical\nPractice Guideline Endorsement. J Clin Oncol. 2016 Mar 21;34(16):1945–52.\n36. Bajorin DF, Witjes JA, Gschwend JE, Schenker M, Valderrama BP, Tomita Y, et\nal. Adjuvant Nivolumab versus Placebo in Muscle-Invasive Urothelial Carcinoma.\nN Engl J Med. 2021 Jun 3;384(22):2102–14.\n37. Galsky MD, Witjes JA, Gschwend JE, Milowsky MI, Schenker M, Valderrama\nBP, et al. Adjuvant Nivolumab in High-Risk Muscle-Invasive Urothelial Carcinoma:\nExpanded Efficacy From CheckMate 274. J Clin Oncol. 2025 Jan;43(1):15–21.\n38. Apolo AB, Ballman KV, Sonpavde GP, Berg SA, Kim WY, Parikh RA, et al.\nAMBASSADOR Alliance A031501: Phase III randomized adjuvant study of pem­\nbrolizumab in muscle-invasive and locally advanced urothelial carcinoma (MIUC)\nvs observation. J Clin Oncol. 2024 Feb 1;42(4_suppl):LBA531–LBA531.\n39. Bellmunt J, Hussain M, Gschwend JE, Albers P, Oudard S, Castellano D, et\nal. Adjuvant atezolizumab versus observation in muscle-invasive urothelial carci­\nnoma (IMvigor010): a multicentre, open-label, randomised, phase 3 trial. Lancet\nOncol. 2021 Apr;22(4):525–37.\n40. Powles T, Kann AG, Castellano D, Gross-Goupil M, Nishiyama H, Bracarda S,\net al. ctDNA-Guided Adjuvant Atezolizumab in Muscle-Invasive Bladder Cancer. N\nEngl J Med. 2025 Dec 18;393(24):2395–408.\n41. Mak RH, Hunt D, Shipley WU, Efstathiou JA, Tester WJ, Hagan MP, et al. Long-\nterm outcomes in patients with muscle-invasive bladder cancer after selective\nbladder-preserving combined-modality therapy: a pooled a"
+    },
+    {
+      "chunk_index": 46,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "t D, Shipley WU, Efstathiou JA, Tester WJ, Hagan MP, et al. Long-\nterm outcomes in patients with muscle-invasive bladder cancer after selective\nbladder-preserving combined-modality therapy: a pooled analysis of Radiation\nTherapy Oncology Group protocols 8802, 8903, 9506, 9706, 9906, and 0233. J\nClin Oncol. 2014 Dec 1;32(34):3801–9.\n34\nDiretrizes de tratamentos oncológicos 2026\nBexiga\n42. Efstathiou JA, Spiegel DY, Shipley WU, Heney NM, Kaufman DS, Niemierko A, et al.\nLong-term outcomes of selective bladder preservation by combined-modality therapy\nfor invasive bladder cancer: the MGH experience. Eur Urol. 2012 Apr;61(4):705–11.\n43. James ND, Hussain SA, Hall E, Jenkins P, Tremlett J, Rawlings C, et al.\nRadiotherapy with or without Chemotherapy in Muscle-Invasive Bladder Cancer.\nN Engl J Med. 2012 Apr 19;366(16):1477–88.\n44. Powles T, Valderrama BP, Gupta S, Bedke J, Kikuchi E, Hoffman-Censits J,\net al. Enfortumab Vedotin and Pembrolizumab in Untreated Advanced Urothelial\nCancer. N Engl J Med. 2024 Mar 7;390(10):875–88.\n45. Powles T, Park SH, Voog E, et al. Avelumab Maintenance Therapy for Advanced\nor Metastatic Urothelial Carcinoma. N Engl J Med. 2020;383(13):1218-30.\n46. von der Maase H, Hansen SW, Roberts JT, Dogliotti L, Oliver T, Moore MJ, et\nal. Gemcitabine and cisplatin versus methotrexate, vinblastine, doxorubicin, and\ncisplatin in advanced or metastatic bladder cancer: results of a large, randomized,\nmultinational, multicenter, phase III study. J Clin Oncol. 2000 Sep;18(17):3068–77.\n47. von der Maase H, Sengelov L, Roberts JT, Ricci S, Dogliotti L, Oliver T, et al."
+    },
+    {
+      "chunk_index": 47,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "results of a large, randomized,\nmultinational, multicenter, phase III study. J Clin Oncol. 2000 Sep;18(17):3068–77.\n47. von der Maase H, Sengelov L, Roberts JT, Ricci S, Dogliotti L, Oliver T, et al.\nLong-term survival results of a randomized trial comparing gemcitabine plus cis­\nplatin, with methotrexate, vinblastine, doxorubicin, plus cisplatin in patients with\nbladder cancer. J Clin Oncol. 2005 Jul 20;23(21):4602–8.\n48. Sternberg CN, de Mulder  P, Schornagel JH, Theodore C, Fossa SD, van\nOosterom AT, et al. Seven year update of an EORTC phase III trial of high-dose\nintensity M-VAC chemotherapy and G-CSF versus classic M-VAC in advanced uro­\nthelial tract tumours. Eur J Cancer. 2006 Jan;42(1):50–4.\n49. Sternberg CN, de Mulder PH, Schornagel JH, Théodore C, Fossa SD, van\nOosterom AT, et al. Randomized phase III trial of high-dose-intensity methotrexate,\nvinblastine, doxorubicin, and cisplatin (MVAC) chemotherapy and recombinant\nhuman granulocyte colony-stimulating factor versus classic MVAC in advanced\nurothelial tract tumors: European Organization for Research and Treatment of\nCancer Protocol no. 30924. J Clin Oncol. 2001 May 15;19(10):2638–46.\n50. van der Heijden MS, Sonpavde G, Powles T, Necchi A, Burotto M, Schenker M,\net al. Nivolumab plus Gemcitabine-Cisplatin in Advanced Urothelial Carcinoma. N\nEngl J Med. 2023 Nov 9;389(19):1778–89.\n51. Balar AV, Castellano D, O’Donnell PH, Grivas P, Vuky J, Powles T, et al. First-line\npembrolizumab in cisplatin-ineligible patients with locally advanced and unresec­\ntable or metastatic urothelial cancer (KEYNOTE-052): a multicentre"
+    },
+    {
+      "chunk_index": 48,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "l PH, Grivas P, Vuky J, Powles T, et al. First-line\npembrolizumab in cisplatin-ineligible patients with locally advanced and unresec­\ntable or metastatic urothelial cancer (KEYNOTE-052): a multicentre, single-arm,\nphase 2 study. Lancet Oncol. 2017;18(11):1483–92.\n52. Galsky MD, Chen GJ, Oh WK, Bellmunt J, Roth BJ, Petrioli R, et al. Comparative\neffectiveness of cisplatin-based and carboplatin-based chemotherapy for treat­\nment of advanced urothelial carcinoma. Ann Oncol. 2012 Feb;23(2):406–10.\n35\nDiretrizes de tratamentos oncológicos 2026\nBexiga\n53. Bellmunt J, de Wit R, Vaughn DJ, Fradet Y, Lee J-L, Fong L, et al. Pembrolizumab\nas Second-Line Therapy for Advanced Urothelial Carcinoma. N Engl J Med. 2017\n16;376(11):1015–26.\n54. Powles T, Durán I, van der Heijden MS, Loriot Y, Vogelzang NJ, De Giorgi U, et\nal. Atezolizumab versus chemotherapy in patients with platinum-treated locally\nadvanced or metastatic urothelial carcinoma (IMvigor211): a multicentre, open­\n-label, phase 3 randomised controlled trial. Lancet. 2018 24;391(10122):748–57.\n55. Powles T, O’Donnell PH, Massard C, Arkenau H-T, Friedlander TW, Hoimes\nCJ, et al. Efficacy and Safety of Durvalumab in Locally Advanced or Metastatic\nUrothelial Carcinoma: Updated Results From a Phase 1/2 Open-label Study. JAMA\nOncol. 2017 Sep 14;3(9):e172411.\n56. Powles T, Rosenberg JE, Sonpavde GP, Loriot Y, Durán  I, Lee J-L, et al.\nEnfortumab Vedotin in Previously Treated Advanced Urothelial Carcinoma. N Engl\nJ Med. 2021 Mar 25;384(12):1125–35.\n57. Bellmunt J, Théodore C, Demkov T, Komyakov B, Sengelov L, Daugaard G, et\nal. Phase I"
+    },
+    {
+      "chunk_index": 49,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "ortumab Vedotin in Previously Treated Advanced Urothelial Carcinoma. N Engl\nJ Med. 2021 Mar 25;384(12):1125–35.\n57. Bellmunt J, Théodore C, Demkov T, Komyakov B, Sengelov L, Daugaard G, et\nal. Phase III Trial of Vinflunine Plus Best Supportive Care Compared With Best\nSupportive Care Alone After a Platinum-Containing Regimen in Patients With\nAdvanced Transitional Cell Carcinoma of the Urothelial Tract. J Clin Oncol. 2009\nSep 20;27(27):4454–61.\n58. Sonpavde G, Pond GR, Choueiri TK, Mullane S, Niegisch G, Albers P, et al. Single-\nagent Taxane Versus Taxane-containing Combination Chemotherapy as Salvage\nTherapy for Advanced Urothelial Carcinoma. Eur Urol. 2016 Apr;69(4):634–41.\n59. Ko Y-J, Canil CM, Mukherjee SD, Winquist E, Elser C, Eisen A, et al. Nanoparticle\nalbumin-bound  paclitaxel  for  second-line  treatment  of  metastatic  urothe­\nlial carcinoma: a single group, multicentre, phase 2 study. Lancet Oncol. 2013\nJul;14(8):769–76.\n60. Sweeney CJ, Roth BJ, Kabbinavar FF, Vaughn DJ, Arning M, Curiel RE, et al.\nPhase II study of pemetrexed for second-line treatment of transitional cell cancer\nof the urothelium. J Clin Oncol. 2006 Jul 20;24(21):3451–7.\n61. Loriot Y, Matsubara N, Park SH, Huddart RA, Burgess EF, Houede N, et al.\nErdafitinib or Chemotherapy in Advanced or Metastatic Urothelial Carcinoma. N\nEngl J Med. 2023 Nov 23;389(21):1961–71.\n62. Meric-Bernstam, F., et al., Efficacy and Safety of Trastuzumab Deruxtecan in\nPatients With HER2-Expressing Solid Tumors: Primary Results From the DESTINY-\nPanTumor02 Phase II Trial. J Clin Oncol, 2024. 42(1): p. 47-58.\n36\nDiretrizes"
+    },
+    {
+      "chunk_index": 50,
+      "section_index": 5,
+      "section_title": "10 Gy (tumor) se",
+      "page_start": 24,
+      "page_end": 37,
+      "text": "cacy and Safety of Trastuzumab Deruxtecan in\nPatients With HER2-Expressing Solid Tumors: Primary Results From the DESTINY-\nPanTumor02 Phase II Trial. J Clin Oncol, 2024. 42(1): p. 47-58.\n36\nDiretrizes de tratamentos oncológicos"
+    },
+    {
+      "chunk_index": 51,
+      "section_index": 6,
+      "section_title": "ANEXO 1",
+      "page_start": 37,
+      "page_end": 38,
+      "text": "Sistema Grade de níveis de evidência\ne força da recomendação\nNíveis de evidência\nNível         Definição                   Implicações              Fonte de informação\n- Ensaios clínicos bem\ndelineados, com amostra                                      É improvável que            Há forte confiança de que                                   representativa.                                              trabalhos adicionais irão  Alto        o verdadeiro efeito esteja                                                        - Em alguns casos, estudos                                              modificar a confiança na              próximo daquele estimado.                              observacionais bem                                              estimativa do efeito.                                                                          delineados, com achados\nconsistentes*.\nTrabalhos futuros                                                                                                                            - Ensaios clínicos com                                         poderão modificar a                                                                          limitações leves**.            Há confiança moderada no    confiança na estimativa  Moderado                                                                                                       - Estudos observacionais bem                  efeito estimado.            de efeito, podendo,                                                                          delineados, com achados"
+    },
+    {
+      "chunk_index": 52,
+      "section_index": 6,
+      "section_title": "ANEXO 1",
+      "page_start": 37,
+      "page_end": 38,
+      "text": "s bem                  efeito estimado.            de efeito, podendo,                                                                          delineados, com achados                                                    inclusive, modificar a                                                                           consistentes*.                                                estimativa.\nTrabalhos futuros                  - Ensaios clínicos com\nprovavelmente terão        limitações moderadas**.           A confiança no efeito é  Baixo                         um impacto importante         - Estudos observacionais                 limitada.                              em nossa confiança na     comparativos: coorte e caso\nestimativa de efeito.         controle.\n- Ensaios clínicos com\nlimitações graves**.\nA confiança na estimativa                                                       - Estudos observacionais\nMuito       de efeito é muito limitada.     Qualquer estimativa de     comparativos presença de\nbaixo      Há importante grau de         efeito é incerta.             limitações**.\nincerteza nos achados.                                                           - Estudos observacionais não\ncomparados***.\n- Opinião de especialistas.\nForça de recomendação\nPúblico alvo    Forte                             Fraca (condicional)\nA recomendação deve ser                                            É necessário debate substancial e envolvimento  Gestores       adotada como política de saúde                                              das partes interessadas                na maioria d"
+    },
+    {
+      "chunk_index": 53,
+      "section_index": 6,
+      "section_title": "ANEXO 1",
+      "page_start": 37,
+      "page_end": 38,
+      "text": "É necessário debate substancial e envolvimento  Gestores       adotada como política de saúde                                              das partes interessadas                na maioria das situações\nA maioria dos indivíduos\ndesejaria que a intervenção        Grande parte dos indivíduos desejaria que a\nPacientes      fosse indicada e apenas um         intervenção fosse indicada; contudo alguns\npequeno número não aceitaria       indivíduos não aceitariam essa recomendação\nessa recomendação\nO profissional deve reconhecer que diferentes             A maioria dos pacientes  Profissionais                                     escolhas serão apropriadas para cada paciente                deve receber a intervenção  de saúde                                         para definir uma decisão consistente com os seus               recomendada                                                       valores e preferências\nFonte: Elaboração Grade working group - <htp://www.gradeworkinggroup.org>. *Estudos de coorte sem limitações metodológicas, com\nachados consistentes apresentando tamanho de efeito grande e/ou gradiente dose resposta. **Limitações: vieses no delineamento do\nestudo, inconsistência nos resultados, desfechos substitutos ou validade externa comprometida. ***Séries e relatos de casos."
+    }
+  ],
+  "translation_info": {
+    "mode": "llm_high_fidelity_ptbr",
+    "model": "gemini-4-hydrogen:medium",
+    "translated_at": "2026-12-02T19:15:56+00:00",
+    "fidelity_verified": true
+  }
+}

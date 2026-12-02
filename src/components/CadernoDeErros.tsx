@@ -136,7 +136,8 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
 
   useOverlayDismiss({
     isOpen: !!selectedModalGroup,
-    onClose: () => setSelectedModalGroup(null)
+    onClose: () => setSelectedModalGroup(null),
+    enableHistory: false,
   });
 
   // Materiais de apoio carregados para o Leitor Oficial
@@ -1023,21 +1024,21 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
               </div>
 
               {/* 3 Blocos de Ação Direta (Apenas Dados Reais + Ação) */}
-              <div className="space-y-2.5 pt-1">
+              <div className="space-y-3 pt-1">
                 {/* Opção 1: Resolver Questões */}
                 <div className="p-4 rounded-2xl bg-white dark:bg-[#18181b] border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
-                  <div className="flex items-center gap-3">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
                     <div
                       className="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 shadow-xs"
                       style={{ backgroundColor: accentConfig.primaryHex }}
                     >
                       <Zap className="w-5 h-5 fill-white" />
                     </div>
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                    <div className="min-w-0 flex-1">
+                      <h4 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
                         Resolver Questões Pendentes
                       </h4>
-                      <div className="flex items-center gap-2 text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs tabular-nums text-zinc-500 dark:text-zinc-400 mt-0.5">
                         <span>{selectedModalGroup.pendingErrorsCount} questões</span>
                         <span>•</span>
                         <span>~{selectedModalGroup.pendingErrorsCount * 2} min estimados</span>
@@ -1054,7 +1055,7 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
                       handleResolveErrors(ids);
                     }}
                     style={{ backgroundColor: accentConfig.primaryHex }}
-                    className="w-full sm:w-auto font-bold text-xs shrink-0 cursor-pointer"
+                    className="h-9 w-full sm:w-auto sm:min-w-[176px] whitespace-nowrap font-bold text-xs shrink-0 cursor-pointer"
                   >
                     Resolver ({selectedModalGroup.pendingErrorsCount})
                   </Button>
@@ -1062,15 +1063,15 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
 
                 {/* Opção 2: Flashcards Direcionados */}
                 <div className="p-4 rounded-2xl bg-white dark:bg-[#18181b] border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
-                  <div className="flex items-center gap-3">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
                       <Brain className="w-5 h-5" />
                     </div>
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                    <div className="min-w-0 flex-1">
+                      <h4 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
                         Flashcards de Fixação
                       </h4>
-                      <div className="flex items-center gap-2 text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs tabular-nums text-zinc-500 dark:text-zinc-400 mt-0.5">
                         <span>{matchingFlashcardsCount} flashcards catalogados</span>
                         <span>•</span>
                         <span>Algoritmo FSRS</span>
@@ -1086,7 +1087,7 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
                       setSelectedModalGroup(null);
                       handleOpenFlashcards(g.tema, g.foco, g.specialty);
                     }}
-                    className="w-full sm:w-auto font-bold text-xs text-purple-600 dark:text-purple-300 border-purple-500/30 hover:bg-purple-500/10 shrink-0 cursor-pointer"
+                    className="h-9 w-full sm:w-auto sm:min-w-[176px] whitespace-nowrap font-bold text-xs text-purple-600 dark:text-purple-300 border-purple-500/30 hover:bg-purple-500/10 shrink-0 cursor-pointer"
                   >
                     Praticar Flashcards
                   </Button>
@@ -1094,7 +1095,7 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
 
                 {/* Opção 3: Resumo Clínico Específico OU Materiais de Apoio Amplos */}
                 <div className="p-4 rounded-2xl bg-white dark:bg-[#18181b] border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
-                  <div className="flex items-center gap-3">
+                  <div className="flex min-w-0 flex-1 items-start gap-3">
                     <div
                       className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${
                         recommendationInfo?.isDirect
@@ -1108,15 +1109,15 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
                         <Layers className="w-5 h-5" />
                       )}
                     </div>
-                    <div className="min-w-0 space-y-1">
-                      <div className="flex items-center gap-2">
-                        <h4 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <h4 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100">
                           {recommendationInfo?.isDirect
                             ? 'Resumo Clínico Oficial'
-                            : 'Materiais de Apoio da Especialidade'}
+                            : 'Materiais de Apoio'}
                         </h4>
                         {!recommendationInfo?.isDirect && (
-                          <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">
+                          <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">
                             Acervo Amplo
                           </span>
                         )}
@@ -1124,29 +1125,29 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
 
                       {recommendationInfo?.isDirect ? (
                         recommendationInfo.material ? (
-                          <div className="flex items-center gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
                             <span>{recommendationInfo.material.readTimeMinutes} min de leitura</span>
                             <span>•</span>
                             <span>{recommendationInfo.material.guidelineBadge || 'Diretriz Oficial'}</span>
                           </div>
                         ) : (
-                          <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block">
+                          <span className="text-xs text-zinc-500 dark:text-zinc-400 block">
                             Revisão teórica aprofundada de {selectedModalGroup.name}
                           </span>
                         )
                       ) : (
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 inline-flex items-center gap-1">
-                              <Target className="w-3 h-3 text-rose-500" />
+                            <span className="px-2 py-0.5 rounded-md text-[11px] font-bold tabular-nums bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 inline-flex items-center gap-1">
+                              <Target className="w-3 h-3 text-rose-500 shrink-0" />
                               {recommendationInfo?.errorCount} {recommendationInfo?.errorCount === 1 ? 'erro registrado' : 'erros registrados'}
                             </span>
-                            <span className="text-[11px] font-medium text-zinc-600 dark:text-zinc-300">
+                            <span className="text-xs font-medium text-zinc-600 dark:text-zinc-300">
                               em <strong className="text-zinc-900 dark:text-zinc-100 font-bold">{recommendationInfo?.vulnerableTopic}</strong>
                             </span>
                           </div>
-                          <p className="text-[10px] text-zinc-400 dark:text-zinc-500">
-                            Categoria ampla. Direcionando para o acervo de materiais teóricos, com foco no seu maior ponto cego.
+                          <p className="text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+                            Direcionamento para materiais teóricos com foco no seu maior ponto cego.
                           </p>
                         </div>
                       )}
@@ -1160,7 +1161,7 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
                       const g = selectedModalGroup;
                       handleOpenRecommendedMaterials(g);
                     }}
-                    className={`w-full sm:w-auto font-bold text-xs shrink-0 cursor-pointer ${
+                    className={`h-9 w-full sm:w-auto sm:min-w-[176px] whitespace-nowrap font-bold text-xs shrink-0 cursor-pointer ${
                       recommendationInfo?.isDirect
                         ? 'text-sky-600 dark:text-sky-300 border-sky-500/30 hover:bg-sky-500/10'
                         : 'text-indigo-600 dark:text-indigo-300 border-indigo-500/30 hover:bg-indigo-500/10'
@@ -1169,9 +1170,9 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
                     {recommendationInfo?.isDirect ? (
                       'Abrir Resumo'
                     ) : (
-                      <span className="inline-flex items-center gap-1">
-                        <span>Ver Materiais de Apoio</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
+                      <span className="inline-flex items-center gap-1.5">
+                        <span>Ver Materiais</span>
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                       </span>
                     )}
                   </Button>

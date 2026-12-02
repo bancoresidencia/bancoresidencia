@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T19:06:57+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "32a5bcf1dec6560cfb910791b577287edc592d1b45a3f2a1527eff55c3c16f5f",
+  "page_count": 1,
+  "character_count": 15904,
+  "metadata": {
+    "id": "gl_dir_p0_16",
+    "checklist_id": "DIR-P0-16",
+    "slug": "dir-p0-16-gold-global-strategy-for-prevention-diagnosis-and-management-of-copd",
+    "title": "Identification and treatment of GOLD stages I and II chronic obstructive pulmonary disease",
+    "organization": "GOLD",
+    "category": "sociedade_internacional",
+    "priority": "P0",
+    "target_edition": "2025/2026",
+    "original_language": "en",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13655831/",
+    "doi": "10.21037/jtd-2026-2449",
+    "especialidade": "Clínica Médica",
+    "tema": "Pneumologia",
+    "local_pdf_path": null
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Early screening and treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Due to subclinical manifestations in many COPD patients, the risks and benefits of proactive treatment have been frequently debated. Considering the moderate certainty that screening for COPD in asymptomatic adults (who do not recognize or report respiratory symptoms) enrolled in prospective, randomized trials but not from the community settings conferred no net benefit, the 2022 US Preventive Services Task Force recommended against screening for COPD in asymptomatic adults (10). These recommendations were based on the review of pharmacological and nonpharmacological studies that early COPD diagnosis and treatment did not result in a significant reduction in exacerbations or improvement in other clinically relevant endpoints. The US Preventive Services Task Force recommendations explicitly state that this does not apply to patients at high risk for COPD with exposures to environmental inhaled toxins or smoking (10). Notably, a more proactive approach is needed to improve healthcare for GOLD stage I and II COPD because our target population consists of the exposed high-risk smokers or occupational cohorts.\nTo date, spirometry is essential for confirming the diagnosis of COPD, and spirometry should be promoted as the gold standard for community-based screening (11,12). Among individuals aged 40 years or younger, particularly those with a history of smoking, environmental, occupational pollutant exposure, or prior lung infection such as tuberculosis, pulmonary function testing should be a mandatory component of routine health check-ups, rather than a test only reserved for those presenting with dyspnea (when FEV1 typically falls below 50% predicted). Mildly or intermittently symptomatic individuals are less likely to actively participate in community or hospital-based lung function screening and hence would be more readily under diagnosed in conventional settings.\nNotably, conventional spirometry is human resource-dependent. Integrated with the evolving artificial intelligence (AI)-based technologies, such as animations to encourage forced inspiration and expiration and correct for any artifacts (e.g., premature termination of expiration, coughing), the development of small portable spirometers might help reduce the time to acquire quality-controlled records to justify effective screening and formal diagnosis (13,14). A field survey conducted in China showed that pre-bronchodilator spirometry with a single acceptable flow-volume curve could effectively screen for GOLD stage I and II COPD from communities (by reducing ~90% of the duration for completing spirometry procedures) (15). This is essential to detect mildly or intermittently symptomatic airflow limitations and capture the optimal window for intervention, where lung function decline is most rapid yet potentially reversible. To accelerate spirometry testing within communities, we are planning to implement programs within China to deploy AI-integrated portable spirometers for rapid screening with one acceptable flow-volume curve, followed by the complete spirometry among those with susceptible airflow limitation.\nGiven that small airway pathology invariably precedes overt airflow limitation, the role of oscillometry and imaging-based assessments (such as parametric response mapping) should be given serious consideration as part of routine screening (16,17). In line with multidimensional diagnostic schema (7), these tools would enable a shift of the prevention threshold forward by detecting pathological changes before they become irreversible.\nIt has become clear that early intervention in previously undiagnosed COPD patients may provide tangible benefits in terms of reduced exacerbation frequency and improved quality-of-life (18). The next important issue would be which specific modalities would work best. Conventional treatment mainly consists of smoking cessation (for smokers), pharmacologic interventions and non-pharmacologic interventions. Here, we primarily focus on pharmacologic interventions. Over-treatment remains a major concern (12), particularly among patients with mild airflow obstruction (GOLD I) among whom the evidence pertaining to the decreased rate of lung function decline with active pharmacological interventions has not been convincingly shown (19) although patients derive symptomatic benefit. Active smoking cessation may help halt the accelerated lung function decline. Following community-based effective screening (particularly among asymptomatic individuals), the next prime task would be to generate high-level evidence (e.g., via randomized controlled trials) to determine which interventions are effective and the comparative effectiveness among the most needed patient population (e.g. those needing treatment or even more intensified treatment). Accumulating evidence supports early intervention of GOLD stage I and II COPD (Table S2) (20-23). A randomized controlled trial of a two-year intervention with tiotropium (a single long-acting antimuscarinic bronchodilator) addressed the benefit of bronchodilator treatment in a population of patients identified with mild airflow obstruction by community screening. 75% of patients in this cohort has a CAT score <10 and the study demonstrated that pharmacological intervention significantly improved lung function, reduced the frequency of acute exacerbations, and enhanced overall quality of life in GOLD stage I and II COPD recruited mainly from communities, although no clear evidence of a slower annualized rate of lung function decline could be demonstrated (20).\nFor the debate of over-treatment to be settled, more work should be done to demonstrate the efficacy of pharmacological interventions among certain subgroups of GOLD stage I and II COPD, particularly the asymptomatic individuals with a rapid annualized lung function decline or frequent exacerbations, or those with minor lung function impairment but a significant symptom burden. Despite the inherent challenges in implementation (e.g., the reluctance of asymptomatic patients to adhere to treatment), the extensive community engagement and persistent efforts have safeguarded the completion of the Tie-COPD trial. To date, this trial remains one of the only studies to address interventions in screening populations and lung cancer screening initiatives provide an opportunity for larger scale studies investigating interventions in GOLD stage I and II COPD."
+    },
+    {
+      "section_index": 2,
+      "title": "Strategic recommendations for comprehensive management",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "There are notable differences in the recommendations for the pharmacological management of COPD. The American College of Physicians, American College of Chest Physicians, American Thoracic Society, and European Respiratory Society guidelines stress treatment strategies based on the spirometry-defined staging (24), while the GOLD guidelines provide recommendations based on its own grouping schemes. Table S3 demonstrates the core aspects of recommendations.\nTo effectively implement the whole-chain management of COPD, we propose the following strategic actions (Figure 1)."
+    },
+    {
+      "section_index": 3,
+      "title": "Proactive prevention and risk stratification",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The gateway to comprehensive COPD prevention should be moving upstream; that is, reinforcing active case finding, diagnosis and treatment, as well as exposure reduction or prevention. Community-based non-pharmacological interventions should target high-risk populations, such as those with chronic bronchitis, before airflow limitation becomes clinically significant. Smoking cessation remains the single most effective measure to slow the rate of lung function decline, and earlier cessation of smoking has been associated with greater prognostic benefits (25). To avoid over-treatment, the establishment of a robust “risk stratification” system is preferable to a “one-size-fits-all” approach, and patients may be categorized into low-risk groups (requiring close monitoring or monotherapy) and high-risk groups (e.g., those with poor baseline lung function or frequent exacerbations to receive intensified therapies such as dual or triple combination treatments) (26,27). Randomized controlled trials are urgently needed to fully address benefits of intensified therapies in certain subgroups of GOLD stage I and II COPD. For instance, inclusion of individuals who satisfy multidimensional diagnostic criteria for COPD (e.g., having radiologic manifestations, symptoms or exacerbations, small airway disorders) in future clinical trials is necessary (7,8). Because of the notable heterogeneity of clinical presentation, any single metric might not fully capture the event driving disease progression, and this has encouraged the development of composite endpoints such as the clinically important deterioration (CID), defined as meeting three criteria: a ≥100 mL annualized decline in forced expiratory volume in one second; COPD Assessment Test (CAT) score increasing by ≥2 points; a patient having experienced at least two moderate or one severe exacerbations during the past year (28,29). A lower threshold for annual lung function decline (e.g., 60 mL) could be applied in real-world observational studies because the 100-ml threshold was mainly derived from clinical trials (30,31), where this could be influenced using bronchodilators. Furthermore, clinically important improvement could be adopted in future clinical trials. Although the CID has now been mostly used in clinical trials, caution should be exercised regarding its practical use; the regulatory approval and validation in real-world community settings are warranted. To translate these strategies into practice, respiratory health cohorts can be established to enable a precise identification of individuals requiring pharmacotherapy."
+    },
+    {
+      "section_index": 4,
+      "title": "A tiered therapeutic goal system",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "It is recommended that a multi-dimensional framework for treatment objectives is adopted. As a short-term goal, symptom relief is fundamental to patient engagement and adherence. For achieving a mid-term goal, reducing exacerbations may hinder disease progression. Every exacerbation may precipitate a further irreversible decline in lung function, so the prevention of recurrent exacerbations is important for preserving quality of life, as well as increased risk of serious or even fatal cardiovascular events (32). We recommend setting the long-term goal as slowing the decline of lung function, which is the ultimate “holy grail” of COPD management. By targeting the slope of lung function decline, interventions that repair airway remodeling and mitigate the aggravated inflammation could be explored. Integration of small-airway metrics (e.g., resonant frequency measured with impulse oscillometry) or computed tomography metrics (e.g., parametric response imaging for emphysema or small-airway disease) may help unveil the therapeutic effects in clinically “silent zones”. For instance, in the unpublished PIONEER 1.0 randomized controlled trial, these two important dimensions of small-airway metrics have been incorporated in the efficacy endpoints to determine the effects of long-acting dual bronchodilators in GOLD stage I and II COPD (Chinese Clinical Trial Registry No.: ChiCTR2200064765). Importantly, however, not all COPD patients show accelerated lung function decline and about half of them may suffer from COPD because they never achieved a normal peak lung function in early adulthood without excessive loss of lung function thereafter (33). Their best management strategy is still to be defined (34).\nEvaluating the bona fide efficacy of intervention of GOLD stage I and II COPD requires moving beyond simple symptom scores. Because clinical deterioration in terms of frequent exacerbations and/or worsening quality of life may take place independent of rapid lung function decline, composite endpoints that prioritize the disease activity and stability and the prevention of CID could be considered in future clinical trials. For GOLD stage I and II COPD, the rate of lung function decline is more essential for long-term therapeutic success (among those who have achieved a normal peak lung function in early childhood), which necessitates rigorous and consistent patient follow-up as well as the well-powered study design (only a proportion of patients would have rapid lung function decline). To improve continuous patient healthcare, it is advised that at-risk individuals be followed on an annual basis and that patients with COPD be followed on a quarterly interval. Future studies addressing the role of disease progression in GOLD stage I and II COPD will mean longer and more expensive trials than typically conducted in GOLD stage III and IV COPD focused on short-term exacerbations."
+    },
+    {
+      "section_index": 5,
+      "title": "Fostering multidisciplinary integration",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The prevention and treatment of GOLD stage I and II COPD cannot rely solely on respiratory physicians working in isolation. Breaking through existing bottlenecks requires an extensive multidisciplinary fusion, which includes: (I) public health, AI and big data: epidemiologists should assist in precisely identifying high-risk cohorts for early screening, and the emerging AI system could be harnessed to track the trajectories of individuals to better identify important events leading to rapid deterioration and encouraging more proactive patient-physician communications and follow-up visits (35); (II) rehabilitation and nursing: rehabilitation specialists need to intervene early, harnessing pulmonary rehabilitation to prevent functional loss; (III) health economics: economists also play a crucial role in demonstrating that while early intervention requires upfront investment, it yields substantial long-term savings by averting the exorbitant costs associated with severe disease management; (IV) raising awareness of COPD, including its progressive nature and high mortality among the general public to encourage them to participate in early diagnosis programs, stop smoking and adhere to therapy regimes."
+    },
+    {
+      "section_index": 6,
+      "title": "Improving the global awareness of early screening and treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "While the disease burden escalates, the response to the management of GOLD stage I–II COPD remains reactive rather than proactive. The prevailing reliance on symptomatic presentation as a trigger for the diagnosis represents a fundamental flaw in current approach, resulting in the systematic exclusion of patients at stage I to II—the most critical phase of pathological development.\nTechnological advancement alone is insufficient without addressing the lack of public awareness. Existing data highlight a global lack of urgency regarding COPD, particularly when symptoms are mild or atypical. Therefore, robust educational initiatives are essential to improve public cognition and foster a proactive mindset toward screening and long-term treatment adherence. There are several structural barriers that need to be addressed, including the gaps in primary care workforce training, establishment of reimbursement policies for community spirometry screening, and patient health literacy deficits which significantly limits the screening uptake. The incorporation of primary care of COPD into the national fundamental public healthcare system represents an important solid step in improving the well-being of COPD patients in community settings.\nIn summary, the evidence presented here calls for a rigorous re-evaluation of existing clinical paradigms. The transition from symptom-based management to pathology-based prevention is not merely an incremental improvement but also a structural necessity. By integrating early spirometry screening into routine health assessments and adopting a risk-stratified therapeutic approach, the medical community can effectively close the gap between prevalence and diagnosis. Ultimately, these strategies may help mitigate the global burden of COPD. This requires a concerted effort to dismantle the barriers of diagnostic inertia and to prioritize the preservation of lung function over the palliation of established symptoms. Considering the recent progress in research and practice, a systematic application of evidence-based early intervention will translate into better management of COPD globally."
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "Major criterion"
+      ],
+      "rows": [
+        [
+          "Post-bronchodilator FEV1/FVC <0.70"
+        ],
+        [
+          "Minor criteria"
+        ],
+        [
+          "Emphysema"
+        ],
+        [
+          "Bronchial wall thickening"
+        ],
+        [
+          "Dyspnea"
+        ],
+        [
+          "Poor quality of life"
+        ],
+        [
+          "Chronic bronchitis"
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Early screening and treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Due to subclinical manifestations in many COPD patients, the risks and benefits of proactive treatment have been frequently debated. Considering the moderate certainty that screening for COPD in asymptomatic adults (who do not recognize or report respiratory symptoms) enrolled in prospective, randomized trials but not from the community settings conferred no net benefit, the 2022 US Preventive Services Task Force recommended against screening for COPD in asymptomatic adults (10). These recommendations were based on the review of pharmacological and nonpharmacological studies that early COPD diagnosis and treatment did not result in a significant reduction in exacerbations or improvement in other clinically relevant endpoints. The US Preventive Services Task Force recommendations explicitly state that this does not apply to patients at high risk for COPD with exposures to environmental inhaled toxins or smoking (10). Notably, a more proactive approach is needed to improve healthcare for GOLD stage I and II COPD because our target population consists of the exposed high-risk smokers or occupational cohorts.\nTo date, spirometry is essential for confirming the diagnosis of COPD, and spirometry should be promoted as the gold standard for community-based screening (11,12). Among individuals aged 40 years or younger, particularly those with a history of smoking, environmental, occupational pollutant exposure, or prior lung infection such as tuberculosis, pulmonary function testing should be a mandatory component of routine health check-ups, rather than a test only reserved for tho"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 1,
+      "section_title": "Early screening and treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ional pollutant exposure, or prior lung infection such as tuberculosis, pulmonary function testing should be a mandatory component of routine health check-ups, rather than a test only reserved for those presenting with dyspnea (when FEV1 typically falls below 50% predicted). Mildly or intermittently symptomatic individuals are less likely to actively participate in community or hospital-based lung function screening and hence would be more readily under diagnosed in conventional settings.\nNotably, conventional spirometry is human resource-dependent. Integrated with the evolving artificial intelligence (AI)-based technologies, such as animations to encourage forced inspiration and expiration and correct for any artifacts (e.g., premature termination of expiration, coughing), the development of small portable spirometers might help reduce the time to acquire quality-controlled records to justify effective screening and formal diagnosis (13,14). A field survey conducted in China showed that pre-bronchodilator spirometry with a single acceptable flow-volume curve could effectively screen for GOLD stage I and II COPD from communities (by reducing ~90% of the duration for completing spirometry procedures) (15). This is essential to detect mildly or intermittently symptomatic airflow limitations and capture the optimal window for intervention, where lung function decline is most rapid yet potentially reversible. To accelerate spirometry testing within communities, we are planning to implement programs within China to deploy AI-integrated portable spirometers for rapid screening wi"
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 1,
+      "section_title": "Early screening and treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "yet potentially reversible. To accelerate spirometry testing within communities, we are planning to implement programs within China to deploy AI-integrated portable spirometers for rapid screening with one acceptable flow-volume curve, followed by the complete spirometry among those with susceptible airflow limitation.\nGiven that small airway pathology invariably precedes overt airflow limitation, the role of oscillometry and imaging-based assessments (such as parametric response mapping) should be given serious consideration as part of routine screening (16,17). In line with multidimensional diagnostic schema (7), these tools would enable a shift of the prevention threshold forward by detecting pathological changes before they become irreversible.\nIt has become clear that early intervention in previously undiagnosed COPD patients may provide tangible benefits in terms of reduced exacerbation frequency and improved quality-of-life (18). The next important issue would be which specific modalities would work best. Conventional treatment mainly consists of smoking cessation (for smokers), pharmacologic interventions and non-pharmacologic interventions. Here, we primarily focus on pharmacologic interventions. Over-treatment remains a major concern (12), particularly among patients with mild airflow obstruction (GOLD I) among whom the evidence pertaining to the decreased rate of lung function decline with active pharmacological interventions has not been convincingly shown (19) although patients derive symptomatic benefit. Active smoking cessation may help halt the accelerated"
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 1,
+      "section_title": "Early screening and treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ng function decline with active pharmacological interventions has not been convincingly shown (19) although patients derive symptomatic benefit. Active smoking cessation may help halt the accelerated lung function decline. Following community-based effective screening (particularly among asymptomatic individuals), the next prime task would be to generate high-level evidence (e.g., via randomized controlled trials) to determine which interventions are effective and the comparative effectiveness among the most needed patient population (e.g. those needing treatment or even more intensified treatment). Accumulating evidence supports early intervention of GOLD stage I and II COPD (Table S2) (20-23). A randomized controlled trial of a two-year intervention with tiotropium (a single long-acting antimuscarinic bronchodilator) addressed the benefit of bronchodilator treatment in a population of patients identified with mild airflow obstruction by community screening. 75% of patients in this cohort has a CAT score <10 and the study demonstrated that pharmacological intervention significantly improved lung function, reduced the frequency of acute exacerbations, and enhanced overall quality of life in GOLD stage I and II COPD recruited mainly from communities, although no clear evidence of a slower annualized rate of lung function decline could be demonstrated (20).\nFor the debate of over-treatment to be settled, more work should be done to demonstrate the efficacy of pharmacological interventions among certain subgroups of GOLD stage I and II COPD, particularly the asymptomatic indiv"
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 1,
+      "section_title": "Early screening and treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "-treatment to be settled, more work should be done to demonstrate the efficacy of pharmacological interventions among certain subgroups of GOLD stage I and II COPD, particularly the asymptomatic individuals with a rapid annualized lung function decline or frequent exacerbations, or those with minor lung function impairment but a significant symptom burden. Despite the inherent challenges in implementation (e.g., the reluctance of asymptomatic patients to adhere to treatment), the extensive community engagement and persistent efforts have safeguarded the completion of the Tie-COPD trial. To date, this trial remains one of the only studies to address interventions in screening populations and lung cancer screening initiatives provide an opportunity for larger scale studies investigating interventions in GOLD stage I and II COPD."
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 2,
+      "section_title": "Strategic recommendations for comprehensive management",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "There are notable differences in the recommendations for the pharmacological management of COPD. The American College of Physicians, American College of Chest Physicians, American Thoracic Society, and European Respiratory Society guidelines stress treatment strategies based on the spirometry-defined staging (24), while the GOLD guidelines provide recommendations based on its own grouping schemes. Table S3 demonstrates the core aspects of recommendations.\nTo effectively implement the whole-chain management of COPD, we propose the following strategic actions (Figure 1)."
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 3,
+      "section_title": "Proactive prevention and risk stratification",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The gateway to comprehensive COPD prevention should be moving upstream; that is, reinforcing active case finding, diagnosis and treatment, as well as exposure reduction or prevention. Community-based non-pharmacological interventions should target high-risk populations, such as those with chronic bronchitis, before airflow limitation becomes clinically significant. Smoking cessation remains the single most effective measure to slow the rate of lung function decline, and earlier cessation of smoking has been associated with greater prognostic benefits (25). To avoid over-treatment, the establishment of a robust “risk stratification” system is preferable to a “one-size-fits-all” approach, and patients may be categorized into low-risk groups (requiring close monitoring or monotherapy) and high-risk groups (e.g., those with poor baseline lung function or frequent exacerbations to receive intensified therapies such as dual or triple combination treatments) (26,27). Randomized controlled trials are urgently needed to fully address benefits of intensified therapies in certain subgroups of GOLD stage I and II COPD. For instance, inclusion of individuals who satisfy multidimensional diagnostic criteria for COPD (e.g., having radiologic manifestations, symptoms or exacerbations, small airway disorders) in future clinical trials is necessary (7,8). Because of the notable heterogeneity of clinical presentation, any single metric might not fully capture the event driving disease progression, and this has encouraged the development of composite endpoints such as the clinically important"
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 3,
+      "section_title": "Proactive prevention and risk stratification",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "clinical presentation, any single metric might not fully capture the event driving disease progression, and this has encouraged the development of composite endpoints such as the clinically important deterioration (CID), defined as meeting three criteria: a ≥100 mL annualized decline in forced expiratory volume in one second; COPD Assessment Test (CAT) score increasing by ≥2 points; a patient having experienced at least two moderate or one severe exacerbations during the past year (28,29). A lower threshold for annual lung function decline (e.g., 60 mL) could be applied in real-world observational studies because the 100-ml threshold was mainly derived from clinical trials (30,31), where this could be influenced using bronchodilators. Furthermore, clinically important improvement could be adopted in future clinical trials. Although the CID has now been mostly used in clinical trials, caution should be exercised regarding its practical use; the regulatory approval and validation in real-world community settings are warranted. To translate these strategies into practice, respiratory health cohorts can be established to enable a precise identification of individuals requiring pharmacotherapy."
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 4,
+      "section_title": "A tiered therapeutic goal system",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "It is recommended that a multi-dimensional framework for treatment objectives is adopted. As a short-term goal, symptom relief is fundamental to patient engagement and adherence. For achieving a mid-term goal, reducing exacerbations may hinder disease progression. Every exacerbation may precipitate a further irreversible decline in lung function, so the prevention of recurrent exacerbations is important for preserving quality of life, as well as increased risk of serious or even fatal cardiovascular events (32). We recommend setting the long-term goal as slowing the decline of lung function, which is the ultimate “holy grail” of COPD management. By targeting the slope of lung function decline, interventions that repair airway remodeling and mitigate the aggravated inflammation could be explored. Integration of small-airway metrics (e.g., resonant frequency measured with impulse oscillometry) or computed tomography metrics (e.g., parametric response imaging for emphysema or small-airway disease) may help unveil the therapeutic effects in clinically “silent zones”. For instance, in the unpublished PIONEER 1.0 randomized controlled trial, these two important dimensions of small-airway metrics have been incorporated in the efficacy endpoints to determine the effects of long-acting dual bronchodilators in GOLD stage I and II COPD (Chinese Clinical Trial Registry No.: ChiCTR2200064765). Importantly, however, not all COPD patients show accelerated lung function decline and about half of them may suffer from COPD because they never achieved a normal peak lung function in early adul"
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 4,
+      "section_title": "A tiered therapeutic goal system",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "5). Importantly, however, not all COPD patients show accelerated lung function decline and about half of them may suffer from COPD because they never achieved a normal peak lung function in early adulthood without excessive loss of lung function thereafter (33). Their best management strategy is still to be defined (34).\nEvaluating the bona fide efficacy of intervention of GOLD stage I and II COPD requires moving beyond simple symptom scores. Because clinical deterioration in terms of frequent exacerbations and/or worsening quality of life may take place independent of rapid lung function decline, composite endpoints that prioritize the disease activity and stability and the prevention of CID could be considered in future clinical trials. For GOLD stage I and II COPD, the rate of lung function decline is more essential for long-term therapeutic success (among those who have achieved a normal peak lung function in early childhood), which necessitates rigorous and consistent patient follow-up as well as the well-powered study design (only a proportion of patients would have rapid lung function decline). To improve continuous patient healthcare, it is advised that at-risk individuals be followed on an annual basis and that patients with COPD be followed on a quarterly interval. Future studies addressing the role of disease progression in GOLD stage I and II COPD will mean longer and more expensive trials than typically conducted in GOLD stage III and IV COPD focused on short-term exacerbations."
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 5,
+      "section_title": "Fostering multidisciplinary integration",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The prevention and treatment of GOLD stage I and II COPD cannot rely solely on respiratory physicians working in isolation. Breaking through existing bottlenecks requires an extensive multidisciplinary fusion, which includes: (I) public health, AI and big data: epidemiologists should assist in precisely identifying high-risk cohorts for early screening, and the emerging AI system could be harnessed to track the trajectories of individuals to better identify important events leading to rapid deterioration and encouraging more proactive patient-physician communications and follow-up visits (35); (II) rehabilitation and nursing: rehabilitation specialists need to intervene early, harnessing pulmonary rehabilitation to prevent functional loss; (III) health economics: economists also play a crucial role in demonstrating that while early intervention requires upfront investment, it yields substantial long-term savings by averting the exorbitant costs associated with severe disease management; (IV) raising awareness of COPD, including its progressive nature and high mortality among the general public to encourage them to participate in early diagnosis programs, stop smoking and adhere to therapy regimes."
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 6,
+      "section_title": "Improving the global awareness of early screening and treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "While the disease burden escalates, the response to the management of GOLD stage I–II COPD remains reactive rather than proactive. The prevailing reliance on symptomatic presentation as a trigger for the diagnosis represents a fundamental flaw in current approach, resulting in the systematic exclusion of patients at stage I to II—the most critical phase of pathological development.\nTechnological advancement alone is insufficient without addressing the lack of public awareness. Existing data highlight a global lack of urgency regarding COPD, particularly when symptoms are mild or atypical. Therefore, robust educational initiatives are essential to improve public cognition and foster a proactive mindset toward screening and long-term treatment adherence. There are several structural barriers that need to be addressed, including the gaps in primary care workforce training, establishment of reimbursement policies for community spirometry screening, and patient health literacy deficits which significantly limits the screening uptake. The incorporation of primary care of COPD into the national fundamental public healthcare system represents an important solid step in improving the well-being of COPD patients in community settings.\nIn summary, the evidence presented here calls for a rigorous re-evaluation of existing clinical paradigms. The transition from symptom-based management to pathology-based prevention is not merely an incremental improvement but also a structural necessity. By integrating early spirometry screening into routine health assessments and adopting a risk-strat"
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 6,
+      "section_title": "Improving the global awareness of early screening and treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "pathology-based prevention is not merely an incremental improvement but also a structural necessity. By integrating early spirometry screening into routine health assessments and adopting a risk-stratified therapeutic approach, the medical community can effectively close the gap between prevalence and diagnosis. Ultimately, these strategies may help mitigate the global burden of COPD. This requires a concerted effort to dismantle the barriers of diagnostic inertia and to prioritize the preservation of lung function over the palliation of established symptoms. Considering the recent progress in research and practice, a systematic application of evidence-based early intervention will translate into better management of COPD globally."
+    }
+  ]
+}

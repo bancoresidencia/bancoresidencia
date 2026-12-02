@@ -371,28 +371,28 @@ export const LandingIntroSection: React.FC<LandingIntroSectionProps> = React.mem
               />
               <div className="flex items-center justify-between">
                 <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-cyan-500/15 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300">
-                  CALIBRAÇÃO TRI (IRT)
+                  PERCENTIL TRI (2PL)
                 </span>
-                <span className="text-xs font-bold text-zinc-500 dark:text-zinc-400">ENARE 2026</span>
+                <span className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Oficial (≥500 q)</span>
               </div>
 
               <div className="mt-3 flex items-baseline gap-2">
-                <span className="text-3xl font-black text-zinc-900 dark:text-white tracking-tight">842.5</span>
-                <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">Score Psicométrico</span>
+                <span className="text-3xl font-black text-zinc-900 dark:text-white tracking-tight">P97</span>
+                <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">Nível Rubi • Percentil Oficial</span>
               </div>
 
               <div className="mt-2 flex items-center gap-2">
                 <div className="flex-1 h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
                   <div
                     className="h-full bg-gradient-to-r from-cyan-500 to-indigo-500 rounded-full"
-                    style={{ width: '88%' }}
+                    style={{ width: '97%' }}
                   />
                 </div>
                 <span className="text-xs font-mono font-bold text-cyan-700 dark:text-cyan-300">Top 3%</span>
               </div>
 
               <div className="mt-3 pt-2 border-t border-zinc-200 dark:border-zinc-800/80 text-xs text-zinc-500 dark:text-zinc-400">
-                Imune a chutes casuais • Coerência pedagógica
+                Calibrado por dificuldade e confiabilidade (2PL)
               </div>
             </div>
           );

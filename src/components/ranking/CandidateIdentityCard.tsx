@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { RefreshCw, TrendingUp, Target, Building2, Stethoscope, EyeOff, Shield } from 'lucide-react';
+import { TrendingUp, Target, Building2, Stethoscope, EyeOff, Shield } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -18,8 +18,6 @@ interface CandidateIdentityCardProps {
   summary: LeaderboardResponse;
   data?: LeaderboardResponse;
   tab: RankingTab;
-  loading: boolean;
-  onRefresh: () => void;
   onOpenEvolution: () => void;
 }
 
@@ -27,8 +25,6 @@ export function CandidateIdentityCard({
   summary,
   data,
   tab,
-  loading,
-  onRefresh,
   onOpenEvolution,
 }: CandidateIdentityCardProps) {
   const student = summary.currentUser;
@@ -228,21 +224,10 @@ export function CandidateIdentityCard({
               variant="outline"
               size="sm"
               onClick={onOpenEvolution}
-              className="min-h-9 gap-1.5 font-medium"
+              className="h-9 gap-1.5 font-medium"
             >
               <TrendingUp className="size-3.5 text-[var(--primary-color)]" />
               <span>Evolução</span>
-            </Button>
-
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={onRefresh}
-              aria-label="Atualizar dados do ranking"
-              className="min-h-9 gap-1 px-2.5 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-            >
-              <RefreshCw className={`size-3.5 ${loading ? 'animate-spin' : ''}`} />
-              <span className="hidden sm:inline">Atualizar</span>
             </Button>
           </div>
         </div>

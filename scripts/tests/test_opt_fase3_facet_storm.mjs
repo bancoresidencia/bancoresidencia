@@ -34,5 +34,6 @@ const expiredSession = { Authorization: 'Bearer expired-test-session' };
 const result = await query({ action: 'facets', filters }, expiredSession);
 assert.deepEqual(result.facets, facets);
 const catalog = await query({ action: 'catalog', filters }, expiredSession);
-assert(catalog.bancas.ENARE > 0);
+const enareCount = catalog.bancas['ENARE/ENAMED'] ?? catalog.bancas.ENARE ?? 0;
+assert(enareCount > 0);
 console.log('Facetas, lista e recorte clínico têm as mesmas contagens.');

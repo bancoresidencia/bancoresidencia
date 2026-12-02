@@ -15,16 +15,18 @@ import { calculateLeaguePercentile, getLeagueMonthKey } from '@/utils/leagueMode
 import { normalizeUsername } from '@/config/leagueConfig';
 import type { LeagueMedalRecord, PublicStudentProfileResponse } from '@/types/ranking';
 
-const CACHE_TTL_MS = 30_000;
+const CACHE_TTL_MS = 120_000;
+const QUESTION_CACHE_TTL_MS = 30 * 60_000;
 const ANSWER_PAGE_SIZE = 1000;
-const LOOKUP_BATCH_SIZE = 100;
-const LOOKUP_CONCURRENCY = 4;
+const LOOKUP_BATCH_SIZE = 250;
+const LOOKUP_CONCURRENCY = 8;
 const QUESTION_COLUMNS = 'id, difficulty, is_anulada, correct_answer, modalidade, subfoco';
 
 type Database = ReturnType<typeof getSupabaseAdmin>;
 
 let cached: { snapshot: LeaderboardSnapshot; expiresAt: number } | undefined;
 let pendingSnapshot: Promise<LeaderboardSnapshot> | undefined;
+const questionMetadataCache = new Map<string, { question: RankingQuestion; expiresAt: number }>();
 
 export function invalidateRankingSnapshotCache(): void {
   cached = undefined;
@@ -83,23 +85,46 @@ async function loadInBatches<T>(keys: string[], load: (batch: string[]) => Promi
 }
 
 async function loadQuestions(database: Database, ids: string[]): Promise<RankingQuestion[]> {
+  const now = Date.now();
   const found = new Map<string, RankingQuestion>();
+  const missingIds: string[] = [];
+
+  for (const id of ids) {
+    const entry = questionMetadataCache.get(id);
+    if (entry && entry.expiresAt > now) {
+      found.set(id, entry.question);
+    } else {
+      missingIds.push(id);
+    }
+  }
+
+  if (missingIds.length === 0) {
+    return Array.from(found.values());
+  }
+
   const query = async (table: string, batchIds: string[]): Promise<RankingQuestion[]> => {
     const { data, error } = await database.from(table).select(QUESTION_COLUMNS).in('id', batchIds);
     if (error || !data) throw new Error(`Falha ao consultar o acervo do ranking: ${table}.`);
     return data as unknown as RankingQuestion[];
   };
 
-  const canonical = await Promise.all(CANONICAL_QUESTION_TABLES.map((table) => query(table, ids)));
+  const expiresAt = now + QUESTION_CACHE_TTL_MS;
+  const canonical = await Promise.all(CANONICAL_QUESTION_TABLES.map((table) => query(table, missingIds)));
   for (const questions of canonical) {
     for (const question of questions) {
-      if (!found.has(question.id)) found.set(question.id, question);
+      if (!found.has(question.id)) {
+        found.set(question.id, question);
+        questionMetadataCache.set(question.id, { question, expiresAt });
+      }
     }
   }
 
-  const legacyIds = ids.filter((id) => !found.has(id) && isUuidIdentifier(id));
+  const legacyIds = missingIds.filter((id) => !found.has(id) && isUuidIdentifier(id));
   if (legacyIds.length > 0) {
-    for (const question of await query('questions', legacyIds)) found.set(question.id, question);
+    for (const question of await query('questions', legacyIds)) {
+      found.set(question.id, question);
+      questionMetadataCache.set(question.id, { question, expiresAt });
+    }
   }
   return Array.from(found.values());
 }
@@ -192,7 +217,23 @@ async function loadSnapshot(): Promise<LeaderboardSnapshot> {
 }
 
 export async function getRankingSnapshot(forceRefresh = false): Promise<LeaderboardSnapshot> {
-  if (!forceRefresh && cached && Date.now() < cached.expiresAt) return cached.snapshot;
+  if (!forceRefresh && cached) {
+    if (Date.now() < cached.expiresAt) return cached.snapshot;
+    // Stale-while-revalidate: serve cached snapshot immediately while refreshing in background
+    if (!pendingSnapshot) {
+      pendingSnapshot = loadSnapshot()
+        .then((snapshot) => {
+          cached = { snapshot, expiresAt: Date.now() + CACHE_TTL_MS };
+          return snapshot;
+        })
+        .catch(() => cached!.snapshot)
+        .finally(() => {
+          pendingSnapshot = undefined;
+        });
+    }
+    return cached.snapshot;
+  }
+
   pendingSnapshot ??= loadSnapshot()
     .then((snapshot) => {
       cached = { snapshot, expiresAt: Date.now() + CACHE_TTL_MS };

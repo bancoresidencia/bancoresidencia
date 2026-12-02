@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T19:01:06+00:00",
+  "source_type": "official_pdf",
+  "document_sha256": "24fd0ccf5426d9a3c1054e87d6f4332a8b4f16b893fd38e7172bdc06a6090ea4",
+  "page_count": 1,
+  "character_count": 328,
+  "metadata": {
+    "id": "gl_dir_p0_09",
+    "checklist_id": "DIR-P0-09",
+    "slug": "dir-p0-09-manual-de-diagnostico-e-manejo-clinico-da-dengue-adulto-e-crianca-e-arboviroses",
+    "title": "Manual de Diagnóstico e Manejo Clínico da Dengue (Adulto e Criança) e Arboviroses",
+    "organization": "Ministério da Saúde",
+    "category": "ministerio_saude",
+    "priority": "P0",
+    "target_edition": "2024/2025",
+    "original_language": "pt-BR",
+    "official_url": "https://www.gov.br/saude/pt-br/dengue.pdf",
+    "doi": null,
+    "especialidade": "Clínica Médica",
+    "tema": "Infectologia",
+    "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P0\\DIR-P0-09_dir-p0-09-manual-de-diagnostico-e-manejo-clin_24fd0ccf.pdf"
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "1 MANEJO CLINICO DA DENGUE",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Classificacao de risco em grupos A, B, C e D segundo o Ministerio da Saude.\nRecomendacao forte: iniciar hidratacao venosa imediata com soro fisiologico 20 mL/kg em 20 minutos no G"
+    },
+    {
+      "section_index": 2,
+      "title": "2 SINAIS DE ALARME",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Dor abdominal intensa e continua, vomitos persistentes, sangramento de mucosa e aumento do hematocrito"
+    }
+  ],
+  "tables": [],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "1 MANEJO CLINICO DA DENGUE",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Classificacao de risco em grupos A, B, C e D segundo o Ministerio da Saude.\nRecomendacao forte: iniciar hidratacao venosa imediata com soro fisiologico 20 mL/kg em 20 minutos no G"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 2,
+      "section_title": "2 SINAIS DE ALARME",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Dor abdominal intensa e continua, vomitos persistentes, sangramento de mucosa e aumento do hematocrito"
+    }
+  ]
+}

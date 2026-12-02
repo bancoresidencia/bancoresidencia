@@ -1,0 +1,88 @@
+{
+  "requeued_pmc": 6,
+  "resolve_refs": {
+    "official_recent_refs_pool": 132,
+    "pending_guidelines_checked": 87,
+    "resolved_official_urls": 5
+  },
+  "resolve_epmc": {
+    "P0": {
+      "checked": 19,
+      "resolved_via_europepmc": 9
+    },
+    "P1": {
+      "checked": 40,
+      "resolved_via_europepmc": 8
+    },
+    "P2": {
+      "checked": 42,
+      "resolved_via_europepmc": 1
+    }
+  },
+  "collected_by_priority": {
+    "P0": {
+      "attempted": 24,
+      "ready_to_upload": 7,
+      "paywall_manual": 3,
+      "rejected_mismatch": 14,
+      "other": 0
+    },
+    "P1": {
+      "attempted": 12,
+      "ready_to_upload": 3,
+      "paywall_manual": 1,
+      "rejected_mismatch": 8,
+      "other": 0
+    },
+    "P2": {
+      "attempted": 3,
+      "ready_to_upload": 2,
+      "paywall_manual": 0,
+      "rejected_mismatch": 1,
+      "other": 0
+    }
+  },
+  "international_translated_ptbr": 4,
+  "final_breakdown": [
+    {
+      "priority": "P0",
+      "pipeline_status": "paywall_manual",
+      "cnt": 3
+    },
+    {
+      "priority": "P0",
+      "pipeline_status": "pending",
+      "cnt": 19
+    },
+    {
+      "priority": "P0",
+      "pipeline_status": "ready_to_upload",
+      "cnt": 10
+    },
+    {
+      "priority": "P1",
+      "pipeline_status": "paywall_manual",
+      "cnt": 1
+    },
+    {
+      "priority": "P1",
+      "pipeline_status": "pending",
+      "cnt": 37
+    },
+    {
+      "priority": "P1",
+      "pipeline_status": "ready_to_upload",
+      "cnt": 3
+    },
+    {
+      "priority": "P2",
+      "pipeline_status": "pending",
+      "cnt": 40
+    },
+    {
+      "priority": "P2",
+      "pipeline_status": "ready_to_upload",
+      "cnt": 2
+    }
+  ]
+}

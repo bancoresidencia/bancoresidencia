@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { ArrowLeft, ArrowRight, RefreshCw, Trophy, Calendar } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Trophy, Calendar, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -22,9 +22,9 @@ const integer = new Intl.NumberFormat('pt-BR');
 const dateTime = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 
 const tabLabels: Record<RankingTab, string> = {
-  league: 'Liga TRI (Mês)',
-  volume: 'Ranking de Volume',
-  xp: 'Ranking de XP',
+  league: 'Liga TRI',
+  volume: 'Volume',
+  xp: 'XP',
 };
 
 const scopeNotes: Record<RankingTab, string> = {
@@ -138,7 +138,6 @@ export function OfficialRanking({
   const [focusedTab, setFocusedTab] = useState<RankingTab | null>(null);
   const [isEvolutionOpen, setIsEvolutionOpen] = useState(false);
   const [selectedProfileHandle, setSelectedProfileHandle] = useState<string | null>(null);
-  const refreshButton = useRef<HTMLButtonElement>(null);
 
   const totals = counts
     ? {
@@ -153,37 +152,25 @@ export function OfficialRanking({
   return (
     <div className="space-y-4 sm:space-y-6">
       <PageHeader
-        title="Liga Nacional & Ranking"
-        subtitle={
-          summary
-            ? `Placar provisório da Liga ${summary.leagueMonth} • fecha em ${summary.daysRemainingInMonth} ${summary.daysRemainingInMonth === 1 ? 'dia' : 'dias'
-            }`
-            : 'Classificação mensal dinâmica por Teoria de Resposta ao Item (TRI)'
-        }
+        title="Ranking"
         icon={<Trophy className="size-5" strokeWidth={1.75} />}
         actions={
-          <div className="flex items-center gap-2">
-            {summary && (
-              <span className="hidden items-center gap-1.5 rounded-lg border border-zinc-200/80 bg-zinc-50 px-2.5 py-1.5 text-xs font-medium tabular-nums text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 sm:inline-flex">
-                <Calendar className="size-3.5" aria-hidden="true" />
-                Liga {summary.leagueMonth}
+          summary && (
+            <div className="inline-flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-subtle)] px-3.5 py-2 sm:w-auto sm:justify-start">
+              <div className="flex items-center gap-2">
+                <Calendar className="size-4 shrink-0 text-[var(--primary-color)]" aria-hidden="true" />
+                <span className="font-heading text-xs font-bold tracking-tight tabular-nums text-zinc-900 dark:text-zinc-100 sm:text-sm">
+                  Liga {summary.leagueMonth}
+                </span>
+              </div>
+              <span className="h-4 w-px bg-[var(--accent-border)]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary-color)] px-2.5 py-1 text-xs font-bold tabular-nums text-[var(--primary-contrast)] shadow-xs">
+                <Clock className="size-3.5 shrink-0" aria-hidden="true" />
+                Termina em {summary.daysRemainingInMonth}{' '}
+                {summary.daysRemainingInMonth === 1 ? 'dia' : 'dias'}
               </span>
-            )}
-            <Button
-              ref={refreshButton}
-              variant="outline"
-              size="sm"
-              className="min-h-9 gap-1.5 px-3 motion-reduce:transition-none"
-              aria-label="Atualizar ranking"
-              aria-disabled={loading}
-              onClick={() => {
-                if (!loading) onRefresh();
-              }}
-            >
-              <RefreshCw className={`size-3.5 ${loading ? 'motion-safe:animate-spin' : ''}`} aria-hidden="true" />
-              <span className="hidden sm:inline">Atualizar</span>
-            </Button>
-          </div>
+            </div>
+          )
         }
       />
 
@@ -192,8 +179,6 @@ export function OfficialRanking({
           summary={summary}
           data={data}
           tab={tab}
-          loading={loading}
-          onRefresh={onRefresh}
           onOpenEvolution={() => setIsEvolutionOpen(true)}
         />
       ) : (
@@ -215,7 +200,6 @@ export function OfficialRanking({
             size="sm"
             className="mt-2.5 min-h-9"
             onClick={() => {
-              refreshButton.current?.focus();
               onRefresh();
             }}
           >
@@ -234,7 +218,7 @@ export function OfficialRanking({
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <TabsList
             aria-label="Classificação"
-            className="grid min-w-0 grid-cols-3 rounded-xl bg-zinc-100 p-1 dark:bg-zinc-900 sm:inline-flex"
+            className="grid w-full grid-cols-3 rounded-xl bg-zinc-100 p-1 dark:bg-zinc-900 lg:inline-flex lg:w-auto"
             onKeyDown={moveTabFocus}
             onBlur={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget)) setFocusedTab(null);
@@ -245,7 +229,7 @@ export function OfficialRanking({
                 key={option}
                 id={`ranking-tab-${option}`}
                 value={option}
-                className="min-h-9 min-w-0 flex-wrap gap-x-1.5 px-3 text-xs font-semibold tabular-nums"
+                className="h-9 min-w-0 gap-1.5 whitespace-nowrap px-2.5 text-xs font-semibold tabular-nums sm:px-3.5"
                 aria-controls="ranking-results"
                 tabIndex={(focusedTab ?? tab) === option ? 0 : -1}
                 onFocus={() => setFocusedTab(option)}
@@ -260,13 +244,14 @@ export function OfficialRanking({
             ))}
           </TabsList>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-1 gap-2 sm:flex sm:items-center">
             {tab === 'league' && (
               <Select
                 value={tierFilter}
                 onChange={(event) => onTierChange((event.target.value as LeagueTierId | '') || '')}
                 aria-label="Filtrar por liga"
-                className="min-w-[155px]"
+                containerClassName="w-full sm:w-auto"
+                className="h-9 py-1.5 sm:min-w-[175px]"
               >
                 <option value="">Todas as Ligas</option>
                 {[...RANKED_LEAGUE_TIERS].reverse().map((tier) => (
@@ -283,7 +268,8 @@ export function OfficialRanking({
                 onModalityChange(RANKING_MODALITIES.find((option) => option === event.target.value) ?? '')
               }
               aria-label="Filtrar por modalidade"
-              className="min-w-[175px]"
+              containerClassName="w-full sm:w-auto"
+              className="h-9 py-1.5 sm:min-w-[195px]"
             >
               <option value="">Todas as Modalidades</option>
               {RANKING_MODALITIES.map((option) => (

@@ -57,7 +57,7 @@ def _upload_webp_to_storage(
     local_path: Path,
     base_url: str,
     key: str,
-    bucket: str = "question-images",
+    bucket: str = "questoes",
 ) -> str:
     rel_key = f"live_exams/{local_path.parent.name}/{local_path.name}"
     upload_url = f"{base_url}/storage/v1/object/{bucket}/{rel_key}"

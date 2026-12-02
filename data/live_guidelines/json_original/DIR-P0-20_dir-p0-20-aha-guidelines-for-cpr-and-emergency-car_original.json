@@ -1,0 +1,396 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T19:07:27+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "876d99c22788abfbe39fdac1d439d7f33ceca82c6066bfce040dff34004cbf7f",
+  "page_count": 1,
+  "character_count": 31047,
+  "metadata": {
+    "id": "gl_dir_p0_20",
+    "checklist_id": "DIR-P0-20",
+    "slug": "dir-p0-20-aha-guidelines-for-cpr-and-emergency-cardiovascular-care-acls-pals-bls",
+    "title": "Performance improvement project for healthcare professionals in outpatient cardiology using rapid-cycle deliberate practice in cardiac arrest simulations",
+    "organization": "AHA / SBC",
+    "category": "sociedade_internacional",
+    "priority": "P0",
+    "target_edition": "2025",
+    "original_language": "en",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13756352/",
+    "doi": "10.1136/bmjoq-2026-004616",
+    "especialidade": "Clínica Médica",
+    "tema": "Medicina de Emergência",
+    "local_pdf_path": null
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "High-risk ambulatory cardiology testing environments-such as stress laboratories and contrast enhanced CT imaging suites require rapid, coordinated responses to clinical emergencies. Baseline assessments in this setting revealed gaps in clinical decision-making, communication and adherence to American Heart Association (AHA) guidelines. These deficiencies highlighted the need for a targeted simulation-based quality improvement intervention. The aim of this quality improvement project was to enhance critical performance measures, non-technical team performance and confidence in ambulatory cardiology healthcare workers through Rapid-Cycle Deliberate Practice (RCDP) in mock code simulations in a high-risk, high-acuity ambulatory cardiology testing centre. Core staff completed initial diagnostic simulations in the stress laboratory and CT laboratory using 2020 AHA guidelines, the Team Emergency Assessment Measure tool and a high-fidelity mannequin where several latent safety threats and performance gaps were identified in June 2025. After baseline measurements were obtained, 42 healthcare workers completed RCDP simulation training over three dates in July and August 2025. Immediately post-training, confidence was assessed using the validated Simulation Effectiveness Tool-Modified (SET-M). 4 months following the initial diagnostic (October 2025), staff completed two additional 90-minute simulations in the same clinical environments using identical measurement criteria to evaluate post-training performance. Post-RCDP simulations demonstrated significant improvements in non-technical team performance using Wilcoxon signed-ranks testing (p<0.01 overall) and substantial gains in key performance measures using McNemar’s χ2 test (p<0.01 overall). SET-M results indicated increased learner confidence immediately following training. Those findings demonstrate improved technical performance, teamwork and confidence in outpatient cardiology emergency response are associated with the introduction of RCDP, which provided a more structured iterative approach than prior training methods. Concurrent workflow and equipment changes may also have contributed. Keywords: Quality improvement, Teamwork, Team training, Cardiopulmonary Resuscitation, Ambulatory care"
+    },
+    {
+      "section_index": 2,
+      "title": "Problem",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The setting for this quality improvement project is an ambulatory cardiology clinic within an outpatient facility attached to a 938-bed quaternary medical centre in the Midwest region of a large non-profit healthcare system in the USA. The ambulatory clinic performs high-acuity cardiac stress testing and contrast enhanced cardiac CT angiography. In 2024, 2680 contrast CTs were performed and 3795 stress tests were performed. The stress laboratory consists of four testing bays and performs exercise nuclear imaging; pharmacological nuclear imaging (adenosine, regadenoson or dobutamine); exercise or pharmacological positron emission tomography using adenosine or regadenoson; exercise echocardiography; and pharmacological echocardiography (dobutamine), with testing conducted concurrently across multiple bays.\nThroughout 2024, there were 16 rapid responses called to this clinic for patients who required transportation to the emergency department. Given the frequency of those episodes and the acuity of the patients, it was crucial for the clinical team to be able to respond immediately to such cases until the rapid response team arrives and the patient is transported to the emergency department. A systematic review and meta-analysis revealed that rapid response teams are effective at reducing mortality and cardiopulmonary arrest in healthcare systems.1 However, in this ambulatory setting, the rapid response team from the emergency department would typically require approximately 10–15 min to arrive due to distance between the emergency department and the clinic. Therefore, it was critical that this team formulate its own rapid response team until the formal rapid response team arrives to reduce the risk of mortality.1\nPrior to this quality improvement project, the clinic conducted occasional mock code simulation training sessions for staff, featuring multiple hands-on stations focused on airway management, circulation, intravenous medications and defibrillator use. Those mock code simulation trainings were not done with any regularity or schedule. These sessions provided valuable exposure but did not incorporate the pause-and-repeat cycles, immediate feedback, practice in a team formation, hands on practice with the defibrillator or progressive scaffolding that characterise Rapid-Cycle Deliberate Practice (RCDP). Staff in the stress laboratory and CT laboratory were either certified in Basic Life Support (BLS) or Advanced Cardiac Life Support (ACLS) through the American Heart Association (AHA). They maintained their certification individually through online training every 2 years in conjunction with a demonstration of skills on a video assisted mannequin.\nInformal listening sessions with stress laboratory and CT laboratory staff were conducted to elicit their feedback on prior medical emergencies in the clinic as well. During these listening sessions, staff cited instances where response efforts felt disorganised. Additionally, staff expressed feelings of discomfort and lack of confidence with assisting in medical emergencies, and they sought guidance during debriefs on how to handle such situations. According to leadership, despite the implementation of mock code training stations and the staff’s certification in ACLS and BLS, there were instances where responses to emergencies were delayed and disorganised. There was clearly a need for training to prepare staff to respond efficiently and competently during adverse events."
+    },
+    {
+      "section_index": 3,
+      "title": "Background",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Recovery from cardiac arrest depends on effective chain of survival using the AHA guidelines. Healthcare providers must fulfil all critical links in the chain of survival to achieve good outcomes. To provide standard level of care in cardiac arrest, an infrastructure of training must take place.2\nRCDP emphasises immediate feedback and repetitive practice and is supported in literature as an effective simulation-based training strategy for improving performance and confidence. Unlike traditional simulation, where feedback is deferred until the end of a scenario, RCDP provides real-time, iterative feedback in brief cycles, enabling learners to repeat actions and progress toward mastery. Appraisal of studies comparing the use of RCDP and traditional simulation (TS) found several common themes. Evidence suggests that RCDP may improve certain defibrillation-related outcomes, including shorter time to defibrillation or improved defibrillation performance; however, these findings are not consistent across all studies, with some randomised comparisons demonstrating no significant differences versus traditional simulation approaches.3–7 Studies suggest that RCDP may improve selected components of resuscitation performance, including chest compression quality and certain time-sensitive actions (eg, pulse check efficiency), with some evidence of improved airway-related skills and overall resuscitation performance; however, these findings vary across specific interventions and study designs.5 8 9 A systematic review found that the existing RCDP literature is characterised by heterogeneous study designs, variable outcome measures and inconsistent results, highlighting the need for further research to clarify its comparative effectiveness.10 High levels of learner-reported confidence were observed following RCDP-based in situ simulation training, with participants reporting strong confidence in performing time-sensitive clinical tasks.11 12\nAdditionally, compared with the TS method, RCDP training improved performance and reduced time to critical interventions in neonatal resuscitation simulation immediately post-training; however, these gains were not retained at 4-month follow-up.13"
+    },
+    {
+      "section_index": 4,
+      "title": "Measurement",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Baseline and post-RCDP diagnostic simulations were evaluated using two validated tools: the AHA critical performance checklist (protocol adherence)14 15 and the Team Emergency Assessment Measure (TEAM) tool16 (teamwork), with permission from the author. Three trained evaluators from the simulation team independently scored all baseline and post-RCDP diagnostic simulations conducted in both the stress laboratory and CT laboratory. These tools allowed structured assessment of technical performance (eg, cardiopulmonary resuscitation (CPR) quality, rhythm-check timing, equipment use) and non-technical performance (eg, communication, leadership, role clarity).\nParticipant confidence was measured using the validated Simulation Effectiveness Tool-Modified (SET-M).17 The SET-M was administered immediately following each RCDP session and again after two live rapid response events that occurred within 2 months of the final RCDP session. Only staff who had participated in RCDP were invited to complete the follow-up surveys, which were collected anonymously."
+    },
+    {
+      "section_index": 5,
+      "title": "Design",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The baseline and post-RCDP diagnostic simulations were designed to replicate realistic outpatient cardiology emergencies in both the stress laboratory and CT laboratory, reflecting the most common arrhythmias and operational constraints encountered in each environment. A standardised scenario was developed with the simulation team to ensure consistency across sites. In the CT laboratory, the patient became suddenly unresponsive and pulseless, presenting with a ‘no shock advised’ rhythm consistent with pulseless electrical activity. In contrast, the stress laboratory scenario involved a shockable rhythm (‘shock advised’), mirroring the ventricular arrhythmias more frequently encountered during stress testing. These rhythm differences were intentionally incorporated to reflect the distinct clinical profiles of each area.\nLearners were expected to recognise unresponsiveness promptly, initiate high-quality CPR, manage the airway, perform rhythm checks at appropriate 2-minute intervals and deliver medications according to AHA 2020 guidelines. The scenarios also incorporated environmental challenges typical of these areas, including limited physical space, variable staffing and delayed access to emergency equipment. These elements were intentionally included because they mirrored the real-world conditions that contributed to performance gaps identified during prior mock codes. The design emphasised both technical skills (compression quality, defibrillator use, airway management) and non-technical skills (role clarity, closed-loop communication, leadership).\nFollowing the baseline diagnostic simulations, participants completed RCDP training using standardised cardiac arrest scenarios that incorporated a shockable rhythm requiring defibrillation. Scenarios included predefined clinical triggers and structured pause points at key performance intervals, allowing targeted skills and team behaviours to be practised repeatedly while maintaining consistency across training sessions. This standardised design provided a framework for delivering the RCDP intervention while allowing facilitators to address performance gaps identified during each simulation.\nThe project was led by a Doctor of Nursing Practice student and advanced practice nurse who played a central role in the successful implementation and execution of the project. The lead collaborated closely with the medical director, imaging leadership and the simulation team. The simulation team included a simulation education specialist who coordinated training schedules, aligned the scenarios with AHA guidelines and RCDP methodology and facilitated all sessions. A simulation operator supported equipment set-up, mannequin function and scenario fidelity. Additionally, during the pre-session and post-session evaluations, a simulation education specialist from another site, who was not involved in this project, assisted in collecting performance data to minimise bias and ensure the accurate recording of critical metrics. Recognising the importance of psychological safety in simulation-based learning, the team lead collaborated closely with the simulation education specialist to foster a supportive, non-judgemental learning environment throughout the RCDP sessions. This approach helped alleviate anxiety among staff and promoted greater participation. The medical director entrusted the team leader with executing the project and reporting outcomes, further highlighting confidence in the team leader’s leadership."
+    },
+    {
+      "section_index": 6,
+      "title": "Strategy",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The SMART aim goal of this quality improvement project was to increase healthcare worker confidence, improve AHA-defined critical action performance and enhance teamwork, as measured by three validated tools, 4 months following the baseline measurements. Due to financial and time constraints only one PDSA cycle was completed. This project was completed in summer of 2025 following institutional review board review."
+    },
+    {
+      "section_index": 7,
+      "title": "Plan",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Performance gaps were identified using the AHA guideline checklist and TEAM tool during baseline diagnostic simulations in both the CT and stress laboratories. Following the baseline measurement session, staff were recommended to complete RCDP training. Several latent safety threats were also identified, prompting immediate corrective actions: ordering necessary equipment for the CT laboratory, posting AHA guidelines on the code cart, implementing a zone phone for APP response and ordering a new defibrillator. Additionally, the absence of a process for addressing Do Not Resuscitate (DNR) status led to development of a standardised workflow with staff."
+    },
+    {
+      "section_index": 8,
+      "title": "Do",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "RCDP sessions were conducted by the simulation team using an RCDP scaffolding tool to ensure a stepwise framework for managing adult cardiac arrest using ACLS principles while aligning with RCDP competency development.18 A total of 42 individuals (98% of targeted staff) completed RCDP sessions in the conference room following the initial diagnostic simulation. This included 7 advanced practice providers (APPs), 10 nurses and 25 technicians. All sessions were facilitated by the same simulation education specialist, with equipment managed by the same simulation operator. Patient schedules were limited by leadership in the stress laboratory and CT scan to allow staff to come to one training per healthcare professional.\nThe RCDP trainings used the same high-fidelity mannequin (Laerdal SimMan 3G) used in the pre-measurement and post-measurement sessions, along with a simulation-supplied code cart containing mock medications. Six total sessions were offered over three dates-with two dates offered in July 2025 and one date offered in August 2025. Each session lasted 90 min and included a pre-brief and debrief.\nDuring RCDP sessions, the simulation education specialist used short cycles of action, immediate feedback and rapid repetition. When a critical performance gap occurred such as delayed CPR initiation, incorrect medication timing, unclear role assignment or ineffective communication-the facilitator paused the scenario, provided concise corrective instruction and restarted the team at the point of error. This pause-and-repeat method allowed learners to rehearse essential skills until mastery was demonstrated. The scaffolding tool divided resuscitation into progressive phases (recognition, team formation, CPR quality, defibrillation, ACLS protocol execution), ensuring consistency across sessions and supporting role clarity, communication expectations and patient safety. To reflect the clinical workflow during an actual emergency response, each RCDP session included at least one APP serving as the team lead. Other clinical roles were rotated among participating staff, allowing team members to practice responsibilities relevant to their roles during an emergency.\nConfidence was measured immediately following RCDP sessions using the SET-M survey. Following RCDP training, participants who had attended an RCDP session and were subsequently involved in a live rapid response were invited to anonymously complete the SET-M survey.\nDescriptive statistics were used to analyse SET-M data after consultation with an academic statistician. Frequencies and percentages were calculated using a standard calculator and secure Excel spreadsheet, appropriate for categorical Likert-scale responses."
+    },
+    {
+      "section_index": 9,
+      "title": "Study",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A post-RCDP diagnostic simulation was conducted 4 months following the initial diagnostic session (October 2025) with the same core staff in both the stress and CT laboratories, using the same equipment, personnel and environment as the baseline session. The same three site simulation evaluators for the baseline were present and evaluated the team performance using the TEAM tool and the critical performance measurements using the AHA guideline criteria checklist.\nData analysis for team performance compared the baseline (pre-RCDP) non-technical performance of team members during medical emergencies in both the stress laboratory and CT laboratory, focusing on three criteria: leadership, teamwork and task management. Performance was then compared with post-RCDP session results using the same assessment tool and the same simulation site specialist. TEAM tool was completed again for both the stress and CT laboratory in the post sessions. Data provided by the simulation team was entered into a secure Excel spreadsheet for organisation and analysis. After data organisation, a two-tailed Wilcoxon signed-rank test was performed using the W associated p value. Statistical significance was defined as p<0.01 for both individual laboratories and the combined department results.\nData analysis for the AHA guideline criteria (technical performance measures) was also conducted. McNemar’s χ2 test was conducted to evaluate changes between pre-simulation and post-simulation outcomes in combined results. McNemar’s χ2 test with Edward’s correction was also conducted on the data from stress and CT laboratories separately. Edward’s correction was used for the individual labs due to smaller sample sizes. Using a secure Excel spreadsheet, contingency tables were created based on data provided by the simulation team. P values were then calculated to assess statistical significance, using a threshold of p<0.05 with Edward’s correction for individual laboratories and p<0.01 for combined departmental results."
+    },
+    {
+      "section_index": 10,
+      "title": "Act",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "After reviewing the confidence surveys with leadership and the medical director, it was determined the clinic nurses would be given the opportunity to become a part of the rapid response team. Items related to medication understanding appropriately reflected a higher N/A response (41.7%), consistent with scenario content and technicians’ roles. Due to this finding, it was determined that a nurse would be helpful in rapid responses to facilitate medication administration which the technicians do not perform regularly. The clinical nurses were encouraged to become ACLS certified.\nBecause the stress laboratory is staffed with one APP and technicians, there is added value to having a nurse to help with a rapid response. The nurses in the clinic now rotate accountability for rapid response assigned by leadership. The revised workflow now directs staff to contact the APP first, followed by the nurse, during a rapid response event. In addition, four technicians completed ACLS training to enhance their ability to assist during medical emergencies. As a result of this initiative, four staff members elected to obtain ACLS certification, expanding the department’s overall emergency-response capability.\nAdditionally, SET-M survey responses indicated that technicians who were ACLS certified remained uncomfortable with administering intravenous medications. To address this identified gap, future ACLS and BLS RCDP sessions will be conducted separately, with ACLS-focused sessions incorporating hands-on practice in the administration of common emergency medications.\nDue to statistically significant improvements in team performance and critical performance measures, staff are now required to attend an RCDP session at least biannually, in addition to maintaining AHA ACLS and/or BLS certification. Future sessions will include ongoing assessment using the validated SET-M to evaluate participant confidence and perceived readiness to respond to medical emergencies."
+    },
+    {
+      "section_index": 11,
+      "title": "Technical performance (AHA guideline criteria)",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Post-training diagnostic simulations demonstrated statistically significant improvements in AHA-defined critical actions across both the stress laboratory and CT laboratory. Combined departmental results showed significant improvement (p<0.001), with laboratory-level gains in the stress laboratory (p=0.0077) and CT laboratory (p=0.013). All discordant cases shifted from ‘No’ to ‘Yes’, and no variables worsened, indicating consistent improvement in technical performance following RCDP training.\nTeams demonstrated more reliable initiation of CPR, improved ventilation quality, reduced time off the chest and more consistent adherence to rhythm-check intervals. Airway management improved, with more effective use of the Ambu bag and better delivery of appropriate tidal volumes. Defibrillation-related performance also improved, including faster coordination around the defibrillator, earlier readiness for shock when indicated and more consistent completion of safety steps (eg, announcing ‘clear’). These improvements were reflected in higher rates of ‘yes’ responses on the AHA guideline checklist.\nMcNemar’s χ2 test demonstrated statistically significant improvements in combined departmental results (p<0.01). For individual laboratories, McNemar’s test with Edward’s correction also showed significant improvements (p<0.05), indicating meaningful gains despite smaller sample sizes."
+    },
+    {
+      "section_index": 12,
+      "title": "Non-technical performance (TEAM tool)",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "TEAM scores improved significantly following RCDP training. Baseline simulations revealed deficiencies in leadership, teamwork and task management, including unclear role assignment, inconsistent communication and delayed coordination during critical actions. Post-training simulations demonstrated marked improvement in all three domains.\nWilcoxon signed-rank testing showed W=0 across the stress laboratory (N=11; critical value=5), CT laboratory (N=10; critical value=3) and combined analysis (N=21; critical value=42), confirming statistically significant gains in non-technical performance (p<0.01). Teams demonstrated clearer leadership behaviours, more consistent closed-loop communication and more effective task delegation and prioritisation during simulated emergencies (figure 1)."
+    },
+    {
+      "section_index": 13,
+      "title": "Additional outcome findings",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Beyond statistical significance in technical and non-technical team performance there were marked improvements in several areas that should also be highlighted.\nDuring the stress laboratory post measurement session, the time taken to start CPR after recognising unresponsiveness improved by 2 min and 4 s. There was also a 2 min and 17 s improvement in time starting ventilations with improvement of air volume delivered from 194 mL to 464 mL. Time off the chest was consistently less than 10 s, which was not achieved in the baseline measurement. Time to defibrillation was improved by 3 min and 15 s.\nIn CT, with the use of a zone phone, the response time of the APP was 14 s faster and did not pull critical staff away from the emergency to find help. Ventilations began 2 min and 52 s earlier when compared with the baseline simulation. The utilisation of a step stool and back board during the CT post simulation resulted in an increase in chest compression depth by 1.09 inches, achieving the AHA recommended average depth of two inches. Defibrillation pads and the code cart also arrived faster (figure 2)."
+    },
+    {
+      "section_index": 14,
+      "title": "Confidence (SET-M)",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "SET-M results following RCDP sessions (N=36) were assessed across APP, registered nurse and technician roles using descriptive analysis. 36 participants (86%) completed the SET-M immediately post-session. Participants reported consistently high agreement regarding the effectiveness of pre-briefing, debriefing and simulation-related confidence outcomes. Pre-briefing and debriefing were highly valued across all roles, with APPs demonstrating the strongest agreement and RNs and technicians showing similarly high agreement with minor variation. Confidence was highest in clinical preparedness, prioritisation of care, patient safety interventions and application of evidence-based practice, with all disciplines reporting >82% strong agreement in prioritising care and responding to changes in patient condition. APPs consistently reported the highest confidence levels. Medication knowledge and patient education items showed higher N/A responses, particularly among RNs and technicians, reflecting scenario relevance. No participants reported disagreement on any item, underscoring the positive impact of RCDP on confidence across disciplines.\nLive SET-M simulation responses (n=12) reflected highly positive perceptions of clinical performance and debriefing. Pre-briefing was not assessed due to survey timing following live rapid responses. 12 surveys from two events involving APPs, RNs and technicians showed strong agreement (83.3–100%) across all items, with no ‘disagree’ responses. Minimal ‘somewhat agree’ responses (8–8.3%) were noted in clinical decision-making and pathophysiology. Medication-related items had higher N/A responses (41.7%), consistent with scenario content and technician roles. Overall, findings demonstrated high learner confidence, effective skill development and strong perceived value of debriefing following RCDP sessions.\nIn summary, this quality improvement project demonstrated statistically significant improvements in both technical and non-technical performance measures, as well as increased participant confidence following RCDP simulation sessions."
+    },
+    {
+      "section_index": 15,
+      "title": "Lessons and limitations",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This project had several limitations. Due to time and financial constraints, as well as the need for trained facilitators, only one pre-training and post-training session could be conducted in each department. As a result, opportunities for repeated training and assessment were limited.\nSeveral latent safety threats identified during baseline simulations required immediate workflow and equipment changes, including updating defibrillator availability, posting AHA guidelines, implementing a zone phone and standardising DNR verification. These necessary corrections introduced environmental improvements between measurement sessions, which may have contributed to observed gains independent of the RCDP intervention. Although performance improved following implementation of RCDP, this project cannot determine whether RCDP itself was the primary driver of change. Before adopting RCDP, the team routinely participated in mock code stations that emphasised isolated skill practice and role familiarisation. Because our comparison was limited to RCDP versus repeated traditional simulation stations, without a true control group or multiarm design, we can only conclude that performance improved in association with the introduction of RCDP. Future work using randomised or comparative designs would be needed to isolate the specific effect of RCDP from general practice effects\nAlthough 42 individuals participated, only 15 completed both pre-assessments and post-assessments, limiting the sample available for evaluating training impact. Confidence measurement was also incomplete, with 36 participants (86%) completing the SET-M survey. Finally, simulated assessments, despite use of three evaluators including an independent reviewer, may not fully reflect real-world performance. Continued biannual RCDP sessions and routine SET-M administration will support monitoring of long-term retention and perceived readiness. Although evidence suggests that resuscitation skills may decline after 4 months, biannual training was selected as a realistic starting interval due to facilitator availability and financial constraints.\nThere were several strengths related to this project. In addition to technical skill acquisition, participants demonstrated improved non-technical team performance and high levels of perceived confidence following both simulation and real clinical events. These findings are consistent with existing literature demonstrating improved resuscitation performance and confidence with RCDP training.\nAlthough some performance gains may attenuate over time, the overall results support the integration of RCDP into ongoing training initiatives as a sustainable strategy to strengthen preparedness and response in time-sensitive clinical emergencies."
+    },
+    {
+      "section_index": 16,
+      "title": "Conclusion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The findings of this quality improvement project demonstrate that RCDP is an effective and evidence-aligned approach to enhancing clinical performance, team dynamics and confidence among healthcare workers in high-stakes situations. Implementation of RCDP was associated with measurable improvements in critical performance metrics, including time to defibrillation, initiation and quality of chest compressions and airway management, with several measures meeting AHA benchmarks that were not achieved at baseline.\nThe total estimated cost of project implementation was US$30 400.87. Post-cardiac arrest hospitalisations are associated with substantial healthcare costs. In a recent US analysis, median hospital costs exceeded US$50 000 (IQR US$29 326–US$87 060) among patients requiring advanced supportive care, underscoring the significant financial burden associated with these events.19 Therefore, the intervention has the potential to generate net cost savings with the prevention of even one event.\nAdditionally, future training sessions will not require adjustments to patient scheduling, as they will be conducted during planned equipment maintenance and clinical downtime. Trained APP facilitators, educated by the simulation team, will conduct future sessions, further supporting programme sustainability. An APP facilitator has also been trained at a satellite site, allowing RCDP training to expand to additional outpatient stress laboratories.\nIn summary, continued implementation of scheduled RCDP sessions represents an important investment in patient safety by preparing staff to promptly recognise clinical deterioration and respond effectively to cardiology outpatient emergencies. Sustaining and expanding RCDP provides a practical approach to maintaining emergency preparedness and ensuring staff are equipped to deliver timely, effective care when every second matters."
+    },
+    {
+      "section_index": 17,
+      "title": "Acknowledgements",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Steven Port, MD, FACC, Medical Director of Nuclear Cardiology and Cardiovascular CT; Tanvir K Bajwa, MD, FACC, FSCAI, Division Chief of Cardiology; Sara Marzinski DNP, APRN, AGCNS-BC, Director of Nursing Excellence; Lisa Daury MS, BSN, RN, CV-BC, Simulation Education Specialist; Sarah Morden, Simulation Operations Specialist; The Advocate Aurora Health Simulation Team; Jennie Saldana, MPH, RHIT; Debra Mahlum, BS, CNMT; Kelly Pesek, BS, RDCS, RVT; and Jennifer Nicpon, DNP, FNP-BC, DCNP, APNP, Director of Graduate Nursing and Assistant Professor of Nursing Concordia University Wisconsin."
+    },
+    {
+      "section_index": 18,
+      "title": "Data availability statement",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "No data are available."
+    },
+    {
+      "section_index": 19,
+      "title": "Data Availability Statement",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "No data are available."
+    }
+  ],
+  "tables": [],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "High-risk ambulatory cardiology testing environments-such as stress laboratories and contrast enhanced CT imaging suites require rapid, coordinated responses to clinical emergencies. Baseline assessments in this setting revealed gaps in clinical decision-making, communication and adherence to American Heart Association (AHA) guidelines. These deficiencies highlighted the need for a targeted simulation-based quality improvement intervention. The aim of this quality improvement project was to enhance critical performance measures, non-technical team performance and confidence in ambulatory cardiology healthcare workers through Rapid-Cycle Deliberate Practice (RCDP) in mock code simulations in a high-risk, high-acuity ambulatory cardiology testing centre. Core staff completed initial diagnostic simulations in the stress laboratory and CT laboratory using 2020 AHA guidelines, the Team Emergency Assessment Measure tool and a high-fidelity mannequin where several latent safety threats and performance gaps were identified in June 2025. After baseline measurements were obtained, 42 healthcare workers completed RCDP simulation training over three dates in July and August 2025. Immediately post-training, confidence was assessed using the validated Simulation Effectiveness Tool-Modified (SET-M). 4 months following the initial diagnostic (October 2025), staff completed two additional 90-minute simulations in the same clinical environments using identical measurement criteria to evaluate post-training performance. Post-RCDP simulations demonstrated significant improvements in non-techni"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "nute simulations in the same clinical environments using identical measurement criteria to evaluate post-training performance. Post-RCDP simulations demonstrated significant improvements in non-technical team performance using Wilcoxon signed-ranks testing (p<0.01 overall) and substantial gains in key performance measures using McNemar’s χ2 test (p<0.01 overall). SET-M results indicated increased learner confidence immediately following training. Those findings demonstrate improved technical performance, teamwork and confidence in outpatient cardiology emergency response are associated with the introduction of RCDP, which provided a more structured iterative approach than prior training methods. Concurrent workflow and equipment changes may also have contributed. Keywords: Quality improvement, Teamwork, Team training, Cardiopulmonary Resuscitation, Ambulatory care"
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 2,
+      "section_title": "Problem",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The setting for this quality improvement project is an ambulatory cardiology clinic within an outpatient facility attached to a 938-bed quaternary medical centre in the Midwest region of a large non-profit healthcare system in the USA. The ambulatory clinic performs high-acuity cardiac stress testing and contrast enhanced cardiac CT angiography. In 2024, 2680 contrast CTs were performed and 3795 stress tests were performed. The stress laboratory consists of four testing bays and performs exercise nuclear imaging; pharmacological nuclear imaging (adenosine, regadenoson or dobutamine); exercise or pharmacological positron emission tomography using adenosine or regadenoson; exercise echocardiography; and pharmacological echocardiography (dobutamine), with testing conducted concurrently across multiple bays.\nThroughout 2024, there were 16 rapid responses called to this clinic for patients who required transportation to the emergency department. Given the frequency of those episodes and the acuity of the patients, it was crucial for the clinical team to be able to respond immediately to such cases until the rapid response team arrives and the patient is transported to the emergency department. A systematic review and meta-analysis revealed that rapid response teams are effective at reducing mortality and cardiopulmonary arrest in healthcare systems.1 However, in this ambulatory setting, the rapid response team from the emergency department would typically require approximately 10–15 min to arrive due to distance between the emergency department and the clinic. Therefore, it was"
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 2,
+      "section_title": "Problem",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ing, the rapid response team from the emergency department would typically require approximately 10–15 min to arrive due to distance between the emergency department and the clinic. Therefore, it was critical that this team formulate its own rapid response team until the formal rapid response team arrives to reduce the risk of mortality.1\nPrior to this quality improvement project, the clinic conducted occasional mock code simulation training sessions for staff, featuring multiple hands-on stations focused on airway management, circulation, intravenous medications and defibrillator use. Those mock code simulation trainings were not done with any regularity or schedule. These sessions provided valuable exposure but did not incorporate the pause-and-repeat cycles, immediate feedback, practice in a team formation, hands on practice with the defibrillator or progressive scaffolding that characterise Rapid-Cycle Deliberate Practice (RCDP). Staff in the stress laboratory and CT laboratory were either certified in Basic Life Support (BLS) or Advanced Cardiac Life Support (ACLS) through the American Heart Association (AHA). They maintained their certification individually through online training every 2 years in conjunction with a demonstration of skills on a video assisted mannequin.\nInformal listening sessions with stress laboratory and CT laboratory staff were conducted to elicit their feedback on prior medical emergencies in the clinic as well. During these listening sessions, staff cited instances where response efforts felt disorganised. Additionally, staff expressed feelings"
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 2,
+      "section_title": "Problem",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ir feedback on prior medical emergencies in the clinic as well. During these listening sessions, staff cited instances where response efforts felt disorganised. Additionally, staff expressed feelings of discomfort and lack of confidence with assisting in medical emergencies, and they sought guidance during debriefs on how to handle such situations. According to leadership, despite the implementation of mock code training stations and the staff’s certification in ACLS and BLS, there were instances where responses to emergencies were delayed and disorganised. There was clearly a need for training to prepare staff to respond efficiently and competently during adverse events."
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 3,
+      "section_title": "Background",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Recovery from cardiac arrest depends on effective chain of survival using the AHA guidelines. Healthcare providers must fulfil all critical links in the chain of survival to achieve good outcomes. To provide standard level of care in cardiac arrest, an infrastructure of training must take place.2\nRCDP emphasises immediate feedback and repetitive practice and is supported in literature as an effective simulation-based training strategy for improving performance and confidence. Unlike traditional simulation, where feedback is deferred until the end of a scenario, RCDP provides real-time, iterative feedback in brief cycles, enabling learners to repeat actions and progress toward mastery. Appraisal of studies comparing the use of RCDP and traditional simulation (TS) found several common themes. Evidence suggests that RCDP may improve certain defibrillation-related outcomes, including shorter time to defibrillation or improved defibrillation performance; however, these findings are not consistent across all studies, with some randomised comparisons demonstrating no significant differences versus traditional simulation approaches.3–7 Studies suggest that RCDP may improve selected components of resuscitation performance, including chest compression quality and certain time-sensitive actions (eg, pulse check efficiency), with some evidence of improved airway-related skills and overall resuscitation performance; however, these findings vary across specific interventions and study designs.5 8 9 A systematic review found that the existing RCDP literature is characterised by heterogene"
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 3,
+      "section_title": "Background",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "resuscitation performance; however, these findings vary across specific interventions and study designs.5 8 9 A systematic review found that the existing RCDP literature is characterised by heterogeneous study designs, variable outcome measures and inconsistent results, highlighting the need for further research to clarify its comparative effectiveness.10 High levels of learner-reported confidence were observed following RCDP-based in situ simulation training, with participants reporting strong confidence in performing time-sensitive clinical tasks.11 12\nAdditionally, compared with the TS method, RCDP training improved performance and reduced time to critical interventions in neonatal resuscitation simulation immediately post-training; however, these gains were not retained at 4-month follow-up.13"
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 4,
+      "section_title": "Measurement",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Baseline and post-RCDP diagnostic simulations were evaluated using two validated tools: the AHA critical performance checklist (protocol adherence)14 15 and the Team Emergency Assessment Measure (TEAM) tool16 (teamwork), with permission from the author. Three trained evaluators from the simulation team independently scored all baseline and post-RCDP diagnostic simulations conducted in both the stress laboratory and CT laboratory. These tools allowed structured assessment of technical performance (eg, cardiopulmonary resuscitation (CPR) quality, rhythm-check timing, equipment use) and non-technical performance (eg, communication, leadership, role clarity).\nParticipant confidence was measured using the validated Simulation Effectiveness Tool-Modified (SET-M).17 The SET-M was administered immediately following each RCDP session and again after two live rapid response events that occurred within 2 months of the final RCDP session. Only staff who had participated in RCDP were invited to complete the follow-up surveys, which were collected anonymously."
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 5,
+      "section_title": "Design",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The baseline and post-RCDP diagnostic simulations were designed to replicate realistic outpatient cardiology emergencies in both the stress laboratory and CT laboratory, reflecting the most common arrhythmias and operational constraints encountered in each environment. A standardised scenario was developed with the simulation team to ensure consistency across sites. In the CT laboratory, the patient became suddenly unresponsive and pulseless, presenting with a ‘no shock advised’ rhythm consistent with pulseless electrical activity. In contrast, the stress laboratory scenario involved a shockable rhythm (‘shock advised’), mirroring the ventricular arrhythmias more frequently encountered during stress testing. These rhythm differences were intentionally incorporated to reflect the distinct clinical profiles of each area.\nLearners were expected to recognise unresponsiveness promptly, initiate high-quality CPR, manage the airway, perform rhythm checks at appropriate 2-minute intervals and deliver medications according to AHA 2020 guidelines. The scenarios also incorporated environmental challenges typical of these areas, including limited physical space, variable staffing and delayed access to emergency equipment. These elements were intentionally included because they mirrored the real-world conditions that contributed to performance gaps identified during prior mock codes. The design emphasised both technical skills (compression quality, defibrillator use, airway management) and non-technical skills (role clarity, closed-loop communication, leadership).\nFollowing the baseline"
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 5,
+      "section_title": "Design",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "sign emphasised both technical skills (compression quality, defibrillator use, airway management) and non-technical skills (role clarity, closed-loop communication, leadership).\nFollowing the baseline diagnostic simulations, participants completed RCDP training using standardised cardiac arrest scenarios that incorporated a shockable rhythm requiring defibrillation. Scenarios included predefined clinical triggers and structured pause points at key performance intervals, allowing targeted skills and team behaviours to be practised repeatedly while maintaining consistency across training sessions. This standardised design provided a framework for delivering the RCDP intervention while allowing facilitators to address performance gaps identified during each simulation.\nThe project was led by a Doctor of Nursing Practice student and advanced practice nurse who played a central role in the successful implementation and execution of the project. The lead collaborated closely with the medical director, imaging leadership and the simulation team. The simulation team included a simulation education specialist who coordinated training schedules, aligned the scenarios with AHA guidelines and RCDP methodology and facilitated all sessions. A simulation operator supported equipment set-up, mannequin function and scenario fidelity. Additionally, during the pre-session and post-session evaluations, a simulation education specialist from another site, who was not involved in this project, assisted in collecting performance data to minimise bias and ensure the accurate recording of critical"
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 5,
+      "section_title": "Design",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ions, a simulation education specialist from another site, who was not involved in this project, assisted in collecting performance data to minimise bias and ensure the accurate recording of critical metrics. Recognising the importance of psychological safety in simulation-based learning, the team lead collaborated closely with the simulation education specialist to foster a supportive, non-judgemental learning environment throughout the RCDP sessions. This approach helped alleviate anxiety among staff and promoted greater participation. The medical director entrusted the team leader with executing the project and reporting outcomes, further highlighting confidence in the team leader’s leadership."
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 6,
+      "section_title": "Strategy",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The SMART aim goal of this quality improvement project was to increase healthcare worker confidence, improve AHA-defined critical action performance and enhance teamwork, as measured by three validated tools, 4 months following the baseline measurements. Due to financial and time constraints only one PDSA cycle was completed. This project was completed in summer of 2025 following institutional review board review."
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 7,
+      "section_title": "Plan",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Performance gaps were identified using the AHA guideline checklist and TEAM tool during baseline diagnostic simulations in both the CT and stress laboratories. Following the baseline measurement session, staff were recommended to complete RCDP training. Several latent safety threats were also identified, prompting immediate corrective actions: ordering necessary equipment for the CT laboratory, posting AHA guidelines on the code cart, implementing a zone phone for APP response and ordering a new defibrillator. Additionally, the absence of a process for addressing Do Not Resuscitate (DNR) status led to development of a standardised workflow with staff."
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 8,
+      "section_title": "Do",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "RCDP sessions were conducted by the simulation team using an RCDP scaffolding tool to ensure a stepwise framework for managing adult cardiac arrest using ACLS principles while aligning with RCDP competency development.18 A total of 42 individuals (98% of targeted staff) completed RCDP sessions in the conference room following the initial diagnostic simulation. This included 7 advanced practice providers (APPs), 10 nurses and 25 technicians. All sessions were facilitated by the same simulation education specialist, with equipment managed by the same simulation operator. Patient schedules were limited by leadership in the stress laboratory and CT scan to allow staff to come to one training per healthcare professional.\nThe RCDP trainings used the same high-fidelity mannequin (Laerdal SimMan 3G) used in the pre-measurement and post-measurement sessions, along with a simulation-supplied code cart containing mock medications. Six total sessions were offered over three dates-with two dates offered in July 2025 and one date offered in August 2025. Each session lasted 90 min and included a pre-brief and debrief.\nDuring RCDP sessions, the simulation education specialist used short cycles of action, immediate feedback and rapid repetition. When a critical performance gap occurred such as delayed CPR initiation, incorrect medication timing, unclear role assignment or ineffective communication-the facilitator paused the scenario, provided concise corrective instruction and restarted the team at the point of error. This pause-and-repeat method allowed learners to rehearse essential skill"
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 8,
+      "section_title": "Do",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ion-the facilitator paused the scenario, provided concise corrective instruction and restarted the team at the point of error. This pause-and-repeat method allowed learners to rehearse essential skills until mastery was demonstrated. The scaffolding tool divided resuscitation into progressive phases (recognition, team formation, CPR quality, defibrillation, ACLS protocol execution), ensuring consistency across sessions and supporting role clarity, communication expectations and patient safety. To reflect the clinical workflow during an actual emergency response, each RCDP session included at least one APP serving as the team lead. Other clinical roles were rotated among participating staff, allowing team members to practice responsibilities relevant to their roles during an emergency.\nConfidence was measured immediately following RCDP sessions using the SET-M survey. Following RCDP training, participants who had attended an RCDP session and were subsequently involved in a live rapid response were invited to anonymously complete the SET-M survey.\nDescriptive statistics were used to analyse SET-M data after consultation with an academic statistician. Frequencies and percentages were calculated using a standard calculator and secure Excel spreadsheet, appropriate for categorical Likert-scale responses."
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 9,
+      "section_title": "Study",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "A post-RCDP diagnostic simulation was conducted 4 months following the initial diagnostic session (October 2025) with the same core staff in both the stress and CT laboratories, using the same equipment, personnel and environment as the baseline session. The same three site simulation evaluators for the baseline were present and evaluated the team performance using the TEAM tool and the critical performance measurements using the AHA guideline criteria checklist.\nData analysis for team performance compared the baseline (pre-RCDP) non-technical performance of team members during medical emergencies in both the stress laboratory and CT laboratory, focusing on three criteria: leadership, teamwork and task management. Performance was then compared with post-RCDP session results using the same assessment tool and the same simulation site specialist. TEAM tool was completed again for both the stress and CT laboratory in the post sessions. Data provided by the simulation team was entered into a secure Excel spreadsheet for organisation and analysis. After data organisation, a two-tailed Wilcoxon signed-rank test was performed using the W associated p value. Statistical significance was defined as p<0.01 for both individual laboratories and the combined department results.\nData analysis for the AHA guideline criteria (technical performance measures) was also conducted. McNemar’s χ2 test was conducted to evaluate changes between pre-simulation and post-simulation outcomes in combined results. McNemar’s χ2 test with Edward’s correction was also conducted on the data from stress and C"
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 9,
+      "section_title": "Study",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "t was conducted to evaluate changes between pre-simulation and post-simulation outcomes in combined results. McNemar’s χ2 test with Edward’s correction was also conducted on the data from stress and CT laboratories separately. Edward’s correction was used for the individual labs due to smaller sample sizes. Using a secure Excel spreadsheet, contingency tables were created based on data provided by the simulation team. P values were then calculated to assess statistical significance, using a threshold of p<0.05 with Edward’s correction for individual laboratories and p<0.01 for combined departmental results."
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 10,
+      "section_title": "Act",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "After reviewing the confidence surveys with leadership and the medical director, it was determined the clinic nurses would be given the opportunity to become a part of the rapid response team. Items related to medication understanding appropriately reflected a higher N/A response (41.7%), consistent with scenario content and technicians’ roles. Due to this finding, it was determined that a nurse would be helpful in rapid responses to facilitate medication administration which the technicians do not perform regularly. The clinical nurses were encouraged to become ACLS certified.\nBecause the stress laboratory is staffed with one APP and technicians, there is added value to having a nurse to help with a rapid response. The nurses in the clinic now rotate accountability for rapid response assigned by leadership. The revised workflow now directs staff to contact the APP first, followed by the nurse, during a rapid response event. In addition, four technicians completed ACLS training to enhance their ability to assist during medical emergencies. As a result of this initiative, four staff members elected to obtain ACLS certification, expanding the department’s overall emergency-response capability.\nAdditionally, SET-M survey responses indicated that technicians who were ACLS certified remained uncomfortable with administering intravenous medications. To address this identified gap, future ACLS and BLS RCDP sessions will be conducted separately, with ACLS-focused sessions incorporating hands-on practice in the administration of common emergency medications.\nDue to statistically sig"
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 10,
+      "section_title": "Act",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ture ACLS and BLS RCDP sessions will be conducted separately, with ACLS-focused sessions incorporating hands-on practice in the administration of common emergency medications.\nDue to statistically significant improvements in team performance and critical performance measures, staff are now required to attend an RCDP session at least biannually, in addition to maintaining AHA ACLS and/or BLS certification. Future sessions will include ongoing assessment using the validated SET-M to evaluate participant confidence and perceived readiness to respond to medical emergencies."
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 11,
+      "section_title": "Technical performance (AHA guideline criteria)",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Post-training diagnostic simulations demonstrated statistically significant improvements in AHA-defined critical actions across both the stress laboratory and CT laboratory. Combined departmental results showed significant improvement (p<0.001), with laboratory-level gains in the stress laboratory (p=0.0077) and CT laboratory (p=0.013). All discordant cases shifted from ‘No’ to ‘Yes’, and no variables worsened, indicating consistent improvement in technical performance following RCDP training.\nTeams demonstrated more reliable initiation of CPR, improved ventilation quality, reduced time off the chest and more consistent adherence to rhythm-check intervals. Airway management improved, with more effective use of the Ambu bag and better delivery of appropriate tidal volumes. Defibrillation-related performance also improved, including faster coordination around the defibrillator, earlier readiness for shock when indicated and more consistent completion of safety steps (eg, announcing ‘clear’). These improvements were reflected in higher rates of ‘yes’ responses on the AHA guideline checklist.\nMcNemar’s χ2 test demonstrated statistically significant improvements in combined departmental results (p<0.01). For individual laboratories, McNemar’s test with Edward’s correction also showed significant improvements (p<0.05), indicating meaningful gains despite smaller sample sizes."
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 12,
+      "section_title": "Non-technical performance (TEAM tool)",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "TEAM scores improved significantly following RCDP training. Baseline simulations revealed deficiencies in leadership, teamwork and task management, including unclear role assignment, inconsistent communication and delayed coordination during critical actions. Post-training simulations demonstrated marked improvement in all three domains.\nWilcoxon signed-rank testing showed W=0 across the stress laboratory (N=11; critical value=5), CT laboratory (N=10; critical value=3) and combined analysis (N=21; critical value=42), confirming statistically significant gains in non-technical performance (p<0.01). Teams demonstrated clearer leadership behaviours, more consistent closed-loop communication and more effective task delegation and prioritisation during simulated emergencies (figure 1)."
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 13,
+      "section_title": "Additional outcome findings",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Beyond statistical significance in technical and non-technical team performance there were marked improvements in several areas that should also be highlighted.\nDuring the stress laboratory post measurement session, the time taken to start CPR after recognising unresponsiveness improved by 2 min and 4 s. There was also a 2 min and 17 s improvement in time starting ventilations with improvement of air volume delivered from 194 mL to 464 mL. Time off the chest was consistently less than 10 s, which was not achieved in the baseline measurement. Time to defibrillation was improved by 3 min and 15 s.\nIn CT, with the use of a zone phone, the response time of the APP was 14 s faster and did not pull critical staff away from the emergency to find help. Ventilations began 2 min and 52 s earlier when compared with the baseline simulation. The utilisation of a step stool and back board during the CT post simulation resulted in an increase in chest compression depth by 1.09 inches, achieving the AHA recommended average depth of two inches. Defibrillation pads and the code cart also arrived faster (figure 2)."
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 14,
+      "section_title": "Confidence (SET-M)",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "SET-M results following RCDP sessions (N=36) were assessed across APP, registered nurse and technician roles using descriptive analysis. 36 participants (86%) completed the SET-M immediately post-session. Participants reported consistently high agreement regarding the effectiveness of pre-briefing, debriefing and simulation-related confidence outcomes. Pre-briefing and debriefing were highly valued across all roles, with APPs demonstrating the strongest agreement and RNs and technicians showing similarly high agreement with minor variation. Confidence was highest in clinical preparedness, prioritisation of care, patient safety interventions and application of evidence-based practice, with all disciplines reporting >82% strong agreement in prioritising care and responding to changes in patient condition. APPs consistently reported the highest confidence levels. Medication knowledge and patient education items showed higher N/A responses, particularly among RNs and technicians, reflecting scenario relevance. No participants reported disagreement on any item, underscoring the positive impact of RCDP on confidence across disciplines.\nLive SET-M simulation responses (n=12) reflected highly positive perceptions of clinical performance and debriefing. Pre-briefing was not assessed due to survey timing following live rapid responses. 12 surveys from two events involving APPs, RNs and technicians showed strong agreement (83.3–100%) across all items, with no ‘disagree’ responses. Minimal ‘somewhat agree’ responses (8–8.3%) were noted in clinical decision-making and pathophysiology. M"
+    },
+    {
+      "chunk_index": 24,
+      "section_index": 14,
+      "section_title": "Confidence (SET-M)",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "echnicians showed strong agreement (83.3–100%) across all items, with no ‘disagree’ responses. Minimal ‘somewhat agree’ responses (8–8.3%) were noted in clinical decision-making and pathophysiology. Medication-related items had higher N/A responses (41.7%), consistent with scenario content and technician roles. Overall, findings demonstrated high learner confidence, effective skill development and strong perceived value of debriefing following RCDP sessions.\nIn summary, this quality improvement project demonstrated statistically significant improvements in both technical and non-technical performance measures, as well as increased participant confidence following RCDP simulation sessions."
+    },
+    {
+      "chunk_index": 25,
+      "section_index": 15,
+      "section_title": "Lessons and limitations",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This project had several limitations. Due to time and financial constraints, as well as the need for trained facilitators, only one pre-training and post-training session could be conducted in each department. As a result, opportunities for repeated training and assessment were limited.\nSeveral latent safety threats identified during baseline simulations required immediate workflow and equipment changes, including updating defibrillator availability, posting AHA guidelines, implementing a zone phone and standardising DNR verification. These necessary corrections introduced environmental improvements between measurement sessions, which may have contributed to observed gains independent of the RCDP intervention. Although performance improved following implementation of RCDP, this project cannot determine whether RCDP itself was the primary driver of change. Before adopting RCDP, the team routinely participated in mock code stations that emphasised isolated skill practice and role familiarisation. Because our comparison was limited to RCDP versus repeated traditional simulation stations, without a true control group or multiarm design, we can only conclude that performance improved in association with the introduction of RCDP. Future work using randomised or comparative designs would be needed to isolate the specific effect of RCDP from general practice effects\nAlthough 42 individuals participated, only 15 completed both pre-assessments and post-assessments, limiting the sample available for evaluating training impact. Confidence measurement was also incomplete, with 36 partic"
+    },
+    {
+      "chunk_index": 26,
+      "section_index": 15,
+      "section_title": "Lessons and limitations",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "uals participated, only 15 completed both pre-assessments and post-assessments, limiting the sample available for evaluating training impact. Confidence measurement was also incomplete, with 36 participants (86%) completing the SET-M survey. Finally, simulated assessments, despite use of three evaluators including an independent reviewer, may not fully reflect real-world performance. Continued biannual RCDP sessions and routine SET-M administration will support monitoring of long-term retention and perceived readiness. Although evidence suggests that resuscitation skills may decline after 4 months, biannual training was selected as a realistic starting interval due to facilitator availability and financial constraints.\nThere were several strengths related to this project. In addition to technical skill acquisition, participants demonstrated improved non-technical team performance and high levels of perceived confidence following both simulation and real clinical events. These findings are consistent with existing literature demonstrating improved resuscitation performance and confidence with RCDP training.\nAlthough some performance gains may attenuate over time, the overall results support the integration of RCDP into ongoing training initiatives as a sustainable strategy to strengthen preparedness and response in time-sensitive clinical emergencies."
+    },
+    {
+      "chunk_index": 27,
+      "section_index": 16,
+      "section_title": "Conclusion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The findings of this quality improvement project demonstrate that RCDP is an effective and evidence-aligned approach to enhancing clinical performance, team dynamics and confidence among healthcare workers in high-stakes situations. Implementation of RCDP was associated with measurable improvements in critical performance metrics, including time to defibrillation, initiation and quality of chest compressions and airway management, with several measures meeting AHA benchmarks that were not achieved at baseline.\nThe total estimated cost of project implementation was US$30 400.87. Post-cardiac arrest hospitalisations are associated with substantial healthcare costs. In a recent US analysis, median hospital costs exceeded US$50 000 (IQR US$29 326–US$87 060) among patients requiring advanced supportive care, underscoring the significant financial burden associated with these events.19 Therefore, the intervention has the potential to generate net cost savings with the prevention of even one event.\nAdditionally, future training sessions will not require adjustments to patient scheduling, as they will be conducted during planned equipment maintenance and clinical downtime. Trained APP facilitators, educated by the simulation team, will conduct future sessions, further supporting programme sustainability. An APP facilitator has also been trained at a satellite site, allowing RCDP training to expand to additional outpatient stress laboratories.\nIn summary, continued implementation of scheduled RCDP sessions represents an important investment in patient safety by preparing staff to pr"
+    },
+    {
+      "chunk_index": 28,
+      "section_index": 16,
+      "section_title": "Conclusion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ng to expand to additional outpatient stress laboratories.\nIn summary, continued implementation of scheduled RCDP sessions represents an important investment in patient safety by preparing staff to promptly recognise clinical deterioration and respond effectively to cardiology outpatient emergencies. Sustaining and expanding RCDP provides a practical approach to maintaining emergency preparedness and ensuring staff are equipped to deliver timely, effective care when every second matters."
+    },
+    {
+      "chunk_index": 29,
+      "section_index": 17,
+      "section_title": "Acknowledgements",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Steven Port, MD, FACC, Medical Director of Nuclear Cardiology and Cardiovascular CT; Tanvir K Bajwa, MD, FACC, FSCAI, Division Chief of Cardiology; Sara Marzinski DNP, APRN, AGCNS-BC, Director of Nursing Excellence; Lisa Daury MS, BSN, RN, CV-BC, Simulation Education Specialist; Sarah Morden, Simulation Operations Specialist; The Advocate Aurora Health Simulation Team; Jennie Saldana, MPH, RHIT; Debra Mahlum, BS, CNMT; Kelly Pesek, BS, RDCS, RVT; and Jennifer Nicpon, DNP, FNP-BC, DCNP, APNP, Director of Graduate Nursing and Assistant Professor of Nursing Concordia University Wisconsin."
+    }
+  ]
+}

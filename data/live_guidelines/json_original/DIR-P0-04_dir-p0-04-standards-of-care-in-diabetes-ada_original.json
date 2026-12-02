@@ -1,0 +1,543 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T19:05:32+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "108ff6571301a98b1685de0903f2886aa07b0d0984472ef2f32f033cd6853fd7",
+  "page_count": 1,
+  "character_count": 27759,
+  "metadata": {
+    "id": "gl_dir_p0_04",
+    "checklist_id": "DIR-P0-04",
+    "slug": "dir-p0-04-standards-of-care-in-diabetes-ada",
+    "title": "Screening performance and optimal threshold of the American Diabetes Association Diabetes Risk Score in a large multistate Sudanese population: a cross-sectional study",
+    "organization": "ADA",
+    "category": "sociedade_internacional",
+    "priority": "P0",
+    "target_edition": "2026",
+    "original_language": "en",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13756376/",
+    "doi": "10.1136/bmjph-2025-004767",
+    "especialidade": "Clínica Médica",
+    "tema": "Endocrinologia e Metabologia",
+    "local_pdf_path": null
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Validated non-invasive risk stratification tools can support diabetes prevention in resource-constrained settings. The American Diabetes Association (ADA) Diabetes Risk Score is widely used but has not been rigorously evaluated in sub-Saharan African populations. This study assessed the screening utility and optimal score threshold of the ADA Diabetes Risk Score in the population in Sudan. A cross-sectional, population-based study was conducted in 2023 across eight Sudanese states, using multistage cluster random sampling from 32 community health centres. Sudanese adult ≥18 years completed the self-administered ADA Diabetes Risk Test questionnaire (7-item, maximum score 10). Among the 1855 eligible participants, 203 with a prior physician diagnosis of diabetes were retained as the reference group for diagnostic performance analysis. Associations were evaluated using χ² tests and multivariable logistic regression. Receiver operating characteristic analysis with Youden index optimisation was used to derive the optimal score threshold. All inferential analyses were performed using R (V.4.4.3). Among participants (64.3% female; 80.3% aged <40 years), 10.8% (n=200) were classified as high-risk by the standard ADA threshold (score ≥5). Using physician-diagnosed diabetes (n=203) as the reference, the Youden-optimal threshold of 3.5 achieved sensitivity 59.6% (95% CI 52.2% to 66.0%) and specificity 79.7% (95% CI 77.8% to 81.5%), with area under the curve 0.744 (95% CI 0.707 to 0.781, p<0.001). The overall number needed to screen was 9.3, ranging from 43.8 in adults aged <40 years to 1.1 in those aged >60 years. On multivariable logistic regression, hyperlipidaemia (OR: 5.33, 95% CI 3.43 to 8.17) and gestational diabetes (OR: 4.50, 95% CI 1.62 to 11.8) were the strongest independent predictors of high-risk ADA classification. The ADA Diabetes Risk Score demonstrated moderate screening utility in this Sudanese population. A threshold of 3.5 may improve sensitivity for identifying at-risk individuals compared to the standard cut-off of ≥5. These findings are hypothesis-generating; external validation against biochemical endpoints is required before clinical adoption."
+    },
+    {
+      "section_index": 2,
+      "title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Type 2 diabetes mellitus and pre-diabetes are among the most pressing global public health challenges of this century. The International Diabetes Federation estimates that 589 million adults are currently living with diabetes worldwide, with projections approaching 853 million by 2050.1 Diabetes has become the cornerstone of the cardio–renal–metabolic syndrome, given the inseparability of cardiovascular, nephropathic, retinopathic and neuropathic risks across the entire dysglycaemia spectrum.2 These morbidities collectively impose an escalating burden on individuals, families and healthcare systems in both high-income and low-income countries.1–3 Given the risk of vascular morbidities in the pre-diabetes phase, several studies have examined the amelioration of this risk by early discovery and intervention.4–6\nEven in the absence of overt diabetes, individuals with pre-diabetes are at substantially elevated risk for cardiovascular events, chronic kidney disease (CKD) and peripheral neuropathy, driven by chronic endothelial dysfunction, oxidative stress and low-grade inflammation.57 A systematic review demonstrated that pre-diabetes is associated with approximately 15% higher cardiovascular event risk and 13% higher all-cause mortality relative to normoglycaemia.7 Furthermore, insulin resistance and hyperinsulinaemia in pre-diabetes may initiate glomerular damage before overt diabetes develops89; longitudinal data confirm significantly elevated CKD risk, independent of diabetes progression.10 These converging trajectories underscore the importance of early identification and intervention at the pre-diabetes stage.4–611 Screening for pre-diabetes and type 2 diabetes has attracted growing international policy attention in recent years. Several international professional guidelines have recommended screening for diabetes/pre-diabetes in high-risk populations, especially those above 40 years of age or younger with multiple other risk factors.12–14\nThe WHO defines impaired fasting glucose (IFG) as a fasting plasma glucose (FPG) of 6.1–6.9 mmol/L and impaired glucose tolerance as a 2-hour postload plasma glucose of 7.8–11.0 mmol/L on oral glucose tolerance testing (OGTT).10 The American Diabetes Association (ADA) applies a lower IFG threshold (5.6–6.9 mmol/L) and recognises glycated haemoglobin (HbA1c) 5.7–6.4% as a pre-diabetes criterion, provided assays are National Glycohemoglobin Standardization Program (NGSP)/International Federation of Clinical Chemistry and Laboratory Medicine (IFCC)-certified.11 The 2026 ADA Standards of Care recommend risk-based screening for pre-diabetes and type 2 diabetes in asymptomatic adults using validated risk calculators (Recommendation 2.11, Grade B).12 Nevertheless, mass biochemical screening remains challenging in resource-constrained settings.15\nTo address this gap, several questionnaire-based tools have been developed: the ADA Diabetes Risk Test,16 Finnish Diabetes Risk Score (FINDRISC),17 Indian Diabetes Risk Score (IDRS),18 Danish Diabetes Risk Score19 and Australian Type 2 Diabetes Risk Assessment Tool (AUSDRISK).20 The ADA Diabetes Risk Test has been widely adopted in health campaigns, particularly in high-income countries; however, evidence on its performance in ethnically diverse, low-resource settings remains limited. Ethnicity and regional epidemiological differences substantially influence the sensitivity and specificity of risk scores, calling into question the universal applicability of tools developed predominantly in Western populations.2122\nSudan confronts a diabetes burden of considerable magnitude: approximately 3.86 million Sudanese adults were living with diabetes in 2024, representing a prevalence approaching 19% in urban populations,21–24 with projections estimating more than 8.7 million cases by 2050.1 This mirrors the broader sub-Saharan African trajectory, where 72.6% of diabetes cases remain undiagnosed, the highest undetected proportion of any global region.1 No prior study has rigorously evaluated the ADA Diabetes Risk Score in a large, geographically representative Sudanese cohort. Against this epidemiological and resource backdrop, we conducted a large, cross-sectional, multistate study to evaluate the screening utility and optimal threshold of the ADA Diabetes Risk Score in the Sudanese adult population, with the aim of informing context-appropriate, scalable diabetes prevention strategies for sub-Saharan Africa and comparable resource-constrained settings."
+    },
+    {
+      "section_index": 3,
+      "title": "Study design",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This is a cross-sectional, population-based study conducted from April to May 2023 across eight Sudanese states (Khartoum, Kassala, Al Jazirah, Red Sea, Sennar, Northern State, River Nile and White Nile), selected through stratified random sampling to represent geographical, ethnic and socio-economic diversity. The ADA Diabetes Risk Test was administered using an Arabic translation of the validated English original. The study is reported in accordance with the Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement for cross-sectional studies."
+    },
+    {
+      "section_index": 4,
+      "title": "Study population",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Participants were recruited through 32 community health centres, selected using stratified random sampling from across the eight participating states, with the number of centres per state proportional to estimated state population size. Within each centre, consecutive willing participants who met the inclusion criteria were enrolled until the predetermined cluster quota was reached.\nInclusion criteria: (1) age ≥18 years; (2) Sudanese citizenship and current residence in the state of interview; (3) willingness to complete all study procedures. Exclusion criteria: (1) current pregnancy; (2) severe systemic illness; (3) inability to provide informed consent.\nTrained physicians and nurses administered standardised questionnaires collecting demographic data (age, sex, education, occupation, self-reported weight and self-reported height); medical history (family history of diabetes, hypertension, cardiovascular disease, gestational diabetes, polycystic ovary syndrome (PCOS)); lifestyle factors (physical activity level); and psychosocial exposure using the Perceived Stress Scale (PSS). Participants self-reported their weight and height, which were used to calculate body mass index (BMI) as weight (kg) divided by height squared (m²).\nLow physical activity was defined as fewer than 150 min per week of moderate-intensity physical activity, consistent with WHO recommendations, as self-reported on the questionnaire. Perceived stress was assessed using the Arabic-validated PSS (PSS-10), dichotomised as high stress (score≥14) versus low/moderate stress (<14)."
+    },
+    {
+      "section_index": 5,
+      "title": "Reference standard for diagnostic performance analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "In the absence of biochemical reference data (FPG or HbA1c), 203 participants with a documented history of physician-diagnosed diabetes were retained as the positive reference group for all diagnostic performance analyses (receiver operating characteristic (ROC) curve, sensitivity, specificity, positive predictive value (PPV), negative predictive value (NPV) and likelihood ratios). These individuals met the primary exclusion criterion for the main ADA risk classification analysis but were included as a separate diagnostic reference subgroup to evaluate the ADA score’s ability to discriminate individuals with and without established diabetes.\nThis approach represents an acknowledged methodological limitation: physician-diagnosed diabetes as a surrogate reference differs substantially from biochemically confirmed pre-diabetes, which would be the ideal reference for a pre-diabetes screening tool. All diagnostic performance metrics must be interpreted within this constraint."
+    },
+    {
+      "section_index": 6,
+      "title": "Patient and public involvement",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Patients and members of the public were not involved in the design, conduct, reporting or dissemination plans of this study."
+    },
+    {
+      "section_index": 7,
+      "title": "Statistical analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "All inferential analyses were performed using R (V.4.4.3; R Foundation for Statistical Computing, Vienna, Austria). Python was used for data cleaning, management and figure generation. Descriptive statistics were used to summarise demographic and clinical characteristics; categorical variables are presented as frequencies and percentages.\nχ² and Fisher’s exact tests were used to assess associations between categorical variables and ADA risk classification. Multiple logistic regression used a purposeful selection strategy: variables with p<0.20 on univariable analysis were entered into the initial multivariable model; backward elimination retained variables at p<0.05. ORs and 95% CIs were calculated. Model fit was assessed by the Hosmer-Lemeshow goodness-of-fit test. Subgroup analyses explored number needed to screen (NNS) and risk factor distributions by age group, sex and state.\nNNS to identify one individual with high ADA risk classification was calculated as the reciprocal of high-risk prevalence (1/prevalence), stratified by age, sex and state. ROC curve analysis used physician-diagnosed diabetes (n=203) as the positive reference class and the remaining participants (n=1652) as the negative reference. CIs for the area under the curve (AUC) were calculated using DeLong’s non-parametric method. The optimal score threshold was determined by the Youden index (sensitivity+specificity − 1). Sensitivity, specificity, PPV, NPV and likelihood ratios were calculated at this threshold. The Youden index was selected because it assigns equal weight to sensitivity and specificity, an assumption appropriate for a population-level screening context in which both false-negative missed cases and false-positive referrals carry meaningful clinical and resource consequences. Statistical significance was set at two-sided p<0.05.\nMissing data were handled using complete-case analysis. All 1855 enrolled participants contributed to the descriptive analyses. For the final multivariable logistic regression model (all participants, both sexes), two cases were excluded due to missing predictor data. For the female-specific model (gestational diabetes and PCOS), 22 women were excluded. Overall, the missing data rate was minimal across all primary variables.\nWe did not formally incorporate design effects from cluster random sampling using survey weight methods. We acknowledge this in limitation, as SEs and CIs may be underestimated. To illustrate the potential magnitude of this effect, we assumed a conservative interclass correlation coefficient (ICC) of 0.05 for the community health centre cluster. With a mean cluster size of 58 participants (1855 participants across 32 centres), the estimated design effect is 3.85 (calculated as 1 + (58 − 1) × 0.05). This implies the effective sample size is likely substantially smaller than the enrolled n and that all reported CIs should be interpreted as optimistic. We encourage future studies to perform survey-weighted reanalysis."
+    },
+    {
+      "section_index": 8,
+      "title": "Bias assessment",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Potential sources of bias were identified prospectively. Recall bias may affect self-reported medical history and lifestyle variables. Social desirability bias may have led to underreporting of physical inactivity. Selection bias may have occurred through health centre-based recruitment, which tends to over-represent health-seeking individuals and under-represent rural communities. Information bias is inherent given the absence of biochemical reference data."
+    },
+    {
+      "section_index": 9,
+      "title": "Participant characteristics",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Of 2187 individuals screened, 1855 met eligibility criteria and were enrolled across eight Sudanese states (participation rate 84.8%).\nOf 1855 participants across eight Sudanese states, 80.3% (n=1490) were under 40 years of age and 64.3% (n=1192) were female (table 1). The majority (62.5%, n=1167) had a BMI below 25 kg/m², while 13.2% (n=245) had obesity (BMI >30 kg/m²). The ADA risk scoring system classified 89.2% of participants as low risk (n=1655) and 10.8% as high risk (n=200) for developing diabetes. Baseline characteristics differed significantly between risk groups across most variables (table 1). Geographical distribution showed the highest proportion of high-risk classification in Kassala (32%), followed by Al Jazirah (18%); the lowest rate was in White Nile (5.3%), indicating significant geographical variation (online supplemental table 1).\nAge-stratified risk progression was pronounced: high-risk classification was observed in only 2.3% of those under 40 years, rising to 24.7% in the 40–49 age group, 54.5% in the 50–59 group and 86.8% in those over 60 years. Age is a direct, weighted component of the ADA Diabetes Risk Score; as a result, the dramatic age gradient partly reflects the scoring algorithm’s structure rather than solely the observed disease burden."
+    },
+    {
+      "section_index": 10,
+      "title": "Comorbidity associations",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Analysis of medical comorbidities revealed significant associations with ADA risk classification. Hyperlipidaemia was documented in 36.7% of high-risk participants versus 4.2% of low-risk individuals (p<0.001). Atherosclerosis was significantly more prevalent in the high-risk group (5.0% vs 1.3%; p<0.001). Among female participants, those with a history of gestational diabetes were substantially more likely to be classified as high-risk (6.8% vs 1.1%; p<0.001). By contrast, PCOS was not significantly more frequent in the high-risk group (13% vs 10%; p=0.3). These unadjusted prevalence comparisons are shown in figure 1; adjusted effect estimates are presented in table 2."
+    },
+    {
+      "section_index": 11,
+      "title": "Multivariable logistic regression",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Multivariable logistic regression identified several independent predictors of high ADA risk classification (table 2). History of hyperlipidaemia emerged as the strongest predictor (OR: 5.33, 95% CI 3.43 to 8.17; p<0.001), followed by gestational diabetes (OR: 4.50, 95% CI 1.62 to 11.8; p<0.001) and atherosclerosis (OR: 2.41, 95% CI 1.00 to 5.43; p=0.04). Perceived stress (OR: 0.96; p=0.8) and PCOS (OR: 0.99; p=0.9) were not significant independent predictors."
+    },
+    {
+      "section_index": 12,
+      "title": "Diagnostic performance analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "ROC curve analysis using physician-diagnosed diabetes (n=203) as the positive reference class demonstrated moderate discriminatory ability. At the Youden-optimal threshold of 3.5, the ADA score achieved a sensitivity 59.6% (95% CI 52.2% to 66.0%) and a specificity 79.7% (95% CI 77.8% to 81.5%), with an AUC of 0.744 (95% CI 0.707 to 0.781; p<0.001) (figure 2). These metrics must be interpreted in the context of the surrogate reference standard employed."
+    },
+    {
+      "section_index": 13,
+      "title": "Number needed to screen",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The overall NNS to identify one individual classified as high risk by the ADA score was 9.3, indicating that approximately nine individuals must be screened to identify one classified as high risk. There was substantial variation by age group: NNS was 43.8 in those under 40 years, falling to 3.9 in the 40–49 group, 1.7 in the 50–59 group and 1.1 in those over 60 years. Sex-stratified NNS was 8.4 among females and 5.9 among males (online supplemental table 2)."
+    },
+    {
+      "section_index": 14,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This population-based study is among the first to systematically evaluate the screening utility of the ADA Diabetes Risk Score in a large, geographically diverse Sudanese cohort. The score demonstrated moderate discriminatory ability (AUC 0.744) when applied to a surrogate reference of physician-diagnosed diabetes. A critical distinction must be emphasised: the ADA Diabetes Risk Score was designed to identify individuals at risk of undiagnosed diabetes or pre-diabetes in the general population, not to discriminate between individuals with and without previously established, physician-diagnosed disease. The reported AUC, sensitivity, specificity and the Youden-optimal threshold must therefore be interpreted strictly as measures of discrimination for known, diagnosed diabetes rather than as evidence of validity for pre-diabetes screening, the score’s intended clinical purpose. The score’s performance against a biochemically confirmed pre-diabetes endpoint in this population remains unknown and cannot be inferred from the present data. A Youden-optimal threshold of 3.5, lower than the standard cut-off of ≥5, improved sensitivity to 59.6% while maintaining specificity of 79.7%, a performance profile that may have practical utility for population triage in settings where biochemical testing is not routinely available. Studies evaluating the ADA and comparable questionnaire-based tools in Egypt, India and China have reported sensitivities ranging from 0.67 to 0.85 and specificities from 0.52 to 0.79 in predicting dysglycaemia25–27; our findings are broadly consistent with this range, though direct comparison is constrained by differences in reference standards.\nThe ADA risk classification identified well-established cardiometabolic risk clusters, family history, dyslipidaemia and atherosclerosis, consistent with findings from North Africa and the Middle East.2829 The strong independent association between hyperlipidaemia and high-risk classification (OR: 5.33) reinforces the central role of dyslipidaemia in the insulin resistance–metabolic syndrome cycle, mediated by free fatty acid-induced inflammation and ectopic fat deposition in skeletal muscle and liver.3031 The overlap between atherosclerosis and high ADA scores aligns with the ‘common soil’ hypothesis, positing shared pathogenetic mechanisms, endothelial dysfunction, oxidative stress and chronic low-grade inflammation, underlying both atherosclerotic and metabolic disease.3233\nGestational diabetes remained a significant independent predictor of high-risk classification after multivariable adjustment (OR: 4.50, 95% CI 1.62 to 11.8; p<0.001). Its strong association was largely preserved after accounting for hyperlipidaemia, atherosclerosis and stress exposure, consistent with the established literature demonstrating that women with prior gestational diabetes face a sevenfold increased lifetime risk of type 2 diabetes.3435 In contrast, PCOS was not a significant independent predictor, which may reflect insufficient power in the female subgroup or indicate that PCOS operates as an earlier marker of metabolic inflexibility partially captured by other score components.36\nAn important interpretive caveat applies to the multivariable logistic regression analysis. The outcome modelled is high ADA risk score classification, a composite that directly incorporates age, sex, BMI, physical activity level, family history of diabetes, history of hypertension and history of gestational diabetes as scored components. Several independent variables entered into the regression (including BMI category, family history of diabetes, hypertension, physical activity and gestational diabetes) are therefore components of, or strongly collinear with, the ADA score itself. The resulting ORs quantify the association of these characteristics with achieving a high composite score rather than their independent contribution to true underlying diabetes risk. This represents an inherent circularity: the apparent predictive strength of variables already embedded in the scoring algorithm is expected by construction and should not be interpreted as new aetiological evidence. By contrast, hyperlipidaemia and atherosclerosis, which are not components of the ADA score, provide more genuinely informative signal from this analysis, representing clinical characteristics independently associated with high-risk score classification beyond what the instrument’s own architecture would predict. The regression findings should be interpreted within this framework.\nThe finding that 10.8% of the sampled adult population was classified as high-risk by the standard ADA threshold may underestimate the true pre-diabetes burden. The ADA score depends on cut-offs and risk parameters developed primarily for North American populations; its reliance on BMI thresholds may be particularly poorly calibrated for Sudanese adults, who may develop dysglycaemia at lower BMI values, consistent with the broader sub-Saharan African epidemiology of lean diabetes and early metabolic dysfunction.253738 This may partly explain why a lower threshold improved diagnostic performance in our cohort. The need for recalibration of established risk tools for African populations has been recognised in analogous work, including the development of the IDRS for India18 and the Qatari Diabetes Risk Score (QDRISK) for Qatar39; our data provide impetus for a similar evidence-based African adaptation.\nThe sex-stratified NNS demonstrated modestly higher screening efficiency in men (NNS 5.9) than in women (NNS 8.4), consistent with the slightly higher proportion of men classified as high-risk (12.0% vs 10.2%). The striking age gradient in NNS, from 43.8 in young adults to 1.1 in those over 60, is partly an artefact of the scoring architecture, since age is itself a weighted component of the ADA score. This limits the independent interpretability of age-stratified risk estimates and should be considered when applying these findings to clinical triage decisions.\nThe geographical variation in high-risk prevalence is from 5.3% in White Nile to 32% in Kassala, likely reflecting a complex interplay of urbanisation, dietary transition and differential access to healthcare. Kassala’s elevated risk may warrant prioritisation in national screening programmes; however, with only 28 participants, the Kassala high-risk estimate of 32% is based on a statistically unreliable subsample that precludes meaningful inference and cannot support policy prioritisation without substantially larger, state-specific data. Similarly, all subgroup estimates from states with small recruitment numbers should be interpreted with commensurate caution. The hypothesis that geographical variation reflects distinct ecological and social determinants warrants further investigation.\nIf confirmed by prospective studies incorporating biochemical reference standards, the use of a recalibrated ADA score threshold could offer a scalable, low-cost first-line triage strategy, particularly in older adults and those with dyslipidaemia or prior gestational diabetes. Community health workers capable of administering the seven-item questionnaire could extend the reach of screening beyond facility-based care, contributing to the early identification of high-risk individuals who would most benefit from targeted lifestyle or pharmacological prevention."
+    },
+    {
+      "section_index": 15,
+      "title": "Strengths and limitations",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This study’s principal strengths include its large, geographically diverse sample from eight Sudanese states, a high participation rate (84.8%), use of a validated Arabic-language instrument and the inclusion of adults under 40 years, a frequently under-represented group in diabetes epidemiology.\nSeveral limitations must be acknowledged explicitly. First, the absence of biochemical reference data (FPG, HbA1c or OGTT) precludes direct evaluation of the ADA score’s performance against confirmed pre-diabetes. Physician-diagnosed diabetes served as a pragmatic surrogate; all diagnostic performance metrics reflect discrimination for known diabetes rather than pre-diabetes detection. Second, self-reported medical history is subject to recall and social desirability biases. Third, cluster-random sampling was employed across 32 community health centres, but design effects were not formally incorporated into any inferential analysis. SEs and CIs may be underestimated across all χ² tests, regression models and diagnostic performance estimates. Assuming a conservative ICC of 0.05 and mean cluster size of approximately 58, the design effect is estimated at approximately 3.85, implying the effective sample size may be substantially smaller than 1855 and that all reported CIs should be regarded as optimistic bounds. Fourth, community health centre-based recruitment may have introduced selection bias towards health-seeking individuals, limiting generalisability to rural populations. Fifth, the cross-sectional design precludes causal inference. Sixth, age is a direct scoring component of the ADA tool, limiting the independent interpretability of age-stratified risk estimates. Seventh, the threshold of 3.5 was both derived and evaluated on the same dataset, without internal validation such as bootstrap resampling or k-fold cross-validation. The reported sensitivity (59.6%) and specificity (79.7%) at this threshold may therefore be optimistic, reflecting overfitting to the current sample. The threshold must be considered exploratory; prospective external validation against biochemical endpoints in an independent cohort is required before clinical or programmatic recommendation."
+    },
+    {
+      "section_index": 16,
+      "title": "Conclusion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This large, population-based study across eight Sudanese states provides preliminary evidence that the ADA Diabetes Risk Score has moderate screening utility in sub-Saharan African populations (AUC 0.744 at Youden-optimal threshold of 3.5). This threshold demonstrated greater sensitivity than the standard cut-off of ≥5, with an overall NNS of 9.3, improving markedly to 1.1 in those aged over 60 years. Hyperlipidaemia and gestational diabetes emerged as the strongest independent predictors of high-risk classification. These findings are hypothesis-generating; the absence of biochemical confirmation of pre-diabetes is a critical constraint. Furthermore, all diagnostic performance metrics including AUC, sensitivity, specificity and the proposed threshold of 3.5 reflect discrimination for physician-diagnosed diabetes as a pragmatic surrogate, not validation of the ADA score for its intended purpose of pre-diabetes detection. This distinction is fundamental to the interpretation and external applicability of these results. Prospective validation studies incorporating FPG, HbA1c or OGTT are required. Should external validation confirm the utility of a lower threshold in this population, adapting the ADA score for sub-Saharan African settings could offer a scalable, low-cost triage strategy to guide targeted diabetes prevention in resource-limited contexts."
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "Characteristic",
+        "Total n (%)",
+        "Low risk n (%)",
+        "High risk n (%)",
+        "P value"
+      ],
+      "rows": [
+        [
+          "Total",
+          "1855",
+          "1655 (89.2)",
+          "200 (10.8)",
+          "<0.001"
+        ],
+        [
+          "Age <40",
+          "1490 (80.3)",
+          "1463 (98.2)",
+          "27 (1.8)",
+          "<0.001"
+        ],
+        [
+          "Age 40–49",
+          "166 (8.9)",
+          "125 (75.3)",
+          "41 (24.7)",
+          "<0.001"
+        ],
+        [
+          "Age 50–59",
+          "121 (6.5)",
+          "55 (45.5)",
+          "66 (54.5)",
+          "<0.001"
+        ],
+        [
+          "Age >60",
+          "76 (4)",
+          "10 (13.2)",
+          "66 (86.8)",
+          "<0.001"
+        ],
+        [
+          "Female",
+          "1192 (64.3)",
+          "1071 (89.8)",
+          "121 (10.2)",
+          "0.26"
+        ],
+        [
+          "Male",
+          "663 (35.7)",
+          "582 (88.0)",
+          "79 (12.0)",
+          "0.23"
+        ],
+        [
+          "BMI <25",
+          "1167 (62.5)",
+          "1130 (96.8)",
+          "37 (3.2)",
+          "<0.001"
+        ],
+        [
+          "BMI 25–30",
+          "441 (23.7)",
+          "383 (86.8)",
+          "58 (13.2)",
+          "<0.001"
+        ],
+        [
+          "BMI 30–40",
+          "209 (11.2)",
+          "124 (59.3)",
+          "85 (40.7)",
+          "<0.001"
+        ],
+        [
+          "BMI >40",
+          "36 (1.9)",
+          "16 (44.4)",
+          "20 (55.6)",
+          "<0.001"
+        ],
+        [
+          "Family history of DM",
+          "915 (49.3)",
+          "772 (84.4)",
+          "143 (15.6)",
+          "<0.001"
+        ],
+        [
+          "Hypertension",
+          "194 (10.4)",
+          "87 (44.8)",
+          "107 (55.2)",
+          "<0.001"
+        ],
+        [
+          "Low physical activity",
+          "922 (49.7)",
+          "759 (82.3)",
+          "163 (17.7)",
+          "<0.001"
+        ],
+        [
+          "History of hyperlipidaemia",
+          "109 (5.9)",
+          "69 (63.3)",
+          "40 (36.7)",
+          "<0.001"
+        ],
+        [
+          "History of atherosclerosis",
+          "31 (1.7)",
+          "21 (67.7)",
+          "10 (32.3)",
+          "<0.001"
+        ],
+        [
+          "Stress environment",
+          "918 (50)",
+          "817 (89.0)",
+          "101 (11.0)",
+          "0.8"
+        ]
+      ]
+    },
+    {
+      "table_index": 2,
+      "page": 1,
+      "headers": [
+        "Characteristic",
+        "Reference category",
+        "OR",
+        "95% CI",
+        "P value"
+      ],
+      "rows": [
+        [
+          "History of hyperlipidaemia",
+          "No hyperlipidaemia",
+          "5.33",
+          "3.43 to 8.17",
+          "<0.001"
+        ],
+        [
+          "History of atherosclerosis",
+          "No atherosclerosis",
+          "2.41",
+          "1.00 to 5.43",
+          "0.04"
+        ],
+        [
+          "Stress environment",
+          "Low/moderate stress",
+          "0.96",
+          "0.71 to 1.29",
+          "0.8"
+        ],
+        [
+          "Females’ specific predictors"
+        ],
+        [
+          "History of GDM",
+          "No GDM",
+          "4.50",
+          "1.62 to 11.8",
+          "<0.001"
+        ],
+        [
+          "History of PCOS",
+          "No PCOS",
+          "0.99",
+          "0.52 to 1.76",
+          "<0.9"
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Validated non-invasive risk stratification tools can support diabetes prevention in resource-constrained settings. The American Diabetes Association (ADA) Diabetes Risk Score is widely used but has not been rigorously evaluated in sub-Saharan African populations. This study assessed the screening utility and optimal score threshold of the ADA Diabetes Risk Score in the population in Sudan. A cross-sectional, population-based study was conducted in 2023 across eight Sudanese states, using multistage cluster random sampling from 32 community health centres. Sudanese adult ≥18 years completed the self-administered ADA Diabetes Risk Test questionnaire (7-item, maximum score 10). Among the 1855 eligible participants, 203 with a prior physician diagnosis of diabetes were retained as the reference group for diagnostic performance analysis. Associations were evaluated using χ² tests and multivariable logistic regression. Receiver operating characteristic analysis with Youden index optimisation was used to derive the optimal score threshold. All inferential analyses were performed using R (V.4.4.3). Among participants (64.3% female; 80.3% aged <40 years), 10.8% (n=200) were classified as high-risk by the standard ADA threshold (score ≥5). Using physician-diagnosed diabetes (n=203) as the reference, the Youden-optimal threshold of 3.5 achieved sensitivity 59.6% (95% CI 52.2% to 66.0%) and specificity 79.7% (95% CI 77.8% to 81.5%), with area under the curve 0.744 (95% CI 0.707 to 0.781, p<0.001). The overall number needed to screen was 9.3, ranging from 43.8 in adults aged <40 years t"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "d specificity 79.7% (95% CI 77.8% to 81.5%), with area under the curve 0.744 (95% CI 0.707 to 0.781, p<0.001). The overall number needed to screen was 9.3, ranging from 43.8 in adults aged <40 years to 1.1 in those aged >60 years. On multivariable logistic regression, hyperlipidaemia (OR: 5.33, 95% CI 3.43 to 8.17) and gestational diabetes (OR: 4.50, 95% CI 1.62 to 11.8) were the strongest independent predictors of high-risk ADA classification. The ADA Diabetes Risk Score demonstrated moderate screening utility in this Sudanese population. A threshold of 3.5 may improve sensitivity for identifying at-risk individuals compared to the standard cut-off of ≥5. These findings are hypothesis-generating; external validation against biochemical endpoints is required before clinical adoption."
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Type 2 diabetes mellitus and pre-diabetes are among the most pressing global public health challenges of this century. The International Diabetes Federation estimates that 589 million adults are currently living with diabetes worldwide, with projections approaching 853 million by 2050.1 Diabetes has become the cornerstone of the cardio–renal–metabolic syndrome, given the inseparability of cardiovascular, nephropathic, retinopathic and neuropathic risks across the entire dysglycaemia spectrum.2 These morbidities collectively impose an escalating burden on individuals, families and healthcare systems in both high-income and low-income countries.1–3 Given the risk of vascular morbidities in the pre-diabetes phase, several studies have examined the amelioration of this risk by early discovery and intervention.4–6\nEven in the absence of overt diabetes, individuals with pre-diabetes are at substantially elevated risk for cardiovascular events, chronic kidney disease (CKD) and peripheral neuropathy, driven by chronic endothelial dysfunction, oxidative stress and low-grade inflammation.57 A systematic review demonstrated that pre-diabetes is associated with approximately 15% higher cardiovascular event risk and 13% higher all-cause mortality relative to normoglycaemia.7 Furthermore, insulin resistance and hyperinsulinaemia in pre-diabetes may initiate glomerular damage before overt diabetes develops89; longitudinal data confirm significantly elevated CKD risk, independent of diabetes progression.10 These converging trajectories underscore the importance of early identification and"
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "betes develops89; longitudinal data confirm significantly elevated CKD risk, independent of diabetes progression.10 These converging trajectories underscore the importance of early identification and intervention at the pre-diabetes stage.4–611 Screening for pre-diabetes and type 2 diabetes has attracted growing international policy attention in recent years. Several international professional guidelines have recommended screening for diabetes/pre-diabetes in high-risk populations, especially those above 40 years of age or younger with multiple other risk factors.12–14\nThe WHO defines impaired fasting glucose (IFG) as a fasting plasma glucose (FPG) of 6.1–6.9 mmol/L and impaired glucose tolerance as a 2-hour postload plasma glucose of 7.8–11.0 mmol/L on oral glucose tolerance testing (OGTT).10 The American Diabetes Association (ADA) applies a lower IFG threshold (5.6–6.9 mmol/L) and recognises glycated haemoglobin (HbA1c) 5.7–6.4% as a pre-diabetes criterion, provided assays are National Glycohemoglobin Standardization Program (NGSP)/International Federation of Clinical Chemistry and Laboratory Medicine (IFCC)-certified.11 The 2026 ADA Standards of Care recommend risk-based screening for pre-diabetes and type 2 diabetes in asymptomatic adults using validated risk calculators (Recommendation 2.11, Grade B).12 Nevertheless, mass biochemical screening remains challenging in resource-constrained settings.15\nTo address this gap, several questionnaire-based tools have been developed: the ADA Diabetes Risk Test,16 Finnish Diabetes Risk Score (FINDRISC),17 Indian Diabetes Risk Scor"
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ce-constrained settings.15\nTo address this gap, several questionnaire-based tools have been developed: the ADA Diabetes Risk Test,16 Finnish Diabetes Risk Score (FINDRISC),17 Indian Diabetes Risk Score (IDRS),18 Danish Diabetes Risk Score19 and Australian Type 2 Diabetes Risk Assessment Tool (AUSDRISK).20 The ADA Diabetes Risk Test has been widely adopted in health campaigns, particularly in high-income countries; however, evidence on its performance in ethnically diverse, low-resource settings remains limited. Ethnicity and regional epidemiological differences substantially influence the sensitivity and specificity of risk scores, calling into question the universal applicability of tools developed predominantly in Western populations.2122\nSudan confronts a diabetes burden of considerable magnitude: approximately 3.86 million Sudanese adults were living with diabetes in 2024, representing a prevalence approaching 19% in urban populations,21–24 with projections estimating more than 8.7 million cases by 2050.1 This mirrors the broader sub-Saharan African trajectory, where 72.6% of diabetes cases remain undiagnosed, the highest undetected proportion of any global region.1 No prior study has rigorously evaluated the ADA Diabetes Risk Score in a large, geographically representative Sudanese cohort. Against this epidemiological and resource backdrop, we conducted a large, cross-sectional, multistate study to evaluate the screening utility and optimal threshold of the ADA Diabetes Risk Score in the Sudanese adult population, with the aim of informing context-appropriate, scalable"
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ional, multistate study to evaluate the screening utility and optimal threshold of the ADA Diabetes Risk Score in the Sudanese adult population, with the aim of informing context-appropriate, scalable diabetes prevention strategies for sub-Saharan Africa and comparable resource-constrained settings."
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 3,
+      "section_title": "Study design",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This is a cross-sectional, population-based study conducted from April to May 2023 across eight Sudanese states (Khartoum, Kassala, Al Jazirah, Red Sea, Sennar, Northern State, River Nile and White Nile), selected through stratified random sampling to represent geographical, ethnic and socio-economic diversity. The ADA Diabetes Risk Test was administered using an Arabic translation of the validated English original. The study is reported in accordance with the Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement for cross-sectional studies."
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 4,
+      "section_title": "Study population",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Participants were recruited through 32 community health centres, selected using stratified random sampling from across the eight participating states, with the number of centres per state proportional to estimated state population size. Within each centre, consecutive willing participants who met the inclusion criteria were enrolled until the predetermined cluster quota was reached.\nInclusion criteria: (1) age ≥18 years; (2) Sudanese citizenship and current residence in the state of interview; (3) willingness to complete all study procedures. Exclusion criteria: (1) current pregnancy; (2) severe systemic illness; (3) inability to provide informed consent.\nTrained physicians and nurses administered standardised questionnaires collecting demographic data (age, sex, education, occupation, self-reported weight and self-reported height); medical history (family history of diabetes, hypertension, cardiovascular disease, gestational diabetes, polycystic ovary syndrome (PCOS)); lifestyle factors (physical activity level); and psychosocial exposure using the Perceived Stress Scale (PSS). Participants self-reported their weight and height, which were used to calculate body mass index (BMI) as weight (kg) divided by height squared (m²).\nLow physical activity was defined as fewer than 150 min per week of moderate-intensity physical activity, consistent with WHO recommendations, as self-reported on the questionnaire. Perceived stress was assessed using the Arabic-validated PSS (PSS-10), dichotomised as high stress (score≥14) versus low/moderate stress (<14)."
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 5,
+      "section_title": "Reference standard for diagnostic performance analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "In the absence of biochemical reference data (FPG or HbA1c), 203 participants with a documented history of physician-diagnosed diabetes were retained as the positive reference group for all diagnostic performance analyses (receiver operating characteristic (ROC) curve, sensitivity, specificity, positive predictive value (PPV), negative predictive value (NPV) and likelihood ratios). These individuals met the primary exclusion criterion for the main ADA risk classification analysis but were included as a separate diagnostic reference subgroup to evaluate the ADA score’s ability to discriminate individuals with and without established diabetes.\nThis approach represents an acknowledged methodological limitation: physician-diagnosed diabetes as a surrogate reference differs substantially from biochemically confirmed pre-diabetes, which would be the ideal reference for a pre-diabetes screening tool. All diagnostic performance metrics must be interpreted within this constraint."
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 6,
+      "section_title": "Patient and public involvement",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Patients and members of the public were not involved in the design, conduct, reporting or dissemination plans of this study."
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 7,
+      "section_title": "Statistical analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "All inferential analyses were performed using R (V.4.4.3; R Foundation for Statistical Computing, Vienna, Austria). Python was used for data cleaning, management and figure generation. Descriptive statistics were used to summarise demographic and clinical characteristics; categorical variables are presented as frequencies and percentages.\nχ² and Fisher’s exact tests were used to assess associations between categorical variables and ADA risk classification. Multiple logistic regression used a purposeful selection strategy: variables with p<0.20 on univariable analysis were entered into the initial multivariable model; backward elimination retained variables at p<0.05. ORs and 95% CIs were calculated. Model fit was assessed by the Hosmer-Lemeshow goodness-of-fit test. Subgroup analyses explored number needed to screen (NNS) and risk factor distributions by age group, sex and state.\nNNS to identify one individual with high ADA risk classification was calculated as the reciprocal of high-risk prevalence (1/prevalence), stratified by age, sex and state. ROC curve analysis used physician-diagnosed diabetes (n=203) as the positive reference class and the remaining participants (n=1652) as the negative reference. CIs for the area under the curve (AUC) were calculated using DeLong’s non-parametric method. The optimal score threshold was determined by the Youden index (sensitivity+specificity − 1). Sensitivity, specificity, PPV, NPV and likelihood ratios were calculated at this threshold. The Youden index was selected because it assigns equal weight to sensitivity and specificity, an"
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 7,
+      "section_title": "Statistical analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "icity − 1). Sensitivity, specificity, PPV, NPV and likelihood ratios were calculated at this threshold. The Youden index was selected because it assigns equal weight to sensitivity and specificity, an assumption appropriate for a population-level screening context in which both false-negative missed cases and false-positive referrals carry meaningful clinical and resource consequences. Statistical significance was set at two-sided p<0.05.\nMissing data were handled using complete-case analysis. All 1855 enrolled participants contributed to the descriptive analyses. For the final multivariable logistic regression model (all participants, both sexes), two cases were excluded due to missing predictor data. For the female-specific model (gestational diabetes and PCOS), 22 women were excluded. Overall, the missing data rate was minimal across all primary variables.\nWe did not formally incorporate design effects from cluster random sampling using survey weight methods. We acknowledge this in limitation, as SEs and CIs may be underestimated. To illustrate the potential magnitude of this effect, we assumed a conservative interclass correlation coefficient (ICC) of 0.05 for the community health centre cluster. With a mean cluster size of 58 participants (1855 participants across 32 centres), the estimated design effect is 3.85 (calculated as 1 + (58 − 1) × 0.05). This implies the effective sample size is likely substantially smaller than the enrolled n and that all reported CIs should be interpreted as optimistic. We encourage future studies to perform survey-weighted reanalysis."
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 8,
+      "section_title": "Bias assessment",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Potential sources of bias were identified prospectively. Recall bias may affect self-reported medical history and lifestyle variables. Social desirability bias may have led to underreporting of physical inactivity. Selection bias may have occurred through health centre-based recruitment, which tends to over-represent health-seeking individuals and under-represent rural communities. Information bias is inherent given the absence of biochemical reference data."
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 9,
+      "section_title": "Participant characteristics",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Of 2187 individuals screened, 1855 met eligibility criteria and were enrolled across eight Sudanese states (participation rate 84.8%).\nOf 1855 participants across eight Sudanese states, 80.3% (n=1490) were under 40 years of age and 64.3% (n=1192) were female (table 1). The majority (62.5%, n=1167) had a BMI below 25 kg/m², while 13.2% (n=245) had obesity (BMI >30 kg/m²). The ADA risk scoring system classified 89.2% of participants as low risk (n=1655) and 10.8% as high risk (n=200) for developing diabetes. Baseline characteristics differed significantly between risk groups across most variables (table 1). Geographical distribution showed the highest proportion of high-risk classification in Kassala (32%), followed by Al Jazirah (18%); the lowest rate was in White Nile (5.3%), indicating significant geographical variation (online supplemental table 1).\nAge-stratified risk progression was pronounced: high-risk classification was observed in only 2.3% of those under 40 years, rising to 24.7% in the 40–49 age group, 54.5% in the 50–59 group and 86.8% in those over 60 years. Age is a direct, weighted component of the ADA Diabetes Risk Score; as a result, the dramatic age gradient partly reflects the scoring algorithm’s structure rather than solely the observed disease burden."
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 10,
+      "section_title": "Comorbidity associations",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Analysis of medical comorbidities revealed significant associations with ADA risk classification. Hyperlipidaemia was documented in 36.7% of high-risk participants versus 4.2% of low-risk individuals (p<0.001). Atherosclerosis was significantly more prevalent in the high-risk group (5.0% vs 1.3%; p<0.001). Among female participants, those with a history of gestational diabetes were substantially more likely to be classified as high-risk (6.8% vs 1.1%; p<0.001). By contrast, PCOS was not significantly more frequent in the high-risk group (13% vs 10%; p=0.3). These unadjusted prevalence comparisons are shown in figure 1; adjusted effect estimates are presented in table 2."
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 11,
+      "section_title": "Multivariable logistic regression",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Multivariable logistic regression identified several independent predictors of high ADA risk classification (table 2). History of hyperlipidaemia emerged as the strongest predictor (OR: 5.33, 95% CI 3.43 to 8.17; p<0.001), followed by gestational diabetes (OR: 4.50, 95% CI 1.62 to 11.8; p<0.001) and atherosclerosis (OR: 2.41, 95% CI 1.00 to 5.43; p=0.04). Perceived stress (OR: 0.96; p=0.8) and PCOS (OR: 0.99; p=0.9) were not significant independent predictors."
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 12,
+      "section_title": "Diagnostic performance analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ROC curve analysis using physician-diagnosed diabetes (n=203) as the positive reference class demonstrated moderate discriminatory ability. At the Youden-optimal threshold of 3.5, the ADA score achieved a sensitivity 59.6% (95% CI 52.2% to 66.0%) and a specificity 79.7% (95% CI 77.8% to 81.5%), with an AUC of 0.744 (95% CI 0.707 to 0.781; p<0.001) (figure 2). These metrics must be interpreted in the context of the surrogate reference standard employed."
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 13,
+      "section_title": "Number needed to screen",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The overall NNS to identify one individual classified as high risk by the ADA score was 9.3, indicating that approximately nine individuals must be screened to identify one classified as high risk. There was substantial variation by age group: NNS was 43.8 in those under 40 years, falling to 3.9 in the 40–49 group, 1.7 in the 50–59 group and 1.1 in those over 60 years. Sex-stratified NNS was 8.4 among females and 5.9 among males (online supplemental table 2)."
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 14,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This population-based study is among the first to systematically evaluate the screening utility of the ADA Diabetes Risk Score in a large, geographically diverse Sudanese cohort. The score demonstrated moderate discriminatory ability (AUC 0.744) when applied to a surrogate reference of physician-diagnosed diabetes. A critical distinction must be emphasised: the ADA Diabetes Risk Score was designed to identify individuals at risk of undiagnosed diabetes or pre-diabetes in the general population, not to discriminate between individuals with and without previously established, physician-diagnosed disease. The reported AUC, sensitivity, specificity and the Youden-optimal threshold must therefore be interpreted strictly as measures of discrimination for known, diagnosed diabetes rather than as evidence of validity for pre-diabetes screening, the score’s intended clinical purpose. The score’s performance against a biochemically confirmed pre-diabetes endpoint in this population remains unknown and cannot be inferred from the present data. A Youden-optimal threshold of 3.5, lower than the standard cut-off of ≥5, improved sensitivity to 59.6% while maintaining specificity of 79.7%, a performance profile that may have practical utility for population triage in settings where biochemical testing is not routinely available. Studies evaluating the ADA and comparable questionnaire-based tools in Egypt, India and China have reported sensitivities ranging from 0.67 to 0.85 and specificities from 0.52 to 0.79 in predicting dysglycaemia25–27; our findings are broadly consistent with this ra"
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 14,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ls in Egypt, India and China have reported sensitivities ranging from 0.67 to 0.85 and specificities from 0.52 to 0.79 in predicting dysglycaemia25–27; our findings are broadly consistent with this range, though direct comparison is constrained by differences in reference standards.\nThe ADA risk classification identified well-established cardiometabolic risk clusters, family history, dyslipidaemia and atherosclerosis, consistent with findings from North Africa and the Middle East.2829 The strong independent association between hyperlipidaemia and high-risk classification (OR: 5.33) reinforces the central role of dyslipidaemia in the insulin resistance–metabolic syndrome cycle, mediated by free fatty acid-induced inflammation and ectopic fat deposition in skeletal muscle and liver.3031 The overlap between atherosclerosis and high ADA scores aligns with the ‘common soil’ hypothesis, positing shared pathogenetic mechanisms, endothelial dysfunction, oxidative stress and chronic low-grade inflammation, underlying both atherosclerotic and metabolic disease.3233\nGestational diabetes remained a significant independent predictor of high-risk classification after multivariable adjustment (OR: 4.50, 95% CI 1.62 to 11.8; p<0.001). Its strong association was largely preserved after accounting for hyperlipidaemia, atherosclerosis and stress exposure, consistent with the established literature demonstrating that women with prior gestational diabetes face a sevenfold increased lifetime risk of type 2 diabetes.3435 In contrast, PCOS was not a significant independent predictor, which may ref"
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 14,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "e demonstrating that women with prior gestational diabetes face a sevenfold increased lifetime risk of type 2 diabetes.3435 In contrast, PCOS was not a significant independent predictor, which may reflect insufficient power in the female subgroup or indicate that PCOS operates as an earlier marker of metabolic inflexibility partially captured by other score components.36\nAn important interpretive caveat applies to the multivariable logistic regression analysis. The outcome modelled is high ADA risk score classification, a composite that directly incorporates age, sex, BMI, physical activity level, family history of diabetes, history of hypertension and history of gestational diabetes as scored components. Several independent variables entered into the regression (including BMI category, family history of diabetes, hypertension, physical activity and gestational diabetes) are therefore components of, or strongly collinear with, the ADA score itself. The resulting ORs quantify the association of these characteristics with achieving a high composite score rather than their independent contribution to true underlying diabetes risk. This represents an inherent circularity: the apparent predictive strength of variables already embedded in the scoring algorithm is expected by construction and should not be interpreted as new aetiological evidence. By contrast, hyperlipidaemia and atherosclerosis, which are not components of the ADA score, provide more genuinely informative signal from this analysis, representing clinical characteristics independently associated with high-risk scor"
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 14,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "rosclerosis, which are not components of the ADA score, provide more genuinely informative signal from this analysis, representing clinical characteristics independently associated with high-risk score classification beyond what the instrument’s own architecture would predict. The regression findings should be interpreted within this framework.\nThe finding that 10.8% of the sampled adult population was classified as high-risk by the standard ADA threshold may underestimate the true pre-diabetes burden. The ADA score depends on cut-offs and risk parameters developed primarily for North American populations; its reliance on BMI thresholds may be particularly poorly calibrated for Sudanese adults, who may develop dysglycaemia at lower BMI values, consistent with the broader sub-Saharan African epidemiology of lean diabetes and early metabolic dysfunction.253738 This may partly explain why a lower threshold improved diagnostic performance in our cohort. The need for recalibration of established risk tools for African populations has been recognised in analogous work, including the development of the IDRS for India18 and the Qatari Diabetes Risk Score (QDRISK) for Qatar39; our data provide impetus for a similar evidence-based African adaptation.\nThe sex-stratified NNS demonstrated modestly higher screening efficiency in men (NNS 5.9) than in women (NNS 8.4), consistent with the slightly higher proportion of men classified as high-risk (12.0% vs 10.2%). The striking age gradient in NNS, from 43.8 in young adults to 1.1 in those over 60, is partly an artefact of the scoring archit"
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 14,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "htly higher proportion of men classified as high-risk (12.0% vs 10.2%). The striking age gradient in NNS, from 43.8 in young adults to 1.1 in those over 60, is partly an artefact of the scoring architecture, since age is itself a weighted component of the ADA score. This limits the independent interpretability of age-stratified risk estimates and should be considered when applying these findings to clinical triage decisions.\nThe geographical variation in high-risk prevalence is from 5.3% in White Nile to 32% in Kassala, likely reflecting a complex interplay of urbanisation, dietary transition and differential access to healthcare. Kassala’s elevated risk may warrant prioritisation in national screening programmes; however, with only 28 participants, the Kassala high-risk estimate of 32% is based on a statistically unreliable subsample that precludes meaningful inference and cannot support policy prioritisation without substantially larger, state-specific data. Similarly, all subgroup estimates from states with small recruitment numbers should be interpreted with commensurate caution. The hypothesis that geographical variation reflects distinct ecological and social determinants warrants further investigation.\nIf confirmed by prospective studies incorporating biochemical reference standards, the use of a recalibrated ADA score threshold could offer a scalable, low-cost first-line triage strategy, particularly in older adults and those with dyslipidaemia or prior gestational diabetes. Community health workers capable of administering the seven-item questionnaire could extend"
+    },
+    {
+      "chunk_index": 24,
+      "section_index": 14,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "e triage strategy, particularly in older adults and those with dyslipidaemia or prior gestational diabetes. Community health workers capable of administering the seven-item questionnaire could extend the reach of screening beyond facility-based care, contributing to the early identification of high-risk individuals who would most benefit from targeted lifestyle or pharmacological prevention."
+    },
+    {
+      "chunk_index": 25,
+      "section_index": 15,
+      "section_title": "Strengths and limitations",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This study’s principal strengths include its large, geographically diverse sample from eight Sudanese states, a high participation rate (84.8%), use of a validated Arabic-language instrument and the inclusion of adults under 40 years, a frequently under-represented group in diabetes epidemiology.\nSeveral limitations must be acknowledged explicitly. First, the absence of biochemical reference data (FPG, HbA1c or OGTT) precludes direct evaluation of the ADA score’s performance against confirmed pre-diabetes. Physician-diagnosed diabetes served as a pragmatic surrogate; all diagnostic performance metrics reflect discrimination for known diabetes rather than pre-diabetes detection. Second, self-reported medical history is subject to recall and social desirability biases. Third, cluster-random sampling was employed across 32 community health centres, but design effects were not formally incorporated into any inferential analysis. SEs and CIs may be underestimated across all χ² tests, regression models and diagnostic performance estimates. Assuming a conservative ICC of 0.05 and mean cluster size of approximately 58, the design effect is estimated at approximately 3.85, implying the effective sample size may be substantially smaller than 1855 and that all reported CIs should be regarded as optimistic bounds. Fourth, community health centre-based recruitment may have introduced selection bias towards health-seeking individuals, limiting generalisability to rural populations. Fifth, the cross-sectional design precludes causal inference. Sixth, age is a direct scoring component of t"
+    },
+    {
+      "chunk_index": 26,
+      "section_index": 15,
+      "section_title": "Strengths and limitations",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ion bias towards health-seeking individuals, limiting generalisability to rural populations. Fifth, the cross-sectional design precludes causal inference. Sixth, age is a direct scoring component of the ADA tool, limiting the independent interpretability of age-stratified risk estimates. Seventh, the threshold of 3.5 was both derived and evaluated on the same dataset, without internal validation such as bootstrap resampling or k-fold cross-validation. The reported sensitivity (59.6%) and specificity (79.7%) at this threshold may therefore be optimistic, reflecting overfitting to the current sample. The threshold must be considered exploratory; prospective external validation against biochemical endpoints in an independent cohort is required before clinical or programmatic recommendation."
+    },
+    {
+      "chunk_index": 27,
+      "section_index": 16,
+      "section_title": "Conclusion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This large, population-based study across eight Sudanese states provides preliminary evidence that the ADA Diabetes Risk Score has moderate screening utility in sub-Saharan African populations (AUC 0.744 at Youden-optimal threshold of 3.5). This threshold demonstrated greater sensitivity than the standard cut-off of ≥5, with an overall NNS of 9.3, improving markedly to 1.1 in those aged over 60 years. Hyperlipidaemia and gestational diabetes emerged as the strongest independent predictors of high-risk classification. These findings are hypothesis-generating; the absence of biochemical confirmation of pre-diabetes is a critical constraint. Furthermore, all diagnostic performance metrics including AUC, sensitivity, specificity and the proposed threshold of 3.5 reflect discrimination for physician-diagnosed diabetes as a pragmatic surrogate, not validation of the ADA score for its intended purpose of pre-diabetes detection. This distinction is fundamental to the interpretation and external applicability of these results. Prospective validation studies incorporating FPG, HbA1c or OGTT are required. Should external validation confirm the utility of a lower threshold in this population, adapting the ADA score for sub-Saharan African settings could offer a scalable, low-cost triage strategy to guide targeted diabetes prevention in resource-limited contexts."
+    }
+  ]
+}

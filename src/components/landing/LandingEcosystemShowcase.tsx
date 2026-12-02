@@ -64,32 +64,32 @@ const FEATURE_PILLARS: FeaturePillar[] = [
   {
     id: 'tri',
     badge: 'PSICOMETRIA CALIBRADA',
-    title: 'Nota TRI & Percentil em Tempo Real',
+    title: 'Percentil TRI & Liga Oficial em Tempo Real',
     subtitle: 'Não conte apenas acertos brutos: saiba sua posição calibrada pela dificuldade de cada item.',
     icon: BarChart3,
-    previewTitle: 'Nota TRI & Percentil em Tempo Real',
+    previewTitle: 'Percentil TRI & Liga Oficial em Tempo Real',
     metric1: {
-      label: 'Nota TRI Estimada',
-      value: '784,6',
-      sub: '+42 pts em 30 dias',
+      label: 'Percentil Oficial',
+      value: 'P86',
+      sub: 'Top 14% da plataforma',
       highlight: true
     },
     metric2: {
-      label: 'Percentil Nacional',
-      value: 'P86 • Ouro',
-      sub: 'Top 14% da especialidade'
+      label: 'Liga Atual',
+      value: 'Diamante',
+      sub: 'Faixa P80 – P89'
     },
     metric3: {
-      label: 'Coerência Pedagógica',
+      label: 'Confiabilidade (2PL)',
       value: '96%',
-      sub: 'Zero perda em questões fáceis'
+      sub: 'Ponderação por dificuldade e SE'
     },
     description:
-      'O motor psicométrico do Hippocampus pondera discriminação, dificuldade e acerto ao acaso: errar uma questão fácil cobrada por 85% dos candidatos impacta mais sua nota TRI do que um item raro de subespecialidade.',
+      'O motor psicométrico 2PL Bayesiano do Hippocampus pondera dificuldade do item (Fácil, Médio e Difícil), erro padrão (SE) e volume amostral: errar uma questão fácil pesa mais no seu percentil do que um item raro de subespecialidade.',
     checkmarks: [
-      'Modelo psicométrico TRI alinhado ao ENARE e Revalida INEP',
-      'Comparação direta com notas de corte por especialidade',
-      'Diagnóstico automático de temas com maior retorno de pontos'
+      'Modelo 2PL Bayesiano com curva normal TRI e cálculo contínuo de percentil',
+      'Ranking provisório (≥100 questões), oficial (≥500) e Liga TRI mensal (≥150/mês)',
+      'Evolução em 8 ligas oficiais de Ferro (0–24) a Ametista (99–100)'
     ]
   },
   {

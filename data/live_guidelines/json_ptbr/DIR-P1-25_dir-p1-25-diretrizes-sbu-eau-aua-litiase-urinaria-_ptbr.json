@@ -1,0 +1,506 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T19:12:37+00:00",
+  "source_type": "official_pdf",
+  "document_sha256": "7f4ab51ad5f7d0a4752f84c8836fdcdb4dbbf7f28d680c188601f31ae9b49e0f",
+  "page_count": 16,
+  "character_count": 37383,
+  "metadata": {
+    "id": "gl_dir_p1_25",
+    "checklist_id": "DIR-P1-25",
+    "slug": "dir-p1-25-diretrizes-sbu-eau-aua-litiase-urinaria-hpb-e-rastreamento-estadiamento-de-cancer-de-prost",
+    "title": "Diretrizes SBU / EAU / AUA: Litíase Urinária, HPB e Rastreamento/Estadiamento de Câncer de Próstata",
+    "organization": "SBU / EAU / AUA",
+    "category": "sociedade_internacional",
+    "priority": "P1",
+    "target_edition": "2024/2025",
+    "original_language": "en",
+    "official_url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-ufmg/saude/protocolos-assistenciais-hc-ufmg-ebserh/PR_153_Abordagem_cancer_prostata_V02.pdf",
+    "doi": null,
+    "especialidade": "Cirurgia Geral",
+    "tema": "Urologia",
+    "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P1\\DIR-P1-25_dir-p1-25-diretrizes-sbu-eau-aua-litiase-urin_7f4ab51a.pdf",
+    "title_ptbr": "Diretrizes SBU / EAU / AUA: Litíase Urinária, HPB e Rastreamento/Estadiamento de Câncer de Próstata"
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "PROTOCOLO CLÍNICO SETORIAL",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Tema: abordagem do câncer de próstata pela Urologia                                          Versão Nº 02\nProtocolo Nº 153                    1ª versão: outubro de 2017                  Atualização: fevereiro de 2024"
+    },
+    {
+      "section_index": 2,
+      "title": "SUMÁRIO",
+      "page_start": 1,
+      "page_end": 2,
+      "content": "INTRODUÇÃO ......................................................................................................................................... 2\nOBJETIVOS .............................................................................................................................................. 2\nCRITÉRIOS DE ADMISSÃO ....................................................................................................................... 2\nFATORES DE RISCO ................................................................................................................................. 2\nSISTEMA DE CLASSIFICAÇÃO E ESTADIAMENTO .................................................................................... 3\nAVALIAÇÃO DIAGNÓSTICA ..................................................................................................................... 4\nEXAMES PARA ESTADIAMENTO DO CÂNCER DE PRÓSTATA ................................................................. 7\nTRATAMENTO PRIMÁRIO DO CÂNCER DE PRÓSTATA ........................................................................... 8\nSEGUIMENTO ....................................................................................................................................... 11\nCRITÉRIOS DE SAÍDA DO PROTOCOLO ................................................................................................. 13\nMONITORAMENTO .............................................................................................................................. 13\nCONFLITOS DE INTERESSE .................................................................................................................... 13\nREFERÊNCIAS ........................................................................................................................................ 13\nSIGLAS .................................................................................................................................................. 15\nHISTÓRICO DAS VERSÕES..................................................................................................................... 16\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n1\nAbordagem do câncer de próstata pela Urologia"
+    },
+    {
+      "section_index": 3,
+      "title": "INTRODUÇÃO",
+      "page_start": 2,
+      "page_end": 2,
+      "content": "O câncer de próstata (CaP) é o tipo mais comum de câncer visceral entre os homens e a segunda\ncausa de morte por câncer na população masculina no Brasil. Atualmente a sobrevida câncer\nespecífica em 5 anos é de 83,4% em média.\nEstimam-se 71.730 casos novos de câncer de próstata anualmente no Brasil para o triênio 2023-2025.\nEsses valores correspondem a um risco estimado de 67,86 casos novos a cada 100.000 homens. O\ncâncer de próstata é o mais incidente entre os homens em todas as regiões do país, segundo o\nInstituto Nacional do Câncer (INCA).\nEsse fato, associado ao aumento da longevidade verificado no Brasil nos últimos anos, torna o câncer\nde próstata um problema de saúde pública que merece preocupação e esforços efetivos das\nautoridades sanitárias. Além disso, por se tratar de uma doença que não existe prevenção bem\nestabelecida e que a melhor estratégia é o diagnóstico precoce, sendo que por outro lado\nconfrontamos diariamente com o diagnóstico e o tratamento excessivos, esse protocolo faz-se\nnecessário para a padronização de ações em nossa instituição."
+    },
+    {
+      "section_index": 4,
+      "title": "OBJETIVOS",
+      "page_start": 2,
+      "page_end": 2,
+      "content": "Padronização de ações nas áreas de prevenção primária e secundária, diagnóstico, tratamento e\nacompanhamento dos pacientes com câncer de próstata no âmbito do Hospital das Clínicas da\nUniversidade Federal de Minas Gerais (HC-UFMG), gerido pela Empresa Brasileira de Serviços\nHospitalares (Ebserh)."
+    },
+    {
+      "section_index": 5,
+      "title": "CRITÉRIOS DE ADMISSÃO",
+      "page_start": 2,
+      "page_end": 2,
+      "content": "• Homens com critérios para o rastreamento do câncer de próstata:\n–  Homens com mais de 50 anos de idade.\n–  Homens com mais de 45 anos de idade e história familiar de câncer de próstata ou raça negra.\n• Homens com diagnóstico de câncer de próstata."
+    },
+    {
+      "section_index": 6,
+      "title": "FATORES DE RISCO",
+      "page_start": 2,
+      "page_end": 3,
+      "content": "No câncer de próstata temos três fatores de risco bem estabelecidos: aumento da idade, origem\nétnica e predisposição genética (hereditariedade); que serão considerados no rastreamento.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n2\nAbordagem do câncer de próstata pela Urologia\nParentes de primeiro grau praticamente dobram o risco de câncer de próstata, além disso, mais ou\nmenos 9% dos pacientes têm câncer de próstata hereditário, definido como mais de 3 familiares\nafetados ou pelo menos 2 familiares com diagnóstico precoce, ou seja, abaixo dos 55 anos."
+    },
+    {
+      "section_index": 7,
+      "title": "SISTEMA DE CLASSIFICAÇÃO E ESTADIAMENTO",
+      "page_start": 3,
+      "page_end": 4,
+      "content": "O objetivo dos sistemas de classificação é combinar pacientes com desfechos similares para\npadronização de condutas.\nQuadro 1 - Estadiamento do câncer de próstata pela classificação Tumor Node Metastasis (TNM) de 2017:\nT – Tumor primário\nTx – o tumor primário não pode ser classificado\nT0 – sem evidências de tumor primário\nT1 – tumor primário não evidente, não palpável ou visível por métodos de imagem\nT1a – achado incidental em menos de 5% de tecido ressecado\nT1b – achado incidental em mais de 5% de tecido ressecado\nT1c – tumor diagnosticado por biópsia da próstata por agulha\nT2 – tumor confinado na próstata\nT2a – tumor compromete metade de um lobo da próstata ou menos\nT2b – tumor compromete mais da metade de um lobo da próstata\nT2c – tumor compromete os dois lobos da próstata\nT3 – tumor estende além da cápsula da próstata, palpável no toque retal (TR)\nT3a – extensão extracapsular da próstata unilateral ou bilateral\nT3b – tumor invade as vesículas seminais\nT4 – tumor fixo na pelve ou invade outras estruturas adjacentes que não as vesículas seminais: esfíncter externo,\nreto, musculo elevador do ânus etc.\nN – Linfonodos regionais                M – Metástase à distância\nMx – metástases à distância não podem ser classificadas\nM0 – ausência de metástase à distância\nNx – linfonodos regionais não podem ser classificados\nM1 – metástases à distância\nN0 – sem metástase em linfonodos regionais\nM1a – linfonodos não regionais\nN1 – metástase em linfonodos regionais\nM1b – metástase óssea\nM1c – outros sítios\nOutro sistema de classificação de risco importante e bastante utilizado, principalmente em ensaios\nclínicos para pareamento, é a classificação por grupos de risco modificada de D’Amico, da European\nAssociation of Urology (EAU), que é subdividida em quatro categorias:\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n3\nAbordagem do câncer de próstata pela Urologia\nQuadro 2 – Classificação por grupos de risco modificada de d’Amico:\nRisco baixo: PSA < 10 ng/ml, e Gleason Score (GS) < 7 (ISUP 1) e estadiamento* cT1-T2a\nRisco intermediário: PSA: 10-20 ng/ml, ou GS 7 (ISUP 2 ou 3) ou cT2b\nRisco alto: PSA > 20 ng/ml ou GS > 7 (ISUP 4 ou 5) ou cT2c\nLocalmente avançado: qualquer PSA, qualquer GS e cT3-T4** ou N1***\n* estadiamento baseado na classificação TNM, onde c = câncer\n** baseado no TR\n*** baseado em tomografia computadorizada (TC) ou cintilografia óssea de corpo inteiro (CO)\nPSA: Antígeno Prostático Específico; ISUP: International Society of Urological Pathology; TR: toque retal"
+    },
+    {
+      "section_index": 8,
+      "title": "AVALIAÇÃO DIAGNÓSTICA",
+      "page_start": 4,
+      "page_end": 7,
+      "content": "Rastreamento do Câncer de Próstata\nA detecção precoce é motivada pela possibilidade de diminuição da mortalidade pelo câncer de\npróstata mantendo-se, pelo menos, a mesma qualidade de vida.\nDevemos ainda ter em mente que o rastreamento do câncer de próstata é um dos assuntos mais\ncontroversos da Urologia e que, neste mesmo rastreamento, podemos incorrer no diagnóstico de\nlesões indolentes (overdiagnosis) e orientar procedimentos desnecessários (overtreatment). Outro\nponto interessante é que, a despeito da preocupação, o instrumento de rastreamento e diagnóstico\n(toque retal, PSA e ultrassom transretal – USTR – com biópsia) não causou nenhum óbito em mais de\n341.000 pacientes participantes de uma coorte.\nUma metanálise recente da Cochrane evidenciou que o rastreamento está associado a um aumento\nna detecção do CaP e ao diagnóstico da doença  localizada. Para  tanto, uma abordagem\nindividualizada e adaptada por fatores de risco para a detecção precoce do câncer de próstata deve\nser oferecida para homens bem informados com boa performance status e com pelo menos 10 anos\nde expectativa de vida (nomogramas em https://www.mskcc.org/nomograms/prostate). Essa\nabordagem diagnóstica é baseada no exame de PSA sanguíneo e no exame digital retal da próstata\n(TR). O rastreamento deve ser oferecido para homens com risco elevado de câncer de próstata, e\nesses grupos são:\n• Homens com mais de 50 anos de idade;\n• Homens com mais de 45 anos de idade e história familiar de câncer de próstata ou raça negra;\n• Homens com PSA > 1 ng/ml aos 40 anos de idade;\n• Homens com PSA > 2 ng/ml aos 60 anos de idade;\n• Homens com breast cancer gene (BRCA)1/BRCA2 + aos 40 anos de idade.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n4\nAbordagem do câncer de próstata pela Urologia\nO prazo do rastreamento deve ser adaptado de acordo com os fatores de risco. A Sociedade Brasileira\nde Urologia (SBU) recomenda atualmente uma base anual juntamente com a American Urological\nAssociation (AUA). A European Association of Urology (EAU) recomenda uma base bienal para\naqueles com fatores de risco e até de 8 em 8 anos para os homens sem nenhum fator de risco. Para\nfins do protocolo adotaremos o prazo anual para o rastreio como orientado pela SBU.\nO rastreamento deve ser interrompido nos pacientes com expectativa de vida < 10 anos, para isso as\ncomorbidades e a performance status são mais importantes do que uma dada idade cronológica.\nDiagnóstico Clínico\nO diagnóstico do câncer de próstata é iniciado na suspeita clínica frente ao TR e a mensuração dos\nníveis de PSA. Em 18% dos casos, o diagnóstico é realizado com o TR sem considerar os valores do\nPSA, e a chance de diagnóstico com a alteração do TR é de 30% no caso de PSA ≤ 2,00 ng/ml.\nO uso do PSA revolucionou o diagnóstico do CaP. O PSA é órgão específico, mas não câncer específico,\nmesmo assim, o PSA é o melhor preditor para o diagnóstico do CaP, com uma performance melhor\nque o TR e o USTR simples.\nOs níveis de PSA têm correlação com a probabilidade de diagnóstico de câncer de próstata e com a\nprobabilidade de diagnóstico de CaP agressivo (tabela 1).\nTabela 1 – Correlação entre PSA, risco de CaP e risco de Gleason ≥ 7:\nPSA (ng/ml)                         Risco de CaP (%)                 Risco de CaP Gleason ≥ 7 (%)\n0,0 a 0,5                                 6,6                                    0,8\n0,6 a 1,0                               10,1                              1\n1,1 a 2,0                            17                               2\n2,1 a 3,0                               23,9                                   4,6\n3,1 a 4,0                               26,9                                   6,7\nOutros marcadores tais como densidade do PSA, velocidade do PSA, PSA doubling time, prostate\nhealth index, e o prostate cancer antigen 3 (PCA3) são bastante discutidos em séries recentes de\ntrabalhos científicos, não aumentando de maneira importante a sensibilidade e especificidade do\ndiagnóstico. Sendo assim, não serão endossados neste protocolo. O PCA3, não disponível no Sistema\nÚnico de Saúde (SUS), tem valor no seguimento e decisão propedêutica dos pacientes com primeira\nbiópsia prostática negativa.\nA relação de PSA livre/total, por outro lado, pode ser bem empregada na diferenciação da hiperplasia\nprostática benigna (HPB) e CaP nos pacientes com TR normal e PSA entre 4-10 ng/ml. Nos pacientes\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n5\nAbordagem do câncer de próstata pela Urologia\ncom esses critérios, uma relação livre/total < 0,10 (10%) está associada a 56% de diagnóstico de CaP\ne uma relação livre/total > 0,25 (25%) está associada ao diagnóstico de CaP em menos de 8% dos\ncasos. Este marcador não foi validado para a faixa de PSA < 4 ng/ml ou > 10 ng/ml.\nRecentemente, a ressonância magnética (RM) da próstata multiparamétrica ganhou destaque em\ndiversos cenários do diagnóstico e manejo do câncer de próstata. Ela estratifica os pacientes em\ngrupos de risco para câncer de próstata clinicamente significativo (ISUP ≥ 7) com graduação de 1 a 5,\nonde 1 e 2 são de baixo risco, 3 de risco indeterminado e 4 e 5 com risco aumentado para câncer de\npróstata clinicamente significativo. Sendo assim, aos pacientes com PSA > 3 ng/ml e suspeita de\ncâncer de próstata, deve ser oferecido a RM da próstata multiparamétrica e, para aqueles com risco\naumentado (Pi-Rads 3,4 e 5), a biópsia da próstata.\nOutra ferramenta que está sendo bastante estudada recentemente são os marcadores genéticos.\nHomens com mutação genética germinativa do BRCA1/BRCA2 têm risco aumentado de câncer de\npróstata e geralmente têm um prognóstico pio"
+    },
+    {
+      "section_index": 9,
+      "title": "EXAMES PARA ESTADIAMENTO DO CÂNCER DE PRÓSTATA",
+      "page_start": 7,
+      "page_end": 8,
+      "content": "Qualquer grupo de risco\n•  Qualquer propedêutica deve ser solicitada se houver chance de mudança no manejo do paciente.\nO contrário também é válido, nenhuma propedêutica deve ser solicitada se não modificar o manejo\nclínico do paciente.\n•  Para estadiamento local a TC e o USTR não estão indicados.\n• A tomografia por emissão de pósitrons (PET) com colina (PET-colina) também não deve ser\nutilizado para o estadiamento local bem como o PET com antígeno de membrana específico para\npróstata (PET-PSMA), que não são disponíveis no SUS.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n7\nAbordagem do câncer de próstata pela Urologia\nGrupo de baixo risco\n• Nenhum método de imagem é recomendado para o estadiamento.\nGrupo de risco intermediário\n• Nos pacientes com predomínio de Gleason 4 (graduação 3 – ISUP 2014) a cintilografia óssea de\ncorpo inteiro pode ser solicitada, bem como imagens planares.\nGrupo de alto risco\n• RM multiparamétrica da próstata pode ser solicitada para estadiamento local.\n•  TC, RM e cintilografia óssea podem ser utilizados para estadiamento linfonodal e detecção de\nmetástases à distância."
+    },
+    {
+      "section_index": 10,
+      "title": "TRATAMENTO PRIMÁRIO DO CÂNCER DE PRÓSTATA",
+      "page_start": 8,
+      "page_end": 11,
+      "content": "No tratamento primário do câncer de próstata os pacientes elegíveis para diversas modalidades de\ntratamento (vigilância ativa, cirurgia, radioterapia etc.) devem ter todos os métodos discutidos e\napresentados e o consentimento livre e esclarecido (TCLE) deve ser entregue e assinado pelo\npaciente ou seu representante legal após esclarecimento das dúvidas. Utiliza-se como referência os\nmodelos de TCLE da SBU.\nPara todos os pacientes candidatos ao tratamento cirúrgico com prostatectomia radical, todas as\nmodalidades (aberta, laparoscópica e robótica) são aceitas. A técnica robótica recentemente provou\nter desfechos secundários, continência e disfunção erétil, melhores que as outras técnicas em\ntrabalhos bem  desenhados.  As  modalidades minimamente  invasivas,  laparoscopia  pura e\nlaparoscopia assistida por robô, tem melhores desfechos secundários, menos sangramento, menor\nnecessidade de transfusão sanguínea, retorno precoce ao trabalho dentre  outros, quando\ncomparadas com a cirurgia convencional.\nA radioterapia externa pode ser oferecida para todos os grupos de risco de pacientes com câncer de\npróstata não metastático.\nNa  vigilância  ativa, os pacientes alocados devem ser possíveis candidatos para  cirurgia ou\nradioterapia e todas as modalidades devem ser discutidas. Os critérios para a vigilância ativa em\nnosso serviço são: pacientes de baixo risco, com expectativa de vida > 10 anos, cT1, PSA ≤ 10 ng/ml,\nGleason ≤ 6, ≤ 2 fragmentos da biópsia positivos com ≤ 50% de envolvimento em cada um e um PSA-\nDT > 3 anos (PSA doubling time).\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n8\nAbordagem do câncer de próstata pela Urologia\nEsses pacientes devem ser aconselhados quanto à mudança da conduta para tratamento se\nnecessário e o seguimento é feito com PSA, TR e biópsias prostáticas repetidas. Esse seguimento\nainda não está bem definido na literatura quanto aos intervalos e adotaremos o utilizado na série\nmais antiga atualmente vigente (vide “Seguimento”).\nAtualmente a RM multiparamétrica da próstata está ganhando evidência como passo importante na\nvigilância ativa.\nA observação deve ser oferecida para pacientes com baixa expectativa de vida (< 10 anos) e para os\nnão elegíveis para tratamento local curativo. O tratamento paliativo nessa modalidade deve ser\niniciado com base nos sintomas e na progressão da doença.\nCâncer de próstata de baixo risco\n•  Observação (Watchful Waiting): pode ser oferecido para pacientes não elegíveis para tratamento\ncurativo local ou para pacientes com pequena expectativa de vida (< 10 anos).\n•  Vigilância Ativa (Active Surveillance) é uma opção para os pacientes com baixo risco de progressão,\nou seja, > 10 anos de expectativa de vida, cT1, PSA ≤ 10ng/ml, biópsia com escore de Gleason ≤ 6, ≤\n2 fragmentos positivos com envolvimento ≤ 50% e PSA-DT > 3 anos.\n•  Prostatectomia radical: pode ser oferecido para paciente com ≥ 10 anos de expectativa de vida.\n•  Radioterapia: pode ser oferecido para paciente com ≥ 10 anos de expectativa de vida.\n•  Crioterapia/High Intensity Focused Ultrasound (HIFU): opção não disponível em nosso serviço, de\ncaráter investigacional.\n•  Hormonioterapia Adjuvante: não é uma opção.\nCâncer de próstata de risco intermediário\n•  Observação (Watchful Waiting): pode ser oferecido para pacientes não elegíveis para tratamento\ncurativo local ou para pacientes com pequena expectativa de vida (<10 anos).\n•  Vigilância ativa (Active Surveillance): não é uma opção, apenas protocolos de pesquisa.\n•  Prostatectomia radical: pode ser oferecido para pacientes com ≥ 10 anos de expectativa de vida\nsendo que a linfadenectomia estendida (adequada) está indicada.\n•  Radioterapia: pode ser oferecido em combinação com hormonioterapia por até 6 meses.\n•  Crioterapia/HIFU: opção não disponível em nosso serviço, de caráter investigacional.\n•  Hormonioterapia adjuvante: não é uma opção.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n9\nAbordagem do câncer de próstata pela Urologia\nCâncer de próstata de risco alto\n• Observação (Watchful Waiting): pode ser oferecido para pacientes não elegíveis para tratamento\ncurativo local ou para pacientes com pequena expectativa de vida (<10 anos).\n• Vigilância ativa (Active Surveillance): não é uma opção.\n• Prostatectomia radical: pode ser oferecido para pacientes com ≥ 10 anos de expectativa de vida\nsendo que a linfadenectomia estendida (adequada) está indicada.\n• Radioterapia: pode ser oferecido em combinação com hormonioterapia por até 3 anos.\n• Crioterapia/HIFU: não é uma opção.\n• Hormonioterapia adjuvante: não é uma opção.\nNos pacientes de alto risco ou doença localmente avançada e M0 que não são elegíveis para nenhum\ntratamento local o uso de androgênioterapia deve ser postergado nos pacientes assintomáticos com\nPSADT > 12 meses e PSA < 50 ng/ml, nos casos de tumores diferenciados.\nCâncer de próstata cN+\nEm pacientes com câncer de próstata e suspeita clínica forte de comprometimento linfonodal (cN+)\na radioterapia externa pode ser oferecida com hormonioterapia de longo prazo, assim como a\nprostatectomia radical.\nCâncer de próstata pN+\nUma conduta expectante pode ser oferecida se o paciente foi submetido a uma linfadenectomia\nadequada e apresentou ≤ 2  linfonodos comprometidos, PSA <  0,1 ng/ml e ausência de\ncomprometimento  extranodal. A  hormonioterapia  adjuvante  (castração medicamentosa ou\ncirúrgica) pode ser oferecida nos pacientes com linfonodos positivos após linfadenectomia adequada\nno tratamento de câncer de próstata.\nA radioterapia adjuvante também pode ser oferecida para os pacientes pN+, sendo que os principais\ncritérios são ressecção R1, GS"
+    },
+    {
+      "section_index": 11,
+      "title": "SEGUIMENTO",
+      "page_start": 11,
+      "page_end": 13,
+      "content": "Após um PSA indetectável no paciente submetido a prostatectomia radical, um PSA > 0,2 ng/ml,\nconfirmado está associado a recidiva bioquímica e da doença.\nNo caso da radioterapia, um PSA > 2 ng/ml acima do “nadir” (Phoenix) é o melhor parâmetro de\nrecorrência.\nVigilância Ativa\nO seguimento na vigilância ativa é baseado na re-biópsia, TR e medidas seriadas do PSA. Alguns\nprotocolos existem, mas o momento ideal e os intervalos ideais ainda não são conhecidos.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n11\nAbordagem do câncer de próstata pela Urologia\nNas séries com maior tempo de seguimento, as taxas de abandono da vigilância ativa variam de 14%\na 40% e 40% a 60% em 5 anos e 10 anos, respectivamente.\nNo HC-UFMG, os retornos são feitos a cada 6 meses com PSA e TR, sendo necessária a revisão de\nlâminas da biópsia da próstata por patologista do serviço. A re-biópsia é solicitada com 12 meses ou\nantes, se alguma alteração assim ditar essa conduta no seguimento clínico. O paciente é orientado a\ndeixar a vigilância ativa se qualquer sinal de progressão surgir.\nA RM deverá ser solicitada no primeiro ano, idealmente antes da re-biópsia, e os prazos para\nrepetição ou condutas baseadas exclusivamente em resultados da RM ainda são pouco estudados.\nProstatectomia Radical\nNeste caso, observar a cartilha específica do serviço de Urologia do HC-UFMG/Ebserh com\norientações ao paciente:\n•  Retorno para retirada da sonda de Foley entre 7 e 10 dias após a cirurgia. Nesse retorno será\nprescrito antibioticoterapia de curta duração para provável ITU por uso prolongado da sonda.\n• Outro retorno com 6 semanas após a cirurgia, com PSA e rotina de urina e urocultura.\n• Após os dois primeiros retornos, retorno com 3 meses, 6 meses e 1 ano, a partir daí, de 6 em 6\nmeses até o 3º ano e anual a seguir com PSA. Esse seguimento pode ser alterado, antecipado, em\ndecorrência de alterações no PSA ou demanda do próprio paciente.\n• Exames de imagem rotineiros não são recomendados, nem necessários, a não ser quando\nexclusivamente orientados pela clínica (exemplo: dor óssea).\nRadioterapia\nMesmo aplicado para a prostatectomia radical.\nRadioterapia Adjuvante x Radioterapia de Resgate\nA radioterapia de resgate com PSA ≤ 0,5 ng/ml pode ser oferecida para o paciente no caso de recidiva\nbioquímica após prostatectomia radical, a recidiva bioquímica é considerada, em nosso serviço, como\num PSA ≥ 0,20 ng/ml confirmado com outra medida. Quanto mais precoce a radioterapia de resgate\nfor iniciada, melhor será o resultado do tratamento.\nA radioterapia adjuvante não é mais uma opção recomendada no serviço após a metanálise CORAL,\nsendo uma exceção o paciente com pN+ após prostatectomia radical mencionado no texto acima.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n12\nAbordagem do câncer de próstata pela Urologia"
+    },
+    {
+      "section_index": 12,
+      "title": "CRITÉRIOS DE SAÍDA DO PROTOCOLO",
+      "page_start": 13,
+      "page_end": 13,
+      "content": "•  Óbito do paciente.\n•  Desejo do paciente ou médico assistente (justificado)."
+    },
+    {
+      "section_index": 13,
+      "title": "MONITORAMENTO",
+      "page_start": 13,
+      "page_end": 13,
+      "content": "• Número da Comissão Municipal de Oncologia (CMO) para tratamento de câncer de próstata\natendidas no ambulatório.\n• Número de prostatectomias radicais realizadas.\n• Tempo do atendimento com autorização de internação hospitalar (AIH) liberada até a realização\nda prostatectomia.\n• Número de bloqueios androgênicos cirúrgicos (orquiectomia).\n• Tempo do atendimento com AIH liberada até a realização da orquiectomia."
+    },
+    {
+      "section_index": 14,
+      "title": "CONFLITOS DE INTERESSE",
+      "page_start": 13,
+      "page_end": 13,
+      "content": "Os participantes declaram não haver conflito de interesse."
+    },
+    {
+      "section_index": 15,
+      "title": "REFERÊNCIAS",
+      "page_start": 13,
+      "page_end": 15,
+      "content": "AUA Guideline: Castration Resistant Prostate Cancer. Disponível em:\n<https://www.auanet.org/education/guidelines/castration-resistant-prostate-cancer.cfm>. Acesso\nem: 12 set. 2023.\nAUA Guideline: Prostate Cancer Detection. Disponível em:\n<https://www.auanet.org/education/guidelines/prostate-cancer-detection.cfm>. Acesso em: 12\nset. 2023.\nAUA Guideline: Prostate Cancer. Disponível em:\n<https://www.auanet.org/education/guidelines/prostate-cancer-detection.cfm>. Acesso em: 12\nset. 2023.\nAUA Guideline: Prostate Cancer. Disponível em:\n<https://www.auanet.org/education/guidelines/prostate-cancer.cfm>. Acesso em: 12 set. 2023.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n13\nAbordagem do câncer de próstata pela Urologia\nAUA Guideline: Radiation After Prostatectomy. Disponível em:\n<https://www.auanet.org/education/guidelines/radiation-after-prostatectomy.cfm>. Acesso em:\n12 set. 2023.\nEAU Guideline: Prostate Cancer. Disponível em: <http://uroweb.org/guideline/prostate-cancer/>.\nAcesso em: 12 set. 2023.\nEstimativa 2023: Incidência de câncer no Brasil. Disponível em: <https://\nhttp://www.inca.gov.br/estimativa/2023/>. Acesso em: 12 set. 2023.SIGLAS\nMSKCC nomograms. Disponível em: <https://www.mskcc.org/nomograms/prostate>. Acesso em:\n12 set. 2023.\nWEIN, Alan J. KAVOUSSI, Louis R. PARTIN, Alan W. PETERS, Craig A. Campbell-Walsh Urology,\nVolume 3, 11. ed. Filadélfia/PA, Elsevier, 2015.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n14\nAbordagem do câncer de próstata pela Urologia"
+    },
+    {
+      "section_index": 16,
+      "title": "SIGLAS",
+      "page_start": 15,
+      "page_end": 16,
+      "content": "AIH         Autorização de internação hospitalar\nASAP        Proliferação Acinar Pequena Atípica (Atypical Small Acinar Proliferation)\nAUA        Associação Urológica Americana (American Urological Association)\nBRCA        Gene do Câncer de Mama (Breast Cancer Gene)\nCaP        Câncer de Próstata\nCO           Cintilografia Óssea de Corpo Inteiro\nEAU        Associação Europeia de Urologia (European Association of Urology)\nEbserh     Empresa Brasileira de Serviços Hospitalares\nERSPC      Estudo Europeu Randomizado de Rastreamento do Câncer de Próstata (European Randomized Study of Screening for Prostate Cancer)\nGS         Escore de Gleason (Gleason Score)\nHC-UFMG   Hospital das Clínicas da Universidade Federal de Minas Gerais\nHIFU        Ultrassom Focalizado de Alta Intensidade (High Intensity Focused Ultrasound)\nHPB         Hiperplasia Prostática Benigna\nIMRT        Radioterapia com Intensidade Modulada (Intensity-Modulated Radiation Therapy)\nINCA         Instituto Nacional do Câncer\nISUP         Sociedade Internacional de Patologia Urológica (International Society of Urological Pathology)\nITU          Infecção do Trato Urinário\nLHRH        Hormônio Liberador do Hormônio Luteinizante (Luteinizing Hormone-Releasing Hormone)\nmCRPC      Câncer de Próstata Metastático Resistente à Castração (Metastatic Castration Resistant Prostate Cancer)\nPCA3        Antígeno 3 do Câncer de Próstata (Prostate Cancer Antigen 3)\nPET         Tomografia por Emissão de Pósitrons (Positron Emission Tomography)\nPIN          Neoplasia Intraepitelial Prostática (Prostatic Intraepithelial Neoplasia)\nPSA         Antígeno Prostático Específico\nPSADT     Tempo de Duplicação do PSA (PSA doubling time)\nRM         Ressonância Magnética\nRTU        Ressecção Transuretral\nSBU        Sociedade Brasileira de Urologia\nSUS         Sistema Único de Saúde\nTC          Tomografia Computadorizada\nTCLE       Termo de Consentimento Livre e Esclarecido\nTNM      Tumor, Linfonodo, Metástase (Tumor Node Metastasis)\nTR         Toque retal\nUSTR        Ultrassonografia trans-retal\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n15\nAbordagem do câncer de próstata pela Urologia"
+    },
+    {
+      "section_index": 17,
+      "title": "HISTÓRICO DAS VERSÕES",
+      "page_start": 16,
+      "page_end": 16,
+      "content": "1ª versão\n•  Elaborada em 2017 por Anderson de Oliveira Galvão.\n•  Avaliada em 2017 pela Equipe de Urologia do HC-UFMG/Ebserh.\n• Aprovada em outubro de 2017 por Andrea Maria Silveira, gerente de Atenção à Saúde e diretora\ntécnica.\n2ª versão\n•  Elaborada por Anderson de Oliveira Galvão.\n•  Avaliada pela Equipe de Urologia do HC-UFMG/Ebserh.\n• Aprovada em fevereiro de 2024 por Vandack Alencar Nobre Júnior, gerente de Atenção à Saúde e\ndiretor técnico.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n16"
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 3,
+      "headers": [
+        "",
+        "T – Tumor primário",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        [
+          "Tx – o tumor primário não pode ser classificado T0 – sem evidências de tumor primário T1 – tumor primário não evidente, não palpável ou visível por métodos de imagem T1a – achado incidental em menos de 5% de tecido ressecado T1b – achado incidental em mais de 5% de tecido ressecado T1c – tumor diagnosticado por biópsia da próstata por agulha T2 – tumor confinado na próstata T2a – tumor compromete metade de um lobo da próstata ou menos T2b – tumor compromete mais da metade de um lobo da próstata T2c – tumor compromete os dois lobos da próstata T3 – tumor estende além da cápsula da próstata, palpável no toque retal (TR) T3a – extensão extracapsular da próstata unilateral ou bilateral T3b – tumor invade as vesículas seminais T4 – tumor fixo na pelve ou invade outras estruturas adjacentes que não as vesículas seminais: esfíncter externo, reto, musculo elevador do ânus etc.",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "N – Linfonodos regionais",
+          "",
+          "",
+          "M – Metástase à distância",
+          ""
+        ],
+        [
+          "Nx – linfonodos regionais não podem ser classificados N0 – sem metástase em linfonodos regionais N1 – metástase em linfonodos regionais",
+          "",
+          "",
+          "Mx – metástases à distância não podem ser classificadas M0 – ausência de metástase à distância M1 – metástases à distância M1a – linfonodos não regionais M1b – metástase óssea M1c – outros sítios",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "table_index": 2,
+      "page": 5,
+      "headers": [
+        "PSA (ng/ml)",
+        "Risco de CaP (%)",
+        "Risco de CaP Gleason ≥ 7 (%)"
+      ],
+      "rows": [
+        [
+          "0,0 a 0,5",
+          "6,6",
+          "0,8"
+        ],
+        [
+          "0,6 a 1,0",
+          "10,1",
+          "1"
+        ],
+        [
+          "1,1 a 2,0",
+          "17",
+          "2"
+        ],
+        [
+          "2,1 a 3,0",
+          "23,9",
+          "4,6"
+        ],
+        [
+          "3,1 a 4,0",
+          "26,9",
+          "6,7"
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [
+    {
+      "filename": "dir-p1-25_p1_fig1_0b01e8657f55.webp",
+      "local_path": "D:\\bancoresidencia\\data\\live_guidelines\\images_webp\\DIR-P1-25\\dir-p1-25_p1_fig1_0b01e8657f55.webp",
+      "page": 1,
+      "width": 445,
+      "height": 220,
+      "sha256_12": "0b01e8657f55",
+      "caption_hint": null
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "PROTOCOLO CLÍNICO SETORIAL",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Tema: abordagem do câncer de próstata pela Urologia                                          Versão Nº 02\nProtocolo Nº 153                    1ª versão: outubro de 2017                  Atualização: fevereiro de 2024"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 2,
+      "section_title": "SUMÁRIO",
+      "page_start": 1,
+      "page_end": 2,
+      "text": "INTRODUÇÃO ......................................................................................................................................... 2\nOBJETIVOS .............................................................................................................................................. 2\nCRITÉRIOS DE ADMISSÃO ....................................................................................................................... 2\nFATORES DE RISCO ................................................................................................................................. 2\nSISTEMA DE CLASSIFICAÇÃO E ESTADIAMENTO .................................................................................... 3\nAVALIAÇÃO DIAGNÓSTICA ..................................................................................................................... 4\nEXAMES PARA ESTADIAMENTO DO CÂNCER DE PRÓSTATA ................................................................. 7\nTRATAMENTO PRIMÁRIO DO CÂNCER DE PRÓSTATA ........................................................................... 8\nSEGUIMENTO ....................................................................................................................................... 11\nCRITÉRIOS DE SAÍDA DO PROTOCOLO ................................................................................................. 13\nMONITORAMENTO .............................................................................................................................. 13\nCONFLITOS DE INTERESSE ..............................................."
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 2,
+      "section_title": "SUMÁRIO",
+      "page_start": 1,
+      "page_end": 2,
+      "text": ".............................................................................................................................. 13\nCONFLITOS DE INTERESSE .................................................................................................................... 13\nREFERÊNCIAS ........................................................................................................................................ 13\nSIGLAS .................................................................................................................................................. 15\nHISTÓRICO DAS VERSÕES..................................................................................................................... 16\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n1\nAbordagem do câncer de próstata pela Urologia"
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 3,
+      "section_title": "INTRODUÇÃO",
+      "page_start": 2,
+      "page_end": 2,
+      "text": "O câncer de próstata (CaP) é o tipo mais comum de câncer visceral entre os homens e a segunda\ncausa de morte por câncer na população masculina no Brasil. Atualmente a sobrevida câncer\nespecífica em 5 anos é de 83,4% em média.\nEstimam-se 71.730 casos novos de câncer de próstata anualmente no Brasil para o triênio 2023-2025.\nEsses valores correspondem a um risco estimado de 67,86 casos novos a cada 100.000 homens. O\ncâncer de próstata é o mais incidente entre os homens em todas as regiões do país, segundo o\nInstituto Nacional do Câncer (INCA).\nEsse fato, associado ao aumento da longevidade verificado no Brasil nos últimos anos, torna o câncer\nde próstata um problema de saúde pública que merece preocupação e esforços efetivos das\nautoridades sanitárias. Além disso, por se tratar de uma doença que não existe prevenção bem\nestabelecida e que a melhor estratégia é o diagnóstico precoce, sendo que por outro lado\nconfrontamos diariamente com o diagnóstico e o tratamento excessivos, esse protocolo faz-se\nnecessário para a padronização de ações em nossa instituição."
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 4,
+      "section_title": "OBJETIVOS",
+      "page_start": 2,
+      "page_end": 2,
+      "text": "Padronização de ações nas áreas de prevenção primária e secundária, diagnóstico, tratamento e\nacompanhamento dos pacientes com câncer de próstata no âmbito do Hospital das Clínicas da\nUniversidade Federal de Minas Gerais (HC-UFMG), gerido pela Empresa Brasileira de Serviços\nHospitalares (Ebserh)."
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 5,
+      "section_title": "CRITÉRIOS DE ADMISSÃO",
+      "page_start": 2,
+      "page_end": 2,
+      "text": "• Homens com critérios para o rastreamento do câncer de próstata:\n–  Homens com mais de 50 anos de idade.\n–  Homens com mais de 45 anos de idade e história familiar de câncer de próstata ou raça negra.\n• Homens com diagnóstico de câncer de próstata."
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 6,
+      "section_title": "FATORES DE RISCO",
+      "page_start": 2,
+      "page_end": 3,
+      "text": "No câncer de próstata temos três fatores de risco bem estabelecidos: aumento da idade, origem\nétnica e predisposição genética (hereditariedade); que serão considerados no rastreamento.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n2\nAbordagem do câncer de próstata pela Urologia\nParentes de primeiro grau praticamente dobram o risco de câncer de próstata, além disso, mais ou\nmenos 9% dos pacientes têm câncer de próstata hereditário, definido como mais de 3 familiares\nafetados ou pelo menos 2 familiares com diagnóstico precoce, ou seja, abaixo dos 55 anos."
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 7,
+      "section_title": "SISTEMA DE CLASSIFICAÇÃO E ESTADIAMENTO",
+      "page_start": 3,
+      "page_end": 4,
+      "text": "O objetivo dos sistemas de classificação é combinar pacientes com desfechos similares para\npadronização de condutas.\nQuadro 1 - Estadiamento do câncer de próstata pela classificação Tumor Node Metastasis (TNM) de 2017:\nT – Tumor primário\nTx – o tumor primário não pode ser classificado\nT0 – sem evidências de tumor primário\nT1 – tumor primário não evidente, não palpável ou visível por métodos de imagem\nT1a – achado incidental em menos de 5% de tecido ressecado\nT1b – achado incidental em mais de 5% de tecido ressecado\nT1c – tumor diagnosticado por biópsia da próstata por agulha\nT2 – tumor confinado na próstata\nT2a – tumor compromete metade de um lobo da próstata ou menos\nT2b – tumor compromete mais da metade de um lobo da próstata\nT2c – tumor compromete os dois lobos da próstata\nT3 – tumor estende além da cápsula da próstata, palpável no toque retal (TR)\nT3a – extensão extracapsular da próstata unilateral ou bilateral\nT3b – tumor invade as vesículas seminais\nT4 – tumor fixo na pelve ou invade outras estruturas adjacentes que não as vesículas seminais: esfíncter externo,\nreto, musculo elevador do ânus etc.\nN – Linfonodos regionais                M – Metástase à distância\nMx – metástases à distância não podem ser classificadas\nM0 – ausência de metástase à distância\nNx – linfonodos regionais não podem ser classificados\nM1 – metástases à distância\nN0 – sem metástase em linfonodos regionais\nM1a – linfonodos não regionais\nN1 – metástase em linfonodos regionais\nM1b – metástase óssea\nM1c – outros sítios\nOutro sistema de classificação de risco importante e bastante utilizado, principal"
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 7,
+      "section_title": "SISTEMA DE CLASSIFICAÇÃO E ESTADIAMENTO",
+      "page_start": 3,
+      "page_end": 4,
+      "text": "onais\nM1a – linfonodos não regionais\nN1 – metástase em linfonodos regionais\nM1b – metástase óssea\nM1c – outros sítios\nOutro sistema de classificação de risco importante e bastante utilizado, principalmente em ensaios\nclínicos para pareamento, é a classificação por grupos de risco modificada de D’Amico, da European\nAssociation of Urology (EAU), que é subdividida em quatro categorias:\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n3\nAbordagem do câncer de próstata pela Urologia\nQuadro 2 – Classificação por grupos de risco modificada de d’Amico:\nRisco baixo: PSA < 10 ng/ml, e Gleason Score (GS) < 7 (ISUP 1) e estadiamento* cT1-T2a\nRisco intermediário: PSA: 10-20 ng/ml, ou GS 7 (ISUP 2 ou 3) ou cT2b\nRisco alto: PSA > 20 ng/ml ou GS > 7 (ISUP 4 ou 5) ou cT2c\nLocalmente avançado: qualquer PSA, qualquer GS e cT3-T4** ou N1***\n* estadiamento baseado na classificação TNM, onde c = câncer\n** baseado no TR\n*** baseado em tomografia computadorizada (TC) ou cintilografia óssea de corpo inteiro (CO)\nPSA: Antígeno Prostático Específico; ISUP: International Society of Urological Pathology; TR: toque retal"
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 8,
+      "section_title": "AVALIAÇÃO DIAGNÓSTICA",
+      "page_start": 4,
+      "page_end": 7,
+      "text": "Rastreamento do Câncer de Próstata\nA detecção precoce é motivada pela possibilidade de diminuição da mortalidade pelo câncer de\npróstata mantendo-se, pelo menos, a mesma qualidade de vida.\nDevemos ainda ter em mente que o rastreamento do câncer de próstata é um dos assuntos mais\ncontroversos da Urologia e que, neste mesmo rastreamento, podemos incorrer no diagnóstico de\nlesões indolentes (overdiagnosis) e orientar procedimentos desnecessários (overtreatment). Outro\nponto interessante é que, a despeito da preocupação, o instrumento de rastreamento e diagnóstico\n(toque retal, PSA e ultrassom transretal – USTR – com biópsia) não causou nenhum óbito em mais de\n341.000 pacientes participantes de uma coorte.\nUma metanálise recente da Cochrane evidenciou que o rastreamento está associado a um aumento\nna detecção do CaP e ao diagnóstico da doença  localizada. Para  tanto, uma abordagem\nindividualizada e adaptada por fatores de risco para a detecção precoce do câncer de próstata deve\nser oferecida para homens bem informados com boa performance status e com pelo menos 10 anos\nde expectativa de vida (nomogramas em https://www.mskcc.org/nomograms/prostate). Essa\nabordagem diagnóstica é baseada no exame de PSA sanguíneo e no exame digital retal da próstata\n(TR). O rastreamento deve ser oferecido para homens com risco elevado de câncer de próstata, e\nesses grupos são:\n• Homens com mais de 50 anos de idade;\n• Homens com mais de 45 anos de idade e história familiar de câncer de próstata ou raça negra;\n• Homens com PSA > 1 ng/ml aos 40 anos de idade;\n• Homens com PSA > 2 ng/ml aos 60 anos d"
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 8,
+      "section_title": "AVALIAÇÃO DIAGNÓSTICA",
+      "page_start": 4,
+      "page_end": 7,
+      "text": "anos de idade;\n• Homens com mais de 45 anos de idade e história familiar de câncer de próstata ou raça negra;\n• Homens com PSA > 1 ng/ml aos 40 anos de idade;\n• Homens com PSA > 2 ng/ml aos 60 anos de idade;\n• Homens com breast cancer gene (BRCA)1/BRCA2 + aos 40 anos de idade.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n4\nAbordagem do câncer de próstata pela Urologia\nO prazo do rastreamento deve ser adaptado de acordo com os fatores de risco. A Sociedade Brasileira\nde Urologia (SBU) recomenda atualmente uma base anual juntamente com a American Urological\nAssociation (AUA). A European Association of Urology (EAU) recomenda uma base bienal para\naqueles com fatores de risco e até de 8 em 8 anos para os homens sem nenhum fator de risco. Para\nfins do protocolo adotaremos o prazo anual para o rastreio como orientado pela SBU.\nO rastreamento deve ser interrompido nos pacientes com expectativa de vida < 10 anos, para isso as\ncomorbidades e a performance status são mais importantes do que uma dada idade cronológica.\nDiagnóstico Clínico\nO diagnóstico do câncer de próstata é iniciado na suspeita clínica frente ao TR e a mensuração dos\nníveis de PSA. Em 18% dos casos, o diagnóstico é realizado com o TR sem considerar os valores do\nPSA, e a chance de diagnóstico com a alteração do TR é de 30% no caso de PSA ≤ 2,00 ng/ml.\nO uso do PSA revolucionou o diagnóstico do CaP. O PSA é órgão específico, m"
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 8,
+      "section_title": "AVALIAÇÃO DIAGNÓSTICA",
+      "page_start": 4,
+      "page_end": 7,
+      "text": "o TR sem considerar os valores do\nPSA, e a chance de diagnóstico com a alteração do TR é de 30% no caso de PSA ≤ 2,00 ng/ml.\nO uso do PSA revolucionou o diagnóstico do CaP. O PSA é órgão específico, mas não câncer específico,\nmesmo assim, o PSA é o melhor preditor para o diagnóstico do CaP, com uma performance melhor\nque o TR e o USTR simples.\nOs níveis de PSA têm correlação com a probabilidade de diagnóstico de câncer de próstata e com a\nprobabilidade de diagnóstico de CaP agressivo (tabela 1).\nTabela 1 – Correlação entre PSA, risco de CaP e risco de Gleason ≥ 7:\nPSA (ng/ml)                         Risco de CaP (%)                 Risco de CaP Gleason ≥ 7 (%)\n0,0 a 0,5                                 6,6                                    0,8\n0,6 a 1,0                               10,1                              1\n1,1 a 2,0                            17                               2\n2,1 a 3,0                               23,9                                   4,6\n3,1 a 4,0                               26,9                                   6,7\nOutros marcadores tais como densidade do PSA, velocidade do PSA, PSA doubling time, prostate\nhealth index, e o prostate cancer antigen 3 (PCA3) são bastante discutidos em séries recentes de\ntrabalhos científicos, não aumentando de maneira importante a sensibilidade e especificidade do\ndiagnóstico. Sendo assim, não serão endossados neste protocolo. O PCA3, não disponível no Sistema\nÚnico de Saúde (SUS), tem valor no seguimento e decisão propedêutica dos pacientes com primeira\nbiópsia prostática negativa.\nA relação de PSA livre/"
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 8,
+      "section_title": "AVALIAÇÃO DIAGNÓSTICA",
+      "page_start": 4,
+      "page_end": 7,
+      "text": "neste protocolo. O PCA3, não disponível no Sistema\nÚnico de Saúde (SUS), tem valor no seguimento e decisão propedêutica dos pacientes com primeira\nbiópsia prostática negativa.\nA relação de PSA livre/total, por outro lado, pode ser bem empregada na diferenciação da hiperplasia\nprostática benigna (HPB) e CaP nos pacientes com TR normal e PSA entre 4-10 ng/ml. Nos pacientes\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n5\nAbordagem do câncer de próstata pela Urologia\ncom esses critérios, uma relação livre/total < 0,10 (10%) está associada a 56% de diagnóstico de CaP\ne uma relação livre/total > 0,25 (25%) está associada ao diagnóstico de CaP em menos de 8% dos\ncasos. Este marcador não foi validado para a faixa de PSA < 4 ng/ml ou > 10 ng/ml.\nRecentemente, a ressonância magnética (RM) da próstata multiparamétrica ganhou destaque em\ndiversos cenários do diagnóstico e manejo do câncer de próstata. Ela estratifica os pacientes em\ngrupos de risco para câncer de próstata clinicamente significativo (ISUP ≥ 7) com graduação de 1 a 5,\nonde 1 e 2 são de baixo risco, 3 de risco indeterminado e 4 e 5 com risco aumentado para câncer de\npróstata clinicamente significativo. Sendo assim, aos pacientes com PSA > 3 ng/ml e suspeita de\ncâncer de próstata, deve ser oferecido a RM da próstata multiparamétrica e, para aqueles com risco\naumentado (Pi-Rads 3,4 e 5), a biópsia da próstata.\nOutra ferramenta que est"
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 8,
+      "section_title": "AVALIAÇÃO DIAGNÓSTICA",
+      "page_start": 4,
+      "page_end": 7,
+      "text": "> 3 ng/ml e suspeita de\ncâncer de próstata, deve ser oferecido a RM da próstata multiparamétrica e, para aqueles com risco\naumentado (Pi-Rads 3,4 e 5), a biópsia da próstata.\nOutra ferramenta que está sendo bastante estudada recentemente são os marcadores genéticos.\nHomens com mutação genética germinativa do BRCA1/BRCA2 têm risco aumentado de câncer de\npróstata e geralmente têm um prognóstico pior da doença quando diagnosticada.\nO diagnóstico definitivo é realizado no exame histopatológico da peça oriunda da biópsia transrretal\nda próstata (USTR com biópsia da próstata), fragmentos da ressecção transuretral (RTU) da próstata\nou do espécime cirúrgico da prostatectomia simples realizada na vigência de hiperplasia benigna da\npróstata, sendo os dois últimos achados incidentais.\nA decisão de prosseguir com a propedêutica e estadiamento deve ser norteada pelas opções\nterapêuticas disponíveis para o paciente, levando sempre em conta a idade do paciente e suas\ncomorbidades.\n• A RTU de próstata não deve ser usada para o diagnóstico do câncer de próstata.\n• A graduação histológica deve ser realizada de acordo com a graduação de Gleason modificada\npela ISUP 2005 e posteriormente pela ISUP 2014.\n• A biópsia deve ser orientada pelo TR da próstata, os valores do PSA e o resultado da RM de\npróstata.\n•  Biópsias da zona de transição não são recomendadas inicialmente, a biópsia de sextante é\nadequada desde que obtenha amostras bilaterais do ápice à base da próstata em próstatas pequenas\n(< 30 ml), para próstatas maiores (30-40 ml) 8 fragmentos devem ser amostrados e idealmente entre\n10-12"
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 8,
+      "section_title": "AVALIAÇÃO DIAGNÓSTICA",
+      "page_start": 4,
+      "page_end": 7,
+      "text": "dequada desde que obtenha amostras bilaterais do ápice à base da próstata em próstatas pequenas\n(< 30 ml), para próstatas maiores (30-40 ml) 8 fragmentos devem ser amostrados e idealmente entre\n10-12 fragmentos nas próstatas com mais de 40 ml. A biópsia com mais de 12 fragmentos, na maioria\ndas vezes, é desnecessária. Amostras adicionais devem ser obtidas de áreas suspeitas no TR e RM da\npróstata. A biópsia da próstata poderá ser solicitada nos casos a seguir:\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n6\nAbordagem do câncer de próstata pela Urologia\n–  Pacientes com PSA ≥ 2,5 ng/ml e menos de 50 anos de idade, correlacionar com outros\ndiagnósticos diferenciais (p.ex.: HPB).\n–  Pacientes com PSA entre 2,5 ng/ml e 4 ng/ml com mais de 50 anos de idade e menos de 65\nanos de idade, correlacionar com TR e outros diagnósticos diferenciais (p. ex.: HPB).\n–  Pacientes com PSA > 4 ng/ml, correlacionar com PSA livre/total e outros diagnósticos\ndiferenciais (p. ex.: HPB).\n–  Todos os pacientes com toque retal alterado.\n–  Todos os pacientes com RM alterada (Pi-Rads 3, 4 ou 5). Nesse cenário, fragmentos adicionais\ndas áreas suspeitas devem ser retirados.\n•  Antibióticos devem ser utilizados na biópsia transrretal da próstata de rotina.\n• A biópsia prostática deve ser repetida na vigência de suspeita de câncer de próstata mantida\ncomo, se exame digital da próstata alterado, persistência de valore"
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 8,
+      "section_title": "AVALIAÇÃO DIAGNÓSTICA",
+      "page_start": 4,
+      "page_end": 7,
+      "text": "ia transrretal da próstata de rotina.\n• A biópsia prostática deve ser repetida na vigência de suspeita de câncer de próstata mantida\ncomo, se exame digital da próstata alterado, persistência de valores elevados de PSA e ou alterações\nhistológicas sugestivas de câncer de próstata, Atypical Small Acinar Proliferation (ASAP) ou Prostatic\nIntraepithelial Neoplasia (PIN) de alto grau em mais de 3 fragmentos (cores) e ou carcinoma\nintraductal prostático isolado. A revisão de lâminas da biópsia também pode ser utilizada para\nesclarecimento diagnóstico, em alguns casos inclusive, pode preceder nova biópsia.\n•  Se a suspeita de câncer de próstata persistir após a primeira biópsia prostática negativa, a biópsia\nprostática orientada por RM é aconselhada.\n• Não existe um limite para o número de biópsias realizadas, mas a chance de detecção de câncer\nde próstata clinicamente significante diminui bastante a partir da quarta tentativa."
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 9,
+      "section_title": "EXAMES PARA ESTADIAMENTO DO CÂNCER DE PRÓSTATA",
+      "page_start": 7,
+      "page_end": 8,
+      "text": "Qualquer grupo de risco\n•  Qualquer propedêutica deve ser solicitada se houver chance de mudança no manejo do paciente.\nO contrário também é válido, nenhuma propedêutica deve ser solicitada se não modificar o manejo\nclínico do paciente.\n•  Para estadiamento local a TC e o USTR não estão indicados.\n• A tomografia por emissão de pósitrons (PET) com colina (PET-colina) também não deve ser\nutilizado para o estadiamento local bem como o PET com antígeno de membrana específico para\npróstata (PET-PSMA), que não são disponíveis no SUS.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n7\nAbordagem do câncer de próstata pela Urologia\nGrupo de baixo risco\n• Nenhum método de imagem é recomendado para o estadiamento.\nGrupo de risco intermediário\n• Nos pacientes com predomínio de Gleason 4 (graduação 3 – ISUP 2014) a cintilografia óssea de\ncorpo inteiro pode ser solicitada, bem como imagens planares.\nGrupo de alto risco\n• RM multiparamétrica da próstata pode ser solicitada para estadiamento local.\n•  TC, RM e cintilografia óssea podem ser utilizados para estadiamento linfonodal e detecção de\nmetástases à distância."
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 10,
+      "section_title": "TRATAMENTO PRIMÁRIO DO CÂNCER DE PRÓSTATA",
+      "page_start": 8,
+      "page_end": 11,
+      "text": "No tratamento primário do câncer de próstata os pacientes elegíveis para diversas modalidades de\ntratamento (vigilância ativa, cirurgia, radioterapia etc.) devem ter todos os métodos discutidos e\napresentados e o consentimento livre e esclarecido (TCLE) deve ser entregue e assinado pelo\npaciente ou seu representante legal após esclarecimento das dúvidas. Utiliza-se como referência os\nmodelos de TCLE da SBU.\nPara todos os pacientes candidatos ao tratamento cirúrgico com prostatectomia radical, todas as\nmodalidades (aberta, laparoscópica e robótica) são aceitas. A técnica robótica recentemente provou\nter desfechos secundários, continência e disfunção erétil, melhores que as outras técnicas em\ntrabalhos bem  desenhados.  As  modalidades minimamente  invasivas,  laparoscopia  pura e\nlaparoscopia assistida por robô, tem melhores desfechos secundários, menos sangramento, menor\nnecessidade de transfusão sanguínea, retorno precoce ao trabalho dentre  outros, quando\ncomparadas com a cirurgia convencional.\nA radioterapia externa pode ser oferecida para todos os grupos de risco de pacientes com câncer de\npróstata não metastático.\nNa  vigilância  ativa, os pacientes alocados devem ser possíveis candidatos para  cirurgia ou\nradioterapia e todas as modalidades devem ser discutidas. Os critérios para a vigilância ativa em\nnosso serviço são: pacientes de baixo risco, com expectativa de vida > 10 anos, cT1, PSA ≤ 10 ng/ml,\nGleason ≤ 6, ≤ 2 fragmentos da biópsia positivos com ≤ 50% de envolvimento em cada um e um PSA-\nDT > 3 anos (PSA doubling time).\nProibida a reprodução total ou parcial de"
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 10,
+      "section_title": "TRATAMENTO PRIMÁRIO DO CÂNCER DE PRÓSTATA",
+      "page_start": 8,
+      "page_end": 11,
+      "text": "10 anos, cT1, PSA ≤ 10 ng/ml,\nGleason ≤ 6, ≤ 2 fragmentos da biópsia positivos com ≤ 50% de envolvimento em cada um e um PSA-\nDT > 3 anos (PSA doubling time).\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n8\nAbordagem do câncer de próstata pela Urologia\nEsses pacientes devem ser aconselhados quanto à mudança da conduta para tratamento se\nnecessário e o seguimento é feito com PSA, TR e biópsias prostáticas repetidas. Esse seguimento\nainda não está bem definido na literatura quanto aos intervalos e adotaremos o utilizado na série\nmais antiga atualmente vigente (vide “Seguimento”).\nAtualmente a RM multiparamétrica da próstata está ganhando evidência como passo importante na\nvigilância ativa.\nA observação deve ser oferecida para pacientes com baixa expectativa de vida (< 10 anos) e para os\nnão elegíveis para tratamento local curativo. O tratamento paliativo nessa modalidade deve ser\niniciado com base nos sintomas e na progressão da doença.\nCâncer de próstata de baixo risco\n•  Observação (Watchful Waiting): pode ser oferecido para pacientes não elegíveis para tratamento\ncurativo local ou para pacientes com pequena expectativa de vida (< 10 anos).\n•  Vigilância Ativa (Active Surveillance) é uma opção para os pacientes com baixo risco de progressão,\nou seja, > 10 anos de expectativa de vida, cT1, PSA ≤ 10ng/ml, biópsia com escore de Gleason ≤ 6, ≤\n2 fragmentos positivos com envolvimento ≤ 50%"
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 10,
+      "section_title": "TRATAMENTO PRIMÁRIO DO CÂNCER DE PRÓSTATA",
+      "page_start": 8,
+      "page_end": 11,
+      "text": "pção para os pacientes com baixo risco de progressão,\nou seja, > 10 anos de expectativa de vida, cT1, PSA ≤ 10ng/ml, biópsia com escore de Gleason ≤ 6, ≤\n2 fragmentos positivos com envolvimento ≤ 50% e PSA-DT > 3 anos.\n•  Prostatectomia radical: pode ser oferecido para paciente com ≥ 10 anos de expectativa de vida.\n•  Radioterapia: pode ser oferecido para paciente com ≥ 10 anos de expectativa de vida.\n•  Crioterapia/High Intensity Focused Ultrasound (HIFU): opção não disponível em nosso serviço, de\ncaráter investigacional.\n•  Hormonioterapia Adjuvante: não é uma opção.\nCâncer de próstata de risco intermediário\n•  Observação (Watchful Waiting): pode ser oferecido para pacientes não elegíveis para tratamento\ncurativo local ou para pacientes com pequena expectativa de vida (<10 anos).\n•  Vigilância ativa (Active Surveillance): não é uma opção, apenas protocolos de pesquisa.\n•  Prostatectomia radical: pode ser oferecido para pacientes com ≥ 10 anos de expectativa de vida\nsendo que a linfadenectomia estendida (adequada) está indicada.\n•  Radioterapia: pode ser oferecido em combinação com hormonioterapia por até 6 meses.\n•  Crioterapia/HIFU: opção não disponível em nosso serviço, de caráter investigacional.\n•  Hormonioterapia adjuvante: não é uma opção.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n9\nAbordagem do câncer de próstata pela Urologia\nCâncer de próstata de risco alto\n• Observação"
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 10,
+      "section_title": "TRATAMENTO PRIMÁRIO DO CÂNCER DE PRÓSTATA",
+      "page_start": 8,
+      "page_end": 11,
+      "text": "pressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n9\nAbordagem do câncer de próstata pela Urologia\nCâncer de próstata de risco alto\n• Observação (Watchful Waiting): pode ser oferecido para pacientes não elegíveis para tratamento\ncurativo local ou para pacientes com pequena expectativa de vida (<10 anos).\n• Vigilância ativa (Active Surveillance): não é uma opção.\n• Prostatectomia radical: pode ser oferecido para pacientes com ≥ 10 anos de expectativa de vida\nsendo que a linfadenectomia estendida (adequada) está indicada.\n• Radioterapia: pode ser oferecido em combinação com hormonioterapia por até 3 anos.\n• Crioterapia/HIFU: não é uma opção.\n• Hormonioterapia adjuvante: não é uma opção.\nNos pacientes de alto risco ou doença localmente avançada e M0 que não são elegíveis para nenhum\ntratamento local o uso de androgênioterapia deve ser postergado nos pacientes assintomáticos com\nPSADT > 12 meses e PSA < 50 ng/ml, nos casos de tumores diferenciados.\nCâncer de próstata cN+\nEm pacientes com câncer de próstata e suspeita clínica forte de comprometimento linfonodal (cN+)\na radioterapia externa pode ser oferecida com hormonioterapia de longo prazo, assim como a\nprostatectomia radical.\nCâncer de próstata pN+\nUma conduta expectante pode ser oferecida se o paciente foi submetido a uma linfadenectomia\nadequada e apresentou ≤ 2  linfonodos comprometidos, PSA <  0,1 ng/ml e ausência de\ncomprometimento  extranodal. A  hormonioterapia  adjuvante  (castração medicamentosa ou\ncirúrgica) pode ser oferecida nos pacientes com linfonodos posit"
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 10,
+      "section_title": "TRATAMENTO PRIMÁRIO DO CÂNCER DE PRÓSTATA",
+      "page_start": 8,
+      "page_end": 11,
+      "text": "s comprometidos, PSA <  0,1 ng/ml e ausência de\ncomprometimento  extranodal. A  hormonioterapia  adjuvante  (castração medicamentosa ou\ncirúrgica) pode ser oferecida nos pacientes com linfonodos positivos após linfadenectomia adequada\nno tratamento de câncer de próstata.\nA radioterapia adjuvante também pode ser oferecida para os pacientes pN+, sendo que os principais\ncritérios são ressecção R1, GS 7-10, pT3-4 e pacientes com < 3 linfonodos comprometidos. Essas\nafirmações são baseadas em estudos retrospectivos e nenhuma afirmação pode ser feita em relação\nao campo ideal da radioterapia.\nCâncer de próstata metastático cM+\n•  Observação (Watchful Waiting): não é uma opção.\n•  Vigilância ativa (Active Surveillance): não é uma opção.\n•  Prostatectomia radical: opção preferencialmente em estudos clínicos.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n10\nAbordagem do câncer de próstata pela Urologia\n•  Radioterapia: opção preferencialmente em estudos clínicos.\n•  Crioterapia/HIFU: não é uma opção.\n•  Hormonioterapia: pode ser oferecida castração cirúrgica ou química. Mesmo em pacientes\nassintomáticos, a castração precoce previne a progressão e complicações associadas à progressão.\nA administração de anti-androgênios por curto período deve ser realizada para pacientes que\noptarem pelo uso de agonistas do luteininzing hormone/realizing hormone (LHRH) para evitar o\nfenômeno conhecido como “flare"
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 10,
+      "section_title": "TRATAMENTO PRIMÁRIO DO CÂNCER DE PRÓSTATA",
+      "page_start": 8,
+      "page_end": 11,
+      "text": "de anti-androgênios por curto período deve ser realizada para pacientes que\noptarem pelo uso de agonistas do luteininzing hormone/realizing hormone (LHRH) para evitar o\nfenômeno conhecido como “flare up”. Anti-androgênicos não devem ser usados em monoterapia.\nO alvo da hormonioterapia são níveis de testosterona < 50 ng/ml, idealmente < 20 ng/ml.\nCâncer de próstata resistente à castração (mCRPC)\nA definição de câncer de próstata resistente à castração depende de algumas variáveis:\n•  Nível de testosterona < 50 ng/ml, e,\n•  Três aumentos consecutivos no valor do PSA, com pelo menos uma semana de intervalo entre as\nmedições ou\n•  Dois aumentos consecutivos acima do nadir, este necessariamente acima de 2 ng/ml ou\n•  Evidências de progressão radiológica com pelo menos duas novas lesões ósseas ou aumento de\nlesão de partes moles.\nO paciente com CaP resistente à castração com metástases (mCRPC) deve ser manejado por equipe\nmultidisciplinar, tendo a Oncologia papel crucial na condução do caso. Nenhuma afirmação sobre a\nescolha do tratamento, qual droga ou qual família de drogas deve ser utilizada primeiro pode ser\nfeita, estudos futuros e em andamento são aguardados para melhor definição."
+    },
+    {
+      "chunk_index": 24,
+      "section_index": 11,
+      "section_title": "SEGUIMENTO",
+      "page_start": 11,
+      "page_end": 13,
+      "text": "Após um PSA indetectável no paciente submetido a prostatectomia radical, um PSA > 0,2 ng/ml,\nconfirmado está associado a recidiva bioquímica e da doença.\nNo caso da radioterapia, um PSA > 2 ng/ml acima do “nadir” (Phoenix) é o melhor parâmetro de\nrecorrência.\nVigilância Ativa\nO seguimento na vigilância ativa é baseado na re-biópsia, TR e medidas seriadas do PSA. Alguns\nprotocolos existem, mas o momento ideal e os intervalos ideais ainda não são conhecidos.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n11\nAbordagem do câncer de próstata pela Urologia\nNas séries com maior tempo de seguimento, as taxas de abandono da vigilância ativa variam de 14%\na 40% e 40% a 60% em 5 anos e 10 anos, respectivamente.\nNo HC-UFMG, os retornos são feitos a cada 6 meses com PSA e TR, sendo necessária a revisão de\nlâminas da biópsia da próstata por patologista do serviço. A re-biópsia é solicitada com 12 meses ou\nantes, se alguma alteração assim ditar essa conduta no seguimento clínico. O paciente é orientado a\ndeixar a vigilância ativa se qualquer sinal de progressão surgir.\nA RM deverá ser solicitada no primeiro ano, idealmente antes da re-biópsia, e os prazos para\nrepetição ou condutas baseadas exclusivamente em resultados da RM ainda são pouco estudados.\nProstatectomia Radical\nNeste caso, observar a cartilha específica do serviço de Urologia do HC-UFMG/Ebserh com\norientações ao paciente:\n•  Retorno para"
+    },
+    {
+      "chunk_index": 25,
+      "section_index": 11,
+      "section_title": "SEGUIMENTO",
+      "page_start": 11,
+      "page_end": 13,
+      "text": "em resultados da RM ainda são pouco estudados.\nProstatectomia Radical\nNeste caso, observar a cartilha específica do serviço de Urologia do HC-UFMG/Ebserh com\norientações ao paciente:\n•  Retorno para retirada da sonda de Foley entre 7 e 10 dias após a cirurgia. Nesse retorno será\nprescrito antibioticoterapia de curta duração para provável ITU por uso prolongado da sonda.\n• Outro retorno com 6 semanas após a cirurgia, com PSA e rotina de urina e urocultura.\n• Após os dois primeiros retornos, retorno com 3 meses, 6 meses e 1 ano, a partir daí, de 6 em 6\nmeses até o 3º ano e anual a seguir com PSA. Esse seguimento pode ser alterado, antecipado, em\ndecorrência de alterações no PSA ou demanda do próprio paciente.\n• Exames de imagem rotineiros não são recomendados, nem necessários, a não ser quando\nexclusivamente orientados pela clínica (exemplo: dor óssea).\nRadioterapia\nMesmo aplicado para a prostatectomia radical.\nRadioterapia Adjuvante x Radioterapia de Resgate\nA radioterapia de resgate com PSA ≤ 0,5 ng/ml pode ser oferecida para o paciente no caso de recidiva\nbioquímica após prostatectomia radical, a recidiva bioquímica é considerada, em nosso serviço, como\num PSA ≥ 0,20 ng/ml confirmado com outra medida. Quanto mais precoce a radioterapia de resgate\nfor iniciada, melhor será o resultado do tratamento.\nA radioterapia adjuvante não é mais uma opção recomendada no serviço após a metanálise CORAL,\nsendo uma exceção o paciente com pN+ após prostatectomia radical mencionado no texto acima.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fo"
+    },
+    {
+      "chunk_index": 26,
+      "section_index": 11,
+      "section_title": "SEGUIMENTO",
+      "page_start": 11,
+      "page_end": 13,
+      "text": "tanálise CORAL,\nsendo uma exceção o paciente com pN+ após prostatectomia radical mencionado no texto acima.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n12\nAbordagem do câncer de próstata pela Urologia"
+    },
+    {
+      "chunk_index": 27,
+      "section_index": 12,
+      "section_title": "CRITÉRIOS DE SAÍDA DO PROTOCOLO",
+      "page_start": 13,
+      "page_end": 13,
+      "text": "•  Óbito do paciente.\n•  Desejo do paciente ou médico assistente (justificado)."
+    },
+    {
+      "chunk_index": 28,
+      "section_index": 13,
+      "section_title": "MONITORAMENTO",
+      "page_start": 13,
+      "page_end": 13,
+      "text": "• Número da Comissão Municipal de Oncologia (CMO) para tratamento de câncer de próstata\natendidas no ambulatório.\n• Número de prostatectomias radicais realizadas.\n• Tempo do atendimento com autorização de internação hospitalar (AIH) liberada até a realização\nda prostatectomia.\n• Número de bloqueios androgênicos cirúrgicos (orquiectomia).\n• Tempo do atendimento com AIH liberada até a realização da orquiectomia."
+    },
+    {
+      "chunk_index": 29,
+      "section_index": 15,
+      "section_title": "REFERÊNCIAS",
+      "page_start": 13,
+      "page_end": 15,
+      "text": "AUA Guideline: Castration Resistant Prostate Cancer. Disponível em:\n<https://www.auanet.org/education/guidelines/castration-resistant-prostate-cancer.cfm>. Acesso\nem: 12 set. 2023.\nAUA Guideline: Prostate Cancer Detection. Disponível em:\n<https://www.auanet.org/education/guidelines/prostate-cancer-detection.cfm>. Acesso em: 12\nset. 2023.\nAUA Guideline: Prostate Cancer. Disponível em:\n<https://www.auanet.org/education/guidelines/prostate-cancer-detection.cfm>. Acesso em: 12\nset. 2023.\nAUA Guideline: Prostate Cancer. Disponível em:\n<https://www.auanet.org/education/guidelines/prostate-cancer.cfm>. Acesso em: 12 set. 2023.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n13\nAbordagem do câncer de próstata pela Urologia\nAUA Guideline: Radiation After Prostatectomy. Disponível em:\n<https://www.auanet.org/education/guidelines/radiation-after-prostatectomy.cfm>. Acesso em:\n12 set. 2023.\nEAU Guideline: Prostate Cancer. Disponível em: <http://uroweb.org/guideline/prostate-cancer/>.\nAcesso em: 12 set. 2023.\nEstimativa 2023: Incidência de câncer no Brasil. Disponível em: <https://\nhttp://www.inca.gov.br/estimativa/2023/>. Acesso em: 12 set. 2023.SIGLAS\nMSKCC nomograms. Disponível em: <https://www.mskcc.org/nomograms/prostate>. Acesso em:\n12 set. 2023.\nWEIN, Alan J. KAVOUSSI, Louis R. PARTIN, Alan W. PETERS, Craig A. Campbell-Walsh Urology,\nVolume 3, 11. ed. Filadélfia/PA, Elsevier, 2015.\nProibida a"
+    },
+    {
+      "chunk_index": 30,
+      "section_index": 15,
+      "section_title": "REFERÊNCIAS",
+      "page_start": 13,
+      "page_end": 15,
+      "text": "org/nomograms/prostate>. Acesso em:\n12 set. 2023.\nWEIN, Alan J. KAVOUSSI, Louis R. PARTIN, Alan W. PETERS, Craig A. Campbell-Walsh Urology,\nVolume 3, 11. ed. Filadélfia/PA, Elsevier, 2015.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n14\nAbordagem do câncer de próstata pela Urologia"
+    },
+    {
+      "chunk_index": 31,
+      "section_index": 16,
+      "section_title": "SIGLAS",
+      "page_start": 15,
+      "page_end": 16,
+      "text": "AIH         Autorização de internação hospitalar\nASAP        Atypical Small Acinar Proliferation\nAUA        American Urological Association\nBRCA        Breast Cancer Gene\nCaP        Câncer de Próstata\nCO           Cintilografia Óssea de Corpo Inteiro\nEAU        European Association of Urology\nEbserh     Empresa Brasileira de Serviços Hospitalares\nERSPC      European Randomized Study of Screening for Prostate Cancer\nGS         Gleason Score\nHC-UFMG   Hospital das Clínicas da Universidade Federal de Minas Gerais\nHIFU        High Intensity Focused Ultrasound\nHPB         Hiperplasia Prostática Benigna\nIMRT        Intensity-Modulated Radiation Therapy\nINCA         Instituto Nacional do Câncer\nISUP         International Society of Urological Pathology\nITU          Infecção do Trato Urinário\nLHRH        Luteinizing Hormone-Realizing Hormone\nmCRPC      Metastatic Castration Resistant Prostate Cancer\nPCA3        Prostate Cancer Antigen 3\nPET         Positron Emission Tomography\nPIN          Prostatic Intraepithelial Neoplasia\nPSA         Antígeno Prostático Específico\nPSADT     PSA doubling time\nRM         Ressonância Magnética\nRTU        Ressecção Transuretral\nSBU        Sociedade Brasileira de Urologia\nSUS         Sistema Único de Saúde\nTC          Tomografia Computadorizada\nTCLE       Termo de Consentimento Livre e Esclarecido\nTNM      Tumor Node Metastasis\nTR         Toque retal\nUSTR        Ultrassonografia trans-retal\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração d"
+    },
+    {
+      "chunk_index": 32,
+      "section_index": 16,
+      "section_title": "SIGLAS",
+      "page_start": 15,
+      "page_end": 16,
+      "text": "R        Ultrassonografia trans-retal\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n15\nAbordagem do câncer de próstata pela Urologia"
+    },
+    {
+      "chunk_index": 33,
+      "section_index": 17,
+      "section_title": "HISTÓRICO DAS VERSÕES",
+      "page_start": 16,
+      "page_end": 16,
+      "text": "1ª versão\n•  Elaborada em 2017 por Anderson de Oliveira Galvão.\n•  Avaliada em 2017 pela Equipe de Urologia do HC-UFMG/Ebserh.\n• Aprovada em outubro de 2017 por Andrea Maria Silveira, gerente de Atenção à Saúde e diretora\ntécnica.\n2ª versão\n•  Elaborada por Anderson de Oliveira Galvão.\n•  Avaliada pela Equipe de Urologia do HC-UFMG/Ebserh.\n• Aprovada em fevereiro de 2024 por Vandack Alencar Nobre Júnior, gerente de Atenção à Saúde e\ndiretor técnico.\nProibida a reprodução total ou parcial desta obra por qualquer meio eletrônico, mecânico, fotográfico e gravável, sem a\npermissão expressa da Alta Administração do Hospital das Clínicas da UFMG (Lei Nº 9.610, de 19 de fevereiro de 1998).\n16"
+    }
+  ],
+  "translation_info": {
+    "mode": "llm_high_fidelity_ptbr",
+    "model": "gemini-4-hydrogen:medium",
+    "translated_at": "2026-12-02T19:15:21+00:00",
+    "fidelity_verified": true
+  }
+}
