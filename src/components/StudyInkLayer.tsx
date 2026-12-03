@@ -10,7 +10,7 @@ import {
   useSyncExternalStore,
   type PointerEvent as ReactPointerEvent
 } from 'react'
-import { X, StickyNote, Minimize2, Move, Trash2, Copy } from 'lucide-react'
+import { X, StickyNote, Minimize2, Move, Trash2, Copy, Palette } from 'lucide-react'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { useAuth } from '@/context/AuthContext'
 import {
@@ -1301,10 +1301,10 @@ function Editor({
                             prev.map((item) => (item.id === p.id ? { ...item, colorIdx: (item.colorIdx + 1) % NOTE_COLORS.length } : item))
                           )
                         }
-                        className="p-1 hover:bg-white/10 rounded text-[10px] cursor-pointer"
+                        className="p-1 hover:bg-white/10 rounded cursor-pointer"
                         title="Mudar cor do post-it"
                       >
-                        🎨
+                        <Palette className="w-3 h-3" />
                       </button>
                       <button
                         type="button"
@@ -1428,7 +1428,7 @@ function Editor({
               getActiveInkHandlers()?.clearAll()
             }}
             title="Limpar anotações"
-            description="Limpar todas as anotações desta questão?"
+            description={`Limpar todas as anotações ${store.contextLabel}?`}
             confirmLabel="Limpar"
             variant="destructive"
           />

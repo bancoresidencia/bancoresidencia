@@ -1,0 +1,553 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T20:36:45+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "f85adc7627327e25c07ae442046a8b53b530c2ce3f3b5d39c280c36850ffa1cd",
+  "page_count": 1,
+  "character_count": 24883,
+  "metadata": {
+    "id": "gl_dir_p2_42",
+    "checklist_id": "DIR-P2-42",
+    "slug": "dir-p2-42-diretrizes-metodologicas-de-avaliacao-economica-e-bioestatistica-clinica-rebrats-conitec-m",
+    "title": "Consolidated Health Economic Evaluation Reporting Standards 2022 (CHEERS 2022) statement: updated reporting guidance for health economic evaluations",
+    "organization": "Ministério da Saúde / CONITEC / REBRATS",
+    "category": "ministerio_saude",
+    "priority": "P2",
+    "target_edition": "2024/2025",
+    "original_language": "pt-BR",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8753858/",
+    "doi": "10.1186/s12916-021-02204-0",
+    "especialidade": "Medicina Preventiva e Social",
+    "tema": "Bioestatística",
+    "local_pdf_path": null
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Health economic evaluations are comparative analyses of alternative courses of action in terms of their costs and consequences. The Consolidated Health Economic Evaluation Reporting Standards (CHEERS) statement, published in 2013, was created to ensure health economic evaluations are identifiable, interpretable, and useful for decision making. It was intended as guidance to help authors report accurately which health interventions were being compared and in what context, how the evaluation was undertaken, what the findings were, and other details that may aid readers and reviewers in interpretation and use of the study. The new CHEERS 2022 statement replaces previous CHEERS reporting guidance. It reflects the need for guidance that can be more easily applied to all types of health economic evaluation, new methods and developments in the field, as well as the increased role of stakeholder involvement including patients and the public. It is also broadly applicable to any form of intervention intended to improve the health of individuals or the population, whether simple or complex, and without regard to context (such as health care, public health, education, social care, etc). This summary article presents the new CHEERS 2022 28-item checklist and recommendations for each item. The CHEERS 2022 statement is primarily intended for researchers reporting economic evaluations for peer reviewed journals as well as the peer reviewers and editors assessing them for publication. However, we anticipate familiarity with reporting requirements will be useful for analysts when planning studies. It may also be useful for health technology assessment bodies seeking guidance on reporting, as there is an increasing emphasis on transparency in decision making. The online version contains supplementary material available at 10.1186/s12916-021-02204-0."
+    },
+    {
+      "section_index": 2,
+      "title": "Background",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Economic evaluations of health interventions are comparative analyses of alternative courses of action in terms of their costs and consequences. They can provide useful information to policy makers, payers, health professionals, patients, and the public about choices that affect health and the use of resources. Economic evaluations are a particular challenge for reporting because substantial information must be conveyed to allow scrutiny of study findings. Despite a growth in published economic evaluations [1–3] and availability of reporting guidance [4], there is a considerable lack of standardisation and transparency in reporting [5, 6]. There remains a need for reporting guidance to help authors, journal editors, and peer reviewers in their identification and interpretation.\nThe goal of the original Consolidated Health Economic Evaluation Reporting Standards (CHEERS) statement [4], was to recommend the minimum amount of information required for reporting of published health economic evaluations. The statement consisted of a 24-item checklist and Explanation and Elaboration Report [4]. CHEERS was intended to help authors provide accurate information on which health interventions are being compared and in what context, how the evaluation was undertaken, what the findings are, and other details that may aid readers and reviewers in interpretation and use of the study. In doing so, it can also aid interested researchers in replicating research findings. Some checklist items (such as title, abstract) were also included to aid those researching economic evaluation literature. The CHEERS statement consolidated previous health economic evaluation reporting guidelines [7–18] into one current, useful reporting guidance.\nSince the original publication of the CHEERS statement, there have been several developments that have motivated an update. These include feedback on perceived limitations of CHEERS, including criticism of its neglect of addressing reporting of cost-benefit analyses [19]. CHEERS has also been observed to be used inappropriately, as a tool to assess quality of methods, for which other tools exist [20], rather than the quality of reporting [5]. It has also been used as a tool to quantitatively score studies in systematic reviews, an approach that could mislead readers and reviewers [21] as it has not been designed for this purpose.\nThere have also been methods developments in economic evaluation motivating an update. This includes an update of methods proposed by the Second Panel on Cost-Effectiveness in Health and Medicine (“Second Panel”), which contained new recommendations concerning the perspective of economic evaluations, the classification of costs and benefits in a structured table, and the inclusion of related and unrelated healthcare costs in added years of life [22]. Health technology assessment bodies have also updated their guidance on conducting and appraising economic evaluations [23, 24].\nThere have also been increasing calls for the use of health economic analysis plans [25] and the use of open source models [26–30]. The latter may be of particular importance as published economic evaluations are increasingly available in journals with broad data-sharing policies. Increased use of, and guidance for, economic evaluations to support policy decisions in immunisation programmes [31, 32] and global health in lower and middle income countries [33] have also motivated an update. There has also been an increase in the number of economic evaluations that attempt to capture consequences extending beyond health outcomes, such as equity and distributional effects [34, 35].\nFinally, the increased role of stakeholder involvement in health research and health technology assessment, including patients and the public, suggests the need for reporting guidance to recognise a broader audience [36–38]. All of these developments suggest the scope of guidance for reporting economic evaluations should be expanded and updated.\nThe objective of this article is to provide a brief overview of the CHEERS 2022 statement, which consists of a 28-item checklist, and an Explanation and Elaboration report with accompanying user tools and guidance. More detailed guidance and illustrative examples on how to use the checklist can be found in the larger Explanation and Elaboration report [39].\nSummary points\n• To ensure health economic evaluations are interpretable and useful for decision making, authors need to provide sufficient detail about the healthcare context and decision under investigation, analytic approach, and findings, and the potential impact on patients, service recipients, and public or application in policy or patient care.\n• This article provides a brief overview of the CHEERS 2022 statement, which provides updated reporting guidance that reflects the need for a broader application to all types of health economic evaluation and health interventions, new methods and developments in the field, as well as the increased role of participation from patients, service recipients, and other key stakeholders.\n• The CHEERS 2022 statement consists of a 28-item checklist, and an Explanation and Elaboration report with accompanying user tools and guidance.\n• The CHEERS 2022 statement is intended to be used for any form of health economic evaluation and is primarily intended for researchers reporting economic evaluations for peer reviewed journals as well as the peer reviewers and editors assessing them for publication. The statement is not intended as a scoring tool or a tool to assess the appropriateness of methods.\n• Budget impact analyses and constrained optimisation studies are beyond the scope of the guidance.\n• We anticipate familiarity with reporting requirements will be useful for analysts when planning studies and useful for health technology assessment bodies seeking guidance on reporting, as there is an increasing emphasis on transparency in decision making."
+    },
+    {
+      "section_index": 3,
+      "title": "Approach",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The process of revising CHEERS followed that of ISPOR Good Practices Task Force reports [40] as well as guidance developed by the Enhancing the QUAlity and Transparency Of health Research (EQUATOR) network [41], where the CHEERS 2022 update is also registered. An informal review was undertaken of reporting guidelines published since CHEERS, and new items were proposed and consolidated along with the existing CHEERS Checklist. In parallel with this, a task force was convened and a group of patient and public involvement and engagement (PPIE) contributors was formed to review the consolidated checklist and provide suggestions on language and the need for additional items. The draft checklist was finalised by CHEERS Task Force members.\nExperts in economic evaluation, as well as those with perspectives in journal editing, decision making, health technology assessment, and commercial life sciences were invited to participate in a modified Delphi Panel (“Delphi”) process. Further details on how the Task Force and PPIE members were chosen is available in the Explanation and Elaboration document [39]. Panellists along with the PPIE contributors were subsequently invited to participate by email and directed to a web based survey. Feedback from each round of the Delphi process was discussed by Task Force members, who ultimately finalised the checklist based on the input provided. A guiding principle for CHEERS is that economic evaluations made available publicly should be understandable, interpretable, and replicable to those who use them.\nA completed Guidance for Reporting Involvement of Patients and the Public-Version 2 (GRIPP2) [42] checklist is in Appendix A. The protocol for the Delphi process, as well as panel composition, size, response rates, and analytic approach can be found in Appendix B."
+    },
+    {
+      "section_index": 4,
+      "title": "Scope",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The CHEERS 2022 statement is intended to be used for any form of health economic evaluation [43]. This includes analyses that only examine costs and cost offsets (that is, cost analysis) or those that examine both costs and consequences. The latter include analyses that consider health consequences (such as, cost-effectiveness/utility analyses (CEAs/CUAs), cost minimisation, cost-benefit/benefit-cost analyses (CBAs)), and broader measures of benefit and harm to individuals (such as extended CEAs/CBAs), including measures of equity (such as distributional CEAs). While we are aware some studies comparing costs are labelled as CBAs, we recommend the use of this term for studies which include a monetary valuation of health outcomes. Although linked to economic evaluation, budget impact analyses and constrained optimisation studies are beyond the scope of CHEERS guidance, as they require additional reporting that addresses population dynamics and feasibility constraints and are addressed in other guidance reports [44, 45].\nThe primary audiences for the CHEERS 2022 statement are researchers reporting economic evaluations as well as peer reviewers and editors assessing them for publication. While the statement is not intended to guide the conduct of economic evaluation, familiarity with reporting requirements will be useful for analysts when planning studies. CHEERS may be similarly useful for health technology assessment bodies seeking guidance on reporting, as there is an increasing emphasis on transparency in decision making [46]. Health technology assessment and the use of economic evaluation is also becoming more commonplace globally [3]. In developing the guidelines, the CHEERS Task Force considered issues that may be specific to regions with developing economies and healthcare systems, including providing examples of these by item in the larger report [39], to ensure the reporting guidance will be useful in any social or political context.\nCHEERS is relevant for any intervention intended to affect health and should also be widely applicable for both simple and complex interventions, including programmes of care involving researcher-driven or commercialised products (such as drugs, macromolecules, cell, gene, and tissue based therapies, vaccines, and medical devices); public health and social care interventions; processes of care (such as e-health, care coordination, clinical decision rules, clinical pathways, information and communication, medical and allied health services); and re-organisation of care (such as insurance redesign, alternative financing approaches, integrated care, scope of practice change, and workplace interventions).\nCHEERS is also applicable to studies based on mathematical modelling or empirical research (such as patient level or cluster level human studies). Although CHEERS can be used for systematic reviews of economic evaluation, its use should be limited to assessing the quality of reporting of a study rather than the quality of its conduct. As there is no validated scoring system for the checklist, using it as a scoring tool could lead to misleading findings and is strongly discouraged [21]. If used to assess the quality of reporting in a systematic review, a qualitative assessment of completeness of reporting by item is a more appropriate approach. When applying the CHEERS statement, users may need to refer to additional reporting guidance (for example, for randomised controlled trials, patient and public involvement, modelling, health state preference measures), and these are referenced throughout the Explanation and Elaboration report [39]."
+    },
+    {
+      "section_index": 5,
+      "title": "How to use CHEERS",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The CHEERS 2022 statement (checklist and Explanation and Elaboration report) replaces the 2013 CHEERS statement, which should no longer be used. The new CHEERS checklist contains 28 items with accompanying descriptions (Table 1). Major changes from CHEERS 2013 are described in Table 2. Checklist items are subdivided into seven main categories: (1) Title; (2) Abstract; (3) Introduction; (4) Methods; (5) Results; (6) Discussion; and (7) Other relevant information. Users of the checklist should first consult the Explanation and Elaboration report [39] to ensure the appropriate interpretation of each item description.\nThose using the checklist should indicate the section of the manuscript where relevant information can be found. If an item does not apply to a particular economic evaluation (for example, items 11-13 for cost analyses, or items 16 and 22 for non-modelling studies), checklist users are encouraged to report “Not applicable.” If information is otherwise not reported, checklist users are encouraged to write “Not reported.” Users should avoid the term “Not conducted” as CHEERS is intended to guide and capture reporting.\nAs before, in developing the CHEERS Statement, the Task Force recognises that the amount of information required for adequate reporting will exceed conventional space limits of most journal reports. Therefore, in making our recommendations, we assume that authors and journals will make necessary information available to readers using online and supplementary appendices or other means.\nIn addition to the open access Explanation and Elaboration report [39], we have also made available templates, an interactive form (https://don-husereau.shinyapps.io/CHEERS/), and further educational materials for authors, to facilitate appropriate use of the guidance. We encourage authors to visit the CHEERS [47] and EQUATOR [48] websites to locate copies of the checklist, the Explanation and Elaboration report [39], links to educational resources, templates, translations, a link to the interactive form and future updates."
+    },
+    {
+      "section_index": 6,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "We hope this update of the CHEERS statement will be useful to those who need to identify, prepare and interpret reports of health economic evaluations. Despite the promotion and increased number of available health economic evaluations, as well as the availability of CHEERS in multiple languages since 2013, there is some indication CHEERS could be more widely and appropriately used. A convenience sample of 50 articles citing CHEERS revealed only 42% (95% confidence interval 28% to 56%) made an appropriate use of CHEERS [5]. This is a similar rate to those observed with other major reporting guidelines (CONSORT, PRISMA, ARRIVE). The same study also found that the inappropriate use of CHEERS has increased from its time of publication.\nIn creating this update, we also wanted to ensure the broadest possible application of CHEERS. Previous concerns raised about its lack of applicability in cost-benefit analyses (CBAs) were understandable, given original CHEERS guidance leaning strongly towards proving direction for those conducting cost-effectiveness analyses (including cost-utility analyses). This was driven, in part, by the small prevalence and impact of published CBAs at the time of the original CHEERS guidance. However, it is clear that broader characterisations of the benefits of healthcare, in concert with the promotion and publication of other forms of economic evaluation, such as distributional cost-effectiveness analysis, are becoming increasingly important. Health economic evaluation is also finding increasing application across a wider spectrum of health interventions. We hope the revised CHEERS statement addresses these concerns.\nWe are also aware that the final checklist reflects the perspectives of the Task Force members, PPIE advisors, Delphi Panel members, and peer reviewers involved. While nominal group techniques such as the Delphi approach are intended to minimise the excessive influence of dominant experts in a group, we acknowledge the output of these processes are only as good as the experience and perspectives represented. While a diversity of expertise was sought, it is possible that more could be said for specific applications of CHEERS for interventions that have impacts beyond health (for example, educational, environmental, social care). We would encourage those who see opportunities to expand CHEERS 2022 items, or to create additional reporting guidance that provides clarification in specific areas, to work with members of the CHEERS Task Force to develop CHEERS extensions in these areas.\nThe updated guidance also anticipates future developments in the conduct and reporting of published health economic evaluations. These include the use of health economic analysis plans, model sharing, and the increasing involvement of stakeholders in health research, including engagement with communities, patients, and the public. While some on the Delphi Panel suggested that these developments did not warrant their own reporting items, the Task Force ultimately felt addressing these developments through the creation of separate items could foster awareness of their use and development.\nAs there is an increasing need for clarity of information to support healthcare decision making and attention to healthcare expenditure, we anticipate the role of published health economic evaluation to become more important. While we hope the CHEERS 2022 statement and accompanying resources will ultimately improve the quality of reporting (and decision making), the impact of the original CHEERS statement on reporting quality is still uncertain. A formal evaluation study is ongoing, and results will be available in 2022 [49]. In the meantime, we have focused our attention on strategies to increase the appropriate use of CHEERS, including creating a wider range of tools and resources for editors and authors, seeking endorsement across a larger group of journals, and increasing outreach efforts.\nWe also recognise that researchers may wish to translate CHEERS 2022 into other languages. In these cases, we would encourage appropriate methods [41, 50] and collaboration with Task Force members to ensure consistency with CHEERS. We encourage authors, peer reviewers, and editors to regularly consult the CHEERS 2022 webpage and to provide feedback on how it can be improved."
+    },
+    {
+      "section_index": 7,
+      "title": "Conclusion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This summary article presents the new CHEERS 2022 28-item checklist, and recommendations for each item. The CHEERS 2022 statement is primarily intended for researchers reporting economic evaluations for peerreviewed journals as well as the peer reviewers and editors assessing them for publication. However, we anticipate familiarity with reporting requirements will be useful for analysts when planning studies. It may also be useful for health technology assessment bodies seeking guidance on reporting, as there is an increasing emphasis on transparency in decision-making."
+    },
+    {
+      "section_index": 8,
+      "title": "Acknowledgements",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "We thank the following who participated in the study.\nThe Patient and Public Involvement and Engagement (PPIE) Advisory Group: Ivett Jakab, Emma Kinloch, Eric Low, Jean Mossman, Declan Noone, Phil Posner, and Jo Watson.\nThe Editors Advisory Group: Wendy Babidge, Lyn Beamesderfer, Dior Beerens, Chris Carswell, Tillie Cryer, Ana Donnelly, Manuel Espinoza, Dan Greenberg, Wolfgang Greiner, Laura Happe, Mickaël Hiligsmann, Christine Laine, Lin Lee, Ken Lee, Elizabeth Loder, Natalie Pafitis, Julia Robinson Kenneth Stein, Eva Szunyogova, Wim Weber, Timothy Wrightson, and Brian Zikmund-Fisher.\nParticipants in the Delphi Panel exercise: Marie-Claude Aubin, Marc Berger, John Campbell, Doug Coyle, Matthew Dyer Richard Edlin, Rita Faria, Veronica Gallegos, Alastair Gray, Scott Grosse, Jason Guertin, Dyfrig Hughes, Florencia Hutter, Denny John, Hanin Farhana Kamaruzaman, David Kim, Murray Krahn, Dan Moldaver, Ku Abd Rahim Ku Nurhasni, Daniela Vianna Pachito, Michael Paulden, Clinton Pecenka, Andrés Pichon-Riviere, John Powell, Lisa Prosser, Dean Regier, Anna Ringborg, Rossana Rivas, Chris Sampson, Marisa Santos, Paul Scuffham, Mark Sculpher, Katia Senna, Eldon Spackman, Lotte Steuten, David Tamblyn, Kilgore Trout, Dick Willke, and Torbjorn Wisloff.\nAdditional ISPOR reviewers who commented on our drafts: Tadesse Abegaz, Alex Kostyuk, Kelly Lenahan, Nan Luo, Joshua Soboil, Richard White, and members of the PPIE.\nThanks to David Moher for initial advice on approach, and a very special final thanks to Elizabeth Molsen. David Moher served as scientific advisor and reviewed the initial proposal as well as attended initial meetings; all members of the PPIE (Ivett Jakab, Emma Kinloch, Eric Low, Jean Mossman, Declan Noone, Phil Posner, and Jo Watson) critically reviewed the initial checklist and suggested and provided review and advice on subsequent drafts of the checklist and Explanation and Elaboration report. Members of the PPIE were invited to participate in the Delphi Panel exercise. All members of the PPIE, and Delphi Panel were invited to review drafts of the checklist and accompanying report.\nThis article is a joint publication by Applied Health Economics and Health Policy, BJOG, BMC Health Services Research, BMC Medicine, BMC Public Health, BMJ, Clinical Therapeutics, Health Policy Open, International Journal of Technology Assessment in Health Care, Journal of Managed Care & Specialty Pharmacy, Journal of Medical Economics, MDM Policy & Practice, Pharmacoeconomics, The European Journal of Health Economics, Value in Health, and Value in Health Regional (en español). Each publisher holds its own copyright or has licensed the content for use, with the authors retaining copyright. The BMJ managed the peer review process for this article on behalf of all journals."
+    },
+    {
+      "section_index": 9,
+      "title": "Authors' informations",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Web Extra Extra material supplied by the author"
+    },
+    {
+      "section_index": 10,
+      "title": "Authors’ contributions",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "DH is Task Force co-chair and the submitting and corresponding author; MD is a Task Force co-chair. All other authors (FA, EBG, AHB, CC, LC, NC, DG, EL, JM, CDM, SP, RFP, and SS- listed in alphabetical order by surname) and the co-chairs conceived this paper and designed the Delphi survey conducted to inform the guideline content. DH conducted a literature review, administered the Delphi survey and analysed the data for both. DH and MD prepared materials for each meeting and led the drafting and editing of the article. DH, MD, FA, AHB, EBG, CC, LC, NC, DG, EL, JM, CDM, SP, RFP, and SS drafted particular sections of the article. MD and SS led the PPIE advisory group. DH and CC led the Editors Advisory Group. All authors were involved in revising the article critically for important intellectual content. All authors approved the final version of the article. DH is the guarantor of this work. The corresponding author attests that all listed authors meet authorship criteria and that no others meeting the criteria have been omitted."
+    },
+    {
+      "section_index": 11,
+      "title": "Funding",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Funding to support ongoing meetings was provided by ISPOR - The Professional Society for Health Economics and Outcomes Research. The funders had no role in considering the study design or in the collection, analysis, interpretation of data, or writing of the report. Funding for DH and the Delphi Panel exercise was provided by 9363980 Canada Inc. SS is part funded by the NIHR Applied Research Collaboration (ARC) West Midlands, the NIHR Health Protection Research Unit (HPRU) Gastrointestinal Infections, and the NIHR HPRU Genomics and Enabling data."
+    },
+    {
+      "section_index": 12,
+      "title": "Availability of data and materials",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Not applicable."
+    },
+    {
+      "section_index": 13,
+      "title": "Ethics approval and consent to participate",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Not applicable."
+    },
+    {
+      "section_index": 14,
+      "title": "Consent for publication",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Not applicable"
+    },
+    {
+      "section_index": 15,
+      "title": "Competing interests",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "All authors have completed the ICMJE uniform disclosure form and declare no competing interests."
+    },
+    {
+      "section_index": 16,
+      "title": "Data Availability Statement",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Not applicable."
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "Section/topic",
+        "Item No",
+        "Guidance for reporting",
+        "Reported in section"
+      ],
+      "rows": [
+        [
+          "Title"
+        ],
+        [
+          "Title",
+          "1",
+          "Identify the study as an economic evaluation and specify the interventions being compared.",
+          "_______"
+        ],
+        [
+          "Abstract"
+        ],
+        [
+          "Abstract",
+          "2",
+          "Provide a structured summary that highlights context, key methods, results, and alternative analyses.",
+          "_______"
+        ],
+        [
+          "Introduction"
+        ],
+        [
+          "Background and objectives",
+          "3",
+          "Give the context for the study, the study question, and its practical relevance for decision making in policy or practice.",
+          "_______"
+        ],
+        [
+          "Methods"
+        ],
+        [
+          "Health economic analysis plan",
+          "4",
+          "Indicate whether a health economic analysis plan was developed and where available.",
+          "_______"
+        ],
+        [
+          "Study population",
+          "5",
+          "Describe characteristics of the study population (such as age range, demographics, socioeconomic, or clinical characteristics).",
+          "_______"
+        ],
+        [
+          "Setting and location",
+          "6",
+          "Provide relevant contextual information that may influence findings.",
+          "_______"
+        ],
+        [
+          "Comparators",
+          "7",
+          "Describe the interventions or strategies being compared and why chosen.",
+          "_______"
+        ],
+        [
+          "Perspective",
+          "8",
+          "State the perspective(s) adopted by the study and why chosen.",
+          "_______"
+        ],
+        [
+          "Time horizon",
+          "9",
+          "State the time horizon for the study and why appropriate.",
+          "_______"
+        ],
+        [
+          "Discount rate",
+          "10",
+          "Report the discount rate(s) and reason chosen.",
+          "_______"
+        ],
+        [
+          "Selection of outcomes",
+          "11",
+          "Describe what outcomes were used as the measure(s) of benefit(s) and harm(s).",
+          "_______"
+        ],
+        [
+          "Measurement of outcomes",
+          "12",
+          "Describe how outcomes used to capture benefit(s) and harm(s) were measured.",
+          "_______"
+        ],
+        [
+          "Valuation of outcomes",
+          "13",
+          "Describe the population and methods used to measure and value outcomes.",
+          "_______"
+        ],
+        [
+          "Measurement and valuation of resources and costs",
+          "14",
+          "Describe how costs were valued.",
+          "_______"
+        ],
+        [
+          "Currency, price date, and conversion",
+          "15",
+          "Report the dates of the estimated resource quantities and unit costs, plus the currency and year of conversion.",
+          "_______"
+        ],
+        [
+          "Rationale and description of model",
+          "16",
+          "If modelling is used, describe in detail and why used. Report if the model is publicly available and where it can be accessed.",
+          "_______"
+        ],
+        [
+          "Analytics and assumptions",
+          "17",
+          "Describe any methods for analysing or statistically transforming data, any extrapolation methods, and approaches for validating any model used.",
+          "_______"
+        ],
+        [
+          "Characterising heterogeneity",
+          "18",
+          "Describe any methods used for estimating how the results of the study vary for subgroups.",
+          "_______"
+        ],
+        [
+          "Characterising distributional effects",
+          "19",
+          "Describe how impacts are distributed across different individuals or adjustments made to reflect priority populations.",
+          "_______"
+        ],
+        [
+          "Characterising uncertainty",
+          "20",
+          "Describe methods to characterise any sources of uncertainty in the analysis.",
+          "_______"
+        ],
+        [
+          "Approach to engagement with patients and others affected by the study",
+          "21",
+          "Describe any approaches to engage patients or service recipients, the general public, communities, or stakeholders (such as clinicians or payers) in the design of the study.",
+          "_______"
+        ],
+        [
+          "Results"
+        ],
+        [
+          "Study parameters",
+          "22",
+          "Report all analytic inputs (such as values, ranges, references) including uncertainty or distributional assumptions.",
+          "_______"
+        ],
+        [
+          "Summary of main results",
+          "23",
+          "Report the mean values for the main categories of costs and outcomes of interest and summarise them in the most appropriate overall measure.",
+          "_______"
+        ],
+        [
+          "Effect of uncertainty",
+          "24",
+          "Describe how uncertainty about analytic judgments, inputs, or projections affect findings. Report the effect of choice of discount rate and time horizon, if applicable.",
+          "_______"
+        ],
+        [
+          "Effect of engagement with patients and others affected by the study",
+          "25",
+          "Report on any difference patient/service recipient, general public, community, or stakeholder involvement made to the approach or findings of the study",
+          "_______"
+        ],
+        [
+          "Discussion"
+        ],
+        [
+          "Study findings, limitations, generalisability, and current knowledge",
+          "26",
+          "Report key findings, limitations, ethical or equity considerations not captured, and how these could affect patients, policy, or practice.",
+          "_______"
+        ],
+        [
+          "Other relevant information"
+        ],
+        [
+          "Source of funding",
+          "27",
+          "Describe how the study was funded and any role of the funder in the identification, design, conduct, and reporting of the analysis",
+          "_______"
+        ],
+        [
+          "Conflicts of interest",
+          "28",
+          "Report authors conflicts of interest according to journal or International Committee of Medical Journal Editors requirements.",
+          "_______"
+        ]
+      ]
+    },
+    {
+      "table_index": 2,
+      "page": 1,
+      "headers": [
+        "• Items related to patients or service recipients, the general public, and community or stakeholder involvement and engagement added."
+      ],
+      "rows": [
+        [
+          "• Language broadened to make CHEERS more widely applicable to cost-benefit/benefit-cost analysis, as well as equity or distributional cost effectiveness."
+        ],
+        [
+          "• Item related to reporting and availability of a health economic analysis plan added."
+        ],
+        [
+          "• Item related to characterising distributional effects added."
+        ],
+        [
+          "• Items distinguishing between model based and study based measures removed."
+        ],
+        [
+          "• Recommendation to report where publicly available models can be found added. Sharing of unlocked models with editors and reviewers encouraged."
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Health economic evaluations are comparative analyses of alternative courses of action in terms of their costs and consequences. The Consolidated Health Economic Evaluation Reporting Standards (CHEERS) statement, published in 2013, was created to ensure health economic evaluations are identifiable, interpretable, and useful for decision making. It was intended as guidance to help authors report accurately which health interventions were being compared and in what context, how the evaluation was undertaken, what the findings were, and other details that may aid readers and reviewers in interpretation and use of the study. The new CHEERS 2022 statement replaces previous CHEERS reporting guidance. It reflects the need for guidance that can be more easily applied to all types of health economic evaluation, new methods and developments in the field, as well as the increased role of stakeholder involvement including patients and the public. It is also broadly applicable to any form of intervention intended to improve the health of individuals or the population, whether simple or complex, and without regard to context (such as health care, public health, education, social care, etc). This summary article presents the new CHEERS 2022 28-item checklist and recommendations for each item. The CHEERS 2022 statement is primarily intended for researchers reporting economic evaluations for peer reviewed journals as well as the peer reviewers and editors assessing them for publication. However, we anticipate familiarity with reporting requirements will be useful for analysts when planning s"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "r reviewed journals as well as the peer reviewers and editors assessing them for publication. However, we anticipate familiarity with reporting requirements will be useful for analysts when planning studies. It may also be useful for health technology assessment bodies seeking guidance on reporting, as there is an increasing emphasis on transparency in decision making. The online version contains supplementary material available at 10.1186/s12916-021-02204-0."
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 2,
+      "section_title": "Background",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Economic evaluations of health interventions are comparative analyses of alternative courses of action in terms of their costs and consequences. They can provide useful information to policy makers, payers, health professionals, patients, and the public about choices that affect health and the use of resources. Economic evaluations are a particular challenge for reporting because substantial information must be conveyed to allow scrutiny of study findings. Despite a growth in published economic evaluations [1–3] and availability of reporting guidance [4], there is a considerable lack of standardisation and transparency in reporting [5, 6]. There remains a need for reporting guidance to help authors, journal editors, and peer reviewers in their identification and interpretation.\nThe goal of the original Consolidated Health Economic Evaluation Reporting Standards (CHEERS) statement [4], was to recommend the minimum amount of information required for reporting of published health economic evaluations. The statement consisted of a 24-item checklist and Explanation and Elaboration Report [4]. CHEERS was intended to help authors provide accurate information on which health interventions are being compared and in what context, how the evaluation was undertaken, what the findings are, and other details that may aid readers and reviewers in interpretation and use of the study. In doing so, it can also aid interested researchers in replicating research findings. Some checklist items (such as title, abstract) were also included to aid those researching economic evaluation literature."
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 2,
+      "section_title": "Background",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "so, it can also aid interested researchers in replicating research findings. Some checklist items (such as title, abstract) were also included to aid those researching economic evaluation literature. The CHEERS statement consolidated previous health economic evaluation reporting guidelines [7–18] into one current, useful reporting guidance.\nSince the original publication of the CHEERS statement, there have been several developments that have motivated an update. These include feedback on perceived limitations of CHEERS, including criticism of its neglect of addressing reporting of cost-benefit analyses [19]. CHEERS has also been observed to be used inappropriately, as a tool to assess quality of methods, for which other tools exist [20], rather than the quality of reporting [5]. It has also been used as a tool to quantitatively score studies in systematic reviews, an approach that could mislead readers and reviewers [21] as it has not been designed for this purpose.\nThere have also been methods developments in economic evaluation motivating an update. This includes an update of methods proposed by the Second Panel on Cost-Effectiveness in Health and Medicine (“Second Panel”), which contained new recommendations concerning the perspective of economic evaluations, the classification of costs and benefits in a structured table, and the inclusion of related and unrelated healthcare costs in added years of life [22]. Health technology assessment bodies have also updated their guidance on conducting and appraising economic evaluations [23, 24].\nThere have also been increasing cal"
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 2,
+      "section_title": "Background",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "costs in added years of life [22]. Health technology assessment bodies have also updated their guidance on conducting and appraising economic evaluations [23, 24].\nThere have also been increasing calls for the use of health economic analysis plans [25] and the use of open source models [26–30]. The latter may be of particular importance as published economic evaluations are increasingly available in journals with broad data-sharing policies. Increased use of, and guidance for, economic evaluations to support policy decisions in immunisation programmes [31, 32] and global health in lower and middle income countries [33] have also motivated an update. There has also been an increase in the number of economic evaluations that attempt to capture consequences extending beyond health outcomes, such as equity and distributional effects [34, 35].\nFinally, the increased role of stakeholder involvement in health research and health technology assessment, including patients and the public, suggests the need for reporting guidance to recognise a broader audience [36–38]. All of these developments suggest the scope of guidance for reporting economic evaluations should be expanded and updated.\nThe objective of this article is to provide a brief overview of the CHEERS 2022 statement, which consists of a 28-item checklist, and an Explanation and Elaboration report with accompanying user tools and guidance. More detailed guidance and illustrative examples on how to use the checklist can be found in the larger Explanation and Elaboration report [39].\nSummary points\n• To ensure health econom"
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 2,
+      "section_title": "Background",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "and guidance. More detailed guidance and illustrative examples on how to use the checklist can be found in the larger Explanation and Elaboration report [39].\nSummary points\n• To ensure health economic evaluations are interpretable and useful for decision making, authors need to provide sufficient detail about the healthcare context and decision under investigation, analytic approach, and findings, and the potential impact on patients, service recipients, and public or application in policy or patient care.\n• This article provides a brief overview of the CHEERS 2022 statement, which provides updated reporting guidance that reflects the need for a broader application to all types of health economic evaluation and health interventions, new methods and developments in the field, as well as the increased role of participation from patients, service recipients, and other key stakeholders.\n• The CHEERS 2022 statement consists of a 28-item checklist, and an Explanation and Elaboration report with accompanying user tools and guidance.\n• The CHEERS 2022 statement is intended to be used for any form of health economic evaluation and is primarily intended for researchers reporting economic evaluations for peer reviewed journals as well as the peer reviewers and editors assessing them for publication. The statement is not intended as a scoring tool or a tool to assess the appropriateness of methods.\n• Budget impact analyses and constrained optimisation studies are beyond the scope of the guidance.\n• We anticipate familiarity with reporting requirements will be useful for analysts when"
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 2,
+      "section_title": "Background",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "of methods.\n• Budget impact analyses and constrained optimisation studies are beyond the scope of the guidance.\n• We anticipate familiarity with reporting requirements will be useful for analysts when planning studies and useful for health technology assessment bodies seeking guidance on reporting, as there is an increasing emphasis on transparency in decision making."
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 3,
+      "section_title": "Approach",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The process of revising CHEERS followed that of ISPOR Good Practices Task Force reports [40] as well as guidance developed by the Enhancing the QUAlity and Transparency Of health Research (EQUATOR) network [41], where the CHEERS 2022 update is also registered. An informal review was undertaken of reporting guidelines published since CHEERS, and new items were proposed and consolidated along with the existing CHEERS Checklist. In parallel with this, a task force was convened and a group of patient and public involvement and engagement (PPIE) contributors was formed to review the consolidated checklist and provide suggestions on language and the need for additional items. The draft checklist was finalised by CHEERS Task Force members.\nExperts in economic evaluation, as well as those with perspectives in journal editing, decision making, health technology assessment, and commercial life sciences were invited to participate in a modified Delphi Panel (“Delphi”) process. Further details on how the Task Force and PPIE members were chosen is available in the Explanation and Elaboration document [39]. Panellists along with the PPIE contributors were subsequently invited to participate by email and directed to a web based survey. Feedback from each round of the Delphi process was discussed by Task Force members, who ultimately finalised the checklist based on the input provided. A guiding principle for CHEERS is that economic evaluations made available publicly should be understandable, interpretable, and replicable to those who use them.\nA completed Guidance for Reporting Involveme"
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 3,
+      "section_title": "Approach",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ng principle for CHEERS is that economic evaluations made available publicly should be understandable, interpretable, and replicable to those who use them.\nA completed Guidance for Reporting Involvement of Patients and the Public-Version 2 (GRIPP2) [42] checklist is in Appendix A. The protocol for the Delphi process, as well as panel composition, size, response rates, and analytic approach can be found in Appendix B."
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 4,
+      "section_title": "Scope",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The CHEERS 2022 statement is intended to be used for any form of health economic evaluation [43]. This includes analyses that only examine costs and cost offsets (that is, cost analysis) or those that examine both costs and consequences. The latter include analyses that consider health consequences (such as, cost-effectiveness/utility analyses (CEAs/CUAs), cost minimisation, cost-benefit/benefit-cost analyses (CBAs)), and broader measures of benefit and harm to individuals (such as extended CEAs/CBAs), including measures of equity (such as distributional CEAs). While we are aware some studies comparing costs are labelled as CBAs, we recommend the use of this term for studies which include a monetary valuation of health outcomes. Although linked to economic evaluation, budget impact analyses and constrained optimisation studies are beyond the scope of CHEERS guidance, as they require additional reporting that addresses population dynamics and feasibility constraints and are addressed in other guidance reports [44, 45].\nThe primary audiences for the CHEERS 2022 statement are researchers reporting economic evaluations as well as peer reviewers and editors assessing them for publication. While the statement is not intended to guide the conduct of economic evaluation, familiarity with reporting requirements will be useful for analysts when planning studies. CHEERS may be similarly useful for health technology assessment bodies seeking guidance on reporting, as there is an increasing emphasis on transparency in decision making [46]. Health technology assessment and the use of eco"
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 4,
+      "section_title": "Scope",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "seful for health technology assessment bodies seeking guidance on reporting, as there is an increasing emphasis on transparency in decision making [46]. Health technology assessment and the use of economic evaluation is also becoming more commonplace globally [3]. In developing the guidelines, the CHEERS Task Force considered issues that may be specific to regions with developing economies and healthcare systems, including providing examples of these by item in the larger report [39], to ensure the reporting guidance will be useful in any social or political context.\nCHEERS is relevant for any intervention intended to affect health and should also be widely applicable for both simple and complex interventions, including programmes of care involving researcher-driven or commercialised products (such as drugs, macromolecules, cell, gene, and tissue based therapies, vaccines, and medical devices); public health and social care interventions; processes of care (such as e-health, care coordination, clinical decision rules, clinical pathways, information and communication, medical and allied health services); and re-organisation of care (such as insurance redesign, alternative financing approaches, integrated care, scope of practice change, and workplace interventions).\nCHEERS is also applicable to studies based on mathematical modelling or empirical research (such as patient level or cluster level human studies). Although CHEERS can be used for systematic reviews of economic evaluation, its use should be limited to assessing the quality of reporting of a study rather than the qu"
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 4,
+      "section_title": "Scope",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "r cluster level human studies). Although CHEERS can be used for systematic reviews of economic evaluation, its use should be limited to assessing the quality of reporting of a study rather than the quality of its conduct. As there is no validated scoring system for the checklist, using it as a scoring tool could lead to misleading findings and is strongly discouraged [21]. If used to assess the quality of reporting in a systematic review, a qualitative assessment of completeness of reporting by item is a more appropriate approach. When applying the CHEERS statement, users may need to refer to additional reporting guidance (for example, for randomised controlled trials, patient and public involvement, modelling, health state preference measures), and these are referenced throughout the Explanation and Elaboration report [39]."
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 5,
+      "section_title": "How to use CHEERS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The CHEERS 2022 statement (checklist and Explanation and Elaboration report) replaces the 2013 CHEERS statement, which should no longer be used. The new CHEERS checklist contains 28 items with accompanying descriptions (Table 1). Major changes from CHEERS 2013 are described in Table 2. Checklist items are subdivided into seven main categories: (1) Title; (2) Abstract; (3) Introduction; (4) Methods; (5) Results; (6) Discussion; and (7) Other relevant information. Users of the checklist should first consult the Explanation and Elaboration report [39] to ensure the appropriate interpretation of each item description.\nThose using the checklist should indicate the section of the manuscript where relevant information can be found. If an item does not apply to a particular economic evaluation (for example, items 11-13 for cost analyses, or items 16 and 22 for non-modelling studies), checklist users are encouraged to report “Not applicable.” If information is otherwise not reported, checklist users are encouraged to write “Not reported.” Users should avoid the term “Not conducted” as CHEERS is intended to guide and capture reporting.\nAs before, in developing the CHEERS Statement, the Task Force recognises that the amount of information required for adequate reporting will exceed conventional space limits of most journal reports. Therefore, in making our recommendations, we assume that authors and journals will make necessary information available to readers using online and supplementary appendices or other means.\nIn addition to the open access Explanation and Elaboration report [3"
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 5,
+      "section_title": "How to use CHEERS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "authors and journals will make necessary information available to readers using online and supplementary appendices or other means.\nIn addition to the open access Explanation and Elaboration report [39], we have also made available templates, an interactive form (https://don-husereau.shinyapps.io/CHEERS/), and further educational materials for authors, to facilitate appropriate use of the guidance. We encourage authors to visit the CHEERS [47] and EQUATOR [48] websites to locate copies of the checklist, the Explanation and Elaboration report [39], links to educational resources, templates, translations, a link to the interactive form and future updates."
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 6,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "We hope this update of the CHEERS statement will be useful to those who need to identify, prepare and interpret reports of health economic evaluations. Despite the promotion and increased number of available health economic evaluations, as well as the availability of CHEERS in multiple languages since 2013, there is some indication CHEERS could be more widely and appropriately used. A convenience sample of 50 articles citing CHEERS revealed only 42% (95% confidence interval 28% to 56%) made an appropriate use of CHEERS [5]. This is a similar rate to those observed with other major reporting guidelines (CONSORT, PRISMA, ARRIVE). The same study also found that the inappropriate use of CHEERS has increased from its time of publication.\nIn creating this update, we also wanted to ensure the broadest possible application of CHEERS. Previous concerns raised about its lack of applicability in cost-benefit analyses (CBAs) were understandable, given original CHEERS guidance leaning strongly towards proving direction for those conducting cost-effectiveness analyses (including cost-utility analyses). This was driven, in part, by the small prevalence and impact of published CBAs at the time of the original CHEERS guidance. However, it is clear that broader characterisations of the benefits of healthcare, in concert with the promotion and publication of other forms of economic evaluation, such as distributional cost-effectiveness analysis, are becoming increasingly important. Health economic evaluation is also finding increasing application across a wider spectrum of health interventions"
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 6,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ch as distributional cost-effectiveness analysis, are becoming increasingly important. Health economic evaluation is also finding increasing application across a wider spectrum of health interventions. We hope the revised CHEERS statement addresses these concerns.\nWe are also aware that the final checklist reflects the perspectives of the Task Force members, PPIE advisors, Delphi Panel members, and peer reviewers involved. While nominal group techniques such as the Delphi approach are intended to minimise the excessive influence of dominant experts in a group, we acknowledge the output of these processes are only as good as the experience and perspectives represented. While a diversity of expertise was sought, it is possible that more could be said for specific applications of CHEERS for interventions that have impacts beyond health (for example, educational, environmental, social care). We would encourage those who see opportunities to expand CHEERS 2022 items, or to create additional reporting guidance that provides clarification in specific areas, to work with members of the CHEERS Task Force to develop CHEERS extensions in these areas.\nThe updated guidance also anticipates future developments in the conduct and reporting of published health economic evaluations. These include the use of health economic analysis plans, model sharing, and the increasing involvement of stakeholders in health research, including engagement with communities, patients, and the public. While some on the Delphi Panel suggested that these developments did not warrant their own reporting items, t"
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 6,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "lders in health research, including engagement with communities, patients, and the public. While some on the Delphi Panel suggested that these developments did not warrant their own reporting items, the Task Force ultimately felt addressing these developments through the creation of separate items could foster awareness of their use and development.\nAs there is an increasing need for clarity of information to support healthcare decision making and attention to healthcare expenditure, we anticipate the role of published health economic evaluation to become more important. While we hope the CHEERS 2022 statement and accompanying resources will ultimately improve the quality of reporting (and decision making), the impact of the original CHEERS statement on reporting quality is still uncertain. A formal evaluation study is ongoing, and results will be available in 2022 [49]. In the meantime, we have focused our attention on strategies to increase the appropriate use of CHEERS, including creating a wider range of tools and resources for editors and authors, seeking endorsement across a larger group of journals, and increasing outreach efforts.\nWe also recognise that researchers may wish to translate CHEERS 2022 into other languages. In these cases, we would encourage appropriate methods [41, 50] and collaboration with Task Force members to ensure consistency with CHEERS. We encourage authors, peer reviewers, and editors to regularly consult the CHEERS 2022 webpage and to provide feedback on how it can be improved."
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 7,
+      "section_title": "Conclusion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This summary article presents the new CHEERS 2022 28-item checklist, and recommendations for each item. The CHEERS 2022 statement is primarily intended for researchers reporting economic evaluations for peerreviewed journals as well as the peer reviewers and editors assessing them for publication. However, we anticipate familiarity with reporting requirements will be useful for analysts when planning studies. It may also be useful for health technology assessment bodies seeking guidance on reporting, as there is an increasing emphasis on transparency in decision-making."
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 8,
+      "section_title": "Acknowledgements",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "We thank the following who participated in the study.\nThe Patient and Public Involvement and Engagement (PPIE) Advisory Group: Ivett Jakab, Emma Kinloch, Eric Low, Jean Mossman, Declan Noone, Phil Posner, and Jo Watson.\nThe Editors Advisory Group: Wendy Babidge, Lyn Beamesderfer, Dior Beerens, Chris Carswell, Tillie Cryer, Ana Donnelly, Manuel Espinoza, Dan Greenberg, Wolfgang Greiner, Laura Happe, Mickaël Hiligsmann, Christine Laine, Lin Lee, Ken Lee, Elizabeth Loder, Natalie Pafitis, Julia Robinson Kenneth Stein, Eva Szunyogova, Wim Weber, Timothy Wrightson, and Brian Zikmund-Fisher.\nParticipants in the Delphi Panel exercise: Marie-Claude Aubin, Marc Berger, John Campbell, Doug Coyle, Matthew Dyer Richard Edlin, Rita Faria, Veronica Gallegos, Alastair Gray, Scott Grosse, Jason Guertin, Dyfrig Hughes, Florencia Hutter, Denny John, Hanin Farhana Kamaruzaman, David Kim, Murray Krahn, Dan Moldaver, Ku Abd Rahim Ku Nurhasni, Daniela Vianna Pachito, Michael Paulden, Clinton Pecenka, Andrés Pichon-Riviere, John Powell, Lisa Prosser, Dean Regier, Anna Ringborg, Rossana Rivas, Chris Sampson, Marisa Santos, Paul Scuffham, Mark Sculpher, Katia Senna, Eldon Spackman, Lotte Steuten, David Tamblyn, Kilgore Trout, Dick Willke, and Torbjorn Wisloff.\nAdditional ISPOR reviewers who commented on our drafts: Tadesse Abegaz, Alex Kostyuk, Kelly Lenahan, Nan Luo, Joshua Soboil, Richard White, and members of the PPIE.\nThanks to David Moher for initial advice on approach, and a very special final thanks to Elizabeth Molsen. David Moher served as scientific advisor and reviewed the initial propos"
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 8,
+      "section_title": "Acknowledgements",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "members of the PPIE.\nThanks to David Moher for initial advice on approach, and a very special final thanks to Elizabeth Molsen. David Moher served as scientific advisor and reviewed the initial proposal as well as attended initial meetings; all members of the PPIE (Ivett Jakab, Emma Kinloch, Eric Low, Jean Mossman, Declan Noone, Phil Posner, and Jo Watson) critically reviewed the initial checklist and suggested and provided review and advice on subsequent drafts of the checklist and Explanation and Elaboration report. Members of the PPIE were invited to participate in the Delphi Panel exercise. All members of the PPIE, and Delphi Panel were invited to review drafts of the checklist and accompanying report.\nThis article is a joint publication by Applied Health Economics and Health Policy, BJOG, BMC Health Services Research, BMC Medicine, BMC Public Health, BMJ, Clinical Therapeutics, Health Policy Open, International Journal of Technology Assessment in Health Care, Journal of Managed Care & Specialty Pharmacy, Journal of Medical Economics, MDM Policy & Practice, Pharmacoeconomics, The European Journal of Health Economics, Value in Health, and Value in Health Regional (en español). Each publisher holds its own copyright or has licensed the content for use, with the authors retaining copyright. The BMJ managed the peer review process for this article on behalf of all journals."
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 10,
+      "section_title": "Authors’ contributions",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "DH is Task Force co-chair and the submitting and corresponding author; MD is a Task Force co-chair. All other authors (FA, EBG, AHB, CC, LC, NC, DG, EL, JM, CDM, SP, RFP, and SS- listed in alphabetical order by surname) and the co-chairs conceived this paper and designed the Delphi survey conducted to inform the guideline content. DH conducted a literature review, administered the Delphi survey and analysed the data for both. DH and MD prepared materials for each meeting and led the drafting and editing of the article. DH, MD, FA, AHB, EBG, CC, LC, NC, DG, EL, JM, CDM, SP, RFP, and SS drafted particular sections of the article. MD and SS led the PPIE advisory group. DH and CC led the Editors Advisory Group. All authors were involved in revising the article critically for important intellectual content. All authors approved the final version of the article. DH is the guarantor of this work. The corresponding author attests that all listed authors meet authorship criteria and that no others meeting the criteria have been omitted."
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 11,
+      "section_title": "Funding",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Funding to support ongoing meetings was provided by ISPOR - The Professional Society for Health Economics and Outcomes Research. The funders had no role in considering the study design or in the collection, analysis, interpretation of data, or writing of the report. Funding for DH and the Delphi Panel exercise was provided by 9363980 Canada Inc. SS is part funded by the NIHR Applied Research Collaboration (ARC) West Midlands, the NIHR Health Protection Research Unit (HPRU) Gastrointestinal Infections, and the NIHR HPRU Genomics and Enabling data."
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 15,
+      "section_title": "Competing interests",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "All authors have completed the ICMJE uniform disclosure form and declare no competing interests."
+    }
+  ]
+}

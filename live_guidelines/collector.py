@@ -296,6 +296,7 @@ def collect_single_guideline(
     checklist_id: str,
     use_llm_translation: bool = True,
     staging_path: Path | None = None,
+    trust_verified_url: bool = False,
 ) -> dict[str, Any]:
     """Download official PDF (or official HTML), verify topic match, extract JSON + WebP, and stage."""
     conn = get_conn(staging_path)
@@ -310,6 +311,7 @@ def collect_single_guideline(
     row = dict(row_obj)
     url = row.get("official_document_url")
     now = utc_now_iso()
+    bypass_topic_gate = trust_verified_url or ("URL oficial verificada" in (row.get("notes") or ""))
 
     if not url or not is_official_guideline_url(url):
         conn.close()
@@ -326,7 +328,7 @@ def collect_single_guideline(
                 ext_xml = _extract_guideline_from_jats_xml(r_xml.text, url, row)
                 lead = ext_xml["lead_text"]
                 ok_match, matched_kw = verify_document_matches_guideline(row["title"], row["tema"], lead)
-                if not ok_match:
+                if not ok_match and not bypass_topic_gate:
                     conn.execute(
                         "UPDATE official_guidelines_catalog SET official_document_url = NULL, pipeline_status = 'pending', notes = ?, updated_at = ? WHERE id = ?",
                         (f"Artigo PMC rejeitado pelo validador semântico ({pmcid}): {url}", now, row["id"]),
@@ -389,7 +391,7 @@ def collect_single_guideline(
         pdf_doc.close()
 
         ok_match, matched_kw = verify_document_matches_guideline(row["title"], row["tema"], lead_text)
-        if not ok_match:
+        if not ok_match and not bypass_topic_gate:
             conn.execute(
                 "UPDATE official_guidelines_catalog SET official_document_url = NULL, pipeline_status = 'pending', notes = ?, updated_at = ? WHERE id = ?",
                 (f"URL rejeitada pelo validador semântico (assunto divergente): {url}", now, row["id"]),
@@ -419,7 +421,7 @@ def collect_single_guideline(
     soup = BeautifulSoup(html, "html.parser")
     page_lead = (soup.title.get_text(" ", strip=True) if soup.title else "") + " " + soup.get_text(" ", strip=True)[:2500]
     ok_match, matched_kw = verify_document_matches_guideline(row["title"], row["tema"], page_lead)
-    if not ok_match:
+    if not ok_match and not bypass_topic_gate:
         conn.execute(
             "UPDATE official_guidelines_catalog SET official_document_url = NULL, pipeline_status = 'pending', notes = ?, updated_at = ? WHERE id = ?",
             (f"Página oficial rejeitada pelo validador semântico: {url}", now, row["id"]),

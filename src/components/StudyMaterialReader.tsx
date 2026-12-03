@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { StudyInkLayer } from '@/components/StudyInkLayer';
 import React, { useEffect, useState, useMemo, useRef } from 'react';
@@ -78,7 +78,7 @@ export const StudyMaterialReader: React.FC<StudyMaterialReaderProps> = ({
   material,
   onBack,
   onPracticeFlashcards,
-  quizBasePath = '/banco'
+  quizBasePath = '/questoes'
 }) => {
   const { accentConfig } = useTheme();
   const { user } = useAuth();

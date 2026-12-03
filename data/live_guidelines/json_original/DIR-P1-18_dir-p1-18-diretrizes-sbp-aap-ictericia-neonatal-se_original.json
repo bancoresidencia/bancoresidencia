@@ -1,0 +1,1170 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T20:23:00+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "765ac63db5eabb77bb0bc45b304ad82a44bd7940c703a2c63bf83db794407389",
+  "page_count": 1,
+  "character_count": 62840,
+  "metadata": {
+    "id": "gl_dir_p1_18",
+    "checklist_id": "DIR-P1-18",
+    "slug": "dir-p1-18-diretrizes-sbp-aap-ictericia-neonatal-sepse-neonatal-e-triagem-neonatal-teste-do-pezinho-a",
+    "title": "Quality and guideline concordance of neonatal jaundice information on short-video platforms: implications for parental education and newborn safety",
+    "organization": "SBP / AAP / MS",
+    "category": "sociedade_br",
+    "priority": "P1",
+    "target_edition": "2024/2025",
+    "original_language": "pt-BR",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13191999/",
+    "doi": "10.1186/s12887-026-06832-4",
+    "especialidade": "Pediatria",
+    "tema": "Neonatologia",
+    "local_pdf_path": null
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Neonatal jaundice requires timely management to prevent neurological sequelae. Effective parental education is essential for early recognition of warning signs and appropriate care-seeking behavior. As parents increasingly turn to short-video platforms for health information, pediatricians need to understand the quality of content shaping parental knowledge. This study evaluated the quality, reliability, and guideline-based completeness of neonatal jaundice videos on Douyin (the Chinese version of TikTok) and Bilibili. A cross-sectional analysis of 180 videos (Bilibili: 100; Douyin: 80) was conducted. Sources were categorized into medical professionals, non-professional organizations, and individuals. Quality and reliability were assessed using the Global Quality Score (GQS), modified DISCERN, and JAMA benchmarks. Understandability and actionability were evaluated via PEMAT. Content completeness was assessed using a newly developed 12-item Neonatal Jaundice Content Index (NJCI). Multivariable regression identified independent predictors of video quality and completeness. Medical professionals contributed 60.6% of videos. While 57.8% of videos showed high general quality (GQS ≥ 4), medical professionals scored significantly higher than individual bloggers (P = 0.004). However, guideline-based content completeness was suboptimal across all groups (median NJCI: 2.0/12), with critical information (e.g., follow-up plans, sunlight exposure myths) rarely addressed. Multivariable analysis confirmed that professional identity independently predicted higher general quality. Conversely, higher view counts were paradoxically associated with lower content completeness scores. Although videos posted by medical professionals were of higher overall quality, guideline-based content completeness remained suboptimal across uploader categories, and engagement metrics were not associated with medical accuracy. Pediatricians should proactively address common misconceptions during discharge counseling, and professional organizations should consider developing minimum content standards for social media health education to promote guideline-concordant parental information. The online version contains supplementary material available at 10.1186/s12887-026-06832-4."
+    },
+    {
+      "section_index": 2,
+      "title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Neonatal jaundice (hyperbilirubinemia) is the most common clinical condition requiring medical evaluation in newborns, affecting approximately 60% of term and 80% of preterm infants during the first week of life [1]. While most cases are physiological and benign, severe hyperbilirubinemia, if not identified and managed timely, can lead to acute bilirubin encephalopathy and kernicterus, causing irreversible neurological sequelae such as cerebral palsy and hearing loss [2, 3]. Importantly, kernicterus is now recognized as a sentinel indicator of healthcare system failure, as it is almost entirely preventable with appropriate screening, monitoring, and treatment [4]. The World Health Organization estimates that bilirubin-induced neurological dysfunction contributes substantially to the global burden of neonatal morbidity, particularly in low- and middle-income countries where access to phototherapy may be limited and health literacy gaps persist [5]. For pediatricians and neonatologists, effective parental education is therefore integral to clinical practice—parents must be equipped to recognize warning signs and understand when to seek care. Early identification relies heavily on effective home monitoring and the vigilance of caregivers. Consequently, parents have a critical need for accessible, accurate information regarding the recognition of danger signs (e.g., jaundice progression, lethargy) and appropriate management strategies [6].\nWith the digitalization of health information, short-video platforms such as TikTok (Douyin) and Bilibili have become primary sources of parenting knowledge in China [7]. These platforms offer visually engaging, brief and easily digestible content that is easily accessible to anxious parents. However, the user-generated nature of these platforms creates a \"double-edged sword.\" Unlike peer-reviewed medical resources, social media content is largely unregulated, allowing for the rapid dissemination of misinformation [8, 9]. For neonatal jaundice, specific culturally rooted misconceptions—such as using sunlight exposure as a substitute for phototherapy, administering glucose water, or discontinuing breastfeeding—are widely circulated. Following such advice may delay necessary medical interventions (e.g., phototherapy or exchange transfusion) and increase the risk of severe outcomes. Notably, although no guideline recommends direct sunlight as a treatment for neonatal jaundice, caregivers and even some healthcare providers continue to endorse it as a \"natural phototherapy\" option [10, 11]. From a pediatric practice perspective, understanding what information parents encounter online is essential for designing effective discharge counseling and identifying families who may be at risk of acting on harmful misconceptions.\nPrevious studies have evaluated health information quality on social media for various pediatric conditions, such as eczema and asthma [12, 13], While these studies typically employ generic quality instruments like the Global Quality Score (GQS) or DISCERN, they often fail to capture the content completeness regarding specific clinical guidelines. For instance, a video might have high production quality but omit critical warnings about kernicterus or fail to correct dangerous myths like sun exposure. This gap is particularly relevant for neonatologists, who need to know not only whether online content is \"high quality\" in a general sense, but whether it addresses the specific clinical knowledge that parents require—such as bilirubin monitoring thresholds, indications for phototherapy, and scheduled follow-up after discharge. Furthermore, few studies have simultaneously compared the information ecosystem between short-form algorithm-driven platforms (Douyin) and long-form community-driven platforms (Bilibili), or quantitatively analyzed the prevalence of specific jaundice-related myths among different uploader categories [14].\nTo address these gaps, this study conducted a cross-sectional analysis of neonatal jaundice-related videos on Douyin and Bilibili. Beyond assessing general quality and reliability using standard tools (GQS, Modified DISCERN, and JAMA benchmarks), we developed a novel Neonatal Jaundice Content Index (NJCI) based on the latest clinical guidelines from the American Academy of Pediatrics (AAP) and the Chinese Society of Pediatrics [11, 15]. This study aims to: (1) evaluate the overall quality and guideline concordance of videos across different uploader categories (medical professionals vs. non-professionals); (2) assess the understandability and actionability of the content using the Patient Education Materials Assessment Tool (PEMAT); and (3) specifically quantify the prevalence of critical misinformation, such as \"sun exposure therapy,\" to inform parental education strategies and guide pediatricians in addressing information gaps during clinical encounters."
+    },
+    {
+      "section_index": 3,
+      "title": "Study design and data sources",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This cross-sectional content analysis evaluated the quality, reliability, and guideline concordance of publicly available short videos related to neonatal jaundice on TikTok (Douyin) and Bilibili, two of the most widely used video-sharing platforms in China and important sources of online health information [7]. TikTok (known as Douyin in China) is developed by ByteDance; the present study specifically analyzed content from the Chinese domestic version (Douyin), which operates with a separate content pool from the international TikTok platform. Searches and data extraction were performed from November 1 to November 7, 2025, within a restricted time window to minimize temporal fluctuations in platform content and engagement metrics.\nThe unit of analysis was the individual video. Only publicly accessible videos were included; no interaction was made with content creators or users, and no personally identifiable information (such as usernames, avatars, or profile links) was recorded. Given that the study used open-source data and involved no human participants or animals, formal institutional review board approval and informed consent were not required, in line with prevailing guidance for internet-based content analyse [16], All results are reported in aggregate."
+    },
+    {
+      "section_index": 4,
+      "title": "Search strategy and video screening",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "To reduce bias introduced by algorithmic personalization and prior viewing history, video retrieval on each platform was conducted using newly registered accounts with no followers or posting history, and all caches and search records were cleared before each search session. All searches were conducted within a pre-specified one-week window (1–7 November 2025) to minimise temporal variation in platform rankings. Each keyword was searched once per platform during this window, and all screening was completed before any subsequent searches were initiated. This approach is consistent with previous evaluations of health-related short videos on social media platforms [14, 17].\nOn both TikTok (Douyin) and Bilibili, we used a predefined set of Chinese keywords related to neonatal jaundice and its management: “新生儿黄疸” (neonatal jaundice), “宝宝黄疸” (infant jaundice), “核黄疸” (kernicterus), “早产儿黄疸” (preterm jaundice), “光疗” (phototherapy), “蓝光” (blue light therapy), and “黄疸退不下去” (persistent jaundice). For each keyword, search results were displayed using the platforms’ default \"comprehensive\" (综合) sort order—a relevance-based ranking that blends recency, engagement and content matching—without applying any additional filters (e.g., duration, upload date or content type), thereby approximating typical user behavior.\nFor each platform, we screened the top 110 unique videos returned across all keyword searches combined, after removing duplicates and obvious re-uploads. In practice, results from successive keywords were pooled for each platform; once 110 unique, non-duplicate videos had been identified, no further searches were performed for that platform. This upper bound was chosen as a pragmatic cutoff to approximate the range of content that typical users are most likely to encounter during routine browsing and to ensure sufficient eligible videos after applying inclusion and exclusion criteria [14, 17]. Videos were then screened sequentially from the top of the ranked list.\nTwo reviewers with pediatric/neonatal training (Q.M. and S.W.) independently screened all candidate videos in two stages: (1) title and thumbnail review, followed by (2) full-video assessment. Videos were included if they (1) primarily focused on neonatal jaundice/hyperbilirubinemia, (2) were presented in Mandarin Chinese, and (3) were accessible and playable during the data collection period. Exclusion criteria were: (1) content unrelated to neonatal jaundice (e.g., adult jaundice or non-human topics); (2) duplicate videos or reposts across accounts; (3) purely commercial advertisements or product promotions without substantive educational information; and (4) extremely short clips (< 15 s) lacking meaningful health content.\nDisagreements between the two reviewers regarding eligibility were resolved through discussion. If consensus could not be reached, a third senior neonatology specialist (Y.J.) made the final decision. After screening, 100 videos from Bilibili and 80 videos from TikTok (Douyin) met the inclusion criteria and were included in the final analysis. The detailed selection process and reasons for exclusion are presented in a flow diagram (Fig. 1).Fig. 1Flow diagram of video selection process. Videos were identified on TikTok (Douyin) and Bilibili using predefined Chinese keywords related to neonatal jaundice. After removal of duplicates and application of eligibility criteria by two independent reviewers, 180 videos (TikTok: n = 80; Bilibili: n = 100) were included in the final analysis"
+    },
+    {
+      "section_index": 5,
+      "title": "Data extraction and variable coding",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "For each included video, we extracted structured metadata at the time of data collection, including platform (Douyin or Bilibili), upload date, video duration (seconds), and engagement metrics (numbers of likes, collections/favorites, views, and shares). View counts were publicly available on Bilibili but are not displayed on Douyin; this variable was therefore recorded only for the Bilibili subsample. To account for differential accrual time, we calculated the number of days between each video's upload date and the data collection date (7 November 2025), enabling the computation of time-standardized engagement rates (e.g., likes per day) for sensitivity analyses. Uploaders were classified into three mutually exclusive categories based on account verification status, institutional affiliation, and profile descriptions: (1) medical professionals, including verified individual clinicians (e.g., physicians or nurses) and hospital-affiliated accounts; (2) non-professional organizations, such as media outlets or maternal–infant businesses without clinical credential verification; and (3) individual/patient bloggers, defined as unverified individual accounts primarily sharing personal experiences. When uploader classification was ambiguous, the study team discussed the account information and reached consensus using predefined coding rules."
+    },
+    {
+      "section_index": 6,
+      "title": "Quality, reliability, and transparency assessment",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "All videos were independently evaluated by two reviewers (Q.M. and S.W.) using a standardized rating manual. Reviewers were blinded to each other’s ratings throughout the formal assessment. We adopted established instruments to assess general quality, reliability, and transparency, and additionally evaluated understandability/actionability and guideline-based content completeness.\nGeneral quality was assessed using the Global Quality Score (GQS), a 5-point Likert scale that rates the overall educational quality, flow, and usefulness of online health information (score range: 1 = poor to 5 = excellent) [18]. Reliability was assessed using the modified DISCERN (mDISCERN) instrument, which comprises five binary questions (yes = 1, no = 0) addressing clarity, relevance, citation of sources, balance/bias, and acknowledgment of uncertainty (total score range: 0–5) [19]. Transparency was assessed using the JAMA benchmark criteria, which evaluate authorship, attribution, disclosure, and currency (one point for each domain; total score range: 0–4) [20].\nUnderstandability and actionability were evaluated using the Patient Education Materials Assessment Tool for Audiovisual Materials (PEMAT-A/V) [21]. PEMAT-A/V includes 13 items for understandability and 4 items for actionability. Item responses were coded according to the PEMAT user guide, and domain scores were calculated as: (points earned ÷ points applicable) × 100%. For statistical analyses and presentation, PEMAT domain scores were additionally expressed as proportions (0–1) by dividing the percentage scores by 100 to align with the reporting format used in this study."
+    },
+    {
+      "section_index": 7,
+      "title": "Content completeness assessment (The NJCI)",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Given the importance of this instrument to the study, we describe its development and scoring in detail below. To capture guideline-concordant content completeness beyond generic tools, we developed a disease-specific Neonatal Jaundice Content Index (NJCI). The development process followed established guidelines for creating content assessment instruments [22] and consisted of three phases: Phase 1: Item generation. Two investigators (Q.M. and S.W.) independently reviewed the 2022 American Academy of Pediatrics (AAP) Clinical Practice Guideline [11], and the Chinese Expert Consensus on Neonatal Hyperbilirubinemia [15] to extract key content domains that caregivers should understand. An initial pool of 18 candidate items was generated, covering disease definition, risk stratification, monitoring, treatment, prognosis, and common misconceptions.Phase 2: Expert review and content validation. The candidate items were reviewed by a panel of three senior pediatricians (including one neonatologist, Y.J.) with at least 10 years of clinical experience. Panelists independently rated each item for clinical relevance (essential, useful, or not necessary) and clarity (clear, needs revision, or unclear). Items rated as \"essential\" by at least two of three panelists were retained. After two rounds of review and revision, the panel reached consensus on a final set of 12 items. The content validity index (CVI) for the final instrument was 0.92, indicating excellent content validity [23].Phase 3: Pilot testing. The 12-item NJCI was pilot-tested on a separate sample of 20 neonatal jaundice videos (not included in the final analysis) to assess scoring feasibility and inter-rater agreement. Minor wording adjustments were made to improve scoring consistency.\nThe final NJCI consists of 12 binary items (1 = present and accurately conveyed; 0 = absent or inaccurate), yielding a total score ranging from 0 to 12. The items span the clinical care continuum and are summarised below:\nNJCI1: Basic explanation of neonatal jaundice and its common nature; NJCI2: Differentiation between physiological and pathological jaundice and time course; NJCI3: Risk factors (e.g., prematurity, haemolysis, infection); NJCI4: Warning signs/red flags requiring urgent evaluation; NJCI5: Objective bilirubin measurement and age-specific thresholds; NJCI6: Discharge screening and follow-up plan for bilirubin recheck; NJCI7: Prolonged jaundice and cholestasis warning (pale stools, dark urine); NJCI8: Feeding advice and avoiding water/sugar water for treating jaundice; NJCI9: Standard treatment: phototherapy and/or exchange transfusion; NJCI10: Clarification that sunlight cannot replace medical phototherapy; NJCI11: Complications and prognosis (bilirubin encephalopathy/kernicterus); NJCI12: Clear action plan for parents (when/where to seek medical care).\nItems were derived from the 2022 AAP Clinical Practice Guideline and the Chinese Expert Consensus on Neonatal Hyperbilirubinemia, with a content validity index of 0.92 (see Phase 2 above). Detailed scoring definitions and illustrative examples are provided in Additional file 1: Table S1."
+    },
+    {
+      "section_index": 8,
+      "title": "Reviewer training and inter-rater reliability",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Before the formal assessment, the two reviewers underwent a calibration exercise using a pilot set of 20 neonatal jaundice videos that were not included in the final analytic sample. During calibration, reviewers jointly discussed representative examples and refined the internal rating manual to harmonize scoring rules across all instruments (GQS, mDISCERN, JAMA, PEMAT-A/V, and NJCI).\nDuring the main assessment phase, each included video was rated independently by both reviewers. Inter-rater reliability was quantified using Cohen’s kappa (κ) for binary/categorical items (e.g., individual NJCI items, mDISCERN items, and JAMA components) and intraclass correlation coefficients (ICC) for ordinal/continuous total scores (e.g., GQS, mDISCERN total, JAMA total, PEMAT domain scores, and NJCI total). ICCs were estimated using a two-way random-effects model with absolute agreement25. Agreement levels for κ and ICC were interpreted using conventional benchmarks [24, 25]. Discrepancies were resolved through discussion; if consensus could not be reached, a senior neonatologist (Y.J.) adjudicated the final score. The detailed inter-rater reliability coefficients for all instruments are provided in Additional file 2: Table S2."
+    },
+    {
+      "section_index": 9,
+      "title": "Statistical analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The Shapiro–Wilk test was used to assess data normality. Non-normally distributed continuous variables are presented as median (interquartile range, IQR). Categorical variables are presented as frequencies and percentages. Mann–Whitney U tests were used for two-group comparisons (platform comparisons), and Kruskal–Wallis H tests with Dunn's post hoc tests were used for multi-group comparisons (uploader type comparisons). Spearman's rank correlation was used to evaluate associations between engagement metrics and quality scores. Inter-rater reliability was assessed using Cohen's kappa (κ) for binary items and intraclass correlation coefficients (ICC, two-way random-effects model, absolute agreement) for ordinal/continuous scores. Values ≥ 0.75 were considered indicative of good agreement [24]. To identify independent predictors of video quality, multivariable regression analyses were performed. Logistic regression modeled high general quality (GQS ≥ 4), while linear regression examined content completeness (NJCI) and understandability (PEMAT). Predictors included video duration, log10-transformed engagement metrics, platform, uploader category, and publication recency. Because view counts were available only for the Bilibili subsample, the primary multivariable models including this variable were fitted to Bilibili videos with available data (n = 90). Models were also fitted to the full sample (n = 180) excluding the view count variable to assess the robustness of findings across the entire dataset. Variance inflation factors were examined to assess multicollinearity; all values were below 5, indicating acceptable collinearity levels (Supplementary Table S3). Model fit was evaluated using R-squared (adjusted R-squared) for linear models and McFadden's pseudo R-squared for the logistic model; these values are reported in the footnotes of Tables 4, 5, 6. Model diagnostics for linear regression are provided in Supplementary Figures S1–S2. Two pre-specified sensitivity analyses were conducted. First, because the NJCI is a discrete count variable (range 0–12), we fitted Poisson and negative binomial regression models with the same predictor set to verify that the direction and significance of associations were consistent with the primary linear regression. Model selection between Poisson and negative binomial was guided by the variance-to-mean ratio and comparison of Akaike information criteria (AIC). Because view counts were unavailable for Douyin and the remaining engagement indicators (likes, collections, shares) were highly intercorrelated (Spearman ρ = 0.92–0.98), likes was selected as the representative engagement metric for time-standardized sensitivity analyses. Second, to address potential confounding by differential video age, we repeated the correlation and regression analyses replacing raw engagement metrics with time-standardized rates (likes per day since upload). All analyses were performed using R software (version 4.3.1), with statistical significance set at P < 0.05 (two-tailed)."
+    },
+    {
+      "section_index": 10,
+      "title": "Inter-rater reliability",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Inter-rater reliability was good to excellent across all assessment instruments. For overall scores, intraclass correlation coefficients (ICCs) were 0.912 (95% CI: 0.886–0.933) for GQS, 0.894 (95% CI: 0.865–0.918) for modified DISCERN, 0.878 (95% CI: 0.845–0.905) for JAMA benchmark criteria, and 0.867 (95% CI: 0.834–0.895) for NJCI total score. PEMAT subscale reliability was also good, with ICC values of 0.826 (95% CI: 0.782–0.862) for understandability and 0.801 (95% CI: 0.752–0.842) for actionability. These values indicate good to excellent agreement across instruments, supporting the reliability of the dual-reviewer assessment.\nItem-level reliability for NJCI ranged from moderate to excellent (Cohen's κ = 0.521–0.924), with somewhat lower agreement for NJCI Items 11–12 (κ = 0.589 and 0.521), likely reflecting greater subjectivity in judging prognosis-related information and action-oriented caregiver guidance in short-video formats. Detailed item-level reliability data are provided in Supplementary Table S2."
+    },
+    {
+      "section_index": 11,
+      "title": "Video characteristics and sample distribution",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The search and screening process identified 180 eligible videos for analysis, comprising 100 from Bilibili and 80 from TikTok (Douyin). The video selection process is illustrated in Fig. 1. Baseline characteristics of the study sample are summarized in Table 1.Table 1Baseline characteristics of included videos by platformCharacteristicOverall (N = 180)Bilibili (n = 100)TikTok (n = 80)p-value1Number of videos, n18010080–Uploader category, n (%) Medical professional109 (60.6%)44 (44.0%)65 (81.2%)< 0.0012 Non-professional organization23 (12.8%)21 (21.0%)2 (2.5%)– Individual/patient blogger48 (26.7%)35 (35.0%)13 (16.2%)–High overall quality (GQS ≥ 4), n (%)104 (57.8%)64 (64.0%)40 (50.0%)0.082Video duration, s103 (73–184)118 (84–203)90 (64–137)< 0.001Likes, n205 (9–3091)16 (2–178)2948 (1076–6813)< 0.001Collections, n134 (8–1446)16 (3–107)1390 (556–2710)< 0.001Shares, n194 (10–3055)20 (2–140)2764 (862–6160)< 0.001GQS score (1–5)4.0 (3.0–5.0)4.0 (3.0–5.0)3.5 (3.0–5.0)0.270Modified DISCERN score (0–5)2.0 (2.0–3.0)2.5 (2.0–3.0)2.0 (2.0–3.0)0.596JAMA score (0–4)2.0 (2.0–3.0)2.0 (2.0–2.0)2.0 (2.0–3.0)0.056NJCI total score (0–12)2.0 (1.0–3.0)2.0 (1.0–3.0)2.0 (1.0–3.0)0.832PEMAT understandability (0–1)0.81 (0.70–0.91)0.81 (0.69–0.92)0.81 (0.70–0.90)0.657PEMAT actionability (0–1)0.67 (0.40–0.83)0.67 (0.38–1.00)0.67 (0.40–0.75)0.462Continuous variables are presented as median (interquartile range). Categorical variables are presented as n (%). P-values from Mann–Whitney U tests (continuous) or chi-square/Fisher's exact tests (categorical)GQS Global Quality Score, NJCI Neonatal Jaundice Content Index, PEMAT Patient Education Materials Assessment Tool\nMedical professionals contributed the majority of videos (109/180, 60.6%), followed by individual/patient bloggers (48/180, 26.7%) and non-professional organizations (23/180, 12.8%). The distribution of uploader categories differed significantly between platforms (P < 0.001; Fig. 2). TikTok (Douyin) was dominated by medical professionals (65/80, 81.2%), whereas Bilibili exhibited a more heterogeneous uploader composition (medical professionals: 44/100, 44.0%; individual/patient bloggers: 35/100, 35.0%; non-professional organizations: 21/100, 21.0%).Fig. 2Distribution of uploader categories by platform. The stacked bar chart shows the percentage of videos uploaded by medical professionals, non-professional organizations, and individual/patient bloggers on Bilibili and TikTok\nTikTok (Douyin) videos demonstrated substantially higher audience engagement compared to Bilibili, with median likes (2948 vs 16), collections (1390 vs 16), and shares (2764 vs 20) all significantly higher (all P < 0.001). In contrast, Bilibili videos were significantly longer than TikTok (Douyin) videos (median duration: 118 s [IQR 84–203] vs 90 s [IQR 64–137]; P < 0.001)."
+    },
+    {
+      "section_index": 12,
+      "title": "Quality and reliability comparison by platform",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Overall, more than half of the videos were rated as high quality based on GQS criteria (104/180, 57.8% with GQS ≥ 4), though this proportion did not differ significantly between platforms (Bilibili: 64.0% vs TikTok (Douyin): 50.0%; P = 0.082).\nQuality and reliability metrics were comparable between the two platforms (Table 1; Fig. 3). No statistically significant differences were observed in GQS (median: Bilibili 4.0 vs TikTok (Douyin) 3.5; P = 0.270), modified DISCERN (2.5 vs 2.0; P = 0.596), JAMA benchmark scores (2.0 vs 2.0; P = 0.056), or NJCI total scores (2.0 vs 2.0; P = 0.832). Similarly, PEMAT understandability (0.81 vs 0.81; P = 0.657) and actionability (0.67 vs 0.67; P = 0.462) did not differ between platforms.Fig. 3Quality metrics comparison by platform. Box plots comparing (A) Global Quality Score (GQS), (B) Modified DISCERN score, (C) JAMA benchmark score, and (D) NJCI total score between Bilibili and TikTok. P-values from Mann–Whitney U tests; ns = not significant\nThese findings suggest that, despite marked differences in platform architecture and audience engagement patterns, the quality and reliability of neonatal jaundice-related content are largely comparable across TikTok (Douyin) and Bilibili. The primary determinant of video quality may lie in uploader characteristics rather than platform selection."
+    },
+    {
+      "section_index": 13,
+      "title": "Quality and reliability comparison by uploader category",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Kruskal–Wallis tests revealed significant differences across uploader categories for general quality (GQS, P = 0.004), reliability (modified DISCERN, P = 0.004), and transparency (JAMA, P < 0.001) scores (Table 2; Fig. 4).Table 2Video characteristics and quality metrics by uploader categoryCharacteristicOverall (N = 180)Medical professional (n = 109)Non-professional organization (n = 23)Individual/patient blogger (n = 48)P-valueGQS score (1–5)4.0 (3.0–5.0)4.0 (3.0–5.0)a4.0 (2.0–5.0)a,b3.0 (2.0–4.0)b0.004Modified DISCERN (0–5)2.0 (2.0–3.0)3.0 (2.0–3.0)a3.0 (2.0–3.0)a,b2.0 (2.0–3.0)b0.004JAMA score (0–4)2.0 (2.0–3.0)2.0 (2.0–3.0)a2.0 (2.0–3.0)a2.0 (1.0–2.0)b< 0.001NJCI total score (0–12)2.0 (1.0–3.0)2.0 (1.0–3.0)1.0 (1.0–2.5)2.0 (0.0–2.2)0.054PEMAT understandability (0–1)0.81 (0.70–0.91)0.81 (0.69–0.91)0.90 (0.81–0.97)0.81 (0.72–0.90)0.086PEMAT actionability (0–1)0.67 (0.40–0.83)0.67 (0.40–0.80)0.60 (0.07–0.74)0.67 (0.38–1.00)0.157Likes, n205 (9–3091)1222 (36–4390)a12 (4–33)b32 (6–870)b< 0.001Collections, n134 (8–1446)659 (12–2344)a16 (6–60)b38 (4–343)b< 0.001Shares, n194 (10–3055)1108 (24–3934)a26 (7–97)b49 (7–466)b< 0.001Data are presented as median (IQR). P-values were calculated using Kruskal–Wallis H tests.Values with different superscript letters (a, b) within a row differ significantly (P < 0.05) based on Dunn's post hoc test with Bonferroni correctionGQS Global Quality Score, JAMA Journal of the American Medical Association benchmark criteria, NJCI Neonatal Jaundice Content Index, PEMAT Patient Education Materials Assessment Tool, IQR Interquartile rangeFig. 4Quality and understandability metrics by uploader category. Violin plots comparing (A) Global Quality Score (GQS), B Modified DISCERN score, C JAMA benchmark score, D NJCI total score, E PEMAT understandability, and F PEMAT actionability across medical professionals, non-professional organizations, and individual/patient bloggers. Kruskal–Wallis P-values are shown; significant pairwise comparisons are indicated with asterisks.\nDunn's post hoc tests with Bonferroni correction identified that these differences were primarily driven by contrasts between medical professionals and individual/patient bloggers. Specifically, medical professionals achieved significantly higher scores than individual/patient bloggers for GQS (median: 4.0 [IQR 3.0–5.0] vs 3.0 [IQR 2.0–4.0]; P = 0.003), modified DISCERN (3.0 [IQR 2.0–3.0] vs 2.0 [IQR 2.0–3.0]; P = 0.003), and JAMA scores (P < 0.001). Non-professional organizations did not differ significantly from either medical professionals or individual/patient bloggers in GQS or modified DISCERN scores (all adjusted P > 0.05). However, for JAMA transparency scores, both medical professionals and non-professional organizations significantly outperformed individual/patient bloggers (both adjusted P < 0.001), while no difference was observed between the former two groups (adjusted P = 1.000). This pattern suggests that organizational accounts, regardless of clinical credentials, tend to adhere to better disclosure practices than individual content creators.\nNon-professional organizations achieved the highest median PEMAT understandability score (0.90 [IQR 0.81–0.97]), suggesting superior accessibility despite lower clinical authority. However, differences in PEMAT subscales across uploader categories did not reach statistical significance (understandability: P = 0.086; actionability: P = 0.157).\nCritically, guideline-based content completeness (NJCI total score) did not differ significantly across uploader categories (Kruskal–Wallis P = 0.054), and post hoc comparisons revealed no significant pairwise differences (all Bonferroni-adjusted P > 0.10). All groups demonstrated similarly low median NJCI scores (medical professionals: 2.0; non-professional organizations: 1.0; individual/patient bloggers: 2.0; maximum possible: 12). This finding indicates that even videos produced by medical professionals fail to comprehensively address key guideline-recommended content domains.\nEngagement metrics varied significantly by uploader category (all Kruskal–Wallis P < 0.001). Post hoc analyses demonstrated that medical professionals achieved significantly higher likes, collections, and shares compared to both non-professional organizations (all P < 0.01) and individual/patient bloggers (all P < 0.01), whereas the latter two groups did not differ significantly from each other (all P > 0.05). This pattern may reflect differences in audience preferences, platform recommendation dynamics, or perceived account credibility, although the cross-sectional design precludes causal inference."
+    },
+    {
+      "section_index": 14,
+      "title": "Guideline-based content completeness (NJCI)",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Item-level analysis of the Neonatal Jaundice Content Index revealed substantial gaps in guideline-concordant content across all uploader categories (Table 3; Fig. 5).Table 3Coverage of NJCI items in neonatal jaundice videos, overall and by uploader categoryNJCI itemItem descriptionAll videos, n (%)Medical professional, n (%)Non-professional organization, n (%)Individual/patient blogger, n (%)p-valueNJCI1Basic explanation of neonatal jaundice and its common nature65 (36.1%)33 (30.3%)12 (52.2%)20 (41.7%)0.090NJCI2Differentiation between physiological and pathological jaundice and time course81 (45.0%)54 (49.5%)8 (34.8%)19 (39.6%)0.294NJCI3Risk factors (e.g., prematurity, hemolysis, infection, bruising, feeding problems)60 (33.3%)41 (37.6%)8 (34.8%)11 (22.9%)0.195NJCI4Warning signs/red flags requiring urgent evaluation79 (43.9%)54 (49.5%)6 (26.1%)19 (39.6%)0.094NJCI5Objective bilirubin measurement and age-specific threshold/nomogram13 (7.2%)10 (9.2%)0 (0.0%)3 (6.2%)0.290NJCI6Discharge screening and follow-up plan for bilirubin recheck2 (1.1%)2 (1.8%)0 (0.0%)0 (0.0%)0.518NJCI7Prolonged jaundice and cholestasis (pale stools, dark urine) warning16 (8.9%)12 (11.0%)2 (8.7%)2 (4.2%)0.381NJCI8Feeding advice and avoiding water/sugar water for treating jaundice7 (3.9%)6 (5.5%)0 (0.0%)1 (2.1%)0.587NJCI9Standard treatment: phototherapy and/or exchange transfusion21 (11.7%)15 (13.8%)2 (8.7%)4 (8.3%)0.373NJCI10Clarification that sunlight cannot replace medical phototherapy15 (8.3%)11 (10.1%)1 (4.3%)3 (6.2%)0.358NJCI11Complications and prognosis (bilirubinencephalopathy/kernicterus, neurodevelopment)12 (6.7%)12 (11.0%)0 (0.0%)0 (0.0%)0.015NJCI12Clear action plan for parents (when/where to seek medical care)8 (4.4%)6 (5.5%)1 (4.3%)1 (2.1%)0.632Values are n (%). P-values from chi-square or Fisher's exact tests comparing proportions across uploader categories. NJCI items are derived from the 2022 American Academy of Pediatrics Clinical Practice Guideline and Chinese Expert Consensus on Neonatal HyperbilirubinemiaFig. 5Neonatal Jaundice Content Index (NJCI) item coverage by platform and uploader category. Heat map showing the percentage of videos addressing each NJCI item\nModerately covered items (30–50%): The most commonly addressed topics included differentiation between physiological and pathological jaundice (81/180, 45.0%), warning signs requiring urgent evaluation (79/180, 43.9%), basic explanation of neonatal jaundice (65/180, 36.1%), and risk factors (60/180, 33.3%). Coverage of these core knowledge items did not differ significantly across uploader categories (all P > 0.05).\nCritically under-addressed items (< 15%): Guideline-recommended management topics were rarely covered. Specifically: standard treatment options (phototherapy/exchange transfusion): 21/180 (11.7%); prolonged jaundice and cholestasis warning signs: 16/180 (8.9%); clarification that sunlight cannot replace medical phototherapy: 15/180 (8.3%); objective bilirubin measurement and age-specific thresholds: 13/180 (7.2%); complications and prognosis (kernicterus, neurodevelopmental outcomes): 12/180 (6.7%); clear action plan for parents: 8/180 (4.4%); feeding advice and avoiding water/sugar water treatment: 7/180 (3.9%); and discharge screening and follow-up plan: 2/180 (1.1%).\nThe item addressing complications and prognosis (NJCI11) was the only item demonstrating significant differences across uploader categories (P = 0.015), with medical professionals being the only group to address this topic (12/109, 11.0% vs 0% for both other groups).\nNotably, despite widespread cultural misconceptions regarding the use of sunlight exposure as a treatment for neonatal jaundice, only 8.3% of videos explicitly clarified that sunlight cannot replace medical phototherapy. Similarly, the critical recommendation for discharge screening and scheduled follow-up—a cornerstone of current AAP guidelines—was mentioned in only 2 of 180 videos (1.1%), both produced by medical professionals."
+    },
+    {
+      "section_index": 15,
+      "title": "Correlation between engagement metrics and quality scores",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Correlation analysis revealed a striking dissociation between audience engagement and video quality (Fig. 6). Engagement metrics (likes, collections, shares, views) were highly intercorrelated (Spearman's ρ = 0.92–0.98, all P < 0.001), indicating that these metrics largely capture a single underlying dimension of popularity.Fig. 6Correlation matrix of engagement metrics and quality scores. Heat map displaying Spearman correlation coefficients (ρ). Significance: * P < 0.05; ** P < 0.01; *** P < 0.001\nHowever, engagement metrics showed negligible correlations with quality and reliability scores. Specifically, likes demonstrated near-zero correlations with GQS (ρ = − 0.08), modified DISCERN (ρ = − 0.06), JAMA (ρ = 0.10), and NJCI (ρ = − 0.01), none of which reached statistical significance (all P > 0.05). Similar patterns were observed for collections and shares.\nVideo duration was the only engagement-adjacent variable positively associated with quality metrics. Longer videos showed weak-to-moderate positive correlations with GQS (ρ = 0.25, P < 0.001), NJCI (ρ = 0.27, P < 0.001), and PEMAT understandability (ρ = 0.24, P < 0.01), suggesting that extended formats may permit more comprehensive content delivery.\nQuality assessment tools themselves demonstrated moderate-to-strong intercorrelations (ρ = 0.26–0.42), supporting their convergent validity while capturing distinct quality dimensions. GQS, modified DISCERN, NJCI, and PEMAT subscales all showed statistically significant positive correlations with one another (all P < 0.05)."
+    },
+    {
+      "section_index": 16,
+      "title": "Multivariable regression analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "To identify independent predictors of video quality, we performed multivariable regression analyses controlling for platform, engagement metrics, and uploader characteristics (Tables 4, 5, 6; Fig. 7). Because view counts were not publicly available on Douyin, the primary models including this variable were restricted to the Bilibili subsample (n = 90). Full-sample models (n = 180) excluding the view count variable, along with count-based and time-standardized sensitivity analyses, are reported at the end of this section.Table 4Multivariable logistic regression: Predictors of high general quality (GQS ≥ 4)PredictorAdjusted_ORCI_lowerCI_upperP-valueVideo Duration (seconds)111.010.3433Log10(Likes)0.950.671.340.7546Log10(Views)1.861.192.890.0064Platform: TikTok vs Bilibili1.40.395.010.6078Uploader: Non-Professional Organization vs Medical Professional0.310.10.960.0427Uploader: Individual/Patient vs Medical Professional0.250.10.580.0012Recent Video (2024 +)2.521.115.740.0272The reference category for uploader type is medical professional. Bold values indicate statistical significance (P < 0.05). View counts were publicly available only on Bilibili; models including this variable were therefore restricted to the Bilibili subsample with available data (n = 90). Full-sample models (N = 180) excluding view counts yielded consistent predictor effects. McFadden pseudo R2 = 0.094; Nagelkerke R2 = 0.162; AIC = 236.0. Variance inflation factors for all predictors were below 5 (Supplementary Table S3)OR Odds ratio, CI Confidence interval, GQS Global Quality ScoreTable 5Multivariable linear regression: Predictors of content completeness (NJCI total score)PredictorBetaStd_BetaCI_lowerCI_upperP-valueVideo Duration (seconds)0.0070.3750.0040.011<0.001Log10(Likes)−0.168−0.144−0.4030.0680.1611Log10(Views)−0.309−0.31−0.594−0.0240.0336Platform: TikTok vs Bilibili−0.332−0.101−1.2370.5730.4701Uploader: Non-Professional Organization vs Medical Professional−0.79−0.161−1.566−0.0140.046Uploader: Individual/Patient vs Medical Professional−0.805−0.217−1.367−0.2440.0052Recent Video (2024 +)−0.099−0.03−0.6660.4670.7299The reference category for uploader type is medical professional. Bold values indicate statistical significance (P < 0.05). View counts were publicly available only on Bilibili; models including this variable were therefore restricted to the Bilibili subsample with available data (n = 90). R2 = 0.126; adjusted R2 = 0.095; AIC = 678.1. Sensitivity analyses using Poisson and negative binomial regression yielded directionally and inferentially consistent results (Supplementary Table S4). Time-standardized engagement metrics yielded substantively unchanged results (Supplementary Table S5). Variance inflation factors for all predictors were below 5 (Supplementary Table S3)β unstandardized regression coefficient, Std β Standardized regression coefficient, CI confidence interval, NJCI Neonatal Jaundice Content IndexTable 6Multivariable linear regression: Predictors of understandability (PEMAT-Understandability)PredictorBetaStd_BetaCI_lowerCI_upperP-valueVideo Duration (seconds)00.20200.0010.0218Log10(Likes)0.0060.058−0.0150.0270.5904Log10(Views)0.0090.11−0.0160.0350.468Platform: TikTok vs Bilibili0.0260.091−0.0560.1080.532Uploader: Non-Professional Organization vs Medical Professional0.0380.089−0.0320.1080.287Uploader: Individual/Patient vs Medical Professional−0.021−0.065−0.0710.030.4211Recent Video (2024 +)0.0050.017−0.0460.0560.8487Reference categories: Bilibili (platform), medical professional (uploader category), and videos published before 2024 (publication recency). Engagement metrics (likes and views) were log10-transformed prior to analysis. Model fitted to the Bilibili subsample (n = 90). R2 = 0.067; adjusted R2 = 0.034; AIC = − 189.5β unstandardized regression coefficient, Std β Standardized regression coefficient, CI Confidence intervalFig. 7Multivariable regression analysis of predictors of video quality. (A) Logistic regression: predictors of GQS ≥ 4; (B) Linear regression: predictors of NJCI; (C) Linear regression: predictors of PEMAT. Red = P < 0.05; gray = P ≥ 0.05\nFor general quality (GQS ≥ 4), logistic regression identified higher view counts (OR = 1.86, 95% CI: 1.19–2.89; P = 0.006) and recent publication (OR = 2.52, 95% CI: 1.11–5.74; P = 0.027) as positive predictors, while videos from non-professional organizations (OR = 0.31, 95% CI: 0.10–0.96; P = 0.043) and individual bloggers (OR = 0.25, 95% CI: 0.10–0.58; P = 0.001) had significantly lower odds of high quality compared to medical professionals (Fig. 7A). Platform and video duration were not significant predictors in the adjusted model.\nFor content completeness (NJCI), longer video duration was the strongest predictor (β = 0.007 per second, 95% CI: 0.004–0.011; P < 0.001), while higher view counts were paradoxically associated with lower completeness (β = − 0.31, 95% CI: − 0.59 to − 0.02; P = 0.034). Both non-professional organizations (β = − 0.79; P = 0.046) and individual bloggers (β = − 0.81; P = 0.005) produced less complete content than medical professionals. Notably, publication recency was not associated with NJCI scores (P = 0.730), suggesting no temporal improvement in content completeness (Fig. 7B).\nIn contrast, PEMAT-Understandability showed minimal association with predictor variables. Only video duration reached marginal significance (β = 0.0003; P = 0.022) with negligible effect size. No other predictors were significant (all P > 0.05), suggesting that understandability may be relatively independent of source credibility (Fig. 7C)."
+    },
+    {
+      "section_index": 17,
+      "title": "Sensitivity analyses",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "To assess the robustness of the NJCI findings to model specification, we fitted Poisson and negative binomial regression models using the same predictor set. The NJCI exhibited mild overdispersion (variance-to-mean ratio = 1.27), so both Poisson and negative binomial models were fitted. Both count models yielded results consistent with the primary linear regression: video duration remained the strongest positive predictor (negative binomial incidence rate ratio [IRR] = 1.003 per second, P < 0.001), videos by individual/patient bloggers had significantly lower completeness (IRR = 0.68, P = 0.007), and log-transformed likes showed no significant association (P = 0.26). All predictor effects were directionally and inferentially consistent across the three modelling approaches (Supplementary Table S4). AIC values were comparable between the two count models (Poisson: 647.7; negative binomial: 648.2), confirming that the main findings are robust to model specification.\nTo address the potential confounding effect of differential video age on engagement metrics, we repeated the analyses using time-standardized engagement rates (likes per day since upload) in place of raw likes. Spearman correlations between raw and time-standardized likes were very high (ρ = 0.90, P < 0.001), and correlations between time-standardized likes and all quality scores remained negligible (all |ρ|< 0.17). In the time-standardized regression models, predictor effects were directionally and inferentially consistent with the corresponding full-sample models excluding view counts: video duration remained a positive predictor of NJCI (β = 0.006, P < 0.001), videos by individual/patient bloggers remained less complete than those by medical professionals (β = − 0.76, P = 0.009), and engagement rate showed no significant association with content completeness (P = 0.42). Time-standardized GQS logistic and PEMAT linear models likewise produced substantively unchanged results (Supplementary Table S5)."
+    },
+    {
+      "section_index": 18,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "To our knowledge, this is the first study to systematically evaluate neonatal jaundice–related short videos on major Chinese short-video platforms by combining generic quality instruments (GQS, modified DISCERN, JAMA, PEMAT) with a disease-specific content completeness index (NJCI). We found a notable discordance between general video quality and guideline-based completeness. Videos uploaded by medical professionals showed significantly higher general quality and transparency scores than those from individual or patient bloggers, but the median NJCI score remained low across all uploader categories (2.0 out of 12). Only 8.3% of videos explicitly stated that sunlight exposure is not a recommended treatment for neonatal jaundice, and follow-up recommendations were almost entirely absent. In addition, engagement metrics such as likes and shares showed little correlation with quality scores, suggesting that popularity—whether driven by algorithmic amplification or user preferences—should not be treated as a proxy for medical accuracy or completeness. These findings have direct implications for pediatric practice: clinicians cannot assume that parents—even those who have viewed \"high-quality\" videos—have received complete guideline-based information, and should proactively address key knowledge gaps during clinical encounters [14, 26, 27]."
+    },
+    {
+      "section_index": 19,
+      "title": "The paradox of professionalism: high quality but incomplete content",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "In our sample, medical professionals accounted for more than half of all neonatal jaundice videos (60.6%) and achieved the highest scores in GQS and mDISCERN, indicating better overall quality and reliability than other uploader types. This pattern is consistent with prior evaluations of pediatric pneumonia, atopic dermatitis and cancer-related videos on TikTok (Douyin) and Bilibili, where content produced by physicians or hospitals generally scored higher on GQS, DISCERN and JAMA criteria than that produced by lay individuals [14, 28–30]. Similar findings were reported in a cross-sectional analysis of pediatric urology videos across TikTok (Douyin), Bilibili and Weibo, where almost two-thirds of videos were uploaded by physicians, yet 84.8% were still rated as “poor” or “very poor” by DISCERN, and the shortest TikTok (Douyin) videos received the highest numbers of likes, comments and shares despite relatively low quality [31].\nInterestingly, transparency practices (JAMA scores) showed a distinct pattern from general quality metrics. While non-professional organizations did not differ from either medical professionals or individual bloggers in GQS or DISCERN, they performed comparably to medical professionals—and significantly better than individual bloggers—in JAMA transparency scores. This suggests that organizational accounts, whether hospital-affiliated or media-based, are more likely to provide source attribution and disclosure information, possibly due to institutional content review processes or legal compliance requirements. Individual content creators, in contrast, may prioritize personal narrative over formal citation practices, contributing to lower transparency despite potentially valuable experiential insights.\nHowever, the NJCI results highlight that higher general quality does not necessarily translate into comprehensive, guideline-concordant content. Even among medical professionals, the median NJCI score was only 2.0 out of 12, and there was no clear superiority over non-professional organizations or individual bloggers. One plausible explanation is the design of short-video platforms, which may favour concise, highly focused messages that prioritise viewer retention over clinical thoroughness [32]. As a result, many professional videos concentrate on introductory topics (e.g., the definition or causes of jaundice) but omit key management information such as bilirubin monitoring, specific thresholds for phototherapy, or post-discharge follow-up. For neonatologists and pediatricians, this finding suggests that even parents who report having watched \"doctor videos\" may still lack critical actionable knowledge. Clinicians should not assume prior exposure to professional content equates to adequate preparation for home monitoring and care-seeking decisions.\nOur multivariable analyses quantified these differences while controlling for confounders. After adjustment, videos by individual bloggers had only 25% the odds of high quality compared to medical professionals. The negative association between view counts and NJCI scores suggests that videos attracting greater audience reach tended to contain less comprehensive clinical information, possibly reflecting a trade-off between engagement appeal and guideline-based depth."
+    },
+    {
+      "section_index": 20,
+      "title": "The “sun exposure” myth and unaddressed safety information",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "One of the most concerning findings of this study is the limited correction of the widely held belief that exposing jaundiced infants to sunlight can replace phototherapy. Both the 2022 American Academy of Pediatrics (AAP) guideline and contemporary clinical reviews explicitly state that direct or indirect sunlight is not recommended as a reliable or safe treatment for neonatal hyperbilirubinemia because of the risks of inadequate irradiance, overheating and sunburn [11, 33], Nevertheless, only 8.3% of videos in our sample explicitly warned that sunlight exposure cannot substitute for standard phototherapy. In a context where traditional practices remain influential, the lack of explicit myth-busting by medical professionals represents a missed opportunity for targeted health education.\nOther essential “safety-net” elements were also rarely mentioned. For example, only 1.1% of videos referred to post-discharge follow-up plans, and very few videos highlighted red-flag signs such as acholic stools suggestive of cholestasis. Current guidelines emphasize structured follow-up and parental counseling after early discharge to prevent delayed recognition of severe hyperbilirubinemia or underlying liver disease [11, 34]. Short-video content that omits these elements may leave parents with an overly reassuring impression, which could be associated with delayed care-seeking behaviour. Given the persistence of this misconception, we recommend that pediatricians explicitly ask parents about their beliefs regarding sunlight exposure during discharge counseling and provide clear guidance that sunlight is not an acceptable substitute for medical phototherapy. This \"myth-busting\" approach should become a routine component of neonatal jaundice education."
+    },
+    {
+      "section_index": 21,
+      "title": "Engagement vs. quality: the popularity trap",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "In line with previous studies on TikTok (Douyin) and YouTube health content, we observed only weak or no correlations between engagement indicators (e.g. likes, shares, views) and objective quality scores [14, 35]. For example, Bai et al. showed that although TikTok (Douyin) videos on pediatric urology attracted the highest numbers of likes, comments and shares, their DISCERN and JAMA scores were generally lower than videos on other platforms, illustrating that the most popular content is not necessarily the highest quality [31]. Similar “popularity–quality gaps” have been reported for topics such as pediatric pneumonia, atopic eczema and bariatric surgery, where highly viewed videos are not necessarily those with the best medical accuracy [35, 36]. These patterns suggest that on short-video platforms, emotionally appealing or easily digestible content may achieve higher visibility than clinically rigorous material, regardless of medical accuracy.\nOur finding that non-professional organizations achieved the highest PEMAT-Understandability scores, although not statistically significant, indicates that media or commercial accounts may be more adept at packaging information in a lay-friendly manner. Conversely, videos created by medical professionals often contained dense terminology or lecture-style narration, which may reduce viewer engagement despite higher factual quality. This asymmetry raises the risk that parents preferentially consume highly understandable but medically incomplete or inaccurate content, potentially reinforcing “echo chambers” of health-related misinformation within social-media networks [37]. From a clinical standpoint, this finding reinforces the need for pediatricians to serve as trusted information curators—not only providing accurate information directly, but also guiding parents toward reliable online resources and away from engagement-optimized content that may lack clinical depth."
+    },
+    {
+      "section_index": 22,
+      "title": "Global relevance and transferability of findings",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Although this study focused on Chinese-language platforms (TikTok/Douyin and Bilibili), our findings have broader implications for pediatric practice worldwide. First, TikTok's international version has become one of the most downloaded apps worldwide, with particularly high penetration among young adults of reproductive age who are likely to seek parenting information online [38]. Because Douyin and international TikTok share core short-video recommendation features, similar popularity–quality mismatches may warrant investigation in other linguistic and platform contexts [39].\nSecond, the methodological framework we employed—combining generic quality instruments (GQS, DISCERN, JAMA) with a disease-specific content index (NJCI)—offers a replicable model for evaluating health misinformation on social media across diverse clinical topics and cultural contexts. As short-video platforms continue to expand globally, developing condition-specific content assessment tools will be essential for guiding parental education initiatives and informing clinical counseling strategies across diverse healthcare settings."
+    },
+    {
+      "section_index": 23,
+      "title": "Implications for pediatric practice",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Our findings translate into several actionable recommendations for neonatologists, pediatricians and neonatal nurses.\nFirst, during discharge counseling for infants with jaundice, clinicians should not assume that parents have received adequate information from online sources. Given that only 1.1% of videos mentioned discharge bilirubin screening or follow-up plans and fewer than 12% covered standard treatment options, discharge education should explicitly reinforce bilirubin monitoring schedules, red-flag signs requiring urgent evaluation (e.g. progressive jaundice, poor feeding, lethargy, high-pitched crying) and the importance of scheduled follow-up appointments.\nSecond, clinicians should proactively address the sunlight exposure misconception. With only 8.3% of videos correcting this widespread myth, a brief targeted question—“Have you heard that sunlight can treat jaundice?”—followed by clear, guideline-based advice may prevent delays in seeking appropriate phototherapy and avoid false reassurance at home.\nThird, when parents mention online videos as an information source, clinicians should recognize that high production quality or professional credentials do not guarantee comprehensive or guideline-concordant content. Asking open questions such as “What did you learn from those videos?” can help identify specific knowledge gaps and misconceptions that require clarification.\nFourth, professional societies and hospital departments should consider developing standardized short-video content that meets minimum guideline-based criteria. The Neonatal Jaundice Content Index (NJCI) used in this study could serve as a practical checklist to ensure that key items—risk factors, monitoring, treatment thresholds, follow-up and complication warnings—are consistently addressed. Our finding that medical professionals already achieve higher engagement than non-professionals suggests that well-designed professional content can compete effectively in the algorithmic environment, provided it delivers complete clinical information.\nFinally, intake assessments in neonatal and pediatric settings could incorporate simple questions about parents’ primary health information sources (e.g. “Where do you usually get information about your baby’s health?”). Identifying families who rely heavily on social media may help clinicians target educational interventions toward those at greatest risk of acting on incomplete or inaccurate information."
+    },
+    {
+      "section_index": 24,
+      "title": "Strengths and limitations",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This study has several strengths. First, unlike studies relying solely on generic tools (GQS), we developed the NJCI, a guideline-based instrument that allowed for a granular assessment of clinical accuracy. Second, we employed rigorous statistical methods, including Bonferroni-corrected post-hoc tests, to precisely delineate differences between uploader groups. Third, we minimized algorithmic bias by using fresh accounts and a restricted data collection window. However, limitations exist. First, as a cross-sectional study, our data represents a snapshot in time; trending videos change rapidly. Second, we focused on Mandarin-language videos on Chinese platforms (TikTok/Douyin and Bilibili); findings may not be generalizable to English-language TikTok or YouTube content. Third, while the NJCI was validated by experts, it is a newly developed tool that warrants further psychometric testing in future studies. Fourth, the NJCI is a discrete count variable (range 0–12). Although we used linear regression as the primary model for interpretability and consistency with prior video quality literature, sensitivity analyses using Poisson and negative binomial regression confirmed that all predictor effects were directionally and inferentially consistent across modelling approaches (Supplementary Table S4). Fifth, view counts were not publicly available on Douyin and were therefore included as a predictor only in the Bilibili subsample; however, full-sample models excluding this variable yielded substantively unchanged results."
+    },
+    {
+      "section_index": 25,
+      "title": "Conclusions",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The landscape of neonatal jaundice short videos is characterized by a \"quality-completeness mismatch.\" While medical professionals provide the most trustworthy source of information, their content remains fragmented and fails to adequately address critical management steps and common myths. For pediatric clinicians, these findings underscore the importance of not assuming that parents have received complete information from online sources—even from videos produced by healthcare professionals. We recommend that neonatologists and pediatricians proactively address the sunlight exposure misconception and reinforce follow-up plans during discharge counseling. At the institutional level, pediatric professional organizations should consider developing guideline-based content standards for social media health education, ensuring that videos intended for parents include essential safety information. By bridging the gap between what parents encounter online and what they need to know, clinicians can play a critical role in preventing bilirubin-induced neurological injury."
+    },
+    {
+      "section_index": 26,
+      "title": "Supplementary Information",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Additional file 1: Table S1. Neonatal Jaundice Content Index (NJCI) scoring criteria. Description: Detailed scoring definitions for each of the 12 NJCI items, including examples of content that would receive a score of 1 (present and accurate) versus 0 (absent or inaccurate). Items are derived from the 2022 AAP Clinical Practice Guideline and Chinese Expert Consensus. Additional file 2: Table S2. Inter-rater reliability for video quality and content assessments. Description: Cohen's kappa (κ) coefficients for binary/categorical items and intraclass correlation coefficients (ICC) for continuous scores across all assessment instruments (GQS, Modified DISCERN, JAMA, PEMAT, NJCI). ICC estimated using two-way random-effects model with absolute agreement. Additional file 3: Table S3. Variance inflation factors (VIF) for multicollinearity assessment. Description: VIF values for all predictor variables included in the multivariable regression models. All VIF values < 5 indicate acceptable multicollinearity levels. Additional file 4: Figure S1. Model diagnostics for NJCI linear regression. Description: Diagnostic plots for the linear regression model predicting NJCI total score: (A) Residuals vs Fitted values, (B) Normal Q-Q plot, (C) Scale-Location plot, and (D) Residual histogram. These plots assess linearity, normality of residuals, and homoscedasticity assumptions. Additional file 5: Figure S2. Model diagnostics for PEMAT-Understandability linear regression. Description: Diagnostic plots for the linear regression model predicting PEMAT-Understandability score: (A) Residuals vs Fitted values, (B) Normal Q-Q plot, (C) Scale-Location plot, and (D) Residual histogram. Additional file 6: Table S4. Sensitivity analysis for NJCI total score: comparison of linear, Poisson, and negative binomial regression models. Description: Full-sample models (N = 180) fitted with identical predictor sets. The table compares unstandardized coefficients (OLS), incidence rate ratios (Poisson and negative binomial), P-values, and model fit statistics (R²/pseudo R², AIC). The NJCI variance-to-mean ratio was 1.27, indicating mild overdispersion; both Poisson and negative binomial models yielded comparable fit (AIC: 647.7 vs 648.2). All predictor effects were directionally and inferentially consistent across the three modelling approaches. Additional file 7: Table S5. Sensitivity analysis using time-standardized engagement metrics. Description: Regression models for GQS (logistic), NJCI (linear), and PEMAT-Understandability (linear) comparing raw engagement metrics (log10-transformed likes) with time-standardized rates (likes per day since upload). Full sample (N = 180). Spearman correlation between raw and time-standardized likes was ρ = 0.90. All predictor effects retained the same direction and statistical significance across both specifications."
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "Characteristic",
+        "Overall (N = 180)",
+        "Bilibili (n = 100)",
+        "TikTok (n = 80)",
+        "p-value1"
+      ],
+      "rows": [
+        [
+          "Number of videos, n",
+          "180",
+          "100",
+          "80",
+          "–"
+        ],
+        [
+          "Uploader category, n (%)"
+        ],
+        [
+          "Medical professional",
+          "109 (60.6%)",
+          "44 (44.0%)",
+          "65 (81.2%)",
+          "< 0.0012"
+        ],
+        [
+          "Non-professional organization",
+          "23 (12.8%)",
+          "21 (21.0%)",
+          "2 (2.5%)",
+          "–"
+        ],
+        [
+          "Individual/patient blogger",
+          "48 (26.7%)",
+          "35 (35.0%)",
+          "13 (16.2%)",
+          "–"
+        ],
+        [
+          "High overall quality (GQS ≥ 4), n (%)",
+          "104 (57.8%)",
+          "64 (64.0%)",
+          "40 (50.0%)",
+          "0.082"
+        ],
+        [
+          "Video duration, s",
+          "103 (73–184)",
+          "118 (84–203)",
+          "90 (64–137)",
+          "< 0.001"
+        ],
+        [
+          "Likes, n",
+          "205 (9–3091)",
+          "16 (2–178)",
+          "2948 (1076–6813)",
+          "< 0.001"
+        ],
+        [
+          "Collections, n",
+          "134 (8–1446)",
+          "16 (3–107)",
+          "1390 (556–2710)",
+          "< 0.001"
+        ],
+        [
+          "Shares, n",
+          "194 (10–3055)",
+          "20 (2–140)",
+          "2764 (862–6160)",
+          "< 0.001"
+        ],
+        [
+          "GQS score (1–5)",
+          "4.0 (3.0–5.0)",
+          "4.0 (3.0–5.0)",
+          "3.5 (3.0–5.0)",
+          "0.270"
+        ],
+        [
+          "Modified DISCERN score (0–5)",
+          "2.0 (2.0–3.0)",
+          "2.5 (2.0–3.0)",
+          "2.0 (2.0–3.0)",
+          "0.596"
+        ],
+        [
+          "JAMA score (0–4)",
+          "2.0 (2.0–3.0)",
+          "2.0 (2.0–2.0)",
+          "2.0 (2.0–3.0)",
+          "0.056"
+        ],
+        [
+          "NJCI total score (0–12)",
+          "2.0 (1.0–3.0)",
+          "2.0 (1.0–3.0)",
+          "2.0 (1.0–3.0)",
+          "0.832"
+        ],
+        [
+          "PEMAT understandability (0–1)",
+          "0.81 (0.70–0.91)",
+          "0.81 (0.69–0.92)",
+          "0.81 (0.70–0.90)",
+          "0.657"
+        ],
+        [
+          "PEMAT actionability (0–1)",
+          "0.67 (0.40–0.83)",
+          "0.67 (0.38–1.00)",
+          "0.67 (0.40–0.75)",
+          "0.462"
+        ]
+      ]
+    },
+    {
+      "table_index": 2,
+      "page": 1,
+      "headers": [
+        "Characteristic",
+        "Overall (N = 180)",
+        "Medical professional (n = 109)",
+        "Non-professional organization (n = 23)",
+        "Individual/patient blogger (n = 48)",
+        "P-value"
+      ],
+      "rows": [
+        [
+          "GQS score (1–5)",
+          "4.0 (3.0–5.0)",
+          "4.0 (3.0–5.0)a",
+          "4.0 (2.0–5.0)a,b",
+          "3.0 (2.0–4.0)b",
+          "0.004"
+        ],
+        [
+          "Modified DISCERN (0–5)",
+          "2.0 (2.0–3.0)",
+          "3.0 (2.0–3.0)a",
+          "3.0 (2.0–3.0)a,b",
+          "2.0 (2.0–3.0)b",
+          "0.004"
+        ],
+        [
+          "JAMA score (0–4)",
+          "2.0 (2.0–3.0)",
+          "2.0 (2.0–3.0)a",
+          "2.0 (2.0–3.0)a",
+          "2.0 (1.0–2.0)b",
+          "< 0.001"
+        ],
+        [
+          "NJCI total score (0–12)",
+          "2.0 (1.0–3.0)",
+          "2.0 (1.0–3.0)",
+          "1.0 (1.0–2.5)",
+          "2.0 (0.0–2.2)",
+          "0.054"
+        ],
+        [
+          "PEMAT understandability (0–1)",
+          "0.81 (0.70–0.91)",
+          "0.81 (0.69–0.91)",
+          "0.90 (0.81–0.97)",
+          "0.81 (0.72–0.90)",
+          "0.086"
+        ],
+        [
+          "PEMAT actionability (0–1)",
+          "0.67 (0.40–0.83)",
+          "0.67 (0.40–0.80)",
+          "0.60 (0.07–0.74)",
+          "0.67 (0.38–1.00)",
+          "0.157"
+        ],
+        [
+          "Likes, n",
+          "205 (9–3091)",
+          "1222 (36–4390)a",
+          "12 (4–33)b",
+          "32 (6–870)b",
+          "< 0.001"
+        ],
+        [
+          "Collections, n",
+          "134 (8–1446)",
+          "659 (12–2344)a",
+          "16 (6–60)b",
+          "38 (4–343)b",
+          "< 0.001"
+        ],
+        [
+          "Shares, n",
+          "194 (10–3055)",
+          "1108 (24–3934)a",
+          "26 (7–97)b",
+          "49 (7–466)b",
+          "< 0.001"
+        ]
+      ]
+    },
+    {
+      "table_index": 3,
+      "page": 1,
+      "headers": [
+        "NJCI item",
+        "Item description",
+        "All videos, n (%)",
+        "Medical professional, n (%)",
+        "Non-professional organization, n (%)",
+        "Individual/patient blogger, n (%)",
+        "p-value"
+      ],
+      "rows": [
+        [
+          "NJCI1",
+          "Basic explanation of neonatal jaundice and its common nature",
+          "65 (36.1%)",
+          "33 (30.3%)",
+          "12 (52.2%)",
+          "20 (41.7%)",
+          "0.090"
+        ],
+        [
+          "NJCI2",
+          "Differentiation between physiological and pathological jaundice and time course",
+          "81 (45.0%)",
+          "54 (49.5%)",
+          "8 (34.8%)",
+          "19 (39.6%)",
+          "0.294"
+        ],
+        [
+          "NJCI3",
+          "Risk factors (e.g., prematurity, hemolysis, infection, bruising, feeding problems)",
+          "60 (33.3%)",
+          "41 (37.6%)",
+          "8 (34.8%)",
+          "11 (22.9%)",
+          "0.195"
+        ],
+        [
+          "NJCI4",
+          "Warning signs/red flags requiring urgent evaluation",
+          "79 (43.9%)",
+          "54 (49.5%)",
+          "6 (26.1%)",
+          "19 (39.6%)",
+          "0.094"
+        ],
+        [
+          "NJCI5",
+          "Objective bilirubin measurement and age-specific threshold/nomogram",
+          "13 (7.2%)",
+          "10 (9.2%)",
+          "0 (0.0%)",
+          "3 (6.2%)",
+          "0.290"
+        ],
+        [
+          "NJCI6",
+          "Discharge screening and follow-up plan for bilirubin recheck",
+          "2 (1.1%)",
+          "2 (1.8%)",
+          "0 (0.0%)",
+          "0 (0.0%)",
+          "0.518"
+        ],
+        [
+          "NJCI7",
+          "Prolonged jaundice and cholestasis (pale stools, dark urine) warning",
+          "16 (8.9%)",
+          "12 (11.0%)",
+          "2 (8.7%)",
+          "2 (4.2%)",
+          "0.381"
+        ],
+        [
+          "NJCI8",
+          "Feeding advice and avoiding water/sugar water for treating jaundice",
+          "7 (3.9%)",
+          "6 (5.5%)",
+          "0 (0.0%)",
+          "1 (2.1%)",
+          "0.587"
+        ],
+        [
+          "NJCI9",
+          "Standard treatment: phototherapy and/or exchange transfusion",
+          "21 (11.7%)",
+          "15 (13.8%)",
+          "2 (8.7%)",
+          "4 (8.3%)",
+          "0.373"
+        ],
+        [
+          "NJCI10",
+          "Clarification that sunlight cannot replace medical phototherapy",
+          "15 (8.3%)",
+          "11 (10.1%)",
+          "1 (4.3%)",
+          "3 (6.2%)",
+          "0.358"
+        ],
+        [
+          "NJCI11",
+          "Complications and prognosis (bilirubinencephalopathy/kernicterus, neurodevelopment)",
+          "12 (6.7%)",
+          "12 (11.0%)",
+          "0 (0.0%)",
+          "0 (0.0%)",
+          "0.015"
+        ],
+        [
+          "NJCI12",
+          "Clear action plan for parents (when/where to seek medical care)",
+          "8 (4.4%)",
+          "6 (5.5%)",
+          "1 (4.3%)",
+          "1 (2.1%)",
+          "0.632"
+        ]
+      ]
+    },
+    {
+      "table_index": 4,
+      "page": 1,
+      "headers": [
+        "Predictor",
+        "Adjusted_OR",
+        "CI_lower",
+        "CI_upper",
+        "P-value"
+      ],
+      "rows": [
+        [
+          "Video Duration (seconds)",
+          "1",
+          "1",
+          "1.01",
+          "0.3433"
+        ],
+        [
+          "Log10(Likes)",
+          "0.95",
+          "0.67",
+          "1.34",
+          "0.7546"
+        ],
+        [
+          "Log10(Views)",
+          "1.86",
+          "1.19",
+          "2.89",
+          "0.0064"
+        ],
+        [
+          "Platform: TikTok vs Bilibili",
+          "1.4",
+          "0.39",
+          "5.01",
+          "0.6078"
+        ],
+        [
+          "Uploader: Non-Professional Organization vs Medical Professional",
+          "0.31",
+          "0.1",
+          "0.96",
+          "0.0427"
+        ],
+        [
+          "Uploader: Individual/Patient vs Medical Professional",
+          "0.25",
+          "0.1",
+          "0.58",
+          "0.0012"
+        ],
+        [
+          "Recent Video (2024 +)",
+          "2.52",
+          "1.11",
+          "5.74",
+          "0.0272"
+        ]
+      ]
+    },
+    {
+      "table_index": 5,
+      "page": 1,
+      "headers": [
+        "Predictor",
+        "Beta",
+        "Std_Beta",
+        "CI_lower",
+        "CI_upper",
+        "P-value"
+      ],
+      "rows": [
+        [
+          "Video Duration (seconds)",
+          "0.007",
+          "0.375",
+          "0.004",
+          "0.011",
+          "<0.001"
+        ],
+        [
+          "Log10(Likes)",
+          "−0.168",
+          "−0.144",
+          "−0.403",
+          "0.068",
+          "0.1611"
+        ],
+        [
+          "Log10(Views)",
+          "−0.309",
+          "−0.31",
+          "−0.594",
+          "−0.024",
+          "0.0336"
+        ],
+        [
+          "Platform: TikTok vs Bilibili",
+          "−0.332",
+          "−0.101",
+          "−1.237",
+          "0.573",
+          "0.4701"
+        ],
+        [
+          "Uploader: Non-Professional Organization vs Medical Professional",
+          "−0.79",
+          "−0.161",
+          "−1.566",
+          "−0.014",
+          "0.046"
+        ],
+        [
+          "Uploader: Individual/Patient vs Medical Professional",
+          "−0.805",
+          "−0.217",
+          "−1.367",
+          "−0.244",
+          "0.0052"
+        ],
+        [
+          "Recent Video (2024 +)",
+          "−0.099",
+          "−0.03",
+          "−0.666",
+          "0.467",
+          "0.7299"
+        ]
+      ]
+    },
+    {
+      "table_index": 6,
+      "page": 1,
+      "headers": [
+        "Predictor",
+        "Beta",
+        "Std_Beta",
+        "CI_lower",
+        "CI_upper",
+        "P-value"
+      ],
+      "rows": [
+        [
+          "Video Duration (seconds)",
+          "0",
+          "0.202",
+          "0",
+          "0.001",
+          "0.0218"
+        ],
+        [
+          "Log10(Likes)",
+          "0.006",
+          "0.058",
+          "−0.015",
+          "0.027",
+          "0.5904"
+        ],
+        [
+          "Log10(Views)",
+          "0.009",
+          "0.11",
+          "−0.016",
+          "0.035",
+          "0.468"
+        ],
+        [
+          "Platform: TikTok vs Bilibili",
+          "0.026",
+          "0.091",
+          "−0.056",
+          "0.108",
+          "0.532"
+        ],
+        [
+          "Uploader: Non-Professional Organization vs Medical Professional",
+          "0.038",
+          "0.089",
+          "−0.032",
+          "0.108",
+          "0.287"
+        ],
+        [
+          "Uploader: Individual/Patient vs Medical Professional",
+          "−0.021",
+          "−0.065",
+          "−0.071",
+          "0.03",
+          "0.4211"
+        ],
+        [
+          "Recent Video (2024 +)",
+          "0.005",
+          "0.017",
+          "−0.046",
+          "0.056",
+          "0.8487"
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Neonatal jaundice requires timely management to prevent neurological sequelae. Effective parental education is essential for early recognition of warning signs and appropriate care-seeking behavior. As parents increasingly turn to short-video platforms for health information, pediatricians need to understand the quality of content shaping parental knowledge. This study evaluated the quality, reliability, and guideline-based completeness of neonatal jaundice videos on Douyin (the Chinese version of TikTok) and Bilibili. A cross-sectional analysis of 180 videos (Bilibili: 100; Douyin: 80) was conducted. Sources were categorized into medical professionals, non-professional organizations, and individuals. Quality and reliability were assessed using the Global Quality Score (GQS), modified DISCERN, and JAMA benchmarks. Understandability and actionability were evaluated via PEMAT. Content completeness was assessed using a newly developed 12-item Neonatal Jaundice Content Index (NJCI). Multivariable regression identified independent predictors of video quality and completeness. Medical professionals contributed 60.6% of videos. While 57.8% of videos showed high general quality (GQS ≥ 4), medical professionals scored significantly higher than individual bloggers (P = 0.004). However, guideline-based content completeness was suboptimal across all groups (median NJCI: 2.0/12), with critical information (e.g., follow-up plans, sunlight exposure myths) rarely addressed. Multivariable analysis confirmed that professional identity independently predicted higher general quality. Conversel"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "cal information (e.g., follow-up plans, sunlight exposure myths) rarely addressed. Multivariable analysis confirmed that professional identity independently predicted higher general quality. Conversely, higher view counts were paradoxically associated with lower content completeness scores. Although videos posted by medical professionals were of higher overall quality, guideline-based content completeness remained suboptimal across uploader categories, and engagement metrics were not associated with medical accuracy. Pediatricians should proactively address common misconceptions during discharge counseling, and professional organizations should consider developing minimum content standards for social media health education to promote guideline-concordant parental information. The online version contains supplementary material available at 10.1186/s12887-026-06832-4."
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Neonatal jaundice (hyperbilirubinemia) is the most common clinical condition requiring medical evaluation in newborns, affecting approximately 60% of term and 80% of preterm infants during the first week of life [1]. While most cases are physiological and benign, severe hyperbilirubinemia, if not identified and managed timely, can lead to acute bilirubin encephalopathy and kernicterus, causing irreversible neurological sequelae such as cerebral palsy and hearing loss [2, 3]. Importantly, kernicterus is now recognized as a sentinel indicator of healthcare system failure, as it is almost entirely preventable with appropriate screening, monitoring, and treatment [4]. The World Health Organization estimates that bilirubin-induced neurological dysfunction contributes substantially to the global burden of neonatal morbidity, particularly in low- and middle-income countries where access to phototherapy may be limited and health literacy gaps persist [5]. For pediatricians and neonatologists, effective parental education is therefore integral to clinical practice—parents must be equipped to recognize warning signs and understand when to seek care. Early identification relies heavily on effective home monitoring and the vigilance of caregivers. Consequently, parents have a critical need for accessible, accurate information regarding the recognition of danger signs (e.g., jaundice progression, lethargy) and appropriate management strategies [6].\nWith the digitalization of health information, short-video platforms such as TikTok (Douyin) and Bilibili have become primary sources of par"
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ssion, lethargy) and appropriate management strategies [6].\nWith the digitalization of health information, short-video platforms such as TikTok (Douyin) and Bilibili have become primary sources of parenting knowledge in China [7]. These platforms offer visually engaging, brief and easily digestible content that is easily accessible to anxious parents. However, the user-generated nature of these platforms creates a \"double-edged sword.\" Unlike peer-reviewed medical resources, social media content is largely unregulated, allowing for the rapid dissemination of misinformation [8, 9]. For neonatal jaundice, specific culturally rooted misconceptions—such as using sunlight exposure as a substitute for phototherapy, administering glucose water, or discontinuing breastfeeding—are widely circulated. Following such advice may delay necessary medical interventions (e.g., phototherapy or exchange transfusion) and increase the risk of severe outcomes. Notably, although no guideline recommends direct sunlight as a treatment for neonatal jaundice, caregivers and even some healthcare providers continue to endorse it as a \"natural phototherapy\" option [10, 11]. From a pediatric practice perspective, understanding what information parents encounter online is essential for designing effective discharge counseling and identifying families who may be at risk of acting on harmful misconceptions.\nPrevious studies have evaluated health information quality on social media for various pediatric conditions, such as eczema and asthma [12, 13], While these studies typically employ generic quality instr"
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "vious studies have evaluated health information quality on social media for various pediatric conditions, such as eczema and asthma [12, 13], While these studies typically employ generic quality instruments like the Global Quality Score (GQS) or DISCERN, they often fail to capture the content completeness regarding specific clinical guidelines. For instance, a video might have high production quality but omit critical warnings about kernicterus or fail to correct dangerous myths like sun exposure. This gap is particularly relevant for neonatologists, who need to know not only whether online content is \"high quality\" in a general sense, but whether it addresses the specific clinical knowledge that parents require—such as bilirubin monitoring thresholds, indications for phototherapy, and scheduled follow-up after discharge. Furthermore, few studies have simultaneously compared the information ecosystem between short-form algorithm-driven platforms (Douyin) and long-form community-driven platforms (Bilibili), or quantitatively analyzed the prevalence of specific jaundice-related myths among different uploader categories [14].\nTo address these gaps, this study conducted a cross-sectional analysis of neonatal jaundice-related videos on Douyin and Bilibili. Beyond assessing general quality and reliability using standard tools (GQS, Modified DISCERN, and JAMA benchmarks), we developed a novel Neonatal Jaundice Content Index (NJCI) based on the latest clinical guidelines from the American Academy of Pediatrics (AAP) and the Chinese Society of Pediatrics [11, 15]. This study aims to"
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "a novel Neonatal Jaundice Content Index (NJCI) based on the latest clinical guidelines from the American Academy of Pediatrics (AAP) and the Chinese Society of Pediatrics [11, 15]. This study aims to: (1) evaluate the overall quality and guideline concordance of videos across different uploader categories (medical professionals vs. non-professionals); (2) assess the understandability and actionability of the content using the Patient Education Materials Assessment Tool (PEMAT); and (3) specifically quantify the prevalence of critical misinformation, such as \"sun exposure therapy,\" to inform parental education strategies and guide pediatricians in addressing information gaps during clinical encounters."
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 3,
+      "section_title": "Study design and data sources",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This cross-sectional content analysis evaluated the quality, reliability, and guideline concordance of publicly available short videos related to neonatal jaundice on TikTok (Douyin) and Bilibili, two of the most widely used video-sharing platforms in China and important sources of online health information [7]. TikTok (known as Douyin in China) is developed by ByteDance; the present study specifically analyzed content from the Chinese domestic version (Douyin), which operates with a separate content pool from the international TikTok platform. Searches and data extraction were performed from November 1 to November 7, 2025, within a restricted time window to minimize temporal fluctuations in platform content and engagement metrics.\nThe unit of analysis was the individual video. Only publicly accessible videos were included; no interaction was made with content creators or users, and no personally identifiable information (such as usernames, avatars, or profile links) was recorded. Given that the study used open-source data and involved no human participants or animals, formal institutional review board approval and informed consent were not required, in line with prevailing guidance for internet-based content analyse [16], All results are reported in aggregate."
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 4,
+      "section_title": "Search strategy and video screening",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "To reduce bias introduced by algorithmic personalization and prior viewing history, video retrieval on each platform was conducted using newly registered accounts with no followers or posting history, and all caches and search records were cleared before each search session. All searches were conducted within a pre-specified one-week window (1–7 November 2025) to minimise temporal variation in platform rankings. Each keyword was searched once per platform during this window, and all screening was completed before any subsequent searches were initiated. This approach is consistent with previous evaluations of health-related short videos on social media platforms [14, 17].\nOn both TikTok (Douyin) and Bilibili, we used a predefined set of Chinese keywords related to neonatal jaundice and its management: “新生儿黄疸” (neonatal jaundice), “宝宝黄疸” (infant jaundice), “核黄疸” (kernicterus), “早产儿黄疸” (preterm jaundice), “光疗” (phototherapy), “蓝光” (blue light therapy), and “黄疸退不下去” (persistent jaundice). For each keyword, search results were displayed using the platforms’ default \"comprehensive\" (综合) sort order—a relevance-based ranking that blends recency, engagement and content matching—without applying any additional filters (e.g., duration, upload date or content type), thereby approximating typical user behavior.\nFor each platform, we screened the top 110 unique videos returned across all keyword searches combined, after removing duplicates and obvious re-uploads. In practice, results from successive keywords were pooled for each platform; once 110 unique, non-duplicate videos had been id"
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 4,
+      "section_title": "Search strategy and video screening",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "word searches combined, after removing duplicates and obvious re-uploads. In practice, results from successive keywords were pooled for each platform; once 110 unique, non-duplicate videos had been identified, no further searches were performed for that platform. This upper bound was chosen as a pragmatic cutoff to approximate the range of content that typical users are most likely to encounter during routine browsing and to ensure sufficient eligible videos after applying inclusion and exclusion criteria [14, 17]. Videos were then screened sequentially from the top of the ranked list.\nTwo reviewers with pediatric/neonatal training (Q.M. and S.W.) independently screened all candidate videos in two stages: (1) title and thumbnail review, followed by (2) full-video assessment. Videos were included if they (1) primarily focused on neonatal jaundice/hyperbilirubinemia, (2) were presented in Mandarin Chinese, and (3) were accessible and playable during the data collection period. Exclusion criteria were: (1) content unrelated to neonatal jaundice (e.g., adult jaundice or non-human topics); (2) duplicate videos or reposts across accounts; (3) purely commercial advertisements or product promotions without substantive educational information; and (4) extremely short clips (< 15 s) lacking meaningful health content.\nDisagreements between the two reviewers regarding eligibility were resolved through discussion. If consensus could not be reached, a third senior neonatology specialist (Y.J.) made the final decision. After screening, 100 videos from Bilibili and 80 videos from TikTok (D"
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 4,
+      "section_title": "Search strategy and video screening",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "lved through discussion. If consensus could not be reached, a third senior neonatology specialist (Y.J.) made the final decision. After screening, 100 videos from Bilibili and 80 videos from TikTok (Douyin) met the inclusion criteria and were included in the final analysis. The detailed selection process and reasons for exclusion are presented in a flow diagram (Fig. 1).Fig. 1Flow diagram of video selection process. Videos were identified on TikTok (Douyin) and Bilibili using predefined Chinese keywords related to neonatal jaundice. After removal of duplicates and application of eligibility criteria by two independent reviewers, 180 videos (TikTok: n = 80; Bilibili: n = 100) were included in the final analysis"
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 5,
+      "section_title": "Data extraction and variable coding",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "For each included video, we extracted structured metadata at the time of data collection, including platform (Douyin or Bilibili), upload date, video duration (seconds), and engagement metrics (numbers of likes, collections/favorites, views, and shares). View counts were publicly available on Bilibili but are not displayed on Douyin; this variable was therefore recorded only for the Bilibili subsample. To account for differential accrual time, we calculated the number of days between each video's upload date and the data collection date (7 November 2025), enabling the computation of time-standardized engagement rates (e.g., likes per day) for sensitivity analyses. Uploaders were classified into three mutually exclusive categories based on account verification status, institutional affiliation, and profile descriptions: (1) medical professionals, including verified individual clinicians (e.g., physicians or nurses) and hospital-affiliated accounts; (2) non-professional organizations, such as media outlets or maternal–infant businesses without clinical credential verification; and (3) individual/patient bloggers, defined as unverified individual accounts primarily sharing personal experiences. When uploader classification was ambiguous, the study team discussed the account information and reached consensus using predefined coding rules."
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 6,
+      "section_title": "Quality, reliability, and transparency assessment",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "All videos were independently evaluated by two reviewers (Q.M. and S.W.) using a standardized rating manual. Reviewers were blinded to each other’s ratings throughout the formal assessment. We adopted established instruments to assess general quality, reliability, and transparency, and additionally evaluated understandability/actionability and guideline-based content completeness.\nGeneral quality was assessed using the Global Quality Score (GQS), a 5-point Likert scale that rates the overall educational quality, flow, and usefulness of online health information (score range: 1 = poor to 5 = excellent) [18]. Reliability was assessed using the modified DISCERN (mDISCERN) instrument, which comprises five binary questions (yes = 1, no = 0) addressing clarity, relevance, citation of sources, balance/bias, and acknowledgment of uncertainty (total score range: 0–5) [19]. Transparency was assessed using the JAMA benchmark criteria, which evaluate authorship, attribution, disclosure, and currency (one point for each domain; total score range: 0–4) [20].\nUnderstandability and actionability were evaluated using the Patient Education Materials Assessment Tool for Audiovisual Materials (PEMAT-A/V) [21]. PEMAT-A/V includes 13 items for understandability and 4 items for actionability. Item responses were coded according to the PEMAT user guide, and domain scores were calculated as: (points earned ÷ points applicable) × 100%. For statistical analyses and presentation, PEMAT domain scores were additionally expressed as proportions (0–1) by dividing the percentage scores by 100 to align with"
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 6,
+      "section_title": "Quality, reliability, and transparency assessment",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "rned ÷ points applicable) × 100%. For statistical analyses and presentation, PEMAT domain scores were additionally expressed as proportions (0–1) by dividing the percentage scores by 100 to align with the reporting format used in this study."
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 7,
+      "section_title": "Content completeness assessment (The NJCI)",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Given the importance of this instrument to the study, we describe its development and scoring in detail below. To capture guideline-concordant content completeness beyond generic tools, we developed a disease-specific Neonatal Jaundice Content Index (NJCI). The development process followed established guidelines for creating content assessment instruments [22] and consisted of three phases: Phase 1: Item generation. Two investigators (Q.M. and S.W.) independently reviewed the 2022 American Academy of Pediatrics (AAP) Clinical Practice Guideline [11], and the Chinese Expert Consensus on Neonatal Hyperbilirubinemia [15] to extract key content domains that caregivers should understand. An initial pool of 18 candidate items was generated, covering disease definition, risk stratification, monitoring, treatment, prognosis, and common misconceptions.Phase 2: Expert review and content validation. The candidate items were reviewed by a panel of three senior pediatricians (including one neonatologist, Y.J.) with at least 10 years of clinical experience. Panelists independently rated each item for clinical relevance (essential, useful, or not necessary) and clarity (clear, needs revision, or unclear). Items rated as \"essential\" by at least two of three panelists were retained. After two rounds of review and revision, the panel reached consensus on a final set of 12 items. The content validity index (CVI) for the final instrument was 0.92, indicating excellent content validity [23].Phase 3: Pilot testing. The 12-item NJCI was pilot-tested on a separate sample of 20 neonatal jaundice vi"
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 7,
+      "section_title": "Content completeness assessment (The NJCI)",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "dity index (CVI) for the final instrument was 0.92, indicating excellent content validity [23].Phase 3: Pilot testing. The 12-item NJCI was pilot-tested on a separate sample of 20 neonatal jaundice videos (not included in the final analysis) to assess scoring feasibility and inter-rater agreement. Minor wording adjustments were made to improve scoring consistency.\nThe final NJCI consists of 12 binary items (1 = present and accurately conveyed; 0 = absent or inaccurate), yielding a total score ranging from 0 to 12. The items span the clinical care continuum and are summarised below:\nNJCI1: Basic explanation of neonatal jaundice and its common nature; NJCI2: Differentiation between physiological and pathological jaundice and time course; NJCI3: Risk factors (e.g., prematurity, haemolysis, infection); NJCI4: Warning signs/red flags requiring urgent evaluation; NJCI5: Objective bilirubin measurement and age-specific thresholds; NJCI6: Discharge screening and follow-up plan for bilirubin recheck; NJCI7: Prolonged jaundice and cholestasis warning (pale stools, dark urine); NJCI8: Feeding advice and avoiding water/sugar water for treating jaundice; NJCI9: Standard treatment: phototherapy and/or exchange transfusion; NJCI10: Clarification that sunlight cannot replace medical phototherapy; NJCI11: Complications and prognosis (bilirubin encephalopathy/kernicterus); NJCI12: Clear action plan for parents (when/where to seek medical care).\nItems were derived from the 2022 AAP Clinical Practice Guideline and the Chinese Expert Consensus on Neonatal Hyperbilirubinemia, with a content vali"
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 7,
+      "section_title": "Content completeness assessment (The NJCI)",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "lan for parents (when/where to seek medical care).\nItems were derived from the 2022 AAP Clinical Practice Guideline and the Chinese Expert Consensus on Neonatal Hyperbilirubinemia, with a content validity index of 0.92 (see Phase 2 above). Detailed scoring definitions and illustrative examples are provided in Additional file 1: Table S1."
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 8,
+      "section_title": "Reviewer training and inter-rater reliability",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Before the formal assessment, the two reviewers underwent a calibration exercise using a pilot set of 20 neonatal jaundice videos that were not included in the final analytic sample. During calibration, reviewers jointly discussed representative examples and refined the internal rating manual to harmonize scoring rules across all instruments (GQS, mDISCERN, JAMA, PEMAT-A/V, and NJCI).\nDuring the main assessment phase, each included video was rated independently by both reviewers. Inter-rater reliability was quantified using Cohen’s kappa (κ) for binary/categorical items (e.g., individual NJCI items, mDISCERN items, and JAMA components) and intraclass correlation coefficients (ICC) for ordinal/continuous total scores (e.g., GQS, mDISCERN total, JAMA total, PEMAT domain scores, and NJCI total). ICCs were estimated using a two-way random-effects model with absolute agreement25. Agreement levels for κ and ICC were interpreted using conventional benchmarks [24, 25]. Discrepancies were resolved through discussion; if consensus could not be reached, a senior neonatologist (Y.J.) adjudicated the final score. The detailed inter-rater reliability coefficients for all instruments are provided in Additional file 2: Table S2."
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 9,
+      "section_title": "Statistical analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The Shapiro–Wilk test was used to assess data normality. Non-normally distributed continuous variables are presented as median (interquartile range, IQR). Categorical variables are presented as frequencies and percentages. Mann–Whitney U tests were used for two-group comparisons (platform comparisons), and Kruskal–Wallis H tests with Dunn's post hoc tests were used for multi-group comparisons (uploader type comparisons). Spearman's rank correlation was used to evaluate associations between engagement metrics and quality scores. Inter-rater reliability was assessed using Cohen's kappa (κ) for binary items and intraclass correlation coefficients (ICC, two-way random-effects model, absolute agreement) for ordinal/continuous scores. Values ≥ 0.75 were considered indicative of good agreement [24]. To identify independent predictors of video quality, multivariable regression analyses were performed. Logistic regression modeled high general quality (GQS ≥ 4), while linear regression examined content completeness (NJCI) and understandability (PEMAT). Predictors included video duration, log10-transformed engagement metrics, platform, uploader category, and publication recency. Because view counts were available only for the Bilibili subsample, the primary multivariable models including this variable were fitted to Bilibili videos with available data (n = 90). Models were also fitted to the full sample (n = 180) excluding the view count variable to assess the robustness of findings across the entire dataset. Variance inflation factors were examined to assess multicollinearity; all va"
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 9,
+      "section_title": "Statistical analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "the full sample (n = 180) excluding the view count variable to assess the robustness of findings across the entire dataset. Variance inflation factors were examined to assess multicollinearity; all values were below 5, indicating acceptable collinearity levels (Supplementary Table S3). Model fit was evaluated using R-squared (adjusted R-squared) for linear models and McFadden's pseudo R-squared for the logistic model; these values are reported in the footnotes of Tables 4, 5, 6. Model diagnostics for linear regression are provided in Supplementary Figures S1–S2. Two pre-specified sensitivity analyses were conducted. First, because the NJCI is a discrete count variable (range 0–12), we fitted Poisson and negative binomial regression models with the same predictor set to verify that the direction and significance of associations were consistent with the primary linear regression. Model selection between Poisson and negative binomial was guided by the variance-to-mean ratio and comparison of Akaike information criteria (AIC). Because view counts were unavailable for Douyin and the remaining engagement indicators (likes, collections, shares) were highly intercorrelated (Spearman ρ = 0.92–0.98), likes was selected as the representative engagement metric for time-standardized sensitivity analyses. Second, to address potential confounding by differential video age, we repeated the correlation and regression analyses replacing raw engagement metrics with time-standardized rates (likes per day since upload). All analyses were performed using R software (version 4.3.1), with statisti"
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 9,
+      "section_title": "Statistical analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "relation and regression analyses replacing raw engagement metrics with time-standardized rates (likes per day since upload). All analyses were performed using R software (version 4.3.1), with statistical significance set at P < 0.05 (two-tailed)."
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 10,
+      "section_title": "Inter-rater reliability",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Inter-rater reliability was good to excellent across all assessment instruments. For overall scores, intraclass correlation coefficients (ICCs) were 0.912 (95% CI: 0.886–0.933) for GQS, 0.894 (95% CI: 0.865–0.918) for modified DISCERN, 0.878 (95% CI: 0.845–0.905) for JAMA benchmark criteria, and 0.867 (95% CI: 0.834–0.895) for NJCI total score. PEMAT subscale reliability was also good, with ICC values of 0.826 (95% CI: 0.782–0.862) for understandability and 0.801 (95% CI: 0.752–0.842) for actionability. These values indicate good to excellent agreement across instruments, supporting the reliability of the dual-reviewer assessment.\nItem-level reliability for NJCI ranged from moderate to excellent (Cohen's κ = 0.521–0.924), with somewhat lower agreement for NJCI Items 11–12 (κ = 0.589 and 0.521), likely reflecting greater subjectivity in judging prognosis-related information and action-oriented caregiver guidance in short-video formats. Detailed item-level reliability data are provided in Supplementary Table S2."
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 11,
+      "section_title": "Video characteristics and sample distribution",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The search and screening process identified 180 eligible videos for analysis, comprising 100 from Bilibili and 80 from TikTok (Douyin). The video selection process is illustrated in Fig. 1. Baseline characteristics of the study sample are summarized in Table 1.Table 1Baseline characteristics of included videos by platformCharacteristicOverall (N = 180)Bilibili (n = 100)TikTok (n = 80)p-value1Number of videos, n18010080–Uploader category, n (%) Medical professional109 (60.6%)44 (44.0%)65 (81.2%)< 0.0012 Non-professional organization23 (12.8%)21 (21.0%)2 (2.5%)– Individual/patient blogger48 (26.7%)35 (35.0%)13 (16.2%)–High overall quality (GQS ≥ 4), n (%)104 (57.8%)64 (64.0%)40 (50.0%)0.082Video duration, s103 (73–184)118 (84–203)90 (64–137)< 0.001Likes, n205 (9–3091)16 (2–178)2948 (1076–6813)< 0.001Collections, n134 (8–1446)16 (3–107)1390 (556–2710)< 0.001Shares, n194 (10–3055)20 (2–140)2764 (862–6160)< 0.001GQS score (1–5)4.0 (3.0–5.0)4.0 (3.0–5.0)3.5 (3.0–5.0)0.270Modified DISCERN score (0–5)2.0 (2.0–3.0)2.5 (2.0–3.0)2.0 (2.0–3.0)0.596JAMA score (0–4)2.0 (2.0–3.0)2.0 (2.0–2.0)2.0 (2.0–3.0)0.056NJCI total score (0–12)2.0 (1.0–3.0)2.0 (1.0–3.0)2.0 (1.0–3.0)0.832PEMAT understandability (0–1)0.81 (0.70–0.91)0.81 (0.69–0.92)0.81 (0.70–0.90)0.657PEMAT actionability (0–1)0.67 (0.40–0.83)0.67 (0.38–1.00)0.67 (0.40–0.75)0.462Continuous variables are presented as median (interquartile range). Categorical variables are presented as n (%). P-values from Mann–Whitney U tests (continuous) or chi-square/Fisher's exact tests (categorical)GQS Global Quality Score, NJCI Neonatal Jaundice Co"
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 11,
+      "section_title": "Video characteristics and sample distribution",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ange). Categorical variables are presented as n (%). P-values from Mann–Whitney U tests (continuous) or chi-square/Fisher's exact tests (categorical)GQS Global Quality Score, NJCI Neonatal Jaundice Content Index, PEMAT Patient Education Materials Assessment Tool\nMedical professionals contributed the majority of videos (109/180, 60.6%), followed by individual/patient bloggers (48/180, 26.7%) and non-professional organizations (23/180, 12.8%). The distribution of uploader categories differed significantly between platforms (P < 0.001; Fig. 2). TikTok (Douyin) was dominated by medical professionals (65/80, 81.2%), whereas Bilibili exhibited a more heterogeneous uploader composition (medical professionals: 44/100, 44.0%; individual/patient bloggers: 35/100, 35.0%; non-professional organizations: 21/100, 21.0%).Fig. 2Distribution of uploader categories by platform. The stacked bar chart shows the percentage of videos uploaded by medical professionals, non-professional organizations, and individual/patient bloggers on Bilibili and TikTok\nTikTok (Douyin) videos demonstrated substantially higher audience engagement compared to Bilibili, with median likes (2948 vs 16), collections (1390 vs 16), and shares (2764 vs 20) all significantly higher (all P < 0.001). In contrast, Bilibili videos were significantly longer than TikTok (Douyin) videos (median duration: 118 s [IQR 84–203] vs 90 s [IQR 64–137]; P < 0.001)."
+    },
+    {
+      "chunk_index": 24,
+      "section_index": 12,
+      "section_title": "Quality and reliability comparison by platform",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Overall, more than half of the videos were rated as high quality based on GQS criteria (104/180, 57.8% with GQS ≥ 4), though this proportion did not differ significantly between platforms (Bilibili: 64.0% vs TikTok (Douyin): 50.0%; P = 0.082).\nQuality and reliability metrics were comparable between the two platforms (Table 1; Fig. 3). No statistically significant differences were observed in GQS (median: Bilibili 4.0 vs TikTok (Douyin) 3.5; P = 0.270), modified DISCERN (2.5 vs 2.0; P = 0.596), JAMA benchmark scores (2.0 vs 2.0; P = 0.056), or NJCI total scores (2.0 vs 2.0; P = 0.832). Similarly, PEMAT understandability (0.81 vs 0.81; P = 0.657) and actionability (0.67 vs 0.67; P = 0.462) did not differ between platforms.Fig. 3Quality metrics comparison by platform. Box plots comparing (A) Global Quality Score (GQS), (B) Modified DISCERN score, (C) JAMA benchmark score, and (D) NJCI total score between Bilibili and TikTok. P-values from Mann–Whitney U tests; ns = not significant\nThese findings suggest that, despite marked differences in platform architecture and audience engagement patterns, the quality and reliability of neonatal jaundice-related content are largely comparable across TikTok (Douyin) and Bilibili. The primary determinant of video quality may lie in uploader characteristics rather than platform selection."
+    },
+    {
+      "chunk_index": 25,
+      "section_index": 13,
+      "section_title": "Quality and reliability comparison by uploader category",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Kruskal–Wallis tests revealed significant differences across uploader categories for general quality (GQS, P = 0.004), reliability (modified DISCERN, P = 0.004), and transparency (JAMA, P < 0.001) scores (Table 2; Fig. 4).Table 2Video characteristics and quality metrics by uploader categoryCharacteristicOverall (N = 180)Medical professional (n = 109)Non-professional organization (n = 23)Individual/patient blogger (n = 48)P-valueGQS score (1–5)4.0 (3.0–5.0)4.0 (3.0–5.0)a4.0 (2.0–5.0)a,b3.0 (2.0–4.0)b0.004Modified DISCERN (0–5)2.0 (2.0–3.0)3.0 (2.0–3.0)a3.0 (2.0–3.0)a,b2.0 (2.0–3.0)b0.004JAMA score (0–4)2.0 (2.0–3.0)2.0 (2.0–3.0)a2.0 (2.0–3.0)a2.0 (1.0–2.0)b< 0.001NJCI total score (0–12)2.0 (1.0–3.0)2.0 (1.0–3.0)1.0 (1.0–2.5)2.0 (0.0–2.2)0.054PEMAT understandability (0–1)0.81 (0.70–0.91)0.81 (0.69–0.91)0.90 (0.81–0.97)0.81 (0.72–0.90)0.086PEMAT actionability (0–1)0.67 (0.40–0.83)0.67 (0.40–0.80)0.60 (0.07–0.74)0.67 (0.38–1.00)0.157Likes, n205 (9–3091)1222 (36–4390)a12 (4–33)b32 (6–870)b< 0.001Collections, n134 (8–1446)659 (12–2344)a16 (6–60)b38 (4–343)b< 0.001Shares, n194 (10–3055)1108 (24–3934)a26 (7–97)b49 (7–466)b< 0.001Data are presented as median (IQR). P-values were calculated using Kruskal–Wallis H tests.Values with different superscript letters (a, b) within a row differ significantly (P < 0.05) based on Dunn's post hoc test with Bonferroni correctionGQS Global Quality Score, JAMA Journal of the American Medical Association benchmark criteria, NJCI Neonatal Jaundice Content Index, PEMAT Patient Education Materials Assessment Tool, IQR Interquartile rangeFig. 4Quality"
+    },
+    {
+      "chunk_index": 26,
+      "section_index": 13,
+      "section_title": "Quality and reliability comparison by uploader category",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ore, JAMA Journal of the American Medical Association benchmark criteria, NJCI Neonatal Jaundice Content Index, PEMAT Patient Education Materials Assessment Tool, IQR Interquartile rangeFig. 4Quality and understandability metrics by uploader category. Violin plots comparing (A) Global Quality Score (GQS), B Modified DISCERN score, C JAMA benchmark score, D NJCI total score, E PEMAT understandability, and F PEMAT actionability across medical professionals, non-professional organizations, and individual/patient bloggers. Kruskal–Wallis P-values are shown; significant pairwise comparisons are indicated with asterisks.\nDunn's post hoc tests with Bonferroni correction identified that these differences were primarily driven by contrasts between medical professionals and individual/patient bloggers. Specifically, medical professionals achieved significantly higher scores than individual/patient bloggers for GQS (median: 4.0 [IQR 3.0–5.0] vs 3.0 [IQR 2.0–4.0]; P = 0.003), modified DISCERN (3.0 [IQR 2.0–3.0] vs 2.0 [IQR 2.0–3.0]; P = 0.003), and JAMA scores (P < 0.001). Non-professional organizations did not differ significantly from either medical professionals or individual/patient bloggers in GQS or modified DISCERN scores (all adjusted P > 0.05). However, for JAMA transparency scores, both medical professionals and non-professional organizations significantly outperformed individual/patient bloggers (both adjusted P < 0.001), while no difference was observed between the former two groups (adjusted P = 1.000). This pattern suggests that organizational accounts, regardless of clin"
+    },
+    {
+      "chunk_index": 27,
+      "section_index": 13,
+      "section_title": "Quality and reliability comparison by uploader category",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "/patient bloggers (both adjusted P < 0.001), while no difference was observed between the former two groups (adjusted P = 1.000). This pattern suggests that organizational accounts, regardless of clinical credentials, tend to adhere to better disclosure practices than individual content creators.\nNon-professional organizations achieved the highest median PEMAT understandability score (0.90 [IQR 0.81–0.97]), suggesting superior accessibility despite lower clinical authority. However, differences in PEMAT subscales across uploader categories did not reach statistical significance (understandability: P = 0.086; actionability: P = 0.157).\nCritically, guideline-based content completeness (NJCI total score) did not differ significantly across uploader categories (Kruskal–Wallis P = 0.054), and post hoc comparisons revealed no significant pairwise differences (all Bonferroni-adjusted P > 0.10). All groups demonstrated similarly low median NJCI scores (medical professionals: 2.0; non-professional organizations: 1.0; individual/patient bloggers: 2.0; maximum possible: 12). This finding indicates that even videos produced by medical professionals fail to comprehensively address key guideline-recommended content domains.\nEngagement metrics varied significantly by uploader category (all Kruskal–Wallis P < 0.001). Post hoc analyses demonstrated that medical professionals achieved significantly higher likes, collections, and shares compared to both non-professional organizations (all P < 0.01) and individual/patient bloggers (all P < 0.01), whereas the latter two groups did not differ si"
+    },
+    {
+      "chunk_index": 28,
+      "section_index": 13,
+      "section_title": "Quality and reliability comparison by uploader category",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "tly higher likes, collections, and shares compared to both non-professional organizations (all P < 0.01) and individual/patient bloggers (all P < 0.01), whereas the latter two groups did not differ significantly from each other (all P > 0.05). This pattern may reflect differences in audience preferences, platform recommendation dynamics, or perceived account credibility, although the cross-sectional design precludes causal inference."
+    },
+    {
+      "chunk_index": 29,
+      "section_index": 14,
+      "section_title": "Guideline-based content completeness (NJCI)",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Item-level analysis of the Neonatal Jaundice Content Index revealed substantial gaps in guideline-concordant content across all uploader categories (Table 3; Fig. 5).Table 3Coverage of NJCI items in neonatal jaundice videos, overall and by uploader categoryNJCI itemItem descriptionAll videos, n (%)Medical professional, n (%)Non-professional organization, n (%)Individual/patient blogger, n (%)p-valueNJCI1Basic explanation of neonatal jaundice and its common nature65 (36.1%)33 (30.3%)12 (52.2%)20 (41.7%)0.090NJCI2Differentiation between physiological and pathological jaundice and time course81 (45.0%)54 (49.5%)8 (34.8%)19 (39.6%)0.294NJCI3Risk factors (e.g., prematurity, hemolysis, infection, bruising, feeding problems)60 (33.3%)41 (37.6%)8 (34.8%)11 (22.9%)0.195NJCI4Warning signs/red flags requiring urgent evaluation79 (43.9%)54 (49.5%)6 (26.1%)19 (39.6%)0.094NJCI5Objective bilirubin measurement and age-specific threshold/nomogram13 (7.2%)10 (9.2%)0 (0.0%)3 (6.2%)0.290NJCI6Discharge screening and follow-up plan for bilirubin recheck2 (1.1%)2 (1.8%)0 (0.0%)0 (0.0%)0.518NJCI7Prolonged jaundice and cholestasis (pale stools, dark urine) warning16 (8.9%)12 (11.0%)2 (8.7%)2 (4.2%)0.381NJCI8Feeding advice and avoiding water/sugar water for treating jaundice7 (3.9%)6 (5.5%)0 (0.0%)1 (2.1%)0.587NJCI9Standard treatment: phototherapy and/or exchange transfusion21 (11.7%)15 (13.8%)2 (8.7%)4 (8.3%)0.373NJCI10Clarification that sunlight cannot replace medical phototherapy15 (8.3%)11 (10.1%)1 (4.3%)3 (6.2%)0.358NJCI11Complications and prognosis (bilirubinencephalopathy/kernicterus, neurode"
+    },
+    {
+      "chunk_index": 30,
+      "section_index": 14,
+      "section_title": "Guideline-based content completeness (NJCI)",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "(8.3%)0.373NJCI10Clarification that sunlight cannot replace medical phototherapy15 (8.3%)11 (10.1%)1 (4.3%)3 (6.2%)0.358NJCI11Complications and prognosis (bilirubinencephalopathy/kernicterus, neurodevelopment)12 (6.7%)12 (11.0%)0 (0.0%)0 (0.0%)0.015NJCI12Clear action plan for parents (when/where to seek medical care)8 (4.4%)6 (5.5%)1 (4.3%)1 (2.1%)0.632Values are n (%). P-values from chi-square or Fisher's exact tests comparing proportions across uploader categories. NJCI items are derived from the 2022 American Academy of Pediatrics Clinical Practice Guideline and Chinese Expert Consensus on Neonatal HyperbilirubinemiaFig. 5Neonatal Jaundice Content Index (NJCI) item coverage by platform and uploader category. Heat map showing the percentage of videos addressing each NJCI item\nModerately covered items (30–50%): The most commonly addressed topics included differentiation between physiological and pathological jaundice (81/180, 45.0%), warning signs requiring urgent evaluation (79/180, 43.9%), basic explanation of neonatal jaundice (65/180, 36.1%), and risk factors (60/180, 33.3%). Coverage of these core knowledge items did not differ significantly across uploader categories (all P > 0.05).\nCritically under-addressed items (< 15%): Guideline-recommended management topics were rarely covered. Specifically: standard treatment options (phototherapy/exchange transfusion): 21/180 (11.7%); prolonged jaundice and cholestasis warning signs: 16/180 (8.9%); clarification that sunlight cannot replace medical phototherapy: 15/180 (8.3%); objective bilirubin measurement and age-specific"
+    },
+    {
+      "chunk_index": 31,
+      "section_index": 14,
+      "section_title": "Guideline-based content completeness (NJCI)",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "1.7%); prolonged jaundice and cholestasis warning signs: 16/180 (8.9%); clarification that sunlight cannot replace medical phototherapy: 15/180 (8.3%); objective bilirubin measurement and age-specific thresholds: 13/180 (7.2%); complications and prognosis (kernicterus, neurodevelopmental outcomes): 12/180 (6.7%); clear action plan for parents: 8/180 (4.4%); feeding advice and avoiding water/sugar water treatment: 7/180 (3.9%); and discharge screening and follow-up plan: 2/180 (1.1%).\nThe item addressing complications and prognosis (NJCI11) was the only item demonstrating significant differences across uploader categories (P = 0.015), with medical professionals being the only group to address this topic (12/109, 11.0% vs 0% for both other groups).\nNotably, despite widespread cultural misconceptions regarding the use of sunlight exposure as a treatment for neonatal jaundice, only 8.3% of videos explicitly clarified that sunlight cannot replace medical phototherapy. Similarly, the critical recommendation for discharge screening and scheduled follow-up—a cornerstone of current AAP guidelines—was mentioned in only 2 of 180 videos (1.1%), both produced by medical professionals."
+    },
+    {
+      "chunk_index": 32,
+      "section_index": 15,
+      "section_title": "Correlation between engagement metrics and quality scores",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Correlation analysis revealed a striking dissociation between audience engagement and video quality (Fig. 6). Engagement metrics (likes, collections, shares, views) were highly intercorrelated (Spearman's ρ = 0.92–0.98, all P < 0.001), indicating that these metrics largely capture a single underlying dimension of popularity.Fig. 6Correlation matrix of engagement metrics and quality scores. Heat map displaying Spearman correlation coefficients (ρ). Significance: * P < 0.05; ** P < 0.01; *** P < 0.001\nHowever, engagement metrics showed negligible correlations with quality and reliability scores. Specifically, likes demonstrated near-zero correlations with GQS (ρ = − 0.08), modified DISCERN (ρ = − 0.06), JAMA (ρ = 0.10), and NJCI (ρ = − 0.01), none of which reached statistical significance (all P > 0.05). Similar patterns were observed for collections and shares.\nVideo duration was the only engagement-adjacent variable positively associated with quality metrics. Longer videos showed weak-to-moderate positive correlations with GQS (ρ = 0.25, P < 0.001), NJCI (ρ = 0.27, P < 0.001), and PEMAT understandability (ρ = 0.24, P < 0.01), suggesting that extended formats may permit more comprehensive content delivery.\nQuality assessment tools themselves demonstrated moderate-to-strong intercorrelations (ρ = 0.26–0.42), supporting their convergent validity while capturing distinct quality dimensions. GQS, modified DISCERN, NJCI, and PEMAT subscales all showed statistically significant positive correlations with one another (all P < 0.05)."
+    },
+    {
+      "chunk_index": 33,
+      "section_index": 16,
+      "section_title": "Multivariable regression analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "To identify independent predictors of video quality, we performed multivariable regression analyses controlling for platform, engagement metrics, and uploader characteristics (Tables 4, 5, 6; Fig. 7). Because view counts were not publicly available on Douyin, the primary models including this variable were restricted to the Bilibili subsample (n = 90). Full-sample models (n = 180) excluding the view count variable, along with count-based and time-standardized sensitivity analyses, are reported at the end of this section.Table 4Multivariable logistic regression: Predictors of high general quality (GQS ≥ 4)PredictorAdjusted_ORCI_lowerCI_upperP-valueVideo Duration (seconds)111.010.3433Log10(Likes)0.950.671.340.7546Log10(Views)1.861.192.890.0064Platform: TikTok vs Bilibili1.40.395.010.6078Uploader: Non-Professional Organization vs Medical Professional0.310.10.960.0427Uploader: Individual/Patient vs Medical Professional0.250.10.580.0012Recent Video (2024 +)2.521.115.740.0272The reference category for uploader type is medical professional. Bold values indicate statistical significance (P < 0.05). View counts were publicly available only on Bilibili; models including this variable were therefore restricted to the Bilibili subsample with available data (n = 90). Full-sample models (N = 180) excluding view counts yielded consistent predictor effects. McFadden pseudo R2 = 0.094; Nagelkerke R2 = 0.162; AIC = 236.0. Variance inflation factors for all predictors were below 5 (Supplementary Table S3)OR Odds ratio, CI Confidence interval, GQS Global Quality ScoreTable 5Multivariable linea"
+    },
+    {
+      "chunk_index": 34,
+      "section_index": 16,
+      "section_title": "Multivariable regression analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ke R2 = 0.162; AIC = 236.0. Variance inflation factors for all predictors were below 5 (Supplementary Table S3)OR Odds ratio, CI Confidence interval, GQS Global Quality ScoreTable 5Multivariable linear regression: Predictors of content completeness (NJCI total score)PredictorBetaStd_BetaCI_lowerCI_upperP-valueVideo Duration (seconds)0.0070.3750.0040.011<0.001Log10(Likes)−0.168−0.144−0.4030.0680.1611Log10(Views)−0.309−0.31−0.594−0.0240.0336Platform: TikTok vs Bilibili−0.332−0.101−1.2370.5730.4701Uploader: Non-Professional Organization vs Medical Professional−0.79−0.161−1.566−0.0140.046Uploader: Individual/Patient vs Medical Professional−0.805−0.217−1.367−0.2440.0052Recent Video (2024 +)−0.099−0.03−0.6660.4670.7299The reference category for uploader type is medical professional. Bold values indicate statistical significance (P < 0.05). View counts were publicly available only on Bilibili; models including this variable were therefore restricted to the Bilibili subsample with available data (n = 90). R2 = 0.126; adjusted R2 = 0.095; AIC = 678.1. Sensitivity analyses using Poisson and negative binomial regression yielded directionally and inferentially consistent results (Supplementary Table S4). Time-standardized engagement metrics yielded substantively unchanged results (Supplementary Table S5). Variance inflation factors for all predictors were below 5 (Supplementary Table S3)β unstandardized regression coefficient, Std β Standardized regression coefficient, CI confidence interval, NJCI Neonatal Jaundice Content IndexTable 6Multivariable linear regression: Predictors of unde"
+    },
+    {
+      "chunk_index": 35,
+      "section_index": 16,
+      "section_title": "Multivariable regression analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "unstandardized regression coefficient, Std β Standardized regression coefficient, CI confidence interval, NJCI Neonatal Jaundice Content IndexTable 6Multivariable linear regression: Predictors of understandability (PEMAT-Understandability)PredictorBetaStd_BetaCI_lowerCI_upperP-valueVideo Duration (seconds)00.20200.0010.0218Log10(Likes)0.0060.058−0.0150.0270.5904Log10(Views)0.0090.11−0.0160.0350.468Platform: TikTok vs Bilibili0.0260.091−0.0560.1080.532Uploader: Non-Professional Organization vs Medical Professional0.0380.089−0.0320.1080.287Uploader: Individual/Patient vs Medical Professional−0.021−0.065−0.0710.030.4211Recent Video (2024 +)0.0050.017−0.0460.0560.8487Reference categories: Bilibili (platform), medical professional (uploader category), and videos published before 2024 (publication recency). Engagement metrics (likes and views) were log10-transformed prior to analysis. Model fitted to the Bilibili subsample (n = 90). R2 = 0.067; adjusted R2 = 0.034; AIC = − 189.5β unstandardized regression coefficient, Std β Standardized regression coefficient, CI Confidence intervalFig. 7Multivariable regression analysis of predictors of video quality. (A) Logistic regression: predictors of GQS ≥ 4; (B) Linear regression: predictors of NJCI; (C) Linear regression: predictors of PEMAT. Red = P < 0.05; gray = P ≥ 0.05\nFor general quality (GQS ≥ 4), logistic regression identified higher view counts (OR = 1.86, 95% CI: 1.19–2.89; P = 0.006) and recent publication (OR = 2.52, 95% CI: 1.11–5.74; P = 0.027) as positive predictors, while videos from non-professional organizations (OR = 0"
+    },
+    {
+      "chunk_index": 36,
+      "section_index": 16,
+      "section_title": "Multivariable regression analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "view counts (OR = 1.86, 95% CI: 1.19–2.89; P = 0.006) and recent publication (OR = 2.52, 95% CI: 1.11–5.74; P = 0.027) as positive predictors, while videos from non-professional organizations (OR = 0.31, 95% CI: 0.10–0.96; P = 0.043) and individual bloggers (OR = 0.25, 95% CI: 0.10–0.58; P = 0.001) had significantly lower odds of high quality compared to medical professionals (Fig. 7A). Platform and video duration were not significant predictors in the adjusted model.\nFor content completeness (NJCI), longer video duration was the strongest predictor (β = 0.007 per second, 95% CI: 0.004–0.011; P < 0.001), while higher view counts were paradoxically associated with lower completeness (β = − 0.31, 95% CI: − 0.59 to − 0.02; P = 0.034). Both non-professional organizations (β = − 0.79; P = 0.046) and individual bloggers (β = − 0.81; P = 0.005) produced less complete content than medical professionals. Notably, publication recency was not associated with NJCI scores (P = 0.730), suggesting no temporal improvement in content completeness (Fig. 7B).\nIn contrast, PEMAT-Understandability showed minimal association with predictor variables. Only video duration reached marginal significance (β = 0.0003; P = 0.022) with negligible effect size. No other predictors were significant (all P > 0.05), suggesting that understandability may be relatively independent of source credibility (Fig. 7C)."
+    },
+    {
+      "chunk_index": 37,
+      "section_index": 17,
+      "section_title": "Sensitivity analyses",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "To assess the robustness of the NJCI findings to model specification, we fitted Poisson and negative binomial regression models using the same predictor set. The NJCI exhibited mild overdispersion (variance-to-mean ratio = 1.27), so both Poisson and negative binomial models were fitted. Both count models yielded results consistent with the primary linear regression: video duration remained the strongest positive predictor (negative binomial incidence rate ratio [IRR] = 1.003 per second, P < 0.001), videos by individual/patient bloggers had significantly lower completeness (IRR = 0.68, P = 0.007), and log-transformed likes showed no significant association (P = 0.26). All predictor effects were directionally and inferentially consistent across the three modelling approaches (Supplementary Table S4). AIC values were comparable between the two count models (Poisson: 647.7; negative binomial: 648.2), confirming that the main findings are robust to model specification.\nTo address the potential confounding effect of differential video age on engagement metrics, we repeated the analyses using time-standardized engagement rates (likes per day since upload) in place of raw likes. Spearman correlations between raw and time-standardized likes were very high (ρ = 0.90, P < 0.001), and correlations between time-standardized likes and all quality scores remained negligible (all |ρ|< 0.17). In the time-standardized regression models, predictor effects were directionally and inferentially consistent with the corresponding full-sample models excluding view counts: video duration remained a"
+    },
+    {
+      "chunk_index": 38,
+      "section_index": 17,
+      "section_title": "Sensitivity analyses",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "n the time-standardized regression models, predictor effects were directionally and inferentially consistent with the corresponding full-sample models excluding view counts: video duration remained a positive predictor of NJCI (β = 0.006, P < 0.001), videos by individual/patient bloggers remained less complete than those by medical professionals (β = − 0.76, P = 0.009), and engagement rate showed no significant association with content completeness (P = 0.42). Time-standardized GQS logistic and PEMAT linear models likewise produced substantively unchanged results (Supplementary Table S5)."
+    },
+    {
+      "chunk_index": 39,
+      "section_index": 18,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "To our knowledge, this is the first study to systematically evaluate neonatal jaundice–related short videos on major Chinese short-video platforms by combining generic quality instruments (GQS, modified DISCERN, JAMA, PEMAT) with a disease-specific content completeness index (NJCI). We found a notable discordance between general video quality and guideline-based completeness. Videos uploaded by medical professionals showed significantly higher general quality and transparency scores than those from individual or patient bloggers, but the median NJCI score remained low across all uploader categories (2.0 out of 12). Only 8.3% of videos explicitly stated that sunlight exposure is not a recommended treatment for neonatal jaundice, and follow-up recommendations were almost entirely absent. In addition, engagement metrics such as likes and shares showed little correlation with quality scores, suggesting that popularity—whether driven by algorithmic amplification or user preferences—should not be treated as a proxy for medical accuracy or completeness. These findings have direct implications for pediatric practice: clinicians cannot assume that parents—even those who have viewed \"high-quality\" videos—have received complete guideline-based information, and should proactively address key knowledge gaps during clinical encounters [14, 26, 27]."
+    },
+    {
+      "chunk_index": 40,
+      "section_index": 19,
+      "section_title": "The paradox of professionalism: high quality but incomplete content",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "In our sample, medical professionals accounted for more than half of all neonatal jaundice videos (60.6%) and achieved the highest scores in GQS and mDISCERN, indicating better overall quality and reliability than other uploader types. This pattern is consistent with prior evaluations of pediatric pneumonia, atopic dermatitis and cancer-related videos on TikTok (Douyin) and Bilibili, where content produced by physicians or hospitals generally scored higher on GQS, DISCERN and JAMA criteria than that produced by lay individuals [14, 28–30]. Similar findings were reported in a cross-sectional analysis of pediatric urology videos across TikTok (Douyin), Bilibili and Weibo, where almost two-thirds of videos were uploaded by physicians, yet 84.8% were still rated as “poor” or “very poor” by DISCERN, and the shortest TikTok (Douyin) videos received the highest numbers of likes, comments and shares despite relatively low quality [31].\nInterestingly, transparency practices (JAMA scores) showed a distinct pattern from general quality metrics. While non-professional organizations did not differ from either medical professionals or individual bloggers in GQS or DISCERN, they performed comparably to medical professionals—and significantly better than individual bloggers—in JAMA transparency scores. This suggests that organizational accounts, whether hospital-affiliated or media-based, are more likely to provide source attribution and disclosure information, possibly due to institutional content review processes or legal compliance requirements. Individual content creators, in contrast,"
+    },
+    {
+      "chunk_index": 41,
+      "section_index": 19,
+      "section_title": "The paradox of professionalism: high quality but incomplete content",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "more likely to provide source attribution and disclosure information, possibly due to institutional content review processes or legal compliance requirements. Individual content creators, in contrast, may prioritize personal narrative over formal citation practices, contributing to lower transparency despite potentially valuable experiential insights.\nHowever, the NJCI results highlight that higher general quality does not necessarily translate into comprehensive, guideline-concordant content. Even among medical professionals, the median NJCI score was only 2.0 out of 12, and there was no clear superiority over non-professional organizations or individual bloggers. One plausible explanation is the design of short-video platforms, which may favour concise, highly focused messages that prioritise viewer retention over clinical thoroughness [32]. As a result, many professional videos concentrate on introductory topics (e.g., the definition or causes of jaundice) but omit key management information such as bilirubin monitoring, specific thresholds for phototherapy, or post-discharge follow-up. For neonatologists and pediatricians, this finding suggests that even parents who report having watched \"doctor videos\" may still lack critical actionable knowledge. Clinicians should not assume prior exposure to professional content equates to adequate preparation for home monitoring and care-seeking decisions.\nOur multivariable analyses quantified these differences while controlling for confounders. After adjustment, videos by individual bloggers had only 25% the odds of high quality co"
+    },
+    {
+      "chunk_index": 42,
+      "section_index": 19,
+      "section_title": "The paradox of professionalism: high quality but incomplete content",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "e-seeking decisions.\nOur multivariable analyses quantified these differences while controlling for confounders. After adjustment, videos by individual bloggers had only 25% the odds of high quality compared to medical professionals. The negative association between view counts and NJCI scores suggests that videos attracting greater audience reach tended to contain less comprehensive clinical information, possibly reflecting a trade-off between engagement appeal and guideline-based depth."
+    },
+    {
+      "chunk_index": 43,
+      "section_index": 20,
+      "section_title": "The “sun exposure” myth and unaddressed safety information",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "One of the most concerning findings of this study is the limited correction of the widely held belief that exposing jaundiced infants to sunlight can replace phototherapy. Both the 2022 American Academy of Pediatrics (AAP) guideline and contemporary clinical reviews explicitly state that direct or indirect sunlight is not recommended as a reliable or safe treatment for neonatal hyperbilirubinemia because of the risks of inadequate irradiance, overheating and sunburn [11, 33], Nevertheless, only 8.3% of videos in our sample explicitly warned that sunlight exposure cannot substitute for standard phototherapy. In a context where traditional practices remain influential, the lack of explicit myth-busting by medical professionals represents a missed opportunity for targeted health education.\nOther essential “safety-net” elements were also rarely mentioned. For example, only 1.1% of videos referred to post-discharge follow-up plans, and very few videos highlighted red-flag signs such as acholic stools suggestive of cholestasis. Current guidelines emphasize structured follow-up and parental counseling after early discharge to prevent delayed recognition of severe hyperbilirubinemia or underlying liver disease [11, 34]. Short-video content that omits these elements may leave parents with an overly reassuring impression, which could be associated with delayed care-seeking behaviour. Given the persistence of this misconception, we recommend that pediatricians explicitly ask parents about their beliefs regarding sunlight exposure during discharge counseling and provide clear guidance"
+    },
+    {
+      "chunk_index": 44,
+      "section_index": 20,
+      "section_title": "The “sun exposure” myth and unaddressed safety information",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "en the persistence of this misconception, we recommend that pediatricians explicitly ask parents about their beliefs regarding sunlight exposure during discharge counseling and provide clear guidance that sunlight is not an acceptable substitute for medical phototherapy. This \"myth-busting\" approach should become a routine component of neonatal jaundice education."
+    },
+    {
+      "chunk_index": 45,
+      "section_index": 21,
+      "section_title": "Engagement vs. quality: the popularity trap",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "In line with previous studies on TikTok (Douyin) and YouTube health content, we observed only weak or no correlations between engagement indicators (e.g. likes, shares, views) and objective quality scores [14, 35]. For example, Bai et al. showed that although TikTok (Douyin) videos on pediatric urology attracted the highest numbers of likes, comments and shares, their DISCERN and JAMA scores were generally lower than videos on other platforms, illustrating that the most popular content is not necessarily the highest quality [31]. Similar “popularity–quality gaps” have been reported for topics such as pediatric pneumonia, atopic eczema and bariatric surgery, where highly viewed videos are not necessarily those with the best medical accuracy [35, 36]. These patterns suggest that on short-video platforms, emotionally appealing or easily digestible content may achieve higher visibility than clinically rigorous material, regardless of medical accuracy.\nOur finding that non-professional organizations achieved the highest PEMAT-Understandability scores, although not statistically significant, indicates that media or commercial accounts may be more adept at packaging information in a lay-friendly manner. Conversely, videos created by medical professionals often contained dense terminology or lecture-style narration, which may reduce viewer engagement despite higher factual quality. This asymmetry raises the risk that parents preferentially consume highly understandable but medically incomplete or inaccurate content, potentially reinforcing “echo chambers” of health-related misinfor"
+    },
+    {
+      "chunk_index": 46,
+      "section_index": 21,
+      "section_title": "Engagement vs. quality: the popularity trap",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "s asymmetry raises the risk that parents preferentially consume highly understandable but medically incomplete or inaccurate content, potentially reinforcing “echo chambers” of health-related misinformation within social-media networks [37]. From a clinical standpoint, this finding reinforces the need for pediatricians to serve as trusted information curators—not only providing accurate information directly, but also guiding parents toward reliable online resources and away from engagement-optimized content that may lack clinical depth."
+    },
+    {
+      "chunk_index": 47,
+      "section_index": 22,
+      "section_title": "Global relevance and transferability of findings",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Although this study focused on Chinese-language platforms (TikTok/Douyin and Bilibili), our findings have broader implications for pediatric practice worldwide. First, TikTok's international version has become one of the most downloaded apps worldwide, with particularly high penetration among young adults of reproductive age who are likely to seek parenting information online [38]. Because Douyin and international TikTok share core short-video recommendation features, similar popularity–quality mismatches may warrant investigation in other linguistic and platform contexts [39].\nSecond, the methodological framework we employed—combining generic quality instruments (GQS, DISCERN, JAMA) with a disease-specific content index (NJCI)—offers a replicable model for evaluating health misinformation on social media across diverse clinical topics and cultural contexts. As short-video platforms continue to expand globally, developing condition-specific content assessment tools will be essential for guiding parental education initiatives and informing clinical counseling strategies across diverse healthcare settings."
+    },
+    {
+      "chunk_index": 48,
+      "section_index": 23,
+      "section_title": "Implications for pediatric practice",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Our findings translate into several actionable recommendations for neonatologists, pediatricians and neonatal nurses.\nFirst, during discharge counseling for infants with jaundice, clinicians should not assume that parents have received adequate information from online sources. Given that only 1.1% of videos mentioned discharge bilirubin screening or follow-up plans and fewer than 12% covered standard treatment options, discharge education should explicitly reinforce bilirubin monitoring schedules, red-flag signs requiring urgent evaluation (e.g. progressive jaundice, poor feeding, lethargy, high-pitched crying) and the importance of scheduled follow-up appointments.\nSecond, clinicians should proactively address the sunlight exposure misconception. With only 8.3% of videos correcting this widespread myth, a brief targeted question—“Have you heard that sunlight can treat jaundice?”—followed by clear, guideline-based advice may prevent delays in seeking appropriate phototherapy and avoid false reassurance at home.\nThird, when parents mention online videos as an information source, clinicians should recognize that high production quality or professional credentials do not guarantee comprehensive or guideline-concordant content. Asking open questions such as “What did you learn from those videos?” can help identify specific knowledge gaps and misconceptions that require clarification.\nFourth, professional societies and hospital departments should consider developing standardized short-video content that meets minimum guideline-based criteria. The Neonatal Jaundice Content Index"
+    },
+    {
+      "chunk_index": 49,
+      "section_index": 23,
+      "section_title": "Implications for pediatric practice",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "n.\nFourth, professional societies and hospital departments should consider developing standardized short-video content that meets minimum guideline-based criteria. The Neonatal Jaundice Content Index (NJCI) used in this study could serve as a practical checklist to ensure that key items—risk factors, monitoring, treatment thresholds, follow-up and complication warnings—are consistently addressed. Our finding that medical professionals already achieve higher engagement than non-professionals suggests that well-designed professional content can compete effectively in the algorithmic environment, provided it delivers complete clinical information.\nFinally, intake assessments in neonatal and pediatric settings could incorporate simple questions about parents’ primary health information sources (e.g. “Where do you usually get information about your baby’s health?”). Identifying families who rely heavily on social media may help clinicians target educational interventions toward those at greatest risk of acting on incomplete or inaccurate information."
+    },
+    {
+      "chunk_index": 50,
+      "section_index": 24,
+      "section_title": "Strengths and limitations",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This study has several strengths. First, unlike studies relying solely on generic tools (GQS), we developed the NJCI, a guideline-based instrument that allowed for a granular assessment of clinical accuracy. Second, we employed rigorous statistical methods, including Bonferroni-corrected post-hoc tests, to precisely delineate differences between uploader groups. Third, we minimized algorithmic bias by using fresh accounts and a restricted data collection window. However, limitations exist. First, as a cross-sectional study, our data represents a snapshot in time; trending videos change rapidly. Second, we focused on Mandarin-language videos on Chinese platforms (TikTok/Douyin and Bilibili); findings may not be generalizable to English-language TikTok or YouTube content. Third, while the NJCI was validated by experts, it is a newly developed tool that warrants further psychometric testing in future studies. Fourth, the NJCI is a discrete count variable (range 0–12). Although we used linear regression as the primary model for interpretability and consistency with prior video quality literature, sensitivity analyses using Poisson and negative binomial regression confirmed that all predictor effects were directionally and inferentially consistent across modelling approaches (Supplementary Table S4). Fifth, view counts were not publicly available on Douyin and were therefore included as a predictor only in the Bilibili subsample; however, full-sample models excluding this variable yielded substantively unchanged results."
+    },
+    {
+      "chunk_index": 51,
+      "section_index": 25,
+      "section_title": "Conclusions",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The landscape of neonatal jaundice short videos is characterized by a \"quality-completeness mismatch.\" While medical professionals provide the most trustworthy source of information, their content remains fragmented and fails to adequately address critical management steps and common myths. For pediatric clinicians, these findings underscore the importance of not assuming that parents have received complete information from online sources—even from videos produced by healthcare professionals. We recommend that neonatologists and pediatricians proactively address the sunlight exposure misconception and reinforce follow-up plans during discharge counseling. At the institutional level, pediatric professional organizations should consider developing guideline-based content standards for social media health education, ensuring that videos intended for parents include essential safety information. By bridging the gap between what parents encounter online and what they need to know, clinicians can play a critical role in preventing bilirubin-induced neurological injury."
+    },
+    {
+      "chunk_index": 52,
+      "section_index": 26,
+      "section_title": "Supplementary Information",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Additional file 1: Table S1. Neonatal Jaundice Content Index (NJCI) scoring criteria. Description: Detailed scoring definitions for each of the 12 NJCI items, including examples of content that would receive a score of 1 (present and accurate) versus 0 (absent or inaccurate). Items are derived from the 2022 AAP Clinical Practice Guideline and Chinese Expert Consensus. Additional file 2: Table S2. Inter-rater reliability for video quality and content assessments. Description: Cohen's kappa (κ) coefficients for binary/categorical items and intraclass correlation coefficients (ICC) for continuous scores across all assessment instruments (GQS, Modified DISCERN, JAMA, PEMAT, NJCI). ICC estimated using two-way random-effects model with absolute agreement. Additional file 3: Table S3. Variance inflation factors (VIF) for multicollinearity assessment. Description: VIF values for all predictor variables included in the multivariable regression models. All VIF values < 5 indicate acceptable multicollinearity levels. Additional file 4: Figure S1. Model diagnostics for NJCI linear regression. Description: Diagnostic plots for the linear regression model predicting NJCI total score: (A) Residuals vs Fitted values, (B) Normal Q-Q plot, (C) Scale-Location plot, and (D) Residual histogram. These plots assess linearity, normality of residuals, and homoscedasticity assumptions. Additional file 5: Figure S2. Model diagnostics for PEMAT-Understandability linear regression. Description: Diagnostic plots for the linear regression model predicting PEMAT-Understandability score: (A) Residuals vs F"
+    },
+    {
+      "chunk_index": 53,
+      "section_index": 26,
+      "section_title": "Supplementary Information",
+      "page_start": 1,
+      "page_end": 1,
+      "text": ": Figure S2. Model diagnostics for PEMAT-Understandability linear regression. Description: Diagnostic plots for the linear regression model predicting PEMAT-Understandability score: (A) Residuals vs Fitted values, (B) Normal Q-Q plot, (C) Scale-Location plot, and (D) Residual histogram. Additional file 6: Table S4. Sensitivity analysis for NJCI total score: comparison of linear, Poisson, and negative binomial regression models. Description: Full-sample models (N = 180) fitted with identical predictor sets. The table compares unstandardized coefficients (OLS), incidence rate ratios (Poisson and negative binomial), P-values, and model fit statistics (R²/pseudo R², AIC). The NJCI variance-to-mean ratio was 1.27, indicating mild overdispersion; both Poisson and negative binomial models yielded comparable fit (AIC: 647.7 vs 648.2). All predictor effects were directionally and inferentially consistent across the three modelling approaches. Additional file 7: Table S5. Sensitivity analysis using time-standardized engagement metrics. Description: Regression models for GQS (logistic), NJCI (linear), and PEMAT-Understandability (linear) comparing raw engagement metrics (log10-transformed likes) with time-standardized rates (likes per day since upload). Full sample (N = 180). Spearman correlation between raw and time-standardized likes was ρ = 0.90. All predictor effects retained the same direction and statistical significance across both specifications."
+    }
+  ]
+}

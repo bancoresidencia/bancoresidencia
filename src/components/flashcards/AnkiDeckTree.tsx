@@ -603,7 +603,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                           );
                         }
                       }}
-                      className={`font-heading font-black text-xs sm:text-[13px] uppercase tracking-wide text-zinc-900 dark:text-zinc-100 truncate ${specCards.length > 0 ? 'cursor-pointer hover:underline' : ''}`}
+                      className={`font-heading font-black text-xs sm:text-[13px] tracking-wide text-zinc-900 dark:text-zinc-100 truncate ${specCards.length > 0 ? 'cursor-pointer hover:underline' : ''}`}
                       title={
                         specCards.length > 0
                           ? `Clique para estudar ${specCards.length} cards de ${spec.especialidade}`
@@ -751,7 +751,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                                   );
                                 }
                               }}
-                              className={`font-heading font-bold text-xs uppercase tracking-tight text-zinc-800 dark:text-zinc-200 truncate ${temaCards.length > 0 ? 'cursor-pointer hover:underline' : ''}`}
+                              className={`font-heading font-bold text-xs tracking-tight text-zinc-800 dark:text-zinc-200 truncate ${temaCards.length > 0 ? 'cursor-pointer hover:underline' : ''}`}
                               title={
                                 temaCards.length > 0
                                   ? `Clique para estudar ${temaCards.length} cards de ${tem.tema}`

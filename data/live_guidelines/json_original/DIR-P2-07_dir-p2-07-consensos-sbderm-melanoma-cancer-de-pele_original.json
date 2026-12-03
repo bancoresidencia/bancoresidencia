@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T20:28:20+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "42f1c420f10b2d18da0a2e835406080ceb19e3567cdd2b75fda621da7db2ae64",
+  "page_count": 1,
+  "character_count": 1821,
+  "metadata": {
+    "id": "gl_dir_p2_07",
+    "checklist_id": "DIR-P2-07",
+    "slug": "dir-p2-07-consensos-sbderm-melanoma-cancer-de-pele-nao-melanoma-psoriase-dermatite-atopica-e-farmaco",
+    "title": "Brazilian Consensus on Psoriasis 2020 and Treatment Algorithm of the Brazilian Society of Dermatology☆☆☆",
+    "organization": "SBDerm",
+    "category": "sociedade_br",
+    "priority": "P2",
+    "target_edition": "2024/2025",
+    "original_language": "pt-BR",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8790202/",
+    "doi": "10.1016/j.abd.2021.03.007",
+    "especialidade": "Clínica Médica",
+    "tema": "Dermatologia",
+    "local_pdf_path": null
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Financial support",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Brazilian Society of Dermatology (SBD)."
+    },
+    {
+      "section_index": 2,
+      "title": "Authors' contributions",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Ricardo Romiti: Design and planning of the study; data collection, or data analysis and interpretation; statistical analysis; drafting and editing of the manuscript or critical review of important intellectual content; collection, analysis, and interpretation of data; effective participation in research orientation; critical review of the literature; approval of the final version of the manuscript.\nAndré Vicente Esteves de Carvalho: Design and planning of the study; data collection, or data analysis and interpretation; statistical analysis; drafting and editing of the manuscript or critical review of important intellectual content; collection, analysis, and interpretation of data; effective participation in research orientation; critical review of the literature; approval of the final version of the manuscript.\nGleison V Duarte: Design and planning of the study; data collection, or data analysis and interpretation; statistical analysis; drafting and editing of the manuscript or critical review of important intellectual content; collection, analysis, and interpretation of data; effective participation in research orientation; critical review of the literature; approval of the final version of the manuscript."
+    },
+    {
+      "section_index": 3,
+      "title": "Conflict of interest",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Romiti R is/has served as a scientific consultant, speaker, or clinical study investigator for Abbvie, Boehringer-Ingelheim, Galderma, Janssen, Lilly, Leo-Pharma, Novartis, Pierre-Fabre, Pfizer, UCB, and TEVA.Carvalho AVE is/has served as a scientific consultant, speaker, or clinical study investigator for Abbvie, Boehringer-Ingelheim, Janssen, Lilly, Leo-Pharma, Novartis, and UCB.Duarte GV is/has served as a scientific consultant, speaker, or clinical study investigator for Abbvie, Bayer, Janssen, Leo-Pharma, Galderma, Novartis, Pfizer, and UCB."
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "Classification of respondents' opinions, per question, Brazil – 2020"
+      ],
+      "rows": [
+        [
+          "Consensus criterion: 70% of agreement or more."
+        ],
+        [
+          "Questions",
+          "Answers with the highest percentage of agreement",
+          "Classification"
+        ],
+        [
+          "Q1: What is the criterion for changing from one therapy to another?",
+          "Unavailability, intolerance, failure or absolute or relative contraindication",
+          "Consensus"
+        ],
+        [
+          "Q2: What to do if the patient does not reach PASI 50 and DLQI < 5 (primary failure) with oral methotrexate at a dose of 15 mg/week within 8 weeks, with full access/availability?",
+          "1. Medication change: 54%",
+          "Dissensus"
+        ],
+        [
+          "2 MTX dose optimization up to 25 mg/week, regardless of administration route: 46%"
+        ],
+        [
+          "Q3: If the patient does not reach PASI 75 and DLQI < 5 (secondary failure) with oral methotrexate at a dose of 15 mg/week within 8 weeks, what is the suggested approach when there is full access/availability?",
+          "MTX dose optimization up to 25 mg/week, regardless of administration route (oral/parenteral)",
+          "Consensus"
+        ],
+        [
+          "Q4: If the patient does not reach PASI 50 and DLQI < 5, acitretin failure should be considered after:",
+          "12–16 weeks",
+          "Consensus"
+        ],
+        [
+          "Q5: If the patient does not reach PASI 50 and DLQI < 5, primary failure of cyclosporine (up to 5 mg/kg) should be considered in:",
+          "Up to 4 weeks",
+          "Consensus"
+        ],
+        [
+          "Q6: What is the therapeutic goal to be achieved in patients using biologicals?",
+          "PASI 90 or absolute PASI <3",
+          "Consensus"
+        ],
+        [
+          "Q7: What is your degree of agreement with the sentence: \"In patients with primary failure with an immunobiological, the medication should be changed to another one with a different mechanism of action\"?",
+          "70% of agreement",
+          "Consensus"
+        ],
+        [
+          "Q8: What is your degree of agreement with the sentence: \"Patients with secondary failure with a biological mechanism of action can benefit from a change to a drug of the same class\"?",
+          "51% of agreement",
+          "Dissensus"
+        ],
+        [
+          "Q9: From 1–10 what is your degree of agreement with the proposed flowchart? (1 = strongly disagree; 10 = strongly agree).",
+          "86.4% of agreement",
+          "Consensus"
+        ]
+      ]
+    },
+    {
+      "table_index": 2,
+      "page": 1,
+      "headers": [
+        "Authors of the Brazilian Consensus on Psoriasis 2020"
+      ],
+      "rows": [
+        [
+          "Silvio Alencar Marques (SP), Luciane D. B. Miot (SP), Maria Cecilia de C. Bortoletto (SP), Arnóbio da Penha Pachêco (RN), Adriane Reichert Faria (PR), Caio Cesar S. de Castro (PR), Luciena C. Martins Ortigosa (SP), Xinaida Lima (CE), Sueli Carneiro (RJ), Marcelo Pinheiro (SP), Mayra Ianhez (GO), Monica Nunes de Souza Santos (AM), Roberta Buense Bedrikow (SP), Rosana Lazzarini (SP), João Carlos R. Avelleira (RJ), Aline Bressan (RJ), André Luís da Silva Hirayama (SP), Sineida B. Ferreira (PR), Adriana M. Porro (SP), Alexandre Gripp (RJ), Ivonise Follador (BA), Juliana Nakano (SP), Andréa Machado C. Ramos (MG), Aripuanã Terena (MG), Francisca Regina O. Carneiro (PA), Vivianne Lira da C. Costa (RN), Anber A. Tanaka (PR), Lincoln Fabricio (PR), Leticia Oba Galvão (DF), Gladys A. Martins (DF), Ricardo Romiti (SP), Clarice Kobata (SP), Michelle dos Santos Diniz (MG), Cacilda da Silva Souza (SP), Renata F. Magalhães (SP), Dimitri Luz (SP), André Vicente E. de Carvalho (RS), Jaquelini Silva (RS), Claudia Maia (RJ), Paulo A. Oldani Felix (RJ), Wagner Galvão (SP), Maria Victoria Suárez Restrepo (SP), Cynthia C. F. Mota (SP), Eduardo L. Martins (SP), Daniel H. Nunes (SC), Andreia Costa (SP), Mauricio Conti (SC), Esther B. Palitot (PB), Ana Carolina B Arruda (SP), Claudio Lerer (DF), Livia Souto (RJ), Roberto Souto (RJ), Jane Bonfá (RJ), Verônica Bogado (RJ), Sidney Augusto da C. Costa (RN), Domingos Jordão Neto (SP), Luiza O. Keiko (SP), Bruna Falcone (SP), Luna Azulay Abulafia (RJ), Aldejane Gurgel de A. Rodrigues (PE), Tania F. Cestari (RS), Juliana Bozza (RS), Marcelo Arnone (SP), Maria Denise F. Takahashi (SP), Heitor de Sá Gonçalves (CE), Paulo Eduardo de Sá Gonçalves (CE), Gleison V. Duarte (BA), Maria de Fátima S. Paim de Oliveira (BA)."
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 2,
+      "section_title": "Authors' contributions",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Ricardo Romiti: Design and planning of the study; data collection, or data analysis and interpretation; statistical analysis; drafting and editing of the manuscript or critical review of important intellectual content; collection, analysis, and interpretation of data; effective participation in research orientation; critical review of the literature; approval of the final version of the manuscript.\nAndré Vicente Esteves de Carvalho: Design and planning of the study; data collection, or data analysis and interpretation; statistical analysis; drafting and editing of the manuscript or critical review of important intellectual content; collection, analysis, and interpretation of data; effective participation in research orientation; critical review of the literature; approval of the final version of the manuscript.\nGleison V Duarte: Design and planning of the study; data collection, or data analysis and interpretation; statistical analysis; drafting and editing of the manuscript or critical review of important intellectual content; collection, analysis, and interpretation of data; effective participation in research orientation; critical review of the literature; approval of the final version of the manuscript."
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 3,
+      "section_title": "Conflict of interest",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Romiti R is/has served as a scientific consultant, speaker, or clinical study investigator for Abbvie, Boehringer-Ingelheim, Galderma, Janssen, Lilly, Leo-Pharma, Novartis, Pierre-Fabre, Pfizer, UCB, and TEVA.Carvalho AVE is/has served as a scientific consultant, speaker, or clinical study investigator for Abbvie, Boehringer-Ingelheim, Janssen, Lilly, Leo-Pharma, Novartis, and UCB.Duarte GV is/has served as a scientific consultant, speaker, or clinical study investigator for Abbvie, Bayer, Janssen, Leo-Pharma, Galderma, Novartis, Pfizer, and UCB."
+    }
+  ]
+}

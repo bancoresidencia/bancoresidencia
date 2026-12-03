@@ -1,0 +1,1027 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T20:20:02+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "8e79114b205abfb1a81f2350d3dd187ec421df1d58019a6229d5320ffb61952d",
+  "page_count": 1,
+  "character_count": 53065,
+  "metadata": {
+    "id": "gl_dir_p1_06",
+    "checklist_id": "DIR-P1-06",
+    "slug": "dir-p1-06-consenso-brasileiro-acg-pancreatite-aguda-hda-nao-varicosa-e-doenca-inflamatoria-intestina",
+    "title": "2019 WSES guidelines for the management of severe acute pancreatitis",
+    "organization": "FBG / SOBED / ACG",
+    "category": "sociedade_internacional",
+    "priority": "P1",
+    "target_edition": "2024/2025",
+    "original_language": "en",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6567462/",
+    "doi": "10.1186/s13017-019-0247-0",
+    "especialidade": "Clínica Médica",
+    "tema": "Gastroenterologia",
+    "local_pdf_path": null
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Although most patients with acute pancreatitis have the mild form of the disease, about 20–30% develops a severe form, often associated with single or multiple organ dysfunction requiring intensive care. Identifying the severe form early is one of the major challenges in managing severe acute pancreatitis. Infection of the pancreatic and peripancreatic necrosis occurs in about 20–40% of patients with severe acute pancreatitis, and is associated with worsening organ dysfunctions. While most patients with sterile necrosis can be managed nonoperatively, patients with infected necrosis usually require an intervention that can be percutaneous, endoscopic, or open surgical. These guidelines present evidence-based international consensus statements on the management of severe acute pancreatitis from collaboration of a panel of experts meeting during the World Congress of Emergency Surgery in June 27–30, 2018 in Bertinoro, Italy. The main topics of these guidelines fall under the following topics: Diagnosis, Antibiotic treatment, Management in the Intensive Care Unit, Surgical and operative management, and Open abdomen. Keywords: Acute pancreatitis, Necrosectomy, Infected necrosis, Open abdomen, Consensus statement"
+    },
+    {
+      "section_index": 2,
+      "title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Acute pancreatitis is an inflammatory condition of the pancreas most commonly caused by bile stones or excessive use of alcohol. In most patients, the disease takes a mild course, where moderate fluid resuscitation, management of pain and nausea, and early oral feeding result in rapid clinical improvement.\nThe severe form comprising about 20–30% of the patients is a life-threatening disease with hospital mortality rates of about 15% [1]. The most commonly used classification system for acute pancreatitis is the 2012 revision of the Atlanta classification and definitions based on international consensus [2]. This classification identifies two phases (early and late). Severity is classified as mild, moderate, or severe. The mild form (interstitial edematous pancreatitis) has no organ failure, local or system complications, and usually resolves in the first week. If there is transient (less than 48 h) organ failure, local complications or exacerbation of co-morbid disease, it is classified as moderate. Patients with persistent (more than 48 h) organ failure have the severe form of the disease.\nInfection of the pancreatic and peripancreatic necrosis occurs in about 20–40% of patients with severe acute pancreatitis, and is associated with worsening organ dysfunctions. In a systematic review and meta-analysis totaling 6970 patients, the mortality rate in patients with infected necrosis and organ failure was 35.2% while concomitant sterile necrosis and organ failure was associated with a mortality of 19.8%. If the patients had infected necrosis without organ failure, the mortality was 1.4% [3].\nAccording to the updated Atlanta classification 2012, the peripancreatic collections associated with necrosis are acute necrotic collection (ANC) and walled-off necrosis (WON) [2]. ANC is a collection seen during the first 4 weeks and containing variable amount of fluid and necrotic tissue involving the pancreatic parenchyma and/or peripancreatic tissues. WON is a mature, encapsulated collection of pancreatic and/or peripancreatic necrosis with a well-defined, enhancing inflammatory wall. The maturation takes usually 4 weeks or more after the onset of acute pancreatitis.\nCurrently, several trends in the management of severe acute pancreatitis have changed our clinical practices; early enteral feeding, selective role of prophylactic antibiotics, avoiding surgery in patients with sterile necrosis, more conservative approach to infected necrosis with delayed intervention, whether endoscopic or surgical, and management of biliary pancreatitis. The aim of these guidelines is to present evidence-based international consensus statements on the management of severe acute pancreatitis from collaboration of a panel of experts meeting during the World Congress of Emergency Surgery in June 27–30, 2018 in Bertinoro, Italy."
+    },
+    {
+      "section_index": 3,
+      "title": "Methods",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "These guidelines have been created by international collaboration and discussion among an expert panel of clinicians, practicing in the field of emergency surgery and managing patients with severe acute pancreatitis. These consensus guidelines have been facilitated by the World Society of Emergency Surgery, and are an update of the 2014 World Society of Emergency Surgery (WSES) position paper on this topic [4].\nThe statements are formulated and graded according to the Grading of Recommendations Assessment, Development and Evaluation (GRADE) hierarchy of evidence from Guyatt and colleagues [5], summarized in Table 1.\nFor clarity, the statements and discussions have been divided into five topics: Diagnosis, Antibiotic treatment, Management in the Intensive Care Unit (ICU), Surgical and operative management, and Open abdomen."
+    },
+    {
+      "section_index": 4,
+      "title": "Diagnosis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Questions:"
+    },
+    {
+      "section_index": 5,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Acute pancreatitis (AP) represents a disease characterized by acute inflammation of the pancreas and histologically acinar cell destruction [6]. The diagnosis of AP requires at least the presence of two of the three following criteria: (i) abdominal pain consistent with the disease, (ii) biochemical evidence of pancreatitis (serum amylase and/or lipase greater than three times the upper limit of normal), and (iii) characteristic findings from abdominal imaging [2].\nMost patients (80–85%) will develop a mild disease course (self-limited, mortality < 1–3%), but around 20% will have a moderate or severe episode of AP, with a mortality rate from 13 to 35% [7, 8]. Thus, it is important to diagnose (or better predict) an episode of severe acute pancreatitis (SAP), and to identify the patients with high risk of developing complications.\nDuring almost 20 years, the 1992 Atlanta Classification has been used, but some of the definitions and the classifications have been confusing [9]. In a revision of 447 articles, Bollen et al. found that alternative definitions of the 1992 Atlanta Classification were used in more than half of the studies, and that definitions are often used erroneously [9].\nImportant insights on the management of AP, better understanding of the pathophysiology of organ failure and necrotizing pancreatitis, improved diagnostic imaging, minimally invasive techniques, and studies showing that patients in the severe group of the 1992 Atlanta Classification comprise subgroups with very different outcomes, were indications that a more accurate classification is warranted.\nIn a review in 2004, Johnson et al. reported that persistent organ failure (POF) for more than 48 h in the first week is strongly associated with the risk of death or local complications [10]. They used a previous database of 290 patients with predicted SAP recruited from 78 hospitals through 18 centers in the UK, and also cited that resolution of organ failure within 48 h suggests a good prognosis.\nA retrospective study of 759 patients with AP performed by the University of Edinburgh found that 25.4% of the patients with persistent systemic inflammatory response syndrome (SIRS) died, compared with 8% with transient SIRS and 0.7% without SIRS [11].\nThese and other studies showed that organ failure is central to the definition of SAP. If organ failure persists for more than 48 h, the patient is at high risk of death (one out of three) and a “severe” category can be established. Also, it is important to remind that a period of illness with a marked inflammatory response (SIRS) preceded the organ failure, and if SIRS is present, the patient is at risk of progression to organ failure, and every attempt should be made to restore normality as soon as possible [12].\nAlmost simultaneously in 2012, two new classifications systems of AP were published: Determinant-Based Classification of Acute Pancreatitis Severity (DBC) and the Revised Atlanta Classification 2012 (RAC) [2, 13]. The novel DBC was based on a global web-based survey and a dedicated international symposium with contributors from different disciplines: E-mail invitations were delivered to 528 pancreatologists from 55 countries, and 240 pancreatologists from 49 countries participated in the survey. During the 2011 World Congress of the International Association of Pancreatology (Kochi, India), around 100 participants discussed the proposed classification and tried to agree on the definitions [13].\nThe RAC was generated by an iterative, web-based consultation process incorporating responses from the members of 11 national and international pancreatic societies. Revisions were made in response to comments, and the web-based consultation was repeated three times. The final consensus was reviewed, and only statements based on published evidence were retained [2]. The RAC is a broader overview than DBC: in addition to severity classification, it provides a clear definition of diagnosing AP, highlights the onset of pain as an important reference point, and defines individual local complications as well as interstitial and necrotizing pancreatitis [2, 14]. The RAC has three categories: mild, moderately severe, and severe, according to organ failure and local or systemic complications. The DBC added a fourth category: critical, based on two main determinants of mortality: (peri)pancreatic necrosis and organ failure (Table 2).\nSubsequently, Bansal et al. in a cohort of 248 patients found that RAC and DBC are similar in ICU admission, need of percutaneous drainage, need for surgery, and in-hospital mortality. The critical category in DBC identified the most severe disease [15]. Nawaz et al. enrolled prospectively 256 patients, and assigned a severity category for all three classifications: RAC, DBC, and Atlanta 1992. They found that RAC and DBC severity categories accurately reflected clinical outcomes and were superior to Atlanta 1992 (evaluating mortality, ICU admission, ICU length of stay) [16].\nTwo years later, a retrospective study of 395 patients in China, with an overall 8.9% in-hospital mortality, found similar results. The authors found that all three classification systems (RAC, BDC, and Atlanta 1992) accurately classify the severity of AP. However, the RAC and the DBC performed better than the Atlanta 1992, and they were comparable in predicting long-term clinical prognosis, major complications, and clinical interventions [17].\nChoi et al. studying 553 patients with AP admitted to a single center during the 7-year period, validated the RAC correlating well with clinical outcome, despite not considering infected necrosis. However, patients in the severe group and with infected necrosis (classified as critical in DBC) should be considered separately from those without it (the mortality rate increased fourfold: up to 32%) [18]. Another study analyzed 543 episodes of AP from 459 patients in a prospective cohort of patients. They found that the different categories of severity for each classification system were associated with statistically significant and clinically relevant differences in length of hospital stay, need for admission to the intensive care unit, nutritional support, invasive treatment, and in-hospital mortality. In addition, the direct comparison between categories of both classifications (after unifying the severe and critical category of the DBC) yielded no significant differences [19].\nIn general, patients with organ failure (accurately defined utilizing one of the established criteria or scoring systems) need an urgent transfer to an ICU. Accordingly, it may be unnecessary to transfer patients with transient organ failure to either a tertiary medical center or an ICU. Nevertheless, to confirm persistent organ failure, it needs to be documented for over 48 h."
+    },
+    {
+      "section_index": 6,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "On admission, the etiology of AP should be determined, to project the need of definitive treatment (e.g., gallstone disease) and to avoid recurrence (e.g., alcohol intake, hypertriglyceridemia) [20]. The treatment and follow-up depend on the etiology of the AP. A transabdominal US should be performed on admission (to perform cholecystectomy for biliary pancreatitis when appropriate). Almost all the AP guidelines worldwide (based on revisions and meta-analyses) recommend performing US on admission or in the first 48 h [7, 8, 20–23].\nIn the majority of patients with AP, CT is not required [24]. The extension of the (peri)pancreatic necrosis may be detected with a contrast-enhanced CT (CECT) after 72 h from the onset of AP [20]. Concerns have been raised over post-contrast acute kidney injury (AKI). A recent meta-analysis with 28 observational studies and over 100,000 participants found no evidence to support the association of contrast with AKI, renal replacement therapy, or mortality [25]. However, there are no comparative studies in patients with severe acute pancreatitis or sepsis, and therefore, caution should be applied.\nEarly CT scan will not show necrotic/ischemic areas, and will not modify the clinical management during the first week of the illness. However, when the diagnosis is uncertain, CT should be considered, especially to rule out secondary perforation peritonitis or mesenteric ischemia. It also shows active hemorrhage and thrombosis associated with pancreatitis [21, 22].\nCECT has been shown to yield an early overall detection rate of 90% with close to 100% sensitivity after 4 days for pancreatic necrosis [26]. Balthazar et al. established a CT severity index (Table 3) that graded pancreatitis based on the degree of inflammation, presence of fluid collections, and extent of necrosis: a higher score is associated with increased morbidity and mortality [26–28].\nCECT is the imaging modality of choice for diagnosis, staging, and detection of complications of acute pancreatitis, and has major roles in the evaluation of patients with known or suspected AP: (i) diagnosis, (ii) staging of the severity, and (iii) detection of complications, particularly the identification and quantification of (peri)pancreatic necrosis [20, 24, 26]. However, frequent repeat CT scans increase the total radiation dose and have limited effect in subsequent decision-making [29].\nMRI is preferable to CECT in patients with allergy to iodinated contrast, in patients with renal impairment/insufficiency (unenhanced MRI), in young or pregnant patients to minimize radiation exposure in order to identify nonliquefied material (e.g., debris or necrotic tissue), but is less sensitive than CT for detecting gas in fluid collections [24, 26]. CT without contrast is an alternative for the first two patient groups, if MRI is not available.\nWhen US does not show gallstones, sludge, or biliary obstruction and in the absence of cholangitis and/or abnormal liver function tests suggesting biliary obstruction, magnetic resonance cholangio-pancreatography (MRCP) or endoscopic ultrasound (EUS) rather than diagnostic endoscopic retrograde cholangiopancreatography (ERCP) should be used to screen for occult choledocholithiasis, if no other etiology can be established [20, 24]. In a retrospective cohort studying 221 patients, MRCP has a sensitivity of 97.98% and specificity of 84.4% for choledocholithiasis avoiding the need for invasive imaging in most patients with suspected choledocholithiasis [30]."
+    },
+    {
+      "section_index": 7,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Serum pancreatic enzyme measurement is the “gold standard” for the diagnosis of AP [31]. In an episode of AP, amylase, lipase, elastase, and trypsin are released into the bloodstream at the same time but the clearance varies depending on the timing of blood sampling. Amylase is an enzyme secreted by the pancreas, and also salivary glands, small intestine, ovaries, adipose tissue, and skeletal muscles. There are two major isoforms of amylase: pancreatic and salivary, and the leading function is digestion of starch, glycogen, and related poly- and oligosaccharides, by hydrolysis [32]. In AP, serum amylase levels usually rise within 6 to 24 h, peak at 48 h, and decrease to normal or near normal levels over the next 3 to 7 days [23, 32, 33].\nLipase is another enzyme secreted by the pancreas. AP is the main reason for an increase in lipase, and many investigators emphasize that lipase is more specific, but can be found elevated also in non-pancreatic diseases such as renal disease, appendicitis, acute cholecystitis, chronic pancreatitis, bowel obstruction, etc. [23]. In AP, serum lipase remains elevated for a longer period than serum amylase. It rises within 4 to 8 h, peaks at 24 h, and decreases to normal or near normal levels over the next 8 to 14 days [32, 33].\nTrypsinogen is the zymogen of the pancreatic enzyme trypsin. In AP, the serum and urinary concentrations of trypsinogen usually rise to high levels within a few hours and decrease in 3 days [32, 33].\nCollectively, serum lipase is considered a more reliable diagnostic marker of AP than serum amylase. No single test shows optimal diagnostic accuracy, but most current guidelines and recommendations indicate that lipase should be preferred over total and p-amylase [32]. The main reasons supporting lipase over both types of amylase for the diagnosis of acute pancreatitis include higher sensitivity and larger diagnostic window [32]. A Cochrane revision with the aim to compare the diagnostic accuracy of different pancreatic enzymes in the diagnosis of AP showed a sensitivity and specificity of 72% and 93% for serum amylase, and 79% and 89% for serum lipase, respectively [33].\nChang et al. found in a meta-analysis including 13 studies that trypsinogen-2 dipstick test is a rapid and non-invasive bedside test with sensitivity 82% and specificity 94% for AP [34].\nNumerous biomarkers have been studied as potential early predictors of the severity of AP so that treatment can be optimally tailored to prevent complications [34, 35]. At this moment, no laboratory test is practically available or consistently accurate to predict severity in patients with AP [23].\nIn the absence of gallstones or significant history of alcohol use, serum triglyceride should be measured and considered to be the etiology if the value is > 11.3 mmol/l (> 1000 mg/dl) [23].\nMany textbooks consider the C-reactive protein (CRP) as the gold standard for disease severity assessment [36]. Using a cut-off value from 110 to 150 mg/l, the sensitivity and specificity ranged from 38 to 61%, and 89 to 90%, respectively, at the time of hospital admission [36]. The major drawback of CRP is that peak levels are reached only after 48 to 72 h.\nIn a prospective study of 175 patients divided into mild and non-mild acute pancreatitis according to the Atlanta classification, CRP and IL-6 combined demonstrated good discriminative capacity with an area under the curve of 0.803 [37].\nResistin is a newly identified peptide hormone, secreted specifically by adipocytes that can cause obesity and hypertriglyceridemia, due to its association with insulin resistance. Studies have revealed that resistin is also an important cytokine in inflammatory reactions, and in the regulation of other cytokines [38]. In a prospective observational study, resistin levels were better for predicting SAP than CRP or WBC levels on day 3, and better than CRP levels for predicting the development of necrosis [38]. A retrospective cohort study from data from 90 patients found that resistin has similar accuracy with the Acute Physiology and Chronic Health Evaluation II (APACHE II) score in predicting POF, and leptin has a weak correlation with POF [39].\nOther laboratory findings used to characterize an episode of SAP are BUN > 20 mg/dl (> 7.14 mmol/l) or rising BUN, hematocrit (HCT) > 44% or rising HCT, lactate dehydrogenase (LDH), and procalcitonin for predicting infected necrosis in patients with confirmed pancreatic necrosis [36, 40–43]. A procalcitonin value of 3.8 ng/ml or higher within 96 h after onset of symptoms indicated a pancreatic necrosis with a sensitivity and specificity of 93% and 79% [36, 42]. Serum lactate level on admission predicts severe AP, death, and ICU admission, but should be considered suboptimal as a single marker [44]."
+    },
+    {
+      "section_index": 8,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Idiopathic AP is defined as pancreatitis with no etiology established after initial laboratory and imaging tests. In patients with idiopathic AP, at least two US examinations should be performed to rule out biliary etiology [31]. Following that, CE-CT and EUS, after the acute phase is over, are the next steps to assess microlithiasis, neoplasm, or chronic pancreatitis. If EUS is negative, MRI should be performed to identify morphologic abnormalities [31]. Laparoscopic cholecystectomy seems to prevent recurrent idiopathic acute pancreatitis; however, there is currently insufficient evidence to support this approach routinely [45]."
+    },
+    {
+      "section_index": 9,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Several scoring systems have been developed to predict SAP, but evidence on their predictive performance is variable [46, 47]. Currently, no systematic review has included studies assessing the accuracy of different clinical scoring systems used to predict severity and mortality in people with acute pancreatitis. Cochrane Database of Systematic Reviews is developing a protocol to synthesize studies evaluating the predictive accuracy of clinical scoring systems (measured on admission and up to 48 h following admission) [46].\nMost prediction scores in AP have focused on death as an outcome. With the overall mortality declining over the past decades, it should be considered whether death should remain as the principal outcome to predict pancreatitis [48].\nAnother aspect is that more or less all severity scores take more than 24 h to stratify the patients, and probably that represent a loss of time in some critically ill patients [48]. A retrospective cohort study from UK conducted in 159 ICUs evaluating 2.462 patients admitted to ICU with SAP showed that 75% of the patients who required intensive care were transferred to the ICU within the first 72 h of admission to hospital, with a median time-to-transfer of 24 h after admission [49].\nOver time, most scores were based on patient demographics, clinical features, laboratory parameters, or imaging modalities, and were assessed on admission or within 48 h: Ranson criteria (1974), Glasgow-Imrie score (1978), Acute Physiology and Chronic Health Evaluation II (APACHE II), Simplified Acute Physiology Score (SAPS II) (1984), Sequential Organ Failure Assessment (SOFA), CT severity index (CTSI), Bedside Index of Severity in Acute Pancreatitis (BISAP) score (2008), Japanese Severity Score [46].\nThe predictors (or potential predictors) present in almost all of the scoring systems mentioned above include age, organ failure or immunocompromise, previous history of chronic disease, temperature, blood pressure, pulse rate, respiratory rate, body mass index, consciousness level, presence of peritonitis, presence of acute renal failure, blood white cell count, blood hematocrit, blood platelet count, blood glucose, blood urea nitrogen, serum creatinine, serum aspartate transaminase, serum lactate dehydrogenase, serum calcium, serum electrolytes, serum bilirubin, plasma albumin, oxygen saturation, pH, and base deficit, and multiple imaging modalities principally CT.\nThe Apache II score evaluates the chronic health score and 12 physiologic measurement, but is not specific for AP, and is not designed for day to day evaluation in any patient. The advantages of this score are that it is a widely validated instrument and can be done at any time, but it has disadvantages; i.e., cumbersome and not all parameters are routinely collected [48]. In a study of 81 consecutive patients with AP, Thandassery et al. found that independent predictors of occurrence of infected necrosis were hypotension and APACHE II score at 24 h of hospital admission [50].\nA study of 161 patients evaluated the assessment and comparison of the early predictability of various parameters most widely used in AP. They found the significant cutoff values for prediction of severe AP were Ranson ≥ 3, BISAP ≥ 2, APACHE-II ≥ 8, CTSI ≥ 3, and CRP at 24 h ≥ 21 mg/dl (> 210 mg/l). They concluded that different scoring systems showed similar predictive accuracy for severity of AP, but that APACHE-II demonstrated the highest accuracy for the prediction of SAP [51].\nThe PPV for the Ranson score ranges from 28.6 to 49% (sensitivity 75–87%, specificity 68–77.5%), for the Glasgow score from 59 to 66% (sensitivity 61–71%, specificity 88–89%), for the APACHE II score, 55.6% after 48 h (sensitivity 83.3%, specificity 91%), and for the APACHE-O score 54–80% (sensitivity 69–74%, specificity 86–90%). All these scores can only be assessed after 48 h, and thus do not enable risk stratification on admission. Despite their weaknesses, these scores are still useful to prove or exclude severe disease [31].\nBISAP, a recently developed prognostic scoring system, has been proposed as a simple method for prediction of severe AP compared to traditional scoring systems. BISAP represent an acronym of the parameters evaluated in the score (Table 3) [48].\nThe BISAP score was derived using data from a population of 17,992 patients and validated on a population of 18,256 patients in the USA [52]. It has similar accuracy to the APACHE-II score for predicting death and is a very simplified scoring system that can be easily applied in the earliest phases. One of the key points of this study is that it was able to identify patients at increased risk of mortality prior to the onset of organ failure [52]. A retrospective analysis of 303 patients revealed that BISAP predicts severity, death, and especially organ failure (OF) in AP as well as APACHE-II does, and better than Ranson criteria, CT-severity index, CRP, hematocrit, and BMI. A BISAP score of two was a statistically significant cutoff value for the diagnosis of severe acute pancreatitis, organ failure, and mortality [53] (Table 4).\nMultiple studies cite that BMI, obesity, and or overweight are independent risk factors for developing severe AP, local complications, or death [54, 55]. A study performed in two hospitals from Nanjing, China, using a cohort of 1073 patients to develop a new score and 326 patients to validate it, confirmed that changes in intra-abdominal pressure (IAP) and BMI were significantly associated with the severity of AP [46]. In addition, they found that the new modeling using BMI and changes in IAP has better sensitivity and specificity (77.6% and 82.6%) than APACHE-II (73.1% and 81.7%), BISAP (68.7% and 76.2%), CTSI (70.6% and 78.5%), and Ranson’s score (68.5% and 75.9%), respectively [55]."
+    },
+    {
+      "section_index": 10,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Patients with mild AP do not need a CT in the majority of cases. These patients will require further CT only if there is a change in the patient’s clinical status that suggests a new complication [20].\nRoutine follow-up CT (e.g., weekly or every 10 days) is advocated in several guidelines, but lack evidence to justify this practice. The vast majority of complications in a patient with AP/SAP can be suspected by clinical or laboratory assessment [20]. Therefore, in SAP, additional follow-up scans are recommended only if the patient’s clinical status deteriorates or fails to show continued improvement [21, 31].\nThe resolution of the CT manifestations of (peri)pancreatic inflammation virtually always lag behind the improving clinical status of the patient. Thus, if the patient shows an improving clinical status, additional follow-up scans during hospitalization are recommended only if the patient’s clinical status deteriorates or fails to show continued improvement."
+    },
+    {
+      "section_index": 11,
+      "title": "Antibiotic treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Questions"
+    },
+    {
+      "section_index": 12,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The use and efficacy of prophylactic antibiotic therapy in acute pancreatitis has long been a point of controversy. Prophylaxis refers to the administration of antibiotics in patients when no clinical infection is present with the intent to prevent pancreatic infection. Although early trials suggested that administration of antibiotics might prevent infectious complications in patients with sterile necrosis [56], subsequent, better-designed trials have consistently failed to confirm an advantage. Recent evidences have shown that prophylactic antibiotics in patients with acute pancreatitis are not associated with a significant decrease in mortality or morbidity [57–61]. Thus, routine prophylactic antibiotics for all patients with acute pancreatitis are no longer recommended."
+    },
+    {
+      "section_index": 13,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Antibiotics are always recommended to treat infected acute pancreatitis. However, diagnosis of infected pancreatitis is challenging due to the clinical picture that cannot be distinguished from other infectious complications or from the inflammatory status caused by acute pancreatitis. The timing of infection in pancreatic necrosis is variable and unpredictable and peaks in the second to fourth week after the onset of pancreatitis. Clinical signs may be very sensitive yet are not specific enough [62, 63].\nA limited number of smaller studies evaluated C-reactive protein (CRP). Conversely, PCT has been investigated as an effective predictor for the severity of acute pancreatitis and the risk of developing infected pancreatitis. PCT is the inactive 116 amino acid propeptide of the biologically active hormone calcitonin, which was first described to have significantly increased concentrations in patients with bacterial and fungal infections [64].\nSeveral studies have demonstrated that serum measurements of PCT may be valuable in predicting the risk of developing infected pancreatic necrosis [65–68].\nThe diagnostic tool of choice remains CT-guided FNA of the pancreatic necrotic areas. A CT-guided FNA for Gram stain and culture can guide clinicians in choosing an appropriate individualized antibiotic regimen [69, 70]. However, because of the high rate of false negative findings, some centers have abandoned the routine use of FNA.\nThe presence of gas in the retroperitoneal area is considered indicative of infected pancreatitis in the context of severe acute pancreatitis, but it is only present in a limited number of patients [62]."
+    },
+    {
+      "section_index": 14,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Aminoglycoside antibiotics (e.g., gentamicin and tobramycin) in standard intravenous dosages fail to penetrate into the pancreas in sufficient tissue concentrations to cover the minimal inhibitory concentration (MIC) of the bacteria that are commonly found in secondary pancreatic infections [71].\nAcylureidopenicillins and third-generation cephalosporins have an intermediate penetration into pancreas tissue and are effective against gram-negative microorganisms and can cover the MIC for most gram-negative organisms found in pancreatic infections [72]. Among these antibiotics, only piperacillin/tazobactam is effective against gram-positive bacteria and anaerobes.\nQuinolones (ciprofloxacin and moxifloxacin) and carbapenems both show good tissue penetration into the pancreas the additional benefit of excellent anaerobic coverage [73–76]. However, because of quinolones high rate of resistance worldwide, quinolones should be discouraged and used only in patients with allergy to beta-lactam agents. Carbapenems due to the spread of carbapenem resistant Klebsiella pneumoniae should be always optimized and should be used only in very critically ill patients.\nMetronidazole, with its bactericidal spectrum focused almost exclusively against anaerobes, also shows good penetration into the pancreas.\nPathogenesis of secondary bacterial pancreatic infection is still debated. Pathogens can reach the pancreas through the hematogenous pathway, via the biliary system, ascending from the duodenum via the main pancreatic duct, or through transmural colonic migration via translocation of the colonic bacteria [77].\nMost pathogens in pancreatic infection are gastrointestinal Gram-negative bacteria (Escherichia coli, Proteus, Klebsiella pneumonia), which occur via disruption of the intestinal flora and damage to the bowel mucosa. Impaired body defenses predispose to translocation of the gastrointestinal organisms and toxins with subsequent secondary pancreatic infection. However, Gram-positive bacteria (Staphylococcus aureus, Streptococcus faecalis, Enterococcus), anaerobes, and, occasionally, fungi have also been found [78].\nFungal infection is a serious complication of acute pancreatitis with an associated increase in morbidity and mortality [79]. Candida albicans is the most frequent organism encountered, followed by Candida tropicalis and Candida krusei. Although fungal infections complicating acute pancreatitis generally arise proportionately to the extent of pancreatic necrosis, there is not enough data to support the prevention of fungal infections and therefore is not recommended."
+    },
+    {
+      "section_index": 15,
+      "title": "Intensive care unit",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Questions:"
+    },
+    {
+      "section_index": 16,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The worldwide heterogeneity in intensive and intermediate care unit settings makes it difficult to define universal pathways. There is no single marker able to define the severity of the illness. Several scoring system should be used to assess the severity in a different phase, place, and patient.\nExtensive fluid administration, adequate pain management with potentially harmful strategies, and organ function evaluation during initial treatment are the reason why continuous vital signs monitoring is crucial, whatever the setting is. Persistent organ dysfunction despite adequate fluid resuscitation needing specific organ support is usually delivered only in ICUs [11, 80]."
+    },
+    {
+      "section_index": 17,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The decrease in mortality observed over the last decade might be due to the prevention of pancreatic necrosis by maintenance of microcirculation due to more extensive fluid resuscitation. Data on the amount of fluid needed to prevent necrosis or to improve outcome are contradictory and the volume must be adjusted to the patient’s age, weight, and pre-existing renal and/or cardiac conditions [81].\nHematocrit, blood urea nitrogen, creatinine, and lactate are laboratory markers of volemia and adequate tissue perfusion, and should be monitored. Ringer’s lactate may be associated with anti-inflammatory effect, but the evidence for superiority of Ringer’s lactate vs. normal saline based on randomized trials is weak [82–84]. It could be better in correcting the potassium level. The value of early goal-directed therapy in patients with acute pancreatitis remains unknown [81, 85]."
+    },
+    {
+      "section_index": 18,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Pain is the cardinal symptom of acute pancreatitis and its relief is a clinical priority. All patients with acute pancreatitis must receive some form of analgesia in the first 24 h of hospitalization in order not to compromise patient’s quality of life. In most institutions, dilaudid is preferred over morphine or fentanyl in the non-intubated patient. Epidural analgesia may be considered for those patients with severe and acute critical pancreatitis who require high doses of opioids for an extended period [63].\nDespite some evidence from RCTs, there remains uncertainty about the preferred analgesic and the best method of administration. That is why the best current recommendation now is to adhere to the most current acute pain management guidelines in the perioperative setting [63]."
+    },
+    {
+      "section_index": 19,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "There are no issues for the management of respiratory failure specific to this topic. Oxygen supply, even with high flow or continuous positive pressure devices, could become insufficient in supporting respiratory failure. Different levels of tachypnea and dyspnea are only partially justified by hypoxia. Pain, possible intra-abdominal hypertension and pleural effusion, can induce these symptoms despite adequate arterial oxygenation. Increased systemic permeability could precipitate pulmonary edema after fluid resuscitation [86, 87]."
+    },
+    {
+      "section_index": 20,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Increased systemic permeability induced by systemic inflammation and therapeutic attempts such as fluid resuscitation and vasoactive drugs are associated with gut failure and worsening of intra-abdominal pressure. Excessive sedation can further worsen gut dysfunction with subsequent increase in intra-abdominal pressure. Limiting “usual ICU medications” when side effects overcome benefits is crucial [88]."
+    },
+    {
+      "section_index": 21,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Despite a lot of research, no effective pharmacological treatment has been found [89]."
+    },
+    {
+      "section_index": 22,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Enteral feeding maintains the gut mucosal barrier, prevents disruption, and prevents the translocation of bacteria that seed pancreatic necrosis. In most institutions, continuous infusion is preferred over cyclic or bolus administration. Enteral nutrition as compared with total parenteral nutrition decreases infectious complications, organ failure, and mortality [90]. In a multicenter, randomized study comparing early nasoenteric tube feeding within 24 h after randomization to an oral diet initiated 72 h after presentation to the emergency department with necrotizing pancreatitis, early nasoenteric feeding did not reduce the rate of infection or death. In the oral diet group, 69% of the patients tolerated an oral diet and did not require tube feeding [91]."
+    },
+    {
+      "section_index": 23,
+      "title": "Surgical and operative management",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Questions:"
+    },
+    {
+      "section_index": 24,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A systematic review of seven randomized controlled trials (RCT) comprising 757 participants found no evidence to support routine ERCP for all patients with acute gallstone pancreatitis (AGP) [92]. There was no evidence to suggest that the results were dependent on the predicted severity of AGP. However, concerns have been raised of study design limitations, lack of pooled sample size with predicted severe AGP, and ERCP timing and technique. In the same meta-analysis, among trials that included patients with cholangitis, the early routine ERCP significantly reduced mortality as well as local and systemic complications.\nIn patients with biliary obstruction, early routine ERCP was associated with a significant reduction in local complications and a non-significant trend toward reduction of systemic complications. In cases of predicted severe AGP, the guidelines are controversial [93]. This systematic review studied eight meta-analyses and 12 guidelines and concluded that consensus is lacking on routine ERCP with predicted severe AGP. An on-going RCT, the APEC trial, is designed to answer this question [94]. The recruitment has ended but the results have not yet been published."
+    },
+    {
+      "section_index": 25,
+      "title": "Statement (indications for percutaneous/endoscopic drainage of pancreatic collections)",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "After 4 weeks after the onset of the disease:\nAfter 8 weeks after the onset of the disease:\n(grade 1C)"
+    },
+    {
+      "section_index": 26,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The evidence of indications is based on understanding the natural course of the disease, mechanism-based reasoning, and non-randomized studies. Interventions for necrotizing pancreatitis should preferably be done when the necrosis has become walled-off, usually after 4 weeks after the onset of the disease [2].\nSigns or strong suspicion of infected necrosis in a symptomatic patient requires intervention, although a small number of patients have been shown to recover with antibiotics only [1]. When a patient deteriorates a step-up approach starting with percutaneous or endoscopic drainage is indicated [20, 95–97].\nA majority of patients with sterile necrotizing pancreatitis can be managed without interventions [1]. However, it should be noted that nearly half of patients operated due to on-going organ failure without signs of infected necrosis have a positive bacterial culture in the operative specimen [98]. Therefore, interventions should be considered when organ dysfunctions persist for more than 4 weeks.\nWalled off necrotic collections or pseudocysts may cause symptoms and/or mechanical obstruction and if they do not resolve when inflammation ceases, a step up approach is indicated. A symptomatic disconnected pancreatic duct results in a peripancreatic collection and is an indication for interventions [99, 100]."
+    },
+    {
+      "section_index": 27,
+      "title": "Statements (indications for surgical intervention)",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The following are indications for surgical intervention:\n(grade 1C)"
+    },
+    {
+      "section_index": 28,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The evidence of indications is based on understanding the natural course of the disease, mechanism-based reasoning, and non-randomized studies. When percutaneous or endoscopic strategies fail to improve the patient, further surgical strategies should be considered. Abdominal compartment syndrome should first be managed by conservative methods [101]. Surgical decompression by laparostomy should be considered if conservative methods are insufficient [102].\nBleeding complications in acute severe pancreatitis may warrant surgical interventions if endovascular approach is unsuccessful. Bowel- and other extrapancreatic complications are relatively rare but may require surgical interventions."
+    },
+    {
+      "section_index": 29,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Early surgery was compared to late surgery in a recent systematic review and meta-analysis from the Eastern Association for the Surgery of Trauma [103]. The study consisted of nine studies, of which one was a randomized controlled study. Timing of operative interventions was compared in three different cut-offs (72 h, 12 days, and 30 days). In all cut-offs, late surgery resulted in a clear survival benefit. With delayed surgery, the demarcation of necrosis from vital tissue occurs resulting in less injuries to vital tissues. Therefore, in late surgery, there is less bleeding and the necrosectomy is more effective.\nIt is not known how long surgery can be postponed, if the patient can tolerate it, and will the longer delay result in more complications, such as increased rate of bowel fistulas or intestinal obstruction. If emergency surgery is needed earlier for other indications, such as abdominal compartment syndrome or bowel necrosis, drainage or necrosectomy is not routinely recommended [20, 97]."
+    },
+    {
+      "section_index": 30,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A systematic review of percutaneous catheter drainage as primary treatment for necrotizing pancreatitis consisted of 11 studies and 384 patients [97]. Infected necrosis was proven in 71% and 56% of patients did not require surgery after percutaneous drainage. In addition, percutaneous drainage allows delaying the later possible surgical intervention to a more favorable time.\nAn important question is what the preferred strategy is when percutaneous drainage does not result in resolution of the infection. The management options include open surgery, mini-invasive surgery, endoscopic surgery, and a combination of these. It is generally assumed that open surgery causes a more severe inflammatory response. There are various RCTs and a review comparing different strategies [104–106]. In summary, minimally invasive strategies (e.g., minimally invasive step-up approach, video-assisted retroperitoneal debridement, VARD, or endoscopic) result in less new-onset organ failure but require more interventions. However, no differences in mortality have been found. These conclusions are supported by a systematic review [107]. When interpreting the results, it should be noted that there is significant heterogeneity in patients, organ failures, and size as well as localization of necrosis. In addition, surgical techniques and indications for interventions are not uniform.\nIn a series of 178 selected cases with walled-off necrosis, 96% of the patients underwent a single-stage surgical transgastric necrosectomy with postoperative mortality and morbidity of 2% and 38%, respectively [108]. It is also a good option in patients with a disconnected duct syndrome.\nWhen considering mortality, it is important to notice that pancreatitis-associated mortality is mostly not caused by infected necrosis. Therefore, in future studies, other outcomes measures should be considered. These outcome measures should be able to detect complete resolution of symptoms, quality of life, time to return to normal daily activities or work, and need for further interventions. Local expertize on different surgical approaches should be taken into account, since only a small percentage of patients require surgery and even in large centers the number of operations remains small. We recommend that a local multidisciplinary group of experts should individualize surgical strategy."
+    },
+    {
+      "section_index": 31,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Two different systematic reviews state that index admission cholecystectomy for mild AGP is safe [109, 110]. In order to decrease the length of stay and the overall costs, cholecystectomy may be performed as early as the second hospital day, as long as the patient is clinically improving [111, 112]. Routine intraoperative cholangiography seems to be unnecessary in patients with mild gallstone pancreatitis and normalizing bilirubin levels [113]. If ERCP was performed during the index admission, the risk for recurrent biliary events, especially recurrent AGP, was diminished but still higher than same-admission cholecystectomy. A multicenter RCT with 266 patients concluded that interval cholecystectomy resulted in more gallstone-related complications, especially recurrent pancreatitis and colics, without increased cholecystectomy-related complications [114]. There is a single retrospective study of timing of cholecystectomy in patients with moderate to severe AGP with peripancreatic fluid collections [115]. This study reported more complications after early cholecystectomy."
+    },
+    {
+      "section_index": 32,
+      "title": "Open abdomen",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Questions"
+    },
+    {
+      "section_index": 33,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The potential rationale for potentially utilizing OA management in severe acute pancreatitis (SAP) patients has historically been to potentially mitigate IAH/ACS, improve the drainage of inflammatory ascites, to allow potential pancreatic lavage, and to potentially allow easier relaparotomy with repeated necrosectomy [116–118].\nHowever, in SAP, there is no level 1 evidence regarding the efficacy of the open abdomen for SAP, with no randomized controlled trials (RCTs) and no meta-analyses. There was a published protocol for such a study [119], but the reviewers could recover no evidence that this study was ever conducted.\nAs the next best level of evidence, there are existing consensus recommendations from the World Society of Emergency surgery [120], and the International Association of Pancreatology/American Pancreatic Association [20], that both recommend medical and minimally invasive management of severe intra-abdominal hypertension (IAH) leading to the abdominal compartment syndrome (ACS) as per the abdominal compartment syndrome management algorithms [101]. However, recognizing that established overt ACS is universally fatal if untreated, open decompressive laparotomy (DCL) will be required and is recommended if less invasive measures are not effective. When DCL is performed, the retroperitoneal cavity and the lesser omental sac should be left intact to reduce the risk of infecting peripancreatic and pancreatic necrosis [20, 121].\nRelated to this main recommendation, there are corollary statements that relate to the basic principles that over-zealous fluid resuscitation appears to be closely related to IAH/ACS occurrence in severe shock and that early necrosectomy is not warranted in SAP. A now classic study noted that early (< 72 h) versus late (> 12 days) necrosectomy had a 56% in early interventions to 27% in late operations, and the intraoperative blood loss was substantially reduced by a delayed approach, results that only continued to improve with continued refinements in surgery and critical care [122–124]."
+    },
+    {
+      "section_index": 34,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "There were no RCTs or meta-analyses that directly presented comparative evidence regarding OA techniques in SAP, thus all evidence will be indirect related to the study of the OA in other related settings such as intra-peritoneal sepsis [125, 126], or mixed trauma-medical populations [127–130] with methodological concerns.\nThe study of Pliakos is notable because the randomized inclusion of fascial traction sutures in addition to peritoneal vacuum therapy was significantly associated with demonstrated superiority concerning a shorter open abdomen duration, reduced number of dressing changes, reduced re-exploration rate, higher successful abdominal closure rate, and reduced enteroatmospheric fistulae [125]. A RCT comparing active negative pressure peritoneal therapy versus more passive pressure demonstrated a mortality benefit with enhanced peritoneal pressure [129], corroborating non-randomized results [130], but a biological mechanism was not obvious. Several meta-analyses including non-randomized trial data have been conducted without clear superiority being demonstrated of any one method [131, 132]. The most contemporary of these did conclude “Although the best results in terms of achieving delayed fascial closure and risk of enteroatmospheric fistula were shown for NPWT with continuous fascial traction, the overall quality of the available evidence was poor, and uniform recommendations cannot be made” [131].\nA final therapy to be carefully considered in OA management is that of direct peritoneal resuscitation (DPR), the intra-peritoneal instillation of dialysate fluid, which has been shown efficacious in trauma populations [133]. In a RCT from Smith and colleagues, intra-abdominal complications (8% vs. 18%), abscess rates (3% vs. 14%), and 30-day mortality were lower despite similar injury severity scores (13% vs. 28%; p = 0.06) (20). As there is no direct evidence in SAP patients, no recommendation was made concerning DPR."
+    },
+    {
+      "section_index": 35,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "There are no RCTs or meta-analyses concerning the timing of when a patient with an open abdomen should be taken back to the operating room specifically when the OA indication was SAP, nor for any other indication actually. Nor do other guidelines from recognized societies give evidence on when re-operation with an OA should take place [101, 131, 134, 135]. However, in one review, re-exploration performed more than 48 h after the initial operation resulted in a significantly higher mortality rate; and the lowest mortality rate (9%) was achieved in patients who underwent reoperation within 48 h [136].\nContemporary data indicate a linear correlation exists between days of OA and serious complications such as enterocutaneous fistula development [137]. Another prospective series noted that specifically, each hour delay in return to the operating room 24 h after initial laparotomy, and there was a 1.1% decrease in primary fascial closure, and a trend toward increased intra-abdominal complications after 48 h [138].\nIn the absence of any new data, the SAP OA reviewers suggest adopting the previous contemporary WSES OA management guidelines statement to maintain consistency across WSES sanctioned recommendations until new data warrants potential revisions [120]. As overall outcomes are markedly improved by avoiding early and un-necessitated pancreatic interventions [124], surgeons should resist any temptations to “mess with the pancreas” that might be presented in the course of a reoperation for the OA that would not be available in less complex cases of SAP."
+    },
+    {
+      "section_index": 36,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "At the risk of possibly being considered facetious, the writing team emphasizes the importance of trying to optimize preventive strategies for IAH though careful and diligent resuscitation, early introduction of medical and minimally invasive management of IAH [101, 139, 140], to attempt to avoid progression to the ACS with a requirement for DCL.\nDelayed fascial closure has been defined as formal fascial obtained seven or more days after the index OA procedure [141]. It has become apparent that complications are much higher and primary fascial closure much lower in those who undergo late versus early closure, although this may also be related to patient factors in uncontrolled non-randomized trials. Meta-analysis has however revealed that compared with delayed abdominal closure, early PFC was associated with reduced mortality and complication rate [142]. The former World Society of the Abdominal Compartment Syndrome thus recommended that among ICU patients with OAs, conscious and/or protocolized efforts be made to obtain early or at least same-hospital-stay abdominal fascial closure [101].\nSimilar to the preceding question, until new data regarding definitive OA closure in SAP or any other conditions becomes available, the reviewers suggest adopting the previous contemporary WSES management guidelines statement to maintain consistency across WSES sanctioned recommendations until new data warrants potential revisions [120]."
+    },
+    {
+      "section_index": 37,
+      "title": "Conclusions",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "These guidelines present evidence-based international consensus statements on the management of severe acute pancreatitis from collaboration of a panel of experts. It contains 55 statements on diagnosis, management in the ICU, surgical and operative management, open abdomen, and antibiotic treatment. For some of the statements such as severity grading, imaging, use of prophylactic antibiotics and most aspect of the management in the ICU, the evidence is strong. For others, such as laboratory diagnostics and surgical strategies, for example, the evidence is quite weak requiring further studies. With accumulating knowledge, the statements need to be regularly updated."
+    },
+    {
+      "section_index": 38,
+      "title": "Acknowledgements",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Not applicable."
+    },
+    {
+      "section_index": 39,
+      "title": "Funding",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Not applicable."
+    },
+    {
+      "section_index": 40,
+      "title": "Availability of data and materials",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The authors are responsible for the data described in the manuscript and assure full availability of the study material upon request to the corresponding author."
+    },
+    {
+      "section_index": 41,
+      "title": "Authors’ contributions",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Each author wrote a chapter of the manuscript. All the authors reviewed the manuscript and approved the final draft."
+    },
+    {
+      "section_index": 42,
+      "title": "Ethics approval and consent to participate",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Not applicable."
+    },
+    {
+      "section_index": 43,
+      "title": "Consent for publication",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Not applicable."
+    },
+    {
+      "section_index": 44,
+      "title": "Competing interests",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The authors declare that they have no competing interests."
+    },
+    {
+      "section_index": 45,
+      "title": "Publisher’s Note",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations."
+    },
+    {
+      "section_index": 46,
+      "title": "Data Availability Statement",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The authors are responsible for the data described in the manuscript and assure full availability of the study material upon request to the corresponding author."
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "Grade of recommendation",
+        "Clarity of risk/benefit",
+        "Quality of supporting evidence",
+        "Implications"
+      ],
+      "rows": [
+        [
+          "1A"
+        ],
+        [
+          "Strong recommendation, high-quality evidence",
+          "Benefits clearly outweigh risk and burdens, or vice versa",
+          "RCTs without important limitations or overwhelming evidence from observational studies",
+          "Strong recommendation, applies to most patients in most circumstances without reservation"
+        ],
+        [
+          "1B"
+        ],
+        [
+          "Strong recommendation, moderate-quality evidence",
+          "Benefits clearly outweigh risk and burdens, or vice versa",
+          "RCTs with important limitations (inconsistent results, methodological flaws, indirect analyses or imprecise conclusions) or exceptionally strong evidence from observational studies",
+          "Strong recommendation, applies to most patients in most circumstances without reservation"
+        ],
+        [
+          "1C"
+        ],
+        [
+          "Strong recommendation, low-quality or very low-quality evidence",
+          "Benefits clearly outweigh risk and burdens, or vice versa",
+          "Observational studies or case series",
+          "Strong recommendation but subject to change when higher quality evidence becomes available"
+        ],
+        [
+          "2A"
+        ],
+        [
+          "Weak recommendation, high-quality evidence",
+          "Benefits closely balanced with risks and burden",
+          "RCTs without important limitations or overwhelming evidence from observational studies",
+          "Weak recommendation, best action may differ depending on the patient, treatment circumstances, or social values"
+        ],
+        [
+          "2B"
+        ],
+        [
+          "Weak recommendation, moderate-quality evidence",
+          "Benefits closely balanced with risks and burden",
+          "RCTs with important limitations (inconsistent results, methodological flaws, indirect or imprecise) or exceptionally strong evidence from observational studies",
+          "Weak recommendation, best action may differ depending on the patient, treatment circumstances, or social values"
+        ],
+        [
+          "2C"
+        ],
+        [
+          "Weak recommendation, Low-quality or very low-quality evidence",
+          "Uncertainty in the estimates of benefits, risks, and burden; benefits, risk, and burden may be closely balanced",
+          "Observational studies or case series",
+          "Very weak recommendation; alternative treatments may be equally reasonable and merit consideration"
+        ]
+      ]
+    },
+    {
+      "table_index": 2,
+      "page": 1,
+      "headers": [
+        "Revised Atlanta Classification (RAC)",
+        "Determinant-based classification (DBC"
+      ],
+      "rows": [
+        [
+          "Mild acute pancreatitis (AP)",
+          "Mild AP"
+        ],
+        [
+          "No organ failure",
+          "No organ failure AND"
+        ],
+        [
+          "No local or systemic complications",
+          "No (peri)pancreatic necrosis"
+        ],
+        [
+          "Moderately severe AP",
+          "Moderate AP"
+        ],
+        [
+          "Transient organ failure (< 48 h)",
+          "Transient organ failure AND/OR"
+        ],
+        [
+          "Local or systemic complications without persistent organ failure",
+          "Sterile (peri)pancreatic necrosis"
+        ],
+        [
+          "Severe AP",
+          "Severe AP"
+        ],
+        [
+          "Persistent single or multiple organ",
+          "Persistent organ failure OR"
+        ],
+        [
+          "failure (> 48 h)",
+          "Infected (peri)pancreatic necrosis"
+        ],
+        [
+          "",
+          "Critical AP"
+        ],
+        [
+          "",
+          "Persistent organ failure AND"
+        ],
+        [
+          "Infected (peri)pancreatic necrosis"
+        ]
+      ]
+    },
+    {
+      "table_index": 3,
+      "page": 1,
+      "headers": [
+        "CT grade",
+        "Grade score",
+        "Definition"
+      ],
+      "rows": [
+        [
+          "A",
+          "0",
+          "Normal pancreas"
+        ],
+        [
+          "B",
+          "1",
+          "Pancreatic enlargement"
+        ],
+        [
+          "C",
+          "2",
+          "Pancreatic inflammation and/or peripancreatic fat"
+        ],
+        [
+          "D",
+          "3",
+          "Single peripancreatic fluid collection"
+        ],
+        [
+          "E",
+          "4",
+          "≥ 2 fluid collections and/or retroperitoneal air"
+        ],
+        [
+          "% of necrosis",
+          "Necrosis score",
+          "Definition"
+        ],
+        [
+          "None",
+          "0",
+          "Uniform pancreatic enhancement"
+        ],
+        [
+          "< 30%",
+          "2",
+          "Non-enhancement of region(s) of gland equivalent in size of pancreatic head"
+        ],
+        [
+          "30–50%",
+          "4",
+          "Non-enhancement of 30–50% of the gland"
+        ],
+        [
+          "> 50%",
+          "6",
+          "Non-enhancement of over 50% of the gland"
+        ],
+        [
+          "CT Severity Index",
+          "Morbidity",
+          "Mortality"
+        ],
+        [
+          "0–1",
+          "0",
+          "0"
+        ],
+        [
+          "2–3",
+          "8%",
+          "3%"
+        ],
+        [
+          "4–6",
+          "35%",
+          "6%"
+        ],
+        [
+          "7–10",
+          "92%",
+          "17%"
+        ]
+      ]
+    },
+    {
+      "table_index": 4,
+      "page": 1,
+      "headers": [
+        "BISAP: score one point for each of the following criteria"
+      ],
+      "rows": [
+        [
+          "Blood urea nitrogen level > 8.9 mmol/L"
+        ],
+        [
+          "Impaired mental status"
+        ],
+        [
+          "Systemic inflammatory response syndrome is present"
+        ],
+        [
+          "Age > 60 years"
+        ],
+        [
+          "Pleural effusion on radiography"
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Although most patients with acute pancreatitis have the mild form of the disease, about 20–30% develops a severe form, often associated with single or multiple organ dysfunction requiring intensive care. Identifying the severe form early is one of the major challenges in managing severe acute pancreatitis. Infection of the pancreatic and peripancreatic necrosis occurs in about 20–40% of patients with severe acute pancreatitis, and is associated with worsening organ dysfunctions. While most patients with sterile necrosis can be managed nonoperatively, patients with infected necrosis usually require an intervention that can be percutaneous, endoscopic, or open surgical. These guidelines present evidence-based international consensus statements on the management of severe acute pancreatitis from collaboration of a panel of experts meeting during the World Congress of Emergency Surgery in June 27–30, 2018 in Bertinoro, Italy. The main topics of these guidelines fall under the following topics: Diagnosis, Antibiotic treatment, Management in the Intensive Care Unit, Surgical and operative management, and Open abdomen. Keywords: Acute pancreatitis, Necrosectomy, Infected necrosis, Open abdomen, Consensus statement"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Acute pancreatitis is an inflammatory condition of the pancreas most commonly caused by bile stones or excessive use of alcohol. In most patients, the disease takes a mild course, where moderate fluid resuscitation, management of pain and nausea, and early oral feeding result in rapid clinical improvement.\nThe severe form comprising about 20–30% of the patients is a life-threatening disease with hospital mortality rates of about 15% [1]. The most commonly used classification system for acute pancreatitis is the 2012 revision of the Atlanta classification and definitions based on international consensus [2]. This classification identifies two phases (early and late). Severity is classified as mild, moderate, or severe. The mild form (interstitial edematous pancreatitis) has no organ failure, local or system complications, and usually resolves in the first week. If there is transient (less than 48 h) organ failure, local complications or exacerbation of co-morbid disease, it is classified as moderate. Patients with persistent (more than 48 h) organ failure have the severe form of the disease.\nInfection of the pancreatic and peripancreatic necrosis occurs in about 20–40% of patients with severe acute pancreatitis, and is associated with worsening organ dysfunctions. In a systematic review and meta-analysis totaling 6970 patients, the mortality rate in patients with infected necrosis and organ failure was 35.2% while concomitant sterile necrosis and organ failure was associated with a mortality of 19.8%. If the patients had infected necrosis without organ failure, the mortality"
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "is and organ failure was 35.2% while concomitant sterile necrosis and organ failure was associated with a mortality of 19.8%. If the patients had infected necrosis without organ failure, the mortality was 1.4% [3].\nAccording to the updated Atlanta classification 2012, the peripancreatic collections associated with necrosis are acute necrotic collection (ANC) and walled-off necrosis (WON) [2]. ANC is a collection seen during the first 4 weeks and containing variable amount of fluid and necrotic tissue involving the pancreatic parenchyma and/or peripancreatic tissues. WON is a mature, encapsulated collection of pancreatic and/or peripancreatic necrosis with a well-defined, enhancing inflammatory wall. The maturation takes usually 4 weeks or more after the onset of acute pancreatitis.\nCurrently, several trends in the management of severe acute pancreatitis have changed our clinical practices; early enteral feeding, selective role of prophylactic antibiotics, avoiding surgery in patients with sterile necrosis, more conservative approach to infected necrosis with delayed intervention, whether endoscopic or surgical, and management of biliary pancreatitis. The aim of these guidelines is to present evidence-based international consensus statements on the management of severe acute pancreatitis from collaboration of a panel of experts meeting during the World Congress of Emergency Surgery in June 27–30, 2018 in Bertinoro, Italy."
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 3,
+      "section_title": "Methods",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "These guidelines have been created by international collaboration and discussion among an expert panel of clinicians, practicing in the field of emergency surgery and managing patients with severe acute pancreatitis. These consensus guidelines have been facilitated by the World Society of Emergency Surgery, and are an update of the 2014 World Society of Emergency Surgery (WSES) position paper on this topic [4].\nThe statements are formulated and graded according to the Grading of Recommendations Assessment, Development and Evaluation (GRADE) hierarchy of evidence from Guyatt and colleagues [5], summarized in Table 1.\nFor clarity, the statements and discussions have been divided into five topics: Diagnosis, Antibiotic treatment, Management in the Intensive Care Unit (ICU), Surgical and operative management, and Open abdomen."
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 5,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Acute pancreatitis (AP) represents a disease characterized by acute inflammation of the pancreas and histologically acinar cell destruction [6]. The diagnosis of AP requires at least the presence of two of the three following criteria: (i) abdominal pain consistent with the disease, (ii) biochemical evidence of pancreatitis (serum amylase and/or lipase greater than three times the upper limit of normal), and (iii) characteristic findings from abdominal imaging [2].\nMost patients (80–85%) will develop a mild disease course (self-limited, mortality < 1–3%), but around 20% will have a moderate or severe episode of AP, with a mortality rate from 13 to 35% [7, 8]. Thus, it is important to diagnose (or better predict) an episode of severe acute pancreatitis (SAP), and to identify the patients with high risk of developing complications.\nDuring almost 20 years, the 1992 Atlanta Classification has been used, but some of the definitions and the classifications have been confusing [9]. In a revision of 447 articles, Bollen et al. found that alternative definitions of the 1992 Atlanta Classification were used in more than half of the studies, and that definitions are often used erroneously [9].\nImportant insights on the management of AP, better understanding of the pathophysiology of organ failure and necrotizing pancreatitis, improved diagnostic imaging, minimally invasive techniques, and studies showing that patients in the severe group of the 1992 Atlanta Classification comprise subgroups with very different outcomes, were indications that a more accurate classification is warranted"
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 5,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "studies showing that patients in the severe group of the 1992 Atlanta Classification comprise subgroups with very different outcomes, were indications that a more accurate classification is warranted.\nIn a review in 2004, Johnson et al. reported that persistent organ failure (POF) for more than 48 h in the first week is strongly associated with the risk of death or local complications [10]. They used a previous database of 290 patients with predicted SAP recruited from 78 hospitals through 18 centers in the UK, and also cited that resolution of organ failure within 48 h suggests a good prognosis.\nA retrospective study of 759 patients with AP performed by the University of Edinburgh found that 25.4% of the patients with persistent systemic inflammatory response syndrome (SIRS) died, compared with 8% with transient SIRS and 0.7% without SIRS [11].\nThese and other studies showed that organ failure is central to the definition of SAP. If organ failure persists for more than 48 h, the patient is at high risk of death (one out of three) and a “severe” category can be established. Also, it is important to remind that a period of illness with a marked inflammatory response (SIRS) preceded the organ failure, and if SIRS is present, the patient is at risk of progression to organ failure, and every attempt should be made to restore normality as soon as possible [12].\nAlmost simultaneously in 2012, two new classifications systems of AP were published: Determinant-Based Classification of Acute Pancreatitis Severity (DBC) and the Revised Atlanta Classification 2012 (RAC) [2, 13]. The no"
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 5,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "y in 2012, two new classifications systems of AP were published: Determinant-Based Classification of Acute Pancreatitis Severity (DBC) and the Revised Atlanta Classification 2012 (RAC) [2, 13]. The novel DBC was based on a global web-based survey and a dedicated international symposium with contributors from different disciplines: E-mail invitations were delivered to 528 pancreatologists from 55 countries, and 240 pancreatologists from 49 countries participated in the survey. During the 2011 World Congress of the International Association of Pancreatology (Kochi, India), around 100 participants discussed the proposed classification and tried to agree on the definitions [13].\nThe RAC was generated by an iterative, web-based consultation process incorporating responses from the members of 11 national and international pancreatic societies. Revisions were made in response to comments, and the web-based consultation was repeated three times. The final consensus was reviewed, and only statements based on published evidence were retained [2]. The RAC is a broader overview than DBC: in addition to severity classification, it provides a clear definition of diagnosing AP, highlights the onset of pain as an important reference point, and defines individual local complications as well as interstitial and necrotizing pancreatitis [2, 14]. The RAC has three categories: mild, moderately severe, and severe, according to organ failure and local or systemic complications. The DBC added a fourth category: critical, based on two main determinants of mortality: (peri)pancreatic necrosis and or"
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 5,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "re, and severe, according to organ failure and local or systemic complications. The DBC added a fourth category: critical, based on two main determinants of mortality: (peri)pancreatic necrosis and organ failure (Table 2).\nSubsequently, Bansal et al. in a cohort of 248 patients found that RAC and DBC are similar in ICU admission, need of percutaneous drainage, need for surgery, and in-hospital mortality. The critical category in DBC identified the most severe disease [15]. Nawaz et al. enrolled prospectively 256 patients, and assigned a severity category for all three classifications: RAC, DBC, and Atlanta 1992. They found that RAC and DBC severity categories accurately reflected clinical outcomes and were superior to Atlanta 1992 (evaluating mortality, ICU admission, ICU length of stay) [16].\nTwo years later, a retrospective study of 395 patients in China, with an overall 8.9% in-hospital mortality, found similar results. The authors found that all three classification systems (RAC, BDC, and Atlanta 1992) accurately classify the severity of AP. However, the RAC and the DBC performed better than the Atlanta 1992, and they were comparable in predicting long-term clinical prognosis, major complications, and clinical interventions [17].\nChoi et al. studying 553 patients with AP admitted to a single center during the 7-year period, validated the RAC correlating well with clinical outcome, despite not considering infected necrosis. However, patients in the severe group and with infected necrosis (classified as critical in DBC) should be considered separately from those without i"
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 5,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "utcome, despite not considering infected necrosis. However, patients in the severe group and with infected necrosis (classified as critical in DBC) should be considered separately from those without it (the mortality rate increased fourfold: up to 32%) [18]. Another study analyzed 543 episodes of AP from 459 patients in a prospective cohort of patients. They found that the different categories of severity for each classification system were associated with statistically significant and clinically relevant differences in length of hospital stay, need for admission to the intensive care unit, nutritional support, invasive treatment, and in-hospital mortality. In addition, the direct comparison between categories of both classifications (after unifying the severe and critical category of the DBC) yielded no significant differences [19].\nIn general, patients with organ failure (accurately defined utilizing one of the established criteria or scoring systems) need an urgent transfer to an ICU. Accordingly, it may be unnecessary to transfer patients with transient organ failure to either a tertiary medical center or an ICU. Nevertheless, to confirm persistent organ failure, it needs to be documented for over 48 h."
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 6,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "On admission, the etiology of AP should be determined, to project the need of definitive treatment (e.g., gallstone disease) and to avoid recurrence (e.g., alcohol intake, hypertriglyceridemia) [20]. The treatment and follow-up depend on the etiology of the AP. A transabdominal US should be performed on admission (to perform cholecystectomy for biliary pancreatitis when appropriate). Almost all the AP guidelines worldwide (based on revisions and meta-analyses) recommend performing US on admission or in the first 48 h [7, 8, 20–23].\nIn the majority of patients with AP, CT is not required [24]. The extension of the (peri)pancreatic necrosis may be detected with a contrast-enhanced CT (CECT) after 72 h from the onset of AP [20]. Concerns have been raised over post-contrast acute kidney injury (AKI). A recent meta-analysis with 28 observational studies and over 100,000 participants found no evidence to support the association of contrast with AKI, renal replacement therapy, or mortality [25]. However, there are no comparative studies in patients with severe acute pancreatitis or sepsis, and therefore, caution should be applied.\nEarly CT scan will not show necrotic/ischemic areas, and will not modify the clinical management during the first week of the illness. However, when the diagnosis is uncertain, CT should be considered, especially to rule out secondary perforation peritonitis or mesenteric ischemia. It also shows active hemorrhage and thrombosis associated with pancreatitis [21, 22].\nCECT has been shown to yield an early overall detection rate of 90% with close to 100% se"
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 6,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "or mesenteric ischemia. It also shows active hemorrhage and thrombosis associated with pancreatitis [21, 22].\nCECT has been shown to yield an early overall detection rate of 90% with close to 100% sensitivity after 4 days for pancreatic necrosis [26]. Balthazar et al. established a CT severity index (Table 3) that graded pancreatitis based on the degree of inflammation, presence of fluid collections, and extent of necrosis: a higher score is associated with increased morbidity and mortality [26–28].\nCECT is the imaging modality of choice for diagnosis, staging, and detection of complications of acute pancreatitis, and has major roles in the evaluation of patients with known or suspected AP: (i) diagnosis, (ii) staging of the severity, and (iii) detection of complications, particularly the identification and quantification of (peri)pancreatic necrosis [20, 24, 26]. However, frequent repeat CT scans increase the total radiation dose and have limited effect in subsequent decision-making [29].\nMRI is preferable to CECT in patients with allergy to iodinated contrast, in patients with renal impairment/insufficiency (unenhanced MRI), in young or pregnant patients to minimize radiation exposure in order to identify nonliquefied material (e.g., debris or necrotic tissue), but is less sensitive than CT for detecting gas in fluid collections [24, 26]. CT without contrast is an alternative for the first two patient groups, if MRI is not available.\nWhen US does not show gallstones, sludge, or biliary obstruction and in the absence of cholangitis and/or abnormal liver function tests sug"
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 6,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "e for the first two patient groups, if MRI is not available.\nWhen US does not show gallstones, sludge, or biliary obstruction and in the absence of cholangitis and/or abnormal liver function tests suggesting biliary obstruction, magnetic resonance cholangio-pancreatography (MRCP) or endoscopic ultrasound (EUS) rather than diagnostic endoscopic retrograde cholangiopancreatography (ERCP) should be used to screen for occult choledocholithiasis, if no other etiology can be established [20, 24]. In a retrospective cohort studying 221 patients, MRCP has a sensitivity of 97.98% and specificity of 84.4% for choledocholithiasis avoiding the need for invasive imaging in most patients with suspected choledocholithiasis [30]."
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 7,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Serum pancreatic enzyme measurement is the “gold standard” for the diagnosis of AP [31]. In an episode of AP, amylase, lipase, elastase, and trypsin are released into the bloodstream at the same time but the clearance varies depending on the timing of blood sampling. Amylase is an enzyme secreted by the pancreas, and also salivary glands, small intestine, ovaries, adipose tissue, and skeletal muscles. There are two major isoforms of amylase: pancreatic and salivary, and the leading function is digestion of starch, glycogen, and related poly- and oligosaccharides, by hydrolysis [32]. In AP, serum amylase levels usually rise within 6 to 24 h, peak at 48 h, and decrease to normal or near normal levels over the next 3 to 7 days [23, 32, 33].\nLipase is another enzyme secreted by the pancreas. AP is the main reason for an increase in lipase, and many investigators emphasize that lipase is more specific, but can be found elevated also in non-pancreatic diseases such as renal disease, appendicitis, acute cholecystitis, chronic pancreatitis, bowel obstruction, etc. [23]. In AP, serum lipase remains elevated for a longer period than serum amylase. It rises within 4 to 8 h, peaks at 24 h, and decreases to normal or near normal levels over the next 8 to 14 days [32, 33].\nTrypsinogen is the zymogen of the pancreatic enzyme trypsin. In AP, the serum and urinary concentrations of trypsinogen usually rise to high levels within a few hours and decrease in 3 days [32, 33].\nCollectively, serum lipase is considered a more reliable diagnostic marker of AP than serum amylase. No single test show"
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 7,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "usually rise to high levels within a few hours and decrease in 3 days [32, 33].\nCollectively, serum lipase is considered a more reliable diagnostic marker of AP than serum amylase. No single test shows optimal diagnostic accuracy, but most current guidelines and recommendations indicate that lipase should be preferred over total and p-amylase [32]. The main reasons supporting lipase over both types of amylase for the diagnosis of acute pancreatitis include higher sensitivity and larger diagnostic window [32]. A Cochrane revision with the aim to compare the diagnostic accuracy of different pancreatic enzymes in the diagnosis of AP showed a sensitivity and specificity of 72% and 93% for serum amylase, and 79% and 89% for serum lipase, respectively [33].\nChang et al. found in a meta-analysis including 13 studies that trypsinogen-2 dipstick test is a rapid and non-invasive bedside test with sensitivity 82% and specificity 94% for AP [34].\nNumerous biomarkers have been studied as potential early predictors of the severity of AP so that treatment can be optimally tailored to prevent complications [34, 35]. At this moment, no laboratory test is practically available or consistently accurate to predict severity in patients with AP [23].\nIn the absence of gallstones or significant history of alcohol use, serum triglyceride should be measured and considered to be the etiology if the value is > 11.3 mmol/l (> 1000 mg/dl) [23].\nMany textbooks consider the C-reactive protein (CRP) as the gold standard for disease severity assessment [36]. Using a cut-off value from 110 to 150 mg/l, the"
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 7,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "e is > 11.3 mmol/l (> 1000 mg/dl) [23].\nMany textbooks consider the C-reactive protein (CRP) as the gold standard for disease severity assessment [36]. Using a cut-off value from 110 to 150 mg/l, the sensitivity and specificity ranged from 38 to 61%, and 89 to 90%, respectively, at the time of hospital admission [36]. The major drawback of CRP is that peak levels are reached only after 48 to 72 h.\nIn a prospective study of 175 patients divided into mild and non-mild acute pancreatitis according to the Atlanta classification, CRP and IL-6 combined demonstrated good discriminative capacity with an area under the curve of 0.803 [37].\nResistin is a newly identified peptide hormone, secreted specifically by adipocytes that can cause obesity and hypertriglyceridemia, due to its association with insulin resistance. Studies have revealed that resistin is also an important cytokine in inflammatory reactions, and in the regulation of other cytokines [38]. In a prospective observational study, resistin levels were better for predicting SAP than CRP or WBC levels on day 3, and better than CRP levels for predicting the development of necrosis [38]. A retrospective cohort study from data from 90 patients found that resistin has similar accuracy with the Acute Physiology and Chronic Health Evaluation II (APACHE II) score in predicting POF, and leptin has a weak correlation with POF [39].\nOther laboratory findings used to characterize an episode of SAP are BUN > 20 mg/dl (> 7.14 mmol/l) or rising BUN, hematocrit (HCT) > 44% or rising HCT, lactate dehydrogenase (LDH), and procalcitonin for"
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 7,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "r laboratory findings used to characterize an episode of SAP are BUN > 20 mg/dl (> 7.14 mmol/l) or rising BUN, hematocrit (HCT) > 44% or rising HCT, lactate dehydrogenase (LDH), and procalcitonin for predicting infected necrosis in patients with confirmed pancreatic necrosis [36, 40–43]. A procalcitonin value of 3.8 ng/ml or higher within 96 h after onset of symptoms indicated a pancreatic necrosis with a sensitivity and specificity of 93% and 79% [36, 42]. Serum lactate level on admission predicts severe AP, death, and ICU admission, but should be considered suboptimal as a single marker [44]."
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 8,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Idiopathic AP is defined as pancreatitis with no etiology established after initial laboratory and imaging tests. In patients with idiopathic AP, at least two US examinations should be performed to rule out biliary etiology [31]. Following that, CE-CT and EUS, after the acute phase is over, are the next steps to assess microlithiasis, neoplasm, or chronic pancreatitis. If EUS is negative, MRI should be performed to identify morphologic abnormalities [31]. Laparoscopic cholecystectomy seems to prevent recurrent idiopathic acute pancreatitis; however, there is currently insufficient evidence to support this approach routinely [45]."
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 9,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Several scoring systems have been developed to predict SAP, but evidence on their predictive performance is variable [46, 47]. Currently, no systematic review has included studies assessing the accuracy of different clinical scoring systems used to predict severity and mortality in people with acute pancreatitis. Cochrane Database of Systematic Reviews is developing a protocol to synthesize studies evaluating the predictive accuracy of clinical scoring systems (measured on admission and up to 48 h following admission) [46].\nMost prediction scores in AP have focused on death as an outcome. With the overall mortality declining over the past decades, it should be considered whether death should remain as the principal outcome to predict pancreatitis [48].\nAnother aspect is that more or less all severity scores take more than 24 h to stratify the patients, and probably that represent a loss of time in some critically ill patients [48]. A retrospective cohort study from UK conducted in 159 ICUs evaluating 2.462 patients admitted to ICU with SAP showed that 75% of the patients who required intensive care were transferred to the ICU within the first 72 h of admission to hospital, with a median time-to-transfer of 24 h after admission [49].\nOver time, most scores were based on patient demographics, clinical features, laboratory parameters, or imaging modalities, and were assessed on admission or within 48 h: Ranson criteria (1974), Glasgow-Imrie score (1978), Acute Physiology and Chronic Health Evaluation II (APACHE II), Simplified Acute Physiology Score (SAPS II) (1984), Sequentia"
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 9,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "mission or within 48 h: Ranson criteria (1974), Glasgow-Imrie score (1978), Acute Physiology and Chronic Health Evaluation II (APACHE II), Simplified Acute Physiology Score (SAPS II) (1984), Sequential Organ Failure Assessment (SOFA), CT severity index (CTSI), Bedside Index of Severity in Acute Pancreatitis (BISAP) score (2008), Japanese Severity Score [46].\nThe predictors (or potential predictors) present in almost all of the scoring systems mentioned above include age, organ failure or immunocompromise, previous history of chronic disease, temperature, blood pressure, pulse rate, respiratory rate, body mass index, consciousness level, presence of peritonitis, presence of acute renal failure, blood white cell count, blood hematocrit, blood platelet count, blood glucose, blood urea nitrogen, serum creatinine, serum aspartate transaminase, serum lactate dehydrogenase, serum calcium, serum electrolytes, serum bilirubin, plasma albumin, oxygen saturation, pH, and base deficit, and multiple imaging modalities principally CT.\nThe Apache II score evaluates the chronic health score and 12 physiologic measurement, but is not specific for AP, and is not designed for day to day evaluation in any patient. The advantages of this score are that it is a widely validated instrument and can be done at any time, but it has disadvantages; i.e., cumbersome and not all parameters are routinely collected [48]. In a study of 81 consecutive patients with AP, Thandassery et al. found that independent predictors of occurrence of infected necrosis were hypotension and APACHE II score at 24 h of hosp"
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 9,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "lected [48]. In a study of 81 consecutive patients with AP, Thandassery et al. found that independent predictors of occurrence of infected necrosis were hypotension and APACHE II score at 24 h of hospital admission [50].\nA study of 161 patients evaluated the assessment and comparison of the early predictability of various parameters most widely used in AP. They found the significant cutoff values for prediction of severe AP were Ranson ≥ 3, BISAP ≥ 2, APACHE-II ≥ 8, CTSI ≥ 3, and CRP at 24 h ≥ 21 mg/dl (> 210 mg/l). They concluded that different scoring systems showed similar predictive accuracy for severity of AP, but that APACHE-II demonstrated the highest accuracy for the prediction of SAP [51].\nThe PPV for the Ranson score ranges from 28.6 to 49% (sensitivity 75–87%, specificity 68–77.5%), for the Glasgow score from 59 to 66% (sensitivity 61–71%, specificity 88–89%), for the APACHE II score, 55.6% after 48 h (sensitivity 83.3%, specificity 91%), and for the APACHE-O score 54–80% (sensitivity 69–74%, specificity 86–90%). All these scores can only be assessed after 48 h, and thus do not enable risk stratification on admission. Despite their weaknesses, these scores are still useful to prove or exclude severe disease [31].\nBISAP, a recently developed prognostic scoring system, has been proposed as a simple method for prediction of severe AP compared to traditional scoring systems. BISAP represent an acronym of the parameters evaluated in the score (Table 3) [48].\nThe BISAP score was derived using data from a population of 17,992 patients and validated on a population of 18"
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 9,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ems. BISAP represent an acronym of the parameters evaluated in the score (Table 3) [48].\nThe BISAP score was derived using data from a population of 17,992 patients and validated on a population of 18,256 patients in the USA [52]. It has similar accuracy to the APACHE-II score for predicting death and is a very simplified scoring system that can be easily applied in the earliest phases. One of the key points of this study is that it was able to identify patients at increased risk of mortality prior to the onset of organ failure [52]. A retrospective analysis of 303 patients revealed that BISAP predicts severity, death, and especially organ failure (OF) in AP as well as APACHE-II does, and better than Ranson criteria, CT-severity index, CRP, hematocrit, and BMI. A BISAP score of two was a statistically significant cutoff value for the diagnosis of severe acute pancreatitis, organ failure, and mortality [53] (Table 4).\nMultiple studies cite that BMI, obesity, and or overweight are independent risk factors for developing severe AP, local complications, or death [54, 55]. A study performed in two hospitals from Nanjing, China, using a cohort of 1073 patients to develop a new score and 326 patients to validate it, confirmed that changes in intra-abdominal pressure (IAP) and BMI were significantly associated with the severity of AP [46]. In addition, they found that the new modeling using BMI and changes in IAP has better sensitivity and specificity (77.6% and 82.6%) than APACHE-II (73.1% and 81.7%), BISAP (68.7% and 76.2%), CTSI (70.6% and 78.5%), and Ranson’s score (68.5% and 7"
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 9,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "using BMI and changes in IAP has better sensitivity and specificity (77.6% and 82.6%) than APACHE-II (73.1% and 81.7%), BISAP (68.7% and 76.2%), CTSI (70.6% and 78.5%), and Ranson’s score (68.5% and 75.9%), respectively [55]."
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 10,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Patients with mild AP do not need a CT in the majority of cases. These patients will require further CT only if there is a change in the patient’s clinical status that suggests a new complication [20].\nRoutine follow-up CT (e.g., weekly or every 10 days) is advocated in several guidelines, but lack evidence to justify this practice. The vast majority of complications in a patient with AP/SAP can be suspected by clinical or laboratory assessment [20]. Therefore, in SAP, additional follow-up scans are recommended only if the patient’s clinical status deteriorates or fails to show continued improvement [21, 31].\nThe resolution of the CT manifestations of (peri)pancreatic inflammation virtually always lag behind the improving clinical status of the patient. Thus, if the patient shows an improving clinical status, additional follow-up scans during hospitalization are recommended only if the patient’s clinical status deteriorates or fails to show continued improvement."
+    },
+    {
+      "chunk_index": 24,
+      "section_index": 12,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The use and efficacy of prophylactic antibiotic therapy in acute pancreatitis has long been a point of controversy. Prophylaxis refers to the administration of antibiotics in patients when no clinical infection is present with the intent to prevent pancreatic infection. Although early trials suggested that administration of antibiotics might prevent infectious complications in patients with sterile necrosis [56], subsequent, better-designed trials have consistently failed to confirm an advantage. Recent evidences have shown that prophylactic antibiotics in patients with acute pancreatitis are not associated with a significant decrease in mortality or morbidity [57–61]. Thus, routine prophylactic antibiotics for all patients with acute pancreatitis are no longer recommended."
+    },
+    {
+      "chunk_index": 25,
+      "section_index": 13,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Antibiotics are always recommended to treat infected acute pancreatitis. However, diagnosis of infected pancreatitis is challenging due to the clinical picture that cannot be distinguished from other infectious complications or from the inflammatory status caused by acute pancreatitis. The timing of infection in pancreatic necrosis is variable and unpredictable and peaks in the second to fourth week after the onset of pancreatitis. Clinical signs may be very sensitive yet are not specific enough [62, 63].\nA limited number of smaller studies evaluated C-reactive protein (CRP). Conversely, PCT has been investigated as an effective predictor for the severity of acute pancreatitis and the risk of developing infected pancreatitis. PCT is the inactive 116 amino acid propeptide of the biologically active hormone calcitonin, which was first described to have significantly increased concentrations in patients with bacterial and fungal infections [64].\nSeveral studies have demonstrated that serum measurements of PCT may be valuable in predicting the risk of developing infected pancreatic necrosis [65–68].\nThe diagnostic tool of choice remains CT-guided FNA of the pancreatic necrotic areas. A CT-guided FNA for Gram stain and culture can guide clinicians in choosing an appropriate individualized antibiotic regimen [69, 70]. However, because of the high rate of false negative findings, some centers have abandoned the routine use of FNA.\nThe presence of gas in the retroperitoneal area is considered indicative of infected pancreatitis in the context of severe acute pancreatitis, but it is"
+    },
+    {
+      "chunk_index": 26,
+      "section_index": 13,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "centers have abandoned the routine use of FNA.\nThe presence of gas in the retroperitoneal area is considered indicative of infected pancreatitis in the context of severe acute pancreatitis, but it is only present in a limited number of patients [62]."
+    },
+    {
+      "chunk_index": 27,
+      "section_index": 14,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Aminoglycoside antibiotics (e.g., gentamicin and tobramycin) in standard intravenous dosages fail to penetrate into the pancreas in sufficient tissue concentrations to cover the minimal inhibitory concentration (MIC) of the bacteria that are commonly found in secondary pancreatic infections [71].\nAcylureidopenicillins and third-generation cephalosporins have an intermediate penetration into pancreas tissue and are effective against gram-negative microorganisms and can cover the MIC for most gram-negative organisms found in pancreatic infections [72]. Among these antibiotics, only piperacillin/tazobactam is effective against gram-positive bacteria and anaerobes.\nQuinolones (ciprofloxacin and moxifloxacin) and carbapenems both show good tissue penetration into the pancreas the additional benefit of excellent anaerobic coverage [73–76]. However, because of quinolones high rate of resistance worldwide, quinolones should be discouraged and used only in patients with allergy to beta-lactam agents. Carbapenems due to the spread of carbapenem resistant Klebsiella pneumoniae should be always optimized and should be used only in very critically ill patients.\nMetronidazole, with its bactericidal spectrum focused almost exclusively against anaerobes, also shows good penetration into the pancreas.\nPathogenesis of secondary bacterial pancreatic infection is still debated. Pathogens can reach the pancreas through the hematogenous pathway, via the biliary system, ascending from the duodenum via the main pancreatic duct, or through transmural colonic migration via translocation of the colon"
+    },
+    {
+      "chunk_index": 28,
+      "section_index": 14,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "the pancreas through the hematogenous pathway, via the biliary system, ascending from the duodenum via the main pancreatic duct, or through transmural colonic migration via translocation of the colonic bacteria [77].\nMost pathogens in pancreatic infection are gastrointestinal Gram-negative bacteria (Escherichia coli, Proteus, Klebsiella pneumonia), which occur via disruption of the intestinal flora and damage to the bowel mucosa. Impaired body defenses predispose to translocation of the gastrointestinal organisms and toxins with subsequent secondary pancreatic infection. However, Gram-positive bacteria (Staphylococcus aureus, Streptococcus faecalis, Enterococcus), anaerobes, and, occasionally, fungi have also been found [78].\nFungal infection is a serious complication of acute pancreatitis with an associated increase in morbidity and mortality [79]. Candida albicans is the most frequent organism encountered, followed by Candida tropicalis and Candida krusei. Although fungal infections complicating acute pancreatitis generally arise proportionately to the extent of pancreatic necrosis, there is not enough data to support the prevention of fungal infections and therefore is not recommended."
+    },
+    {
+      "chunk_index": 29,
+      "section_index": 16,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The worldwide heterogeneity in intensive and intermediate care unit settings makes it difficult to define universal pathways. There is no single marker able to define the severity of the illness. Several scoring system should be used to assess the severity in a different phase, place, and patient.\nExtensive fluid administration, adequate pain management with potentially harmful strategies, and organ function evaluation during initial treatment are the reason why continuous vital signs monitoring is crucial, whatever the setting is. Persistent organ dysfunction despite adequate fluid resuscitation needing specific organ support is usually delivered only in ICUs [11, 80]."
+    },
+    {
+      "chunk_index": 30,
+      "section_index": 17,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The decrease in mortality observed over the last decade might be due to the prevention of pancreatic necrosis by maintenance of microcirculation due to more extensive fluid resuscitation. Data on the amount of fluid needed to prevent necrosis or to improve outcome are contradictory and the volume must be adjusted to the patient’s age, weight, and pre-existing renal and/or cardiac conditions [81].\nHematocrit, blood urea nitrogen, creatinine, and lactate are laboratory markers of volemia and adequate tissue perfusion, and should be monitored. Ringer’s lactate may be associated with anti-inflammatory effect, but the evidence for superiority of Ringer’s lactate vs. normal saline based on randomized trials is weak [82–84]. It could be better in correcting the potassium level. The value of early goal-directed therapy in patients with acute pancreatitis remains unknown [81, 85]."
+    },
+    {
+      "chunk_index": 31,
+      "section_index": 18,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Pain is the cardinal symptom of acute pancreatitis and its relief is a clinical priority. All patients with acute pancreatitis must receive some form of analgesia in the first 24 h of hospitalization in order not to compromise patient’s quality of life. In most institutions, dilaudid is preferred over morphine or fentanyl in the non-intubated patient. Epidural analgesia may be considered for those patients with severe and acute critical pancreatitis who require high doses of opioids for an extended period [63].\nDespite some evidence from RCTs, there remains uncertainty about the preferred analgesic and the best method of administration. That is why the best current recommendation now is to adhere to the most current acute pain management guidelines in the perioperative setting [63]."
+    },
+    {
+      "chunk_index": 32,
+      "section_index": 19,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "There are no issues for the management of respiratory failure specific to this topic. Oxygen supply, even with high flow or continuous positive pressure devices, could become insufficient in supporting respiratory failure. Different levels of tachypnea and dyspnea are only partially justified by hypoxia. Pain, possible intra-abdominal hypertension and pleural effusion, can induce these symptoms despite adequate arterial oxygenation. Increased systemic permeability could precipitate pulmonary edema after fluid resuscitation [86, 87]."
+    },
+    {
+      "chunk_index": 33,
+      "section_index": 20,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Increased systemic permeability induced by systemic inflammation and therapeutic attempts such as fluid resuscitation and vasoactive drugs are associated with gut failure and worsening of intra-abdominal pressure. Excessive sedation can further worsen gut dysfunction with subsequent increase in intra-abdominal pressure. Limiting “usual ICU medications” when side effects overcome benefits is crucial [88]."
+    },
+    {
+      "chunk_index": 34,
+      "section_index": 21,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Despite a lot of research, no effective pharmacological treatment has been found [89]."
+    },
+    {
+      "chunk_index": 35,
+      "section_index": 22,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Enteral feeding maintains the gut mucosal barrier, prevents disruption, and prevents the translocation of bacteria that seed pancreatic necrosis. In most institutions, continuous infusion is preferred over cyclic or bolus administration. Enteral nutrition as compared with total parenteral nutrition decreases infectious complications, organ failure, and mortality [90]. In a multicenter, randomized study comparing early nasoenteric tube feeding within 24 h after randomization to an oral diet initiated 72 h after presentation to the emergency department with necrotizing pancreatitis, early nasoenteric feeding did not reduce the rate of infection or death. In the oral diet group, 69% of the patients tolerated an oral diet and did not require tube feeding [91]."
+    },
+    {
+      "chunk_index": 36,
+      "section_index": 24,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "A systematic review of seven randomized controlled trials (RCT) comprising 757 participants found no evidence to support routine ERCP for all patients with acute gallstone pancreatitis (AGP) [92]. There was no evidence to suggest that the results were dependent on the predicted severity of AGP. However, concerns have been raised of study design limitations, lack of pooled sample size with predicted severe AGP, and ERCP timing and technique. In the same meta-analysis, among trials that included patients with cholangitis, the early routine ERCP significantly reduced mortality as well as local and systemic complications.\nIn patients with biliary obstruction, early routine ERCP was associated with a significant reduction in local complications and a non-significant trend toward reduction of systemic complications. In cases of predicted severe AGP, the guidelines are controversial [93]. This systematic review studied eight meta-analyses and 12 guidelines and concluded that consensus is lacking on routine ERCP with predicted severe AGP. An on-going RCT, the APEC trial, is designed to answer this question [94]. The recruitment has ended but the results have not yet been published."
+    },
+    {
+      "chunk_index": 37,
+      "section_index": 25,
+      "section_title": "Statement (indications for percutaneous/endoscopic drainage of pancreatic collections)",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "After 4 weeks after the onset of the disease:\nAfter 8 weeks after the onset of the disease:\n(grade 1C)"
+    },
+    {
+      "chunk_index": 38,
+      "section_index": 26,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The evidence of indications is based on understanding the natural course of the disease, mechanism-based reasoning, and non-randomized studies. Interventions for necrotizing pancreatitis should preferably be done when the necrosis has become walled-off, usually after 4 weeks after the onset of the disease [2].\nSigns or strong suspicion of infected necrosis in a symptomatic patient requires intervention, although a small number of patients have been shown to recover with antibiotics only [1]. When a patient deteriorates a step-up approach starting with percutaneous or endoscopic drainage is indicated [20, 95–97].\nA majority of patients with sterile necrotizing pancreatitis can be managed without interventions [1]. However, it should be noted that nearly half of patients operated due to on-going organ failure without signs of infected necrosis have a positive bacterial culture in the operative specimen [98]. Therefore, interventions should be considered when organ dysfunctions persist for more than 4 weeks.\nWalled off necrotic collections or pseudocysts may cause symptoms and/or mechanical obstruction and if they do not resolve when inflammation ceases, a step up approach is indicated. A symptomatic disconnected pancreatic duct results in a peripancreatic collection and is an indication for interventions [99, 100]."
+    },
+    {
+      "chunk_index": 39,
+      "section_index": 27,
+      "section_title": "Statements (indications for surgical intervention)",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The following are indications for surgical intervention:\n(grade 1C)"
+    },
+    {
+      "chunk_index": 40,
+      "section_index": 28,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The evidence of indications is based on understanding the natural course of the disease, mechanism-based reasoning, and non-randomized studies. When percutaneous or endoscopic strategies fail to improve the patient, further surgical strategies should be considered. Abdominal compartment syndrome should first be managed by conservative methods [101]. Surgical decompression by laparostomy should be considered if conservative methods are insufficient [102].\nBleeding complications in acute severe pancreatitis may warrant surgical interventions if endovascular approach is unsuccessful. Bowel- and other extrapancreatic complications are relatively rare but may require surgical interventions."
+    },
+    {
+      "chunk_index": 41,
+      "section_index": 29,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Early surgery was compared to late surgery in a recent systematic review and meta-analysis from the Eastern Association for the Surgery of Trauma [103]. The study consisted of nine studies, of which one was a randomized controlled study. Timing of operative interventions was compared in three different cut-offs (72 h, 12 days, and 30 days). In all cut-offs, late surgery resulted in a clear survival benefit. With delayed surgery, the demarcation of necrosis from vital tissue occurs resulting in less injuries to vital tissues. Therefore, in late surgery, there is less bleeding and the necrosectomy is more effective.\nIt is not known how long surgery can be postponed, if the patient can tolerate it, and will the longer delay result in more complications, such as increased rate of bowel fistulas or intestinal obstruction. If emergency surgery is needed earlier for other indications, such as abdominal compartment syndrome or bowel necrosis, drainage or necrosectomy is not routinely recommended [20, 97]."
+    },
+    {
+      "chunk_index": 42,
+      "section_index": 30,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "A systematic review of percutaneous catheter drainage as primary treatment for necrotizing pancreatitis consisted of 11 studies and 384 patients [97]. Infected necrosis was proven in 71% and 56% of patients did not require surgery after percutaneous drainage. In addition, percutaneous drainage allows delaying the later possible surgical intervention to a more favorable time.\nAn important question is what the preferred strategy is when percutaneous drainage does not result in resolution of the infection. The management options include open surgery, mini-invasive surgery, endoscopic surgery, and a combination of these. It is generally assumed that open surgery causes a more severe inflammatory response. There are various RCTs and a review comparing different strategies [104–106]. In summary, minimally invasive strategies (e.g., minimally invasive step-up approach, video-assisted retroperitoneal debridement, VARD, or endoscopic) result in less new-onset organ failure but require more interventions. However, no differences in mortality have been found. These conclusions are supported by a systematic review [107]. When interpreting the results, it should be noted that there is significant heterogeneity in patients, organ failures, and size as well as localization of necrosis. In addition, surgical techniques and indications for interventions are not uniform.\nIn a series of 178 selected cases with walled-off necrosis, 96% of the patients underwent a single-stage surgical transgastric necrosectomy with postoperative mortality and morbidity of 2% and 38%, respectively [108]. It is"
+    },
+    {
+      "chunk_index": 43,
+      "section_index": 30,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ted cases with walled-off necrosis, 96% of the patients underwent a single-stage surgical transgastric necrosectomy with postoperative mortality and morbidity of 2% and 38%, respectively [108]. It is also a good option in patients with a disconnected duct syndrome.\nWhen considering mortality, it is important to notice that pancreatitis-associated mortality is mostly not caused by infected necrosis. Therefore, in future studies, other outcomes measures should be considered. These outcome measures should be able to detect complete resolution of symptoms, quality of life, time to return to normal daily activities or work, and need for further interventions. Local expertize on different surgical approaches should be taken into account, since only a small percentage of patients require surgery and even in large centers the number of operations remains small. We recommend that a local multidisciplinary group of experts should individualize surgical strategy."
+    },
+    {
+      "chunk_index": 44,
+      "section_index": 31,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Two different systematic reviews state that index admission cholecystectomy for mild AGP is safe [109, 110]. In order to decrease the length of stay and the overall costs, cholecystectomy may be performed as early as the second hospital day, as long as the patient is clinically improving [111, 112]. Routine intraoperative cholangiography seems to be unnecessary in patients with mild gallstone pancreatitis and normalizing bilirubin levels [113]. If ERCP was performed during the index admission, the risk for recurrent biliary events, especially recurrent AGP, was diminished but still higher than same-admission cholecystectomy. A multicenter RCT with 266 patients concluded that interval cholecystectomy resulted in more gallstone-related complications, especially recurrent pancreatitis and colics, without increased cholecystectomy-related complications [114]. There is a single retrospective study of timing of cholecystectomy in patients with moderate to severe AGP with peripancreatic fluid collections [115]. This study reported more complications after early cholecystectomy."
+    },
+    {
+      "chunk_index": 45,
+      "section_index": 33,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The potential rationale for potentially utilizing OA management in severe acute pancreatitis (SAP) patients has historically been to potentially mitigate IAH/ACS, improve the drainage of inflammatory ascites, to allow potential pancreatic lavage, and to potentially allow easier relaparotomy with repeated necrosectomy [116–118].\nHowever, in SAP, there is no level 1 evidence regarding the efficacy of the open abdomen for SAP, with no randomized controlled trials (RCTs) and no meta-analyses. There was a published protocol for such a study [119], but the reviewers could recover no evidence that this study was ever conducted.\nAs the next best level of evidence, there are existing consensus recommendations from the World Society of Emergency surgery [120], and the International Association of Pancreatology/American Pancreatic Association [20], that both recommend medical and minimally invasive management of severe intra-abdominal hypertension (IAH) leading to the abdominal compartment syndrome (ACS) as per the abdominal compartment syndrome management algorithms [101]. However, recognizing that established overt ACS is universally fatal if untreated, open decompressive laparotomy (DCL) will be required and is recommended if less invasive measures are not effective. When DCL is performed, the retroperitoneal cavity and the lesser omental sac should be left intact to reduce the risk of infecting peripancreatic and pancreatic necrosis [20, 121].\nRelated to this main recommendation, there are corollary statements that relate to the basic principles that over-zealous fluid resuscitati"
+    },
+    {
+      "chunk_index": 46,
+      "section_index": 33,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "infecting peripancreatic and pancreatic necrosis [20, 121].\nRelated to this main recommendation, there are corollary statements that relate to the basic principles that over-zealous fluid resuscitation appears to be closely related to IAH/ACS occurrence in severe shock and that early necrosectomy is not warranted in SAP. A now classic study noted that early (< 72 h) versus late (> 12 days) necrosectomy had a 56% in early interventions to 27% in late operations, and the intraoperative blood loss was substantially reduced by a delayed approach, results that only continued to improve with continued refinements in surgery and critical care [122–124]."
+    },
+    {
+      "chunk_index": 47,
+      "section_index": 34,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "There were no RCTs or meta-analyses that directly presented comparative evidence regarding OA techniques in SAP, thus all evidence will be indirect related to the study of the OA in other related settings such as intra-peritoneal sepsis [125, 126], or mixed trauma-medical populations [127–130] with methodological concerns.\nThe study of Pliakos is notable because the randomized inclusion of fascial traction sutures in addition to peritoneal vacuum therapy was significantly associated with demonstrated superiority concerning a shorter open abdomen duration, reduced number of dressing changes, reduced re-exploration rate, higher successful abdominal closure rate, and reduced enteroatmospheric fistulae [125]. A RCT comparing active negative pressure peritoneal therapy versus more passive pressure demonstrated a mortality benefit with enhanced peritoneal pressure [129], corroborating non-randomized results [130], but a biological mechanism was not obvious. Several meta-analyses including non-randomized trial data have been conducted without clear superiority being demonstrated of any one method [131, 132]. The most contemporary of these did conclude “Although the best results in terms of achieving delayed fascial closure and risk of enteroatmospheric fistula were shown for NPWT with continuous fascial traction, the overall quality of the available evidence was poor, and uniform recommendations cannot be made” [131].\nA final therapy to be carefully considered in OA management is that of direct peritoneal resuscitation (DPR), the intra-peritoneal instillation of dialysate fluid, w"
+    },
+    {
+      "chunk_index": 48,
+      "section_index": 34,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "mmendations cannot be made” [131].\nA final therapy to be carefully considered in OA management is that of direct peritoneal resuscitation (DPR), the intra-peritoneal instillation of dialysate fluid, which has been shown efficacious in trauma populations [133]. In a RCT from Smith and colleagues, intra-abdominal complications (8% vs. 18%), abscess rates (3% vs. 14%), and 30-day mortality were lower despite similar injury severity scores (13% vs. 28%; p = 0.06) (20). As there is no direct evidence in SAP patients, no recommendation was made concerning DPR."
+    },
+    {
+      "chunk_index": 49,
+      "section_index": 35,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "There are no RCTs or meta-analyses concerning the timing of when a patient with an open abdomen should be taken back to the operating room specifically when the OA indication was SAP, nor for any other indication actually. Nor do other guidelines from recognized societies give evidence on when re-operation with an OA should take place [101, 131, 134, 135]. However, in one review, re-exploration performed more than 48 h after the initial operation resulted in a significantly higher mortality rate; and the lowest mortality rate (9%) was achieved in patients who underwent reoperation within 48 h [136].\nContemporary data indicate a linear correlation exists between days of OA and serious complications such as enterocutaneous fistula development [137]. Another prospective series noted that specifically, each hour delay in return to the operating room 24 h after initial laparotomy, and there was a 1.1% decrease in primary fascial closure, and a trend toward increased intra-abdominal complications after 48 h [138].\nIn the absence of any new data, the SAP OA reviewers suggest adopting the previous contemporary WSES OA management guidelines statement to maintain consistency across WSES sanctioned recommendations until new data warrants potential revisions [120]. As overall outcomes are markedly improved by avoiding early and un-necessitated pancreatic interventions [124], surgeons should resist any temptations to “mess with the pancreas” that might be presented in the course of a reoperation for the OA that would not be available in less complex cases of SAP."
+    },
+    {
+      "chunk_index": 50,
+      "section_index": 36,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "At the risk of possibly being considered facetious, the writing team emphasizes the importance of trying to optimize preventive strategies for IAH though careful and diligent resuscitation, early introduction of medical and minimally invasive management of IAH [101, 139, 140], to attempt to avoid progression to the ACS with a requirement for DCL.\nDelayed fascial closure has been defined as formal fascial obtained seven or more days after the index OA procedure [141]. It has become apparent that complications are much higher and primary fascial closure much lower in those who undergo late versus early closure, although this may also be related to patient factors in uncontrolled non-randomized trials. Meta-analysis has however revealed that compared with delayed abdominal closure, early PFC was associated with reduced mortality and complication rate [142]. The former World Society of the Abdominal Compartment Syndrome thus recommended that among ICU patients with OAs, conscious and/or protocolized efforts be made to obtain early or at least same-hospital-stay abdominal fascial closure [101].\nSimilar to the preceding question, until new data regarding definitive OA closure in SAP or any other conditions becomes available, the reviewers suggest adopting the previous contemporary WSES management guidelines statement to maintain consistency across WSES sanctioned recommendations until new data warrants potential revisions [120]."
+    },
+    {
+      "chunk_index": 51,
+      "section_index": 37,
+      "section_title": "Conclusions",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "These guidelines present evidence-based international consensus statements on the management of severe acute pancreatitis from collaboration of a panel of experts. It contains 55 statements on diagnosis, management in the ICU, surgical and operative management, open abdomen, and antibiotic treatment. For some of the statements such as severity grading, imaging, use of prophylactic antibiotics and most aspect of the management in the ICU, the evidence is strong. For others, such as laboratory diagnostics and surgical strategies, for example, the evidence is quite weak requiring further studies. With accumulating knowledge, the statements need to be regularly updated."
+    },
+    {
+      "chunk_index": 52,
+      "section_index": 40,
+      "section_title": "Availability of data and materials",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The authors are responsible for the data described in the manuscript and assure full availability of the study material upon request to the corresponding author."
+    },
+    {
+      "chunk_index": 53,
+      "section_index": 41,
+      "section_title": "Authors’ contributions",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Each author wrote a chapter of the manuscript. All the authors reviewed the manuscript and approved the final draft."
+    },
+    {
+      "chunk_index": 54,
+      "section_index": 45,
+      "section_title": "Publisher’s Note",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations."
+    },
+    {
+      "chunk_index": 55,
+      "section_index": 46,
+      "section_title": "Data Availability Statement",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The authors are responsible for the data described in the manuscript and assure full availability of the study material upon request to the corresponding author."
+    }
+  ]
+}

@@ -71,6 +71,7 @@ const PROTECTED_PLATFORM_ROUTES: readonly string[] = [
   '/desempenho',
   '/flashcards',
   '/listas',
+  '/materiais',
   '/provas',
   '/questoes',
   '/ranking',

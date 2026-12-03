@@ -1,0 +1,347 @@
+'use client';
+
+import React from 'react';
+import {
+  AlertTriangle,
+  Info,
+  Lightbulb,
+  ShieldAlert,
+  Bookmark
+} from 'lucide-react';
+import { cn } from '@/components/ui/cn';
+import { UniversalRecurrenceStatsCard } from '@/components/study-material/UniversalRecurrenceStatsCard';
+import {
+  UniversalClinicalVisualScheme,
+  type VisualSchemeData
+} from '@/components/study-material/UniversalClinicalVisualScheme';
+import type { FocusExamAnalytics, RecurrenceSliceItem } from '@/types/analytics';
+import type { MaterialBlock } from '@/utils/materialMarkdownParser';
+import { MaterialInlineText, MaterialMathBlock } from './MaterialInlineText';
+import {
+  MaterialClinicalScoreWidget,
+  MaterialDiffDiagnosisWidget,
+  type ClinicalScorePayload,
+  type DiffDiagnosisPayload
+} from './MaterialClinicalWidgets';
+
+interface MaterialMarkdownBlocksProps {
+  sectionId: string;
+  blocks: MaterialBlock[];
+  focusTitle: string;
+  onSelectSubfocus?: (subfocoName: string, banca: string) => void;
+}
+
+const CALLOUT_STYLES = {
+  warning: {
+    container:
+      'border-amber-500/35 bg-amber-500/[0.07] dark:bg-amber-500/[0.09]',
+    title: 'text-amber-800 dark:text-amber-300',
+    icon: AlertTriangle
+  },
+  important: {
+    container:
+      'border-[var(--accent-border)] bg-[var(--accent-subtle)]/75',
+    title: 'text-[var(--primary-color)]',
+    icon: Bookmark
+  },
+  tip: {
+    container:
+      'border-emerald-500/35 bg-emerald-500/[0.07] dark:bg-emerald-500/[0.09]',
+    title: 'text-emerald-800 dark:text-emerald-300',
+    icon: Lightbulb
+  },
+  note: {
+    container:
+      'border-zinc-300 dark:border-zinc-700 bg-zinc-100/70 dark:bg-zinc-900/70',
+    title: 'text-zinc-800 dark:text-zinc-200',
+    icon: Info
+  },
+  caution: {
+    container:
+      'border-rose-500/35 bg-rose-500/[0.07] dark:bg-rose-500/[0.09]',
+    title: 'text-rose-800 dark:text-rose-300',
+    icon: ShieldAlert
+  }
+} as const;
+
+function parseJsonSafe<T>(raw: string): T | null {
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return null;
+  }
+}
+
+export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
+  sectionId,
+  blocks,
+  focusTitle,
+  onSelectSubfocus
+}) => {
+  return (
+    <div className="space-y-4">
+      {blocks.map((block, idx) => {
+        const blockId = `${sectionId}-${idx}`;
+
+        if (block.type === 'divider') {
+          return (
+            <hr
+              key={blockId}
+              className="my-6 border-zinc-200 dark:border-zinc-800"
+            />
+          );
+        }
+
+        if (block.type === 'heading3') {
+          return (
+            <h3
+              key={blockId}
+              id={block.id}
+              data-ink-block={blockId}
+              className="scroll-mt-28 pt-3 text-base sm:text-[17px] font-semibold text-zinc-900 dark:text-zinc-100 leading-snug"
+            >
+              {block.text}
+            </h3>
+          );
+        }
+
+        if (block.type === 'heading4') {
+          return (
+            <h4
+              key={blockId}
+              data-ink-block={blockId}
+              className="pt-2 text-sm sm:text-[15px] font-semibold text-zinc-800 dark:text-zinc-200 leading-snug"
+            >
+              {block.text}
+            </h4>
+          );
+        }
+
+        if (block.type === 'paragraph') {
+          return (
+            <p
+              key={blockId}
+              data-ink-block={blockId}
+              className="text-[15px] sm:text-base leading-[1.78] text-zinc-700 dark:text-zinc-300 break-words"
+            >
+              <MaterialInlineText text={block.text} />
+            </p>
+          );
+        }
+
+        if (block.type === 'unordered-list') {
+          return (
+            <ul
+              key={blockId}
+              data-ink-block={blockId}
+              className="space-y-2 pl-5 list-disc marker:text-[var(--primary-color)] text-[15px] sm:text-base leading-[1.75] text-zinc-700 dark:text-zinc-300"
+            >
+              {block.items.map((item, itemIdx) => (
+                <li key={itemIdx} className="pl-1 break-words">
+                  <MaterialInlineText text={item} />
+                </li>
+              ))}
+            </ul>
+          );
+        }
+
+        if (block.type === 'ordered-list') {
+          return (
+            <ol
+              key={blockId}
+              data-ink-block={blockId}
+              className="space-y-2.5 pl-5 list-decimal marker:font-semibold marker:text-[var(--primary-color)] text-[15px] sm:text-base leading-[1.75] text-zinc-700 dark:text-zinc-300"
+            >
+              {block.items.map((item, itemIdx) => (
+                <li key={itemIdx} className="pl-1 break-words">
+                  <MaterialInlineText text={item} />
+                </li>
+              ))}
+            </ol>
+          );
+        }
+
+        if (block.type === 'table') {
+          return (
+            <div
+              key={blockId}
+              data-ink-block={blockId}
+              className="my-4 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800"
+            >
+              <table className="w-full min-w-[480px] border-collapse text-left text-xs sm:text-sm">
+                <thead className="bg-zinc-100/80 dark:bg-zinc-900/90 border-b border-zinc-200 dark:border-zinc-800">
+                  <tr>
+                    {block.headers.map((header, hIdx) => (
+                      <th
+                        key={hIdx}
+                        className="px-3.5 py-2.5 font-semibold text-zinc-900 dark:text-zinc-100"
+                      >
+                        <MaterialInlineText text={header} />
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-200/80 dark:divide-zinc-800/80 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215]">
+                  {block.rows.map((row, rIdx) => (
+                    <tr
+                      key={rIdx}
+                      className="hover:bg-zinc-50/70 dark:hover:bg-zinc-900/40 transition-colors"
+                    >
+                      {row.map((cell, cIdx) => (
+                        <td
+                          key={cIdx}
+                          className="px-3.5 py-2.5 align-top text-zinc-700 dark:text-zinc-300 leading-relaxed"
+                        >
+                          <MaterialInlineText text={cell} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        }
+
+        if (block.type === 'callout') {
+          const style = CALLOUT_STYLES[block.variant];
+          const Icon = style.icon;
+          return (
+            <aside
+              key={blockId}
+              data-ink-block={blockId}
+              className={cn(
+                'my-4 rounded-2xl border p-4 space-y-2',
+                style.container
+              )}
+            >
+              <div className={cn('flex items-center gap-2 text-xs sm:text-sm font-semibold', style.title)}>
+                <Icon className="h-4 w-4 shrink-0" strokeWidth={1.9} />
+                <span>{block.title}</span>
+              </div>
+              <div className="space-y-1.5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-200">
+                {block.lines.map((line, lIdx) => (
+                  <p key={lIdx}>
+                    <MaterialInlineText text={line} />
+                  </p>
+                ))}
+              </div>
+            </aside>
+          );
+        }
+
+        if (block.type === 'math-block') {
+          return (
+            <div key={blockId} data-ink-block={blockId}>
+              <MaterialMathBlock expression={block.expression} />
+            </div>
+          );
+        }
+
+        if (block.type === 'image') {
+          return (
+            <figure
+              key={blockId}
+              data-ink-block={blockId}
+              className="my-5 overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215]"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={block.src}
+                alt={block.alt || focusTitle}
+                loading="lazy"
+                className="w-full max-h-[460px] object-contain bg-zinc-50 dark:bg-zinc-950"
+              />
+              {block.alt && (
+                <figcaption className="border-t border-zinc-200/80 dark:border-zinc-800/80 px-4 py-2.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  <MaterialInlineText text={block.alt} />
+                </figcaption>
+              )}
+            </figure>
+          );
+        }
+
+        if (block.type === 'widget') {
+          if (block.lang === 'exam-stats') {
+            const parsed = parseJsonSafe<
+              Partial<FocusExamAnalytics> & {
+                slices?: RecurrenceSliceItem[];
+                focusTitle?: string;
+              }
+            >(block.content);
+            const slices = Array.isArray(parsed?.donutSlices)
+              ? parsed.donutSlices
+              : Array.isArray(parsed?.slices)
+                ? parsed.slices
+                : null;
+            if (parsed && slices && slices.length > 0) {
+              return (
+                <div key={blockId} className="my-5">
+                  <UniversalRecurrenceStatsCard
+                    analytics={
+                      Array.isArray(parsed.donutSlices)
+                        ? (parsed as FocusExamAnalytics)
+                        : undefined
+                    }
+                    slices={slices}
+                    totalQuestions={parsed.totalQuestions}
+                    focusTitle={parsed.focusTitle || parsed.focus || focusTitle}
+                    onSelectSubfocus={onSelectSubfocus}
+                  />
+                </div>
+              );
+            }
+          }
+
+          if (block.lang === 'clinical-scheme' || block.lang === 'visual-scheme') {
+            const parsed = parseJsonSafe<VisualSchemeData>(block.content);
+            if (parsed) {
+              return (
+                <div key={blockId} className="my-5">
+                  <UniversalClinicalVisualScheme
+                    type={parsed.type || 'bipolar'}
+                    title={parsed.title}
+                    subtitle={parsed.subtitle}
+                    badge={parsed.badge}
+                    data={parsed.data || parsed}
+                  />
+                </div>
+              );
+            }
+          }
+
+          if (block.lang === 'diff-diagnosis') {
+            const parsed = parseJsonSafe<DiffDiagnosisPayload>(block.content);
+            if (parsed) {
+              return <MaterialDiffDiagnosisWidget key={blockId} data={parsed} />;
+            }
+          }
+
+          if (block.lang === 'clinical-score') {
+            const parsed = parseJsonSafe<ClinicalScorePayload>(block.content);
+            if (parsed) {
+              return <MaterialClinicalScoreWidget key={blockId} data={parsed} />;
+            }
+          }
+
+          // Blocos inline-questions / inline-flashcards são renderizados fora da camada de tinta
+          if (block.lang === 'inline-questions' || block.lang === 'inline-flashcards') {
+            return null;
+          }
+
+          return (
+            <pre
+              key={blockId}
+              data-ink-block={blockId}
+              className="my-4 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-950 p-4 text-xs text-zinc-100 font-mono"
+            >
+              <code>{block.content}</code>
+            </pre>
+          );
+        }
+
+        return null;
+      })}
+    </div>
+  );
+};

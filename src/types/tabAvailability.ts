@@ -27,7 +27,7 @@ export const PLATFORM_TABS: TabConfig[] = [
   { key: 'banco', label: 'Banco de Questões', path: '/questoes', description: 'Resolução e filtros de questões' },
   { key: 'caderno_erros', label: 'Caderno de Erros', path: '/caderno-de-erros', description: 'Revisão ativa de questões erradas' },
   { key: 'flashcards', label: 'Flashcards', path: '/flashcards', description: 'Repetição espaçada com algoritmo FSRS' },
-  { key: 'resumos', label: 'Resumos Clínicos', path: '/resumos', description: 'Resumos de alto rendimento médico' },
+  { key: 'resumos', label: 'Materiais', path: '/materiais', description: 'Materiais teóricos completos e resumos por foco' },
   { key: 'listas', label: 'Listas & Pastas', path: '/listas', description: 'Cadernos personalizados e favoritos' },
   { key: 'provas', label: 'Provas na Íntegra', path: '/provas', description: 'Exames oficiais completos' },
   { key: 'simulados', label: 'Simulados Oficiais', path: '/simulados', description: 'Simulações cronometradas com TRI' },

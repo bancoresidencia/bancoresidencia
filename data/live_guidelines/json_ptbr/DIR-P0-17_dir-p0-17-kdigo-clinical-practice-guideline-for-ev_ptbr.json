@@ -1,0 +1,669 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T19:37:23+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "46e10034643f47da2a43006542bba2ca544117b6cb41b19bfb3a5af1433729ea",
+  "page_count": 1,
+  "character_count": 30567,
+  "metadata": {
+    "id": "gl_dir_p0_17",
+    "checklist_id": "DIR-P0-17",
+    "slug": "dir-p0-17-kdigo-clinical-practice-guideline-for-evaluation-and-management-of-chronic-kidney-disease-",
+    "title": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease in Children and Adults: a commentary from the European Renal Best Practice (ERBP)",
+    "organization": "KDIGO / SBN",
+    "category": "sociedade_internacional",
+    "priority": "P0",
+    "target_edition": "2024/2025",
+    "original_language": "en",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11792658/",
+    "doi": "10.1093/ndt/gfae209",
+    "especialidade": "Clínica Médica",
+    "tema": "Nefrologia",
+    "local_pdf_path": null,
+    "title_ptbr": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease in Children and Adults: a commentary from the European Renal Best Practice (ERBP)"
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Resumo",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A Diretriz de 2024 do Kidney Disease: Improving Global Outcomes (KDIGO) para Identificação e Manejo da Doença Renal Crônica (DRC) é um avanço bem-vindo, surgindo 12 anos após as diretrizes de 2012 que mudaram paradigmas. Estamos vivendo uma era sem precedentes na nefrologia com novas terapias, incluindo inibidores do cotransportador de sódio-glicose 2, agonistas do receptor do peptídeo semelhante ao glucagon-1 e antagonistas não esteroidais do receptor mineralocorticoide, agora comprovadas em múltiplos ensaios clínicos randomizados controlados para reduzir tanto a progressão da DRC quanto a morbidade e mortalidade cardiovascular. A Diretriz KDIGO 2024 para DRC destina-se a um público amplo que cuida de crianças e adultos com DRC e fornece etapas práticas e acionáveis para melhorar o atendimento. Este comentário revisa as seções da diretriz referentes à avaliação e análise de risco de indivíduos com DRC sob uma perspectiva europeia. Consideramos que, apesar de a última diretriz ter sido publicada há 12 anos e de a avaliação da DRC ter sido enfatizada por muitas outras diretrizes e sociedades nacionais/internacionais de nefrologia, cardiologia e diabetologia, o diagnóstico e o tratamento da DRC permanecem precários em toda a Europa. Dessa forma, a Diretriz KDIGO 2024 para DRC deve ser vista como um chamado urgente à ação para melhorar o diagnóstico e o cuidado de crianças e adultos com DRC em toda a Europa. Sabemos o que precisamos fazer. Agora precisamos agir e fazê-lo. Palavras-chave: risco cardiovascular, crianças e jovens, doença renal crônica, diretrizes"
+    },
+    {
+      "section_index": 2,
+      "title": "INTRODUÇÃO",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A doença renal crônica (DRC) é uma importante prioridade de saúde global que afeta 10%–12% da população (mais de 850 milhões de pessoas), com projeção de aumento rápido no número de indivíduos afetados nas próximas décadas [1–4]. A prevalência da DRC é maior em pessoas com mais de 60 anos de idade, bem como em indivíduos com índice de massa corporal elevado, diabetes e hipertensão [5]. Ter DRC tem implicações negativas significativas tanto para a expectativa de vida quanto para a qualidade de vida, especialmente como um componente central da cada vez mais reconhecida síndrome de multimorbidade cardiorrenal-metabólica [6–8]. O Relatório de 2024 do Estudo Global Burden of Diseases, Injuries, and Risk Factors, utilizando dados de 2021, mostra que a DRC é a 11ª principal causa de morte, com 1,53 milhão de óbitos [6], além de outros 2,1 milhões de óbitos cardiovasculares atribuíveis à DRC [7]. Espera-se também que a DRC suba da 23ª principal causa de carga de doença no mundo em 2022 para a 10ª até 2050 [8]. No entanto, grande parte da carga da doença renal globalmente, e seu impacto nos desfechos de outras condições, permanece não contabilizada; portanto, esses números são provavelmente estimativas conservadoras.\nA nova Diretriz de Prática Clínica de 2024 do Kidney Disease: Improving Global Outcomes (KDIGO) para Avaliação e Manejo da DRC [9], 12 anos após a diretriz anterior de 2012 [10], é uma atualização muito bem-vinda que enfatiza tanto os avanços na área quanto as lacunas restantes a serem preenchidas. O documento é um texto impressionante de 198 páginas com 937 referências, contando com múltiplos documentos associados, incluindo material suplementar, resumo executivo e resumos das mensagens principais [9].\nO objetivo deste artigo não é resumir a Diretriz KDIGO 2024 para DRC, mas, em nome do grupo European Renal Best Practice (ERBP) da European Renal Association (ERA), destacar alguns dos pontos novos e relevantes, especialmente no contexto europeu. Dado o campo em rápida evolução e expansão do tratamento para DRC [por exemplo, os dados do estudo FLOW sobre a semaglutida, um agonista do receptor do peptídeo semelhante ao glucagon-1 (GLP-1ra), na progressão da doença renal [11], publicados após a Diretriz KDIGO 2024 para DRC], optamos por focar no calcanhar de Aquiles remanescente do esforço global para melhorar o cuidado e os desfechos da DRC — o primeiro passo para o manejo eficaz da doença — a avaliação e a análise de risco em pessoas com DRC."
+    },
+    {
+      "section_index": 3,
+      "title": "AVALIAÇÃO DA DRC",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Os avanços nos tratamentos nefroprotetores e direcionados para a DRC, juntamente com a maior disponibilidade de ferramentas diagnósticas de precisão, como testes genéticos, painéis imunológicos e novos biomarcadores, exigiram uma abordagem renovada para a avaliação da DRC. A classificação CGA, que considera a causa da DRC (C), a taxa de filtração glomerular (G) e o grau de albuminúria (A), introduzida pela Diretriz KDIGO 2012 para DRC [10], permanece como a pedra angular da avaliação da DRC."
+    },
+    {
+      "section_index": 4,
+      "title": "Causa da DRC",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A Diretriz KDIGO 2024 para DRC dá ênfase específica ao componente de causa (C) da classificação CGA, frequentemente negligenciado. Embora a histologia deva ser obtida sempre que possível, outras ferramentas diagnósticas de precisão, como os testes genéticos, também são promovidas. Mais de 10% das pessoas com DRC têm uma causa genética subjacente, e a identificação de genes acionáveis por meio de testes genéticos pode impactar significativamente o manejo clínico desses pacientes [12–16]. Além disso, obter tal diagnóstico em uma pessoa pode facilitar a detecção precoce e o manejo adequado em outros membros da família. Essa abordagem exigirá uma força de trabalho bem capacitada e com experiência em genética renal [17]. Deve-se reconhecer também que, embora os custos dos testes genéticos estejam diminuindo, a acessibilidade ainda pode ser limitada em algumas regiões, e a interpretação de variantes de significado incerto pode apresentar desafios. Com o tempo, a importância de estabelecer um diagnóstico genético pode aumentar à medida que surgem mais terapias-alvo diretas. Isso é ilustrado pelo inaxaplin, uma pequena molécula que reduz significativamente a proteinúria em indivíduos com variantes de ganho de função nos genes que codificam dois alelos de risco da apolipoproteína L1 (APOL1) (G1 ou G2) [18]."
+    },
+    {
+      "section_index": 5,
+      "title": "Estimativa da TFG com creatinina e/ou cistatina C",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Embora a taxa de filtração glomerular estimada baseada em creatinina (eGFRcr) ainda seja sugerida como a primeira abordagem em adultos com risco de doença renal crônica (DRC), as novas diretrizes promovem o uso da combinação da TFGe baseada em creatinina sérica e cistatina C (eGFRcr-cys) quando maior precisão é necessária. A eGFRcr-cys demonstrou ser superior para distinguir os estágios de risco da TFGe pelo CKD-Prognosis Consortium (CKD-PC) [19] e mais precisa em comparação à TFG medida (mGFR) em situações clínicas de discordância entre ambos os marcadores de filtração [20–22]. A eGFRcr-cys deve ser considerada, no mínimo, em situações nas quais a TFGe obtida apenas pela creatinina sérica possa estar sujeita a erro (por exemplo, perda/desgaste muscular, dietas especiais, doença grave) e/ou quando maior precisão for necessária para a tomada de decisão clínica (por exemplo, medicamentos com índice terapêutico estreito ou alta toxicidade). No entanto, os desafios na implementação incluem o acesso ao teste de cistatina C, os custos e o tempo de liberação do resultado no mesmo dia. Situações em que a cistatina C é menos confiável (por exemplo, alta renovação celular em hematologia) ainda não estão totalmente documentadas."
+    },
+    {
+      "section_index": 6,
+      "title": "Escolha da equação para estimar a TFG",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A Diretriz de DRC do KDIGO 2024 enfatiza que a raça, que não é uma variável biológica, mas um construto social, não deve ser incluída como covariável em uma equação de TFGe. No entanto, promover o uso de uma fórmula em detrimento de outra em nível internacional continua sendo delicado e complexo. Em vez de ser prescritiva, a Diretriz de DRC do KDIGO 2024 defende o uso da equação validada com melhor ajuste dentro das regiões geográficas (continentes, países ou regiões). Para esse fim, ela fornece uma lista de equações validadas que passaram por desenvolvimento e validação rigorosos e que demonstram precisão adequada em comparação com a TFG medida (mGFR), com pelo menos 90% dos valores de TFGe dentro de ±30% (P30) da mGFR. Isso leva a uma variedade de escolhas, com a possibilidade de usar, por exemplo, equações desenvolvidas pela colaboração Chronic Kidney Disease Epidemiology (CKD-EPI) ou equações desenvolvidas pelo European Kidney Function Consortium (EKFC), ou sua média — sem mencionar as modificações adicionais desenvolvidas para regiões específicas.\nEmbora consideremos um avanço abraçar a diversidade, o panorama resultante é complexo e desafiador para o cuidado de rotina, formuladores de políticas e pesquisa. Em discussões acadêmicas, há uma comparação inevitável de precisão entre as equações, mas, na verdade, todas essas equações são excelentes e apresentam um desempenho bastante bom, apesar da considerável variação natural dos marcadores de filtração. Decisões clínicas para iniciar ou interromper tratamentos provavelmente não variariam muito com uma ou outra equação e, quando a precisão é necessária, somos chamados a utilizar melhores marcadores de filtração da mGFR. O mais importante para o paciente individual é usar a mesma equação de forma consistente para monitorar sua função renal.\nPara remover o coeficiente de raça, os EUA adotaram imediatamente a equação CKD-EPI 2021 [23, 24]. Essa equação, contudo, apresenta desempenho inferior em comparação com a versão anterior em populações europeias, particularmente entre indivíduos brancos [23–25]. Imitar nossos colegas americanos e implementar universalmente a CKD-EPI 2021 na Europa pode não ser o ideal, ao introduzir menor precisão em nossa população predominantemente não negra. Além disso, quase todos os países europeus não utilizavam o coeficiente de raça para a equação CKD-EPI de 2009, e o argumento para mudar para uma equação menos precisa a fim de remover um coeficiente não utilizado parece pouco convincente [26]. Adicionalmente, a mudança de equações também afeta a carga da doença e a formulação de políticas. Por exemplo, em um sistema de saúde do Norte da Europa, a prevalência de DRC estágios 3–5 diminuiu de 5,1% para 3,8% ao utilizar essa nova equação [25].\nMais recentemente, as equações do EKFC foram desenvolvidas e validadas principalmente em indivíduos europeus e baseadas em creatinina [27], ou em cistatina C sem considerar sexo ou raça [28]. Ter um vasto leque de equações cria o problema da escolha, o que exige um consenso em meio à diversidade dos países europeus. O fato de os países europeus utilizarem a CKD-EPI 2009 ou a EKFC pode complicar estudos epidemiológicos ao prejudicar a comparabilidade, representaria um desafio para ensaios clínicos (com recrutamento baseado em diferentes estimativas de TFGe entre países) e dificultaria o acompanhamento de pacientes que se mudam entre países."
+    },
+    {
+      "section_index": 7,
+      "title": "Testes no ponto de atendimento (POCT)",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A Diretriz de DRC do KDIGO 2024 endossa os testes no ponto de atendimento (POCT) para dosagens de creatinina, dada a conveniência associada a isso em alguns cenários, atribuindo menor valor à precisão diagnóstica. Dada a necessidade de melhorar a taxa de detecção da DRC na comunidade, mesmo na Europa, onde a maioria dos sistemas de saúde é relativamente robusta, o POCT pode ser uma ferramenta importante para melhorar as taxas de identificação de casos. O POCT para a relação albumina-creatinina urinária (uACR) pode ser igualmente conveniente e permitiria um estadiamento mais completo da DRC em indivíduos adequadamente selecionados [29].\nOs principais pontos de prática da Diretriz de DRC do KDIGO 2024 estão resumidos na Tabela 1. Uma discussão detalhada da precisão dos dispositivos de POCT para creatinina e uACR está além do escopo deste artigo, mas, conforme discutido na Diretriz de DRC do KDIGO 2024, é importante destacar as potenciais desvantagens, especialmente em regiões onde os recursos podem permitir testes mais precisos. Dadas as preocupações relevantes quanto à precisão dos diversos dispositivos tanto para creatinina quanto para albuminúria, os potenciais benefícios e danos devem ser considerados e individualizados. Como em qualquer exame, é importante que o teste seja realizado quando indicado, em pacientes com risco de DRC. É importante ressaltar que o diagnóstico de DRC não pode ser feito com base em um único exame e deve ser confirmado por meio de consulta nefrológica em caso de suspeita de DRC avançada ou pela repetição do exame em indivíduos com TFGe mais elevada e/ou níveis mais baixos de albuminúria.\nOs potenciais benefícios do POCT, conforme delineado na Diretriz de DRC do KDIGO 2024, incluem a conveniência para o paciente e a rapidez na obtenção do resultado do exame, o que permite a realização de testes em ambientes não clínicos (casas de repouso, áreas remotas). Para os indivíduos, a conveniência pode superar as preocupações com a precisão. Em crianças, o volume mínimo de sangue necessário pode ser uma vantagem adicional, especialmente se utilizado para exames de acompanhamento após o estabelecimento do diagnóstico. A precisão aprimorada abaixo de uma TFGe de 30 mL/min/1,73 m² aumentou o valor do POCT para aqueles que mais necessitam de um diagnóstico rápido [30].\nO POCT pode, contudo, estar associado a danos potenciais, incluindo sobrediagnóstico e subdiagnóstico relacionados às preocupações com a precisão. Estes podem diferir entre os dispositivos. A tendência do POCT para creatinina de ‘sobrediagnosticar’ o estágio da DRC [30] pode ser benéfica do ponto de vista clínico em termos de menos casos perdidos; no entanto, o sobrediagnóstico pode causar ansiedade desnecessária em alguns pacientes. É importante que diretrizes clínicas e/ou fluxos de encaminhamento estejam implementados para garantir o acompanhamento e o manejo adequados."
+    },
+    {
+      "section_index": 8,
+      "title": "AVALIAÇÃO DE RISCO EM PESSOAS COM DRC",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Um resumo das declarações de recomendação e dos pontos de prática da Diretriz de DRC do KDIGO 2024 sobre a avaliação de risco em pessoas com DRC é apresentado na Tabela 2."
+    },
+    {
+      "section_index": 9,
+      "title": "Monitoramento da DRC",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "O monitoramento da taxa de filtração glomerular estimada (TFGe) e da albuminúria em adultos e crianças com doença renal crônica (DRC) é importante não apenas para atualizar o estadiamento para fins de prognóstico, mas também para orientar as decisões clínicas. Como a classificação de estadiamento da DRC do KDIGO baseada na TFGe e na albuminúria se baseia no risco futuro de falência renal, sua recomendação é monitorar com maior frequência aqueles com maior risco de progressão (por exemplo, sugerem monitorar a função renal e a albuminúria uma vez por ano em pessoas com DRC G1A2, mas três vezes por ano em pessoas com DRC G1A3, considerando até mesmo aumentar essa frequência dependendo da etiologia subjacente da DRC). Embora a recomendação faça sentido, o desafio reside em sua implementação. Os sistemas de saúde europeus, assim como em outras partes do mundo, são afetados por um grave sub-reconhecimento da DRC [5, 31–34]. Embora a creatinina seja dosada nos serviços de saúde por diversas indicações (e na maioria dos sistemas de saúde europeus a TFGe seja relatada automaticamente), o rastreamento e o monitoramento da albuminúria ainda representam o gargalo [35]. Por exemplo, em uma avaliação norte-europeia dos processos de cuidado da DRC, apenas cerca de um terço dos pacientes com DRC incidente nos estágios 3–5 recebeu monitoramento da albuminúria nos 18 meses seguintes [36]. Estratégias para melhorar as taxas de monitoramento poderiam envolver campanhas educativas para a atenção primária e médicos generalistas, bem como para indivíduos com alto risco de DRC. De fato, a Diretriz de DRC KDIGO 2024 fornece de forma útil uma lista de indivíduos em risco (Tabela 3). Incentivos econômicos demonstraram sucesso no Reino Unido para melhorar as taxas de monitoramento [37]. Em cenários com menor acesso a serviços laboratoriais, a utilização de novas e precisas ferramentas de teste no ponto de atendimento (POCT) também pode ser potencialmente útil."
+    },
+    {
+      "section_index": 10,
+      "title": "Definição da progressão da DRC",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Classicamente, a progressão rápida da DRC tem sido definida como uma perda de >5 mL/min/ano. A Diretriz de DRC KDIGO 2024 evita definir quaisquer limiares, argumentando que qualquer piora pode refletir a deterioração da saúde renal. Em vez disso, fornece-se orientação para apreciar melhor a variação biológica aleatória intraindividual na TFGe e na albuminúria: uma alteração na TFGe de >20% ou uma duplicação da relação albumina/creatinina urinária (uACR) em um exame subsequente excede a variabilidade esperada e justifica avaliação. Embora essa definição se concentre mais amplamente em como interpretar as alterações na função renal durante o monitoramento do paciente, podemos perder o denominador do tempo. Sem considerar o tempo entre ambos os exames subsequentes, não temos uma noção sobre a velocidade desse declínio.\nO início de terapias hemodinamicamente ativas, como inibidores da enzima conversora de angiotensina, bloqueadores dos receptores de angiotensina II, antagonistas não esteroidais dos receptores mineralocorticoides (nsMRA), agonistas do receptor de GLP-1 (GLP-1ra) e inibidores do cotransportador sódio-glicose 2 (SGLT2i), resulta em ‘quedas’ transitórias de curto prazo na TFGe de uma magnitude de 10%–30%. A Diretriz de DRC KDIGO 2024 recomenda a revisão das causas subjacentes e o monitoramento rigoroso em pacientes com reduções da TFGe de >30% durante os primeiros 3 meses de terapia com esses agentes. No entanto, os profissionais de saúde devem evitar o impulso de suspender esses agentes nefroprotetores, particularmente porque essas ‘quedas’ iniciais são tipicamente reversíveis e não constituem uma indicação de toxicidade medicamentosa [38, 39], especialmente considerando que os potenciais benefícios clínicos são consideráveis [40]."
+    },
+    {
+      "section_index": 11,
+      "title": "Escores de risco",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Uma inovação significativa da Diretriz de DRC KDIGO 2024 refere-se à introdução de escores de risco para a personalização do cuidado. Embora o mapa de calor tradicional de estadiamento do KDIGO ilustre riscos em nível populacional, o verdadeiro risco individual de um determinado paciente é determinado não apenas por sua TFGe ou albuminúria, mas também pela etiologia subjacente da DRC, características demográficas, comorbidades (especialmente doença cardiovascular) e outros fatores, incluindo estilo de vida, nível socioeconômico, estado nutricional e eventos intercorrentes. A predição de risco individual em nefrologia usando equações de risco precisas e validadas externamente tem o potencial de ajudar a embasar decisões clínicas fundamentais e melhorar o diálogo entre paciente e profissional de saúde.\nRefletimos que o panorama dos escores de risco em nefrologia está mudando rapidamente. A Diretriz de DRC KDIGO 2024 menciona quatro escores de risco validados externamente para falência renal [41–44], mas desde a publicação das diretrizes novos escores surgiram [45] (Tabela 3). Discussões acadêmicas podem girar em torno de pequenas melhorias na predição de um escore em relação a outro. Do ponto de vista clínico, todos eles tendem a oferecer excelente precisão, e as diferenças de desempenho devem ser avaliadas dentro do contexto da alternativa, que frequentemente é não utilizar nenhum. Afinal, características como idade avançada, hipertensão, TFGe baixa e albuminúria, que são comuns a todos os escores de risco, capturam em grande parte os riscos renais futuros do paciente. Entre as equações validadas disponíveis, a Kidney Failure Risk Equation (KFRE) teve até o momento a maior penetração no cuidado de rotina: muitos sistemas de saúde norte-americanos [46, 47] e o National Health Service no Reino Unido [48] integraram o relato da KFRE nos prontuários médicos eletrônicos. No entanto, ainda não temos conhecimento de que essas ferramentas estejam sendo muito utilizadas na prática de cuidado de rotina de outros países europeus, e esperamos que esta declaração da diretriz contribua para uma mudança de paradigma.\nAo tentar a implementação, dois aspectos devem ser mantidos em mente. Primeiro, a validação e a recalibração dos escores de risco são idealmente necessárias para melhor adaptação aos riscos basais de cada país/região/cenário. Assim, incentivamos esse tipo de pesquisa nos países europeus para garantir o melhor desempenho preditivo. Contudo, assim como na escolha de qual equação de TFGe utilizar, faz sentido garantir alguma uniformidade em toda a Europa para facilitar pesquisas epidemiológicas, ensaios clínicos e o planejamento de saúde pública. Segundo, as equações de risco são desenvolvidas dentro de uma população específica (por exemplo, DRC estágios 4–5) e para predizer um desfecho específico (por exemplo, terapia renal substitutiva; TRS [KRT]). A aplicação desses escores em outras populações (por exemplo, DRC estágios 1–2) ou desfechos (por exemplo, encaminhamento para cuidados nefrológicos) deve ser evitada. Embora seja uma afirmação óbvia, o relato automático nos sistemas de saúde sem consideração desse detalhe pode fornecer estimativas de risco incorretas e induzir decisões clínicas equivocadas.\nOs escores de risco destinam-se a auxiliar e apoiar as decisões clínicas e as discussões com os pacientes, mas não a substituir o julgamento clínico. A Diretriz de DRC KDIGO 2024 fornece uma série de pontos de prática sugerindo limiares da KFRE para motivar decisões como o encaminhamento para nefrologista ou cuidado interprofissional, ou o planejamento de acesso vascular. Embora bem-intencionados, esses limiares são sugestões que requerem validação. Em um estudo de validação sueco, a utilidade do uso de KFRE >40% e KFRE >50% para o planejamento de acesso vascular foi consideravelmente maior em comparação com o limiar de TFGe mais tradicionalmente utilizado de <15 mL/min/1,73 m² [49]. Mais trabalhos nessa linha podem aumentar nossa confiança e experiência na integração de escores de risco em nossa prática clínica de rotina europeia. No entanto, atualmente faltam evidências de que o uso de equações baseadas em risco leve a melhores desfechos ou à melhor experiência do paciente, sendo necessários mais estudos sobre isso. A Diretriz de DRC KDIGO 2024 encerra esta seção incentivando-nos a utilizar também escores de predição de risco de doença cardiovascular para ajudar a embasar o prognóstico cardiovascular e a comunicação adicional com cardiologistas."
+    },
+    {
+      "section_index": 12,
+      "title": "MODELOS IDEAIS DE CUIDADO",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Os componentes de um modelo ideal de cuidado para pacientes com DRC incluem o encaminhamento e a avaliação oportunos desses pacientes por uma equipe de saúde especializada, o reconhecimento e o manejo prontos dos sinais e sintomas relacionados à DRC, a melhoria do acesso aos sistemas de saúde, a otimização das melhores opções terapêuticas disponíveis e o fornecimento de cuidados de suporte. A Diretriz de DRC KDIGO 2024 é significativa ao apontar a necessidade de atenção especial para otimizar os modelos de cuidado com base na avaliação de risco e nos contextos locais/capacidade da força de trabalho. O encaminhamento precoce é de suma importância, pois, quando seguido por manejo adequado, leva a uma progressão mais lenta da DRC, melhor controle da pressão arterial, maior probabilidade de receber acesso vascular permanente antes da terapia renal substitutiva (KRT), transplante preemptivo, menores custos relacionados à saúde, internações hospitalares mais curtas e menores taxas de mortalidade [50, 51]. Os médicos devem focar mais nos sintomas pouco reconhecidos relacionados à uremia na DRC, que podem impactar a qualidade de vida e exacerbar a morbidade, incluindo dor óssea e/ou articular, mobilidade restrita, fadiga, má qualidade do sono, prurido, disfunção sexual e redução do apetite, incluindo ferramentas de triagem para desnutrição. Embora os nefrologistas estejam no centro do cuidado especializado para esses pacientes, equipes de cuidado multidisciplinar compostas por enfermeiros, assistentes sociais, farmacêuticos, especialistas em nutrição, especialistas em endocrinologia e cardiologia e psicólogos têm levado a desfechos superiores [52, 53]."
+    },
+    {
+      "section_index": 13,
+      "title": "CONSIDERAÇÕES ESPECIAIS COM BASE NA IDADE AVANÇADA E EXPECTATIVAS REPRODUTIVAS",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Em uma seção separada, em contraste com as diretrizes de 2012, a Diretriz de DRC de 2024 discute diversas populações especiais que devem ser consideradas, especialmente aquelas em idade avançada [10]. Isso reflete os importantes desafios no manejo da DRC avançada nessa população (Fig. 1). A avaliação da TFGe (eGFR) pode ser enganosa, pois as equações baseadas em creatinina podem ser imprecisas devido à sarcopenia [54] e a qualidade de vida pode ser priorizada em relação à vantagem de sobrevida [55]; portanto, o diagnóstico adequado e a tomada de decisão compartilhada são fundamentais.\nOs efeitos deletérios da DRC sobre a saúde reprodutiva e os desfechos gestacionais estão bem estabelecidos [56], havendo uma clara necessidade de discussão com indivíduos que consideram a gravidez. Embora a Diretriz de DRC KDIGO 2024 tenha dado um passo à frente ao identificar múltiplas populações especiais que potencialmente diferem em termos de manejo da DRC, é importante enfatizar que o conhecimento atual sobre as abordagens ideais de cuidado nesses grupos específicos de pacientes é limitado e as recomendações baseadas em evidências são fracas, destacando a necessidade definitiva de estudos futuros."
+    },
+    {
+      "section_index": 14,
+      "title": "DRC EM HOMENS E MULHERES",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Embora esteja se tornando cada vez mais claro que a DRC é mais comum entre mulheres do que entre homens, pelo menos em parte devido à sua maior expectativa de vida [57, 58], ainda parecem existir grandes diferenças em termos de detecção, monitoramento, encaminhamento e taxas de eventos adversos relacionados à terapia [36]. Em um estudo do Norte da Europa, mulheres com DRC recém-detectada tiveram menor probabilidade de ter sua função renal monitorada, receber um diagnóstico clínico, ser encaminhadas para acompanhamento com nefrologista ou iniciar tratamento antiproteinúrico em comparação com homens em condições equivalentes [36]. Tais diferenças são preocupantes e devem ser investigadas mais a fundo (e, se presentes, corrigidas) em outros países."
+    },
+    {
+      "section_index": 15,
+      "title": "CONSIDERAÇÕES ESPECIAIS EM CRIANÇAS E ADULTOS JOVENS",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A Diretriz de DRC KDIGO 2024 fornece uma abordagem informada por evidências para a avaliação, prevenção, tratamento e cuidado holístico de crianças e adultos jovens com DRC, promovendo o cuidado individualizado ao longo da vida. A etiologia subjacente da DRC, as trajetórias da DRC, as complicações relacionadas à DRC e a carga da doença, bem como a prestação de cuidados, diferem entre a DRC de início na infância e na idade adulta. As recomendações pediátricas estão incorporadas ao longo de toda a diretriz. Assim como nos adultos, resumimos aqui as principais recomendações na avaliação e na avaliação de risco em crianças e adultos jovens com DRC. Em geral, as mesmas considerações feitas para adultos aplicam-se às crianças no contexto europeu."
+    },
+    {
+      "section_index": 16,
+      "title": "Estimativa da TFG",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Uma equação validada, como a CKD-EPI ou a equação Chronic Kidney Disease in Children under 25 (CKiD U25) [59], deve ser usada para estimar a TFG. Esta última equação foi desenvolvida e validada em populações pediátricas e de adultos jovens com DRC, incluindo pessoas brancas, hispânicas e negras, bem como em populações europeias. Outra equação pediátrica de TFGe comumente utilizada, a equação EKFC [27], foi desenvolvida em uma coorte europeia e tem a vantagem de não exigir medições de estatura, mas incluiu apenas uma pequena proporção de crianças com DRC. Todas as equações validadas baseiam-se em uma combinação de creatinina e/ou cistatina C.\nEm crianças com baixa massa muscular (como aquelas com distúrbios metabólicos, doenças neuromusculares ou desnutrição grave), deve-se usar uma equação de estimativa da TFGe baseada em cistatina C, pois as equações baseadas em creatinina podem fornecer valores falsamente elevados."
+    },
+    {
+      "section_index": 17,
+      "title": "O que é uma TFG normal",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Embora a nefrogênese seja concluída até as 36 semanas de vida intrauterina, a função renal aumenta ao longo da lactância até a primeira infância. Intervalos de normalidade para a TFGe adequados à idade e à gestação devem ser utilizados em crianças menores de 2 anos de idade [60].\nUma nova recomendação foi adicionada à diretriz enfatizando que crianças e adolescentes devem ter excelente função renal. Ela estabelece que uma TFGe abaixo de 90 mL/min/1,73 m² pode ser sinalizada como ‘baixa’ em crianças e adolescentes com mais de 2 anos de idade. Isso se baseia em um estudo que mostra a trajetória de declínio da TFGe [61] e destaca a necessidade de avaliação e tratamento cuidadosos para atenuar a progressão da DRC ao longo da vida. Este é um ponto-chave que nunca é demais enfatizar."
+    },
+    {
+      "section_index": 18,
+      "title": "Monitoramento da TFG",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "O monitoramento frequente da função renal é necessário durante os períodos de crescimento rápido na puberdade, pois a função renal pode declinar rapidamente naqueles com TFGe baixa [62]. Uma trajetória de TFGe preservada ou até mesmo de hiperfiltração é comum durante a infância devido às excelentes reservas renais, mas essas reservas podem se esgotar durante a adolescência ou no início da vida adulta."
+    },
+    {
+      "section_index": 19,
+      "title": "Testes para albuminúria/proteinúria",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Recomenda-se testar tanto a relação proteína/creatinina urinária (uPCR) quanto a relação albumina/creatinina urinária (uACR) no rastreamento inicial em crianças, pois elas têm maior probabilidade de apresentar proteinúria tubular (por exemplo, β2-microglobulina). Para o rastreamento subsequente, pode-se utilizar o teste mais apropriado, tendo em mente que a uPCR varia com a idade e o tamanho corporal [63]."
+    },
+    {
+      "section_index": 20,
+      "title": "Diagnóstico da causa da DRC",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Crianças e jovens com insuficiência renal, especialmente aqueles pertencentes a famílias consanguíneas, têm maior probabilidade de apresentar uma causa genética para sua doença renal do que os adultos. Quando o teste genético é viável, a biópsia renal pode ser evitada em algumas circunstâncias.\nEm resumo, crianças com doença renal crônica (DRC) constituem uma coorte de ‘doença rara’. Dados observacionais e de ensaios clínicos de alta qualidade permanecem escassos, com as decisões de manejo frequentemente extrapoladas a partir de dados de adultos. Ensaios clínicos em coortes de DRC na infância são essenciais, incluindo ensaios clínicos dos novos medicamentos que retardam a progressão da DRC, como os SGLT2i, GLP-1ra e nsMRA."
+    },
+    {
+      "section_index": 21,
+      "title": "CONSIDERAÇÕES FINAIS",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Já se passaram mais de 12 anos desde o lançamento da Diretriz KDIGO 2012 para DRC e, portanto, a Diretriz KDIGO 2024 para DRC é uma atualização oficial muito bem-vinda. No entanto, apesar do tempo decorrido, é lamentável que a conscientização, o diagnóstico e a codificação da DRC permaneçam muito baixos nos países europeus e globalmente. Os motivos dessa falta de conscientização sobre a necessidade de diagnóstico e monitoramento da DRC — apesar de a estimativa da taxa de filtração glomerular (GFR) e da razão albumina/creatinina urinária (uACR) estar consagrada há muitos anos não apenas em todas as diretrizes de DRC, mas também em várias outras diretrizes, incluindo as de diabetes [64, 65], hipertensão [66, 67] e doença cardiovascular [68] — não são realmente compreendidos. Contudo, é provável que múltiplas barreiras combinadas contribuam para manter a situação atual [69]. Vivemos em uma era na qual dispomos agora de múltiplos tratamentos que podem reduzir a progressão da DRC e modificar o risco associado mais importante de morbidade e mortalidade cardiovascular. A importância da identificação precoce e precisa de indivíduos com DRC é agora maior do que nunca.\nEssa aparente falta de conscientização dentro dos sistemas de saúde sobre a importância da DRC precisa ser enfrentada como uma prioridade urgente de saúde em toda a Europa. Ao mesmo tempo em que se aborda a falta de conscientização sobre a DRC entre os profissionais de saúde em geral, parece sensato que as pessoas preocupadas com seus rins por qualquer motivo, e especialmente aquelas consideradas em risco de DRC, sejam capacitadas a buscar orientação clínica e a realizar exames para avaliar a saúde renal. A Diretriz KDIGO 2024 para DRC fornece, de forma útil, orientações específicas sobre isso (Tabela 3). De modo geral, a Diretriz KDIGO 2024 para DRC deve ser vista como muito mais do que apenas mais um documento. Ela deve ser encarada como um chamado à ação em toda a Europa para melhorar a prevenção, a detecção e o tratamento da DRC. As diretrizes são muito mais do que apenas palavras."
+    },
+    {
+      "section_index": 22,
+      "title": "AGRADECIMENTOS",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A European Renal Best Practice (ERBP) é um órgão oficial da European Renal Association (ERA)."
+    },
+    {
+      "section_index": 23,
+      "title": "Informações dos Colaboradores",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Fotini Iatridi, Primeiro Departamento de Nefrologia, Hippokration Hospital, Aristotle University of Thessaloniki, Tessalônica, Grécia.\nJuan Jesus Carrero, Departamento de Epidemiologia Médica e Bioestatística, Karolinska Institutet, Divisão de Nefrologia, Departamento de Ciências Clínicas, Danderyd Hospital, Estocolmo, Suécia.\nEmilie Cornec-Le Gall, University Brest, Inserm, UMR 1078, GGB, CHU Brest, Centre de Références Maladies Rénales Héréditaires de L'enfant et de L'adulte MARHEA, Brest, França.\nMehmet Kanbay, Divisão de Nefrologia, Departamento de Medicina, Koç University School of Medicine, Istambul, Turquia.\nValerie Luyckx, University Children's Hospital Zurich; Departamento de Saúde Pública e Saúde Global, Instituto de Epidemiologia, Bioestatística e Prevenção, University of Zurich; Divisão Renal, Brigham and Women's Hospital, Harvard Medical School, Boston, MA; Departamento de Pediatria e Saúde Infantil, University of Cape Town.\nRukshana Shroff, Unidade de Nefrologia Pediátrica, University College London Great Ormond Street Hospital for Children e Institute of Child Health, Londres, Reino Unido.\nCharles J Ferro, Departamento de Medicina Renal, University Hospitals Birmingham e Instituto de Ciências Cardiovasculares, University of Birmingham, Birmingham, Reino Unido."
+    },
+    {
+      "section_index": 24,
+      "title": "FINANCIAMENTO",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Nenhum financiamento específico foi recebido para a redação deste artigo."
+    },
+    {
+      "section_index": 25,
+      "title": "CONTRIBUIÇÕES DOS AUTORES",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Todos os autores contribuíram com seções do manuscrito e revisaram criticamente e aprovaram todo o manuscrito antes da submissão."
+    },
+    {
+      "section_index": 26,
+      "title": "DATA AVAILABILITY STATEMENT",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Not applicable.",
+      "translation_pending": true
+    },
+    {
+      "section_index": 27,
+      "title": "CONFLICT OF INTEREST STATEMENT",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "C.J.F. has received speaker and consulting fees from Bayer and CSL Vifor. J.J.C. reports funding to Karolinska Institutet by AstraZeneca, Astellas, Vifor Pharma, MSD, Boehringer Ingelheim and NovoNordisk; and speaker and consulting fees from Fresenius Kabi and AstraZeneca. V.L. has received royalties as editor of The Kidney.",
+      "translation_pending": true
+    },
+    {
+      "section_index": 28,
+      "title": "Data Availability Statement",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Not applicable.",
+      "translation_pending": true
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "",
+        "KDIGO practice point",
+        "Sensitivity (%)",
+        "Specificity (%)",
+        "Comments"
+      ],
+      "rows": [
+        [
+          "Practice point 1.4.1",
+          "Whenever a POCT device is used for creatinine and urine albumin testing, ensure that the same pre-analytical, analytical and post-analytical quality criteria relating to the specimen collection and performance of the device, including external quality assessment, and the interpretation of the result is used",
+          "73.9 to 86.1 across the 3 best-performing devices for eGFR <30 mL/min/1.73 m2 [29]",
+          "98.9 to 99.2, across the 3 best performing devices for eGFR <30 mL/min/1.73 m2 [29]",
+          "Accuracy of the POCT devices has in general been deemed ‘acceptable’ but is variable. The accuracy appears greater at an eGFR <30 mL/min/1.73 m2 but is lower at higher eGFRPOCT creatinine can be utilized to rapidly assess eGFR, in some cases generated automatically by the device. The caveat of accuracy must be considered, and the risk of inaccuracy should be carefully considered in the individual patientBenefits and harms must be considered in the contexts of the available resources and the individual patient circumstancesSingle values for creatinine and albuminuria should not be utilized to diagnose CKD, repeat testing is require for confirmationCost-effectiveness is largely unknown"
+        ],
+        [
+          "Practice point 1.4.2",
+          "Where a POCT device for creatinine testing is being used, generate an estimate of GFR. Use the equation consistent with that used within the region",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Practice point 1.4.3",
+          "Where a POCT device is being used for albuminuria testing, the capability of also analysing creatinine and producing an ACR is important. Assess the ability of the POCT ACR devices to produce a positive result in 85% of people with significant albuminuria (ACR ≥30 mg/g or ≥3 mg/mmol), as part of the evaluation and consideration of using the device",
+          "Semiquantitative test: 76 (95% CI 63–86); quantitative test: 96 (95% CI 78–99) [28]",
+          "For uACR ≥30 mg/g (≥3 mg/mmol): 17.5–99.5For uACR ≥30 mg/g (≥3 mg/mmol): 30–98.7For uPCR >200 mg/g (>20 mg/mmol): 80.8–96.9For uPCR >500 mg/g (>50 mg/mmol) 75.6–95.2Semiquantitative test: 93 (95% CI 84–97)Quantitative test: 99 (95% CI 93–99) [28]",
+          ""
+        ]
+      ]
+    },
+    {
+      "table_index": 2,
+      "page": 1,
+      "headers": [
+        "2.1 Overview on monitoring for progression of CKD based upon GFR and ACR categories"
+      ],
+      "rows": [
+        [
+          "Practice point 2.1.1: Assess albuminuria in adults, or albuminuria/proteinuria in children, and GFR at least annually in people with CKD",
+          "In agreement with 2012 KDIGO CKD Guideline"
+        ],
+        [
+          "Practice point 2.1.2: Assess albuminuria and GFR more often for individuals at higher risk of CKD progression when measurement will impact therapeutic decisions.",
+          ""
+        ],
+        [
+          "Practice point 2.1.3: For people with CKD, a change in eGFR of >20% on a subsequent test exceeds the expected variability and warrants evaluation",
+          "Introducing cutoffs for eGFR change, in general and in patients initiating haemodynamically active therapies, which should prompt further evaluation"
+        ],
+        [
+          "Practice point 2.1.4: Among people with CKD who initiate haemodynamically active therapies, GFR reductions of >30% on subsequent testing exceed the expected variability and warrant evaluation",
+          ""
+        ],
+        [
+          "Practice point 2.1.5: For albuminuria monitoring of people with CKD, a doubling of the ACR on a subsequent test exceeds laboratory variability and warrants evaluation",
+          "Defining a doubling in albuminuria or more as exceeding the expected variability and warranting evaluation"
+        ],
+        [
+          "2.2 Risk prediction in people with CKD"
+        ],
+        [
+          "Recommendation 2.2.1: In people with CKD G3–G5, we recommend using an externally validated risk equation to estimate the absolute risk of kidney failure (1A)",
+          "Highlights the need and potential benefits on the use of validated risk equations to estimate the absolute risk of outcomes for each individual and enable a personalized care plan for people with CKD"
+        ],
+        [
+          "Practice point 2.2.1: A 5-year kidney failure risk of 3%–5% can be used to determine need for nephrology referral in addition to criteria based on eGFR or urine ACR, and other clinical considerations",
+          ""
+        ],
+        [
+          "Practice point 2.2.2: A 2-year kidney failure risk of >10% can be used to determine the timing of multidisciplinary care in addition to eGFR-based criteria and other clinical considerations",
+          ""
+        ],
+        [
+          "Practice point 2.2.3: A 2-year kidney failure risk threshold of >40% can be used to determine the modality education, timing of preparation for KRT including vascular access planning or referral for transplantation, in addition to eGFR-based criteria and other clinical considerations",
+          ""
+        ],
+        [
+          "Practice point 2.2.4: Note that risk prediction equations developed for use in people with CKD G3–G5, may not be valid for use in those with CKD G1–G2",
+          ""
+        ],
+        [
+          "Practice point 2.2.5: Use disease-specific, externally validated prediction equations in people with immunoglobulin A nephropathy and autosomal dominant polycystic kidney disease",
+          ""
+        ],
+        [
+          "Practice point 2.2.6: Consider the use of eGFRcys in some specific circumstances",
+          ""
+        ],
+        [
+          "2.3 Prediction of cardiovascular risk in people with CKD"
+        ],
+        [
+          "Practice point 2.3.1: For cardiovascular risk prediction to guide preventive therapies in people with CKD, use externally validated models that are either developed within CKD populations or that incorporate eGFR and albuminuria",
+          "Highlighting the potential benefits of the use of cardiovascular and mortality risk equations in the CKD population"
+        ],
+        [
+          "Practice point 2.3.2: For mortality risk prediction to guide discussions about goals of care, use externally validated models that predict all-cause mortality specifically developed in the CKD population",
+          ""
+        ]
+      ]
+    },
+    {
+      "table_index": 3,
+      "page": 1,
+      "headers": [
+        "Equation",
+        "Variables",
+        "Population",
+        "Outcome",
+        "Discrimination",
+        "Website"
+      ],
+      "rows": [
+        [
+          "KFRE [41]",
+          "Age, sex, eGFR, ACR for 4-variable equation + calcium, phosphate, bicarbonate, albumin for 8-variable equation",
+          ">1 million patients with >10 000 events from more than 30 countries",
+          "Treated kidney failure at 2 and 5 years",
+          "0.88–0.91",
+          "www.kidneyfailurerisk.com; www.ckdpc.org/risk-models.html"
+        ],
+        [
+          "KPNW [42]",
+          "Age, sex, eGFR, albuminuria, systolic BP, antihypertensive use, diabetes, diabetic complications",
+          "39 103 patients with 1097 events from the Kaiser Permanente Health System (USA)",
+          "Kidney failure at 5 years",
+          "0.95",
+          ""
+        ],
+        [
+          "Landray et al. [43]",
+          "Sex, SCr, albuminuria, phosphate",
+          "595 patients from the CRIB and East Kent cohorts (UK)",
+          "Kidney failure",
+          "0.91",
+          ""
+        ],
+        [
+          "Z6 score [44]",
+          "SCr, albumin, cystatin C, urea, haemoglobin, uACR",
+          "7978 patients with 870 events from the German CKD study and validated in 3 additional European cohorts",
+          "Kidney failure at 5 years",
+          "0.89–0.92",
+          ""
+        ],
+        [
+          "KDpredict [45]",
+          "Age, sex, eGFR, uACR/uPCR, for 4-variable equation + diabetes, cardiovascular disease for 6-variable model",
+          "67 492 patients from Alberta Canada and validated in 17 528 patients from Denmark and 7740 patients from Scotland",
+          "Kidney failure at 2 and 5 years (and all-cause death)",
+          "0.88–0.94",
+          "http://kdpredict.com"
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The Kidney Disease: Improving Global Outcomes (KDIGO) 2024 Guideline for Identification and Management of Chronic Kidney Disease (CKD) is a welcome development, coming 12 years after the paradigm-changing 2012 guidelines. We are living in an unprecedented era in nephrology with novel therapies, including sodium-glucose cotransporter-2 inhibitors, glucagon-like peptide-1 receptor agonists and non-steroidal mineralocorticoid receptor antagonists, now being proven in multiple randomized controlled clinical trials to reduce both the progression of CKD and cardiovascular morbidity and mortality. The KDIGO 2024 CKD Guideline is aimed at a broad audience looking after children and adults with CKD and provide practical and actionable steps to improve care. This commentary reviews the guideline sections pertaining to the evaluation and risk assessment of individuals with CKD from a European perspective. We feel that despite the last guideline being published 12 years ago, and the fact that the assessment of CKD has been emphasized by many other national/international nephrology, cardiology and diabetology guidelines and societies, the diagnosis and treatment of CKD remains poor across Europe. As such, the KDIGO 2024 CKD Guideline should be seen as an urgent call to action to improve diagnosis and care of children and adults with CKD across Europe. We know what we need to do. We now need to get on and do it. Keywords: cardiovascular risk, children and young people, chronic kidney disease, guidelines"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 2,
+      "section_title": "INTRODUCTION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Chronic kidney disease (CKD) is a major global health priority affecting 10%–12% of the population (over 850 million people) with the number of affected individuals projected to increase rapidly over the next few decades [1–4]. The prevalence of CKD is higher in those over 60 years of age, as well as in individuals with increased body mass index, diabetes and hypertension [5]. Having CKD has significant negative implications for both life expectancy and quality of life, especially as a core component of the increasingly recognized cardio-kidney-metabolic multimorbidity syndrome [6–8]. The 2024 Report from the Global Burden of Diseases, Injuries, and Risk Factors Study using 2021 data shows that CKD is the 11th leading cause of death, with 1.53 million deaths [6], with a further 2.1 million cardiovascular deaths attributable to CKD [7]. CKD is also expected to rise from the 23rd leading cause of disease burden worldwide in 2022 to the 10th by 2050 [8]. However, much of the kidney disease burden globally, and its impact on outcomes of other conditions, remains uncounted, therefore these numbers are likely conservative estimates.\nThe new 2024 Kidney Disease: Improving Global Outcomes (KDIGO) Clinical Practice Guideline for the Evaluation and Management of CKD [9], 12 years on from the previous guideline in 2012 [10], are a very welcome update which emphasize both the advancements in the fields and the remaining gaps to fill. The document is an impressive text at 198 pages with 937 references, with multiple associated documents including supplementary material, executive summar"
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 2,
+      "section_title": "INTRODUCTION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "in the fields and the remaining gaps to fill. The document is an impressive text at 198 pages with 937 references, with multiple associated documents including supplementary material, executive summary and takeaway message summaries [9].\nThe purpose of this article is not to summarize the KDIGO 2024 CKD Guideline but, on behalf of the European Renal Best Practice (ERBP) group of the European Renal Association (ERA), to highlight some of what is new and relevant, especially in the European context. Given the rapidly evolving and expanding field of treatment for CKD [for example, the FLOW trial data on Semaglutide, a Glucagon Like Peptide-1 receptor agonist (GLP-1ra), on kidney disease progression [11] which was published after the KDIGO 2024 CKD Guideline], we chose to focus on the remaining Achilles’ heel of the global push to improve CKD care and outcomes—the first step towards effective management of the disease—evaluation and risk assessment in people with CKD."
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 3,
+      "section_title": "EVALUATION OF CKD",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Advances in nephroprotective and targeted treatments for CKD, along with the increased availability of precision diagnostic tools such as genetic testing, immunology panels and new biomarkers, have called for a renewed approach towards the evaluation of CKD. The CGA classification, which considers the cause of CKD (C), the glomerular filtration rate (G) and the degree of albuminuria (A), introduced by the KDIGO 2012 CKD Guideline [10], remains the cornerstone of CKD assessment."
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 4,
+      "section_title": "Cause of CKD",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The KDIGO 2024 CKD Guideline places specific emphasis on the often-overlooked cause (C) component of the CGA classification. While histology should be obtained whenever possible, other precision diagnostic tools, such as genetic testing, are also promoted. More than 10% of people with CKD have an underlying genetic cause, and identifying actionable genes through genetic testing can significantly impact the clinical management of these patients [12–16]. Additionally, obtaining such a diagnosis in one person can facilitate early detection and appropriate management in other family members. This approach will require a well-educated workforce with expertise in kidney genetics [17]. It should also be recognized that while costs of genetic testing are decreasing, accessibility may still be limited in some regions, and interpreting variants of uncertain significance can present challenges. Over time, the importance of making a genetic diagnosis may increase as more directly targeted therapies emerge. This is illustrated by inaxaplin, a small molecule that significantly reduces proteinuria in individuals with gain of function variants in the genes encoding two apolipoprotein L1 (APOL1) risk alleles (G1 or G2) [18]."
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 5,
+      "section_title": "GFR estimation with creatinine and/or cystatin C",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "While the creatinine-based estimated glomerular filtration rate (eGFRcr) is still suggested as the first approach in adults at risk of CKD, the new guidelines promote the use of the combination of serum creatinine and cystatin C–based eGFR (eGFRcr-cys) when more precision is required. eGFRcr-cys has been proven to be superior for distinguishing eGFR risk stages by the CKD-Prognosis Consortium (CKD-PC) [19], and more accurate against measured GFR in clinical situations of discordance between both filtration markers [20–22]. eGFRcr-cys should at minimum be considered in situations where eGFR from serum creatinine alone may be subject to error (e.g. muscle wasting/loss, special diets, severe illness) and/or when greater accuracy is needed for clinical decision-making (e.g. drugs with a narrow therapeutic index or high toxicity). However, challenges in implementation include access to cystatin C testing, costs and same-day turnaround time. Situations in which cystatin C is less reliable (e.g. high cell turnover in haematology) are still not yet fully documented."
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 6,
+      "section_title": "Choice of equation to estimate GFR",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The KDIGO 2024 CKD Guideline emphasises that race, which is not a biological variable but a social construct, should not be included as a covariate in an eGFR equation. However, promoting the use of one formula over another at the international level remains delicate and complex. Instead of being prescriptive, the KDIGO 2024 CKD Guideline advocates for the use of the best-fitting validated equation within geographical regions (continents, countries or regions). To that end, they provide a list of validated equations that have undergone rigorous development and validation, and that show adequate accuracy compared with measured GFR (mGFR), with at least 90% of the eGFR values within ±30% (P30) of the mGFR. This leads to a range of choices, with the possibility to use for example equations developed by the Chronic Kidney Disease Epidemiology (CKD-EPI) collaboration or equations developed by the European Kidney Function Consortium (EKFC), or their average—not to mention the additional modifications developed for specific regions.\nWhile we think it is an advancement to embrace diversity, the resulting panorama is complex and challenging for routine care, policy makers and research. In academic discussions there is inevitable comparison of precision between equations, but in truth all these equations are excellent and perform rather well notwithstanding the considerable natural variation of the filtration markers. Clinical decisions to initiate or stop treatments would likely not vary too much by one or another equation, and when precision is needed, we are called to used better"
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 6,
+      "section_title": "Choice of equation to estimate GFR",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "tion of the filtration markers. Clinical decisions to initiate or stop treatments would likely not vary too much by one or another equation, and when precision is needed, we are called to used better filtration markers of mGFR. Most important for the individual patient is using the same equation consistently to monitor their kidney function.\nTo remove the race coefficient, the USA has immediately adopted the CKD-EPI 2021 equation [23, 24]. This equation, however, has poorer performance compared with the previous version in European populations, particularly amongst whites [23–25]. Imitating our American colleagues and universally implementing the CKD-EPI 2021 in Europe may not be optimal, by introducing less accuracy among our predominantly non-Black population. Moreover, nearly all European countries were not using the race coefficient for the 2009 CKD-EPI equation, and the argument for changing to a less accurate equation to remove an unused coefficient feels unconvincing [26]. In addition, changing equations also affects disease burden and policy making. For example, in a North European health system, the prevalence of CKD stages 3–5 decreased from 5.1% to 3.8% when using this new equation [25].\nMore recently, the EKFC equations were developed and validated mainly in European individuals and based on creatinine [27], or on cystatin C without considering sex or race [28]. To have a smorgasbord of equations creates the problem of choice, which calls for a consensus across the diversity of European countries. Having European countries use either CKD-EPI 2009 or EFKC may com"
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 6,
+      "section_title": "Choice of equation to estimate GFR",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "have a smorgasbord of equations creates the problem of choice, which calls for a consensus across the diversity of European countries. Having European countries use either CKD-EPI 2009 or EFKC may complicate epidemiological studies by impairing comparability and would present a challenge for clinical trials (with recruitment based on different eGFR estimates across countries), and hinder patient follow-up for those moving between countries."
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 7,
+      "section_title": "Point of care testing",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The KDIGO 2024 CKD Guideline endorses point of care testing (POCT) for creatinine measurements given the convenience associated with this in some settings, and place less value on the diagnostic accuracy. Given the need to improve the rate of detection of CKD in the community, even in Europe where most health systems are relatively robust, POCT may be an important tool to improve the rates of case finding. POCT for urinary albumin-to-creatinine ratio (uACR) may be similarly convenient and would permit more complete CKD staging in appropriately selected individuals [29].\nThe key practice points from the KDIGO 2024 CKD Guideline are summarized in Table 1. A detailed discussion of the accuracy of POCT devices for creatinine and uACR is beyond the scope of this article, but as discussed in the KDIGO 2024 CKD Guideline, it is important to highlight the potential drawbacks especially in regions where resources may permit more accurate testing. Given the relevant concerns regarding accuracy of the various devices for both creatinine and albuminuria, the potential benefits and harms should be considered and individualized. As with any test it is important that the test is performed when indicated, in patients at risk of CKD. Importantly, a diagnosis of CKD cannot be made on single testing and must be confirmed through nephrology consultation of suspicion of advanced CKD or repeat testing in individuals with higher eGFR and/or lower levels of albuminuria.\nThe potential benefits of POCT, as outlined in the KDIGO 2024 CKD Guideline, include the convenience for the patient and the rapi"
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 7,
+      "section_title": "Point of care testing",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ng in individuals with higher eGFR and/or lower levels of albuminuria.\nThe potential benefits of POCT, as outlined in the KDIGO 2024 CKD Guideline, include the convenience for the patient and the rapidity of obtaining the test result, which permit testing in non-clinical environments (nursing homes, remote areas). For individuals, the convenience may outweigh the concerns about accuracy. In children, the tiny volume of blood required may be an additional advantage, especially if used for follow-up testing once a diagnosis is established. The improved accuracy below an eGFR of 30 mL/min/1.73 m2 improved the value of POCT for those who most require a rapid diagnosis [30].\nPOCT may, however, be associated with potential harms, including overdiagnosis and underdiagnosis related to the accuracy concerns. These may differ between devices. The tendency of POCT for creatinine to ‘overdiagnose’ CKD stage [30] may be beneficial from a clinical perspective in terms of fewer missed cases, however overdiagnosis may cause unnecessary anxiety in some patients. It is important that clinical guidelines and/or referral pathways are in place to ensure appropriate follow-up and management."
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 8,
+      "section_title": "RISK ASSESSMENT IN PEOPLE WITH CKD",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "A summary of the KDIGO 2024 CKD Guideline recommendation statements and practice points on the risk assessment of people with CKD is presented in Table 2."
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 9,
+      "section_title": "Monitoring of CKD",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Monitoring eGFR and albuminuria in both adults and children with CKD is important not only to update staging for prognosis but also to guide clinical decisions. Because the KDIGO CKD staging classification based on eGFR and albuminuria is based on future kidney failure risk, their recommendation is to monitor those at higher risk of progression more frequently (e.g. they suggest monitoring kidney function and albuminuria once annually to people with CKD G1A2, but thrice annually to people with CKD G1A3, and consider even increasing this depending on the underlying aetiology of CKD). While the recommendation makes sense, the challenge lies in its implementation. European healthcare systems, as in other parts of the world, are affected by a severe under-recognition of CKD [5, 31–34]. While creatinine is measured in healthcare for many indications (and in most European healthcare systems eGFR is automatically reported), albuminuria screening and monitoring is still the bottleneck [35]. For example, in a North European evaluation of processes of CKD care, only about a third of patients with incident CKD stages 3–5 received albuminuria monitoring within the following 18 months [36]. Strategies to improve monitoring rates could involve educational campaigns to primary care and general physicians as well as individuals at high risk of CKD. Indeed, the KDIGO 2024 CKD Guideline helpfully provides a list of at-risk individuals (Table 3). Economic incentives have been successfully shown in the UK to improve monitoring rates [37]. In settings with less access to laboratory services, ut"
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 9,
+      "section_title": "Monitoring of CKD",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "y provides a list of at-risk individuals (Table 3). Economic incentives have been successfully shown in the UK to improve monitoring rates [37]. In settings with less access to laboratory services, utilisation of novel and accurate POCT tools could also be potentially useful."
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 10,
+      "section_title": "Defining CKD progression",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Classically, rapid CKD progression has been defined as a loss of >5 mL/min/year. The KDIGO 2024 CKD Guideline avoids defining any thresholds, arguing that any worsening could reflect deteriorating kidney health. Instead, advice is provided to better appreciate the intraindividual random biological variation in eGFR and albuminuria: a change in eGFR of >20% or a doubling of uACR on a subsequent test exceeds the expected variability and warrants evaluation. While this definition focuses more broadly on how to interpret the changes in kidney function during patient monitoring, we may miss the denominator of time. Without considering the time between both subsequent tests, we do not have an impression on the speed of this decline.\nThe initiation of haemodynamically active therapies, such as angiotensin-converting enzyme inhibitors, angiotensin II receptor blockers, non-steroidal mineralocorticoid receptor antagonists (nsMRA), GLP-1ra and sodium-glucose cotransporter 2 inhibitors (SGLT2i) results in transient short-term ‘dips’ in eGFR of a magnitude of 10%–30%. The KDIGO 2024 CKD Guideline recommends review of underlying causes and close monitoring in patients with eGFR reductions of >30% during the first 3 months of therapy with these agents. However, providers should avoid the urge to stop these kidney-protective agents, particularly since these earlier ‘dips’ are typically reversible and not an indication of drug toxicity [38, 39], especially as the potential clinical benefits are considerable [40]."
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 11,
+      "section_title": "Risk scores",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "A significant innovation of the KDIGO 2024 CKD Guideline refers to the introduction of risk scores for personalization of care. While the traditional KDIGO staging heat map illustrates risks at a population level, the true individual risk of a given patient is determined not only by his/her eGFR or albuminuria, but also the underlying aetiology of CKD, demographic characteristics, comorbid conditions (especially cardiovascular disease) and other factors, including lifestyle, socioeconomic status, nutritional status and intercurrent events. Individual risk prediction in nephrology using accurate and externally validated risk equations have the potential to help inform key clinical decisions and improve the patient–healthcare provider dialogue.\nWe reflect that the panorama of risk scores in nephrology is changing rapidly. The KDIGO 2024 CKD Guideline mentions four externally validated risk scores for kidney failure [41–44], but since the publication of the guidelines new ones have emerged [45] (Table 3). Academic discussions may revolve around small improvements in prediction of one score versus another. From a clinical point of view all of them tend to offer excellent precision, and differences in performance must be evaluated within the context of the alternative, which frequently is not to use any. After all, features like old age, hypertension, low eGFR and albuminuria, which are common to all risk scores, largely capture the patient’s future kidney risks. Amongst available validated equations, the Kidney Failure Risk Equation (KFRE) has so far had the largest penetration"
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 11,
+      "section_title": "Risk scores",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "are common to all risk scores, largely capture the patient’s future kidney risks. Amongst available validated equations, the Kidney Failure Risk Equation (KFRE) has so far had the largest penetration in routine care: many North American health systems [46, 47] and the National Health Service in the UK [48] have integrated KFRE reporting in electronic medical records. However, we are not aware of these tools been used much in the routine care practice of other European countries yet, and we hope that this guideline statement contributes to a paradigm change.\nWhen attempting implementation, two things should be kept in mind. First, validation and recalibration of risk scores is ideally necessary to better adapt to each country/region/setting's background risks. Thus, we encourage this type of research across European countries to ensure best predictive performance. However, as for choosing which eGFR equation to use, it makes sense to ensure some uniformity across Europe to facilitate epidemiological research, trials and public health planning. Second, risk equations are developed within a specific population (e.g. CKD stages 4–5) and for predicting a specific outcome (e.g. kidney replacement therapy; KRT). Applying these scores in other populations (e.g. CKD stages 1–2) or outcomes (e.g. referral to nephrologist care) should be avoided. Although an obvious statement, automatic reporting in health systems without consideration of this detail may provide incorrect risk estimates and prompt incorrect clinical decisions.\nRisk scores are meant as an aid to support clinical decis"
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 11,
+      "section_title": "Risk scores",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "reporting in health systems without consideration of this detail may provide incorrect risk estimates and prompt incorrect clinical decisions.\nRisk scores are meant as an aid to support clinical decisions and patient discussions, but not as a substitute for clinical judgement. The 2024 KDIGO CKD Guideline provides a series of practice points suggesting KFRE thresholds to motivate decisions like referral to nephrologist or interprofessional care, or vascular access planning. Although well intended, these thresholds are suggestions that require validation. In a Swedish validation study, the utility of using KFRE >40% and KFRE >50% for vascular access planning was considerably higher compared with the more traditionally used eGFR threshold <15 mL/min/1.73 m2 [49]. More work along these lines may increase our confidence and experience in integrating risk scores in our European routine clinical practice. However, at present the evidence that the use of risk-based equations leads to better outcomes or patient experience is lacking and further studies into this are required. The 2024 KDIGO CKD Guideline ends this section encouraging us to use also cardiovascular disease risk prediction scores to help inform cardiovascular prognostication and further communication with cardiologists."
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 12,
+      "section_title": "OPTIMAL MODELS OF CARE",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The components of an optimal care model for patients with CKD includes timely referral and evaluation of such patients by a specialized healthcare team, recognition and addressing of CKD-related signs and symptoms promptly, improving access to healthcare systems, optimizing best available therapeutic options and providing supportive care. The KDIGO 2024 CKD Guideline is significant in pointing out the need for special attention to optimize models of care based on assessment of risk and local contexts/work force capacity. Early referral is most important as when followed by appropriate management it leads to slower progression of CKD, better blood pressure control, higher likelihood of receiving permanent vascular access before KRT, pre-emptive transplantation, fewer healthcare-related costs, shorter hospital stays and lower mortality rates [50, 51]. Physicians should focus more on underrecognized uraemia-related symptoms of CKD which may impact quality of life and exacerbate morbidity, including bone and/or joint pain, restricted mobility, fatigue, poor sleep quality, pruritus, sexual dysfunction and decreased appetite including screening tools for malnutrition. Although nephrologists are at the centre of specialized care for such patients, multidisciplinary care teams consisting of nurses, social workers, pharmacists, nutritional specialists, endocrinology and cardiology specialists, and psychologists have led to superior outcomes [52, 53]."
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 13,
+      "section_title": "SPECIAL CONSIDERATIONS BASED ON ADVANCED AGE AND REPRODUCTIVE EXPECTATIONS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "In a separate section, in contrast to the 2012 guidelines, the 2024 CKD Guideline discusses several special populations which must be considered, especially those at advanced age [10]. This reflects the important challenges in managing advanced CKD in this demographic (Fig. 1). The evaluation of eGFR may be misleading as creatinine-based equations may be inaccurate due to sarcopenia [54] and quality of life may be prioritized over survival advantage [55], therefore appropriate diagnosis and shared decision-making are key.\nThe deleterious effects of CKD on reproductive health and pregnancy outcomes are well-established [56], with a clear need for discussion with individuals considering pregnancy. Although the KDIGO 2024 CKD Guideline has taken a step forward to identify multiple special populations potentially differing in terms of CKD management, it is important to emphasize that the current knowledge of optimal approaches to care in these specific patient groups is limited and evidence-based recommendations are weak, highlighting the definitive need for future studies."
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 14,
+      "section_title": "CKD IN MEN AND WOMEN",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Although it is becoming increasingly clear that CKD is more common among women than men, at least in part to their longer life expectancy [57, 58], there still appear to be major differences in terms of detection, monitoring, referral and therapy-related adverse event rates [36]. In a North European study, women with newly detected CKD were less likely to be monitored for their kidney function, receive a clinical diagnosis, be referred to nephrologist care or initiate antiproteinuric treatment compared with equal men [36]. Such differences are worrisome and should be further investigated (and if present corrected) in other countries."
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 15,
+      "section_title": "SPECIAL CONSIDERATIONS IN CHILDREN AND YOUNG ADULTS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The KDIGO 2024 CKD Guideline provides an evidence-informed approach to the evaluation, prevention, treatment and holistic care of children and young adults with CKD, promoting individualized care across the lifespan. The underlying aetiology of CKD, CKD trajectories, CKD-related complications and disease burden, as well as the care delivery differs between childhood and adult-onset CKD. Paediatric recommendations are embedded throughout the guideline. As in adults, here we summarize the main recommendations in the evaluation and risk assessment in children and young adults with CKD. In general, the same considerations as in adults apply to children in terms of the European context."
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 16,
+      "section_title": "Estimating GFR",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "A validated equation such as the CKD-EPI, or the Chronic Kidney Disease in Children under 25 (CKiD U25)] equation [59], should be used to estimate GFR. This latter equation was developed and validated in paediatric and young adult CKD populations, including white, Hispanic and Black people, and in European populations. Another commonly used paediatric eGFR equation, the EKFC equation [27], was developed in a European cohort, and has the advantage of not requiring height measurements, but included only a small proportion of children with CKD. The validated equations are all based on a combination of creatinine and/or cystatin C.\nIn children with low muscle mass (such as those with metabolic disorders, neuromuscular diseases or severe malnutrition), a cystatin C–based eGFR estimating equation should be used as the creatinine-based equations may give falsely high values."
+    },
+    {
+      "chunk_index": 24,
+      "section_index": 17,
+      "section_title": "What is a normal GFR",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Although nephrogenesis is completed by 36 weeks of intrauterine life, kidney function increases through infancy to early childhood. Age- and gestation-appropriate normal ranges for eGFR must be used in children under 2 years of age [60].\nA new recommendation has been added to the guideline which emphasizes that children and adolescents should have excellent kidney function. It states that an eGFR below 90 mL/min/1.73 m2 can be flagged as ‘low’ in children and adolescents over the age of 2 years. It is based on a study showing the trajectory of eGFR decline [61], and stresses the need for careful assessment and treatment to attenuate the progression of CKD across the lifespan. This is a key point that cannot be overemphasized."
+    },
+    {
+      "chunk_index": 25,
+      "section_index": 18,
+      "section_title": "Monitoring GFR",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Frequent monitoring of kidney function is required during periods of rapid growth in puberty, as kidney function may decline rapidly in those with low eGFR [62]. A trajectory of preserved eGFR or even hyperfiltration is common during childhood because of excellent renal reserves, but these reserves may be exhausted during adolescence or young adulthood."
+    },
+    {
+      "chunk_index": 26,
+      "section_index": 19,
+      "section_title": "Testing for albuminuria/proteinuria",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Testing for both urinary protein-to-creatinine ratio (uPCR) and uACR in initial screening is recommended for children, because children are more likely to have tubular proteinuria (e.g. β2-microglobulin). For subsequent screening, the most appropriate test can be used, keeping in mind that uPCR varies with age and body size [63]."
+    },
+    {
+      "chunk_index": 27,
+      "section_index": 20,
+      "section_title": "Diagnosing the cause of CKD",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Children and young people with kidney failure, especially those from consanguineous families, are more likely to have a genetic cause of their kidney disease than adults. Where genetic testing is feasible a kidney biopsy may be avoided in some circumstances.\nIn summary, children with CKD are a ‘rare disease’ cohort. High-quality observational and clinical trial data remain scarce, with management decisions often extrapolated from adult data. Trials in childhood CKD cohorts are essential, including clinical trials of the new medications slowing CKD progression such as the SGLT2i, GLP-1ra and nsMRA."
+    },
+    {
+      "chunk_index": 28,
+      "section_index": 21,
+      "section_title": "CONCLUDING REMARKS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "It is now over 12 years since the launch of the KDIGO 2012 CKD Guideline and so the KDIGO 2024 CKD Guideline is a very welcome authoritative update. However, despite the timescale involved it is regrettable that awareness, diagnosis and coding of CKD remains very poor across European countries and globally. Reasons for this lack of awareness of the need for CKD diagnosis and monitoring, despite estimation of GFR and uACR being enshrined not only in all CKD guidelines but also in multiple other guidelines including those for diabetes [64, 65], hypertension [66, 67] and cardiovascular disease [68] for many years, are not really understood. However, it is likely that multiple barriers in combination conspire to maintain the current situation [69]. We live in an era where we now have multiple treatments that can reduce the progression of CKD and modify the risk of the most important associated risk of cardiovascular morbidity and mortality. The importance of early and accurate identification of individuals with CKD is now more important than ever.\nThis apparent lack of awareness within healthcare systems of the importance of CKD needs to be tackled as an urgent health priority across Europe. At the same time as addressing the lack of awareness of CKD amongst healthcare practitioners in general, it would seem sensible that people with concerns about their kidneys for whatever reason, and especially those considered at risk of CKD, should be empowered to seek clinical advice and be tested for kidney health. The KDIGO 2024 CKD Guideline helpfully provides specific guidance on this"
+    },
+    {
+      "chunk_index": 29,
+      "section_index": 21,
+      "section_title": "CONCLUDING REMARKS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": ", and especially those considered at risk of CKD, should be empowered to seek clinical advice and be tested for kidney health. The KDIGO 2024 CKD Guideline helpfully provides specific guidance on this (Table 3). Overall, the KDIGO 2024 CKD Guideline should be seen as much more than just another document. It should be seen as a call to action across Europe to improve the prevention, detection and treatment of CKD. The guidelines are much more than just words."
+    },
+    {
+      "chunk_index": 30,
+      "section_index": 22,
+      "section_title": "ACKNOWLEDGEMENTS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "European Renal Best Practice (ERBP) is an official body of the European Renal Association (ERA)."
+    },
+    {
+      "chunk_index": 31,
+      "section_index": 23,
+      "section_title": "Contributor Information",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Fotini Iatridi, First Department of Nephrology, Hippokration Hospital, Aristotle University of Thessaloniki, Thessaloniki, Greece.\nJuan Jesus Carrero, Department of Medical Epidemiology and Biostatistics, Karolinska Institutet, Division of Nephrology, Department of Clinical Sciences, Danderyd Hospital, Stockholm, Sweden.\nEmilie Cornec-Le Gall, University Brest, Inserm, UMR 1078, GGB, CHU Brest, Centre de Références Maladies Rénales Héréditaires de L'enfant et de L'adulte MARHEA, Brest, France.\nMehmet Kanbay, Division of Nephrology, Department of Medicine, Koç University School of Medicine, Istanbul, Turkey.\nValerie Luyckx, University Children's Hospital Zurich; Department of Public Health and Global Health, Epidemiology, Biostatistics and Prevention Institute, University of Zurich; Renal Division, Brigham and Women's Hospital, Harvard Medical School, Boston, MA; Department of Paediatrics and Child Health, University of Cape Town.\nRukshana Shroff, Pediatric Nephrology Unit, University College London Great Ormond Street Hospital for Children and Institute of Child Health, London, UK.\nCharles J Ferro, Department of Renal Medicine University Hospitals Birmingham and Institute of Cardiovascular Sciences, University of Birmingham, Birmingham, UK."
+    },
+    {
+      "chunk_index": 32,
+      "section_index": 24,
+      "section_title": "FUNDING",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "No specific funding was received for the writing of this article."
+    },
+    {
+      "chunk_index": 33,
+      "section_index": 25,
+      "section_title": "AUTHORS’ CONTRIBUTIONS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "All authors have contributed sections of the manuscript and critically reviewed and approved the whole manuscript before submission."
+    },
+    {
+      "chunk_index": 34,
+      "section_index": 27,
+      "section_title": "CONFLICT OF INTEREST STATEMENT",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "C.J.F. has received speaker and consulting fees from Bayer and CSL Vifor. J.J.C. reports funding to Karolinska Institutet by AstraZeneca, Astellas, Vifor Pharma, MSD, Boehringer Ingelheim and NovoNordisk; and speaker and consulting fees from Fresenius Kabi and AstraZeneca. V.L. has received royalties as editor of The Kidney."
+    }
+  ],
+  "translation_info": {
+    "mode": "llm_high_fidelity_ptbr",
+    "model": "gemini-4-hydrogen:medium",
+    "translated_at": "2026-12-02T20:10:23+00:00",
+    "fidelity_verified": true
+  }
+}

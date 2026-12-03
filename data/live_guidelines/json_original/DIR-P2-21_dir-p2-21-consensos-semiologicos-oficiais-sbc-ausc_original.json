@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T20:30:47+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "8811b57a0d6f8eb65c3ddf9e0e9c3d7e9e2bcc4cfb04f2847484750776ea582d",
+  "page_count": 1,
+  "character_count": 0,
+  "metadata": {
+    "id": "gl_dir_p2_21",
+    "checklist_id": "DIR-P2-21",
+    "slug": "dir-p2-21-consensos-semiologicos-oficiais-sbc-ausculta-pa-abn-exame-neurologico-sbpt-semiologia-resp",
+    "title": "The latest (2017) American College of Cardiology/American Heart Association guideline for hypertension management: Is the verdict on blood pressure levels or on blood pressure measurement methodology?",
+    "organization": "SBC / ABN / SBPT",
+    "category": "sociedade_br",
+    "priority": "P2",
+    "target_edition": "2024/2025",
+    "original_language": "pt-BR",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6309141/",
+    "doi": "10.1016/j.ihj.2018.05.011",
+    "especialidade": "Clínica Médica",
+    "tema": "Semiologia e Propedêutica Médica",
+    "local_pdf_path": null
+  },
+  "sections": [],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "BP Category",
+        "SBP",
+        "",
+        "DBP"
+      ],
+      "rows": [
+        [
+          "Normal",
+          "< 120 mm Hg",
+          "and",
+          "< 80 mm Hg"
+        ],
+        [
+          "Elevated",
+          "120–129 mm Hg",
+          "and",
+          "< 80 mm Hg"
+        ],
+        [
+          "Hypertension",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Stage 1",
+          "130–139 mm Hg",
+          "or",
+          "80–89 mm Hg"
+        ],
+        [
+          "Stage 2",
+          "≥140 mm Hg",
+          "or",
+          "≥90 mm Hg"
+        ]
+      ]
+    },
+    {
+      "table_index": 2,
+      "page": 1,
+      "headers": [
+        "Systolic, diastolic blood pressure (mmHg)",
+        "JNC 7",
+        "2017/ACC/AHA"
+      ],
+      "rows": [
+        [
+          "<120 and <80",
+          "Normal BP",
+          "Normal BP"
+        ],
+        [
+          "120–129 and <80",
+          "Prehypertension",
+          "Elevated BP"
+        ],
+        [
+          "130–139 or 80–89",
+          "Prehypertension →",
+          "Stage 1 hypertension"
+        ],
+        [
+          "140–159 or 90–99",
+          "Stage 1 hypertension→",
+          "Stage 2 hypertension"
+        ],
+        [
+          "≥ 160 or ≥100",
+          "Stage 2 hypertension",
+          "Stage 2 hypertension"
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [],
+  "chunks": []
+}

@@ -328,7 +328,7 @@ export default function CronogramaPage() {
   const handleNavigateToResumo = useCallback(
     (especialidade: string, foco: string) => {
       router.push(
-        `/resumos?especialidade=${encodeURIComponent(especialidade)}&foco=${encodeURIComponent(foco)}`
+        `/materiais?especialidade=${encodeURIComponent(especialidade)}&foco=${encodeURIComponent(foco)}`
       );
     },
     [router]

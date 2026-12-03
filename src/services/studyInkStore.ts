@@ -15,11 +15,16 @@ export interface InkDocHandlers {
   showPreviousAttempt: boolean
 }
 
+export type DockScope = 'questions' | 'materials'
+
 export interface StudyInkGlobalState {
   owner: string
   open: boolean
   tool: Tool
   dockPosition: DockPosition
+  dockScope: DockScope
+  hideFloatingFab: boolean
+  contextLabel: string
   isDockCollapsed: boolean
   activeDrawer: Tool | 'history' | null
   styles: { pen: Style; marker: Style }
@@ -46,6 +51,9 @@ let state: StudyInkGlobalState = {
   open: false,
   tool: 'read',
   dockPosition: 'right',
+  dockScope: 'questions',
+  hideFloatingFab: false,
+  contextLabel: 'desta questão',
   isDockCollapsed: false,
   activeDrawer: null,
   styles: { pen: DEFAULT_PEN, marker: DEFAULT_MARKER },
@@ -84,11 +92,12 @@ function persistPreferences(next: StudyInkGlobalState) {
   try {
     localStorage.setItem('study-ink-open', String(next.open))
     localStorage.setItem('study-ink-tool', next.tool)
+    localStorage.setItem(`study-ink-dock:${next.dockScope}:${next.owner}`, next.dockPosition)
     localStorage.setItem(
       `study-ink-style:${next.owner}`,
       JSON.stringify({
         styles: next.styles,
-        dockPosition: next.dockPosition,
+        dockPosition: next.dockScope === 'questions' ? next.dockPosition : undefined,
         cut: next.cut,
         isDockCollapsed: next.isDockCollapsed,
         onlyPen: next.onlyPen,
@@ -305,4 +314,41 @@ export function updateInkSettings(
   state = next
   persistPreferences(next)
   emit()
+}
+
+export function configureInkContext(config: {
+  scope: DockScope
+  defaultDockPosition: DockPosition
+  hideFloatingFab?: boolean
+  contextLabel?: string
+  defaultOpenDesktop?: boolean
+}) {
+  let resolvedDock = config.defaultDockPosition
+  let resolvedOpen = state.open
+
+  if (typeof window !== 'undefined') {
+    try {
+      const scopedDock = localStorage.getItem(`study-ink-dock:${config.scope}:${state.owner}`)
+      if (scopedDock === 'left' || scopedDock === 'right' || scopedDock === 'top') {
+        resolvedDock = scopedDock
+      }
+      if (config.defaultOpenDesktop && window.innerWidth >= 1024) {
+        const storedOpen = localStorage.getItem('study-ink-open')
+        if (storedOpen === null) {
+          resolvedOpen = true
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  updateState({
+    dockScope: config.scope,
+    dockPosition: resolvedDock,
+    hideFloatingFab: Boolean(config.hideFloatingFab),
+    contextLabel: config.contextLabel ?? (config.scope === 'materials' ? 'deste material' : 'desta questão'),
+    open: resolvedOpen,
+    activeDrawer: null
+  })
 }

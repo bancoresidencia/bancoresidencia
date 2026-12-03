@@ -71,6 +71,9 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
     open,
     tool,
     dockPosition,
+    dockScope,
+    hideFloatingFab,
+    contextLabel,
     isDockCollapsed,
     activeDrawer,
     styles,
@@ -109,7 +112,8 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
         </div>
       )}
 
-      {/* 1. BOTÃO FAB CIRCULAR NO CANTO INFERIOR (LIGA / DESLIGA) */}
+      {/* 1. BOTÃO FAB CIRCULAR NO CANTO INFERIOR (LIGA / DESLIGA) — oculto em /materiais onde o toggle fica na TopBar */}
+      {!hideFloatingFab && (
       <button
         type="button"
         onClick={(e) => {
@@ -127,6 +131,7 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
       >
         <Pencil className={`w-5 h-5 transition-transform duration-200 ${open ? 'rotate-12 scale-110 text-white' : 'text-zinc-300'}`} />
       </button>
+      )}
 
       {/* 2. MINI-ABA LATERAL QUANDO A BARRA ESTÁ MINIMIZADA */}
       {open && isDockCollapsed && (
@@ -169,12 +174,26 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
           onClick={(e) => e.stopPropagation()}
           onPointerDown={(e) => e.stopPropagation()}
           style={{
-            top: dockPosition === 'top' ? 'calc(1rem + env(safe-area-inset-top, 0px))' : '50%',
+            top:
+              dockPosition === 'top'
+                ? 'calc(1rem + env(safe-area-inset-top, 0px))'
+                : dockScope === 'materials'
+                ? 'calc(50% + 3rem)'
+                : '50%',
             transform: dockPosition === 'top' ? 'translateX(-50%)' : 'translateY(-50%)',
-            left: dockPosition === 'left' ? 'calc(1rem + env(safe-area-inset-left, 0px))' : dockPosition === 'top' ? '50%' : undefined,
+            left:
+              dockPosition === 'left'
+                ? dockScope === 'materials'
+                  ? undefined
+                  : 'calc(1rem + env(safe-area-inset-left, 0px))'
+                : dockPosition === 'top'
+                ? '50%'
+                : undefined,
             right: dockPosition === 'right' ? 'calc(1rem + env(safe-area-inset-right, 0px))' : undefined
           }}
           className={`fixed z-[52] select-none rounded-2xl border border-zinc-800/90 bg-zinc-950/95 dark:bg-zinc-900/95 text-zinc-100 shadow-[0_24px_64px_rgba(0,0,0,0.7)] backdrop-blur-2xl ring-1 ring-white/10 animate-in fade-in duration-150 p-1.5 flex transition-opacity duration-200 ${
+            dockPosition === 'left' && dockScope === 'materials' ? 'left-2 md:left-[5rem]' : ''
+          } ${
             dockPosition === 'top' ? 'flex-row items-center gap-1' : 'flex-col items-center gap-1'
           } ${isDrawing ? 'opacity-20 pointer-events-none' : 'opacity-100 pointer-events-auto'}`}
         >
@@ -271,7 +290,7 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
             disabled={!strokeCount}
             onClick={onRequestClearConfirm}
             className="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-400 hover:text-rose-400 hover:bg-rose-950/30 disabled:opacity-25 transition-all cursor-pointer disabled:cursor-not-allowed"
-            title="Limpar todos os desenhos desta questão"
+            title={`Limpar todos os desenhos ${contextLabel}`}
           >
             <Trash2 className="w-4 h-4" />
           </button>
@@ -287,9 +306,18 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
             top: dockPosition === 'top' ? 'calc(4.5rem + env(safe-area-inset-top, 0px))' : '50%',
             transform: dockPosition === 'top' ? 'translateX(-50%)' : 'translateY(-50%)',
             right: dockPosition === 'right' ? 'calc(4.2rem + env(safe-area-inset-right, 0px))' : undefined,
-            left: dockPosition === 'left' ? 'calc(4.2rem + env(safe-area-inset-left, 0px))' : dockPosition === 'top' ? '50%' : undefined
+            left:
+              dockPosition === 'left'
+                ? dockScope === 'materials'
+                  ? undefined
+                  : 'calc(4.2rem + env(safe-area-inset-left, 0px))'
+                : dockPosition === 'top'
+                ? '50%'
+                : undefined
           }}
-          className="fixed z-[53] w-72 sm:w-80 rounded-2xl border border-zinc-800 bg-zinc-950/95 dark:bg-zinc-900/95 text-zinc-100 shadow-[0_24px_64px_rgba(0,0,0,0.75)] backdrop-blur-2xl p-3.5 text-xs select-none ring-1 ring-white/10 animate-in fade-in zoom-in-95 duration-150"
+          className={`fixed z-[53] w-72 sm:w-80 rounded-2xl border border-zinc-800 bg-zinc-950/95 dark:bg-zinc-900/95 text-zinc-100 shadow-[0_24px_64px_rgba(0,0,0,0.75)] backdrop-blur-2xl p-3.5 text-xs select-none ring-1 ring-white/10 animate-in fade-in zoom-in-95 duration-150 ${
+            dockPosition === 'left' && dockScope === 'materials' ? 'left-[3.75rem] md:left-[8.5rem]' : ''
+          }`}
         >
           <div className="flex items-center justify-between pb-2 mb-2 border-b border-zinc-800/80">
             <span className="font-bold text-zinc-100 flex items-center gap-1.5 capitalize">

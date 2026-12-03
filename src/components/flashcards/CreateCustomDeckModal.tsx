@@ -642,7 +642,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
 
                           <span
                             onClick={() => toggleNodeExpand(specKey)}
-                            className="font-heading font-black text-xs uppercase tracking-wide text-zinc-900 dark:text-zinc-100 truncate cursor-pointer hover:underline"
+                            className="font-heading font-black text-xs tracking-wide text-zinc-900 dark:text-zinc-100 truncate cursor-pointer hover:underline"
                           >
                             {spec.especialidade}
                           </span>

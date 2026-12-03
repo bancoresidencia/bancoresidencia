@@ -1,0 +1,119 @@
+'use client';
+
+import React from 'react';
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
+
+interface MaterialInlineTextProps {
+  text: string;
+  depth?: number;
+}
+
+function renderKatexHtml(expression: string, displayMode: boolean): string {
+  try {
+    return katex.renderToString(expression, {
+      displayMode,
+      throwOnError: false,
+      strict: false,
+      trust: false
+    });
+  } catch {
+    return expression;
+  }
+}
+
+export const MaterialMathBlock: React.FC<{ expression: string }> = ({ expression }) => {
+  const html = renderKatexHtml(expression, true);
+  return (
+    <div
+      className="my-4 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-zinc-900/70 px-4 py-3.5 text-center"
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
+};
+
+// Tokeniza $$...$$, $...$, \(...\), **...**, *...* e `...` com suporte recursivo
+const INLINE_TOKEN_REGEX =
+  /(\$\$[^$\n]+\$\$|\$[^$\n]+\$|\\\([^)]+\\\)|\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`\n]+`)/g;
+
+export const MaterialInlineText: React.FC<MaterialInlineTextProps> = ({ text, depth = 0 }) => {
+  if (!text) return null;
+  if (depth > 4) return <>{text}</>;
+
+  const parts = text.split(INLINE_TOKEN_REGEX);
+
+  return (
+    <>
+      {parts.map((part, idx) => {
+        if (!part) return null;
+
+        if (part.startsWith('$$') && part.endsWith('$$') && part.length > 4) {
+          const html = renderKatexHtml(part.slice(2, -2).trim(), false);
+          return (
+            <span
+              key={idx}
+              className="inline-block align-baseline mx-0.5"
+              dangerouslySetInnerHTML={{ __html: html }}
+            />
+          );
+        }
+
+        if (part.startsWith('$') && part.endsWith('$') && part.length > 2) {
+          const inner = part.slice(1, -1).trim();
+          // Evita capturar valores monetários isolados sem expressão matemática
+          if (/^\d+(?:[.,]\d+)?$/.test(inner)) {
+            return <React.Fragment key={idx}>{part}</React.Fragment>;
+          }
+          const html = renderKatexHtml(inner, false);
+          return (
+            <span
+              key={idx}
+              className="inline-block align-baseline"
+              dangerouslySetInnerHTML={{ __html: html }}
+            />
+          );
+        }
+
+        if (part.startsWith('\\(') && part.endsWith('\\)') && part.length > 4) {
+          const html = renderKatexHtml(part.slice(2, -2).trim(), false);
+          return (
+            <span
+              key={idx}
+              className="inline-block align-baseline"
+              dangerouslySetInnerHTML={{ __html: html }}
+            />
+          );
+        }
+
+        if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+          return (
+            <strong key={idx} className="font-semibold text-zinc-900 dark:text-zinc-50">
+              <MaterialInlineText text={part.slice(2, -2)} depth={depth + 1} />
+            </strong>
+          );
+        }
+
+        if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+          return (
+            <em key={idx} className="italic text-zinc-800 dark:text-zinc-200">
+              <MaterialInlineText text={part.slice(1, -1)} depth={depth + 1} />
+            </em>
+          );
+        }
+
+        if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+          return (
+            <code
+              key={idx}
+              className="rounded-md bg-zinc-100 dark:bg-zinc-800/90 px-1.5 py-0.5 font-mono text-[0.875em] text-zinc-800 dark:text-zinc-200"
+            >
+              {part.slice(1, -1)}
+            </code>
+          );
+        }
+
+        return <React.Fragment key={idx}>{part}</React.Fragment>;
+      })}
+    </>
+  );
+};

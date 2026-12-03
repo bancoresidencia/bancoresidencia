@@ -254,7 +254,17 @@ Quando clinicamente oportuno, o autor/motor seleciona exatamente o esquema ideal
 * Exclusivamente no final do resumo sob a seção `## Diretrizes Oficiais & Consensos de Referência`, contendo o nome da sociedade, documento e ano de publicação. Proibido posicionar referências no topo do resumo.
 
 ### 15. Blindagem Contra Vazamento de Blocos Técnicos (Zero Raw JSON)
-* Blocos declarativos de alto rendimento (`diff-diagnosis`, `clinical-score`, `clinical-scheme`, `exam-stats`) devem obrigatoriamente possuir interceptadores nativos ricos na camada de renderização (`StudyMaterialReader.tsx`). É terminantemente proibido que o leitor exponha blocos `<pre><code>` brutos ou sintaxe JSON na tela do estudante.
+* Blocos declarativos de alto rendimento (`diff-diagnosis`, `clinical-score`, `clinical-scheme`, `exam-stats`) devem obrigatoriamente possuir interceptadores nativos ricos na camada de renderização (`MaterialMarkdownBlocks.tsx`). É terminantemente proibido que o leitor exponha blocos `<pre><code>` brutos ou sintaxe JSON na tela do estudante.
+
+### 16. Inserção Sequencial de Questões Inline Proporcionais & Prioridade Temporal (`>= 2020`)
+* Todo material publicado deve inserir blocos compactos de questões (`inline_blocks`) em sequência **após cada seção `H2` elegível**, em quantidade proporcional à incidência do tópico nas provas:
+  * **Seções estruturais** (*"O Que Mais Cai"*, *"Diretrizes Oficiais"*): **0 questões**.
+  * **Baixa recorrência (`< 8%`):** **1–2 questões**.
+  * **Média recorrência (`8%–19,9%`):** **3 questões**.
+  * **Alta / Crítica recorrência (`≥ 20%`):** **5 questões**.
+  * **Atualização de diretriz (*"O Que Mudou"*):** **2 questões**.
+* **Prioridade Temporal Obrigatória:** selecionar prioritariamente questões com **`year >= 2020`** (da mais recente para a mais antiga: `2026 → 2020`), recorrendo a questões `< 2020` apenas como fallback quando não houver questões congruentes suficientes a partir de 2020.
+* **Congruência & Zero Repetição:** cada questão deve ser curada por filtro taxonômico + congruência semântica direta com o tópico `H2` (`src/utils/materialQuestionCurator.ts`), sem repetir nenhuma questão no mesmo material e sem expor gabaritos fora de `/api/questions/solve`.
 
 ---
 
@@ -350,3 +360,20 @@ python scripts/validate_study_material_design.py --stdin <<< "$RESUMO_JSON"
 ---
 
 *Plano Mestre Canônico de Resumos Clínicos v3.1.0 — atualizado em 2026-11-29 após revisão EGM.*
+
+### 8.4. Contrato de Questões Inline Proporcionais à Incidência & Prioridade Temporal (`>= 2020`)
+
+Todo material publicado na plataforma deve inserir blocos interativos sequenciais de questões (`InlineMaterialQuestionBlock`, persistidos como referências em `study_materials.inline_blocks`) imediatamente após cada seção clínica `H2`, obedecendo estritamente:
+
+1. **Proporcionalidade à Incidência (`focus_exam_analytics.donut_slices`):**
+   - **Seções estruturais** (*"O Que Mais Cai"*, *"Diretrizes Oficiais / Referências"*, *"Pontos-Chave"*): **0 questões**.
+   - **Baixa recorrência (`< 8%`):** **2 questões**.
+   - **Média recorrência (`8%` a `19,9%`):** **3 questões**.
+   - **Alta / Crítica recorrência (`≥ 20%`):** **5 questões**.
+   - **Atualização de diretriz (*"O Que Mudou na Diretriz Recente"*):** **2 questões**.
+   - **Zero enchimento:** se não houver questões suficientes acima do corte mínimo de congruência, publica-se apenas as questões congruentes disponíveis.
+2. **Prioridade Temporal Estrita (`>= 2020` primeiro):**
+   - **Tier 1:** questões de **`2020` em diante**, ordenadas das mais recentes para as menos recentes (`2026 → 2020`).
+   - **Tier 2 (Fallback):** questões anteriores a `2020` (também da mais recente para a mais antiga), utilizadas **apenas** quando Tier 1 não preencher a cota do tópico.
+3. **Congruência & Anti-Duplicação:**
+   - Implementação canônica em `src/utils/materialQuestionCurator.ts` e `scripts/curate_material_inline_questions.ts` (zero duplicação de questões entre seções do mesmo material; `inline_blocks` guarda apenas IDs e metadados, preservando `SAFE_QUESTION_COLUMNS`).

@@ -415,7 +415,7 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
       if (group.foco) params.set('foco', group.foco);
     }
 
-    router.push(`/resumos?${params.toString()}`);
+    router.push(`/materiais?${params.toString()}`);
   };
 
   // Se o aluno abriu o material de apoio para leitura aprofundada

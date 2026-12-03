@@ -1,0 +1,703 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T19:36:59+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "b296d95a97c90517047f5c48651292a7a4d394558ffc754f98ea1362511b44be",
+  "page_count": 1,
+  "character_count": 49521,
+  "metadata": {
+    "id": "gl_dir_p0_15",
+    "checklist_id": "DIR-P0-15",
+    "slug": "dir-p0-15-gina-global-strategy-for-asthma-management-and-prevention",
+    "title": "Key recommendations for primary care from the 2022 Global Initiative for Asthma (GINA) update",
+    "organization": "GINA",
+    "category": "sociedade_internacional",
+    "priority": "P0",
+    "target_edition": "2025/2026",
+    "original_language": "en",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9907191/",
+    "doi": "10.1038/s41533-023-00330-1",
+    "especialidade": "Clínica Médica",
+    "tema": "Pneumologia",
+    "local_pdf_path": null,
+    "title_ptbr": "Key recommendations for primary care from the 2022 Global Initiative for Asthma (GINA) update"
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Resumo",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A Iniciativa Global para a Asma (GINA) foi estabelecida em 1993 pela Organização Mundial da Saúde e pelo Instituto Nacional do Coração, Pulmão e Sangue dos EUA para melhorar a conscientização, a prevenção e o manejo da asma em todo o mundo. A GINA desenvolve e publica recursos baseados em evidências e atualizados anualmente para os clínicos. As orientações da GINA são adotadas por diretrizes nacionais de asma em muitos países, adaptadas para se adequarem aos sistemas de saúde, práticas e disponibilidade de recursos locais. A GINA é independente da indústria, sendo financiada pela venda e licenciamento de seus materiais. Esta revisão resume as principais orientações práticas para a atenção primária do relatório de estratégia da GINA de 2022. Ela fornece orientações sobre a confirmação do diagnóstico de asma utilizando espirometria ou pico de fluxo expiratório. A GINA recomenda que todos os adultos, adolescentes e a maioria das crianças com asma recebam terapia contendo corticosteroide inalatório (ICS) para reduzir o risco de exacerbações graves, seja de uso regular ou (para adultos e adolescentes com asma “leve”) como a combinação ICS–formoterol utilizada conforme a necessidade para alívio dos sintomas. Para pacientes com asma moderada a grave, o esquema preferencial é a terapia de manutenção e alívio (MART) com ICS–formoterol. O tratamento da asma não segue um modelo “único para todos”; a GINA recomenda avaliação, ajuste e revisão individualizados do tratamento. Como muitos pacientes com asma de difícil tratamento ou grave não são encaminhados precocemente para avaliação por especialista, fornecemos orientações atualizadas para a atenção primária sobre diagnóstico, investigação adicional, otimização e tratamento da asma grave na atenção secundária e terciária. Embora a estratégia GINA tenha relevância global, reconhecemos que existem considerações especiais para sua adoção em países de baixa e média renda, particularmente o atual acesso precário a medicamentos inalatórios."
+    },
+    {
+      "section_index": 2,
+      "title": "Introdução",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A asma afeta mais de um quarto de bilhão de pessoas em todo o mundo, é a condição crônica mais comum na infância e é responsável por mais de 1000 mortes por dia, sendo a maioria evitável1–4.\nA Iniciativa Global para a Asma (GINA) foi estabelecida pela Organização Mundial da Saúde e pelo Instituto Nacional do Coração, Pulmão e Sangue dos EUA (US National Heart, Lung, and Blood Institute) em 1993 para melhorar a conscientização, a prevenção e o manejo da asma em todo o mundo. A GINA é independente da indústria, financiada pela venda e licenciamento de seus relatórios e figuras baseados em evidências e atualizados anualmente. A metodologia da GINA está publicada em seu site (https://ginasthma.org/about-us/methodology).\nO relatório da GINA é uma estratégia global baseada em evidências que pode ser adaptada para sistemas de saúde locais e disponibilidade local de medicamentos. Muitos países têm suas próprias diretrizes nacionais para asma, sendo muitas delas baseadas na GINA5. No entanto, a maioria das diretrizes nacionais é atualizada apenas com pouca frequência, podendo não refletir as melhores evidências atuais. Nos últimos anos, alguns países realizaram atualizações parciais de suas diretrizes de asma, conduzindo uma revisão detalhada das evidências para um número limitado de questões clínicas, mas esse processo frequentemente leva vários anos. Em contraste, a estratégia da GINA é atualizada todos os anos com base em uma revisão cumulativa semestral de novas evidências. Assim, mesmo quando diretrizes nacionais de asma estão disponíveis, o relatório da GINA pode fornecer um recurso útil para os clínicos (tanto da atenção primária quanto especialistas) conhecerem as evidências mais recentes e compreenderem como elas podem ser integradas ao cuidado holístico da asma. Contudo, ao avaliar e tratar pacientes, os profissionais de saúde são fortemente aconselhados a usar seu próprio julgamento profissional e a levar em conta os regulamentos e diretrizes locais e nacionais, bem como as necessidades individuais do paciente.\nEmbora o relatório da estratégia da GINA tenha o objetivo de ter relevância global, existem considerações particulares para o manejo da asma em países de baixa e média renda6,7. De particular preocupação é a falta generalizada de acesso a ferramentas diagnósticas acessíveis e medicamentos inalatórios, o que contribui substancialmente para a pesada carga de mortalidade e morbidade por asma observada nesses países.\nNo nível mais fundamental, os pacientes em muitas áreas não têm acesso nem mesmo a corticosteroides inalatórios (ICS) em baixa dose, que são a base do cuidado para pacientes com asma de qualquer gravidade.\nA GINA colabora com e apoia fortemente o apelo da União Internacional contra a Tuberculose e Doenças Pulmonares (International Union against Tuberculosis and Lung Diseases) por uma Resolução da Assembleia Mundial da Saúde sobre o acesso universal a cuidados de asma acessíveis e eficazes, como um passo para atender a essas necessidades8.\nA GINA também é uma organização parceira em um programa lançado em março de 2006 pela Organização Mundial da Saúde (OMS/WHO) e pela Aliança Global contra Doenças Respiratórias Crônicas (GARD). Por meio do trabalho da GINA, e em cooperação com a GARD e com a União Internacional contra a Tuberculose e Doenças Pulmonares, um progresso substancial em direção a um melhor cuidado para todos os pacientes com asma globalmente deverá ser alcançado na próxima década.\nPara alcançar isso, a GINA acredita que a abordagem mais segura e eficaz para o tratamento da asma em adolescentes e adultos, que também evita as consequências de iniciar o tratamento apenas com beta2-agonistas de curta ação (SABA), depende do acesso à associação ICS–formoterol em todos os níveis de gravidade da asma. Com a budesonida-formoterol agora na lista de medicamentos essenciais da OMS9, as mudanças fundamentais no tratamento da asma leve incluídas pela primeira vez no inovador relatório da GINA de 201910 podem fornecer uma solução viável para reduzir o risco de exacerbações graves com tratamento em dose muito baixa.\nNesta revisão, discutimos quatro conceitos-chave para o manejo da asma na atenção primária: diagnóstico, tratamento de longo prazo, avaliação do controle e manejo da asma grave. Fornecemos o contexto da atualização mais recente (maio de 2022) do relatório da estratégia da GINA11, com foco nas mudanças (Tabela 1) e recomendações selecionadas que são particularmente pertinentes aos profissionais da atenção primária, bem como sua justificativa. Os documentos completos da estratégia, podcasts, materiais educativos e livretos de resumo estão disponíveis no site da GINA (https://ginasthma.org). Tabela 1 Resumo das mudanças no Relatório da Estratégia GINA de 2022 de particular relevância para a atenção primária. Tópico ou seção Mudanças Diagnóstico de asma Os testes diagnósticos são diferentes dependendo se o paciente já está em tratamento de controle ou se é virgem de tratamento ou está usando apenas SABA (ver Tabelas 2 e 3). Foram incluídos detalhes sobre o diagnóstico e o manejo da asma em ambientes com poucos recursos Avaliação do controle dos sintomas Ao avaliar o controle dos sintomas, registre com que frequência o paciente está usando seu inalador de alívio (ICS–formoterol ou SABA). Para pacientes com prescrição de SABA de alívio, o uso de SABA por mais de dois dias por semana deve motivar a revisão da adesão e da técnica inalatória com seu tratamento de controle de manutenção. Esse critério não se aplica a pacientes que usam ICS–formoterol de alívio, pois este fornece tratamento de controle adicional juntamente com o alívio dos sintomas. A dispensação de três ou mais frascos de SABA por ano (média superior a 1,5 jato/dia) está associada ao aumento do risco de exacerbações graves e pode estar associada ao aumento do risco de morte por asma Definição de asma leve A GINA sugere que o termo ‘asma leve’ deve geralmente ser evitado na prática clínica sempre que possível, porque os pacientes frequentemente assumem que isso significa que não precisam de nenhum tratamento de controle. No entanto, se o termo for utilizado, explique ao paciente que pacientes com asma aparentemente leve ainda podem ter crises graves e que o uso de tratamento contendo ICS, especialmente com ICS–formoterol de alívio, reduzirá acentuadamente esse risco Figura de tratamento da GINA para adultos e adolescentes A justificativa para mostrar duas vias de tratamento foi reforçada: a Via 1, com ICS–formoterol conforme necessário como alívio em todas as etapas do tratamento, é preferida com base em evidências de menor risco"
+    },
+    {
+      "section_index": 3,
+      "title": "É fundamental confirmar o diagnóstico de asma",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Os médicos da atenção primária são consultados por pacientes com muitas centenas de condições médicas diferentes ao longo de um ano. Todos os dias, eles enfrentam o desafio de chegar rapidamente a um diagnóstico preciso em tempo limitado e, frequentemente, com acesso limitado a investigações especializadas.\nPara garantir que o diagnóstico de asma seja considerado o mais precocemente possível, os clínicos devem manter um alto índice de suspeição quando os pacientes apresentarem sintomas respiratórios12.\nO sobrediagnóstico e o subdiagnóstico da asma são comuns e geralmente se devem à falta de testes objetivos de função pulmonar que possam demonstrar limitação variável ao fluxo aéreo expiratório, o que apoiará o diagnóstico de asma e ajudará a excluir outras causas13,14. Para a continuidade do cuidado, é importante garantir que o diagnóstico seja registrado no prontuário médico de cada paciente, detalhando a base para o diagnóstico, incluindo medidas objetivas de obstrução variável ao fluxo aéreo e inflamação das vias aéreas, se disponíveis. Esses detalhes frequentemente faltam nos prontuários médicos de crianças15 e adultos tratados para asma16,17.\nOs prontuários médicos também devem conter detalhes do tratamento prescrito, da educação fornecida para ajudar os pacientes a compreender a natureza crônica de sua doença e do fornecimento de um plano de ação pessoal por escrito para permitir que eles alterem seu tratamento e procurem assistência quando necessário."
+    },
+    {
+      "section_index": 4,
+      "title": "Confirme o diagnóstico de asma antes de iniciar o tratamento de controle, se possível",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Não existe um teste único para confirmar o diagnóstico de asma. Em primeiro lugar, o diagnóstico clínico começa com uma história de sintomas respiratórios (como tosse, sibilos, dificuldade para respirar e/ou falta de ar) que tipicamente variam ao longo do tempo e em intensidade (Tabela 2 e Fig. 1). Os sintomas da asma são frequentemente piores à noite e no início da manhã, e podem ser desencadeados por fatores como infecções virais, exposição a alérgenos, exercícios físicos, cheiros fortes, fumaça de cigarro, gases de escapamento e riso. Ao colher a anamnese, pode ser útil mostrar aos pacientes ou cuidadores um vídeo retratando sintomas típicos, como o desenvolvido pela Wellington School of Medical and Health Sciences, University of Otago, Nova Zelândia, disponível no site da Global Asthma Network (http://globalasthmanetwork.org/surveillance/manual/Asthma_AVQ3.1.mp4). O exame físico pode ser inteiramente normal.Tabela 2 Critérios diagnósticos para asma em adultos, adolescentes e crianças de 6–11 anos.1. HISTÓRIA DE SINTOMAS RESPIRATÓRIOS VARIÁVEISCaracterística Sintomas ou características que apoiam o diagnóstico de asmaSibilos, falta de ar, aperto no peito e tosse (Os descritores podem variar entre culturas e por idade)• Mais de um tipo de sintoma respiratório (em adultos, a tosse isolada raramente se deve à asma)• Os sintomas ocorrem de forma variável ao longo do tempo e variam em intensidade• Os sintomas são frequentemente piores à noite ou ao acordar• Os sintomas são frequentemente desencadeados por exercício, riso, alérgenos, ar frio• Os sintomas frequentemente aparecem ou pioram com infecções virais2. LIMITAÇÃO VARIÁVEL CONFIRMADA AO FLUXO AÉREO EXPIRATÓRIOCaracterística Considerações, definições, critérios2.1 Limitação ao fluxo aéreo expiratório documentada*Em um momento em que o VEF1 (FEV1) estiver reduzido, confirmar que a relação VEF1/CVF (FEV1/FVC) está reduzida em comparação com o limite inferior da normalidade (geralmente é >0,75–0,80 em adultos, >0,90 em crianças)E 2.2 Variabilidade excessiva documentada* na função pulmonar* (um ou mais dos seguintes):Quanto maiores as variações, ou quanto mais ocasiões em que a variação excessiva é observada, maior a confiança no diagnóstico. Se inicialmente negativos, os testes podem ser repetidos durante os sintomas ou no início da manhã.• Teste positivo de resposta (reversibilidade) ao broncodilatador (BD)Adultos: aumento do VEF1 (FEV1) de >12% e >200 mL (maior confiança se o aumento for >15% e >400 mL). Crianças: aumento do VEF1 (FEV1) de >12% do previstoMedir a alteração 10–15 min após 200–400 mcg de salbutamol (albuterol) ou equivalente, em comparação com as leituras pré-BD. Teste positivo mais provável se o BD for suspenso antes do teste: SABA ≥ 4 h, LABA duas vezes ao dia 24 h, LABA uma vez ao dia 36 h• Variabilidade excessiva no PFE (PEF) medido duas vezes ao dia durante 2 semanasAdultos: variabilidade diurna média diária do PFE (PEF) >10%a Crianças: variabilidade diurna média diária do PFE (PEF) >13%a• Aumento significativo na função pulmonar após 4 semanas de tratamento anti-inflamatórioAdultos: aumento do VEF1 (FEV1) de >12% e >200 mL (ou do PFE2 [PEF2] em >20%) em relação ao basal após 4 semanas de tratamento, fora de infecções respiratórias• Teste de broncoprovocação por exercício positivoAdultos: queda do VEF1 (FEV1) de >10% e >200 mL em relação ao basal Crianças: queda do VEF1 (FEV1) de >12% do previsto, ou PFE (PEF) >15%• Teste de broncoprovocação positivo (geralmente apenas para adultos)Queda do VEF1 (FEV1) em relação ao basal de ≥20% com doses padrão de metacolina, ou ≥15% com hiperventilação padronizada, solução salina hipertônica ou provocação com manitol• Variação excessiva na função pulmonar entre consultas (boa especificidade, mas baixa sensibilidade)Adultos: variação do VEF1 (FEV1) de >12% e >200 mL entre consultas, fora de infecções respiratóriasCrianças: variação de >12% no VEF1 (FEV1) ou >15% no PFEb (PEFb) entre consultas (pode incluir infecções respiratórias)Fonte: Quadro 1–2 na GINA 2022. Reproduzido com permissão da ref. 11.BD: broncodilatador (SABA ou LABA de ação rápida); VEF1 (FEV1): volume expiratório forçado no 1º segundo; CI (ICS): corticosteroide inalatório; LABA: beta2-agonista de longa duração; PFE (PEF): pico de fluxo expiratório (maior de três leituras); SABA: beta2-agonista de curta duração.aA variabilidade diurna diária do PFE (PEF) é calculada a partir do PFE medido duas vezes ao dia como (maior valor do dia menos menor valor do dia) dividido pela (média do maior e menor valores do dia), com média calculada ao longo de 1 semana.bUse o mesmo medidor de PFE (PEF) todas as vezes, pois o PFE pode variar em até 20% entre diferentes medidores.Fig. 1 Fluxograma diagnóstico da GINA 2022. PFE (PEF): pico de fluxo expiratório. Fonte: Quadro 1–1 no relatório GINA 2022. Os números dos quadros na figura referem-se ao relatório GINA 2022. Reproduzido com permissão da ref. 11.\nA limitação variável ao fluxo aéreo expiratório é a outra característica cardinal da asma não tratada. Em um paciente com história sugestiva de asma, o diagnóstico de asma é apoiado por um aumento no volume expiratório forçado no 1º segundo (VEF1 [FEV1]) registrado pela espirometria 15 min após a administração de broncodilatador: em adultos/adolescentes, por um aumento de mais de 200 mL e 12% em relação ao VEF1 pré-broncodilatador (basal); em crianças, por um aumento em relação ao basal de mais de 12% do valor previsto do VEF1.\nComo a asma é uma condição variável, a reversibilidade ao broncodilatador (também chamada de responsividade) pode ou não estar presente no momento do teste inicial de função pulmonar. Se não for documentada na espirometria em uma tentativa inicial, o teste deve ser repetido em uma ou mais consultas posteriores, de preferência quando o paciente estiver sintomático e os medicamentos broncodilatadores tiverem sido suspensos. Caso contrário, um teste alternativo pode ser realizado (conforme abaixo e na Tabela 2).\nA espirometria nem sempre é acessível na atenção primária. Um método alternativo é instruir o paciente a registrar o pico de fluxo expiratório (PFE [PEF]) todas as manhãs e noites durante um período de 2 semanas em um diário ou usando um medidor eletrônico de pico de fluxo. O PFE deve ser medido três vezes em cada ocasião, utilizando-se apenas a maior leitura. A variabilidade diurna do PFE é calculada como a maior leitura de cada dia menos a menor leitura do dia, dividida pela média da maior e da menor do dia, e então esses resultados são calculados como média ao longo de uma semana. A variabilidade diurna excessiva do PFE é definida como uma variabilidade média de >10% nos PFEs em adultos ou variabilidade de >13% em crianças. Ao medir o PFE, o mesmo medidor deve ser usado para todas as leituras, pois a variação entr"
+    },
+    {
+      "section_index": 5,
+      "title": "Considere asma ocupacional em pacientes que apresentam asma de início na idade adulta",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A asma ocupacional deve ser considerada em qualquer pessoa que apresente pela primeira vez na idade adulta sintomas sugestivos de asma, particularmente se houver melhora quando afastada do trabalho. Se houver suspeita de asma ocupacional, o encaminhamento precoce a um especialista (se disponível) é importante para auxiliar na avaliação do ambiente de trabalho da pessoa e confirmar o diagnóstico. A exposição ao agente sensibilizante deve cessar sempre que possível, pois a exposição contínua, mesmo a níveis baixos, pode levar a problemas graves. O especialista pode auxiliar na negociação com os empregadores para reduzir/cessar a exposição e, quando pertinente, com recomendações para indenização de acordo com as leis trabalhistas locais aplicáveis. Pacientes com asma de início na idade adulta também devem ser questionados sobre a exposição a sensibilizantes ou irritantes em locais fora do trabalho, por exemplo, uso de agentes de limpeza em casa ou hobbies como marcenaria."
+    },
+    {
+      "section_index": 6,
+      "title": "Obstrução persistente do fluxo aéreo pode se desenvolver ao longo do tempo — por isso é importante diferenciar a asma da doença pulmonar obstrutiva crônica (",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A história clínica, o padrão dos sintomas e os registros anteriores podem ajudar a distinguir a asma com limitação persistente do fluxo aéreo da DPOC. A asma e a DPOC podem coexistir no mesmo paciente, particularmente em tabagistas e idosos.\nÉ importante reconhecer as características da asma nesses pacientes porque o tratamento anti-inflamatório com corticosteroide inalatório (ICS) é essencial na asma (independentemente de haver também características de DPOC, como limitação persistente do fluxo aéreo) para prevenir crises graves (exacerbações graves) e reduzir o risco de morte relacionada à asma. A Figura 3 resume as características úteis para distinguir a asma da DPOC. Fig. 3 Abordagem para o tratamento inicial em pacientes com asma e/ou DPOC. GOLD: Global Initiative for Obstructive Lung Disease; ICS: corticosteroide inalatório; LABA: β2-agonista de longa duração; LAMA: antagonista muscarínico de longa duração. Um resumo das características diferenciadoras e diagnósticas em pessoas com Asma, DPOC e Asma + DPOC. Fonte: Quadro 5–2 da GINA 2022. Reproduzido com permissão da ref. 11."
+    },
+    {
+      "section_index": 7,
+      "title": "Diagnóstico de asma em crianças com 5 anos de idade ou menos",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Pode ser desafiador estabelecer o diagnóstico de asma em algumas crianças com idade ≤5 anos. A sibilância recorrente é muito comum nessa faixa etária, inclusive em crianças sem asma, tipicamente associada a infecções virais do trato respiratório superior. A avaliação rotineira da limitação do fluxo aéreo ou da resposta ao broncodilatador nessa faixa etária é difícil e não é prática na atenção primária."
+    },
+    {
+      "section_index": 8,
+      "title": "O diagnóstico de asma em crianças com idade ≤5 anos pode basear-se nos padrões de sintomas, na presença de fatores de risco, na resposta terapêutica ao controlador",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "O diagnóstico de asma em crianças pequenas com histórico de sibilância é mais provável se apresentarem sibilância ou tosse que ocorre com exercício, riso ou choro, ou na ausência de infecção respiratória aparente, histórico de outra doença alérgica (eczema, alergia alimentar ou rinite alérgica), atopia ou asma em parentes de primeiro grau, melhora clínica durante 2–3 meses de tratamento de controle e piora após a suspensão.\nAs seguintes perguntas podem ser usadas para identificar características sugestivas de asma em crianças pequenas e aspectos que ajudam a embasar o diagnóstico: Seu filho apresenta sibilância (chiado no peito)? A sibilância é um som agudo que vem do tórax e não da garganta. O uso de um questionário em vídeo, ou solicitar aos pais que gravem um episódio em um smartphone, se disponível, pode ajudar a confirmar a presença de sibilos e diferenciar de anormalidades das vias aéreas superiores. Seu filho acorda à noite por causa de tosse, sibilância ou dificuldade para respirar, respiração pesada ou falta de ar? Seu filho precisa parar de correr ou brincar com menos intensidade por causa de tosse, sibilância ou dificuldade para respirar, respiração pesada ou falta de ar? Seu filho tosse, chia ou apresenta dificuldade para respirar, respiração pesada ou falta de ar ao rir, chorar, brincar com animais ou quando exposto a cheiros fortes ou fumaça? Seu filho já teve eczema ou foi diagnosticado com alergia a alimentos? Alguém na família próxima teve asma, rinite alérgica (febre do feno), alergia alimentar, eczema ou qualquer outra doença com problemas respiratórios?\nEm crianças pré-escolares com sibilância, foram propostos fenótipos com base em padrões de sintomas de curto prazo18 ou em tendências de padrões de sintomas ao longo do tempo19–21, mas estes não se mostraram clinicamente úteis nem precisos para predizer asma na infância tardia."
+    },
+    {
+      "section_index": 9,
+      "title": "Todos os pacientes diagnosticados com asma devem ser tratados com medicação contendo ICS",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A GINA recomenda que todos os adultos, adolescentes e crianças acima de 5 anos com diagnóstico de asma sejam tratados com tratamento regular ou (para asma leve) conforme necessário contendo corticosteroide inalatório (ICS) para controlar os sintomas e prevenir crises (também chamadas de exacerbações ou \"ataques\"), e que sejam reavaliados dentro de três meses após iniciar e/ou modificar o tratamento. Em crianças ≤5 anos, o tratamento com ICS é recomendado se a asma for provável e a criança apresentar sintomas não controlados e/ou ≥3 episódios de sibilância/ano; um teste terapêutico com ICS também é recomendado se o diagnóstico for incerto e os sintomas ocorrerem com frequência superior a cada 6–8 semanas."
+    },
+    {
+      "section_index": 10,
+      "title": "A GINA recomenda contra o tratamento da asma apenas com SABA, sem ICS",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A GINA não recomenda mais o tratamento da asma apenas com SABA (sem ICS) em adultos, adolescentes e crianças >5 anos (Figs. 4–6) devido ao risco de crises graves de asma (exacerbações graves) com necessidade de atendimento em pronto-socorro ou hospitalização, e de morte relacionada à asma. Esses riscos são acentuadamente reduzidos pela terapia contendo ICS22,23. O tratamento com ICS também reduz substancialmente a necessidade de ciclos de corticosteroides orais, diminuindo assim o risco cumulativo de efeitos adversos em longo prazo, como osteoporose e catarata, decorrentes até mesmo de ciclos ocasionais de corticosteroides orais24. Outro motivo para evitar o tratamento da asma apenas com SABA é que o alívio rápido dos sintomas pode gerar uma falsa sensação de segurança nos pacientes, que podem presumir incorretamente que esses medicamentos sozinhos são um tratamento suficiente para a asma. Além disso, o uso regular de SABA (por exemplo, 2–4 vezes ao dia por apenas 1–2 semanas) aumenta a hiperresponsividade das vias aéreas e a inflamação das vias aéreas25,26, e o uso excessivo de SABA (indicado pela dispensação de ≥3 frascos de 200 doses em um ano, ou uso diário) está associado a um risco aumentado de exacerbações graves e morte, mesmo em pacientes que também usam ICS27–29.Fig. 4Opções de duas vias (tracks) para o manejo personalizado da asma em adultos e adolescentes, para controlar os sintomas e minimizar o risco futuro.HDM ácaro da poeira doméstica, ICS corticoide inalatório, LABA beta2-agonista de longa duração, LAMA antagonista muscarínico de longa duração, LTRA antagonista do receptor de leucotrienos, OCS corticosteroides orais, SABA beta2-agonista de curta duração, SLIT imunoterapia sublingual. O número do quadro refere-se ao relatório GINA 2022. Antes de iniciar, intensificar, reduzir ou alternar entre as vias, os pacientes devem ser avaliados usando o ciclo “avaliar, ajustar, revisar” mostrado na parte superior da figura. Consulte o relatório GINA para obter mais informações sobre as opções da Etapa 5, incluindo terapias biológicas para pacientes com asma grave. Fonte: Quadro 3–5A do relatório GINA 2022. Reproduzido com permissão da ref. 11.Fig. 5Medicações iniciais para adultos e adolescentes diagnosticados com asma.ICS corticoide inalatório, LABA beta2-agonista de longa duração, LAMA antagonista muscarínico de longa duração, MART terapia de manutenção e alívio com ICS–formoterol, OCS corticosteroides orais, SABA beta2-agonista de curta duração. Medicações iniciais para adultos e adolescentes diagnosticados com asma, com orientação sobre os níveis iniciais de medicação para cada via de tratamento com base nos sintomas e na função pulmonar, quando apropriado. Consulte o relatório GINA para outros componentes do tratamento, incluindo o tratamento de fatores de risco modificáveis e comorbidades, estratégias não farmacológicas e educação e treinamento de habilidades. Fonte: Quadro 3.4Bi do relatório GINA 2022. Reproduzido com permissão da ref. 11.Fig. 6Medicações iniciais para crianças de 6–11 anos diagnosticadas com asma.BUD-FORM budesonida–formoterol, ICS corticoide inalatório, LABA beta2-agonista de longa duração, LTRA antagonista do receptor de leucotrienos, MART terapia de manutenção e alívio com ICS–formoterol, OCS corticosteroides orais, SABA beta2-agonista de curta duração. Tratamento inicial para crianças de 6–11 anos diagnosticadas com asma, com orientação sobre os níveis iniciais de medicação para cada via de tratamento com base nos sintomas e na função pulmonar, quando apropriado. Fonte: Quadro 3–4Di do relatório GINA 2022. Consulte o relatório GINA para outros componentes do tratamento, incluindo o tratamento de fatores de risco modificáveis e comorbidades, estratégias não farmacológicas e educação e treinamento de habilidades. Reproduzido com permissão da ref. 11."
+    },
+    {
+      "section_index": 11,
+      "title": "Em comparação com SABA conforme necessário, ICS–formoterol em dose baixa conforme necessário para alívio dos sintomas reduz o risco de crises graves de asma (exacerbações graves)",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "As recomendações atuais da GINA para a farmacoterapia da asma em adultos e adolescentes são apresentadas em duas ‘vias’ (Figs. 4–5). Há fortes evidências favorecendo a opção da Via 1, na qual o ICS–formoterol em dose baixa é o medicamento de alívio em todas as etapas do tratamento, em comparação com a Via 2, na qual o SABA é o medicamento de alívio23,30–39.\nEssa recomendação baseia-se em múltiplos estudos que demonstram que a combinação de ICS em dose baixa e formoterol, usada conforme necessário para o alívio dos sintomas da asma (seja apenas conforme necessário na asma leve, ou em adição ao ICS–formoterol de manutenção), é um medicamento de alívio mais eficaz e seguro do que o SABA conforme necessário.\nEm pacientes com asma leve, o ICS–formoterol conforme necessário reduz o risco de crises graves em 60–64% em comparação com o SABA conforme necessário36,37. Em comparação com o ICS de manutenção em dose baixa mais SABA conforme necessário, o risco de exacerbações graves é semelhante35–38. Em uma revisão sistemática e metanálise da Cochrane (n = 9565), pacientes com asma leve tratados com ICS–formoterol conforme necessário apresentaram uma redução de 55% nas exacerbações graves e 65% menos visitas ao pronto-socorro ou hospitalizações em comparação com SABA isolado. Além disso, aqueles tratados com ICS–formoterol conforme necessário tiveram um risco 37% menor de visitas ao pronto-socorro ou hospitalizações do que com ICS diário mais SABA conforme necessário23. Em alguns desses estudos, houve pequenas diferenças na função pulmonar (VEF1 [FEV1]) e no controle dos sintomas avaliado pelo escore do Questionário de Controle da Asma (ACQ-5) que favoreceram o ICS de manutenção diário em relação ao ICS–formoterol em dose baixa apenas conforme necessário. Essas diferenças não foram clinicamente importantes e podem refletir o fato de que a adesão ao ICS de manutenção foi muito maior do que a normalmente alcançável na prática clínica. A dose média diária de ICS foi muito menor com ICS–formoterol conforme necessário em comparação com ICS diário mais SABA conforme necessário.\nAlém disso, em pacientes com asma moderada a grave (Etapas 3 e 4, Figs. 4–5), o uso de ICS–formoterol como terapia de manutenção e alívio (MART) na Via 1 reduz o risco de crises graves (exacerbações graves), em comparação com o uso da mesma dose ou de dose mais alta de ICS, ou de uma combinação de ICS e um beta2-agonista de longa duração (LABA) mais SABA de alívio30,31. Nas Etapas 3 e 4, o controle dos sintomas e a função pulmonar com MART são iguais ou melhores em comparação com o uso de SABA de alívio.\nEmbora a Via 1 seja preferida devido à redução significativa nas exacerbações graves, a Via 2 (com SABA como medicamento de alívio) é uma opção alternativa se o ICS–formoterol não estiver disponível ou se os pacientes não tiverem fatores de risco para exacerbações e tiverem boa adesão à terapia controladora regular. No entanto, antes de prescrever a terapia da Via 2 com SABA de alívio, o médico deve avaliar se é provável que o paciente continue aderindo ao tratamento controlador diário, pois, caso contrário, estará usando apenas SABA, com um risco aumentado de exacerbações graves.\nNo momento da publicação, mais de 45 países aprovaram o ICS–formoterol para uso conforme necessário na asma leve e mais de 120 países aprovaram a prescrição de MART na asma moderada a grave (comunicações pessoais). Orientações práticas detalhadas sobre a implementação da MART na prática clínica foram publicadas recentemente40,41, incluindo recursos para download (posologia de ICS–formoterol e plano de ação SMART)."
+    },
+    {
+      "section_index": 12,
+      "title": "O tratamento da asma pela GINA não é “tamanho único”",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Como a asma é uma condição crônica propensa a crises, a GINA enfatiza que os pacientes precisam de revisão, avaliação e ajuste regulares. Isso envolve a avaliação do controle da asma, dos fatores de risco individuais e das comorbidades, com revisão e otimização do tratamento, incluindo atenção cuidadosa à adesão e à técnica inalatória, além do fornecimento de educação individualizada para o automanejo, incluindo um plano de ação escrito/ilustrado.\nO manejo de condições comórbidas que possam piorar o controle da asma, aumentar o risco de crises graves e/ou complicar o tratamento deve ser otimizado. Essas comorbidades incluem obesidade, rinossinusite crônica, apneia obstrutiva do sono, doença do refluxo gastroesofágico e problemas de saúde mental (Fig. 7). Fig. 7 Investigando e manejando a asma de difícil tratamento em pacientes adultos e adolescentes. ICS: corticosteroide inalatório; LABA: beta2-agonista de longa duração; LAMA: antagonista muscarínico de longa duração; LTRA: antagonistas do receptor de leucotrienos; SABA: beta2-agonista de curta duração; OCS: corticosteroide oral. A estratégia GINA inclui uma árvore de decisão sobre o manejo da asma de difícil tratamento e grave, abrangendo desde a atenção primária até a terciária. A seção do fluxograma aplicável a generalistas na atenção primária e secundária é mostrada aqui. Fonte: Quadro 3–16A no relatório GINA 2022. Reproduzido com permissão da ref. 11.\nO tratamento deve ser revisado após quaisquer crises ou alterações no tratamento (Fig. 2). Os componentes dessas avaliações estão resumidos no ciclo personalizado de manejo da asma (Avaliar, Ajustar, Revisar) mostrado na parte superior da Fig. 4, que orienta os clínicos na revisão e no ajuste personalizados do tratamento da asma. Essa abordagem enfatiza o princípio de que o tratamento da asma não é ‘tamanho único’.\nO manejo dos fatores de risco individuais e das comorbidades de cada paciente pode incluir estratégias farmacológicas e não farmacológicas. As estratégias não farmacológicas podem incluir aconselhamento para cessação do tabagismo, exercícios respiratórios, redução de peso, evitar poluição do ar e alérgenos, imunizações apropriadas, bem como estratégias para lidar com o estresse emocional. Além disso, é essencial garantir que os pacientes consigam usar seu inalador prescrito corretamente, com reforço de vídeos locais aprovados (p. ex., https://www.nationalasthma.org.au/living-with-asthma/how-to-videos). Em pacientes com asma grave, a avaliação de biomarcadores inflamatórios (eosinófilos no sangue e/ou FeNO) é importante para orientar a seleção e o ajuste do tratamento da asma.\nUm plano de ação escrito ou ilustrado sobre o manejo das exacerbações da asma deve ser fornecido a todo paciente. O plano de ação deve ser apropriado ao nível de alfabetização e letramento em saúde do paciente, bem como ao seu regime de tratamento. Exemplos de planos de ação, incluindo para pacientes em uso de ICS–formoterol como medicação de alívio conforme a Via 1 (Track 1) da GINA, estão disponíveis em https://www.nationalasthma.org.au/health-professionals/asthma-action-plans/asthma-action-plan-library. O risco de efeitos adversos dos medicamentos pode ser reduzido otimizando a técnica inalatória e a adesão, reduzindo (step-down) a dose de ICS quando a asma estiver bem controlada por 2–3 meses, encaminhando os pacientes para avaliação especializada (se disponível) caso a asma não esteja bem controlada apesar de dose média ou alta de ICS-LABA, e identificando pacientes com uso excessivo de SABA que possam ser potencialmente transferidos para a Via 1 (Track 1) da GINA com uma medicação de alívio de ICS–formoterol.\nAs Figuras 5 e 6 resumem as opções da GINA para medicações iniciais da asma em adultos, adolescentes e crianças de 6–11 anos recém-diagnosticados com asma. Uma vez iniciado o tratamento, as decisões contínuas sobre a medicação baseiam-se no mesmo ciclo personalizado, no qual o tratamento é intensificado (step-up) e reduzido (step-down) de acordo com as necessidades do paciente dentro de uma via, utilizando a mesma medicação de alívio. O tratamento também pode ser alternado entre as vias de acordo com as necessidades e preferências do paciente. Antes de qualquer intensificação (step-up) (Fig. 2), é essencial verificar a adesão ao tratamento, a técnica inalatória, comorbidades e fatores de risco relevantes, além de fatores ambientais que afetam a asma (Fig. Suplementar 1)."
+    },
+    {
+      "section_index": 13,
+      "title": "A GINA define o controle da asma em dois domínios: (i) controle atual dos sintomas e (ii) fatores de risco para desfechos desfavoráveis futuros da asma",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Pessoas com asma devem ser avaliadas regularmente, inclusive após crises. Infelizmente, em muitos casos, a asma é manejada como se fosse uma doença aguda; os pacientes são tratados para crises e, em seguida, mandados para casa sem acompanhamento42–46.\nFerramentas relatadas pelo paciente para avaliar o controle dos sintomas da asma (p. ex., Asthma Control Questionnaire, Asthma Control Test, Childhood Asthma Control Test) refletem apenas as últimas 1–4 semanas e, portanto, fornecem apenas um retrato dos sintomas recentes, não o controle geral da asma.\nO controle inadequado dos sintomas está associado a um maior risco de crises de asma. No entanto, pessoas com bom controle dos sintomas ou asma aparentemente leve ainda podem estar sob risco de crises graves (exacerbações graves)47 e até mesmo de morte48. Portanto, a GINA recomenda que o controle da asma seja avaliado em dois domínios: (i) controle atual dos sintomas e (ii) fatores de risco para desfechos desfavoráveis futuros da asma, particularmente exacerbações (Fig. Suplementar 1).\nA Fig. Suplementar 1 resume como avaliar o controle dos sintomas e fornece uma lista de fatores de risco modificáveis para exacerbações que são independentes do nível de controle dos sintomas. Isso significa que, mesmo que alguém não apresente sintomas atuais ou recentes no momento da avaliação, ainda pode estar sob risco de crises de asma. O tratamento dos fatores de risco modificáveis pode incluir, por exemplo, correção da técnica inalatória, redução da exposição à fumaça do tabaco, estratégias para redução de peso, imunoterapia com alérgenos e/ou evitação de alérgenos em pacientes sensibilizados, além de providenciar apoio à saúde mental.\nA Tabela 4 resume questões específicas a serem abordadas ao avaliar o controle da asma em crianças de 6–11 anos.Tabela 4Questões específicas a serem feitas ao avaliar crianças de 6–11 anos com asma.Controle dos sintomas da asmaSintomas diurnosPergunte: Com que frequência a criança apresenta tosse, sibilos, dispneia ou respiração pesada (número de vezes por semana ou por dia)? O que desencadeia os sintomas? Como são manejados?Sintomas noturnosTosse, despertares, cansaço durante o dia? (Se o único sintoma for tosse, considere outros diagnósticos, como rinite ou doença do refluxo gastroesofágico).Uso de medicação de alívioCom que frequência a medicação de alívio é utilizada? (verifique a data no inalador ou na última prescrição) Faça a distinção entre o uso pré-exercício (esportes) e o uso para alívio dos sintomas.Nível de atividadeQuais esportes/hobbies/interesses a criança tem, na escola e no tempo livre? Como o nível de atividade da criança se compara ao de seus colegas ou irmãos? Quantos dias a criança falta à escola? Tente obter um retrato preciso do dia da criança a partir dela própria, sem interrupção dos pais/cuidadores.Fatores de risco para desfechos adversosExacerbaçõesPergunte: Como as infecções virais afetam a asma da criança? Os sintomas interferem na escola ou nos esportes? Quanto tempo duram os sintomas? Quantos episódios ocorreram desde a última revisão médica? Houve consultas médicas de urgência ou idas ao pronto-socorro? Existe um plano de ação por escrito? Os fatores de risco para exacerbações incluem histórico de exacerbações, controle inadequado dos sintomas, baixa adesão e pobreza, além de reversibilidade persistente ao broncodilatador, mesmo que a criança tenha poucos sintomas.Função pulmonarVerifique as curvas e a técnica. O foco principal é no VEF1 (FEV1) e na razão VEF1/CVF (FEV1/FVC). Plote esses valores como porcentagem do previsto para observar tendências ao longo do tempo.Efeitos colateraisVerifique a estatura da criança pelo menos anualmente, pois a asma mal controlada pode afetar o crescimento, e a velocidade de crescimento pode ser menor nos primeiros 1–2 anos de tratamento com CI (ICS). Pergunte sobre a frequência e a dose de CI (ICS) e CO (OCS).Fatores do tratamentoTécnica inalatóriaPeça à criança para mostrar como usa seu inalador. Compare com uma lista de verificação específica para o dispositivo.AdesãoHá alguma medicação controladora em casa no momento? Em quantos dias da semana a criança usa sua medicação controladora (p. ex., 0, 2, 4, 7 dias)? É mais fácil lembrar de usar pela manhã ou à noite? Onde o inalador é guardado – fica bem à vista para reduzir o esquecimento? Verifique a data no inalador.Objetivos/preocupaçõesA criança ou seus pais/cuidadores têm alguma preocupação com a asma (p. ex., medo da medicação, efeitos colaterais, interferência nas atividades)? Quais são os objetivos da criança/pais/cuidadores para o tratamento?ComorbidadesRinite alérgicaPrurido, espirros, obstrução nasal? A criança consegue respirar pelo nariz? Quais medicações estão sendo usadas para os sintomas nasais?EczemaDistúrbio do sono, corticosteroides tópicos?Alergia alimentarA criança é alérgica a algum alimento? (alergia alimentar confirmada é um fator de risco para morte relacionada à asma)ObesidadeVerifique o IMC (BMI) ajustado para a idade. Pergunte sobre dieta e atividade física.Outras investigações (se necessário)Diário de 2 semanasSe não for possível fazer uma avaliação clara com base nas questões acima, peça à criança ou aos pais/cuidadores para manter um diário dos sintomas de asma, uso de medicação de alívio e pico de fluxo expiratório (o melhor de três) por 2 semanas (Apêndice Capítulo 4).Teste de provocação por exercício (laboratório)Fornece informações sobre hiper-responsividade das vias aéreas e condicionamento físico (Quadro 1–2). Realize o teste de provocação apenas se for difícil avaliar o controle da asma de outra forma.Fonte: Quadro 2–3 na GINA 2022. Os números dos quadros e apêndices referem-se ao relatório GINA 2022. Reproduzido com permissão da ref. 11.VEF1 (FEV1) volume expiratório forçado no primeiro segundo (1 s), CVF (FVC) capacidade vital forçada, CI (ICS) corticosteroide inalatório, CO (OCS) corticosteroide oral."
+    },
+    {
+      "section_index": 14,
+      "title": "Encaminhar pessoas com asma grave a um especialista em doenças respiratórias, se possível",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A asma de difícil tratamento é definida como a asma que permanece não controlada apesar da prescrição de corticoide inalatório (ICS) em dose média ou alta com um segundo medicamento controlador (geralmente um LABA) ou com corticoides orais de manutenção, ou que requer ICS em dose alta para manter um bom controle da asma. Para muitos desses pacientes, a asma pode ser bem controlada por meio da otimização do cuidado, incluindo a identificação e a abordagem dos fatores de risco modificáveis listados nas Figs. 2 e 7 e na Fig. 1 Suplementar. A baixa adesão e a técnica inalatória incorreta são contribuintes particularmente comuns para o controle inadequado da asma.\nA asma grave é um subgrupo da asma de difícil tratamento (Fig. 8). A asma grave é definida como a asma que permanece não controlada apesar da adesão ao tratamento otimizado com ICS-LABA em dose alta com técnica inalatória correta e manejo de fatores contribuintes, como comorbidades e exposições ambientais, ou que piora quando a dose de ICS-LABA é reduzida.Fig. 8Proporção de adultos com asma de difícil tratamento ou asma grave.A asma grave é um subgrupo daqueles com asma “de difícil tratamento”. Fonte: Quadro 3–15 no relatório GINA 2022, dados de Hekking et al.49. Reproduzido com permissão da ref. 11.\nCom base em um estudo nos Países Baixos, estima-se que cerca de 3–4% das pessoas com asma tenham asma grave49, mas muitos outros pacientes têm asma de difícil tratamento, que poderia melhorar com o encaminhamento para avaliação e tratamento especializados50. Embora uma pequena proporção das pessoas com asma tenha doença grave, elas contribuem para um nível desproporcionalmente alto de morbidade, mortalidade e custos de saúde51,52.\nEmbora a maioria das pessoas com asma possa ser manejada na atenção primária, pode ser desafiador identificar aquelas em risco de desfechos desfavoráveis e, especialmente, aquelas com asma grave. Essa dificuldade deve-se em parte à natureza da atenção primária, onde um grande número de pacientes se apresenta com muitas condições médicas diferentes e frequentemente não diagnosticadas previamente, podendo haver forte pressão de tempo, recursos limitados e, no acompanhamento, o paciente pode ser atendido por diferentes profissionais de saúde com níveis variados de experiência ou treinamento sobre asma. Além disso, os prontuários médicos podem ser deficientes ou incompletos, dificultando a formação de uma perspectiva do controle em longo prazo e da eficácia dos tratamentos e, especificamente, a identificação correta daqueles que podem se beneficiar do encaminhamento ao especialista.\nQuando a asma está mal controlada apesar de ICS-LABA em dose média ou alta, o paciente deve ser reavaliado. Isso envolve primeiro assegurar que o diagnóstico de asma tenha sido confirmado e que as comorbidades e os fatores de risco relevantes tenham sido manejados, que o ICS tenha sido prescrito e que o tratamento da asma tenha sido otimizado; isto é, que o paciente esteja retirando e usando a medicação e que esteja satisfeito com53 e seja capaz de usar seu inalador corretamente54,55.\nA Figura 7 mostra outros fatores e intervenções que também podem ser considerados na atenção primária. Se a asma permanecer não controlada, há várias razões pelas quais essas pessoas devem ser encaminhadas (se possível) para avaliação especializada, orientação e/ou fornecimento de medicação, e para diretrizes sobre o manejo contínuo na atenção primária. Além de confirmar o diagnóstico, os serviços especializados em asma têm conhecimento e acesso a tratamentos mais recentes e específicos, incluindo a linha mais atual de tratamentos biológicos (anticorpos monoclonais para asma grave). Eles também podem ter acesso a enfermagem especializada, farmacêuticos, aconselhamento e expertise em psicologia, além de instalações para fornecer acompanhamento em longo prazo e acesso a suporte consistente de enfermeiros de ligação.\nEmbora algumas clínicas de atenção primária possam contar com tal expertise e recursos, a maioria não conta. Diversos inquéritos médico-legais no Reino Unido sobre mortes por asma em crianças concluíram que a falta de acesso à continuidade do cuidado contribuiu para essas mortes42–44.\nA seção do relatório GINA 2022 sobre diagnóstico e manejo da asma grave abrange os papéis dos clínicos desde a atenção primária até a terciária. A Figura 7 resume a abordagem inicial a esses pacientes em um ambiente de atenção primária. As recomendações completas para asma grave (incluindo para terapia biológica), bem como um livreto resumido, também estão disponíveis no site da GINA.\nEmbora a asma da maioria dos pacientes possa ser manejada na atenção primária, a opinião e o tratamento especializados são fortemente recomendados (onde disponíveis) em algumas situações:quando o diagnóstico é difícil; especialistas terão acesso a investigações e recursos mais sofisticados para confirmar ou excluir o diagnóstico de asma;quando há falha no controle dos sintomas apesar de terapia adequada, boa adesão e boa técnica inalatória;quando há suspeita de asma grave, para caracterização do fenótipo e consideração de terapia biológica, dependendo da disponibilidade. Por exemplo, médicos da atenção primária devem considerar o encaminhamento para pacientes em uso de corticoides orais de manutenção e aqueles que tiveram dois ou mais ciclos de corticoides orais para exacerbações agudas no ano anterior, bem como aqueles com asma mal controlada apesar do tratamento da etapa 4;quando os sintomas sugerem complicações ou comorbidades, como doença respiratória exacerbada por aspirina, aspergilose broncopulmonar alérgica;quando há suspeita de asma ocupacional;quando o paciente tem histórico de crise de asma com risco de morte, ou tem alergia alimentar confirmada ou suspeita associada à asma."
+    },
+    {
+      "section_index": 15,
+      "title": "Conclusão",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Em resumo, a estratégia GINA enfatiza que a asma deve ser considerada no diagnóstico diferencial de qualquer pessoa que apresente sintomas respiratórios, particularmente se forem recorrentes e variarem em gravidade. Sempre que possível, o diagnóstico de asma deve ser confirmado com testes de função pulmonar antes de iniciar o tratamento controlador. O controle da asma deve ser avaliado em dois domínios: controle atual dos sintomas e fatores de risco para futuras crises de asma (exacerbações), que incluem ter tido uma crise nos 12 meses anteriores. O tratamento da asma para todos os pacientes deve incluir ICS: seja regularmente ou (na asma leve) conforme necessário, sempre que o medicamento de alívio dos sintomas for utilizado.\nA otimização do tratamento da asma inclui educação e treinamento de habilidades para técnica inalatória e adesão, além do fornecimento de um plano de ação escrito/ilustrado para asma. A falha em otimizar com sucesso o cuidado em pessoas com asma grave ou de difícil tratamento deve levar a uma reavaliação cuidadosa — se disponível, por um especialista com instalações apropriadas para diagnóstico e tratamento interdisciplinar. A colaboração entre médicos da atenção primária e pneumologistas é um fator-chave para o manejo eficaz da asma."
+    },
+    {
+      "section_index": 16,
+      "title": "Seção",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Suplemento Online"
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "Topic or section",
+        "Changes"
+      ],
+      "rows": [
+        [
+          "Diagnosis of asthma",
+          "Diagnostic testing is different depending on whether the patient is already on controller treatment or is treatment-naive or taking SABA alone (see Tables 2 and 3).Detail has been included about diagnosis and management of asthma in low-resource settings"
+        ],
+        [
+          "Assessment of symptom control",
+          "When assessing symptom control, record how often the patient is using their reliever inhaler (ICS–formoterol or SABA). For patients prescribed a SABA reliever, use of SABA more than two days a week should prompt review of their adherence and inhaler technique with their maintenance controller treatment. This criterion does not apply to patients using an ICS–formoterol reliever, as it is providing additional controller treatment along with the symptom relief.Dispensing of three or more SABA canisters a year (more than average 1.5 puffs/day) is associated with increased risk of severe exacerbations, and may be associated with increased risk of asthma death"
+        ],
+        [
+          "Definition of mild asthma",
+          "GINA suggests that the term ‘mild asthma’ should generally be avoided in clinical practice where possible, because patients often assume that it means they do not need any controller treatment. However, if the term is used, explain to the patient that patients with apparently mild asthma can still have severe attacks, and that using ICS-containing treatment, especially with ICS–formoterol reliever, will markedly reduce this risk"
+        ],
+        [
+          "GINA treatment figure for adults and adolescents",
+          "The rationale for showing two treatment tracks has been reinforced: Track 1, with as-needed ICS–formoterol as reliever across treatment steps, is preferred based on evidence for lower risk of exacerbations and similar or better symptom control compared with using SABA as reliever"
+        ],
+        [
+          "Treatment figure for children 6–11 years",
+          "The figure has been updated to explain the “other controller options” and new Step 5 options for this age group"
+        ],
+        [
+          "Adding LAMA to ICS-LABA for adults and adolescents (Step 5)",
+          "Patients with exacerbations despite ICS-LABA should receive at least medium dose ICS-LABA before considering add-on LAMA"
+        ],
+        [
+          "Difficult-to-treat and severe asthma in adults and adolescents",
+          "The GINA Guide and decision tree for assessment and management of difficult-to-treat and severe asthma in adults and adolescents has been revised and enlarged.Additional investigations have been suggested for patients with difficult-to-treat asthma and blood eosinophils ≥300/μL, including investigating for non-asthma causes such as Strongyloides, which is often asymptomatic.New biologic treatment options have been approved for severe asthma and are available in many countries, so referral to a specialist is recommended if asthma is poorly controlled despite Step 4 treatment"
+        ],
+        [
+          "Maintenance oral corticosteroids—consider only as last resort",
+          "Because of the risk of serious long-term adverse effects, maintenance OCS should be considered only as a last resort in any age group"
+        ],
+        [
+          "Written asthma action plans (handwritten, printed, digital, or pictorial)",
+          "Give patients documented instructions about how to change their medications when their asthma worsens, and when to seek medical advice. Verbal instructions are often forgotten"
+        ],
+        [
+          "Management of wheezing episodes in pre-school children",
+          "In children ≤5 years with intermittent viral wheezing and no or few interval respiratory symptoms, consideration of intermittent short-course ICS has been added to the treatment figure. It should be considered only if the physician is confident that it will be used appropriately, because of the risk of side effects"
+        ],
+        [
+          "Management of acute asthma in healthcare settings",
+          "After an Emergency Department visit or hospitalization, make sure patients are returned to as-needed (rather than regular) reliever use. For patients using ICS–formoterol as their reliever, make sure that they switch back to this after any acute healthcare presentation"
+        ]
+      ]
+    },
+    {
+      "table_index": 2,
+      "page": 1,
+      "headers": [
+        "1. HISTORY OF VARIABLE RESPIRATORY SYMPTOMS"
+      ],
+      "rows": [
+        [
+          "Feature",
+          "Symptoms or features that support the diagnosis of asthma"
+        ],
+        [
+          "Wheeze, shortness of breath, chest tightness and cough(Descriptors may vary between cultures and by age)",
+          "• More than one type of respiratory symptom (in adults, isolated cough is seldom due to asthma)• Symptoms occur variably over time and vary in intensity• Symptoms are often worse at night or on waking• Symptoms are often triggered by exercise, laughter, allergens, cold air• Symptoms often appear or worsen with viral infections"
+        ],
+        [
+          "2. CONFIRMED VARIABLE EXPIRATORY AIRFLOW LIMITATION"
+        ],
+        [
+          "Feature",
+          "Considerations, definitions, criteria"
+        ],
+        [
+          "2.1 Documented* expiratory airflow limitation",
+          "At a time when FEV1 is reduced, confirm that FEV1/FVC is reduced compared with the lower limit of normal (it is usually >0.75–0.80 in adults, >0.90 in children)"
+        ],
+        [
+          "AND"
+        ],
+        [
+          "2.2 Documented* excessive variability in lung function* (one or more of the following):",
+          "The greater the variations, or the more occasions excess variation is seen, the more confident the diagnosis. If initially negative, tests can be repeated during symptoms or in the early morning."
+        ],
+        [
+          "• Positive bronchodilator (BD) responsiveness (reversibility) test",
+          "Adults: increase in FEV1 of >12% and >200 mL (greater confidence if increase is >15% and >400 mL). Children: increase in FEV1 by >12% predictedMeasure change 10–15 min after 200–400 mcg salbutamol (albuterol) or equivalent, compared with pre-BD readings. Positive test more likely if BD withheld before test: SABA ≥ 4 h, twice-daily LABA 24 h, once-daily LABA 36 h"
+        ],
+        [
+          "• Excessive variability in twice-daily PEF over 2 weeks",
+          "Adults: average daily diurnal PEF variability >10%aChildren: average daily diurnal PEF variability >13%a"
+        ],
+        [
+          "• Significant increase in lung function after 4 weeks of anti-inflammatory treatment",
+          "Adults: increase in FEV1 by >12% and >200 mL (or PEF2 by >20%) from baseline after 4 weeks of treatment, outside respiratory infections"
+        ],
+        [
+          "• Positive exercise challenge test",
+          "Adults: fall in FEV1 of >10% and >200 mL from baselineChildren: fall in FEV1 of >12% predicted, or PEF >15%"
+        ],
+        [
+          "• Positive bronchial challenge test (usually only for adults)",
+          "Fall in FEV1 from baseline of ≥20% with standard doses of methacholine, or ≥15% with standardized hyperventilation, hypertonic saline or mannitol challenge"
+        ],
+        [
+          "• Excessive variation in lung function between visits (good specificity but poor sensitivity)",
+          "Adults: variation in FEV1 of >12% and >200 mL between visits, outside of respiratory infectionsChildren: variation in FEV1 of >12% in FEV1 or >15% in PEFb between visits (may include respiratory infections)"
+        ]
+      ]
+    },
+    {
+      "table_index": 3,
+      "page": 1,
+      "headers": [
+        "Current status",
+        "Steps to confirm the diagnosis of asthma"
+      ],
+      "rows": [
+        [
+          "Variable respiratory symptoms and variable airflow limitation",
+          "Diagnosis of asthma is confirmed. Assess the level of asthma control (Box 2–2) and review controller treatment (Box 3–5)."
+        ],
+        [
+          "Variable respiratory symptoms but no variable airflow limitation",
+          "Consider repeating spirometry after withholding BD (4 h for SABA, 24 h for twice-daily ICS-LABA, 36 h for once-daily ICS-LABA) or during symptoms. Check between-visit variability of FEV1, and bronchodilator responsiveness. If still normal, consider other diagnoses (Box 1–5).If FEV1 is >70% predicted: consider stepping down controller treatment (see Box 1–5) and reassess in 2–4 weeks, then consider bronchial provocation test or repeating BD responsiveness.If FEV1 is <70% predicted: consider stepping up controller treatment for 3 months (Box 3–5), then reassess symptoms and lung function. If no response, resume previous treatment and refer patient for diagnosis and investigation."
+        ],
+        [
+          "Few respiratory symptoms, normal lung function, and no variable airflow limitation",
+          "Consider repeating BD responsiveness test again after withholding BD as above or during symptoms. If normal, consider alternative diagnoses (Box 1–5).Consider stepping down controller treatment (see Box 1–5):• If symptoms emerge and lung function falls: asthma is confirmed. Step up controller treatment to previous lowest effective dose.• If no change in symptoms or lung function at lowest controller step: consider ceasing controller, and monitor patient closely for at least 12 months (Box 3–7)."
+        ],
+        [
+          "Persistent shortness of breath and persistent airflow limitation",
+          "Consider stepping up controller treatment for 3 months (Box 3–5), then reassess symptoms and lung function. If no response, resume previous treatment and refer patient for diagnosis and investigation. Consider asthma–COPD overlap (Chapter 5)."
+        ]
+      ]
+    },
+    {
+      "table_index": 4,
+      "page": 1,
+      "headers": [
+        "Asthma symptom control"
+      ],
+      "rows": [
+        [
+          "Day symptoms",
+          "Ask: How often does the child have cough, wheeze, dyspnea or heavy breathing (number of times per week or day)? What triggers the symptoms? How are they handled?"
+        ],
+        [
+          "Night symptoms",
+          "Cough, awakenings, tiredness during the day? (If the only symptom is cough, consider other diagnoses such as rhinitis or gastroesophageal reflux disease)."
+        ],
+        [
+          "Reliever use",
+          "How often is reliever medication used? (check date on inhaler or last prescription) Distinguish between pre-exercise use (sports) and use for relief of symptoms."
+        ],
+        [
+          "Level of activity",
+          "What sports/hobbies/interests does the child have, at school and in their spare time? How does the child’s level of activity compare with their peers or siblings? How many days is the child absent from school? Try to get an accurate picture of the child’s day from the child without interruption from the parent/carer."
+        ],
+        [
+          "Risk factors for adverse outcomes"
+        ],
+        [
+          "Exacerbations",
+          "Ask: How do viral infections affect the child’s asthma? Do symptoms interfere with school or sports? How long do the symptoms last? How many episodes have occurred since their last medical review? Any urgent doctor/emergency department visits? Is there a written action plan? Risk factors for exacerbations include a history of exacerbations, poor symptom control, poor adherence and poverty, and persistent bronchodilator reversibility even if the child has few symptoms."
+        ],
+        [
+          "Lung function",
+          "Check curves and technique. Main focus is on FEV1 and FEV1/FVC ratio. Plot these values as percent predicted to see trends over time."
+        ],
+        [
+          "Side-effects",
+          "Check the child’s height at least yearly, as poorly controlled asthma can affect growth, and growth velocity may be lower in the first 1–2 years of ICS treatment. Ask about frequency and dose of ICS and OCS."
+        ],
+        [
+          "Treatment factors"
+        ],
+        [
+          "Inhaler technique",
+          "Ask the child to show how they use their inhaler. Compare with a device-specific checklist."
+        ],
+        [
+          "Adherence",
+          "Is there any controller medication in the home at present? On how many days does the child use their controller in a week (e.g. 0, 2, 4, 7 days)? Is it easier to remember to use it in the morning or evening? Where is inhaler kept – is it in plain view to reduce forgetting? Check date on inhaler."
+        ],
+        [
+          "Goals/concerns",
+          "Does the child or their parent/carer have any concerns about their asthma (e.g. fear of medication, side-effects, interference with activity)? What are the child’s/parent’s/carer’s goals for treatment?"
+        ],
+        [
+          "Comorbidities"
+        ],
+        [
+          "Allergic rhinitis",
+          "Itching, sneezing, nasal obstruction? Can the child breathe through their nose? What medications are being taken for nasal symptoms?"
+        ],
+        [
+          "Eczema",
+          "Sleep disturbance, topical corticosteroids?"
+        ],
+        [
+          "Food allergy",
+          "Is the child allergic to any foods? (confirmed food allergy is a risk factor for asthma-related death)"
+        ],
+        [
+          "Obesity",
+          "Check age-adjusted BMI. Ask about diet and physical activity."
+        ],
+        [
+          "Other investigations (if needed)"
+        ],
+        [
+          "2-week diary",
+          "If no clear assessment can be made based on the above questions, ask the child or parent/carer to keep a daily diary of asthma symptoms, reliever use and peak expiratory flow (best of three) for 2 weeks (Appendix Chapter 4)."
+        ],
+        [
+          "Exercise challenge (laboratory)",
+          "Provides information about airway hyperresponsiveness and fitness (Box 1–2). Only undertake a challenge if it is otherwise difficult to assess asthma control."
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The Global Initiative for Asthma (GINA) was established in 1993 by the World Health Organization and the US National Heart Lung and Blood Institute to improve asthma awareness, prevention and management worldwide. GINA develops and publishes evidence-based, annually updated resources for clinicians. GINA guidance is adopted by national asthma guidelines in many countries, adapted to fit local healthcare systems, practices, and resource availability. GINA is independent of industry, funded by the sale and licensing of its materials. This review summarizes key practical guidance for primary care from the 2022 GINA strategy report. It provides guidance on confirming the diagnosis of asthma using spirometry or peak expiratory flow. GINA recommends that all adults, adolescents and most children with asthma should receive inhaled corticosteroid (ICS)-containing therapy to reduce the risk of severe exacerbations, either taken regularly, or (for adults and adolescents with “mild” asthma) as combination ICS–formoterol taken as needed for symptom relief. For patients with moderate–severe asthma, the preferred regimen is maintenance-and-reliever therapy (MART) with ICS–formoterol. Asthma treatment is not “one size fits all”; GINA recommends individualized assessment, adjustment, and review of treatment. As many patients with difficult-to-treat or severe asthma are not referred early for specialist review, we provide updated guidance for primary care on diagnosis, further investigation, optimization and treatment of severe asthma across secondary and tertiary care. While the GINA strat"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "pecialist review, we provide updated guidance for primary care on diagnosis, further investigation, optimization and treatment of severe asthma across secondary and tertiary care. While the GINA strategy has global relevance, we recognize that there are special considerations for its adoption in low- and middle-income countries, particularly the current poor access to inhaled medications."
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Asthma affects more than a quarter of a billion people worldwide, is the most common chronic condition in childhood, and is responsible for over 1000 deaths a day, of which the majority are preventable1–4.\nThe Global Initiative for Asthma (GINA) was established by the World Health Organization and the US National Heart Lung and Blood institute in 1993 to improve asthma awareness, prevention, and management worldwide. GINA is independent of industry, funded by the sale and licensing of its evidence-based, annually updated reports and figures. The GINA methodology is published on its website (https://ginasthma.org/about-us/methodology).\nThe GINA report is a global evidence-based strategy that can be adapted for local health systems and local medicine availability. Many countries have their own national asthma guidelines, with many of these based on GINA5. However, most national guidelines are updated only infrequently, so they may not reflect current best evidence. In recent years, some countries have conducted partial updates of their asthma guidelines, by undertaking a detailed review of evidence for a limited number of clinical questions, but this process often takes several years. By contrast, the GINA strategy is updated every year based on a twice-yearly cumulative review of new evidence. Hence, even when national asthma guidelines are available, the GINA report may provide a useful resource for clinicians (both primary care and specialists) to be aware of the most recent evidence, and to understand how it can be integrated into holistic asthma care. However, when asses"
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "a useful resource for clinicians (both primary care and specialists) to be aware of the most recent evidence, and to understand how it can be integrated into holistic asthma care. However, when assessing and treating patients, health professionals are strongly advised to use their own professional judgment, and to take into account local and national regulations and guidelines, and the needs of the individual patient.\nWhile the GINA strategy report is intended to have global relevance, there are particular considerations for asthma management in low- and middle-income countries6,7. Of particular concern is the widespread lack of access to affordable diagnostic tools and inhaled medications, which contributes substantially to the heavy burden of asthma mortality and morbidity seen in these countries.\nAt the most fundamental level, patients in many areas do not have access even to low-dose inhaled corticosteroids (ICS), which are the cornerstone of care for asthma patients of all severity.\nGINA collaborates with and strongly supports the call by the International Union against Tuberculosis and Lung Diseases for a World Health Assembly Resolution on universal access to affordable and effective asthma care, as a step towards addressing these needs8.\nGINA is also a partner organization in a program launched in March 2006 by the World Health Organization (WHO) and the Global Alliance against Chronic Respiratory Diseases (GARD). Through the work of GINA, and in co-operation with GARD and with the International Union Against Tuberculosis and Lung Diseases, substantial progress tow"
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "e against Chronic Respiratory Diseases (GARD). Through the work of GINA, and in co-operation with GARD and with the International Union Against Tuberculosis and Lung Diseases, substantial progress toward better care for all patients with asthma globally should be achieved in the next decade.\nTo achieve this, GINA believes that the safest and most effective approach to asthma treatment in adolescents and adults, which also avoids the consequences of starting treatment with short-acting beta2 agonists (SABA) alone, depends on access to ICS–formoterol across all asthma severity levels. With budesonide-formoterol now on the WHO essential medicines list9, the fundamental changes to treatment of mild asthma first included in the ground-breaking 2019 GINA report10 may provide a feasible solution to reduce the risk of severe exacerbations with very low dose treatment.\nIn this review we discuss four key concepts for asthma management in primary care: diagnosis, long-term treatment, assessment of control, and management of severe asthma. We provide the background to the latest (May 2022) update of the GINA strategy report11, with a focus on changes (Table 1) and selected recommendations that are particularly pertinent to primary care practitioners, and their rationale. The full strategy documents, podcasts, educational materials, and summary booklets are available on the GINA website (https://ginasthma.org).Table 1Summary of changes in the 2022 GINA Strategy Report of particular relevance to primary care.Topic or sectionChangesDiagnosis of asthmaDiagnostic testing is different depend"
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "tps://ginasthma.org).Table 1Summary of changes in the 2022 GINA Strategy Report of particular relevance to primary care.Topic or sectionChangesDiagnosis of asthmaDiagnostic testing is different depending on whether the patient is already on controller treatment or is treatment-naive or taking SABA alone (see Tables 2 and 3).Detail has been included about diagnosis and management of asthma in low-resource settingsAssessment of symptom controlWhen assessing symptom control, record how often the patient is using their reliever inhaler (ICS–formoterol or SABA). For patients prescribed a SABA reliever, use of SABA more than two days a week should prompt review of their adherence and inhaler technique with their maintenance controller treatment. This criterion does not apply to patients using an ICS–formoterol reliever, as it is providing additional controller treatment along with the symptom relief.Dispensing of three or more SABA canisters a year (more than average 1.5 puffs/day) is associated with increased risk of severe exacerbations, and may be associated with increased risk of asthma deathDefinition of mild asthmaGINA suggests that the term ‘mild asthma’ should generally be avoided in clinical practice where possible, because patients often assume that it means they do not need any controller treatment. However, if the term is used, explain to the patient that patients with apparently mild asthma can still have severe attacks, and that using ICS-containing treatment, especially with ICS–formoterol reliever, will markedly reduce this riskGINA treatment figure for adults and"
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "parently mild asthma can still have severe attacks, and that using ICS-containing treatment, especially with ICS–formoterol reliever, will markedly reduce this riskGINA treatment figure for adults and adolescentsThe rationale for showing two treatment tracks has been reinforced: Track 1, with as-needed ICS–formoterol as reliever across treatment steps, is preferred based on evidence for lower risk of exacerbations and similar or better symptom control compared with using SABA as relieverTreatment figure for children 6–11 yearsThe figure has been updated to explain the “other controller options” and new Step 5 options for this age groupAdding LAMA to ICS-LABA for adults and adolescents (Step 5)Patients with exacerbations despite ICS-LABA should receive at least medium dose ICS-LABA before considering add-on LAMADifficult-to-treat and severe asthma in adults and adolescentsThe GINA Guide and decision tree for assessment and management of difficult-to-treat and severe asthma in adults and adolescents has been revised and enlarged.Additional investigations have been suggested for patients with difficult-to-treat asthma and blood eosinophils ≥300/μL, including investigating for non-asthma causes such as Strongyloides, which is often asymptomatic.New biologic treatment options have been approved for severe asthma and are available in many countries, so referral to a specialist is recommended if asthma is poorly controlled despite Step 4 treatmentMaintenance oral corticosteroids—consider only as last resortBecause of the risk of serious long-term adverse effects, maintenance OCS s"
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ommended if asthma is poorly controlled despite Step 4 treatmentMaintenance oral corticosteroids—consider only as last resortBecause of the risk of serious long-term adverse effects, maintenance OCS should be considered only as a last resort in any age groupWritten asthma action plans (handwritten, printed, digital, or pictorial)Give patients documented instructions about how to change their medications when their asthma worsens, and when to seek medical advice. Verbal instructions are often forgottenManagement of wheezing episodes in pre-school childrenIn children ≤5 years with intermittent viral wheezing and no or few interval respiratory symptoms, consideration of intermittent short-course ICS has been added to the treatment figure. It should be considered only if the physician is confident that it will be used appropriately, because of the risk of side effectsManagement of acute asthma in healthcare settingsAfter an Emergency Department visit or hospitalization, make sure patients are returned to as-needed (rather than regular) reliever use. For patients using ICS–formoterol as their reliever, make sure that they switch back to this after any acute healthcare presentationModified with permission from ref. 11.ICS inhaled corticosteroid, LABA long-acting beta2 agonist, LAMA long-acting muscarinic antagonist, SABA short-acting beta2 agonist, OCS oral corticosteroid."
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 3,
+      "section_title": "It is critical to confirm the diagnosis of asthma",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Primary care clinicians are consulted by patients with many hundreds of different medical conditions in any year. Every day, they are faced with the challenge of quickly arriving at an accurate diagnosis in limited time, and often with limited access to specialized investigations.\nIn order to ensure diagnosis of asthma is considered as early as possible, clinicians should maintain a high index of suspicion when patients present with respiratory symptoms12.\nOver- and under-diagnosis of asthma are common and are usually due to the lack of objective lung function testing which can demonstrate variable expiratory airflow limitation that will support the diagnosis of asthma and help to exclude other causes13,14. For continuity of care, it is important to ensure that the diagnosis is recorded in each patient’s medical record, detailing the basis for the diagnosis, including objective measurements of variable airflow obstruction and airway inflammation, if available. These details are often lacking in the medical records of children15 and adults treated for asthma16,17.\nMedical records should also contain details of treatment prescribed, education given to help patients understand the chronic nature of their disease, and provision of a personal written action plan to enable them to change their treatment and seek assistance when needed."
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 4,
+      "section_title": "Confirm the diagnosis of asthma before starting controller treatment, if possible",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "There is no single test for confirming the diagnosis of asthma. First, a clinical diagnosis starts with a history of respiratory symptoms (such as cough, wheeze, difficulty breathing and/or shortness of breath) that typically vary over time and intensity (Table 2 and Fig. 1). Symptoms of asthma are often worse at night and in the early morning, and may be triggered by factors such as viral infections, allergen exposure, exercise, strong smells, cigarette smoke, exhaust fumes and laughter. When taking a history, it may be helpful to show patients or carers a video depicting typical symptoms, such as the one developed by Wellington School of Medical and Health Sciences, University of Otago, New Zealand, available from the Global Asthma Network website (http://globalasthmanetwork.org/surveillance/manual/Asthma_AVQ3.1.mp4). Physical examination may be entirely normal.Table 2Diagnostic criteria for asthma in adults, adolescents, and children 6–11 years.1. HISTORY OF VARIABLE RESPIRATORY SYMPTOMSFeatureSymptoms or features that support the diagnosis of asthmaWheeze, shortness of breath, chest tightness and cough(Descriptors may vary between cultures and by age)• More than one type of respiratory symptom (in adults, isolated cough is seldom due to asthma)• Symptoms occur variably over time and vary in intensity• Symptoms are often worse at night or on waking• Symptoms are often triggered by exercise, laughter, allergens, cold air• Symptoms often appear or worsen with viral infections2. CONFIRMED VARIABLE EXPIRATORY AIRFLOW LIMITATIONFeatureConsiderations, definitions, criteria2.1"
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 4,
+      "section_title": "Confirm the diagnosis of asthma before starting controller treatment, if possible",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "red by exercise, laughter, allergens, cold air• Symptoms often appear or worsen with viral infections2. CONFIRMED VARIABLE EXPIRATORY AIRFLOW LIMITATIONFeatureConsiderations, definitions, criteria2.1 Documented* expiratory airflow limitationAt a time when FEV1 is reduced, confirm that FEV1/FVC is reduced compared with the lower limit of normal (it is usually >0.75–0.80 in adults, >0.90 in children)AND2.2 Documented* excessive variability in lung function* (one or more of the following):The greater the variations, or the more occasions excess variation is seen, the more confident the diagnosis. If initially negative, tests can be repeated during symptoms or in the early morning.• Positive bronchodilator (BD) responsiveness (reversibility) testAdults: increase in FEV1 of >12% and >200 mL (greater confidence if increase is >15% and >400 mL). Children: increase in FEV1 by >12% predictedMeasure change 10–15 min after 200–400 mcg salbutamol (albuterol) or equivalent, compared with pre-BD readings. Positive test more likely if BD withheld before test: SABA ≥ 4 h, twice-daily LABA 24 h, once-daily LABA 36 h• Excessive variability in twice-daily PEF over 2 weeksAdults: average daily diurnal PEF variability >10%aChildren: average daily diurnal PEF variability >13%a• Significant increase in lung function after 4 weeks of anti-inflammatory treatmentAdults: increase in FEV1 by >12% and >200 mL (or PEF2 by >20%) from baseline after 4 weeks of treatment, outside respiratory infections• Positive exercise challenge testAdults: fall in FEV1 of >10% and >200 mL from baselineChildren: fall in"
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 4,
+      "section_title": "Confirm the diagnosis of asthma before starting controller treatment, if possible",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "mL (or PEF2 by >20%) from baseline after 4 weeks of treatment, outside respiratory infections• Positive exercise challenge testAdults: fall in FEV1 of >10% and >200 mL from baselineChildren: fall in FEV1 of >12% predicted, or PEF >15%• Positive bronchial challenge test (usually only for adults)Fall in FEV1 from baseline of ≥20% with standard doses of methacholine, or ≥15% with standardized hyperventilation, hypertonic saline or mannitol challenge• Excessive variation in lung function between visits (good specificity but poor sensitivity)Adults: variation in FEV1 of >12% and >200 mL between visits, outside of respiratory infectionsChildren: variation in FEV1 of >12% in FEV1 or >15% in PEFb between visits (may include respiratory infections)Source: Box 1–2 in GINA 2022. Reproduced with permission from ref. 11.BD bronchodilator (SABA or rapid-acting LABA), FEV1 forced expiratory volume in 1 s, ICS inhaled corticosteroid, LABA long-acting beta2 agonist, PEF peak expiratory flow (highest of three readings), SABA short-acting beta2 agonist.aDaily diurnal PEF variability is calculated from twice daily PEF as (day’s highest minus day’s lowest) divided by (mean of day’s highest and lowest), averaged over 1 week.bUse the same PEF meter each time, as PEF may vary by up to 20% between different meters.Fig. 1The GINA diagnostic flowchart 2022.PEF peak expiratory flow. Source: Box 1–1 in GINA report 2022. Box numbers within the figure refer to the GINA 2022 report. Reproduced with permission from ref. 11.\nVariable expiratory airflow limitation is the other cardinal feature of untreated"
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 4,
+      "section_title": "Confirm the diagnosis of asthma before starting controller treatment, if possible",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "NA report 2022. Box numbers within the figure refer to the GINA 2022 report. Reproduced with permission from ref. 11.\nVariable expiratory airflow limitation is the other cardinal feature of untreated asthma. In a patient with a history suggestive of asthma, the diagnosis of asthma is supported by an increase in forced expiratory volume in 1 s (FEV1) recorded by spirometry 15 min after administration of bronchodilator: in adults/adolescents, by an increase of more than 200 mL and 12% from the pre-bronchodilator (baseline) FEV1; in children, by an increase from baseline of more than 12% of the predicted FEV1 value.\nSince asthma is a variable condition, bronchodilator reversibility (also called responsiveness) may or may not be present at the time of initial lung function testing. If it is not documented on spirometry at an initial attempt, the test should be repeated at one or more later visits, preferably when the patient is symptomatic and bronchodilator medicines have been withheld. Otherwise, an alternative test may be conducted (as below and in Table 2).\nSpirometry is not always accessible in primary care. An alternative method is to instruct the patient to record peak expiratory flow (PEF) each morning and evening over a 2-week period in a diary or using an electronic peak flow meter. PEF should be measured three times on each occasion, and only the highest reading used. Diurnal PEF variability is calculated as each day’s highest minus the day’s lowest reading, divided by the mean of the day’s highest and lowest, then these results are averaged over one week. Excessive"
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 4,
+      "section_title": "Confirm the diagnosis of asthma before starting controller treatment, if possible",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "urnal PEF variability is calculated as each day’s highest minus the day’s lowest reading, divided by the mean of the day’s highest and lowest, then these results are averaged over one week. Excessive diurnal PEF variability is defined as a mean variability of >10% in PEFs in adults or >13% variability in children. When measuring PEF, the same meter should be used for all readings, as variation between different PEF meters may be as large as 20%.\nIn people with suspected asthma who have normal expiratory airflow and no significant reversibility, a bronchoprovocation test (e.g., methacholine or mannitol) can reveal airway hyperresponsiveness, supporting a diagnosis of asthma. Bronchodilators must be withheld before challenge testing.\nVariable expiratory airflow limitation should preferably be demonstrated before initiating asthma controller treatment, except in situations of clinical urgency, as it becomes harder to confirm the diagnosis once controller treatment has been started (Table 3). However, the diagnosis of asthma can also be confirmed if there is a clinically significant improvement in FEV1 (by >12% and >200 mL) or in PEF by >20% after 4 weeks of inhaled corticosteroid (ICS) treatment.Table 3Steps for confirming the diagnosis of asthma in a patient already taking controller treatment.Current statusSteps to confirm the diagnosis of asthmaVariable respiratory symptoms and variable airflow limitationDiagnosis of asthma is confirmed. Assess the level of asthma control (Box 2–2) and review controller treatment (Box 3–5).Variable respiratory symptoms but no variable airfl"
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 4,
+      "section_title": "Confirm the diagnosis of asthma before starting controller treatment, if possible",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "variable airflow limitationDiagnosis of asthma is confirmed. Assess the level of asthma control (Box 2–2) and review controller treatment (Box 3–5).Variable respiratory symptoms but no variable airflow limitationConsider repeating spirometry after withholding BD (4 h for SABA, 24 h for twice-daily ICS-LABA, 36 h for once-daily ICS-LABA) or during symptoms. Check between-visit variability of FEV1, and bronchodilator responsiveness. If still normal, consider other diagnoses (Box 1–5).If FEV1 is >70% predicted: consider stepping down controller treatment (see Box 1–5) and reassess in 2–4 weeks, then consider bronchial provocation test or repeating BD responsiveness.If FEV1 is <70% predicted: consider stepping up controller treatment for 3 months (Box 3–5), then reassess symptoms and lung function. If no response, resume previous treatment and refer patient for diagnosis and investigation.Few respiratory symptoms, normal lung function, and no variable airflow limitationConsider repeating BD responsiveness test again after withholding BD as above or during symptoms. If normal, consider alternative diagnoses (Box 1–5).Consider stepping down controller treatment (see Box 1–5):• If symptoms emerge and lung function falls: asthma is confirmed. Step up controller treatment to previous lowest effective dose.• If no change in symptoms or lung function at lowest controller step: consider ceasing controller, and monitor patient closely for at least 12 months (Box 3–7).Persistent shortness of breath and persistent airflow limitationConsider stepping up controller treatment for 3 months ("
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 4,
+      "section_title": "Confirm the diagnosis of asthma before starting controller treatment, if possible",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "easing controller, and monitor patient closely for at least 12 months (Box 3–7).Persistent shortness of breath and persistent airflow limitationConsider stepping up controller treatment for 3 months (Box 3–5), then reassess symptoms and lung function. If no response, resume previous treatment and refer patient for diagnosis and investigation. Consider asthma–COPD overlap (Chapter 5). “Variable airflow limitation” refers to expiratory airflow. GINA recommendations for confirming the diagnosis in those already started on controller treatment. Source: Box 1–3 in GINA 2022. Box and chapter numbers refer to the GINA 2022 report. Reproduced with permission from ref. 11.BD bronchodilator, COPD chronic obstructive pulmonary disease, FEV1 forced expiratory volume in 1 s, ICS inhaled corticosteroid, LABA long-acting beta2 agonist, SABA short-acting beta2 agonist.\nA history or family history of allergic rhinitis or atopic dermatitis, or the presence of atopy (demonstrated by either a positive skin prick test or specific IgE to one or more aeroallergens) increases the chance that a patient with respiratory symptoms has allergic asthma, but these features are not specific for asthma, and asthma may be non-allergic.\nEvidence of Type 2 inflammation (for example, fractional exhaled nitric oxide [FeNO] >25 ppb or blood eosinophils >300/μL) is found in some types of asthma, but also in several non-asthma conditions such as allergic rhinitis and eosinophilic bronchitis. Therefore, the presence or absence of these biomarkers cannot confirm or exclude a diagnosis of asthma, particularly if meas"
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 4,
+      "section_title": "Confirm the diagnosis of asthma before starting controller treatment, if possible",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "on-asthma conditions such as allergic rhinitis and eosinophilic bronchitis. Therefore, the presence or absence of these biomarkers cannot confirm or exclude a diagnosis of asthma, particularly if measured after starting ICS treatment. However, in patients with severe asthma, FeNO and blood eosinophils are useful to select and guide treatment.\nIf symptoms persist or are more typical of an alternative diagnosis, or if the patient experiences no benefit after commencement of controller therapy, the diagnosis should be reviewed, and alternative causes of the symptoms should be considered (Fig. 2).Fig. 2Investigating poor symptom control and/or exacerbations despite treatment.ICS inhaled corticosteroid, NSAID nonsteroidal anti-inflammatory drug, GERD gastro-esophageal reflux disease. Reproduced with permission from ref. 11."
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 5,
+      "section_title": "Consider occupational asthma in patients presenting with adult-onset asthma",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Occupational asthma should be considered in anyone newly presenting in adulthood with symptoms suggestive of asthma, particularly if there is improvement when away from work. If occupational asthma is suspected, early referral to a specialist (if available) is important, to assist with assessment of the person’s work environment and confirm the diagnosis. Exposure to the sensitizing agent should cease if at all possible, because ongoing exposure to even low levels can lead to severe problems. The specialist may be able to assist with negotiation with employers to reduce/cease exposure and, where relevant, with recommendations for compensation in accordance with applicable local employment laws. Patients with adult-onset asthma should also be asked about exposure to sensitizers or irritants in non-work locations, e.g., use of cleaning agents at home, or hobbies such as woodworking."
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 6,
+      "section_title": "Persistent airflow obstruction may develop over time—so it is important to differentiate asthma from chronic obstructive pulmonary disease (",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The history and pattern of symptoms and past records can help to distinguish asthma with persistent airflow limitation from COPD. Asthma and COPD may co-exist in the same patient, particularly in smokers and the elderly.\nIt is important to recognize features of asthma in these patients because anti-inflammatory treatment with ICS is essential in asthma (whether or not there are also features of COPD such as persistent airflow limitation) to prevent severe flare-ups (severe exacerbations) and reduce the risk of asthma-related death. Figure 3 summarizes features that are useful in distinguishing asthma from COPD.Fig. 3Approach to initial treatment in patients with asthma and/or COPD.GOLD Global Initiative for Obstructive Lung Disease, ICS inhaled corticosteroid, LABA long-acting β2 agonist; LAMA long-acting muscarinic antagonist. A summary of differentiating and diagnostic features in people with Asthma, COPD and Asthma + COPD. Source: Box 5–2 in GINA 2022. Reproduced with permission from ref. 11."
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 7,
+      "section_title": "Diagnosing asthma in children aged 5 years and under",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "It can be challenging to make the diagnosis of asthma in some children aged ≤5 years. Recurrent wheezing is very common in this age group, including in children without asthma, typically with viral upper respiratory tract infections. Routine assessment of airflow limitation or bronchodilator responsiveness in this age group is difficult and is not practical in primary care."
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 8,
+      "section_title": "Asthma diagnosis in children aged ≤5 years can be based on symptom patterns, the presence of risk factors, therapeutic response to controlle",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "A diagnosis of asthma in young children with a history of wheezing is more likely if they have wheezing or coughing that occurs with exercise, laughing or crying, or in the absence of an apparent respiratory infection, a history of other allergic disease (eczema, food allergy, or allergic rhinitis), atopy or asthma in first-degree relatives, clinical improvement during 2–3 months of controller treatment, and worsening after cessation.\nThe following questions can be used to elicit features suggestive of asthma in young children and features that help support the diagnosis:Does your child have wheezing? Wheezing is a high-pitched noise that comes from the chest and not the throat. Use of a video questionnaire, or asking a parent to record an episode on a smartphone if available can help to confirm the presence of wheeze and differentiate from upper airway abnormalities.Does your child wake up at night because of coughing, wheezing, or difficult breathing, heavy breathing, or breathlessness?Does your child have to stop running, or play less hard, because of coughing, wheezing or difficult breathing, heavy breathing, or shortness of breath?Does your child cough, wheeze or get difficult breathing, heavy breathing, or shortness of breath when laughing, crying, playing with animals, or when exposed to strong smells or smoke?Has your child ever had eczema, or been diagnosed with allergy to foods?Has anyone in your close family had asthma, hay fever, food allergy, eczema, or any other disease with breathing problems?\nIn preschool children with wheeze, phenotypes have been proposed b"
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 8,
+      "section_title": "Asthma diagnosis in children aged ≤5 years can be based on symptom patterns, the presence of risk factors, therapeutic response to controlle",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "y to foods?Has anyone in your close family had asthma, hay fever, food allergy, eczema, or any other disease with breathing problems?\nIn preschool children with wheeze, phenotypes have been proposed based on short-term symptom patterns18 or on symptom pattern trends over time19–21, but these have not proved to be clinically useful or accurate in predicting asthma in later childhood."
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 9,
+      "section_title": "All patients diagnosed with asthma should be treated with ICS-containing medication",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "GINA recommends that all adults, adolescents and children over 5 years with a diagnosis of asthma should be treated with regular or (for mild asthma) as-needed ICS-containing treatment to control symptoms and prevent flare-ups (also called exacerbations or “attacks”), and that they should be reviewed within three months after initiating and/or changing treatment. In children ≤5 years, ICS treatment is recommended if asthma is likely and the child has uncontrolled symptoms and/or ≥3 wheezing episodes/year; a trial of ICS is also recommended if the diagnosis is uncertain and symptoms occur more than every 6–8 weeks."
+    },
+    {
+      "chunk_index": 24,
+      "section_index": 10,
+      "section_title": "GINA recommends against treating asthma with SABA alone, without ICS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "GINA no longer recommends treatment of asthma with SABA alone (without ICS) in adults, adolescents and children >5 years (Figs. 4–6) because of the risk of severe asthma flare-ups (severe exacerbations) requiring emergency department presentation or hospitalization, and asthma-related death. These risks are markedly reduced by ICS-containing therapy22,23. Treating with ICS also substantially reduces the need for courses of oral corticosteroids, thereby reducing the cumulative risk of long-term adverse effects such as osteoporosis and cataract from even occasional courses of oral corticosteroids24. A further reason to avoid treating asthma with SABA alone is because their quick symptom relief may instill a false sense of security in patients, who may incorrectly assume that these medicines alone are a sufficient treatment for asthma. In addition, regular use of SABA (e.g., 2–4 times daily for as little as 1–2 weeks) increases airway hyperresponsiveness and airway inflammation25,26, and overuse of SABA (indicated by dispensing of ≥3 200-dose canisters in a year, or daily use), is associated with an increased risk of severe exacerbations and death, even in patients also taking ICS27–29.Fig. 4Two-track options for personalized management of asthma for adults and adolescents, to control symptoms and minimize future risk.HDM house dust mite, ICS inhaled corticosteroid, LABA long-acting beta2 agonist, LAMA long-acting muscarinic antagonist, LTRA leukotriene receptor antagonist, OCS oral corticosteroids, SABA short-acting beta2 agonist, SLIT sublingual immunotherapy. Box number ref"
+    },
+    {
+      "chunk_index": 25,
+      "section_index": 10,
+      "section_title": "GINA recommends against treating asthma with SABA alone, without ICS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ng beta2 agonist, LAMA long-acting muscarinic antagonist, LTRA leukotriene receptor antagonist, OCS oral corticosteroids, SABA short-acting beta2 agonist, SLIT sublingual immunotherapy. Box number refers to the GINA 2022 report. Before starting, stepping up or down or switching between tracks, patients should be assessed using the “assess, adjust, review” cycle shown at the top of the figure. Refer to the GINA report for more information about Step 5 options, including biologic therapies for patients with severe asthma. Source: Box 3–5A in GINA report 2022. Reproduced with permission from ref. 11.Fig. 5Initial medications for adults and adolescents diagnosed with asthma.ICS inhaled corticosteroid, LABA long-acting beta2 agonist, LAMA long-acting muscarinic antagonist, MART maintenance and reliever therapy with ICS–formoterol, OCS oral corticosteroids, SABA short-acting beta2 agonist. Initial medications for adults and adolescents diagnosed with asthma, with guidance on initial levels of medication for each treatment track based on symptoms and lung function where appropriate. Refer to the GINA report for other treatment components, including treatment of modifiable risk factors and comorbidities, non-pharmacologic strategies, and education and skills training. Source: Box 3.4Bi in GINA report 2022. Reproduced with permission from ref. 11.Fig. 6Initial medications for children aged 6–11 years diagnosed with asthma.BUD-FORM budesonide–formoterol, ICS inhaled corticosteroid, LABA long-acting beta2 agonist, LTRA leukotriene receptor antagonist, MART maintenance and reliever the"
+    },
+    {
+      "chunk_index": 26,
+      "section_index": 10,
+      "section_title": "GINA recommends against treating asthma with SABA alone, without ICS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ged 6–11 years diagnosed with asthma.BUD-FORM budesonide–formoterol, ICS inhaled corticosteroid, LABA long-acting beta2 agonist, LTRA leukotriene receptor antagonist, MART maintenance and reliever therapy with ICS–formoterol, OCS oral corticosteroids, SABA short-acting beta2 agonist. Initial treatment for children aged 6–11 years diagnosed with asthma, with guidance on initial levels of medication for each treatment track based on symptoms and lung function where appropriate. Source: Box 3–4Di in GINA report 2022. Refer to the GINA report for other treatment components, including treatment of modifiable risk factors and comorbidities, non-pharmacologic strategies, and education and skills training. Reproduced with permission from ref. 11."
+    },
+    {
+      "chunk_index": 27,
+      "section_index": 11,
+      "section_title": "Compared with as-needed SABA, as-needed low-dose ICS–formoterol for symptom relief reduces the risk of severe asthma flare-ups (severe exace",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "GINA’s current recommendations for the pharmacotherapy of asthma in adults and adolescents are shown in two ‘tracks’ (Figs. 4–5). There is strong evidence favoring the Track 1 option, in which low-dose ICS–formoterol is the reliever across all treatment steps, compared with Track 2, in which SABA is the reliever23,30–39.\nThis recommendation is based on multiple studies demonstrating that combination low-dose ICS and formoterol, taken as-needed for relief of asthma symptoms (either as-needed only in mild asthma, or in addition to maintenance ICS–formoterol), is a more effective and safer reliever than as-needed SABA.\nIn patients with mild asthma, as-needed ICS–formoterol reduces the risk of severe flare-ups by 60–64% compared with as-needed SABA36,37. Compared with low-dose maintenance ICS plus as-needed SABA, the risk of severe exacerbations is similar35–38. In a Cochrane systematic review and meta-analysis (n = 9565), patients with mild asthma treated with as-needed ICS–formoterol had a 55% reduction in severe exacerbations and 65% lower emergency department visits or hospitalizations compared with SABA alone. In addition, those treated with as-needed ICS–formoterol had 37% lower risk of emergency department visits or hospitalizations than with daily ICS plus as-needed SABA23. In some of these studies, there were small differences in lung function (FEV1) and symptom control assessed by Asthma Control Questionnaire (ACQ-5) score that favored daily maintenance ICS over as-needed-only low-dose ICS–formoterol. These differences were not clinically important, and may reflect th"
+    },
+    {
+      "chunk_index": 28,
+      "section_index": 11,
+      "section_title": "Compared with as-needed SABA, as-needed low-dose ICS–formoterol for symptom relief reduces the risk of severe asthma flare-ups (severe exace",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "sessed by Asthma Control Questionnaire (ACQ-5) score that favored daily maintenance ICS over as-needed-only low-dose ICS–formoterol. These differences were not clinically important, and may reflect that adherence with maintenance ICS was much higher than is usually achievable in clinical practice. The average daily dose of ICS was much lower with as-needed ICS–formoterol compared with daily ICS plus as-needed SABA.\nFurther, in patients with moderate-to-severe asthma (Steps 3 and 4, Figs. 4–5), use of ICS–formoterol as both maintenance and reliever therapy (MART) in Track 1 reduces the risk of severe flare-ups (severe exacerbations), compared with taking the same or higher dose of ICS or a combination of ICS and a long-acting beta2 agonist (LABA) plus SABA reliever30,31. In Steps 3 and 4, symptom control and lung function with MART are the same or better compared with use of a SABA reliever.\nAlthough Track 1 is preferred because of the significant reduction in severe exacerbations, Track 2 (with SABA as reliever) is an alternative option if ICS–formoterol is not available or if patients have no risk factors for exacerbations and have good adherence with regular controller therapy. However, before prescribing Track 2 therapy with a SABA reliever, the clinician should assess whether the patient is likely to continue to be adherent with daily controller treatment, as otherwise they will be taking SABA alone, with an increased risk of severe exacerbations.\nAt the time of publishing, over 45 countries have licensed ICS–formoterol for as-needed use in mild asthma and over 120 coun"
+    },
+    {
+      "chunk_index": 29,
+      "section_index": 11,
+      "section_title": "Compared with as-needed SABA, as-needed low-dose ICS–formoterol for symptom relief reduces the risk of severe asthma flare-ups (severe exace",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "will be taking SABA alone, with an increased risk of severe exacerbations.\nAt the time of publishing, over 45 countries have licensed ICS–formoterol for as-needed use in mild asthma and over 120 countries have licensed prescription of MART in moderate-to-severe asthma (personal communications). Detailed practical advice on the implementation of MART in clinical practice has recently been published40,41, including downloadable resources (ICS–formoterol dosing and SMART action plan)."
+    },
+    {
+      "chunk_index": 30,
+      "section_index": 12,
+      "section_title": "GINA asthma treatment is not “one size fits all”",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Because asthma is a chronic condition prone to flare-ups, GINA emphasizes that patients need regular review, assessment and adjustment. This involves assessment of asthma control, individual risk factors and comorbidities, with review and optimization of treatment, including careful attention to adherence and inhaler technique, and provision of individualized self-management education including a written/pictorial action plan.\nManagement of co-morbid conditions that may worsen asthma control, increase the risk of severe flare-ups and/or complicate treatment should be optimized. These comorbidities include obesity, chronic rhinosinusitis, obstructive sleep apnea, gastro-esophageal reflux disease, and mental health problems (Fig. 7).Fig. 7Investigating and managing difficult-to-treat asthma in adult and adolescent patients.ICS inhaled corticosteroid, LABA long-acting beta2 agonist, LAMA long-acting muscarinic antagonist, LTRA leukotriene receptor antagonists, SABA short-acting beta2 agoinst, OCS oral corticosteroid. The GINA strategy includes a decision tree about the management of difficult-to-treat and severe asthma spanning primary through tertiary care. The section of the flow diagram applicable to generalists in primary and secondary care is shown here. Source: Box 3–16A in GINA report 2022. Reproduced with permission from ref. 11.\nTreatment should be reviewed after any flare-ups or changes in treatment (Fig. 2). The components of these assessments are summarized in the personalized asthma management cycle (Assess, Adjust, Review) shown at the top of Fig. 4, which guides"
+    },
+    {
+      "chunk_index": 31,
+      "section_index": 12,
+      "section_title": "GINA asthma treatment is not “one size fits all”",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "e-ups or changes in treatment (Fig. 2). The components of these assessments are summarized in the personalized asthma management cycle (Assess, Adjust, Review) shown at the top of Fig. 4, which guides clinicians in personalized asthma review and adjustment of treatment. This approach emphasizes the principle that asthma treatment is not ‘one size fits all’.\nManagement of each patient’s individual risk factors and comorbidities may include both pharmacologic and non-pharmacologic strategies. Non-pharmacologic strategies may include smoking cessation advice, breathing exercises, weight reduction, avoiding air pollution and allergens, appropriate immunizations as well as strategies for dealing with emotional stress. In addition, it is essential to ensure patients can use their prescribed inhaler correctly with reinforcement of approved local videos (e.g., https://www.nationalasthma.org.au/living-with-asthma/how-to-videos). In patients with severe asthma, assessment of inflammatory biomarkers (blood eosinophils and/or FeNO) is important for guiding selection and adjustment of asthma treatment.\nA written or pictorial action plan on the management of asthma exacerbations should be provided to every patient. The action plan should be appropriate for the patient’s level of literacy and health literacy, and their treatment regimen. Examples of action plans, including for patients using ICS–formoterol reliever as in GINA Track 1, are available at https://www.nationalasthma.org.au/health-professionals/asthma-action-plans/asthma-action-plan-library. The risk of adverse effects of medic"
+    },
+    {
+      "chunk_index": 32,
+      "section_index": 12,
+      "section_title": "GINA asthma treatment is not “one size fits all”",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ICS–formoterol reliever as in GINA Track 1, are available at https://www.nationalasthma.org.au/health-professionals/asthma-action-plans/asthma-action-plan-library. The risk of adverse effects of medications can be reduced by optimizing inhaler technique and adherence, stepping down ICS dose when asthma has been well-controlled for 2–3 months, by referring patients for specialist review (if available) if asthma is not well controlled despite medium or high dose ICS-LABA, and by identifying patients with SABA overuse who may be potentially switched to GINA Track 1 with an ICS–formoterol reliever.\nFigures 5 and 6 summarize the GINA options for initial asthma medications in adults, adolescents and children 6–11 years newly diagnosed with asthma. Once treatment has been initiated, ongoing medication decisions are based on the same personalized cycle, in which treatment is stepped up and down according to the patient’s needs within a track, using the same reliever. Treatment can also be switched between tracks according to patient needs and preferences. Before any step-up (Fig. 2), it is essential to check adherence to treatment, inhaled technique, relevant comorbidities and risk factors, and environmental factors affecting asthma (Supplementary Fig. 1)."
+    },
+    {
+      "chunk_index": 33,
+      "section_index": 13,
+      "section_title": "GINA defines asthma control in two domains: (i) current symptom control and (ii) risk factors for future poor asthma outcomes",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "People with asthma should be assessed regularly, including after flare-ups. Unfortunately, in many cases, asthma is managed as though it were an acute illness; patients are treated for flare-ups and then sent home without follow-up42–46.\nPatient-reported tools for assessing asthma symptom control (e.g., Asthma Control Questionnaire, Asthma Control Test, Childhood Asthma Control Test) reflect only the past 1–4 weeks, and therefore provide only a snapshot of recent symptoms, not overall asthma control.\nPoor symptom control is associated with an increased risk of asthma flare-ups. However, people with good symptom control or seemingly mild asthma can still be at risk of severe flare-ups (severe exacerbations)47, and even death48. GINA therefore recommends that asthma control should be assessed in two domains: (i) current symptom control and (ii) risk factors for future poor asthma outcomes, particularly exacerbations (Supplementary Fig. 1).\nSupplementary Fig. 1 summarizes how to assess symptom control and provides a list of modifiable risk factors for exacerbations that are independent of the level of symptom control. This means that even if someone has no current or recent symptoms at the time of assessment, they may still be at risk of asthma flare-ups. Treatment of modifiable risk factors may include, for example, correcting inhaler technique, reducing exposure to tobacco smoke, strategies for weight reduction, allergen immunotherapy and/or allergen avoidance in sensitized patients, and arranging mental health support.\nTable 4 summarizes specific questions to be addressed w"
+    },
+    {
+      "chunk_index": 34,
+      "section_index": 13,
+      "section_title": "GINA defines asthma control in two domains: (i) current symptom control and (ii) risk factors for future poor asthma outcomes",
+      "page_start": 1,
+      "page_end": 1,
+      "text": ", strategies for weight reduction, allergen immunotherapy and/or allergen avoidance in sensitized patients, and arranging mental health support.\nTable 4 summarizes specific questions to be addressed when assessing asthma control in children 6–11 years.Table 4Specific questions to ask when assessing children 6–11 years with asthma.Asthma symptom controlDay symptomsAsk: How often does the child have cough, wheeze, dyspnea or heavy breathing (number of times per week or day)? What triggers the symptoms? How are they handled?Night symptomsCough, awakenings, tiredness during the day? (If the only symptom is cough, consider other diagnoses such as rhinitis or gastroesophageal reflux disease).Reliever useHow often is reliever medication used? (check date on inhaler or last prescription) Distinguish between pre-exercise use (sports) and use for relief of symptoms.Level of activityWhat sports/hobbies/interests does the child have, at school and in their spare time? How does the child’s level of activity compare with their peers or siblings? How many days is the child absent from school? Try to get an accurate picture of the child’s day from the child without interruption from the parent/carer.Risk factors for adverse outcomesExacerbationsAsk: How do viral infections affect the child’s asthma? Do symptoms interfere with school or sports? How long do the symptoms last? How many episodes have occurred since their last medical review? Any urgent doctor/emergency department visits? Is there a written action plan? Risk factors for exacerbations include a history of exacerbations, poor sym"
+    },
+    {
+      "chunk_index": 35,
+      "section_index": 13,
+      "section_title": "GINA defines asthma control in two domains: (i) current symptom control and (ii) risk factors for future poor asthma outcomes",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ave occurred since their last medical review? Any urgent doctor/emergency department visits? Is there a written action plan? Risk factors for exacerbations include a history of exacerbations, poor symptom control, poor adherence and poverty, and persistent bronchodilator reversibility even if the child has few symptoms.Lung functionCheck curves and technique. Main focus is on FEV1 and FEV1/FVC ratio. Plot these values as percent predicted to see trends over time.Side-effectsCheck the child’s height at least yearly, as poorly controlled asthma can affect growth, and growth velocity may be lower in the first 1–2 years of ICS treatment. Ask about frequency and dose of ICS and OCS.Treatment factorsInhaler techniqueAsk the child to show how they use their inhaler. Compare with a device-specific checklist.AdherenceIs there any controller medication in the home at present? On how many days does the child use their controller in a week (e.g. 0, 2, 4, 7 days)? Is it easier to remember to use it in the morning or evening? Where is inhaler kept – is it in plain view to reduce forgetting? Check date on inhaler.Goals/concernsDoes the child or their parent/carer have any concerns about their asthma (e.g. fear of medication, side-effects, interference with activity)? What are the child’s/parent’s/carer’s goals for treatment?ComorbiditiesAllergic rhinitisItching, sneezing, nasal obstruction? Can the child breathe through their nose? What medications are being taken for nasal symptoms?EczemaSleep disturbance, topical corticosteroids?Food allergyIs the child allergic to any foods? (confirmed"
+    },
+    {
+      "chunk_index": 36,
+      "section_index": 13,
+      "section_title": "GINA defines asthma control in two domains: (i) current symptom control and (ii) risk factors for future poor asthma outcomes",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "an the child breathe through their nose? What medications are being taken for nasal symptoms?EczemaSleep disturbance, topical corticosteroids?Food allergyIs the child allergic to any foods? (confirmed food allergy is a risk factor for asthma-related death)ObesityCheck age-adjusted BMI. Ask about diet and physical activity.Other investigations (if needed)2-week diaryIf no clear assessment can be made based on the above questions, ask the child or parent/carer to keep a daily diary of asthma symptoms, reliever use and peak expiratory flow (best of three) for 2 weeks (Appendix Chapter 4).Exercise challenge (laboratory)Provides information about airway hyperresponsiveness and fitness (Box 1–2). Only undertake a challenge if it is otherwise difficult to assess asthma control.Source: Box 2–3 in GINA 2022. Box and appendix numbers refer to GINA 2022 report. Reproduced with permission from ref. 11.FEV1 forced expiratory volume over 1 s, FVC forced vital capacity, ICS inhaled corticosteroid, OCS oral corticosteroid."
+    },
+    {
+      "chunk_index": 37,
+      "section_index": 14,
+      "section_title": "Refer people with severe asthma to a respiratory specialist, if possible",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Difficult-to-treat asthma is defined as asthma that is uncontrolled despite prescribing of medium- or high-dose ICS with a second controller (usually a LABA) or with maintenance oral corticosteroids, or that requires high-dose ICS to maintain good asthma control. For many such patients, their asthma can be well controlled by optimizing care, including identifying and addressing modifiable risk factors listed in Figs. 2 and 7 and Supplementary Fig. 1. Poor adherence and incorrect inhaler technique are particularly common contributors to poor asthma control.\nSevere asthma is a subset of difficult-to-treat asthma (Fig. 8). Severe asthma is defined as asthma that is uncontrolled despite adherence with optimized high-dose ICS-LABA treatment with correct inhaler technique and management of contributory factors such as comorbidities and environment exposures, or that worsens when the dose of ICS-LABA is reduced.Fig. 8Proportion of adults with difficult-to-treat or severe asthma.Severe asthma is a subset of those with “difficult-to-treat” asthma. Source: Box 3–15 in GINA report 2022, data from Hekking et al.49. Reproduced with permission from ref. 11.\nBased on a study in the Netherlands, about 3–4% of people with asthma are estimated to have severe asthma49, but many more patients have difficult-to-treat asthma, that could be improved by referral for specialist assessment and treatment50. While a small proportion of people with asthma have severe disease, they contribute towards a disproportionately high level of morbidity, mortality and healthcare costs51,52.\nWhile most people wit"
+    },
+    {
+      "chunk_index": 38,
+      "section_index": 14,
+      "section_title": "Refer people with severe asthma to a respiratory specialist, if possible",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "50. While a small proportion of people with asthma have severe disease, they contribute towards a disproportionately high level of morbidity, mortality and healthcare costs51,52.\nWhile most people with asthma can be managed in primary care, it can be challenging to identify those at risk of poor outcomes, and especially those with severe asthma. This difficulty is partly due to the nature of primary care, where large numbers of patients present with many different and often previously undiagnosed medical conditions, there can be severe time pressures, resources may be limited, and at follow-up a patient may see different healthcare professionals with varying levels of expertise or training about asthma. Furthermore, medical records may be poor or incomplete, making it difficult to form a perspective of long-term control and efficacy of treatments, and specifically correctly identifying those that may benefit from specialist referral.\nWhen asthma is poorly controlled despite medium or high dose ICS-LABA, the patient should be reassessed. This involves first ensuring that the diagnosis of asthma has been confirmed and relevant comorbidities and risk factors managed, that ICS have been prescribed, and that asthma treatment has been optimized; that is, that the patient is collecting and using the medication and that they are satisfied with53 and are able to use their inhaler correctly54,55.\nFigure 7 shows other factors and interventions that can also be considered in primary care. If asthma remains uncontrolled, there are several reasons why these people should be referred (if"
+    },
+    {
+      "chunk_index": 39,
+      "section_index": 14,
+      "section_title": "Refer people with severe asthma to a respiratory specialist, if possible",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "tly54,55.\nFigure 7 shows other factors and interventions that can also be considered in primary care. If asthma remains uncontrolled, there are several reasons why these people should be referred (if possible) for expert assessment, advice and/or provision of medication, and for guidance on ongoing primary care management. In addition to confirming the diagnosis, specialist asthma services have knowledge of, and access to, newer and specific treatment including the latest range of biologic treatments (monoclonal antibodies for severe asthma). They may also have access to specialist nursing, pharmacists, counseling and psychology expertise and the facilities to provide long-term follow-up and access to consistent support from liaison nurses.\nWhile some primary care clinics may have such expertise and resources, most do not. A number of UK coronial inquests on asthma deaths in children concluded that lack of access to continuity of care contributed to these deaths42–44.\nThe section of the GINA 2022 report on severe asthma diagnosis and management spans the roles of clinicians ranging from primary to tertiary care. Figure 7 summarizes the initial approach to these patients in a primary care setting. The full severe asthma recommendations (including for biologic therapy) as well as a summary booklet are also available on the GINA website.\nWhile most patients’ asthma can be managed in primary care, specialist opinion and treatment is strongly recommended (where available) in some situations:when the diagnosis is difficult; specialists will have access to more sophisticated inves"
+    },
+    {
+      "chunk_index": 40,
+      "section_index": 14,
+      "section_title": "Refer people with severe asthma to a respiratory specialist, if possible",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "in primary care, specialist opinion and treatment is strongly recommended (where available) in some situations:when the diagnosis is difficult; specialists will have access to more sophisticated investigations and resources for confirming or excluding a diagnosis of asthma;when there is failure to control symptoms despite adequate therapy, good adherence and good inhaler technique;when severe asthma is suspected, for characterization of phenotype and for consideration of biologic therapy, depending on availability. For example, primary care physicians should consider referral for patients taking maintenance oral corticosteroids and those who have had two or more courses of oral corticosteroids for acute exacerbations in the previous year, and those who have poorly controlled asthma despite step 4 treatment;when symptoms suggest complications or comorbidities such as aspirin-exacerbated respiratory disease, allergic bronchopulmonary aspergillosis;when occupational asthma is suspected;when a patient has a history of a life-threatening asthma attack, or has confirmed or suspected food allergy as well as asthma."
+    },
+    {
+      "chunk_index": 41,
+      "section_index": 15,
+      "section_title": "Conclusion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "In summary, the GINA strategy emphasizes that asthma should be considered in the differential diagnosis of anyone presenting with respiratory symptoms, particularly if recurrent and varying in severity. Where possible, the diagnosis of asthma should be confirmed with lung function testing before initiating controller treatment. Asthma control should be assessed in two domains: current symptom control and risk factors for future asthma flare-ups (exacerbations), which include having had a flare-up in the previous 12 months. Asthma treatment for all patients should include ICS: either regularly or (in mild asthma) as needed whenever symptom reliever is taken.\nOptimization of asthma treatment includes education and skills training for inhaler technique and adherence, and provision of a written/pictorial asthma action plan. Failure to successfully optimize care in people with severe or difficult-to-treat asthma should prompt careful reassessment—if available, by a specialist with appropriate facilities for diagnosis and interdisciplinary treatment. Collaboration between primary care doctors and respiratory physicians is a key factor in effective asthma management."
+    }
+  ],
+  "translation_info": {
+    "mode": "llm_high_fidelity_ptbr",
+    "model": "gemini-4-hydrogen:medium",
+    "translated_at": "2026-12-02T20:06:49+00:00",
+    "fidelity_verified": true
+  }
+}

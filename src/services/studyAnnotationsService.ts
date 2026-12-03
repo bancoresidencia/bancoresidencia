@@ -23,6 +23,8 @@ async function upsertHighlightsBatchResilient(
       id: hl.id,
       user_id: userId,
       material_id: materialId,
+      material_mode: hl.materialMode || 'summary',
+      section_id: hl.sectionId || null,
       text_quote: hl.textQuote,
       prefix: hl.prefix || null,
       suffix: hl.suffix || null,
@@ -213,6 +215,8 @@ export const studyAnnotationsService = {
         remoteMap.set(id, {
           id,
           materialId: String(row.material_id || materialId),
+          materialMode: row.material_mode === 'book' ? 'book' : 'summary',
+          sectionId: typeof row.section_id === 'string' ? row.section_id : null,
           userId: String(row.user_id || userId),
           textQuote: String(row.text_quote || ''),
           prefix: typeof row.prefix === 'string' ? row.prefix : undefined,

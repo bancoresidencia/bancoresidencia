@@ -1,0 +1,556 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T19:40:40+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "bedb7d80d8faa36f57bc6f4a0f3998be26b9190bc5c46aa6c3f06f7374ee0c9d",
+  "page_count": 1,
+  "character_count": 26745,
+  "metadata": {
+    "id": "gl_dir_p0_31",
+    "checklist_id": "DIR-P0-31",
+    "slug": "dir-p0-31-protocolos-febrasgo-ms-hemorragias-da-segunda-metade-placenta-previa-dpp-rotura-uterina-ac",
+    "title": "Antenatal diagnosis and classification for placenta accreta (adherence) spectrum: Clinical practice guideline and recommendations by the World Association of Perinatal Medicine and the Perinatal Medicine Foundation",
+    "organization": "FEBRASGO / Ministério da Saúde",
+    "category": "sociedade_br",
+    "priority": "P0",
+    "target_edition": "2024/2025",
+    "original_language": "pt-BR",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13695033/",
+    "doi": "10.1002/pmf2.70489",
+    "especialidade": "Obstetrícia",
+    "tema": "Hemorragias da Segunda Metade",
+    "local_pdf_path": null
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This practical guidance was developed by the World Association of Perinatal Medicine in collaboration with the Perinatal Medicine Foundation to support antenatal diagnosis and clinical management in pregnancies at risk for placenta accreta spectrum (PAS). It provides an evidence‐informed approach to screening, diagnosis, referral, and peripartum planning across healthcare settings with different resources. PAS is increasingly encountered alongside rising cesarean delivery rates, use of in vitro fertilization, and a history of uterine surgery. It remains associated with severe maternal morbidity, including massive hemorrhage, large‐volume transfusion, uterine rupture, peripartum hysterectomy, pelvic organ injury, intensive care admission, and maternal death. Early recognition and multidisciplinary care are therefore central to management. Cesarean scar pregnancy (CSP) is considered a potential precursor of PAS. Women with a low implantation site and a previous cesarean delivery are at increased risk. Early transvaginal ultrasound is advised in women with a previous cesarean delivery to establish the implantation site, identify CSP, and support counseling and timely consideration of uterine‐preserving treatment. In the second and third trimesters, combined transabdominal and transvaginal ultrasound assesses placental location, myometrial thickness and contour, and the uterovesical interface. Sonographic markers include placental lacunae, placental bulge, uterovesical hypervascularity, and bridging vessels, which may occur individually or in combination. Two‐dimensional grayscale ultrasound is the mainstay of antenatal assessment, supported by color Doppler; three‐dimensional imaging may provide additional information in selected specialist settings. Magnetic resonance imaging has a complementary role when ultrasound is inconclusive, placental location is non‐anterior or non‐previa, or technical factors limit visualization. Suspected CSP or PAS should prompt referral to a perinatal center with multidisciplinary expertise, blood product support, adult and neonatal intensive care, and access to complex pelvic surgery. Delivery timing and surgical preparation should be individualized. Keywords: antenatal diagnosis, cesarean delivery, cesarean scar pregnancy, PAS, placenta accreta spectrum, placenta previa, uterine scar"
+    },
+    {
+      "section_index": 2,
+      "title": "RATIONALE FOR THIS GUIDANCE",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Placenta accreta spectrum (PAS) is a major challenge in obstetric practice. Its incidence has increased over recent decades, largely in parallel with rising cesarean delivery rates [1]. PAS is associated with severe maternal complications, including massive hemorrhage, uterine rupture, peripartum hysterectomy, pelvic organ injury, critical care admission, and maternal death. Antenatal recognition allows timely referral and preparation for delivery. In low‐ and middle‐income countries where structured training is lacking, prenatal detection remains suboptimal, and false‐negative diagnoses may be frequent [2].\nWhen PAS is first recognized at delivery, the resources and surgical expertise required for safe management may not be immediately available. Assessment of clinical risk factors and placental ultrasound findings is therefore central to antenatal care.\nEmerging evidence emphasizes uterine scar remodeling in the pathogenesis of PAS. Lesion topography, lower uterine segment anatomy, cervical involvement, and pelvic vascular remodeling may help explain operative complexity. A topographic approach to prenatal imaging can inform individualized surgical planning, including consideration of uterine‐preserving surgery in selected patients [3].\nStandardized, reproducible antenatal imaging criteria are needed across specialist units, community hospitals, and emergency settings. This guidance provides a practical framework for identifying women at risk, evaluating ultrasound markers consistently, selecting patients for referral, and planning antenatal and peripartum care."
+    },
+    {
+      "section_index": 3,
+      "title": "HOW THIS GUIDANCE WAS DEVELOPED",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This guidance was developed through an expert consensus process informed by the published literature and clinical experience. Experts with substantial clinical and research experience in PAS were invited to form a working committee.\nA core group reviewed the published evidence on screening, diagnosis, adjunct imaging, and management, and prepared draft statements for the working committee. The statements were refined through five rounds of email review and three online committee meetings.\nThe committee focused on antenatal diagnosis and classification of PAS. The final statements address first‐, second‐, and third‐trimester ultrasound assessment, standardized ultrasound descriptors, adjunct imaging, referral pathways, and antenatal management. Detailed surgical diagnosis and classification were outside the scope of the guidance.\nThis document is intended to support clinical practice and does not define a legal standard of care."
+    },
+    {
+      "section_index": 4,
+      "title": "WHAT DOES THIS GUIDANCE ADD TO WHAT IS ALREADY KNOWN?",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This guidance complements existing society guidelines [4, 5, 6] by translating antenatal imaging findings into practical assessment and referral steps for general practitioners, sonographers, radiographers, and physicians performing routine ultrasound, as well as clinicians in specialist perinatal centers. It links standardized ultrasound assessment with an expert‐based antenatal classification to support delivery planning in an appropriate setting. Detailed pathophysiology and operative techniques are outside its scope."
+    },
+    {
+      "section_index": 5,
+      "title": "INTRODUCTION",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "PAS involves abnormal placental implantation and adherence, usually at a uterine scar, with defective decidualization and hypervascularity [7, 8, 9]. Implantation in or near a previous cesarean scar may present initially as CSP [10]. Impaired scar healing, including niche or isthmocele formation, may predispose to implantation within the lower uterine segment. In severe cases, placental tissue may bulge beyond the normal uterine contour.\nPAS has historically been attributed to excessive trophoblast invasion following loss of decidual restraint and normal tissue boundaries [11, 12]. More recent observations suggest that altered decidua and uterine scar dehiscence may provide a permissive environment for abnormal placentation [7, 13].\nPrevious cesarean delivery is a major risk factor for PAS, and risk increases with the number of prior cesareans [14, 15, 16, 17, 18, 19]. Placenta previa or a low‐lying placenta further increases concern, particularly when the placenta overlies a uterine scar [20, 21, 22]. Other reported risk factors include myomectomy or other uterine surgery, a previous vertical uterine incision, intrauterine adhesions (Asherman syndrome), repeated dilation and curettage, hysteroscopic procedures, manual placental removal, postpartum endometritis, uterine artery or fibroid embolization, and conception through in vitro fertilization (IVF) [23, 24]. The associated maternal morbidity has been described in both general obstetric and specialist surgical series [25, 26, 27, 28, 29, 30, 31].\nHistopathological classification distinguishes placenta accreta, in which villi adhere to the myometrium without invasion; placenta increta, in which villi extend into the myometrium; and placenta percreta, in which involvement reaches the serosa and potentially adjacent organs. The International Federation of Gynecology and Obstetrics (FIGO) subsequently proposed a clinical classification based on operative findings and the extent of involvement, including extension to adjacent organs and the parametrium [32, 33].\nHistopathological classification is established after surgery and therefore cannot directly guide preoperative assessment of surgical difficulty. Applying histopathological labels to visual findings alone, such as a bluish uteroplacental surface, also limits consistency in clinical reporting [34, 35].\nOther systems describe uterine surface neovascularization as low grade, with little or no neovascularization, or high grade, with vessels extending from caudal to cranial regions. These patterns have been associated with the risk of major blood loss [36, 37]. The term “placental invasion” also requires careful interpretation because the biological process differs from malignant invasion [38].\nTopographic classification describes the location of uterine wall damage and its relationship to surgical difficulty and the feasibility of uterine‐preserving surgery [39, 40]. In this system, type 1 involves the region above the bladder reflection. Type 2 involves the parametrium, at either an upper or a lower level. Type 3 involves the region below the peritoneal reflection and may extend toward the bladder trigone; associated bladder involvement defines type 4. Type 5 involves the lower posterior uterus.\nThe expert‐based WAPM antenatal PAS classification presented in Table 1 is adapted from the topographic approach, with a different numbering scheme [41]. Types 1–3 describe anterior disease, type 4 lateral disease, and type 5 posterior disease. The classification integrates placental location and ultrasound findings to support antenatal assessment, referral, and delivery planning.\nA prospective multicenter study is evaluating the topographic classification, including its relationship to operative complexity, maternal outcomes, and clinical feasibility [42].\nIn experienced hands, anatomical stratification can help identify patients who may require complex operative preparation, including aortic balloon occlusion or clamping, activation of a massive transfusion protocol, and selection of an appropriate abdominal incision [43]."
+    },
+    {
+      "section_index": 6,
+      "title": "Ultrasound findings for antenatal diagnosis of PAS",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The typical PAS phenotype is an anterior placenta previa overlying a previous cesarean scar. Assessment should include grayscale and color Doppler imaging, with attention to placental lacunae, the uterovesical line, the uteroplacental interface and myometrial thickness, placental bulge, uterovesical hypervascularity, and bridging vessels [5, 44, 45, 46, 47, 48]. Systematic reviews support ultrasound as the primary imaging modality for antenatal diagnosis [47]."
+    },
+    {
+      "section_index": 7,
+      "title": "Placental lacunae",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Placental lacunae are among the most frequently described ultrasound signs of PAS [1, 46, 48]. On grayscale imaging, they appear as large, irregular intraplacental spaces (Figure 1), sometimes with turbulent or high‐velocity flow [34, 49, 50]. Lacunae may also occur in placenta previa without PAS; their absence has shown a high negative predictive value in selected at‐risk populations [51]."
+    },
+    {
+      "section_index": 8,
+      "title": "Loss of the hyperechoic uterovesical line",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A hyperechoic plane normally separates the uterine serosa from the posterior bladder wall. Disruption of this interface may indicate abnormal placental attachment and loss of the intervening myometrial wall (Figure 2). Although highly specific in some series, this finding has limited sensitivity and should be interpreted alongside other markers [52]."
+    },
+    {
+      "section_index": 9,
+      "title": "Myometrial thinning or absence",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Abnormalities of the uteroplacental interface include loss of the retroplacental hypoechoic zone, increased vascularity on color Doppler, and focal or diffuse myometrial thinning, commonly defined as a residual thickness below 1 mm [17, 27, 46, 53]. These findings indicate disruption of the normal interface between the placenta and myometrium (Figure 3)."
+    },
+    {
+      "section_index": 10,
+      "title": "Placental bulge",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Placental bulge is a localized distortion of the uterine contour in which placental tissue protrudes through an area of deficient myometrium (Figure 4). Its interpretation is strengthened by associated bridging vessels or marked vascular changes at the uterovesical interface [46]."
+    },
+    {
+      "section_index": 11,
+      "title": "Uterovesical hypervascularity",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Uterovesical hypervascularity appears as prominent, disorganized vessels at the interface between the uterus and bladder (Figure 5). Diagnostic performance varies across studies, and hypervascularity may also occur in placenta previa without PAS. Its predictive value is greater when accompanied by interruption of the bladder line. The finding should therefore be interpreted with the full ultrasound assessment rather than in isolation."
+    },
+    {
+      "section_index": 12,
+      "title": "Intraplacental vascularity and bridging vessels",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Bridging vessels appear on color Doppler to cross the uterine serosa toward the bladder or other adjacent tissues (Figure 6). This appearance may reflect enlarged vessels and vascular anastomoses at the uterovesical interface rather than vessels originating within the placenta. Tortuous serosal vessels and their relationship to the bladder may also account for apparent bladder‐line interruption on grayscale imaging [54].\nBridging vessels support suspicion of PAS when accompanied by placental bulge, bladder‐line abnormalities, or other findings suggesting more extensive involvement (Figure 7)."
+    },
+    {
+      "section_index": 13,
+      "title": "Additional ultrasound signs and staging systems",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Proposed additional markers include intracervical lakes or hypervascularity, the rail sign, and qualitative assessment of parametrial vascularity. Ultrasound‐based staging systems combine several findings, but their interpretation should remain grounded in the clinical context, and further validation is needed before routine use [55].\nMarked cervical vascularity is associated with severe PAS, operative complexity, and a risk of major hemorrhage during hysterectomy (Figure 8). Subtotal hysterectomy is contraindicated when PAS affects the cervix [56]. In these cases, a modified subtotal hysterectomy may be performed by transecting the uterus at a higher level to allow placement of compression sutures when lower‐segment resection is not feasible because of the risk of severe hemorrhage.\nIn one study, the combination of intracervical hypervascularity involving >50% of the cervix and bladder‐wall distortion predicted cesarean hysterectomy with a sensitivity of 96.0% and a specificity of 92.0%. Aryananda describes three grades of intracervical hypervascularity [57]. Grade 1 comprises enlarged vascular channels involving <50% of the cervical length, with a preserved clear zone between the placenta and cervix. Grade 2 involves >50% of the cervical length, with the clear zone still visible. Grade 3 comprises enlarged channels parallel to the cervical canal, extending over >50% of its length, with loss of the clear zone and an indistinct placental–cervical boundary [55, 57]. This loss of the boundary is described predominantly at the anterior cervical lip, corresponding to the location of the previous cesarean defect."
+    },
+    {
+      "section_index": 14,
+      "title": "Early first trimester",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "PAS‐related findings may be identified in the early first trimester, when transvaginal ultrasound is the preferred assessment method. Early examination is particularly relevant after a previous cesarean delivery because CSP may represent an early manifestation of the PAS spectrum [58].\nBefore 7 weeks of gestation, implantation of the gestational sac at a previous cesarean scar should raise suspicion of CSP [59, 60]. Implantation may occur within a scar niche or on the scar. The relationship of the gestational sac to the longitudinal endometrial line can be described using the cross‐over sign, which may help stratify the risk of severe PAS later in pregnancy [61, 62].\nAdditional findings assessed in specialist practice include a thin (<1 mm) or absent myometrial layer over the implantation site, an empty uterine cavity and cervical canal, and a negative sliding sign: the gestational sac remains fixed during gentle pressure with the transvaginal probe [63, 64, 65]. Color Doppler may show high‐velocity, low‐impedance peritrophoblastic flow. Embryonic cardiac activity also informs management; a viable CSP is more likely to require intervention, whereas expectant management may be considered in selected non‐viable cases [66].\nExpectant management of cesarean scar ectopic pregnancy carries a risk of second‐trimester pregnancy loss and peripartum hysterectomy. A residual myometrial thickness below 2.5 mm and increased subplacental vascularity on first‐trimester ultrasound have been associated with hysterectomy. These findings can inform counseling and management planning [67]."
+    },
+    {
+      "section_index": 15,
+      "title": "Late first trimester",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Assessment at 11+0 to 13+6 weeks offers another opportunity to identify PAS‐related findings [68]. In women with a previous cesarean delivery, a low gestational sac implantation site, an abnormal uterovesical interface, and placental lacunae may be apparent by the end of the first trimester [53, 69, 70, 71, 72]."
+    },
+    {
+      "section_index": 16,
+      "title": "SECOND AND THIRD TRIMESTERS",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Women with PAS‐related findings in the first trimester should undergo continued assessment in the second and third trimesters to evaluate persistent placental adherence markers and map abnormal vascularity. Antenatal recognition allows multidisciplinary preparation and helps avoid unplanned attempts at placental separation during delivery [4, 28, 31, 73, 74]."
+    },
+    {
+      "section_index": 17,
+      "title": "Ultrasound technique in the second and third trimesters",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Use a combined transabdominal and transvaginal approach to assess placental location and the lower uterine segment [44, 45, 48]. Transvaginal ultrasound is considered safe in placenta previa, a low‐lying placenta, and suspected PAS. It allows cervical length measurement to inform preterm birth risk and detailed assessment of deep pelvic or parametrial extension, including complex vascularity with Doppler imaging [55].\nOrient the transducer perpendicular to the area of interest and avoid excessive probe pressure. Moderate bladder filling generally facilitates assessment of the uterovesical interface: an empty bladder limits visualization, whereas overdistension may compress and obscure a placental bulge. Color and power Doppler can provide additional information, but differences in technique and settings, particularly velocity scales, affect interpretation and may contribute to false‐positive or false‐negative findings [49]."
+    },
+    {
+      "section_index": 18,
+      "title": "Routine placental assessment in the second and third trimesters",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Assess placental location at the routine anatomy scan in all pregnancies and interpret the findings in the context of clinical risk factors. Practitioners performing routine ultrasound should recognize the grayscale markers described above and identify women who need specialist assessment.\nA persistent low‐lying placenta in the third trimester, or a low‐lying placenta over a uterine scar with PAS‐related ultrasound findings, warrants targeted specialist assessment and referral to a center with expertise in perinatal medicine and complex obstetric surgery.\nTelemedicine may support remote triage, image review, and referral planning [75]. Specialist advice may be particularly useful when local imaging suggests PAS, when a patient presents with bleeding, or when unexpected intraoperative findings raise concern. Remote review can help assess available resources and the feasibility of transfer."
+    },
+    {
+      "section_index": 19,
+      "title": "Differentiating PAS from uterine scar dehiscence",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Uterine scar dehiscence can cause a false‐positive diagnosis of PAS, even in specialist practice. It involves separation of the scar with an intact overlying serosa; at repeat cesarean delivery, the amnion, fetal parts, or placenta may be visible beneath it. A placenta that bulges through a defect but separates normally is consistent with dehiscence without PAS. Ultrasound findings favoring this diagnosis include marked myometrial thinning, often <1 mm, at the prior scar; a U‐shaped defect or focal bulge with a continuous serosal layer; and an absence of abnormal uterovesical or intraplacental hypervascularity and bridging vessels [54, 76].\nA large dehiscence may be associated with postpartum hemorrhage despite spontaneous placental separation. Hysterectomy may still be necessary if insufficient healthy myometrium remains for repair [77]."
+    },
+    {
+      "section_index": 20,
+      "title": "Non‐anterior placenta previa",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Posterior and lateral placental locations present diagnostic challenges because these uterine walls are less accessible to ultrasound, and intervening fetal structures may obscure the placental interface. Unlike anterior placenta previa, posterior or other non‐anterior placental locations are not associated with previous cesarean delivery [78, 79]. A negative ultrasound examination does not reliably exclude PAS when other risk factors or clinical concerns remain."
+    },
+    {
+      "section_index": 21,
+      "title": "Other settings with diagnostic challenges",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Obesity and extensive scar tissue can reduce ultrasound penetration and image resolution. Transvaginal assessment may improve visualization when the transabdominal approach is limited."
+    },
+    {
+      "section_index": 22,
+      "title": "Follow‐up during pregnancy",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The optimal surveillance interval for suspected PAS is not established by high‐quality evidence. Follow‐up should be individualized according to symptoms, gestational age, placental findings, preterm birth risk, other indications for fetal growth surveillance, and available resources.\nUltrasound findings may evolve with advancing gestation [5, 47, 48, 53]. The committee therefore recommends a final assessment within 1–2 weeks before planned delivery to inform the multidisciplinary operative plan. Based on expert opinion, ultrasound assessment in the operating room immediately before cesarean delivery should guide the uterine incision and fetal delivery while avoiding the placental bed."
+    },
+    {
+      "section_index": 23,
+      "title": "Role of MRI",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "MRI is a complementary examination when ultrasound is inconclusive, placental location limits assessment, or technical factors reduce visualization. Its cost and availability should be considered. Reported markers include placental bulge, dark intraplacental bands on T2‐weighted images, abnormalities of the uteroplacental interface, and prominent placental vascularity [80, 81, 82]. MRI and ultrasound have broadly similar diagnostic performance for PAS; MRI may help delineate topography and parametrial extension in selected patients [83, 84, 85].\nRoutine MRI before assessment by a fetal medicine specialist at a referral center is discouraged."
+    },
+    {
+      "section_index": 24,
+      "title": "MEDICAL ASPECTS OF ANTENATAL MANAGEMENT",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Optimize maternal condition before delivery. Assess iron status and treat anemia with oral or intravenous iron as indicated. Blood conservation measures may be considered within the multidisciplinary plan. Screen for atypical red cell antibodies at least several days before planned delivery because their presence may delay crossmatching and provision of compatible blood."
+    },
+    {
+      "section_index": 25,
+      "title": "Clinical warning signs for patients with suspected PAS",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Counsel women with suspected PAS about symptoms requiring prompt assessment, including spotting, vaginal bleeding, fluid leakage, and regular or painful contractions.\nPlacenta previa may cause antepartum hemorrhage with or without PAS. Emergency delivery may be required for fetal compromise, ongoing blood loss with acute maternal anemia, or hemodynamic instability. Bleeding severity should be distinguished from the presence of PAS: episodes range from mild bleeding to substantial or major hemorrhage and massive hemorrhage requiring emergency surgery [86]. Mild bleeding may accompany cervical ripening and shortening. Infection‐related inflammation and decidual necrosis may contribute to uteroplacental detachment and major hemorrhage [87].\nUterine rupture is an uncommon but life‐threatening antenatal complication. It may present with acute severe abdominal pain, tachycardia, diaphoresis, and shock, although preceding symptoms may be limited to contractions. In a study of CSP diagnosed in early pregnancy reported uterine rupture in 7.6% of cases [88]."
+    },
+    {
+      "section_index": 26,
+      "title": "Perinatal referral centers for PAS",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Women with suspected or confirmed PAS should receive multidisciplinary care in an experienced perinatal center. Core expertise includes obstetrics or maternal‐fetal medicine, anesthesia for major obstetric hemorrhage, and complex pelvic surgery, provided by a gynecologic oncologist or another appropriately experienced surgeon. Urology, interventional radiology, vascular surgery, neonatology, and critical care should be available according to the anticipated complexity and local resources. Centers require access to ultrasound, adult and neonatal intensive care, and a blood bank able to provide products rapidly. Where these resources are limited, referral planning should prioritize surgical expertise, ultrasound, blood products, and the highest available level of maternal and neonatal care. Experienced, high‐volume centers are preferable, although no single minimum case‐volume threshold can be recommended."
+    },
+    {
+      "section_index": 27,
+      "title": "Surgical planning and timing of delivery",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Alert the surgical team well before delivery and coordinate with the blood bank because large‐volume transfusion, including clotting factor replacement, may be required [28, 89]. Delivery timing should balance the risk of unexpected maternal hemorrhage against neonatal prematurity. Some guidelines recommend planned delivery from 34+0 weeks [4]. In asymptomatic women with suspected or confirmed PAS, this guidance considers delivery around 36–37 weeks reasonable, given the risk of antepartum bleeding beyond 36 weeks [90]. Earlier delivery may be needed for recurrent or significant bleeding, contractions, preterm prelabor rupture of membranes, hypertensive disease, fetal growth restriction, or other maternal or fetal indications. Administer antenatal corticosteroids when preterm delivery is anticipated, ideally within 7 days before birth. Consider magnesium sulfate for fetal neuroprotection when delivery before 32 weeks is indicated, in accordance with guidance on threatened preterm birth [91]. Later delivery may be considered in selected stable patients who live close to the hospital or are hospitalized and have no bleeding, cervical shortening, or contractions, particularly where neonatal resources are limited."
+    },
+    {
+      "section_index": 28,
+      "title": "Hospitalization and accommodation near the hospital",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Hospitalize women who are unstable or have warning signs such as threatened preterm labor or antepartum hemorrhage. Cervical shortening, contractions, a high risk of preterm birth, or highly complex disease may also support inpatient monitoring.\nEvidence does not establish whether all women with suspected PAS benefit from elective hospitalization or the optimal gestational age for admission. Decisions should consider individual risk, distance from care, local resources, and the potential harms of hospitalization, including infection and venous thromboembolism. For women living far from the referral center, accommodation near the hospital may be an alternative when inpatient beds or financial resources are limited."
+    },
+    {
+      "section_index": 29,
+      "title": "AUTHOR CONTRIBUTIONS",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Andrea Dall'asta: Investigation; writing—original draft; writing—review and editing; data curation. Cihat Sen: Conceptualization; investigation; writing—original draft; methodology; visualization; writing—review and editing; formal analysis; project administration; supervision. Rozi Aryananda: Investigation; writing—review and editing; methodology; data curation. Christoph Lees: Supervision; data curation; writing—review and editing; writing—original draft. Savitree Pranpanus: Data curation; writing—review and editing; visualization; methodology. Hennie Lombaard: Investigation; writing—original draft; methodology; validation; visualization; writing—review and editing; data curation. Karin A. Fox: Data curation; writing—review and editing; visualization; methodology; writing—original draft. Jin‐Chung Shih: Writing—review and editing; data curation; validation; methodology. Theophilus Adu‐Bredu: Writing—review and editing; visualization; methodology; data curation. Giuseppe Calì: Data curation; writing—review and editing; visualization. Francesco D'antonio: Visualization; writing—review and editing; data curation. Ilan Timor‐Tritsch: Conceptualization; investigation; visualization; writing—review and editing; methodology; supervision; data curation."
+    },
+    {
+      "section_index": 30,
+      "title": "CONFLICT OF INTEREST STATEMENT",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The authors declare no conflicts of interest."
+    },
+    {
+      "section_index": 31,
+      "title": "FUNDING INFORMATION",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The authors received no specific funding for this work."
+    },
+    {
+      "section_index": 32,
+      "title": "ACKNOWLEDGMENTS",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The authors have nothing to report."
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "Type",
+        "Location of pathological adherence",
+        "Anticipated treatment a"
+      ],
+      "rows": [
+        [
+          "PAS 1",
+          "Anterior, above the bladder reflection",
+          "One‐step conservative surgery"
+        ],
+        [
+          "PAS 2",
+          "Anterior, below the peritoneal reflection, without bladder involvement",
+          "One‐step conservative surgery"
+        ],
+        [
+          "PAS 3",
+          "Anterior, below the peritoneal reflection, with bladder involvement",
+          "Total hysterectomy or modified total hysterectomy in the presence of dense adhesions"
+        ],
+        [
+          "PAS 4 (upper/lower)",
+          "Lateral, with upper or lower parametrial involvement",
+          "One‐step conservative surgery for upper involvement Total or subtotal hysterectomy for lower involvement"
+        ],
+        [
+          "PAS 5 (upper/lower)",
+          "Posterior (upper or lower), or lower anterior, lateral, and posterior involvement (C‐shaped)",
+          "One‐step conservative surgery for upper involvement Usually one‐step conservative surgery; total hysterectomy for a large defect with lower involvement"
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This practical guidance was developed by the World Association of Perinatal Medicine in collaboration with the Perinatal Medicine Foundation to support antenatal diagnosis and clinical management in pregnancies at risk for placenta accreta spectrum (PAS). It provides an evidence‐informed approach to screening, diagnosis, referral, and peripartum planning across healthcare settings with different resources. PAS is increasingly encountered alongside rising cesarean delivery rates, use of in vitro fertilization, and a history of uterine surgery. It remains associated with severe maternal morbidity, including massive hemorrhage, large‐volume transfusion, uterine rupture, peripartum hysterectomy, pelvic organ injury, intensive care admission, and maternal death. Early recognition and multidisciplinary care are therefore central to management. Cesarean scar pregnancy (CSP) is considered a potential precursor of PAS. Women with a low implantation site and a previous cesarean delivery are at increased risk. Early transvaginal ultrasound is advised in women with a previous cesarean delivery to establish the implantation site, identify CSP, and support counseling and timely consideration of uterine‐preserving treatment. In the second and third trimesters, combined transabdominal and transvaginal ultrasound assesses placental location, myometrial thickness and contour, and the uterovesical interface. Sonographic markers include placental lacunae, placental bulge, uterovesical hypervascularity, and bridging vessels, which may occur individually or in combination. Two‐dimensional graysc"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "l interface. Sonographic markers include placental lacunae, placental bulge, uterovesical hypervascularity, and bridging vessels, which may occur individually or in combination. Two‐dimensional grayscale ultrasound is the mainstay of antenatal assessment, supported by color Doppler; three‐dimensional imaging may provide additional information in selected specialist settings. Magnetic resonance imaging has a complementary role when ultrasound is inconclusive, placental location is non‐anterior or non‐previa, or technical factors limit visualization. Suspected CSP or PAS should prompt referral to a perinatal center with multidisciplinary expertise, blood product support, adult and neonatal intensive care, and access to complex pelvic surgery. Delivery timing and surgical preparation should be individualized. Keywords: antenatal diagnosis, cesarean delivery, cesarean scar pregnancy, PAS, placenta accreta spectrum, placenta previa, uterine scar"
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 2,
+      "section_title": "RATIONALE FOR THIS GUIDANCE",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Placenta accreta spectrum (PAS) is a major challenge in obstetric practice. Its incidence has increased over recent decades, largely in parallel with rising cesarean delivery rates [1]. PAS is associated with severe maternal complications, including massive hemorrhage, uterine rupture, peripartum hysterectomy, pelvic organ injury, critical care admission, and maternal death. Antenatal recognition allows timely referral and preparation for delivery. In low‐ and middle‐income countries where structured training is lacking, prenatal detection remains suboptimal, and false‐negative diagnoses may be frequent [2].\nWhen PAS is first recognized at delivery, the resources and surgical expertise required for safe management may not be immediately available. Assessment of clinical risk factors and placental ultrasound findings is therefore central to antenatal care.\nEmerging evidence emphasizes uterine scar remodeling in the pathogenesis of PAS. Lesion topography, lower uterine segment anatomy, cervical involvement, and pelvic vascular remodeling may help explain operative complexity. A topographic approach to prenatal imaging can inform individualized surgical planning, including consideration of uterine‐preserving surgery in selected patients [3].\nStandardized, reproducible antenatal imaging criteria are needed across specialist units, community hospitals, and emergency settings. This guidance provides a practical framework for identifying women at risk, evaluating ultrasound markers consistently, selecting patients for referral, and planning antenatal and peripartum care."
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 3,
+      "section_title": "HOW THIS GUIDANCE WAS DEVELOPED",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This guidance was developed through an expert consensus process informed by the published literature and clinical experience. Experts with substantial clinical and research experience in PAS were invited to form a working committee.\nA core group reviewed the published evidence on screening, diagnosis, adjunct imaging, and management, and prepared draft statements for the working committee. The statements were refined through five rounds of email review and three online committee meetings.\nThe committee focused on antenatal diagnosis and classification of PAS. The final statements address first‐, second‐, and third‐trimester ultrasound assessment, standardized ultrasound descriptors, adjunct imaging, referral pathways, and antenatal management. Detailed surgical diagnosis and classification were outside the scope of the guidance.\nThis document is intended to support clinical practice and does not define a legal standard of care."
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 4,
+      "section_title": "WHAT DOES THIS GUIDANCE ADD TO WHAT IS ALREADY KNOWN?",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This guidance complements existing society guidelines [4, 5, 6] by translating antenatal imaging findings into practical assessment and referral steps for general practitioners, sonographers, radiographers, and physicians performing routine ultrasound, as well as clinicians in specialist perinatal centers. It links standardized ultrasound assessment with an expert‐based antenatal classification to support delivery planning in an appropriate setting. Detailed pathophysiology and operative techniques are outside its scope."
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 5,
+      "section_title": "INTRODUCTION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "PAS involves abnormal placental implantation and adherence, usually at a uterine scar, with defective decidualization and hypervascularity [7, 8, 9]. Implantation in or near a previous cesarean scar may present initially as CSP [10]. Impaired scar healing, including niche or isthmocele formation, may predispose to implantation within the lower uterine segment. In severe cases, placental tissue may bulge beyond the normal uterine contour.\nPAS has historically been attributed to excessive trophoblast invasion following loss of decidual restraint and normal tissue boundaries [11, 12]. More recent observations suggest that altered decidua and uterine scar dehiscence may provide a permissive environment for abnormal placentation [7, 13].\nPrevious cesarean delivery is a major risk factor for PAS, and risk increases with the number of prior cesareans [14, 15, 16, 17, 18, 19]. Placenta previa or a low‐lying placenta further increases concern, particularly when the placenta overlies a uterine scar [20, 21, 22]. Other reported risk factors include myomectomy or other uterine surgery, a previous vertical uterine incision, intrauterine adhesions (Asherman syndrome), repeated dilation and curettage, hysteroscopic procedures, manual placental removal, postpartum endometritis, uterine artery or fibroid embolization, and conception through in vitro fertilization (IVF) [23, 24]. The associated maternal morbidity has been described in both general obstetric and specialist surgical series [25, 26, 27, 28, 29, 30, 31].\nHistopathological classification distinguishes placenta accreta, in which v"
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 5,
+      "section_title": "INTRODUCTION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "maternal morbidity has been described in both general obstetric and specialist surgical series [25, 26, 27, 28, 29, 30, 31].\nHistopathological classification distinguishes placenta accreta, in which villi adhere to the myometrium without invasion; placenta increta, in which villi extend into the myometrium; and placenta percreta, in which involvement reaches the serosa and potentially adjacent organs. The International Federation of Gynecology and Obstetrics (FIGO) subsequently proposed a clinical classification based on operative findings and the extent of involvement, including extension to adjacent organs and the parametrium [32, 33].\nHistopathological classification is established after surgery and therefore cannot directly guide preoperative assessment of surgical difficulty. Applying histopathological labels to visual findings alone, such as a bluish uteroplacental surface, also limits consistency in clinical reporting [34, 35].\nOther systems describe uterine surface neovascularization as low grade, with little or no neovascularization, or high grade, with vessels extending from caudal to cranial regions. These patterns have been associated with the risk of major blood loss [36, 37]. The term “placental invasion” also requires careful interpretation because the biological process differs from malignant invasion [38].\nTopographic classification describes the location of uterine wall damage and its relationship to surgical difficulty and the feasibility of uterine‐preserving surgery [39, 40]. In this system, type 1 involves the region above the bladder reflection. Type"
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 5,
+      "section_title": "INTRODUCTION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "erine wall damage and its relationship to surgical difficulty and the feasibility of uterine‐preserving surgery [39, 40]. In this system, type 1 involves the region above the bladder reflection. Type 2 involves the parametrium, at either an upper or a lower level. Type 3 involves the region below the peritoneal reflection and may extend toward the bladder trigone; associated bladder involvement defines type 4. Type 5 involves the lower posterior uterus.\nThe expert‐based WAPM antenatal PAS classification presented in Table 1 is adapted from the topographic approach, with a different numbering scheme [41]. Types 1–3 describe anterior disease, type 4 lateral disease, and type 5 posterior disease. The classification integrates placental location and ultrasound findings to support antenatal assessment, referral, and delivery planning.\nA prospective multicenter study is evaluating the topographic classification, including its relationship to operative complexity, maternal outcomes, and clinical feasibility [42].\nIn experienced hands, anatomical stratification can help identify patients who may require complex operative preparation, including aortic balloon occlusion or clamping, activation of a massive transfusion protocol, and selection of an appropriate abdominal incision [43]."
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 6,
+      "section_title": "Ultrasound findings for antenatal diagnosis of PAS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The typical PAS phenotype is an anterior placenta previa overlying a previous cesarean scar. Assessment should include grayscale and color Doppler imaging, with attention to placental lacunae, the uterovesical line, the uteroplacental interface and myometrial thickness, placental bulge, uterovesical hypervascularity, and bridging vessels [5, 44, 45, 46, 47, 48]. Systematic reviews support ultrasound as the primary imaging modality for antenatal diagnosis [47]."
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 7,
+      "section_title": "Placental lacunae",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Placental lacunae are among the most frequently described ultrasound signs of PAS [1, 46, 48]. On grayscale imaging, they appear as large, irregular intraplacental spaces (Figure 1), sometimes with turbulent or high‐velocity flow [34, 49, 50]. Lacunae may also occur in placenta previa without PAS; their absence has shown a high negative predictive value in selected at‐risk populations [51]."
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 8,
+      "section_title": "Loss of the hyperechoic uterovesical line",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "A hyperechoic plane normally separates the uterine serosa from the posterior bladder wall. Disruption of this interface may indicate abnormal placental attachment and loss of the intervening myometrial wall (Figure 2). Although highly specific in some series, this finding has limited sensitivity and should be interpreted alongside other markers [52]."
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 9,
+      "section_title": "Myometrial thinning or absence",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Abnormalities of the uteroplacental interface include loss of the retroplacental hypoechoic zone, increased vascularity on color Doppler, and focal or diffuse myometrial thinning, commonly defined as a residual thickness below 1 mm [17, 27, 46, 53]. These findings indicate disruption of the normal interface between the placenta and myometrium (Figure 3)."
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 10,
+      "section_title": "Placental bulge",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Placental bulge is a localized distortion of the uterine contour in which placental tissue protrudes through an area of deficient myometrium (Figure 4). Its interpretation is strengthened by associated bridging vessels or marked vascular changes at the uterovesical interface [46]."
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 11,
+      "section_title": "Uterovesical hypervascularity",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Uterovesical hypervascularity appears as prominent, disorganized vessels at the interface between the uterus and bladder (Figure 5). Diagnostic performance varies across studies, and hypervascularity may also occur in placenta previa without PAS. Its predictive value is greater when accompanied by interruption of the bladder line. The finding should therefore be interpreted with the full ultrasound assessment rather than in isolation."
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 12,
+      "section_title": "Intraplacental vascularity and bridging vessels",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Bridging vessels appear on color Doppler to cross the uterine serosa toward the bladder or other adjacent tissues (Figure 6). This appearance may reflect enlarged vessels and vascular anastomoses at the uterovesical interface rather than vessels originating within the placenta. Tortuous serosal vessels and their relationship to the bladder may also account for apparent bladder‐line interruption on grayscale imaging [54].\nBridging vessels support suspicion of PAS when accompanied by placental bulge, bladder‐line abnormalities, or other findings suggesting more extensive involvement (Figure 7)."
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 13,
+      "section_title": "Additional ultrasound signs and staging systems",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Proposed additional markers include intracervical lakes or hypervascularity, the rail sign, and qualitative assessment of parametrial vascularity. Ultrasound‐based staging systems combine several findings, but their interpretation should remain grounded in the clinical context, and further validation is needed before routine use [55].\nMarked cervical vascularity is associated with severe PAS, operative complexity, and a risk of major hemorrhage during hysterectomy (Figure 8). Subtotal hysterectomy is contraindicated when PAS affects the cervix [56]. In these cases, a modified subtotal hysterectomy may be performed by transecting the uterus at a higher level to allow placement of compression sutures when lower‐segment resection is not feasible because of the risk of severe hemorrhage.\nIn one study, the combination of intracervical hypervascularity involving >50% of the cervix and bladder‐wall distortion predicted cesarean hysterectomy with a sensitivity of 96.0% and a specificity of 92.0%. Aryananda describes three grades of intracervical hypervascularity [57]. Grade 1 comprises enlarged vascular channels involving <50% of the cervical length, with a preserved clear zone between the placenta and cervix. Grade 2 involves >50% of the cervical length, with the clear zone still visible. Grade 3 comprises enlarged channels parallel to the cervical canal, extending over >50% of its length, with loss of the clear zone and an indistinct placental–cervical boundary [55, 57]. This loss of the boundary is described predominantly at the anterior cervical lip, corresponding to the locati"
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 13,
+      "section_title": "Additional ultrasound signs and staging systems",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ngth, with loss of the clear zone and an indistinct placental–cervical boundary [55, 57]. This loss of the boundary is described predominantly at the anterior cervical lip, corresponding to the location of the previous cesarean defect."
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 14,
+      "section_title": "Early first trimester",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "PAS‐related findings may be identified in the early first trimester, when transvaginal ultrasound is the preferred assessment method. Early examination is particularly relevant after a previous cesarean delivery because CSP may represent an early manifestation of the PAS spectrum [58].\nBefore 7 weeks of gestation, implantation of the gestational sac at a previous cesarean scar should raise suspicion of CSP [59, 60]. Implantation may occur within a scar niche or on the scar. The relationship of the gestational sac to the longitudinal endometrial line can be described using the cross‐over sign, which may help stratify the risk of severe PAS later in pregnancy [61, 62].\nAdditional findings assessed in specialist practice include a thin (<1 mm) or absent myometrial layer over the implantation site, an empty uterine cavity and cervical canal, and a negative sliding sign: the gestational sac remains fixed during gentle pressure with the transvaginal probe [63, 64, 65]. Color Doppler may show high‐velocity, low‐impedance peritrophoblastic flow. Embryonic cardiac activity also informs management; a viable CSP is more likely to require intervention, whereas expectant management may be considered in selected non‐viable cases [66].\nExpectant management of cesarean scar ectopic pregnancy carries a risk of second‐trimester pregnancy loss and peripartum hysterectomy. A residual myometrial thickness below 2.5 mm and increased subplacental vascularity on first‐trimester ultrasound have been associated with hysterectomy. These findings can inform counseling and management planning [67]."
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 15,
+      "section_title": "Late first trimester",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Assessment at 11+0 to 13+6 weeks offers another opportunity to identify PAS‐related findings [68]. In women with a previous cesarean delivery, a low gestational sac implantation site, an abnormal uterovesical interface, and placental lacunae may be apparent by the end of the first trimester [53, 69, 70, 71, 72]."
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 16,
+      "section_title": "SECOND AND THIRD TRIMESTERS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Women with PAS‐related findings in the first trimester should undergo continued assessment in the second and third trimesters to evaluate persistent placental adherence markers and map abnormal vascularity. Antenatal recognition allows multidisciplinary preparation and helps avoid unplanned attempts at placental separation during delivery [4, 28, 31, 73, 74]."
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 17,
+      "section_title": "Ultrasound technique in the second and third trimesters",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Use a combined transabdominal and transvaginal approach to assess placental location and the lower uterine segment [44, 45, 48]. Transvaginal ultrasound is considered safe in placenta previa, a low‐lying placenta, and suspected PAS. It allows cervical length measurement to inform preterm birth risk and detailed assessment of deep pelvic or parametrial extension, including complex vascularity with Doppler imaging [55].\nOrient the transducer perpendicular to the area of interest and avoid excessive probe pressure. Moderate bladder filling generally facilitates assessment of the uterovesical interface: an empty bladder limits visualization, whereas overdistension may compress and obscure a placental bulge. Color and power Doppler can provide additional information, but differences in technique and settings, particularly velocity scales, affect interpretation and may contribute to false‐positive or false‐negative findings [49]."
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 18,
+      "section_title": "Routine placental assessment in the second and third trimesters",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Assess placental location at the routine anatomy scan in all pregnancies and interpret the findings in the context of clinical risk factors. Practitioners performing routine ultrasound should recognize the grayscale markers described above and identify women who need specialist assessment.\nA persistent low‐lying placenta in the third trimester, or a low‐lying placenta over a uterine scar with PAS‐related ultrasound findings, warrants targeted specialist assessment and referral to a center with expertise in perinatal medicine and complex obstetric surgery.\nTelemedicine may support remote triage, image review, and referral planning [75]. Specialist advice may be particularly useful when local imaging suggests PAS, when a patient presents with bleeding, or when unexpected intraoperative findings raise concern. Remote review can help assess available resources and the feasibility of transfer."
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 19,
+      "section_title": "Differentiating PAS from uterine scar dehiscence",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Uterine scar dehiscence can cause a false‐positive diagnosis of PAS, even in specialist practice. It involves separation of the scar with an intact overlying serosa; at repeat cesarean delivery, the amnion, fetal parts, or placenta may be visible beneath it. A placenta that bulges through a defect but separates normally is consistent with dehiscence without PAS. Ultrasound findings favoring this diagnosis include marked myometrial thinning, often <1 mm, at the prior scar; a U‐shaped defect or focal bulge with a continuous serosal layer; and an absence of abnormal uterovesical or intraplacental hypervascularity and bridging vessels [54, 76].\nA large dehiscence may be associated with postpartum hemorrhage despite spontaneous placental separation. Hysterectomy may still be necessary if insufficient healthy myometrium remains for repair [77]."
+    },
+    {
+      "chunk_index": 24,
+      "section_index": 20,
+      "section_title": "Non‐anterior placenta previa",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Posterior and lateral placental locations present diagnostic challenges because these uterine walls are less accessible to ultrasound, and intervening fetal structures may obscure the placental interface. Unlike anterior placenta previa, posterior or other non‐anterior placental locations are not associated with previous cesarean delivery [78, 79]. A negative ultrasound examination does not reliably exclude PAS when other risk factors or clinical concerns remain."
+    },
+    {
+      "chunk_index": 25,
+      "section_index": 21,
+      "section_title": "Other settings with diagnostic challenges",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Obesity and extensive scar tissue can reduce ultrasound penetration and image resolution. Transvaginal assessment may improve visualization when the transabdominal approach is limited."
+    },
+    {
+      "chunk_index": 26,
+      "section_index": 22,
+      "section_title": "Follow‐up during pregnancy",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The optimal surveillance interval for suspected PAS is not established by high‐quality evidence. Follow‐up should be individualized according to symptoms, gestational age, placental findings, preterm birth risk, other indications for fetal growth surveillance, and available resources.\nUltrasound findings may evolve with advancing gestation [5, 47, 48, 53]. The committee therefore recommends a final assessment within 1–2 weeks before planned delivery to inform the multidisciplinary operative plan. Based on expert opinion, ultrasound assessment in the operating room immediately before cesarean delivery should guide the uterine incision and fetal delivery while avoiding the placental bed."
+    },
+    {
+      "chunk_index": 27,
+      "section_index": 23,
+      "section_title": "Role of MRI",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "MRI is a complementary examination when ultrasound is inconclusive, placental location limits assessment, or technical factors reduce visualization. Its cost and availability should be considered. Reported markers include placental bulge, dark intraplacental bands on T2‐weighted images, abnormalities of the uteroplacental interface, and prominent placental vascularity [80, 81, 82]. MRI and ultrasound have broadly similar diagnostic performance for PAS; MRI may help delineate topography and parametrial extension in selected patients [83, 84, 85].\nRoutine MRI before assessment by a fetal medicine specialist at a referral center is discouraged."
+    },
+    {
+      "chunk_index": 28,
+      "section_index": 24,
+      "section_title": "MEDICAL ASPECTS OF ANTENATAL MANAGEMENT",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Optimize maternal condition before delivery. Assess iron status and treat anemia with oral or intravenous iron as indicated. Blood conservation measures may be considered within the multidisciplinary plan. Screen for atypical red cell antibodies at least several days before planned delivery because their presence may delay crossmatching and provision of compatible blood."
+    },
+    {
+      "chunk_index": 29,
+      "section_index": 25,
+      "section_title": "Clinical warning signs for patients with suspected PAS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Counsel women with suspected PAS about symptoms requiring prompt assessment, including spotting, vaginal bleeding, fluid leakage, and regular or painful contractions.\nPlacenta previa may cause antepartum hemorrhage with or without PAS. Emergency delivery may be required for fetal compromise, ongoing blood loss with acute maternal anemia, or hemodynamic instability. Bleeding severity should be distinguished from the presence of PAS: episodes range from mild bleeding to substantial or major hemorrhage and massive hemorrhage requiring emergency surgery [86]. Mild bleeding may accompany cervical ripening and shortening. Infection‐related inflammation and decidual necrosis may contribute to uteroplacental detachment and major hemorrhage [87].\nUterine rupture is an uncommon but life‐threatening antenatal complication. It may present with acute severe abdominal pain, tachycardia, diaphoresis, and shock, although preceding symptoms may be limited to contractions. In a study of CSP diagnosed in early pregnancy reported uterine rupture in 7.6% of cases [88]."
+    },
+    {
+      "chunk_index": 30,
+      "section_index": 26,
+      "section_title": "Perinatal referral centers for PAS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Women with suspected or confirmed PAS should receive multidisciplinary care in an experienced perinatal center. Core expertise includes obstetrics or maternal‐fetal medicine, anesthesia for major obstetric hemorrhage, and complex pelvic surgery, provided by a gynecologic oncologist or another appropriately experienced surgeon. Urology, interventional radiology, vascular surgery, neonatology, and critical care should be available according to the anticipated complexity and local resources. Centers require access to ultrasound, adult and neonatal intensive care, and a blood bank able to provide products rapidly. Where these resources are limited, referral planning should prioritize surgical expertise, ultrasound, blood products, and the highest available level of maternal and neonatal care. Experienced, high‐volume centers are preferable, although no single minimum case‐volume threshold can be recommended."
+    },
+    {
+      "chunk_index": 31,
+      "section_index": 27,
+      "section_title": "Surgical planning and timing of delivery",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Alert the surgical team well before delivery and coordinate with the blood bank because large‐volume transfusion, including clotting factor replacement, may be required [28, 89]. Delivery timing should balance the risk of unexpected maternal hemorrhage against neonatal prematurity. Some guidelines recommend planned delivery from 34+0 weeks [4]. In asymptomatic women with suspected or confirmed PAS, this guidance considers delivery around 36–37 weeks reasonable, given the risk of antepartum bleeding beyond 36 weeks [90]. Earlier delivery may be needed for recurrent or significant bleeding, contractions, preterm prelabor rupture of membranes, hypertensive disease, fetal growth restriction, or other maternal or fetal indications. Administer antenatal corticosteroids when preterm delivery is anticipated, ideally within 7 days before birth. Consider magnesium sulfate for fetal neuroprotection when delivery before 32 weeks is indicated, in accordance with guidance on threatened preterm birth [91]. Later delivery may be considered in selected stable patients who live close to the hospital or are hospitalized and have no bleeding, cervical shortening, or contractions, particularly where neonatal resources are limited."
+    },
+    {
+      "chunk_index": 32,
+      "section_index": 28,
+      "section_title": "Hospitalization and accommodation near the hospital",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Hospitalize women who are unstable or have warning signs such as threatened preterm labor or antepartum hemorrhage. Cervical shortening, contractions, a high risk of preterm birth, or highly complex disease may also support inpatient monitoring.\nEvidence does not establish whether all women with suspected PAS benefit from elective hospitalization or the optimal gestational age for admission. Decisions should consider individual risk, distance from care, local resources, and the potential harms of hospitalization, including infection and venous thromboembolism. For women living far from the referral center, accommodation near the hospital may be an alternative when inpatient beds or financial resources are limited."
+    },
+    {
+      "chunk_index": 33,
+      "section_index": 29,
+      "section_title": "AUTHOR CONTRIBUTIONS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Andrea Dall'asta: Investigation; writing—original draft; writing—review and editing; data curation. Cihat Sen: Conceptualization; investigation; writing—original draft; methodology; visualization; writing—review and editing; formal analysis; project administration; supervision. Rozi Aryananda: Investigation; writing—review and editing; methodology; data curation. Christoph Lees: Supervision; data curation; writing—review and editing; writing—original draft. Savitree Pranpanus: Data curation; writing—review and editing; visualization; methodology. Hennie Lombaard: Investigation; writing—original draft; methodology; validation; visualization; writing—review and editing; data curation. Karin A. Fox: Data curation; writing—review and editing; visualization; methodology; writing—original draft. Jin‐Chung Shih: Writing—review and editing; data curation; validation; methodology. Theophilus Adu‐Bredu: Writing—review and editing; visualization; methodology; data curation. Giuseppe Calì: Data curation; writing—review and editing; visualization. Francesco D'antonio: Visualization; writing—review and editing; data curation. Ilan Timor‐Tritsch: Conceptualization; investigation; visualization; writing—review and editing; methodology; supervision; data curation."
+    }
+  ]
+}

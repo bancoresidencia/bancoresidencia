@@ -1,22 +1,22 @@
 {
   "schema_version": "1.0.0",
-  "extracted_at": "2026-12-02T19:06:57+00:00",
+  "extracted_at": "2026-12-02T19:37:09+00:00",
   "source_type": "official_europepmc_jats_xml",
-  "document_sha256": "32a5bcf1dec6560cfb910791b577287edc592d1b45a3f2a1527eff55c3c16f5f",
+  "document_sha256": "026e0a277aa76bcf6a57a0ebc8ac34b4d105b69655f9ad5fa26c25d13a9bd295",
   "page_count": 1,
-  "character_count": 15904,
+  "character_count": 49242,
   "metadata": {
     "id": "gl_dir_p0_16",
     "checklist_id": "DIR-P0-16",
     "slug": "dir-p0-16-gold-global-strategy-for-prevention-diagnosis-and-management-of-copd",
-    "title": "Identification and treatment of GOLD stages I and II chronic obstructive pulmonary disease",
+    "title": "Global Initiative for Chronic Obstructive Lung Disease 2023 Report: GOLD Executive Summary",
     "organization": "GOLD",
     "category": "sociedade_internacional",
     "priority": "P0",
     "target_edition": "2025/2026",
     "original_language": "en",
-    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13655831/",
-    "doi": "10.21037/jtd-2026-2449",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10066569/",
+    "doi": "10.1183/13993003.00239-2023",
     "especialidade": "Clínica Médica",
     "tema": "Pneumologia",
     "local_pdf_path": null
@@ -24,185 +24,1061 @@
   "sections": [
     {
       "section_index": 1,
-      "title": "Early screening and treatment",
+      "title": "Resumo / Abstract",
       "page_start": 1,
       "page_end": 1,
-      "content": "Due to subclinical manifestations in many COPD patients, the risks and benefits of proactive treatment have been frequently debated. Considering the moderate certainty that screening for COPD in asymptomatic adults (who do not recognize or report respiratory symptoms) enrolled in prospective, randomized trials but not from the community settings conferred no net benefit, the 2022 US Preventive Services Task Force recommended against screening for COPD in asymptomatic adults (10). These recommendations were based on the review of pharmacological and nonpharmacological studies that early COPD diagnosis and treatment did not result in a significant reduction in exacerbations or improvement in other clinically relevant endpoints. The US Preventive Services Task Force recommendations explicitly state that this does not apply to patients at high risk for COPD with exposures to environmental inhaled toxins or smoking (10). Notably, a more proactive approach is needed to improve healthcare for GOLD stage I and II COPD because our target population consists of the exposed high-risk smokers or occupational cohorts.\nTo date, spirometry is essential for confirming the diagnosis of COPD, and spirometry should be promoted as the gold standard for community-based screening (11,12). Among individuals aged 40 years or younger, particularly those with a history of smoking, environmental, occupational pollutant exposure, or prior lung infection such as tuberculosis, pulmonary function testing should be a mandatory component of routine health check-ups, rather than a test only reserved for those presenting with dyspnea (when FEV1 typically falls below 50% predicted). Mildly or intermittently symptomatic individuals are less likely to actively participate in community or hospital-based lung function screening and hence would be more readily under diagnosed in conventional settings.\nNotably, conventional spirometry is human resource-dependent. Integrated with the evolving artificial intelligence (AI)-based technologies, such as animations to encourage forced inspiration and expiration and correct for any artifacts (e.g., premature termination of expiration, coughing), the development of small portable spirometers might help reduce the time to acquire quality-controlled records to justify effective screening and formal diagnosis (13,14). A field survey conducted in China showed that pre-bronchodilator spirometry with a single acceptable flow-volume curve could effectively screen for GOLD stage I and II COPD from communities (by reducing ~90% of the duration for completing spirometry procedures) (15). This is essential to detect mildly or intermittently symptomatic airflow limitations and capture the optimal window for intervention, where lung function decline is most rapid yet potentially reversible. To accelerate spirometry testing within communities, we are planning to implement programs within China to deploy AI-integrated portable spirometers for rapid screening with one acceptable flow-volume curve, followed by the complete spirometry among those with susceptible airflow limitation.\nGiven that small airway pathology invariably precedes overt airflow limitation, the role of oscillometry and imaging-based assessments (such as parametric response mapping) should be given serious consideration as part of routine screening (16,17). In line with multidimensional diagnostic schema (7), these tools would enable a shift of the prevention threshold forward by detecting pathological changes before they become irreversible.\nIt has become clear that early intervention in previously undiagnosed COPD patients may provide tangible benefits in terms of reduced exacerbation frequency and improved quality-of-life (18). The next important issue would be which specific modalities would work best. Conventional treatment mainly consists of smoking cessation (for smokers), pharmacologic interventions and non-pharmacologic interventions. Here, we primarily focus on pharmacologic interventions. Over-treatment remains a major concern (12), particularly among patients with mild airflow obstruction (GOLD I) among whom the evidence pertaining to the decreased rate of lung function decline with active pharmacological interventions has not been convincingly shown (19) although patients derive symptomatic benefit. Active smoking cessation may help halt the accelerated lung function decline. Following community-based effective screening (particularly among asymptomatic individuals), the next prime task would be to generate high-level evidence (e.g., via randomized controlled trials) to determine which interventions are effective and the comparative effectiveness among the most needed patient population (e.g. those needing treatment or even more intensified treatment). Accumulating evidence supports early intervention of GOLD stage I and II COPD (Table S2) (20-23). A randomized controlled trial of a two-year intervention with tiotropium (a single long-acting antimuscarinic bronchodilator) addressed the benefit of bronchodilator treatment in a population of patients identified with mild airflow obstruction by community screening. 75% of patients in this cohort has a CAT score <10 and the study demonstrated that pharmacological intervention significantly improved lung function, reduced the frequency of acute exacerbations, and enhanced overall quality of life in GOLD stage I and II COPD recruited mainly from communities, although no clear evidence of a slower annualized rate of lung function decline could be demonstrated (20).\nFor the debate of over-treatment to be settled, more work should be done to demonstrate the efficacy of pharmacological interventions among certain subgroups of GOLD stage I and II COPD, particularly the asymptomatic individuals with a rapid annualized lung function decline or frequent exacerbations, or those with minor lung function impairment but a significant symptom burden. Despite the inherent challenges in implementation (e.g., the reluctance of asymptomatic patients to adhere to treatment), the extensive community engagement and persistent efforts have safeguarded the completion of the Tie-COPD trial. To date, this trial remains one of the only studies to address interventions in screening populations and lung cancer screening initiatives provide an opportunity for larger scale studies investigating interventions in GOLD stage I and II COPD."
+      "content": "Executive summary of the Global Strategy for Prevention, Diagnosis and Management of COPD 2023: the latest evidence-based strategy document from the Global Initiative for Chronic Obstructive Lung Disease (GOLD) https://bit.ly/3KCaTGe"
     },
     {
       "section_index": 2,
-      "title": "Strategic recommendations for comprehensive management",
+      "title": "Introduction",
       "page_start": 1,
       "page_end": 1,
-      "content": "There are notable differences in the recommendations for the pharmacological management of COPD. The American College of Physicians, American College of Chest Physicians, American Thoracic Society, and European Respiratory Society guidelines stress treatment strategies based on the spirometry-defined staging (24), while the GOLD guidelines provide recommendations based on its own grouping schemes. Table S3 demonstrates the core aspects of recommendations.\nTo effectively implement the whole-chain management of COPD, we propose the following strategic actions (Figure 1)."
+      "content": "The Global Initiative for Chronic Obstructive Lung Disease (GOLD) has published the complete 2023 GOLD report, which can be freely downloaded from its webpage (www.goldcopd.org) together with a “pocket guide” and “teaching slide set” [1]. It contains important changes compared to earlier versions, and incorporates 387 new references [1]. Here, we present an executive summary of this GOLD 2023 report [1] that summarizes aspects that 1) are relevant from a clinician's perspective and 2) updates evidence published since the prior executive summary in 2017."
     },
     {
       "section_index": 3,
-      "title": "Proactive prevention and risk stratification",
+      "title": "New definition of COPD",
       "page_start": 1,
       "page_end": 1,
-      "content": "The gateway to comprehensive COPD prevention should be moving upstream; that is, reinforcing active case finding, diagnosis and treatment, as well as exposure reduction or prevention. Community-based non-pharmacological interventions should target high-risk populations, such as those with chronic bronchitis, before airflow limitation becomes clinically significant. Smoking cessation remains the single most effective measure to slow the rate of lung function decline, and earlier cessation of smoking has been associated with greater prognostic benefits (25). To avoid over-treatment, the establishment of a robust “risk stratification” system is preferable to a “one-size-fits-all” approach, and patients may be categorized into low-risk groups (requiring close monitoring or monotherapy) and high-risk groups (e.g., those with poor baseline lung function or frequent exacerbations to receive intensified therapies such as dual or triple combination treatments) (26,27). Randomized controlled trials are urgently needed to fully address benefits of intensified therapies in certain subgroups of GOLD stage I and II COPD. For instance, inclusion of individuals who satisfy multidimensional diagnostic criteria for COPD (e.g., having radiologic manifestations, symptoms or exacerbations, small airway disorders) in future clinical trials is necessary (7,8). Because of the notable heterogeneity of clinical presentation, any single metric might not fully capture the event driving disease progression, and this has encouraged the development of composite endpoints such as the clinically important deterioration (CID), defined as meeting three criteria: a ≥100 mL annualized decline in forced expiratory volume in one second; COPD Assessment Test (CAT) score increasing by ≥2 points; a patient having experienced at least two moderate or one severe exacerbations during the past year (28,29). A lower threshold for annual lung function decline (e.g., 60 mL) could be applied in real-world observational studies because the 100-ml threshold was mainly derived from clinical trials (30,31), where this could be influenced using bronchodilators. Furthermore, clinically important improvement could be adopted in future clinical trials. Although the CID has now been mostly used in clinical trials, caution should be exercised regarding its practical use; the regulatory approval and validation in real-world community settings are warranted. To translate these strategies into practice, respiratory health cohorts can be established to enable a precise identification of individuals requiring pharmacotherapy."
+      "content": "The definition of a disease should only include the characteristics that distinguish it from other diseases [2]. Accordingly, GOLD 2023 proposes a new definition of COPD that, at variance with previous documents [3], focuses exclusively on these characteristics, separately from its epidemiology, causes, risk factors and diagnostic criteria that are discussed on their own.\nGOLD 2023 defines COPD as a heterogeneous lung condition characterized by chronic respiratory symptoms (dyspnea, cough, expectoration and/or exacerbations) due to abnormalities of the airways (bronchitis, bronchiolitis) and/or alveoli (emphysema) that cause persistent, often progressive, airflow obstruction."
     },
     {
       "section_index": 4,
-      "title": "A tiered therapeutic goal system",
+      "title": "Pathogenesis: causes and risk factors",
       "page_start": 1,
       "page_end": 1,
-      "content": "It is recommended that a multi-dimensional framework for treatment objectives is adopted. As a short-term goal, symptom relief is fundamental to patient engagement and adherence. For achieving a mid-term goal, reducing exacerbations may hinder disease progression. Every exacerbation may precipitate a further irreversible decline in lung function, so the prevention of recurrent exacerbations is important for preserving quality of life, as well as increased risk of serious or even fatal cardiovascular events (32). We recommend setting the long-term goal as slowing the decline of lung function, which is the ultimate “holy grail” of COPD management. By targeting the slope of lung function decline, interventions that repair airway remodeling and mitigate the aggravated inflammation could be explored. Integration of small-airway metrics (e.g., resonant frequency measured with impulse oscillometry) or computed tomography metrics (e.g., parametric response imaging for emphysema or small-airway disease) may help unveil the therapeutic effects in clinically “silent zones”. For instance, in the unpublished PIONEER 1.0 randomized controlled trial, these two important dimensions of small-airway metrics have been incorporated in the efficacy endpoints to determine the effects of long-acting dual bronchodilators in GOLD stage I and II COPD (Chinese Clinical Trial Registry No.: ChiCTR2200064765). Importantly, however, not all COPD patients show accelerated lung function decline and about half of them may suffer from COPD because they never achieved a normal peak lung function in early adulthood without excessive loss of lung function thereafter (33). Their best management strategy is still to be defined (34).\nEvaluating the bona fide efficacy of intervention of GOLD stage I and II COPD requires moving beyond simple symptom scores. Because clinical deterioration in terms of frequent exacerbations and/or worsening quality of life may take place independent of rapid lung function decline, composite endpoints that prioritize the disease activity and stability and the prevention of CID could be considered in future clinical trials. For GOLD stage I and II COPD, the rate of lung function decline is more essential for long-term therapeutic success (among those who have achieved a normal peak lung function in early childhood), which necessitates rigorous and consistent patient follow-up as well as the well-powered study design (only a proportion of patients would have rapid lung function decline). To improve continuous patient healthcare, it is advised that at-risk individuals be followed on an annual basis and that patients with COPD be followed on a quarterly interval. Future studies addressing the role of disease progression in GOLD stage I and II COPD will mean longer and more expensive trials than typically conducted in GOLD stage III and IV COPD focused on short-term exacerbations."
+      "content": "COPD results from dynamic, cumulative and repeated gene (G)–environment (E) interactions over the lifetime (T) that damage the lungs and/or alter their normal development/aging processes (GETomics) [4]."
     },
     {
       "section_index": 5,
-      "title": "Fostering multidisciplinary integration",
+      "title": "Environmental risk factors",
       "page_start": 1,
       "page_end": 1,
-      "content": "The prevention and treatment of GOLD stage I and II COPD cannot rely solely on respiratory physicians working in isolation. Breaking through existing bottlenecks requires an extensive multidisciplinary fusion, which includes: (I) public health, AI and big data: epidemiologists should assist in precisely identifying high-risk cohorts for early screening, and the emerging AI system could be harnessed to track the trajectories of individuals to better identify important events leading to rapid deterioration and encouraging more proactive patient-physician communications and follow-up visits (35); (II) rehabilitation and nursing: rehabilitation specialists need to intervene early, harnessing pulmonary rehabilitation to prevent functional loss; (III) health economics: economists also play a crucial role in demonstrating that while early intervention requires upfront investment, it yields substantial long-term savings by averting the exorbitant costs associated with severe disease management; (IV) raising awareness of COPD, including its progressive nature and high mortality among the general public to encourage them to participate in early diagnosis programs, stop smoking and adhere to therapy regimes."
+      "content": "Cigarette smoking is a key environmental risk factor for COPD. Cigarette smokers have a higher prevalence of respiratory symptoms and lung function abnormalities, a greater annual rate of forced expiratory volume in 1 s (FEV1) decline and a greater COPD mortality rate than nonsmokers [5], yet fewer than 50% of heavy smokers develop COPD [6]. Passive exposure to cigarette smoke, other types of tobacco smoke (e.g. pipe, cigar, water pipe) [7–9], and marijuana [10] are also risk factors for COPD [11]. Smoking during pregnancy poses a risk for the fetus, by altering lung growth and development in utero, and possibly priming the immune system for abnormal/enhanced responses in the future [4, 12].\nIn low- and middle-income countries (LMICs), COPD in nonsmokers may be responsible for up to 60–70% of cases [13]. Because the LMICs contribute to over 85% of all COPD cases, nonsmoking risk factors account for over 50% of the global burden of COPD [13]. Wood, animal dung, crop residues, and coal (i.e. biomass), typically burned in poorly functioning stoves, may lead to very high levels of household air pollution [14], which is associated with increased COPD risk, although the extent to which household air pollution versus other poverty-related exposures explain the association is unclear [15, 16]. Compared to COPD in smokers, COPD in nonsmokers is more common in females, of younger age, who exhibit similar (or milder) respiratory symptoms and quality of life impairment. They have similar spirometric indices but greater small airways obstruction, less emphysema and lesser rate of lung function decline. Finally they show lower neutrophil count, higher eosinophil numbers in the sputum [13] and a similar defect in macrophage phagocytosis of pathogenic bacteria [17]. Research is needed to understand how interventions aimed at decreasing household air pollution can reduce the risk of COPD as well as what is the most appropriate pharmacotherapy for this type of COPD [13].\nOccupational exposures, including organic and inorganic dusts, chemical agents, and fumes, are an under-appreciated environmental risk factor for COPD [18, 19]. The US National Health and Nutrition Examination Survey III estimated the fraction of COPD attributable to workplace exposures was 19.2% overall, and 31.1% among never-smokers [20].\nAir pollution, which typically consists of particulate matter (PM), ozone, oxides of nitrogen or sulfur, heavy metals, and other greenhouse gases, is a major worldwide cause of COPD, responsible for ∼50% of the attributable risk for COPD in LMICs [1]. The risk of air pollution to individuals is dose-dependent with no apparent “safe” threshold. Even in countries with relatively low ambient air pollution levels, chronic exposure to PM <2.5 μm and nitrogen dioxides significantly impairs lung growth in children [21], accelerates lung function decline in adults and increases the risk for COPD, especially among those with additional risk factors [22]. Air pollution also increases the risk of COPD exacerbations, hospitalizations, and mortality [23]."
     },
     {
       "section_index": 6,
-      "title": "Improving the global awareness of early screening and treatment",
+      "title": "Genetic risk factors",
       "page_start": 1,
       "page_end": 1,
-      "content": "While the disease burden escalates, the response to the management of GOLD stage I–II COPD remains reactive rather than proactive. The prevailing reliance on symptomatic presentation as a trigger for the diagnosis represents a fundamental flaw in current approach, resulting in the systematic exclusion of patients at stage I to II—the most critical phase of pathological development.\nTechnological advancement alone is insufficient without addressing the lack of public awareness. Existing data highlight a global lack of urgency regarding COPD, particularly when symptoms are mild or atypical. Therefore, robust educational initiatives are essential to improve public cognition and foster a proactive mindset toward screening and long-term treatment adherence. There are several structural barriers that need to be addressed, including the gaps in primary care workforce training, establishment of reimbursement policies for community spirometry screening, and patient health literacy deficits which significantly limits the screening uptake. The incorporation of primary care of COPD into the national fundamental public healthcare system represents an important solid step in improving the well-being of COPD patients in community settings.\nIn summary, the evidence presented here calls for a rigorous re-evaluation of existing clinical paradigms. The transition from symptom-based management to pathology-based prevention is not merely an incremental improvement but also a structural necessity. By integrating early spirometry screening into routine health assessments and adopting a risk-stratified therapeutic approach, the medical community can effectively close the gap between prevalence and diagnosis. Ultimately, these strategies may help mitigate the global burden of COPD. This requires a concerted effort to dismantle the barriers of diagnostic inertia and to prioritize the preservation of lung function over the palliation of established symptoms. Considering the recent progress in research and practice, a systematic application of evidence-based early intervention will translate into better management of COPD globally."
-    }
-  ],
-  "tables": [
+      "content": "The most relevant genetic risk factor for COPD identified are mutations in SERPINA1, leading to alpha-1 antitrypsin deficiency, a major circulating inhibitor of serine proteases [24]. The PiZZ genotype affects 0.12% of COPD patients, and its prevalence ranges from 1/408 in Northern Europe to 1/1274 in Eastern Europe [25]. There is no increased COPD risk in heterozygotes (MZ and SZ) in the absence of smoking [26].\nOther genetic variants have also been associated with reduced lung function and risk of COPD, their individual effect size is small although their co-occurrence may increase disease susceptibility [27]."
+    },
     {
-      "table_index": 1,
-      "page": 1,
-      "headers": [
-        "Major criterion"
-      ],
-      "rows": [
-        [
-          "Post-bronchodilator FEV1/FVC <0.70"
-        ],
-        [
-          "Minor criteria"
-        ],
-        [
-          "Emphysema"
-        ],
-        [
-          "Bronchial wall thickening"
-        ],
-        [
-          "Dyspnea"
-        ],
-        [
-          "Poor quality of life"
-        ],
-        [
-          "Chronic bronchitis"
-        ]
-      ]
+      "section_index": 7,
+      "title": "Lung function trajectories: lung development and aging",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "At birth, the lungs are not fully developed. They grow and mature until about 20–25 years of age (earlier in females), when lung function reaches its peak [5]. This is followed by a relatively short plateau and a final phase of mild lung function decline due to physiological lung aging. This normal lung function trajectory can be altered by processes occurring during gestation, birth, childhood, and adolescence that affect lung growth (hence, peak lung function) and/or processes shortening the plateau phase and/or accelerating the aging phase [28]. Indeed, in the general population there is a range of lung function trajectories through the lifetime [28]. Trajectories below the normal range are associated with a higher prevalence and earlier incidence of multimorbidity and premature death [29], whereas those above the normal range are associated with healthier aging, fewer cardiovascular and respiratory events, as well as with a survival benefit [30, 31].\nFactors in early life termed “childhood disadvantage factors”, including prematurity, low birth weight, maternal smoking during pregnancy, repeated respiratory infections and poor nutrition, among others, are key determinants of peak lung function attained in early adulthood [32–39]. Reduced peak lung function in early adulthood increases the risk of COPD later in life [32, 40, 41]. In fact, approximately 50% of patients develop COPD due to accelerated decline in FEV1 over time while the other 50% develop it due to abnormal lung growth and development (with normal lung function decline over time) [42]."
+    },
+    {
+      "section_index": 8,
+      "title": "Sex",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The prevalence of COPD in developed countries is now almost equal in males and females [43]. Women report more dyspnea, worse health status scores and have a higher incidence of exacerbations compared with men at similar severity of airflow limitation [44]."
+    },
+    {
+      "section_index": 9,
+      "title": "Socioeconomic status",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Poverty and lower socioeconomic status are consistently associated with airflow obstruction [45] and increased risk of COPD [46]. It is likely that this reflects exposures to household and outdoor air pollutants, crowding, poor nutrition, infections, or other factors related to low socioeconomic status."
+    },
+    {
+      "section_index": 10,
+      "title": "Asthma",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Many different studies have reported that asthma and atopy in infancy may be a significant risk factor for COPD in adulthood [47, 48]. However, it is important to remember that abnormal lung development in childhood and adolescence can cause asthma-like symptoms. Given that poor lung development is associated with COPD in adulthood (see above), some of these infants and adolescents may have been mislabeled as “asthma”."
+    },
+    {
+      "section_index": 11,
+      "title": "Infections",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Severe respiratory infections in childhood have been associated with reduced lung function and increased respiratory symptoms in adulthood [47, 49]. In adults, chronic bronchial infection, particularly with Pseudomonas aeruginosa, is associated with accelerated FEV1 decline [50]. In many parts of the world, tuberculosis [51] and HIV infection [52] are also important risk factors for COPD."
+    },
+    {
+      "section_index": 12,
+      "title": "Diagnosis: forced spirometry",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A diagnosis of COPD should be considered in any patient who complains of dyspnea, chronic cough or sputum production, a history of recurrent lower respiratory tract infections and/or a history of exposure to risk factors for the disease (see above) but forced vital capacity (FVC) maneuver during spirometry showing the presence of a post-bronchodilator FEV1/FVC <0.7 is needed to establish the diagnosis of COPD. The FEV1 also serves to determine the severity of airflow obstruction (GOLD grades 1, 2, 3, and 4, or mild, moderate, severe, and very severe). Yet, several important aspects related to forced spirometry need to be considered here.\nFirst, airflow obstruction that is not fully reversible is not specific for COPD. For instance, it may also be found in patients with asthma and other diseases, so the clinical context and risk factors (see above) must also be considered when establishing a diagnosis of COPD.\nSecond, if the post-bronchodilator FEV1/FVC ratio is between 0.60 and 0.80 on a single spirometric measurement, this should be confirmed by repeat spirometry on a separate occasion, as in some cases the ratio may change as a result of biological variation when measured at a later interval [53, 54]. When the initial post-bronchodilator FEV1/FVC ratio is <0.6, it is very unlikely to rise spontaneously above 0.7 [53].\nThird, there is a long-standing debate on whether it is better to use a fixed FEV1/FVC ratio <0.7 or the lower limit of normal (LLN) for the diagnosis of COPD. GOLD favors the use of the former because it is simple and independent of reference values, since it relates to variables measured in the same individual and has been used in all the clinical trials that form the evidence base on which treatment recommendations are drawn. GOLD 2023 acknowledges that use of a fixed FEV1/FVC ratio <0.7 to define airflow obstruction may under-diagnose young adults and over-diagnose the elderly [55, 56], especially in mild disease, compared to using the LLN values of FEV1/FVC. LLN values are based on the normal distribution and classify the bottom 5% of the healthy population as abnormal. Thus, LLN values are highly dependent on the choice of reference equations as well as race/ethnicity, and there are no longitudinal studies available validating the use of the LLN. Further, using the fixed ratio is not inferior to LLN regarding prognosis [57]. Finally, the risk of misdiagnosis and over-treatment of individual patients using the fixed ratio as a diagnostic criterion is limited, as spirometry is only one biologic measurement to establish the clinical diagnosis of COPD in the appropriate clinical context (symptoms and risk factors). Diagnostic simplicity and consistency are crucial for the busy clinician.\nFourth, while post-bronchodilator spirometry is required for the diagnosis and assessment of COPD, assessing the degree of reversibility of airflow obstruction to inform therapeutic decisions is no longer recommended [58]. The degree of reversibility in a single patient varies over time and has not been shown to differentiate COPD from asthma (except when airflow limitation disappears following bronchodilators, which is incompatible with COPD), or to predict the response to long-term treatment with bronchodilators or corticosteroids [59]. Accordingly, it is not necessary nor advised [1] to stop inhaled medication before obtaining spirometry measurements during follow-up of patients.\nFinally, the role of screening spirometry in the general population for the diagnosis of COPD is also controversial. In asymptomatic individuals without any significant exposure to tobacco or other risk factors, screening spirometry is probably not indicated. By contrast, in those with symptoms and/or risk factors (e.g. >20 pack-years of smoking, recurrent chest infections, prematurity or other significant early life events), the diagnostic yield for COPD is relatively high and spirometry should be considered as a method for case finding [1]."
+    },
+    {
+      "section_index": 13,
+      "title": "Terminology",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "As mentioned above, it is now well established that a range of lung function trajectories exist through life [28, 60] and that COPD can develop by both abnormal lung development and/or accelerated lung aging [42]. This has generated some terminological confusion, so GOLD proposes use of the following terminology [1]:"
+    },
+    {
+      "section_index": 14,
+      "title": "Early COPD",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The word “early” means “near the beginning of a process”. Because COPD can start early in life and take a long time to manifest clinically, identifying “early” COPD is difficult. Further, a biological “early” related to the initial mechanisms that eventually lead to COPD should be differentiated from a clinical “early”, which reflects the initial perception of symptoms, functional limitation and/or structural abnormalities noted. Thus, GOLD proposes to use the term “early COPD” only to discuss the “biological” first steps of the disease in an experimental setting."
+    },
+    {
+      "section_index": 15,
+      "title": "Mild COPD",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Some studies have used “mild” airflow obstruction as a surrogate for “early” disease [61]. This assumption is incorrect because not all patients started their journey from a normal peak lung function in early adulthood, so some of them may never suffer “mild” disease in terms of “severity” of airflow obstruction [28]. Further, “mild” disease can occur at any age and may progress, or not, over time [60]. Accordingly, GOLD proposes that “mild” should be used only to describe the severity of airflow obstruction measured spirometrically."
+    },
+    {
+      "section_index": 16,
+      "title": "Young COPD",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The term “young COPD” is seemingly straightforward because it directly relates to the “chronological” age of the patient [62]. Given that lung function peaks at around 20 years [5] and starts to decline around 40–50 years, GOLD proposes to operationally consider “young COPD” in patients aged 20–50 years [63], whether from having never achieved normal peak lung function in early adulthood and/or from shorter plateau and/or early lung function decline [64, 65]. COPD in “young” people may be associated with significant structural and functional lung abnormalities with substantial impact on health [65, 66]. A family history of respiratory diseases and/or early-life events (including hospitalizations before the age of 5 years) is reported by a significant proportion of young patients with COPD [65]."
+    },
+    {
+      "section_index": 17,
+      "title": "Pre-COPD",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This term has been proposed to identify individuals of any age, with respiratory symptoms and/or other detectable structural (e.g. emphysema) and/or functional abnormalities (e.g. hyperinflation, reduced lung diffusing capacity, or rapid FEV1 decline), in the absence of airflow obstruction on post-bronchodilator spirometry (i.e., FEV1/FVC >0.7) [67]. These patients may (or not) develop persistent airflow obstruction (i.e. COPD) over time [67]. Yet, people with pre-COPD so defined should already be considered “patients” because they suffer symptoms and/or have functional and/or structural abnormalities. Currently, there is no evidence on what the best treatment is for these patients [68]. There urgently is a need for randomized controlled trials, both in patients with “Pre-COPD”, and in young people with COPD [69]. Research in this area would benefit from pediatric-to-adulthood cohorts and more active case-finding strategies."
+    },
+    {
+      "section_index": 18,
+      "title": "PRISm",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This term has been proposed to describe individuals with FEV1/FVC ≥0.7 and FEV1 <80% of reference after bronchodilation [70, 71]. Its prevalence ranges from 7.1% to 20.3% [71], is particularly high in current and former smokers, and is associated with increased all-cause mortality [71]. PRISm can transition to normal, obstructive or restrictive spirometry over time [71]. Despite an increasing body of literature on PRISm, significant knowledge gaps remain in relation to its pathogenesis and treatment [71]."
+    },
+    {
+      "section_index": 19,
+      "title": "Taxonomy",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Based on the different causes (or etiotypes) that can contribute to COPD (see above) GOLD 2023 proposes a new taxonomic classification of COPD (figure 1) that reflects two recent proposals [2, 72]. It aims to raise awareness about nonsmoking-related COPD and to stimulate research on the mechanisms and corresponding diagnostic, preventive or therapeutic approaches for these other etiotypes of COPD which are highly prevalent around the globe [13]."
+    },
+    {
+      "section_index": 20,
+      "title": "Clinical presentation",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Patients with COPD may complain of dyspnea, wheezing, chest tightness, fatigue, activity limitation and/or cough with or without sputum production and may experience acute respiratory events characterized by acute worsening of respiratory symptoms called exacerbations that require specific preventive and therapeutic measures. Patients with COPD frequently harbor other comorbid diseases (multimorbidity) that influence their clinical condition and prognosis [73], independently of the severity of airflow obstruction due to COPD [73], and require specific treatment (see below)."
+    },
+    {
+      "section_index": 21,
+      "title": "Assessment",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Once the diagnosis of COPD has been confirmed by spirometry, the goals of the initial assessment of COPD to guide therapy are to determine: 1) the severity of airflow limitation (GOLD spirometric grades); 2) the nature and magnitude of current symptoms; 3) the previous history of moderate and severe exacerbations (the best estimate of the risk of future exacerbations); and 4) the presence and type of multimorbidity."
+    },
+    {
+      "section_index": 22,
+      "title": "Combined initial COPD assessment: from ABCD to ABE",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "GOLD 2023 modifies the ABCD assessment tool of previous editions [74] to recognize the clinical impact of exacerbations independently of the level of symptoms of the patient [75] (figure 2). The thresholds proposed for symptoms (X axis) and history of exacerbations in the previous year (Y axis) are unchanged from previous GOLD documents, so the A and B groups remain unchanged, while the former C and D groups are now merged into a single group termed “E” (for “Exacerbations”). This has implications for the initial pharmacological treatment recommendations, as discussed below. The practical value of this proposal needs to be validated by appropriate clinical research."
+    },
+    {
+      "section_index": 23,
+      "title": "Imaging",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A chest X-ray cannot confirm a diagnosis of COPD. However, radiological changes associated with COPD may include signs of lung hyperinflation (flattened diaphragm and increased retrosternal air space), lung hyperlucency, and rapid tapering of the vascular markings. On the other hand, a chest X-ray can help exclude alternative diagnoses and establish the presence of significant comorbidities such as concomitant pulmonary fibrosis, bronchiectasis, pleural diseases, kyphoscoliosis, and cardiomegaly.\nComputed tomography (CT) of the chest can provide information of potential clinical relevance, including: 1) presence, severity, and distribution of emphysema; this has implications for potential surgical or endoscopic lung volume reduction, is associated with faster FEV1 decline, higher mortality and increased risk of lung cancer [76]; 2) about 30% of COPD patients have bronchiectasis visible on CT, which is associated with increased exacerbation frequency and mortality [77]; 3) most COPD patients fulfil the inclusion/exclusion criteria for lung cancer screening in the general population [78, 79], so they should be offered a similar strategy [1]; 4) quantification of airway abnormalities, although these methods are less well standardized than those used for emphysema quantification [80–82]; and, 5) a CT offers information about COPD comorbidities including coronary artery calcifications, pulmonary artery enlargement, bone density and muscle mass, some of which are associated with all-cause mortality independently of the severity of airflow obstruction [83]. Thus, GOLD 2023 recommends chest CT in COPD patients with persistent exacerbations, symptoms out of proportion to airflow limitation severity, severe airflow obstruction with significant hyperinflation and gas trapping, or for those who meet criteria for lung cancer screening."
+    },
+    {
+      "section_index": 24,
+      "title": "Pharmacological treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Pharmacological therapy must be always associated with non-pharmacological measures described later, starting with smoking cessation when needed."
+    },
+    {
+      "section_index": 25,
+      "title": "Choice and appropriate use of inhaler devices",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Because inhaled therapy is the cornerstone of COPD treatment, the appropriate use of these devices is crucial to optimize the benefit–risk ratio of any inhaled therapy. Achieving this goal requires educating and training the providers and the patients in the correct use of the device. Regular assessment at follow-up is necessary to maintain their effective use. Details on the choice of device can be found in the complete GOLD 2023 document and include availability, patient preferences and ability to perform the correct inhalation maneuver [84]."
+    },
+    {
+      "section_index": 26,
+      "title": "Initial pharmacological treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Figure 3 shows the 2023 GOLD recommendation for initiation of pharmacological therapy. The treatment of patients in Group A has not changed. In contrast, for patients in Group B, a dual long-acting bronchodilator combination (β2 adrenergic (LABA) + anti-muscarinic (LAMA) bronchodilators) is now recommended since dual therapy is more effective than monotherapy with similar side-effects [85–87]. For patients in Group E, LAMA+LABA is also the recommended initial therapy, except for those patients with blood eosinophils ≥300 cells·µL−1, in whom starting triple therapy (LABA+LAMA+inhaled corticosteroid (ICS)) can be considered. This is a practical recommendation; direct evidence is not available to guide therapy in naïve individuals. The role of the blood eosinophil count for the reduction of the exacerbation risk with ICS is explicitly discussed below. The use of LABA+ICS in COPD is no longer encouraged. If there is an indication for an ICS, then LABA+LAMA+ICS has been shown to be superior to LABA+ICS and is therefore the preferred choice [88, 89]. If patients with COPD have concomitant asthma, they should be treated as if they have asthma [90]."
+    },
+    {
+      "section_index": 27,
+      "title": "Follow-up pharmacological treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Following initial therapy, patients should be reassessed guided by the principles of first review and assess, then adjust if needed.\nGOLD 2023 continues to recommend that follow-up treatment be based on two key treatable traits (TTs) [91]: dyspnea and occurrence of exacerbations (figure 4). TTs can be identified based on clinical recognition (phenotypes) and/or on deep understanding of critical causal pathways (endotypes) through validated biomarkers (e.g. circulating eosinophils to guide treatment with ICS in COPD patients with evidence of T2 inflammation) [91]. Importantly, TTs can co-exist in the same patient [92] and change with time (spontaneously or because of treatment). GOLD 2023 recommendations for follow-up treatment for both TTs (dyspnea and exacerbations) broadly follow previous recommendations but no longer include LABA+ICS for the reasons stated above (see initial treatment).\nFor patients with persistent dyspnea or exercise limitation on bronchodilator monotherapy, a step up to LABA+LAMA is recommended. If this does not improve symptoms clinicians should consider switching inhaler device or molecules, as well as investigating and treating other causes of dyspnea.\nFor patients continuing to have exacerbations (with or without dyspnea) on bronchodilator monotherapy, escalation to LABA+LAMA is recommended, except for patients with blood eosinophils ≥300 cells·µL−1 who may be escalated to LABA+LAMA+ICS. For patients with persistent exacerbations on LABA+LAMA, escalation to LABA+LAMA+ICS is recommended if they have blood eosinophils ≥100 cells·µL−1. For patients continuing to exacerbate despite therapy with LABA+LAMA+ICS or those who have an eosinophil count of <100 cells·µL−1, the addition of roflumilast (particularly in patients with chronic bronchitis and an FEV1 <50% predicted) [93–95] or a macrolide (particularly in patients who are not current smokers) may be considered [96, 97].\nPatients whose pharmacological treatment is modified should be closely monitored. Treatment escalation has not been systematically tested and trials of de-escalation are limited to withdrawing ICS [98]. As indicated in figure 4, ICS de-escalation can be considered if pneumonia or other considerable side-effects occur. In case of blood eosinophils ≥300 cells·µL−1, ICS de-escalation is more likely to be associated with development of exacerbations. Finally, if a patient with COPD and no features of asthma has already been treated – for whatever reason – with LABA+ICS and is well controlled in terms of symptoms and exacerbations, then LABA+ICS could be continued. However, if they remain dyspneic switching to LABA+LAMA should be considered, and if they have further exacerbations, treatment should be escalated to LABA+LAMA+ICS."
+    },
+    {
+      "section_index": 28,
+      "title": "The eosinophil as a useful clinical biomarker",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "As in previous GOLD reports, the main factors to consider whether to initiate ICS treatment is based on a patient's previous exacerbation history, and the blood eosinophil count (figure 5) [88, 89, 99–102]. Adding ICS has little or no effect at a blood eosinophil count <100 cells·µL−1 whilst blood eosinophils ≥300 cells·µL−1 identify patients with a strong likelihood of treatment benefit [103, 104]. There is a continuous gradation of the preventive effect of ICS in patients with eosinophil values between 100 and 300 cells·µL−1, so some patients are likely to get benefit from adding ICS [103, 104]. Treatment decisions can be based on historical eosinophil counts as the repeatability of blood eosinophil counts in a large primary care population appears reasonable [105], although greater variability is observed at higher thresholds [106]."
+    },
+    {
+      "section_index": 29,
+      "title": "Chronic bronchitis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Chronic bronchitis (CB) has been traditionally defined by “cough and sputum production for at least 3 months per year for two consecutive years” (in the absence of another cause that can explain this, a caveat that is often forgotten). The prevalence of CB in COPD patients ranges from 27% to 35%, being higher in males, younger age, greater pack-years of smoking, more severe airflow obstruction, rural location and increased occupational exposures. CB is associated with accelerated lung function decline, exacerbations, and mortality in COPD patients. Treatment of CB is unresolved but can include smoking cessation, long-acting muscarinic antagonists, oral mucolytics and antioxidants or oscillating positive expiratory pressure therapy; the use of inhaled mucolytics or recombinant human DNase have not shown promise [1]. Liquid nitrogen metered cryospray, rheoplasty, and targeted lung denervation are currently undergoing evaluation for CB treatment."
+    },
+    {
+      "section_index": 30,
+      "title": "Affordability of inhaled medicines",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "In LMICs, there is limited availability and affordability of essential inhaled therapies for people with COPD, and this global inequity must be addressed urgently as part of efforts to achieve Universal Health Coverage and Sustainable Development Goal 3 [107]. On the other hand, even in developed countries, most inhaled medicines are still branded."
+    },
+    {
+      "section_index": 31,
+      "title": "Reducing lung function decline and mortality in COPD",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Pharmacotherapy has the potential to reduce the rate of lung function decline, but further studies are needed to know what patients can benefit most since not all patients exhibit accelerated lung function decline [1]. On the other hand, a number of pharmacological and non-pharmacological interventions (figure 6) reduce mortality in selected COPD patients. This emphasizes the need to implement targeted case-finding strategies, apply adequate patient characterization and provide appropriately individualized therapy."
+    },
+    {
+      "section_index": 32,
+      "title": "Non-pharmacological therapy",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Non-pharmacological treatment is a key part of the comprehensive management of COPD."
+    },
+    {
+      "section_index": 33,
+      "title": "Education",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "All patients should receive basic information about COPD and its treatment (respiratory medications and inhalation devices), strategies to minimize dyspnea, and advice about when to seek help."
+    },
+    {
+      "section_index": 34,
+      "title": "Smoking cessation",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Approximately 40% of people with COPD continue to smoke despite knowing they have the disease, and this behavior has a negative impact on prognosis and progression of the disease [108]. All patients who continue to smoke should be offered help and treatment to quit."
+    },
+    {
+      "section_index": 35,
+      "title": "Vaccination",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Depending on local guidelines, patients should be offered vaccination against influenza, pneumococcus, coronavirus disease 2019 (COVID-19), pertussis, and herpes zoster, if they have not already received these [1]."
+    },
+    {
+      "section_index": 36,
+      "title": "Physical activity",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Physical activity is decreased in COPD patients [109] so all COPD patients should be encouraged to keep active. The challenge is promoting and maintaining physical activity [110, 111]. Technology-based interventions have the potential to provide convenient and accessible means to enhance exercise self-efficacy, and to educate and motivate patients to make healthy lifestyle changes [112]."
+    },
+    {
+      "section_index": 37,
+      "title": "Pulmonary rehabilitation",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Pulmonary rehabilitation (PR), including community- and home-based, is beneficial [1]. Accordingly, patients with high symptom burden and risk of exacerbations (GOLD groups B and E) should be recommended to take part in a formal PR program designed and delivered in a structured manner, considering the individual's COPD characteristics and comorbidities [113–116].\nTele-rehabilitation has been proposed as an alternative to the traditional approaches. This has become even more relevant in the COVID-19 pandemic era where in-person PR has not been feasible. However, it is important to distinguish between evidence-based tele-rehabilitation models and pandemic-adapted models. Multiple trials performed in groups and individuals with a large variety of tele-rehabilitation delivery platforms (videoconferencing, telephone only, website with telephone support, mobile application with feedback, centralized “hub” for people to come together) suggest that tele-rehabilitation is safe and has similar benefits to those of center-based PR across a range of outcomes [117]. However, the optimal form of delivery, content and duration are not yet established [118, 119]."
+    },
+    {
+      "section_index": 38,
+      "title": "Oxygen therapy and ventilatory support",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The criteria for prescribing long-term oxygen therapy and ventilator support remain unchanged and are described in detail in the GOLD 2023 report [1]."
+    },
+    {
+      "section_index": 39,
+      "title": "Surgical and endoscopic lung volume reduction",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "In selected patients with symptomatic heterogeneous or homogenous emphysema and significant hyperinflation refractory to optimized medical care, surgical or bronchoscopic modes of lung volume reduction may be considered (figure 7). In patients with a large bulla, surgical bullectomy is an option, and in selected patients with very severe COPD and without relevant contraindications, lung transplantation may be considered."
+    },
+    {
+      "section_index": 40,
+      "title": "End of life and palliative care",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "All patients with advanced COPD should be considered for end of life and palliative care support to optimize symptom control and allow patients and their families to make informed choices about future management."
+    },
+    {
+      "section_index": 41,
+      "title": "A new definition",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Exacerbations of COPD (ECOPD) negatively impact health status, disease progression and prognosis [120]. The previous GOLD definition of ECOPD was highly non-specific (“acute worsening of respiratory symptoms that results in additional therapy”) [3].\nBesides, the severity of ECOPD was determined post facto (mild, moderate or severe) based on the use of healthcare resources [3], which is useless to guide treatment at the point of care.\nTo address these limitations, GOLD 2023 has adopted the recent consensus Rome proposal [120] which defines ECOPD as: “an event characterized by dyspnea and/or cough and sputum that worsen over ≤14 days, which may be accompanied by tachypnea and/or tachycardia and is often associated with increased local and systemic inflammation caused by airway infection, pollution, or other insult to the airways”."
+    },
+    {
+      "section_index": 42,
+      "title": "Differential diagnosis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Patients with COPD are at increased risk of other acute events, particularly decompensated heart failure, pneumonia and/or pulmonary embolism that may mimic or aggravate an ECOPD (figure 8) [121]. Thus, while worsening of dyspnea, particularly if associated with cough and, purulent sputum, and no other symptoms or signs in a patient with COPD may be diagnosed as an ECOPD, other patients may have worsening of respiratory symptoms, particularly dyspnea without the classic characteristics of ECOPD, that should prompt careful consideration and/or search of those potential confounders, or contributors [121]."
+    },
+    {
+      "section_index": 43,
+      "title": "Assessment of ECOPD severity",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Based on a thorough review of the available literature and using a Delphi approach to agree on the variable thresholds, the Rome proposal suggests using easy to obtain clinical variables to define the severity of ECOPD (mild, moderate or severe) at the point of care (figure 8) [120]. In the primary care setting, severity can be determined with the easily obtainable dyspnea intensity (using a visual analog scale (VAS) 0 to 10 dyspnea scale with zero being not short of breath at all and 10 the worst shortness of breath you have ever experienced), respiratory rate, heart rate and oxygen saturation level. Where available, measuring blood C-reactive protein (CRP) levels is recommended (figure 8). To determine the need for ventilatory support (usually in the emergency room or hospital setting) arterial blood gases should be measured. To move from a mild to a moderate level, three of the variables need to exceed the established thresholds.\nIt is hoped that prospective validation will help better define exacerbations and their severity at point of contact, and that documented validation may confirm or help modify the proposed thresholds of the variables now included [122]. Likewise, it is proposed that prospective research can help determine a more specific marker of lung injury than the more generic CRP, as has been true for acute events of other organs (e.g. troponin level in patients with acute myocardial infarction)."
+    },
+    {
+      "section_index": 44,
+      "title": "Treatment setting",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Depending on the episode severity, as well as that of the underlying COPD and comorbidities, an ECOPD can be managed in either the outpatient or inpatient setting. The following are indications for hospitalization: 1) severe symptoms such as sudden worsening of resting dyspnea, high respiratory rate, decreased oxygen saturation, confusion, drowsiness; 2) acute respiratory failure; 3) onset of new physical signs (e.g. cyanosis, peripheral edema); 4) failure to respond to initial medical management; 5) presence of serious comorbidities (e.g. heart failure, newly occurring arrhythmias); and, 6) insufficient home support [1].\nIn the emergency department, hypoxemic patients should be provided with the appropriate concentration of supplemental oxygen and be assessed to determine if the increased work of breathing or impaired gas exchange require noninvasive ventilation. If so, healthcare providers should consider admission to an area where proper monitoring and care can be provided. In less severe cases, the patient may be managed in the emergency department or hospital ward unit."
+    },
+    {
+      "section_index": 45,
+      "title": "Bronchodilators",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Short-acting inhaled β2-agonists (SABA), with or without short-acting anticholinergics (SAMA), are the initial bronchodilators for acute treatment of ECOPD, administered using a metered-dose inhaler (MDI), with a spacer device if necessary, or nebulization [1]. If a nebulizer is chosen, air-driven is preferable to oxygen-driven nebulization to avoid the potential risk of increasing arterial partial pressure of carbon dioxide (PaCO2) [123]. The GOLD 2023 report recommends continuing treatments with long-acting bronchodilators during the exacerbation or to start these medications as soon as possible before hospital discharge [1]. Intravenous methylxanthines (theophylline or aminophylline) are not recommended due to lack of efficacy and significant side-effects [124, 125]."
+    },
+    {
+      "section_index": 46,
+      "title": "Glucocorticoids",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Systemic glucocorticoids in COPD exacerbations improve lung function, oxygenation, risk of early relapse, and reduce treatment failures and length of hospitalization [126–128]. A dose of 40 mg prednisone-equivalent per day for 5 days is recommended [129]. Longer courses increase risk of pneumonia and mortality [130]. Therapy with oral prednisolone is equally effective to intravenous administration [131]. Nebulized budesonide may be a suitable alternative to systemic corticosteroids in some patients [127, 132]. Recent studies suggest that glucocorticoids may be less efficacious to treat COPD exacerbations in patients with lower blood eosinophil levels [133]."
+    },
+    {
+      "section_index": 47,
+      "title": "Antibiotics",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Antibiotics should be given to patients with ECOPD who have increased sputum volume and sputum purulence and most of those requiring mechanical ventilation (invasive or noninvasive) [134]. The recommended length of antibiotic therapy is 5–7 days [135]. The choice of the antibiotic should be based on the local bacterial resistance pattern. Usually, initial empirical treatment is an aminopenicillin with clavulanic acid, macrolide, tetracycline or, in selected patients, quinolone. In patients with frequent exacerbations, severe airflow obstruction and/or exacerbations requiring mechanical ventilation, cultures from sputum or other materials from the lung should be performed, as Gram-negative bacteria (e.g. Pseudomonas spp.) or resistant pathogens that are not sensitive to the above-mentioned antibiotics may be present. The route of administration (oral or intravenous) depends on the patient's ability to ingest medications and the pharmacokinetics of the antibiotic."
+    },
+    {
+      "section_index": 48,
+      "title": "Adjunct therapies",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Additional therapies may be indicated to maintain appropriate fluid balance, treat the comorbidities and monitor nutritional aspects. Hospitalized patients with COPD are at an increased risk of deep vein thrombosis and pulmonary embolism and prophylactic measures for thromboembolism should be instituted [136, 137]. At all times, healthcare providers should strongly enforce the need for smoking cessation."
+    },
+    {
+      "section_index": 49,
+      "title": "Oxygen therapy",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Supplemental oxygen for hypoxemia should be titrated to a target saturation of 88–92% [138]. In severe ECOPD, blood gases should be checked frequently or as clinically indicated to monitor for carbon dioxide retention and/or worsening acidosis. Pulse oximetry is not as accurate as arterial blood gas measurement [139] and, in particular, may overestimate blood oxygen content among individuals with darker skin tones [140]. Venturi masks offer more accurate and controlled delivery of inspired oxygen than do nasal prongs [1].\nHigh-flow nasal therapy (HFNT) delivers heated and humidified air–oxygen blends via special devices at rates up to 8 L·min−1 in infants and up to 60 L·min−1 in adults [141]. HFNT has been associated with decreased respiratory rate and effort, improved lung mechanics and gas exchange, prolonged time to next exacerbation and improved health-related quality of life scores in COPD patients with acute (or chronic) hypercapnia [142–144], but did not prevent intubation in hospitalized patients with ECOPD [145]. In fact, the European Respiratory Society (ERS) recommends ventilatory support before using HFNT in hypercapnic ECOPD [146]."
+    },
+    {
+      "section_index": 50,
+      "title": "Ventilatory support",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Ventilatory support can be provided by either noninvasive (NIV) means, with a nasal or facial mask, or invasive means, with an oro-tracheal tube or tracheostomy ventilation. NIV is the preferred initial mode of ventilation [147, 148]. It improves gas exchange and decreases respiratory rate, work of breathing, severity of breathlessness, intubation rates, complications (e.g. ventilator associated pneumonia), length of hospital stay and mortality [147, 148]. Once patients improve and can tolerate at least 4 h of unassisted breathing, NIV can be directly discontinued without any need for a “weaning” period [149].\nPatients who fail NIV should receive invasive ventilation as subsequent rescue therapy [150]. The use of invasive ventilation in COPD is influenced by the likely reversibility of the precipitating event, the patient's wishes, and the availability of intensive care facilities [150]. When possible, advance directives or a “living will” makes these difficult decisions easier to resolve. Major hazards include the risk of ventilator-acquired pneumonia, barotrauma and volutrauma, and the risk of tracheostomy and consequential prolonged ventilation. Respiratory stimulants (e.g. caffeine, doxapram) are not recommended to treat ECOPD [1]."
+    },
+    {
+      "section_index": 51,
+      "title": "Hospital discharge, early readmissions, and follow-up",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "There are no standards to the timing and nature of hospital discharge but early readmissions during the first 90 days after discharge are frequent and constitute a significant healthcare problem. A systematic review has shown that comorbidities, previous exacerbations and hospitalization, and increased length of stay were significant risk factors for 30- and 90-day all-cause readmission after a hospitalized COPD exacerbation [151]. Hence, after an exacerbation it is good practice to cover education on correct use of the medications, provide support at home and a follow-up plan before discharge [152]. Early follow-up (within 1 month) should also be scheduled as it has been related to less exacerbation-related readmissions [153]. Additional follow-up at 3 months is recommended to ensure return to a stable clinical state and permit a review of the patient's symptoms, lung function, and where possible the assessment of prognosis using multiple scoring systems such as the BODE [154]. In addition, arterial oxygen saturation and arterial blood gas assessment will determine the need for long-term oxygen therapy more accurately [155]. The effects of initiation of pulmonary rehabilitation in the first 4 weeks after hospital discharge are unclear [156, 157]."
+    },
+    {
+      "section_index": 52,
+      "title": "Prognosis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Long-term prognosis following hospitalization for COPD exacerbation is poor, with a 5-year mortality rate of about 50% [158]. Factors independently associated with poor outcome include older age, lower body mass index, comorbidities (e.g. cardiovascular disease or lung cancer), previous hospitalizations for COPD exacerbations, clinical severity of the index exacerbation and need for long-term oxygen therapy at discharge [159–161]."
+    },
+    {
+      "section_index": 53,
+      "title": "Comorbidities, multimorbidity and frailty",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "COPD almost invariably coexists with other diseases (see below) that may significantly impact the patient's clinical condition and prognosis [162]. These comorbid conditions complicate the clinical picture because they can mimic the clinical presentation of COPD with similar complaints of dyspnea and chest tightness/pain and lead to misdiagnosis and missed opportunities for treatment. Additionally, comorbid conditions can further limit the pulmonary reserve of patients with COPD. Conversely, COPD may adversely affect the outcomes of many other disorders. For example, patients with heart failure or those undergoing coronary artery bypass grafting have greater morbidity and mortality when COPD is present compared to when it is absent. Some comorbidities arise independently of COPD, but others are causally related, either by shared risk factors or by one disease compounding the severity of the other [163].\nIn general, the presence of comorbidities should not alter COPD treatment and comorbidities should be treated per usual standards regardless of the presence of COPD. Attention should be directed to ensure simplicity of treatment and to minimize polypharmacy."
+    },
+    {
+      "section_index": 54,
+      "title": "Cardiovascular diseases",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Cardiovascular diseases are common in COPD, their prevalence ranging from 20 to 70% [164]. The types of cardiovascular comorbid conditions are diverse and span the spectrum from congestive heart failure to ischemic heart disease, arrythmias, peripheral vascular disease and hypertension [164]. All these conditions should be treated in patients per established guidelines independent of the COPD diagnosis, including the use of selective β1-blockers when a clear cardiovascular indication is present."
+    },
+    {
+      "section_index": 55,
+      "title": "Lung cancer",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Lung cancer occurs frequently in patients with COPD [165]. Like the general population, annual low-dose CT scan is recommended for lung cancer screening in COPD due to smoking [78, 79]. In patients with COPD not due to smoking, there is insufficient data to establish benefit over harm from lung cancer screening."
+    },
+    {
+      "section_index": 56,
+      "title": "Bronchiectasis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Bronchiectasis affects approximately 30% of patients with COPD [166]. Increased sputum production, recurrent infections, and more frequent exacerbations hallmark bronchiectasis when it accompanies COPD. A chest CT scan is recommended if bronchiectasis is suspected."
+    },
+    {
+      "section_index": 57,
+      "title": "Sleep apnea",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Sleep apnea occurs in approximately 14% of COPD patients [167]. This worsens their prognosis since they have more frequent episodes of oxygen desaturation and a longer sleep time with hypoxemia and hypercapnia than obstructive sleep apnea patients without COPD."
+    },
+    {
+      "section_index": 58,
+      "title": "Osteoporosis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Osteoporosis in COPD is often under-diagnosed and associated with poor health status and prognosis [168]. Recurrent use of systemic corticosteroids increases the risk of osteoporosis and should be avoided if possible."
+    },
+    {
+      "section_index": 59,
+      "title": "Diabetes and metabolic syndrome",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Studies show that diabetes is more frequent in COPD and the latter is likely to affect prognosis [164]. The prevalence of metabolic syndrome has been estimated to be more than 30% [169]. Diabetes and metabolic syndrome should be treated according to usual guidelines. COPD should be treated as usual."
+    },
+    {
+      "section_index": 60,
+      "title": "Gastroesophageal reflux",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Gastroesophageal reflux (GERD) is an independent risk factor for exacerbations and is associated with worse health status [170, 171]. The mechanisms responsible for increased risk of exacerbations are not yet fully established. Proton pump inhibitors are often used for treatment of GERD. One small, single-blind study suggested that these agents decrease the risk of exacerbation [172], but their value in preventing these events remains controversial, and the most effective treatment for this condition in COPD has yet to be established [173]."
+    },
+    {
+      "section_index": 61,
+      "title": "Anemia",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Anemia is frequent in patients with COPD [174]. These patients are generally older, have more frequent cardiometabolic comorbidities, greater dyspnea, worse quality of life and airflow obstruction, reduced exercise capacity, and an increased risk of severe exacerbations with a higher mortality."
+    },
+    {
+      "section_index": 62,
+      "title": "Secondary polycythemia",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Secondary polycythemia may be associated with pulmonary hypertension [175, 176], venous thromboembolism [176], and mortality. Although the prevalence of polycythemia in COPD has decreased following the introduction of long-term oxygen therapy (LTOT) [177], one study reported its presence in 8.4% of patients with severe COPD receiving LTOT [178]."
+    },
+    {
+      "section_index": 63,
+      "title": "Mental health",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Anxiety and depression are important and under-diagnosed comorbidities in COPD [179–182]. Both are associated with poor prognosis [181, 183], younger age, female sex, smoking, lower FEV1, cough, higher St George's Respiratory Questionnaire (SGRQ) score, and a previous history of cardiovascular disease [179, 182, 184]. Cognitive impairment occurs in 32% of people with COPD, but neuropsychological testing suggests that up to 56% of them may suffer from it [185, 186]."
+    },
+    {
+      "section_index": 64,
+      "title": "Multimorbidity and frailty",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "An increasing number of aging patients suffer multimorbidity, defined as the presence of two or more chronic conditions. These patients have symptoms from multiple diseases making their presentation complex in the acute or chronic state. Multimorbidity results in frailty hallmarked by the presence of weakness, fatigue, exhaustion, low physical activity, and unintentional weight loss [187], a condition that has been reported to be more prevalent in patients with COPD."
+    },
+    {
+      "section_index": 65,
+      "title": "COPD and COVID-19",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Patients should follow basic infection control measures to help prevent severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) infection, including social distancing and washing hands, which are associated with reductions in the incidence of COVID-19 [188]. They should have COVID-19 vaccination in line with national guidelines. At times of high community incidence of COVID-19, patients should be advised to wear a facial covering [1] and should keep taking their oral and inhaled respiratory medications for COPD as directed, as there is no evidence that COPD medications should be changed during the COVID-19 pandemic [189].\nMarked reductions in exacerbation rates and hospitalization for COPD have been reported during the initial phases of the pandemic [190], possibly because of infection control measures. Physical distancing and shielding, or sheltering-in-place, should not lead to social isolation and inactivity. Patients should stay in contact with their friends and families by telecommunication and continue to keep active. They should also ensure they have enough medication.\nCOPD patients are not at increased risk of infection with SARS-CoV-2, but this may reflect the effect of protective strategies [189, 191]. After accounting for potential confounding variables, COPD patients do have a higher risk of hospitalization, intensive care unit admission, and mortality [191]. COPD patients presenting with new or worsening respiratory or other symptoms that could be COVID-19 related, even if these are mild, should be tested for SARS-CoV-2."
+    },
+    {
+      "section_index": 66,
+      "title": "New opportunities",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "COPD is a common, preventable, and treatable disease, but extensive under-diagnosis and misdiagnosis leads to patients receiving no treatment or incorrect treatment [1]. The realization that environmental factors other than tobacco smoking can contribute to COPD, that it can start early in life and affect young individuals, and that there are precursor conditions (“Pre-COPD”, “PRISm”), opens new windows of opportunity for its prevention, early diagnosis, and prompt and appropriate therapeutic intervention [72]. Importantly, several pharmacological and non-pharmacological therapies have now been shown to reduce mortality of COPD patients (figure 6) but, in order to implement them, COPD must be diagnosed. Thus, any strategy aimed at addressing and improving the huge under-diagnosis of COPD in the community should be reinforced."
+    },
+    {
+      "section_index": 67,
+      "title": "Acknowledgements",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The authors acknowledge the support of Katie Langefeld and Ruth Hadfield for their careful editing of this 2023 GOLD report, as well as that of the members of the GOLD Emeriti Academy, GOLD Assembly and industry stakeholders for their comments and feedback."
     }
   ],
+  "tables": [],
   "recommendations": [],
   "images": [],
   "chunks": [
     {
       "chunk_index": 1,
       "section_index": 1,
-      "section_title": "Early screening and treatment",
+      "section_title": "Resumo / Abstract",
       "page_start": 1,
       "page_end": 1,
-      "text": "Due to subclinical manifestations in many COPD patients, the risks and benefits of proactive treatment have been frequently debated. Considering the moderate certainty that screening for COPD in asymptomatic adults (who do not recognize or report respiratory symptoms) enrolled in prospective, randomized trials but not from the community settings conferred no net benefit, the 2022 US Preventive Services Task Force recommended against screening for COPD in asymptomatic adults (10). These recommendations were based on the review of pharmacological and nonpharmacological studies that early COPD diagnosis and treatment did not result in a significant reduction in exacerbations or improvement in other clinically relevant endpoints. The US Preventive Services Task Force recommendations explicitly state that this does not apply to patients at high risk for COPD with exposures to environmental inhaled toxins or smoking (10). Notably, a more proactive approach is needed to improve healthcare for GOLD stage I and II COPD because our target population consists of the exposed high-risk smokers or occupational cohorts.\nTo date, spirometry is essential for confirming the diagnosis of COPD, and spirometry should be promoted as the gold standard for community-based screening (11,12). Among individuals aged 40 years or younger, particularly those with a history of smoking, environmental, occupational pollutant exposure, or prior lung infection such as tuberculosis, pulmonary function testing should be a mandatory component of routine health check-ups, rather than a test only reserved for tho"
+      "text": "Executive summary of the Global Strategy for Prevention, Diagnosis and Management of COPD 2023: the latest evidence-based strategy document from the Global Initiative for Chronic Obstructive Lung Disease (GOLD) https://bit.ly/3KCaTGe"
     },
     {
       "chunk_index": 2,
-      "section_index": 1,
-      "section_title": "Early screening and treatment",
+      "section_index": 2,
+      "section_title": "Introduction",
       "page_start": 1,
       "page_end": 1,
-      "text": "ional pollutant exposure, or prior lung infection such as tuberculosis, pulmonary function testing should be a mandatory component of routine health check-ups, rather than a test only reserved for those presenting with dyspnea (when FEV1 typically falls below 50% predicted). Mildly or intermittently symptomatic individuals are less likely to actively participate in community or hospital-based lung function screening and hence would be more readily under diagnosed in conventional settings.\nNotably, conventional spirometry is human resource-dependent. Integrated with the evolving artificial intelligence (AI)-based technologies, such as animations to encourage forced inspiration and expiration and correct for any artifacts (e.g., premature termination of expiration, coughing), the development of small portable spirometers might help reduce the time to acquire quality-controlled records to justify effective screening and formal diagnosis (13,14). A field survey conducted in China showed that pre-bronchodilator spirometry with a single acceptable flow-volume curve could effectively screen for GOLD stage I and II COPD from communities (by reducing ~90% of the duration for completing spirometry procedures) (15). This is essential to detect mildly or intermittently symptomatic airflow limitations and capture the optimal window for intervention, where lung function decline is most rapid yet potentially reversible. To accelerate spirometry testing within communities, we are planning to implement programs within China to deploy AI-integrated portable spirometers for rapid screening wi"
+      "text": "The Global Initiative for Chronic Obstructive Lung Disease (GOLD) has published the complete 2023 GOLD report, which can be freely downloaded from its webpage (www.goldcopd.org) together with a “pocket guide” and “teaching slide set” [1]. It contains important changes compared to earlier versions, and incorporates 387 new references [1]. Here, we present an executive summary of this GOLD 2023 report [1] that summarizes aspects that 1) are relevant from a clinician's perspective and 2) updates evidence published since the prior executive summary in 2017."
     },
     {
       "chunk_index": 3,
-      "section_index": 1,
-      "section_title": "Early screening and treatment",
+      "section_index": 3,
+      "section_title": "New definition of COPD",
       "page_start": 1,
       "page_end": 1,
-      "text": "yet potentially reversible. To accelerate spirometry testing within communities, we are planning to implement programs within China to deploy AI-integrated portable spirometers for rapid screening with one acceptable flow-volume curve, followed by the complete spirometry among those with susceptible airflow limitation.\nGiven that small airway pathology invariably precedes overt airflow limitation, the role of oscillometry and imaging-based assessments (such as parametric response mapping) should be given serious consideration as part of routine screening (16,17). In line with multidimensional diagnostic schema (7), these tools would enable a shift of the prevention threshold forward by detecting pathological changes before they become irreversible.\nIt has become clear that early intervention in previously undiagnosed COPD patients may provide tangible benefits in terms of reduced exacerbation frequency and improved quality-of-life (18). The next important issue would be which specific modalities would work best. Conventional treatment mainly consists of smoking cessation (for smokers), pharmacologic interventions and non-pharmacologic interventions. Here, we primarily focus on pharmacologic interventions. Over-treatment remains a major concern (12), particularly among patients with mild airflow obstruction (GOLD I) among whom the evidence pertaining to the decreased rate of lung function decline with active pharmacological interventions has not been convincingly shown (19) although patients derive symptomatic benefit. Active smoking cessation may help halt the accelerated"
+      "text": "The definition of a disease should only include the characteristics that distinguish it from other diseases [2]. Accordingly, GOLD 2023 proposes a new definition of COPD that, at variance with previous documents [3], focuses exclusively on these characteristics, separately from its epidemiology, causes, risk factors and diagnostic criteria that are discussed on their own.\nGOLD 2023 defines COPD as a heterogeneous lung condition characterized by chronic respiratory symptoms (dyspnea, cough, expectoration and/or exacerbations) due to abnormalities of the airways (bronchitis, bronchiolitis) and/or alveoli (emphysema) that cause persistent, often progressive, airflow obstruction."
     },
     {
       "chunk_index": 4,
-      "section_index": 1,
-      "section_title": "Early screening and treatment",
+      "section_index": 4,
+      "section_title": "Pathogenesis: causes and risk factors",
       "page_start": 1,
       "page_end": 1,
-      "text": "ng function decline with active pharmacological interventions has not been convincingly shown (19) although patients derive symptomatic benefit. Active smoking cessation may help halt the accelerated lung function decline. Following community-based effective screening (particularly among asymptomatic individuals), the next prime task would be to generate high-level evidence (e.g., via randomized controlled trials) to determine which interventions are effective and the comparative effectiveness among the most needed patient population (e.g. those needing treatment or even more intensified treatment). Accumulating evidence supports early intervention of GOLD stage I and II COPD (Table S2) (20-23). A randomized controlled trial of a two-year intervention with tiotropium (a single long-acting antimuscarinic bronchodilator) addressed the benefit of bronchodilator treatment in a population of patients identified with mild airflow obstruction by community screening. 75% of patients in this cohort has a CAT score <10 and the study demonstrated that pharmacological intervention significantly improved lung function, reduced the frequency of acute exacerbations, and enhanced overall quality of life in GOLD stage I and II COPD recruited mainly from communities, although no clear evidence of a slower annualized rate of lung function decline could be demonstrated (20).\nFor the debate of over-treatment to be settled, more work should be done to demonstrate the efficacy of pharmacological interventions among certain subgroups of GOLD stage I and II COPD, particularly the asymptomatic indiv"
+      "text": "COPD results from dynamic, cumulative and repeated gene (G)–environment (E) interactions over the lifetime (T) that damage the lungs and/or alter their normal development/aging processes (GETomics) [4]."
     },
     {
       "chunk_index": 5,
-      "section_index": 1,
-      "section_title": "Early screening and treatment",
+      "section_index": 5,
+      "section_title": "Environmental risk factors",
       "page_start": 1,
       "page_end": 1,
-      "text": "-treatment to be settled, more work should be done to demonstrate the efficacy of pharmacological interventions among certain subgroups of GOLD stage I and II COPD, particularly the asymptomatic individuals with a rapid annualized lung function decline or frequent exacerbations, or those with minor lung function impairment but a significant symptom burden. Despite the inherent challenges in implementation (e.g., the reluctance of asymptomatic patients to adhere to treatment), the extensive community engagement and persistent efforts have safeguarded the completion of the Tie-COPD trial. To date, this trial remains one of the only studies to address interventions in screening populations and lung cancer screening initiatives provide an opportunity for larger scale studies investigating interventions in GOLD stage I and II COPD."
+      "text": "Cigarette smoking is a key environmental risk factor for COPD. Cigarette smokers have a higher prevalence of respiratory symptoms and lung function abnormalities, a greater annual rate of forced expiratory volume in 1 s (FEV1) decline and a greater COPD mortality rate than nonsmokers [5], yet fewer than 50% of heavy smokers develop COPD [6]. Passive exposure to cigarette smoke, other types of tobacco smoke (e.g. pipe, cigar, water pipe) [7–9], and marijuana [10] are also risk factors for COPD [11]. Smoking during pregnancy poses a risk for the fetus, by altering lung growth and development in utero, and possibly priming the immune system for abnormal/enhanced responses in the future [4, 12].\nIn low- and middle-income countries (LMICs), COPD in nonsmokers may be responsible for up to 60–70% of cases [13]. Because the LMICs contribute to over 85% of all COPD cases, nonsmoking risk factors account for over 50% of the global burden of COPD [13]. Wood, animal dung, crop residues, and coal (i.e. biomass), typically burned in poorly functioning stoves, may lead to very high levels of household air pollution [14], which is associated with increased COPD risk, although the extent to which household air pollution versus other poverty-related exposures explain the association is unclear [15, 16]. Compared to COPD in smokers, COPD in nonsmokers is more common in females, of younger age, who exhibit similar (or milder) respiratory symptoms and quality of life impairment. They have similar spirometric indices but greater small airways obstruction, less emphysema and lesser rate of lung f"
     },
     {
       "chunk_index": 6,
-      "section_index": 2,
-      "section_title": "Strategic recommendations for comprehensive management",
+      "section_index": 5,
+      "section_title": "Environmental risk factors",
       "page_start": 1,
       "page_end": 1,
-      "text": "There are notable differences in the recommendations for the pharmacological management of COPD. The American College of Physicians, American College of Chest Physicians, American Thoracic Society, and European Respiratory Society guidelines stress treatment strategies based on the spirometry-defined staging (24), while the GOLD guidelines provide recommendations based on its own grouping schemes. Table S3 demonstrates the core aspects of recommendations.\nTo effectively implement the whole-chain management of COPD, we propose the following strategic actions (Figure 1)."
+      "text": "o exhibit similar (or milder) respiratory symptoms and quality of life impairment. They have similar spirometric indices but greater small airways obstruction, less emphysema and lesser rate of lung function decline. Finally they show lower neutrophil count, higher eosinophil numbers in the sputum [13] and a similar defect in macrophage phagocytosis of pathogenic bacteria [17]. Research is needed to understand how interventions aimed at decreasing household air pollution can reduce the risk of COPD as well as what is the most appropriate pharmacotherapy for this type of COPD [13].\nOccupational exposures, including organic and inorganic dusts, chemical agents, and fumes, are an under-appreciated environmental risk factor for COPD [18, 19]. The US National Health and Nutrition Examination Survey III estimated the fraction of COPD attributable to workplace exposures was 19.2% overall, and 31.1% among never-smokers [20].\nAir pollution, which typically consists of particulate matter (PM), ozone, oxides of nitrogen or sulfur, heavy metals, and other greenhouse gases, is a major worldwide cause of COPD, responsible for ∼50% of the attributable risk for COPD in LMICs [1]. The risk of air pollution to individuals is dose-dependent with no apparent “safe” threshold. Even in countries with relatively low ambient air pollution levels, chronic exposure to PM <2.5 μm and nitrogen dioxides significantly impairs lung growth in children [21], accelerates lung function decline in adults and increases the risk for COPD, especially among those with additional risk factors [22]. Air pollution a"
     },
     {
       "chunk_index": 7,
-      "section_index": 3,
-      "section_title": "Proactive prevention and risk stratification",
+      "section_index": 5,
+      "section_title": "Environmental risk factors",
       "page_start": 1,
       "page_end": 1,
-      "text": "The gateway to comprehensive COPD prevention should be moving upstream; that is, reinforcing active case finding, diagnosis and treatment, as well as exposure reduction or prevention. Community-based non-pharmacological interventions should target high-risk populations, such as those with chronic bronchitis, before airflow limitation becomes clinically significant. Smoking cessation remains the single most effective measure to slow the rate of lung function decline, and earlier cessation of smoking has been associated with greater prognostic benefits (25). To avoid over-treatment, the establishment of a robust “risk stratification” system is preferable to a “one-size-fits-all” approach, and patients may be categorized into low-risk groups (requiring close monitoring or monotherapy) and high-risk groups (e.g., those with poor baseline lung function or frequent exacerbations to receive intensified therapies such as dual or triple combination treatments) (26,27). Randomized controlled trials are urgently needed to fully address benefits of intensified therapies in certain subgroups of GOLD stage I and II COPD. For instance, inclusion of individuals who satisfy multidimensional diagnostic criteria for COPD (e.g., having radiologic manifestations, symptoms or exacerbations, small airway disorders) in future clinical trials is necessary (7,8). Because of the notable heterogeneity of clinical presentation, any single metric might not fully capture the event driving disease progression, and this has encouraged the development of composite endpoints such as the clinically important"
+      "text": "gnificantly impairs lung growth in children [21], accelerates lung function decline in adults and increases the risk for COPD, especially among those with additional risk factors [22]. Air pollution also increases the risk of COPD exacerbations, hospitalizations, and mortality [23]."
     },
     {
       "chunk_index": 8,
-      "section_index": 3,
-      "section_title": "Proactive prevention and risk stratification",
+      "section_index": 6,
+      "section_title": "Genetic risk factors",
       "page_start": 1,
       "page_end": 1,
-      "text": "clinical presentation, any single metric might not fully capture the event driving disease progression, and this has encouraged the development of composite endpoints such as the clinically important deterioration (CID), defined as meeting three criteria: a ≥100 mL annualized decline in forced expiratory volume in one second; COPD Assessment Test (CAT) score increasing by ≥2 points; a patient having experienced at least two moderate or one severe exacerbations during the past year (28,29). A lower threshold for annual lung function decline (e.g., 60 mL) could be applied in real-world observational studies because the 100-ml threshold was mainly derived from clinical trials (30,31), where this could be influenced using bronchodilators. Furthermore, clinically important improvement could be adopted in future clinical trials. Although the CID has now been mostly used in clinical trials, caution should be exercised regarding its practical use; the regulatory approval and validation in real-world community settings are warranted. To translate these strategies into practice, respiratory health cohorts can be established to enable a precise identification of individuals requiring pharmacotherapy."
+      "text": "The most relevant genetic risk factor for COPD identified are mutations in SERPINA1, leading to alpha-1 antitrypsin deficiency, a major circulating inhibitor of serine proteases [24]. The PiZZ genotype affects 0.12% of COPD patients, and its prevalence ranges from 1/408 in Northern Europe to 1/1274 in Eastern Europe [25]. There is no increased COPD risk in heterozygotes (MZ and SZ) in the absence of smoking [26].\nOther genetic variants have also been associated with reduced lung function and risk of COPD, their individual effect size is small although their co-occurrence may increase disease susceptibility [27]."
     },
     {
       "chunk_index": 9,
-      "section_index": 4,
-      "section_title": "A tiered therapeutic goal system",
+      "section_index": 7,
+      "section_title": "Lung function trajectories: lung development and aging",
       "page_start": 1,
       "page_end": 1,
-      "text": "It is recommended that a multi-dimensional framework for treatment objectives is adopted. As a short-term goal, symptom relief is fundamental to patient engagement and adherence. For achieving a mid-term goal, reducing exacerbations may hinder disease progression. Every exacerbation may precipitate a further irreversible decline in lung function, so the prevention of recurrent exacerbations is important for preserving quality of life, as well as increased risk of serious or even fatal cardiovascular events (32). We recommend setting the long-term goal as slowing the decline of lung function, which is the ultimate “holy grail” of COPD management. By targeting the slope of lung function decline, interventions that repair airway remodeling and mitigate the aggravated inflammation could be explored. Integration of small-airway metrics (e.g., resonant frequency measured with impulse oscillometry) or computed tomography metrics (e.g., parametric response imaging for emphysema or small-airway disease) may help unveil the therapeutic effects in clinically “silent zones”. For instance, in the unpublished PIONEER 1.0 randomized controlled trial, these two important dimensions of small-airway metrics have been incorporated in the efficacy endpoints to determine the effects of long-acting dual bronchodilators in GOLD stage I and II COPD (Chinese Clinical Trial Registry No.: ChiCTR2200064765). Importantly, however, not all COPD patients show accelerated lung function decline and about half of them may suffer from COPD because they never achieved a normal peak lung function in early adul"
+      "text": "At birth, the lungs are not fully developed. They grow and mature until about 20–25 years of age (earlier in females), when lung function reaches its peak [5]. This is followed by a relatively short plateau and a final phase of mild lung function decline due to physiological lung aging. This normal lung function trajectory can be altered by processes occurring during gestation, birth, childhood, and adolescence that affect lung growth (hence, peak lung function) and/or processes shortening the plateau phase and/or accelerating the aging phase [28]. Indeed, in the general population there is a range of lung function trajectories through the lifetime [28]. Trajectories below the normal range are associated with a higher prevalence and earlier incidence of multimorbidity and premature death [29], whereas those above the normal range are associated with healthier aging, fewer cardiovascular and respiratory events, as well as with a survival benefit [30, 31].\nFactors in early life termed “childhood disadvantage factors”, including prematurity, low birth weight, maternal smoking during pregnancy, repeated respiratory infections and poor nutrition, among others, are key determinants of peak lung function attained in early adulthood [32–39]. Reduced peak lung function in early adulthood increases the risk of COPD later in life [32, 40, 41]. In fact, approximately 50% of patients develop COPD due to accelerated decline in FEV1 over time while the other 50% develop it due to abnormal lung growth and development (with normal lung function decline over time) [42]."
     },
     {
       "chunk_index": 10,
-      "section_index": 4,
-      "section_title": "A tiered therapeutic goal system",
+      "section_index": 8,
+      "section_title": "Sex",
       "page_start": 1,
       "page_end": 1,
-      "text": "5). Importantly, however, not all COPD patients show accelerated lung function decline and about half of them may suffer from COPD because they never achieved a normal peak lung function in early adulthood without excessive loss of lung function thereafter (33). Their best management strategy is still to be defined (34).\nEvaluating the bona fide efficacy of intervention of GOLD stage I and II COPD requires moving beyond simple symptom scores. Because clinical deterioration in terms of frequent exacerbations and/or worsening quality of life may take place independent of rapid lung function decline, composite endpoints that prioritize the disease activity and stability and the prevention of CID could be considered in future clinical trials. For GOLD stage I and II COPD, the rate of lung function decline is more essential for long-term therapeutic success (among those who have achieved a normal peak lung function in early childhood), which necessitates rigorous and consistent patient follow-up as well as the well-powered study design (only a proportion of patients would have rapid lung function decline). To improve continuous patient healthcare, it is advised that at-risk individuals be followed on an annual basis and that patients with COPD be followed on a quarterly interval. Future studies addressing the role of disease progression in GOLD stage I and II COPD will mean longer and more expensive trials than typically conducted in GOLD stage III and IV COPD focused on short-term exacerbations."
+      "text": "The prevalence of COPD in developed countries is now almost equal in males and females [43]. Women report more dyspnea, worse health status scores and have a higher incidence of exacerbations compared with men at similar severity of airflow limitation [44]."
     },
     {
       "chunk_index": 11,
-      "section_index": 5,
-      "section_title": "Fostering multidisciplinary integration",
+      "section_index": 9,
+      "section_title": "Socioeconomic status",
       "page_start": 1,
       "page_end": 1,
-      "text": "The prevention and treatment of GOLD stage I and II COPD cannot rely solely on respiratory physicians working in isolation. Breaking through existing bottlenecks requires an extensive multidisciplinary fusion, which includes: (I) public health, AI and big data: epidemiologists should assist in precisely identifying high-risk cohorts for early screening, and the emerging AI system could be harnessed to track the trajectories of individuals to better identify important events leading to rapid deterioration and encouraging more proactive patient-physician communications and follow-up visits (35); (II) rehabilitation and nursing: rehabilitation specialists need to intervene early, harnessing pulmonary rehabilitation to prevent functional loss; (III) health economics: economists also play a crucial role in demonstrating that while early intervention requires upfront investment, it yields substantial long-term savings by averting the exorbitant costs associated with severe disease management; (IV) raising awareness of COPD, including its progressive nature and high mortality among the general public to encourage them to participate in early diagnosis programs, stop smoking and adhere to therapy regimes."
+      "text": "Poverty and lower socioeconomic status are consistently associated with airflow obstruction [45] and increased risk of COPD [46]. It is likely that this reflects exposures to household and outdoor air pollutants, crowding, poor nutrition, infections, or other factors related to low socioeconomic status."
     },
     {
       "chunk_index": 12,
-      "section_index": 6,
-      "section_title": "Improving the global awareness of early screening and treatment",
+      "section_index": 10,
+      "section_title": "Asthma",
       "page_start": 1,
       "page_end": 1,
-      "text": "While the disease burden escalates, the response to the management of GOLD stage I–II COPD remains reactive rather than proactive. The prevailing reliance on symptomatic presentation as a trigger for the diagnosis represents a fundamental flaw in current approach, resulting in the systematic exclusion of patients at stage I to II—the most critical phase of pathological development.\nTechnological advancement alone is insufficient without addressing the lack of public awareness. Existing data highlight a global lack of urgency regarding COPD, particularly when symptoms are mild or atypical. Therefore, robust educational initiatives are essential to improve public cognition and foster a proactive mindset toward screening and long-term treatment adherence. There are several structural barriers that need to be addressed, including the gaps in primary care workforce training, establishment of reimbursement policies for community spirometry screening, and patient health literacy deficits which significantly limits the screening uptake. The incorporation of primary care of COPD into the national fundamental public healthcare system represents an important solid step in improving the well-being of COPD patients in community settings.\nIn summary, the evidence presented here calls for a rigorous re-evaluation of existing clinical paradigms. The transition from symptom-based management to pathology-based prevention is not merely an incremental improvement but also a structural necessity. By integrating early spirometry screening into routine health assessments and adopting a risk-strat"
+      "text": "Many different studies have reported that asthma and atopy in infancy may be a significant risk factor for COPD in adulthood [47, 48]. However, it is important to remember that abnormal lung development in childhood and adolescence can cause asthma-like symptoms. Given that poor lung development is associated with COPD in adulthood (see above), some of these infants and adolescents may have been mislabeled as “asthma”."
     },
     {
       "chunk_index": 13,
-      "section_index": 6,
-      "section_title": "Improving the global awareness of early screening and treatment",
+      "section_index": 11,
+      "section_title": "Infections",
       "page_start": 1,
       "page_end": 1,
-      "text": "pathology-based prevention is not merely an incremental improvement but also a structural necessity. By integrating early spirometry screening into routine health assessments and adopting a risk-stratified therapeutic approach, the medical community can effectively close the gap between prevalence and diagnosis. Ultimately, these strategies may help mitigate the global burden of COPD. This requires a concerted effort to dismantle the barriers of diagnostic inertia and to prioritize the preservation of lung function over the palliation of established symptoms. Considering the recent progress in research and practice, a systematic application of evidence-based early intervention will translate into better management of COPD globally."
+      "text": "Severe respiratory infections in childhood have been associated with reduced lung function and increased respiratory symptoms in adulthood [47, 49]. In adults, chronic bronchial infection, particularly with Pseudomonas aeruginosa, is associated with accelerated FEV1 decline [50]. In many parts of the world, tuberculosis [51] and HIV infection [52] are also important risk factors for COPD."
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 12,
+      "section_title": "Diagnosis: forced spirometry",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "A diagnosis of COPD should be considered in any patient who complains of dyspnea, chronic cough or sputum production, a history of recurrent lower respiratory tract infections and/or a history of exposure to risk factors for the disease (see above) but forced vital capacity (FVC) maneuver during spirometry showing the presence of a post-bronchodilator FEV1/FVC <0.7 is needed to establish the diagnosis of COPD. The FEV1 also serves to determine the severity of airflow obstruction (GOLD grades 1, 2, 3, and 4, or mild, moderate, severe, and very severe). Yet, several important aspects related to forced spirometry need to be considered here.\nFirst, airflow obstruction that is not fully reversible is not specific for COPD. For instance, it may also be found in patients with asthma and other diseases, so the clinical context and risk factors (see above) must also be considered when establishing a diagnosis of COPD.\nSecond, if the post-bronchodilator FEV1/FVC ratio is between 0.60 and 0.80 on a single spirometric measurement, this should be confirmed by repeat spirometry on a separate occasion, as in some cases the ratio may change as a result of biological variation when measured at a later interval [53, 54]. When the initial post-bronchodilator FEV1/FVC ratio is <0.6, it is very unlikely to rise spontaneously above 0.7 [53].\nThird, there is a long-standing debate on whether it is better to use a fixed FEV1/FVC ratio <0.7 or the lower limit of normal (LLN) for the diagnosis of COPD. GOLD favors the use of the former because it is simple and independent of reference values, since"
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 12,
+      "section_title": "Diagnosis: forced spirometry",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "tter to use a fixed FEV1/FVC ratio <0.7 or the lower limit of normal (LLN) for the diagnosis of COPD. GOLD favors the use of the former because it is simple and independent of reference values, since it relates to variables measured in the same individual and has been used in all the clinical trials that form the evidence base on which treatment recommendations are drawn. GOLD 2023 acknowledges that use of a fixed FEV1/FVC ratio <0.7 to define airflow obstruction may under-diagnose young adults and over-diagnose the elderly [55, 56], especially in mild disease, compared to using the LLN values of FEV1/FVC. LLN values are based on the normal distribution and classify the bottom 5% of the healthy population as abnormal. Thus, LLN values are highly dependent on the choice of reference equations as well as race/ethnicity, and there are no longitudinal studies available validating the use of the LLN. Further, using the fixed ratio is not inferior to LLN regarding prognosis [57]. Finally, the risk of misdiagnosis and over-treatment of individual patients using the fixed ratio as a diagnostic criterion is limited, as spirometry is only one biologic measurement to establish the clinical diagnosis of COPD in the appropriate clinical context (symptoms and risk factors). Diagnostic simplicity and consistency are crucial for the busy clinician.\nFourth, while post-bronchodilator spirometry is required for the diagnosis and assessment of COPD, assessing the degree of reversibility of airflow obstruction to inform therapeutic decisions is no longer recommended [58]. The degree of reversib"
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 12,
+      "section_title": "Diagnosis: forced spirometry",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "is required for the diagnosis and assessment of COPD, assessing the degree of reversibility of airflow obstruction to inform therapeutic decisions is no longer recommended [58]. The degree of reversibility in a single patient varies over time and has not been shown to differentiate COPD from asthma (except when airflow limitation disappears following bronchodilators, which is incompatible with COPD), or to predict the response to long-term treatment with bronchodilators or corticosteroids [59]. Accordingly, it is not necessary nor advised [1] to stop inhaled medication before obtaining spirometry measurements during follow-up of patients.\nFinally, the role of screening spirometry in the general population for the diagnosis of COPD is also controversial. In asymptomatic individuals without any significant exposure to tobacco or other risk factors, screening spirometry is probably not indicated. By contrast, in those with symptoms and/or risk factors (e.g. >20 pack-years of smoking, recurrent chest infections, prematurity or other significant early life events), the diagnostic yield for COPD is relatively high and spirometry should be considered as a method for case finding [1]."
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 13,
+      "section_title": "Terminology",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "As mentioned above, it is now well established that a range of lung function trajectories exist through life [28, 60] and that COPD can develop by both abnormal lung development and/or accelerated lung aging [42]. This has generated some terminological confusion, so GOLD proposes use of the following terminology [1]:"
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 14,
+      "section_title": "Early COPD",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The word “early” means “near the beginning of a process”. Because COPD can start early in life and take a long time to manifest clinically, identifying “early” COPD is difficult. Further, a biological “early” related to the initial mechanisms that eventually lead to COPD should be differentiated from a clinical “early”, which reflects the initial perception of symptoms, functional limitation and/or structural abnormalities noted. Thus, GOLD proposes to use the term “early COPD” only to discuss the “biological” first steps of the disease in an experimental setting."
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 15,
+      "section_title": "Mild COPD",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Some studies have used “mild” airflow obstruction as a surrogate for “early” disease [61]. This assumption is incorrect because not all patients started their journey from a normal peak lung function in early adulthood, so some of them may never suffer “mild” disease in terms of “severity” of airflow obstruction [28]. Further, “mild” disease can occur at any age and may progress, or not, over time [60]. Accordingly, GOLD proposes that “mild” should be used only to describe the severity of airflow obstruction measured spirometrically."
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 16,
+      "section_title": "Young COPD",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The term “young COPD” is seemingly straightforward because it directly relates to the “chronological” age of the patient [62]. Given that lung function peaks at around 20 years [5] and starts to decline around 40–50 years, GOLD proposes to operationally consider “young COPD” in patients aged 20–50 years [63], whether from having never achieved normal peak lung function in early adulthood and/or from shorter plateau and/or early lung function decline [64, 65]. COPD in “young” people may be associated with significant structural and functional lung abnormalities with substantial impact on health [65, 66]. A family history of respiratory diseases and/or early-life events (including hospitalizations before the age of 5 years) is reported by a significant proportion of young patients with COPD [65]."
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 17,
+      "section_title": "Pre-COPD",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This term has been proposed to identify individuals of any age, with respiratory symptoms and/or other detectable structural (e.g. emphysema) and/or functional abnormalities (e.g. hyperinflation, reduced lung diffusing capacity, or rapid FEV1 decline), in the absence of airflow obstruction on post-bronchodilator spirometry (i.e., FEV1/FVC >0.7) [67]. These patients may (or not) develop persistent airflow obstruction (i.e. COPD) over time [67]. Yet, people with pre-COPD so defined should already be considered “patients” because they suffer symptoms and/or have functional and/or structural abnormalities. Currently, there is no evidence on what the best treatment is for these patients [68]. There urgently is a need for randomized controlled trials, both in patients with “Pre-COPD”, and in young people with COPD [69]. Research in this area would benefit from pediatric-to-adulthood cohorts and more active case-finding strategies."
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 18,
+      "section_title": "PRISm",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This term has been proposed to describe individuals with FEV1/FVC ≥0.7 and FEV1 <80% of reference after bronchodilation [70, 71]. Its prevalence ranges from 7.1% to 20.3% [71], is particularly high in current and former smokers, and is associated with increased all-cause mortality [71]. PRISm can transition to normal, obstructive or restrictive spirometry over time [71]. Despite an increasing body of literature on PRISm, significant knowledge gaps remain in relation to its pathogenesis and treatment [71]."
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 19,
+      "section_title": "Taxonomy",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Based on the different causes (or etiotypes) that can contribute to COPD (see above) GOLD 2023 proposes a new taxonomic classification of COPD (figure 1) that reflects two recent proposals [2, 72]. It aims to raise awareness about nonsmoking-related COPD and to stimulate research on the mechanisms and corresponding diagnostic, preventive or therapeutic approaches for these other etiotypes of COPD which are highly prevalent around the globe [13]."
+    },
+    {
+      "chunk_index": 24,
+      "section_index": 20,
+      "section_title": "Clinical presentation",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Patients with COPD may complain of dyspnea, wheezing, chest tightness, fatigue, activity limitation and/or cough with or without sputum production and may experience acute respiratory events characterized by acute worsening of respiratory symptoms called exacerbations that require specific preventive and therapeutic measures. Patients with COPD frequently harbor other comorbid diseases (multimorbidity) that influence their clinical condition and prognosis [73], independently of the severity of airflow obstruction due to COPD [73], and require specific treatment (see below)."
+    },
+    {
+      "chunk_index": 25,
+      "section_index": 21,
+      "section_title": "Assessment",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Once the diagnosis of COPD has been confirmed by spirometry, the goals of the initial assessment of COPD to guide therapy are to determine: 1) the severity of airflow limitation (GOLD spirometric grades); 2) the nature and magnitude of current symptoms; 3) the previous history of moderate and severe exacerbations (the best estimate of the risk of future exacerbations); and 4) the presence and type of multimorbidity."
+    },
+    {
+      "chunk_index": 26,
+      "section_index": 22,
+      "section_title": "Combined initial COPD assessment: from ABCD to ABE",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "GOLD 2023 modifies the ABCD assessment tool of previous editions [74] to recognize the clinical impact of exacerbations independently of the level of symptoms of the patient [75] (figure 2). The thresholds proposed for symptoms (X axis) and history of exacerbations in the previous year (Y axis) are unchanged from previous GOLD documents, so the A and B groups remain unchanged, while the former C and D groups are now merged into a single group termed “E” (for “Exacerbations”). This has implications for the initial pharmacological treatment recommendations, as discussed below. The practical value of this proposal needs to be validated by appropriate clinical research."
+    },
+    {
+      "chunk_index": 27,
+      "section_index": 23,
+      "section_title": "Imaging",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "A chest X-ray cannot confirm a diagnosis of COPD. However, radiological changes associated with COPD may include signs of lung hyperinflation (flattened diaphragm and increased retrosternal air space), lung hyperlucency, and rapid tapering of the vascular markings. On the other hand, a chest X-ray can help exclude alternative diagnoses and establish the presence of significant comorbidities such as concomitant pulmonary fibrosis, bronchiectasis, pleural diseases, kyphoscoliosis, and cardiomegaly.\nComputed tomography (CT) of the chest can provide information of potential clinical relevance, including: 1) presence, severity, and distribution of emphysema; this has implications for potential surgical or endoscopic lung volume reduction, is associated with faster FEV1 decline, higher mortality and increased risk of lung cancer [76]; 2) about 30% of COPD patients have bronchiectasis visible on CT, which is associated with increased exacerbation frequency and mortality [77]; 3) most COPD patients fulfil the inclusion/exclusion criteria for lung cancer screening in the general population [78, 79], so they should be offered a similar strategy [1]; 4) quantification of airway abnormalities, although these methods are less well standardized than those used for emphysema quantification [80–82]; and, 5) a CT offers information about COPD comorbidities including coronary artery calcifications, pulmonary artery enlargement, bone density and muscle mass, some of which are associated with all-cause mortality independently of the severity of airflow obstruction [83]. Thus, GOLD 2023 recomme"
+    },
+    {
+      "chunk_index": 28,
+      "section_index": 23,
+      "section_title": "Imaging",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ns, pulmonary artery enlargement, bone density and muscle mass, some of which are associated with all-cause mortality independently of the severity of airflow obstruction [83]. Thus, GOLD 2023 recommends chest CT in COPD patients with persistent exacerbations, symptoms out of proportion to airflow limitation severity, severe airflow obstruction with significant hyperinflation and gas trapping, or for those who meet criteria for lung cancer screening."
+    },
+    {
+      "chunk_index": 29,
+      "section_index": 24,
+      "section_title": "Pharmacological treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Pharmacological therapy must be always associated with non-pharmacological measures described later, starting with smoking cessation when needed."
+    },
+    {
+      "chunk_index": 30,
+      "section_index": 25,
+      "section_title": "Choice and appropriate use of inhaler devices",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Because inhaled therapy is the cornerstone of COPD treatment, the appropriate use of these devices is crucial to optimize the benefit–risk ratio of any inhaled therapy. Achieving this goal requires educating and training the providers and the patients in the correct use of the device. Regular assessment at follow-up is necessary to maintain their effective use. Details on the choice of device can be found in the complete GOLD 2023 document and include availability, patient preferences and ability to perform the correct inhalation maneuver [84]."
+    },
+    {
+      "chunk_index": 31,
+      "section_index": 26,
+      "section_title": "Initial pharmacological treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Figure 3 shows the 2023 GOLD recommendation for initiation of pharmacological therapy. The treatment of patients in Group A has not changed. In contrast, for patients in Group B, a dual long-acting bronchodilator combination (β2 adrenergic (LABA) + anti-muscarinic (LAMA) bronchodilators) is now recommended since dual therapy is more effective than monotherapy with similar side-effects [85–87]. For patients in Group E, LAMA+LABA is also the recommended initial therapy, except for those patients with blood eosinophils ≥300 cells·µL−1, in whom starting triple therapy (LABA+LAMA+inhaled corticosteroid (ICS)) can be considered. This is a practical recommendation; direct evidence is not available to guide therapy in naïve individuals. The role of the blood eosinophil count for the reduction of the exacerbation risk with ICS is explicitly discussed below. The use of LABA+ICS in COPD is no longer encouraged. If there is an indication for an ICS, then LABA+LAMA+ICS has been shown to be superior to LABA+ICS and is therefore the preferred choice [88, 89]. If patients with COPD have concomitant asthma, they should be treated as if they have asthma [90]."
+    },
+    {
+      "chunk_index": 32,
+      "section_index": 27,
+      "section_title": "Follow-up pharmacological treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Following initial therapy, patients should be reassessed guided by the principles of first review and assess, then adjust if needed.\nGOLD 2023 continues to recommend that follow-up treatment be based on two key treatable traits (TTs) [91]: dyspnea and occurrence of exacerbations (figure 4). TTs can be identified based on clinical recognition (phenotypes) and/or on deep understanding of critical causal pathways (endotypes) through validated biomarkers (e.g. circulating eosinophils to guide treatment with ICS in COPD patients with evidence of T2 inflammation) [91]. Importantly, TTs can co-exist in the same patient [92] and change with time (spontaneously or because of treatment). GOLD 2023 recommendations for follow-up treatment for both TTs (dyspnea and exacerbations) broadly follow previous recommendations but no longer include LABA+ICS for the reasons stated above (see initial treatment).\nFor patients with persistent dyspnea or exercise limitation on bronchodilator monotherapy, a step up to LABA+LAMA is recommended. If this does not improve symptoms clinicians should consider switching inhaler device or molecules, as well as investigating and treating other causes of dyspnea.\nFor patients continuing to have exacerbations (with or without dyspnea) on bronchodilator monotherapy, escalation to LABA+LAMA is recommended, except for patients with blood eosinophils ≥300 cells·µL−1 who may be escalated to LABA+LAMA+ICS. For patients with persistent exacerbations on LABA+LAMA, escalation to LABA+LAMA+ICS is recommended if they have blood eosinophils ≥100 cells·µL−1. For patients co"
+    },
+    {
+      "chunk_index": 33,
+      "section_index": 27,
+      "section_title": "Follow-up pharmacological treatment",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "o may be escalated to LABA+LAMA+ICS. For patients with persistent exacerbations on LABA+LAMA, escalation to LABA+LAMA+ICS is recommended if they have blood eosinophils ≥100 cells·µL−1. For patients continuing to exacerbate despite therapy with LABA+LAMA+ICS or those who have an eosinophil count of <100 cells·µL−1, the addition of roflumilast (particularly in patients with chronic bronchitis and an FEV1 <50% predicted) [93–95] or a macrolide (particularly in patients who are not current smokers) may be considered [96, 97].\nPatients whose pharmacological treatment is modified should be closely monitored. Treatment escalation has not been systematically tested and trials of de-escalation are limited to withdrawing ICS [98]. As indicated in figure 4, ICS de-escalation can be considered if pneumonia or other considerable side-effects occur. In case of blood eosinophils ≥300 cells·µL−1, ICS de-escalation is more likely to be associated with development of exacerbations. Finally, if a patient with COPD and no features of asthma has already been treated – for whatever reason – with LABA+ICS and is well controlled in terms of symptoms and exacerbations, then LABA+ICS could be continued. However, if they remain dyspneic switching to LABA+LAMA should be considered, and if they have further exacerbations, treatment should be escalated to LABA+LAMA+ICS."
+    },
+    {
+      "chunk_index": 34,
+      "section_index": 28,
+      "section_title": "The eosinophil as a useful clinical biomarker",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "As in previous GOLD reports, the main factors to consider whether to initiate ICS treatment is based on a patient's previous exacerbation history, and the blood eosinophil count (figure 5) [88, 89, 99–102]. Adding ICS has little or no effect at a blood eosinophil count <100 cells·µL−1 whilst blood eosinophils ≥300 cells·µL−1 identify patients with a strong likelihood of treatment benefit [103, 104]. There is a continuous gradation of the preventive effect of ICS in patients with eosinophil values between 100 and 300 cells·µL−1, so some patients are likely to get benefit from adding ICS [103, 104]. Treatment decisions can be based on historical eosinophil counts as the repeatability of blood eosinophil counts in a large primary care population appears reasonable [105], although greater variability is observed at higher thresholds [106]."
+    },
+    {
+      "chunk_index": 35,
+      "section_index": 29,
+      "section_title": "Chronic bronchitis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Chronic bronchitis (CB) has been traditionally defined by “cough and sputum production for at least 3 months per year for two consecutive years” (in the absence of another cause that can explain this, a caveat that is often forgotten). The prevalence of CB in COPD patients ranges from 27% to 35%, being higher in males, younger age, greater pack-years of smoking, more severe airflow obstruction, rural location and increased occupational exposures. CB is associated with accelerated lung function decline, exacerbations, and mortality in COPD patients. Treatment of CB is unresolved but can include smoking cessation, long-acting muscarinic antagonists, oral mucolytics and antioxidants or oscillating positive expiratory pressure therapy; the use of inhaled mucolytics or recombinant human DNase have not shown promise [1]. Liquid nitrogen metered cryospray, rheoplasty, and targeted lung denervation are currently undergoing evaluation for CB treatment."
+    },
+    {
+      "chunk_index": 36,
+      "section_index": 30,
+      "section_title": "Affordability of inhaled medicines",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "In LMICs, there is limited availability and affordability of essential inhaled therapies for people with COPD, and this global inequity must be addressed urgently as part of efforts to achieve Universal Health Coverage and Sustainable Development Goal 3 [107]. On the other hand, even in developed countries, most inhaled medicines are still branded."
+    },
+    {
+      "chunk_index": 37,
+      "section_index": 31,
+      "section_title": "Reducing lung function decline and mortality in COPD",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Pharmacotherapy has the potential to reduce the rate of lung function decline, but further studies are needed to know what patients can benefit most since not all patients exhibit accelerated lung function decline [1]. On the other hand, a number of pharmacological and non-pharmacological interventions (figure 6) reduce mortality in selected COPD patients. This emphasizes the need to implement targeted case-finding strategies, apply adequate patient characterization and provide appropriately individualized therapy."
+    },
+    {
+      "chunk_index": 38,
+      "section_index": 32,
+      "section_title": "Non-pharmacological therapy",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Non-pharmacological treatment is a key part of the comprehensive management of COPD."
+    },
+    {
+      "chunk_index": 39,
+      "section_index": 33,
+      "section_title": "Education",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "All patients should receive basic information about COPD and its treatment (respiratory medications and inhalation devices), strategies to minimize dyspnea, and advice about when to seek help."
+    },
+    {
+      "chunk_index": 40,
+      "section_index": 34,
+      "section_title": "Smoking cessation",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Approximately 40% of people with COPD continue to smoke despite knowing they have the disease, and this behavior has a negative impact on prognosis and progression of the disease [108]. All patients who continue to smoke should be offered help and treatment to quit."
+    },
+    {
+      "chunk_index": 41,
+      "section_index": 35,
+      "section_title": "Vaccination",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Depending on local guidelines, patients should be offered vaccination against influenza, pneumococcus, coronavirus disease 2019 (COVID-19), pertussis, and herpes zoster, if they have not already received these [1]."
+    },
+    {
+      "chunk_index": 42,
+      "section_index": 36,
+      "section_title": "Physical activity",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Physical activity is decreased in COPD patients [109] so all COPD patients should be encouraged to keep active. The challenge is promoting and maintaining physical activity [110, 111]. Technology-based interventions have the potential to provide convenient and accessible means to enhance exercise self-efficacy, and to educate and motivate patients to make healthy lifestyle changes [112]."
+    },
+    {
+      "chunk_index": 43,
+      "section_index": 37,
+      "section_title": "Pulmonary rehabilitation",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Pulmonary rehabilitation (PR), including community- and home-based, is beneficial [1]. Accordingly, patients with high symptom burden and risk of exacerbations (GOLD groups B and E) should be recommended to take part in a formal PR program designed and delivered in a structured manner, considering the individual's COPD characteristics and comorbidities [113–116].\nTele-rehabilitation has been proposed as an alternative to the traditional approaches. This has become even more relevant in the COVID-19 pandemic era where in-person PR has not been feasible. However, it is important to distinguish between evidence-based tele-rehabilitation models and pandemic-adapted models. Multiple trials performed in groups and individuals with a large variety of tele-rehabilitation delivery platforms (videoconferencing, telephone only, website with telephone support, mobile application with feedback, centralized “hub” for people to come together) suggest that tele-rehabilitation is safe and has similar benefits to those of center-based PR across a range of outcomes [117]. However, the optimal form of delivery, content and duration are not yet established [118, 119]."
+    },
+    {
+      "chunk_index": 44,
+      "section_index": 38,
+      "section_title": "Oxygen therapy and ventilatory support",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The criteria for prescribing long-term oxygen therapy and ventilator support remain unchanged and are described in detail in the GOLD 2023 report [1]."
+    },
+    {
+      "chunk_index": 45,
+      "section_index": 39,
+      "section_title": "Surgical and endoscopic lung volume reduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "In selected patients with symptomatic heterogeneous or homogenous emphysema and significant hyperinflation refractory to optimized medical care, surgical or bronchoscopic modes of lung volume reduction may be considered (figure 7). In patients with a large bulla, surgical bullectomy is an option, and in selected patients with very severe COPD and without relevant contraindications, lung transplantation may be considered."
+    },
+    {
+      "chunk_index": 46,
+      "section_index": 40,
+      "section_title": "End of life and palliative care",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "All patients with advanced COPD should be considered for end of life and palliative care support to optimize symptom control and allow patients and their families to make informed choices about future management."
+    },
+    {
+      "chunk_index": 47,
+      "section_index": 41,
+      "section_title": "A new definition",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Exacerbations of COPD (ECOPD) negatively impact health status, disease progression and prognosis [120]. The previous GOLD definition of ECOPD was highly non-specific (“acute worsening of respiratory symptoms that results in additional therapy”) [3].\nBesides, the severity of ECOPD was determined post facto (mild, moderate or severe) based on the use of healthcare resources [3], which is useless to guide treatment at the point of care.\nTo address these limitations, GOLD 2023 has adopted the recent consensus Rome proposal [120] which defines ECOPD as: “an event characterized by dyspnea and/or cough and sputum that worsen over ≤14 days, which may be accompanied by tachypnea and/or tachycardia and is often associated with increased local and systemic inflammation caused by airway infection, pollution, or other insult to the airways”."
+    },
+    {
+      "chunk_index": 48,
+      "section_index": 42,
+      "section_title": "Differential diagnosis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Patients with COPD are at increased risk of other acute events, particularly decompensated heart failure, pneumonia and/or pulmonary embolism that may mimic or aggravate an ECOPD (figure 8) [121]. Thus, while worsening of dyspnea, particularly if associated with cough and, purulent sputum, and no other symptoms or signs in a patient with COPD may be diagnosed as an ECOPD, other patients may have worsening of respiratory symptoms, particularly dyspnea without the classic characteristics of ECOPD, that should prompt careful consideration and/or search of those potential confounders, or contributors [121]."
+    },
+    {
+      "chunk_index": 49,
+      "section_index": 43,
+      "section_title": "Assessment of ECOPD severity",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Based on a thorough review of the available literature and using a Delphi approach to agree on the variable thresholds, the Rome proposal suggests using easy to obtain clinical variables to define the severity of ECOPD (mild, moderate or severe) at the point of care (figure 8) [120]. In the primary care setting, severity can be determined with the easily obtainable dyspnea intensity (using a visual analog scale (VAS) 0 to 10 dyspnea scale with zero being not short of breath at all and 10 the worst shortness of breath you have ever experienced), respiratory rate, heart rate and oxygen saturation level. Where available, measuring blood C-reactive protein (CRP) levels is recommended (figure 8). To determine the need for ventilatory support (usually in the emergency room or hospital setting) arterial blood gases should be measured. To move from a mild to a moderate level, three of the variables need to exceed the established thresholds.\nIt is hoped that prospective validation will help better define exacerbations and their severity at point of contact, and that documented validation may confirm or help modify the proposed thresholds of the variables now included [122]. Likewise, it is proposed that prospective research can help determine a more specific marker of lung injury than the more generic CRP, as has been true for acute events of other organs (e.g. troponin level in patients with acute myocardial infarction)."
+    },
+    {
+      "chunk_index": 50,
+      "section_index": 44,
+      "section_title": "Treatment setting",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Depending on the episode severity, as well as that of the underlying COPD and comorbidities, an ECOPD can be managed in either the outpatient or inpatient setting. The following are indications for hospitalization: 1) severe symptoms such as sudden worsening of resting dyspnea, high respiratory rate, decreased oxygen saturation, confusion, drowsiness; 2) acute respiratory failure; 3) onset of new physical signs (e.g. cyanosis, peripheral edema); 4) failure to respond to initial medical management; 5) presence of serious comorbidities (e.g. heart failure, newly occurring arrhythmias); and, 6) insufficient home support [1].\nIn the emergency department, hypoxemic patients should be provided with the appropriate concentration of supplemental oxygen and be assessed to determine if the increased work of breathing or impaired gas exchange require noninvasive ventilation. If so, healthcare providers should consider admission to an area where proper monitoring and care can be provided. In less severe cases, the patient may be managed in the emergency department or hospital ward unit."
+    },
+    {
+      "chunk_index": 51,
+      "section_index": 45,
+      "section_title": "Bronchodilators",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Short-acting inhaled β2-agonists (SABA), with or without short-acting anticholinergics (SAMA), are the initial bronchodilators for acute treatment of ECOPD, administered using a metered-dose inhaler (MDI), with a spacer device if necessary, or nebulization [1]. If a nebulizer is chosen, air-driven is preferable to oxygen-driven nebulization to avoid the potential risk of increasing arterial partial pressure of carbon dioxide (PaCO2) [123]. The GOLD 2023 report recommends continuing treatments with long-acting bronchodilators during the exacerbation or to start these medications as soon as possible before hospital discharge [1]. Intravenous methylxanthines (theophylline or aminophylline) are not recommended due to lack of efficacy and significant side-effects [124, 125]."
+    },
+    {
+      "chunk_index": 52,
+      "section_index": 46,
+      "section_title": "Glucocorticoids",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Systemic glucocorticoids in COPD exacerbations improve lung function, oxygenation, risk of early relapse, and reduce treatment failures and length of hospitalization [126–128]. A dose of 40 mg prednisone-equivalent per day for 5 days is recommended [129]. Longer courses increase risk of pneumonia and mortality [130]. Therapy with oral prednisolone is equally effective to intravenous administration [131]. Nebulized budesonide may be a suitable alternative to systemic corticosteroids in some patients [127, 132]. Recent studies suggest that glucocorticoids may be less efficacious to treat COPD exacerbations in patients with lower blood eosinophil levels [133]."
+    },
+    {
+      "chunk_index": 53,
+      "section_index": 47,
+      "section_title": "Antibiotics",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Antibiotics should be given to patients with ECOPD who have increased sputum volume and sputum purulence and most of those requiring mechanical ventilation (invasive or noninvasive) [134]. The recommended length of antibiotic therapy is 5–7 days [135]. The choice of the antibiotic should be based on the local bacterial resistance pattern. Usually, initial empirical treatment is an aminopenicillin with clavulanic acid, macrolide, tetracycline or, in selected patients, quinolone. In patients with frequent exacerbations, severe airflow obstruction and/or exacerbations requiring mechanical ventilation, cultures from sputum or other materials from the lung should be performed, as Gram-negative bacteria (e.g. Pseudomonas spp.) or resistant pathogens that are not sensitive to the above-mentioned antibiotics may be present. The route of administration (oral or intravenous) depends on the patient's ability to ingest medications and the pharmacokinetics of the antibiotic."
+    },
+    {
+      "chunk_index": 54,
+      "section_index": 48,
+      "section_title": "Adjunct therapies",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Additional therapies may be indicated to maintain appropriate fluid balance, treat the comorbidities and monitor nutritional aspects. Hospitalized patients with COPD are at an increased risk of deep vein thrombosis and pulmonary embolism and prophylactic measures for thromboembolism should be instituted [136, 137]. At all times, healthcare providers should strongly enforce the need for smoking cessation."
+    },
+    {
+      "chunk_index": 55,
+      "section_index": 49,
+      "section_title": "Oxygen therapy",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Supplemental oxygen for hypoxemia should be titrated to a target saturation of 88–92% [138]. In severe ECOPD, blood gases should be checked frequently or as clinically indicated to monitor for carbon dioxide retention and/or worsening acidosis. Pulse oximetry is not as accurate as arterial blood gas measurement [139] and, in particular, may overestimate blood oxygen content among individuals with darker skin tones [140]. Venturi masks offer more accurate and controlled delivery of inspired oxygen than do nasal prongs [1].\nHigh-flow nasal therapy (HFNT) delivers heated and humidified air–oxygen blends via special devices at rates up to 8 L·min−1 in infants and up to 60 L·min−1 in adults [141]. HFNT has been associated with decreased respiratory rate and effort, improved lung mechanics and gas exchange, prolonged time to next exacerbation and improved health-related quality of life scores in COPD patients with acute (or chronic) hypercapnia [142–144], but did not prevent intubation in hospitalized patients with ECOPD [145]. In fact, the European Respiratory Society (ERS) recommends ventilatory support before using HFNT in hypercapnic ECOPD [146]."
+    },
+    {
+      "chunk_index": 56,
+      "section_index": 50,
+      "section_title": "Ventilatory support",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Ventilatory support can be provided by either noninvasive (NIV) means, with a nasal or facial mask, or invasive means, with an oro-tracheal tube or tracheostomy ventilation. NIV is the preferred initial mode of ventilation [147, 148]. It improves gas exchange and decreases respiratory rate, work of breathing, severity of breathlessness, intubation rates, complications (e.g. ventilator associated pneumonia), length of hospital stay and mortality [147, 148]. Once patients improve and can tolerate at least 4 h of unassisted breathing, NIV can be directly discontinued without any need for a “weaning” period [149].\nPatients who fail NIV should receive invasive ventilation as subsequent rescue therapy [150]. The use of invasive ventilation in COPD is influenced by the likely reversibility of the precipitating event, the patient's wishes, and the availability of intensive care facilities [150]. When possible, advance directives or a “living will” makes these difficult decisions easier to resolve. Major hazards include the risk of ventilator-acquired pneumonia, barotrauma and volutrauma, and the risk of tracheostomy and consequential prolonged ventilation. Respiratory stimulants (e.g. caffeine, doxapram) are not recommended to treat ECOPD [1]."
+    },
+    {
+      "chunk_index": 57,
+      "section_index": 51,
+      "section_title": "Hospital discharge, early readmissions, and follow-up",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "There are no standards to the timing and nature of hospital discharge but early readmissions during the first 90 days after discharge are frequent and constitute a significant healthcare problem. A systematic review has shown that comorbidities, previous exacerbations and hospitalization, and increased length of stay were significant risk factors for 30- and 90-day all-cause readmission after a hospitalized COPD exacerbation [151]. Hence, after an exacerbation it is good practice to cover education on correct use of the medications, provide support at home and a follow-up plan before discharge [152]. Early follow-up (within 1 month) should also be scheduled as it has been related to less exacerbation-related readmissions [153]. Additional follow-up at 3 months is recommended to ensure return to a stable clinical state and permit a review of the patient's symptoms, lung function, and where possible the assessment of prognosis using multiple scoring systems such as the BODE [154]. In addition, arterial oxygen saturation and arterial blood gas assessment will determine the need for long-term oxygen therapy more accurately [155]. The effects of initiation of pulmonary rehabilitation in the first 4 weeks after hospital discharge are unclear [156, 157]."
+    },
+    {
+      "chunk_index": 58,
+      "section_index": 52,
+      "section_title": "Prognosis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Long-term prognosis following hospitalization for COPD exacerbation is poor, with a 5-year mortality rate of about 50% [158]. Factors independently associated with poor outcome include older age, lower body mass index, comorbidities (e.g. cardiovascular disease or lung cancer), previous hospitalizations for COPD exacerbations, clinical severity of the index exacerbation and need for long-term oxygen therapy at discharge [159–161]."
+    },
+    {
+      "chunk_index": 59,
+      "section_index": 53,
+      "section_title": "Comorbidities, multimorbidity and frailty",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "COPD almost invariably coexists with other diseases (see below) that may significantly impact the patient's clinical condition and prognosis [162]. These comorbid conditions complicate the clinical picture because they can mimic the clinical presentation of COPD with similar complaints of dyspnea and chest tightness/pain and lead to misdiagnosis and missed opportunities for treatment. Additionally, comorbid conditions can further limit the pulmonary reserve of patients with COPD. Conversely, COPD may adversely affect the outcomes of many other disorders. For example, patients with heart failure or those undergoing coronary artery bypass grafting have greater morbidity and mortality when COPD is present compared to when it is absent. Some comorbidities arise independently of COPD, but others are causally related, either by shared risk factors or by one disease compounding the severity of the other [163].\nIn general, the presence of comorbidities should not alter COPD treatment and comorbidities should be treated per usual standards regardless of the presence of COPD. Attention should be directed to ensure simplicity of treatment and to minimize polypharmacy."
+    },
+    {
+      "chunk_index": 60,
+      "section_index": 54,
+      "section_title": "Cardiovascular diseases",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Cardiovascular diseases are common in COPD, their prevalence ranging from 20 to 70% [164]. The types of cardiovascular comorbid conditions are diverse and span the spectrum from congestive heart failure to ischemic heart disease, arrythmias, peripheral vascular disease and hypertension [164]. All these conditions should be treated in patients per established guidelines independent of the COPD diagnosis, including the use of selective β1-blockers when a clear cardiovascular indication is present."
+    },
+    {
+      "chunk_index": 61,
+      "section_index": 55,
+      "section_title": "Lung cancer",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Lung cancer occurs frequently in patients with COPD [165]. Like the general population, annual low-dose CT scan is recommended for lung cancer screening in COPD due to smoking [78, 79]. In patients with COPD not due to smoking, there is insufficient data to establish benefit over harm from lung cancer screening."
+    },
+    {
+      "chunk_index": 62,
+      "section_index": 56,
+      "section_title": "Bronchiectasis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Bronchiectasis affects approximately 30% of patients with COPD [166]. Increased sputum production, recurrent infections, and more frequent exacerbations hallmark bronchiectasis when it accompanies COPD. A chest CT scan is recommended if bronchiectasis is suspected."
+    },
+    {
+      "chunk_index": 63,
+      "section_index": 57,
+      "section_title": "Sleep apnea",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Sleep apnea occurs in approximately 14% of COPD patients [167]. This worsens their prognosis since they have more frequent episodes of oxygen desaturation and a longer sleep time with hypoxemia and hypercapnia than obstructive sleep apnea patients without COPD."
+    },
+    {
+      "chunk_index": 64,
+      "section_index": 58,
+      "section_title": "Osteoporosis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Osteoporosis in COPD is often under-diagnosed and associated with poor health status and prognosis [168]. Recurrent use of systemic corticosteroids increases the risk of osteoporosis and should be avoided if possible."
+    },
+    {
+      "chunk_index": 65,
+      "section_index": 59,
+      "section_title": "Diabetes and metabolic syndrome",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Studies show that diabetes is more frequent in COPD and the latter is likely to affect prognosis [164]. The prevalence of metabolic syndrome has been estimated to be more than 30% [169]. Diabetes and metabolic syndrome should be treated according to usual guidelines. COPD should be treated as usual."
+    },
+    {
+      "chunk_index": 66,
+      "section_index": 60,
+      "section_title": "Gastroesophageal reflux",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Gastroesophageal reflux (GERD) is an independent risk factor for exacerbations and is associated with worse health status [170, 171]. The mechanisms responsible for increased risk of exacerbations are not yet fully established. Proton pump inhibitors are often used for treatment of GERD. One small, single-blind study suggested that these agents decrease the risk of exacerbation [172], but their value in preventing these events remains controversial, and the most effective treatment for this condition in COPD has yet to be established [173]."
+    },
+    {
+      "chunk_index": 67,
+      "section_index": 61,
+      "section_title": "Anemia",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Anemia is frequent in patients with COPD [174]. These patients are generally older, have more frequent cardiometabolic comorbidities, greater dyspnea, worse quality of life and airflow obstruction, reduced exercise capacity, and an increased risk of severe exacerbations with a higher mortality."
+    },
+    {
+      "chunk_index": 68,
+      "section_index": 62,
+      "section_title": "Secondary polycythemia",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Secondary polycythemia may be associated with pulmonary hypertension [175, 176], venous thromboembolism [176], and mortality. Although the prevalence of polycythemia in COPD has decreased following the introduction of long-term oxygen therapy (LTOT) [177], one study reported its presence in 8.4% of patients with severe COPD receiving LTOT [178]."
+    },
+    {
+      "chunk_index": 69,
+      "section_index": 63,
+      "section_title": "Mental health",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Anxiety and depression are important and under-diagnosed comorbidities in COPD [179–182]. Both are associated with poor prognosis [181, 183], younger age, female sex, smoking, lower FEV1, cough, higher St George's Respiratory Questionnaire (SGRQ) score, and a previous history of cardiovascular disease [179, 182, 184]. Cognitive impairment occurs in 32% of people with COPD, but neuropsychological testing suggests that up to 56% of them may suffer from it [185, 186]."
+    },
+    {
+      "chunk_index": 70,
+      "section_index": 64,
+      "section_title": "Multimorbidity and frailty",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "An increasing number of aging patients suffer multimorbidity, defined as the presence of two or more chronic conditions. These patients have symptoms from multiple diseases making their presentation complex in the acute or chronic state. Multimorbidity results in frailty hallmarked by the presence of weakness, fatigue, exhaustion, low physical activity, and unintentional weight loss [187], a condition that has been reported to be more prevalent in patients with COPD."
+    },
+    {
+      "chunk_index": 71,
+      "section_index": 65,
+      "section_title": "COPD and COVID-19",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Patients should follow basic infection control measures to help prevent severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) infection, including social distancing and washing hands, which are associated with reductions in the incidence of COVID-19 [188]. They should have COVID-19 vaccination in line with national guidelines. At times of high community incidence of COVID-19, patients should be advised to wear a facial covering [1] and should keep taking their oral and inhaled respiratory medications for COPD as directed, as there is no evidence that COPD medications should be changed during the COVID-19 pandemic [189].\nMarked reductions in exacerbation rates and hospitalization for COPD have been reported during the initial phases of the pandemic [190], possibly because of infection control measures. Physical distancing and shielding, or sheltering-in-place, should not lead to social isolation and inactivity. Patients should stay in contact with their friends and families by telecommunication and continue to keep active. They should also ensure they have enough medication.\nCOPD patients are not at increased risk of infection with SARS-CoV-2, but this may reflect the effect of protective strategies [189, 191]. After accounting for potential confounding variables, COPD patients do have a higher risk of hospitalization, intensive care unit admission, and mortality [191]. COPD patients presenting with new or worsening respiratory or other symptoms that could be COVID-19 related, even if these are mild, should be tested for SARS-CoV-2."
+    },
+    {
+      "chunk_index": 72,
+      "section_index": 66,
+      "section_title": "New opportunities",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "COPD is a common, preventable, and treatable disease, but extensive under-diagnosis and misdiagnosis leads to patients receiving no treatment or incorrect treatment [1]. The realization that environmental factors other than tobacco smoking can contribute to COPD, that it can start early in life and affect young individuals, and that there are precursor conditions (“Pre-COPD”, “PRISm”), opens new windows of opportunity for its prevention, early diagnosis, and prompt and appropriate therapeutic intervention [72]. Importantly, several pharmacological and non-pharmacological therapies have now been shown to reduce mortality of COPD patients (figure 6) but, in order to implement them, COPD must be diagnosed. Thus, any strategy aimed at addressing and improving the huge under-diagnosis of COPD in the community should be reinforced."
+    },
+    {
+      "chunk_index": 73,
+      "section_index": 67,
+      "section_title": "Acknowledgements",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The authors acknowledge the support of Katie Langefeld and Ruth Hadfield for their careful editing of this 2023 GOLD report, as well as that of the members of the GOLD Emeriti Academy, GOLD Assembly and industry stakeholders for their comments and feedback."
     }
   ]
 }

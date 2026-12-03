@@ -16,8 +16,39 @@ export async function GET(req: NextRequest) {
     }
 
     const { searchParams } = new URL(req.url);
+    const prefix = searchParams.get('prefix')?.trim();
     const documentId = searchParams.get('document_id')?.trim();
     const attemptParam = searchParams.get('attempt_number');
+
+    // Consulta em lote por prefixo (ex.: material:{materialId}:{mode}:) para evitar N+1 em documentos longos
+    if (prefix) {
+      if (prefix.length < 4 || prefix.length > 160 || !/^[a-zA-Z0-9:_-]+$/.test(prefix)) {
+        return NextResponse.json({ success: false, error: 'Invalid prefix' }, { status: 400 });
+      }
+
+      const { data, error } = await supabase
+        .from('student_question_ink')
+        .select('document_id, attempt_number, strokes, updated_at')
+        .eq('user_id', user.id)
+        .like('document_id', `${prefix}%`)
+        .eq('attempt_number', attemptParam !== null && !isNaN(Number(attemptParam)) ? Number(attemptParam) : 1)
+        .order('document_id', { ascending: true });
+
+      if (error) {
+        return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+      }
+
+      const documents: Record<string, unknown[]> = {};
+      for (const row of data ?? []) {
+        documents[row.document_id] = Array.isArray(row.strokes) ? row.strokes : [];
+      }
+
+      return NextResponse.json({
+        success: true,
+        prefix,
+        documents
+      });
+    }
 
     if (!documentId || documentId.startsWith('[')) {
       return NextResponse.json({ success: false, error: 'Invalid document_id' }, { status: 400 });

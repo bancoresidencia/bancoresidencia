@@ -1,0 +1,494 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T20:35:28+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "f4a858d2f41f15938ba88c9f830d2b12ae4747e54f7aafe009f248c4acc82e9e",
+  "page_count": 1,
+  "character_count": 29520,
+  "metadata": {
+    "id": "gl_dir_p2_37",
+    "checklist_id": "DIR-P2-37",
+    "slug": "dir-p2-37-protocolos-febrasgo-semiologia-ginecologica-anatomia-pelvica-e-cirurgia-ginecologica-minim",
+    "title": "Structured reporting of diagnostic hysteroscopy findings in women with reproductive disorders: an ESGE–ESHRE–IFFS international consensus†ǂ",
+    "organization": "FEBRASGO",
+    "category": "sociedade_br",
+    "priority": "P2",
+    "target_edition": "2024/2025",
+    "original_language": "pt-BR",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726749/",
+    "doi": "10.1093/humrep/deag143",
+    "especialidade": "Ginecologia",
+    "tema": "Fundamentos e Cirurgia Ginecológica",
+    "local_pdf_path": null
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "How should the findings of diagnostic hysteroscopy in women with reproductive disorders be reported? This collaborative document by the European Society for Gynaecological Endoscopy (ESGE), the ESHRE, and the International Federation of Fertility Societies (IFFS) provides the first detailed structured reporting template for diagnostic hysteroscopy findings in women with reproductive disorders. Despite its widespread use in women with reproductive disorders, no standardized framework currently exists for reporting of hysteroscopic findings. This lack of uniformity may limit the utility of the procedure and contribute to substantial heterogeneity among operators and centers. As a result, the reproducibility of hysteroscopy is limited, making it difficult to conduct robust studies that define its prognostic value in specific patient subgroups. A dedicated working group from ESGE, ESHRE, and IFFS collaborated to develop a consensus for comprehensive structured reporting of diagnostic hysteroscopy findings in women with reproductive problems. This consensus paper focuses on grouping diagnostic hysteroscopic findings, structuring their reporting, and adopting standardized terminology for women with reproductive disorders. The virtual Nominal Group Technique, a structured consensus-building method, was adopted to ensure equal contribution from all members in the development of the final consensus. The document provides a structured reporting of hysteroscopic findings into five sections, each systematically capturing patient characteristics, procedural findings, and pathological observations as follows: patient’s characteristics, and findings from the vagina, cervix, uterine cavity, endometrium, and tubal ostia. The inclusion of a finding in this structured report is not a proof of its clinical significance, but it could be used as a validation tool for further research. The standardized reporting of hysteroscopic findings promotes consistent data collection across centers and could help inform research and exchange of clinical experience, enhancing the value of hysteroscopy in fertility evaluation. No external funding was received for the development of the consensus process or manuscript preparation. All authors declare that they have no competing interests. N/A."
+    },
+    {
+      "section_index": 2,
+      "title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Hysteroscopy is widely recognized as the gold standard for the diagnosis and treatment of intrauterine pathologies (Gkrozou et al., 2015, 2020; Di Spiezio Sardo et al., 2016). Technological advancements, including smaller-diameter scopes with operative channels and the use of saline distension media, have greatly simplified hysteroscopy, making it more patient-friendly and enabling outpatient procedures without the need for cervical dilation or analgesia (Campo et al., 2005, 2018; Carugno et al., 2021).\nAs with other specialized diagnostic procedures, the use of hysteroscopy should be guided by specific clinical indications and diagnostic objectives. Reproductive disorders, such as infertility, recurrent pregnancy loss, late miscarriage, and repeated ART failures, represent common indications, requiring evaluation by operators with expertise in reproductive medicine. In patients with reproductive disorders, hysteroscopy provides valuable information on the vagina, cervix, cervical canal, uterine cavity, endometrium, and tubal ostia. It should be regarded not merely as an anatomical inspection, but as a comprehensive functional assessment of factors relevant to reproduction, as well as a tool that may improve the performance of ARTs (e.g. resolution of cervical canal stenosis, anatomical assessment for embryo transfer), specially in patients experiencing recurrent implantation failure (ESHRE Working Group on Recurrent Implantation Failure et al., 2023). Among its key advantages, the procedure enables detailed assessment of endometrial morphology and its concordance with the menstrual phase, while allowing the identification of common congenital and acquired uterine abnormalities, including uterine malformations, niches, fibroids, and intrauterine adhesions (IUAs). Hysteroscopy also permits a limited evaluation of tubal patency through indirect visualization of the morphological and dynamic characteristics of the tubal ostia, potentially revealing infertility-related factors that may escape detection by ultrasound. Overall, hysteroscopy represents a technically refined procedure with substantial diagnostic value.\nDespite its widespread use in women with reproductive disorders, no standardized framework currently exists for reporting of hysteroscopic findings. This lack of uniformity may limit the utility of the procedure and contribute to substantial heterogeneity among operators and centers. As a result, the reproducibility of hysteroscopy is limited, making it difficult to conduct robust studies that define its prognostic value in specific patient subgroups.\nIn recent years, progress has been made toward harmonizing hysteroscopic terminology at the global level, based on expert consensus (Carugno et al., 2021). However, no comparable scientific efforts have been directed toward standardizing the execution and reporting of diagnostic hysteroscopy in women with reproductive disorders. Given its potential global value, there is an urgent need for a scientifically validated and universally accepted framework.\nTo address this gap, a joint working group was established, composed of representatives from the European Society for Gynaecological Endoscopy (ESGE), the ESHRE, and the International Federation of Fertility Societies (IFFS). The objective of the established working group was to develop a structured reporting of diagnostic hysteroscopy findings in women with reproductive disorders. The overarching objective was to standardize terminology and facilitate global adoption of this framework in both clinical practice and research settings. The present document represents the outcome of this collaborative effort."
+    },
+    {
+      "section_index": 3,
+      "title": "Organizational framework and participants",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This project was implemented as an international, multidisciplinary consensus initiative jointly endorsed by three leading organizations in the field of reproductive medicine and gynecological endoscopy: the ESGE, the ESHRE, and the IFFS.\nA total of 17 experts were nominated by the three societies based on recognized expertise in hysteroscopy and reproductive medicine, as well as significant academic contributions to the field. To strengthen the global relevance of the consensus, experts were selected to ensure representation from diverse geographic regions."
+    },
+    {
+      "section_index": 4,
+      "title": "Draft development and consensus methodology",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A preliminary draft of a structured hysteroscopy recording template was prepared by a steering committee composed of three members (U.C., A.Vit., A.A.) and critically revised by one (G.G.). This draft was developed following a critical review of the current literature and existing recording systems in gynecology and served as the basis for the consensus process. The consensus process was completed in two virtual meetings and one final round of written feedback. The entire process was conducted between July 2025 and February 2026. After finalizing the reporting template, the manuscript was prepared by U.C. and G.G. and sent for comments and final approval by the members of the working group.\nTo refine and validate the draft template, we adopted the virtual Nominal Group Technique (vNGT), a structured consensus-building method designed to ensure equal contribution from all participants (Khurshid et al., 2023)."
+    },
+    {
+      "section_index": 5,
+      "title": "Step 1: Silent generation of comments",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Each expert independently reviewed the draft template and documented its strengths, limitations, and potential modifications."
+    },
+    {
+      "section_index": 6,
+      "title": "Step 2: Round-Robin sharing",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "During a moderated video conference, each participant in turn presented a proposed modification. All suggestions were recorded without immediate discussion until the full set of comments was collected."
+    },
+    {
+      "section_index": 7,
+      "title": "Step 3: Structured discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Each proposed modification was then discussed by the group to ensure clarity, avoid redundancy, and consolidate overlapping proposals. The discussion was moderated to maintain focus and equitable participation."
+    },
+    {
+      "section_index": 8,
+      "title": "Step 4: Voting and ranking",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "All participants subsequently rated each proposed modification anonymously using an electronic survey tool (five-point Likert scale: strongly disagree to strongly agree). A predefined threshold of ≥75% agreement (scores 4–5) was required for inclusion. Items with <50% agreement were excluded, whereas those with 50–74% agreement were revised and re-discussed before re-voting in the same session."
+    },
+    {
+      "section_index": 9,
+      "title": "Step 5: Consolidation",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The steering committee synthesized the voting outcomes, integrated approved modifications, and produced a revised version of the recording template. This version was circulated electronically among all 17 experts for final written comments. At this stage, only minor editorial adjustments were accepted, and no new items were introduced.\nThe final text was reviewed and approved by the ESGE Academic Faculty, ESHRE, and IFFS Executive Committees."
+    },
+    {
+      "section_index": 10,
+      "title": "Ethical considerations",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "As this initiative did not involve patient recruitment or the collection of clinical data, formal ethical approval was not required. Nonetheless, the process was conducted in full compliance with the principles of transparency, inclusivity, and respect for intellectual contributions, following Good Consensus Practice recommendations for scientific societies (Brouwers et al., 2010)."
+    },
+    {
+      "section_index": 11,
+      "title": "Development of the structured reporting template",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "To ensure a comprehensive and reproducible evaluation of uterine anatomy and pathology in women with reproductive disorders, a structured hysteroscopic reporting template was developed. The report is organized into five sections, each systematically capturing patient characteristics, procedural findings, and pathological observations.\nA total of 35 items were reviewed (Supplementary Data File S1). Among these, 17 (48.6%) were approved unanimously, and 18 (51.4%) required modification following group discussion before final approval (Supplementary Data File S2)."
+    },
+    {
+      "section_index": 12,
+      "title": "Hysteroscopic report",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The structured reporting template for hysteroscopic procedures in women with reproductive disorders (Fig. 1) includes the following."
+    },
+    {
+      "section_index": 13,
+      "title": "Patient characteristics",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The initial section records baseline demographic and reproductive data, including age, anthropometric parameters (height, weight), hormonal profile (anti-Müllerian hormone: AMH), (follicle-stimulating hormone: FSH), and menstrual history. It further includes previous hysteroscopic or uterine interventions (e.g. cesarean section, myomectomy, conization, uterine artery embolization) and possible previous infections (e.g. pelvic inflammatory disease—PID). Reproductive anamnesis, including infertility, previous implantation failures, gravidity, parity, miscarriages/abortions (with or without dilation and curettage), and preterm deliveries, are also reported. Indications for hysteroscopy (baseline assessment, failed ART attempts, and pregnancy losses) are specified, together with relevant imaging findings from ultrasound or MRI."
+    },
+    {
+      "section_index": 14,
+      "title": "Vagina, cervix, and cervical canal",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The second section addresses the anatomical and pathological findings in the vagina, cervix, and cervical canal.\nPotential vaginal anomalies are listed as: longitudinal non-obstructive or obstructive vaginal septum, transverse septum, others (Grimbizis et al., 2013).\nCervical morphology and orientation/course of the endocervical canal (anteverted, axial, retroverted) are documented, along with potential abnormalities such as congenital malformation (single cervix with cervical septum or double cervix) (Grimbizis et al., 2013; Catena et al., 2025a), intracervical synechiae, or stenosis of the internal or external uterine orifice. Cervical lesions, if present also should also be described.\nCongenital anomalies of the vagina and the cervix follow the ESGE/ESHRE classification system (Grimbizis et al., 2013, 2016)."
+    },
+    {
+      "section_index": 15,
+      "title": "Uterine cavity",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "As a first step, the difficulty in accessing the uterine cavity should be reported; if the access to the uterine cavity is not possible, explanation of the reason why is required. Evaluation of the uterine cavity includes distension quality (optimal/non-optimal), wall irregularities, uterine orientation (anteverted, axial, retroverted), and overall uterine morphology. The presence of foreign bodies or fluid in the uterine cavity is also documented.\nRegarding uterine morphology, the report may include a diagnostic suspicion of a dysmorphic uterus (T-shaped or Y-shaped), unicorporeal uterus, or other (e.g. I-shaped, infantilis) (Grimbizis et al., 2013, 2016; Pacheco et al., 2019, 2025). Further differential diagnoses (e.g. between septate uterus and bicorporeal uterus) cannot be made based solely on intrauterine hysteroscopic visualization (Grimbizis et al., 2016). In the hysteroscopic report, the description of the fundal indentation is also required following the ESHRE/ESGE classification system: partial (including also the indentation length) or complete. In case of fundal indentation, a 3D ultrasound examination is recommended, as only the combination of hysteroscopy and 3D ultrasonography ensures the highest diagnostic accuracy (Grimbizis et al., 2016; Campo et al., 2018)."
+    },
+    {
+      "section_index": 16,
+      "title": "Endometrial features",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A dedicated section focuses on findings from endometrium.\nIt is recommended to describe whether the endometrium appears synchronous with the phase of the menstrual cycle or consistent with an ongoing hormonal therapy, if any.\nThe following abnormal findings, if present, should be described (Di Spiezio Sardo and Campo, 2021): hypotrophic endometrium; diffuse polypoid thickening; focal polypoid thickening; highly vascularized endometrium; easily bleeding areas; strawberry pattern; cystic dilations of the uterine glands; micropolyps; stromal edema; microcalcifications; ulcerated areas; crumbly consistency; haemorrhagic cysts; small opening on the surface; endometrial vascular dystrophia; endometrial compaction; and/or other.\nThis section additionally records intrauterine lesions. Polyps are described according to morphology (pedunculated, sessile), position on the uterine walls (anterior, posterior, lateral right, lateral left), location (fundus, corpus, isthmus), and dimensions.\nFibroids are classified following the FIGO system (Type 0 to Type 2) (Munro et al., 2011), with systematic documentation on wall involvement, (anterior, posterior, lateral right, lateral left), location (fundus, corpus, isthmus), and size. Suspicion of Type 3 lesions might also be reported.\nSuspected malignant findings are categorized as focal or diffuse lesions, with quantification of cavity involvement (<50% vs >50%) and potential extension toward the myometrium or cervix (Di Spiezio Sardo and Campo, 2021).\nIUAs are classified by site (central, lateral, cornua), extent (less than one third, more than one third, or more than two thirds, >1/3, >2/3 of the cavity), and consistency (filmy vs dense) (AAGL-ESGE, 2017).\nIsthmocele is described according to its location from the internal uterine os (isthmus or cervix), classification (simple niche, simple niche with one branch, complex niche), and size (small, medium, large, extreme) (Min et al., 2024). Additional characteristics are fluid/blood retention and vascularization.\nOther intrauterine pathologies, such as retained products of conception (RPOC) or foreign bodies, are also documented when present. The size and the location of RPOCs may be specified in the report (De Wilde et al., 2024)."
+    },
+    {
+      "section_index": 17,
+      "title": "Tubal ostia",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The characteristics of right and left tubal ostia are reported, together with the presence of adhesions, polyps, or abnormal vascularization."
+    },
+    {
+      "section_index": 18,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The development of a structured template for reporting diagnostic hysteroscopy findings in women with reproductive disorders represents an important step toward standardization in the standardization of reproductive diagnostics. This initiative provides a consensus-based tool designed to improve consistency across centers, enhance communication among clinicians, and facilitate the design of robust scientific studies. In this section, we discuss the rationale and evidence supporting the inclusion of each section and item within the final report."
+    },
+    {
+      "section_index": 19,
+      "title": "Patient characteristics",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Accurate documentation of baseline characteristics is essential for stratifying patients and evaluation of hysteroscopic findings. Age, BMI, hormonal profile (AMH, FSH), and reproductive history have all been shown to impact endometrial receptivity and treatment outcomes (ESHRE Guideline Group on Ovarian Stimulation et al., 2026). Previous uterine surgery (e.g. myomectomy, cesarean section) or infections (e.g. PID) are relevant as they may predispose to IUAs or niche formation (Hooker et al., 2022). Although that information is usually included in the patient’s main records and inclusion in the hysteroscopy report might be a duplication, the working group considers that it is important to be included in the record due to their clinical significance, and as a way to avoid ignoring them."
+    },
+    {
+      "section_index": 20,
+      "title": "Vagina, cervix, and cervical canal",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The evaluation of vaginal and cervical anomalies is necessary to identify congenital malformations or structural barriers that may hinder conception or IVF procedures. Cervical anomalies such as stenosis or synechiae can interfere with embryo transfer or sperm migration (Di Spiezio Sardo et al., 2016). Cervical duplications and septa may also indicate Müllerian anomalies (Grimbizis et al., 2013; Parodi et al., 2022).\nVaginal anomalies, although rare, may include longitudinal non-obstructive or obstructive septa and transverse vaginal septa. These anomalies can have significant implications for reproductive outcomes and may be associated with obstructive symptoms, hematocolpos, or dyspareunia. Importantly, their identification can suggest the presence of more complex Müllerian anomalies (Acién and Acién, 2016).\nDifferentiating between a single cervix with a cervical septum and true cervical duplication is crucial for accurate diagnosis and management planning (Smith et al., 2014). This distinction cannot be made solely by hysteroscopy but requires integration with clinical and imaging data (Miller et al., 2021). The combined use of hysteroscopy, transvaginal ultrasound, and 3-dimensional imaging enhances the diagnostic accuracy in distinguishing these conditions (Grimbizis et al., 2016; Pozzati et al., 2023; Catena et al., 2025a). In cases of a single cervix with a septum, hysteroscopy may reveal a central longitudinal ridge without duplication of cervical canals, whereas true duplication will typically present as two distinct cervical orifices, often associated with complete uterine septum or bicorporeal uterus."
+    },
+    {
+      "section_index": 21,
+      "title": "Uterine cavity",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Documenting any difficulties in accessing uterine cavity is important for procedures like embryo transfer (D’Angelo et al., 2022). Uterine cavity shape anomalies, such as T-shaped or Y-shaped uterus, were reported as potential factors impairing fertility and pregnancy outcomes; the need for more solid data makes their reporting useful for further research (Di Spiezio Sardo et al., 2020). Further subclassification of dysmorphic uteri, including T-shaped, Y-shaped, I-shaped, and uterus infantilis, has been proposed in recent years, with an increasing need for simultaneous hysteroscopic and ultrasound evaluation of the cavity (Pacheco et al., 2019, 2025; Ludwin et al., 2020). Furthermore, hysteroscopy alone cannot differentiate between septate bicorporeal uterus and/or bicorporeal septate uterus underlining the need of applying 3D ultrasound to improve diagnostic precision (Grimbizis et al., 2016; Ludwin et al., 2018). This combined approach is supported by the concept of the digital hysteroscopic clinic, where real-time hysteroscopy and 3-dimensional ultrasound are employed synergistically to enhance diagnostic accuracy (Campo et al., 2018).\nCongenital uterine anomalies are well-documented factors impairing reproductive outcome despite an existing debate for the need of their treatment (Venetis et al., 2014; Grimbizis et al., 2020; ESHRE Guideline Group on RPL et al., 2023; World Health Organisation Guideline Development Group for Infertility et al., 2026). Thus, the documentation of fundal indentation characteristics by hysteroscopy is extremely important in cases of women with infertility and/or impaired pregnancy outcomes (Grimbizis, 2019)."
+    },
+    {
+      "section_index": 22,
+      "title": "Endometrial features",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A comprehensive description of endometrial appearance is a key feature in this consensus. Several hysteroscopic patterns have been associated with endometrial dysfunction, endometritis, or implantation failure. For example, the presence of micropolyps, stromal edema, or increased vascularity has been correlated with chronic endometritis (Bouet et al., 2016; Li et al., 2024). Glandular-cystic changes and irregular vascular patterns may indicate hormonal imbalance or underlying endometrial pathology. The recognition of endometrial post-ovulatory compaction has recently been proposed as a marker of receptivity (Gkrozou et al., 2020).\nEndometrial polyps are associated with abnormal uterine bleeding and infertility, with evidence suggesting improved implantation and pregnancy rates following hysteroscopic polypectomy in selected patients (Spiewankiewicz et al., 2003; Pérez-Medina et al., 2005). Their systematic documentation by size, morphology (sessile or pedunculated), and location is fundamental for evaluation of their clinical impact and management.\nSubmucosal fibroids are linked to impaired implantation and increased miscarriage rates. Their classification using the FIGO system (Type 0 to Type 2 for submucosal types) allows reproducibility and better surgical planning (Munro et al., 2011). Studies have demonstrated improved reproductive outcomes following hysteroscopic myomectomy in women with symptomatic submucosal fibroids (Pritts et al., 2009, 2024; Roy et al., 2010). FIGO type 3 fibroids, which are entirely intramural but overlying the endometrium, are increasingly recognized as potentially relevant in the context of infertility (Favilli et al., 2023). Although they do not distort the endometrial cavity per se, some studies have suggested a possible detrimental effect on implantation due to their proximity to the endometrial–myometrial interface (Etrusco et al., 2023; Favilli et al., 2023). The management of Type 3 fibroids remains controversial, with ongoing debate regarding the indication for surgical removal in asymptomatic women seeking fertility treatment. Their potential documentation in hysteroscopic reports, as they are only partially visible by alterations in the overlying endometrium, is important for their management.\nAlthough rare, the systematic recording of suspicious endometrial lesions is necessary to guide timely histological sampling and further oncological evaluation. Descriptors such as friability, ulceration, and abnormal vascularity are established warning signs of atypical hyperplasia or malignancy (De Angelis et al., 2013). Additional hysteroscopic features associated with endometrial neoplasia include irregular endometrial thickening, papillary excrescences, necrotic or hemorrhagic areas, and spontaneous bleeding upon touch. The presence of atypical vascular patterns, such as densely packed, irregular, or chaotic vessels, may further raise the index of suspicion (Di Spiezio Sardo and Campo, 2021), and when observed in the context of abnormal uterine bleeding, they have been correlated with an increased risk of endometrial cancer (Clark et al., 2002). Early recognition of these findings during hysteroscopy, followed by targeted biopsy, significantly improves the diagnostic accuracy and enables early oncological referral. Moreover, in selected cases of early-stage endometrial cancer, particularly in young women with reproductive desires, accurate hysteroscopic assessment, and standardized documentation of lesion characteristics may support timely decision-making for fertility-sparing treatment. Recent evidence underscores the importance of detailed endometrial evaluation to guide conservative management strategies (Rodolakis et al., 2023; Catena et al., 2025b).\nIUAs, commonly resulting from infection or trauma (e.g. post-curettage), are a well-recognized cause of infertility, amenorrhea, and miscarriage, due to distortion of the uterine cavity and impairment of endometrial function (Grimbizis et al., 2021; Hanstede et al., 2021). Accurate description of IUA location, extent (<1/3, 1/3–2/3, >2/3 of the cavity), and consistency (filmy vs dense) is essential and reflects the parameters used in established classification systems such as those originally proposed by March and adopted by the American Society of Reproductive Medicine (March, 2011), and further supported by international guidelines (AAGL-ESGE, 2017).\nHysteroscopic adhesiolysis remains the gold standard for both diagnosis and treatment of IUA, allowing direct visualization and targeted lysis of adhesions under vision with restoration of cavity anatomy. Evidence consistently shows that hysteroscopic adhesiolysis can restore normal menstrual function and improve fertility outcomes, with conception rates reported to exceed 40% following effective treatment in infertility cohorts (Yu et al., 2008; Hanstede et al., 2021; Munro et al., 2025).\nRecent retrospective analyses also report encouraging pregnancy and live birth rates following adhesiolysis in women with recurrent pregnancy loss and IUA (Hanstede et al., 2021; Qiao et al., 2025). The severity of adhesions significantly influences success, with mild disease having the most favorable reproductive prognosis (Grimbizis et al., 2021; Hanstede et al., 2021; Munro et al., 2025).\nIn addition to surgical technique, the use of mechanical barriers and anti-adhesion gels, as well as second-look hysteroscopy, has been advocated to reduce recurrence rates and improve reproductive outcomes (Grimbizis et al., 2021; Vitale et al., 2022).\nThe growing recognition of isthmocele (uterine niche at the site of cesarean section scar) and its impact on implantation failure, abnormal bleeding, and miscarriage risk justifies its detailed inclusion in hysteroscopic reports. Recent evidence has emphasized its role in reproductive failure and outlined classification systems based on size, residual myometrial thickness, and anatomical complexity (Gubbini et al., 2011; Tower and Frishman, 2013; Klein Meuleman et al., 2023; Min et al., 2024). Hysteroscopic evaluation allows visualization of the defect, associated fluid retention, and vascular abnormalities, which may interfere with embryo implantation or favor endometritis (Dokras et al., 2025)."
+    },
+    {
+      "section_index": 23,
+      "title": "Tubal ostia",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Though hysteroscopy does not directly assess tubal patency, the evaluation of the ostia and surrounding areas can reveal signs of prior salpingitis, occlusion, or peritubal adhesions. Recent studies have proposed that tubal ostial abnormalities may correlate with tubal infertility and reduced IVF success (Pérez-Milán et al., 2025)."
+    },
+    {
+      "section_index": 24,
+      "title": "Strengths and limitations",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A major strength of this consensus-based template is its ability to bridge the gap between clinical practice and research. By promoting standardized data collection, the structured report enhances not only diagnostic reproducibility but also facilitates the creation of multicenter registries and prospective studies exploring correlations between hysteroscopic findings and reproductive outcomes.\nThe proposed record may also play a pivotal role in training and certification of hysteroscopists, enabling objective evaluation of procedural completeness and reporting accuracy. Furthermore, its adoption may help reduce inter-operator variability, a known limitation in the interpretation of hysteroscopic images and terminology (Carugno et al., 2021).\nHowever, several limitations should be acknowledged. First, although the template is grounded in available literature and expert consensus, the clinical significance, and prognostic impact of all recorded hysteroscopic findings have not been conclusively established. Some abnormalities included in the structured report, particularly subtle endometrial patterns or minor morphological variations, may not yet have robust evidence demonstrating a direct causal relationship with infertility or adverse reproductive outcomes. Therefore, the inclusion of these items should be interpreted as a comprehensive documentation strategy rather than as confirmation of proven clinical relevance.\nSecond, the consensus reflects expert opinion and structured discussion rather than prospective validation studies. The ultimate value of the reporting system will depend on its application in real-world settings and on future research assessing interobserver agreement, feasibility, and correlation between specific hysteroscopic findings and reproductive prognosis, particularly in IVF cycles.\nFuture research should focus on validating the predictive value of individual items, determining which findings carry independent prognostic significance, and refining the template accordingly based on outcome-driven evidence."
+    },
+    {
+      "section_index": 25,
+      "title": "Conclusions",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This international consensus developed by ESGE, ESHRE, and IFFS provides the first structured framework for reporting diagnostic hysteroscopy in women with reproductive disorders. The final template includes comprehensive clinical, anatomical, and pathological parameters based on literature and expert validation.\nThe standardized approach promotes consistent data collection across centers to enhance the value of hysteroscopy in fertility evaluation. It represents a pragmatic tool for clinical care, research, and educational purposes, with the potential to inform predictive models and digital health integration. Its adoption is recommended in both routine clinical settings and IVF programs.\nFuture work will focus on the implementation of the structured report across diverse healthcare systems, translation into additional languages, and validation through prospective outcome studies."
+    }
+  ],
+  "tables": [],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "How should the findings of diagnostic hysteroscopy in women with reproductive disorders be reported? This collaborative document by the European Society for Gynaecological Endoscopy (ESGE), the ESHRE, and the International Federation of Fertility Societies (IFFS) provides the first detailed structured reporting template for diagnostic hysteroscopy findings in women with reproductive disorders. Despite its widespread use in women with reproductive disorders, no standardized framework currently exists for reporting of hysteroscopic findings. This lack of uniformity may limit the utility of the procedure and contribute to substantial heterogeneity among operators and centers. As a result, the reproducibility of hysteroscopy is limited, making it difficult to conduct robust studies that define its prognostic value in specific patient subgroups. A dedicated working group from ESGE, ESHRE, and IFFS collaborated to develop a consensus for comprehensive structured reporting of diagnostic hysteroscopy findings in women with reproductive problems. This consensus paper focuses on grouping diagnostic hysteroscopic findings, structuring their reporting, and adopting standardized terminology for women with reproductive disorders. The virtual Nominal Group Technique, a structured consensus-building method, was adopted to ensure equal contribution from all members in the development of the final consensus. The document provides a structured reporting of hysteroscopic findings into five sections, each systematically capturing patient characteristics, procedural findings, and pathological ob"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "al consensus. The document provides a structured reporting of hysteroscopic findings into five sections, each systematically capturing patient characteristics, procedural findings, and pathological observations as follows: patient’s characteristics, and findings from the vagina, cervix, uterine cavity, endometrium, and tubal ostia. The inclusion of a finding in this structured report is not a proof of its clinical significance, but it could be used as a validation tool for further research. The standardized reporting of hysteroscopic findings promotes consistent data collection across centers and could help inform research and exchange of clinical experience, enhancing the value of hysteroscopy in fertility evaluation. No external funding was received for the development of the consensus process or manuscript preparation. All authors declare that they have no competing interests. N/A."
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Hysteroscopy is widely recognized as the gold standard for the diagnosis and treatment of intrauterine pathologies (Gkrozou et al., 2015, 2020; Di Spiezio Sardo et al., 2016). Technological advancements, including smaller-diameter scopes with operative channels and the use of saline distension media, have greatly simplified hysteroscopy, making it more patient-friendly and enabling outpatient procedures without the need for cervical dilation or analgesia (Campo et al., 2005, 2018; Carugno et al., 2021).\nAs with other specialized diagnostic procedures, the use of hysteroscopy should be guided by specific clinical indications and diagnostic objectives. Reproductive disorders, such as infertility, recurrent pregnancy loss, late miscarriage, and repeated ART failures, represent common indications, requiring evaluation by operators with expertise in reproductive medicine. In patients with reproductive disorders, hysteroscopy provides valuable information on the vagina, cervix, cervical canal, uterine cavity, endometrium, and tubal ostia. It should be regarded not merely as an anatomical inspection, but as a comprehensive functional assessment of factors relevant to reproduction, as well as a tool that may improve the performance of ARTs (e.g. resolution of cervical canal stenosis, anatomical assessment for embryo transfer), specially in patients experiencing recurrent implantation failure (ESHRE Working Group on Recurrent Implantation Failure et al., 2023). Among its key advantages, the procedure enables detailed assessment of endometrial morphology and its concordance with the"
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ailure (ESHRE Working Group on Recurrent Implantation Failure et al., 2023). Among its key advantages, the procedure enables detailed assessment of endometrial morphology and its concordance with the menstrual phase, while allowing the identification of common congenital and acquired uterine abnormalities, including uterine malformations, niches, fibroids, and intrauterine adhesions (IUAs). Hysteroscopy also permits a limited evaluation of tubal patency through indirect visualization of the morphological and dynamic characteristics of the tubal ostia, potentially revealing infertility-related factors that may escape detection by ultrasound. Overall, hysteroscopy represents a technically refined procedure with substantial diagnostic value.\nDespite its widespread use in women with reproductive disorders, no standardized framework currently exists for reporting of hysteroscopic findings. This lack of uniformity may limit the utility of the procedure and contribute to substantial heterogeneity among operators and centers. As a result, the reproducibility of hysteroscopy is limited, making it difficult to conduct robust studies that define its prognostic value in specific patient subgroups.\nIn recent years, progress has been made toward harmonizing hysteroscopic terminology at the global level, based on expert consensus (Carugno et al., 2021). However, no comparable scientific efforts have been directed toward standardizing the execution and reporting of diagnostic hysteroscopy in women with reproductive disorders. Given its potential global value, there is an urgent need for a"
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ts have been directed toward standardizing the execution and reporting of diagnostic hysteroscopy in women with reproductive disorders. Given its potential global value, there is an urgent need for a scientifically validated and universally accepted framework.\nTo address this gap, a joint working group was established, composed of representatives from the European Society for Gynaecological Endoscopy (ESGE), the ESHRE, and the International Federation of Fertility Societies (IFFS). The objective of the established working group was to develop a structured reporting of diagnostic hysteroscopy findings in women with reproductive disorders. The overarching objective was to standardize terminology and facilitate global adoption of this framework in both clinical practice and research settings. The present document represents the outcome of this collaborative effort."
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 3,
+      "section_title": "Organizational framework and participants",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This project was implemented as an international, multidisciplinary consensus initiative jointly endorsed by three leading organizations in the field of reproductive medicine and gynecological endoscopy: the ESGE, the ESHRE, and the IFFS.\nA total of 17 experts were nominated by the three societies based on recognized expertise in hysteroscopy and reproductive medicine, as well as significant academic contributions to the field. To strengthen the global relevance of the consensus, experts were selected to ensure representation from diverse geographic regions."
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 4,
+      "section_title": "Draft development and consensus methodology",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "A preliminary draft of a structured hysteroscopy recording template was prepared by a steering committee composed of three members (U.C., A.Vit., A.A.) and critically revised by one (G.G.). This draft was developed following a critical review of the current literature and existing recording systems in gynecology and served as the basis for the consensus process. The consensus process was completed in two virtual meetings and one final round of written feedback. The entire process was conducted between July 2025 and February 2026. After finalizing the reporting template, the manuscript was prepared by U.C. and G.G. and sent for comments and final approval by the members of the working group.\nTo refine and validate the draft template, we adopted the virtual Nominal Group Technique (vNGT), a structured consensus-building method designed to ensure equal contribution from all participants (Khurshid et al., 2023)."
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 5,
+      "section_title": "Step 1: Silent generation of comments",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Each expert independently reviewed the draft template and documented its strengths, limitations, and potential modifications."
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 6,
+      "section_title": "Step 2: Round-Robin sharing",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "During a moderated video conference, each participant in turn presented a proposed modification. All suggestions were recorded without immediate discussion until the full set of comments was collected."
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 7,
+      "section_title": "Step 3: Structured discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Each proposed modification was then discussed by the group to ensure clarity, avoid redundancy, and consolidate overlapping proposals. The discussion was moderated to maintain focus and equitable participation."
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 8,
+      "section_title": "Step 4: Voting and ranking",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "All participants subsequently rated each proposed modification anonymously using an electronic survey tool (five-point Likert scale: strongly disagree to strongly agree). A predefined threshold of ≥75% agreement (scores 4–5) was required for inclusion. Items with <50% agreement were excluded, whereas those with 50–74% agreement were revised and re-discussed before re-voting in the same session."
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 9,
+      "section_title": "Step 5: Consolidation",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The steering committee synthesized the voting outcomes, integrated approved modifications, and produced a revised version of the recording template. This version was circulated electronically among all 17 experts for final written comments. At this stage, only minor editorial adjustments were accepted, and no new items were introduced.\nThe final text was reviewed and approved by the ESGE Academic Faculty, ESHRE, and IFFS Executive Committees."
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 10,
+      "section_title": "Ethical considerations",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "As this initiative did not involve patient recruitment or the collection of clinical data, formal ethical approval was not required. Nonetheless, the process was conducted in full compliance with the principles of transparency, inclusivity, and respect for intellectual contributions, following Good Consensus Practice recommendations for scientific societies (Brouwers et al., 2010)."
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 11,
+      "section_title": "Development of the structured reporting template",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "To ensure a comprehensive and reproducible evaluation of uterine anatomy and pathology in women with reproductive disorders, a structured hysteroscopic reporting template was developed. The report is organized into five sections, each systematically capturing patient characteristics, procedural findings, and pathological observations.\nA total of 35 items were reviewed (Supplementary Data File S1). Among these, 17 (48.6%) were approved unanimously, and 18 (51.4%) required modification following group discussion before final approval (Supplementary Data File S2)."
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 12,
+      "section_title": "Hysteroscopic report",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The structured reporting template for hysteroscopic procedures in women with reproductive disorders (Fig. 1) includes the following."
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 13,
+      "section_title": "Patient characteristics",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The initial section records baseline demographic and reproductive data, including age, anthropometric parameters (height, weight), hormonal profile (anti-Müllerian hormone: AMH), (follicle-stimulating hormone: FSH), and menstrual history. It further includes previous hysteroscopic or uterine interventions (e.g. cesarean section, myomectomy, conization, uterine artery embolization) and possible previous infections (e.g. pelvic inflammatory disease—PID). Reproductive anamnesis, including infertility, previous implantation failures, gravidity, parity, miscarriages/abortions (with or without dilation and curettage), and preterm deliveries, are also reported. Indications for hysteroscopy (baseline assessment, failed ART attempts, and pregnancy losses) are specified, together with relevant imaging findings from ultrasound or MRI."
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 14,
+      "section_title": "Vagina, cervix, and cervical canal",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The second section addresses the anatomical and pathological findings in the vagina, cervix, and cervical canal.\nPotential vaginal anomalies are listed as: longitudinal non-obstructive or obstructive vaginal septum, transverse septum, others (Grimbizis et al., 2013).\nCervical morphology and orientation/course of the endocervical canal (anteverted, axial, retroverted) are documented, along with potential abnormalities such as congenital malformation (single cervix with cervical septum or double cervix) (Grimbizis et al., 2013; Catena et al., 2025a), intracervical synechiae, or stenosis of the internal or external uterine orifice. Cervical lesions, if present also should also be described.\nCongenital anomalies of the vagina and the cervix follow the ESGE/ESHRE classification system (Grimbizis et al., 2013, 2016)."
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 15,
+      "section_title": "Uterine cavity",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "As a first step, the difficulty in accessing the uterine cavity should be reported; if the access to the uterine cavity is not possible, explanation of the reason why is required. Evaluation of the uterine cavity includes distension quality (optimal/non-optimal), wall irregularities, uterine orientation (anteverted, axial, retroverted), and overall uterine morphology. The presence of foreign bodies or fluid in the uterine cavity is also documented.\nRegarding uterine morphology, the report may include a diagnostic suspicion of a dysmorphic uterus (T-shaped or Y-shaped), unicorporeal uterus, or other (e.g. I-shaped, infantilis) (Grimbizis et al., 2013, 2016; Pacheco et al., 2019, 2025). Further differential diagnoses (e.g. between septate uterus and bicorporeal uterus) cannot be made based solely on intrauterine hysteroscopic visualization (Grimbizis et al., 2016). In the hysteroscopic report, the description of the fundal indentation is also required following the ESHRE/ESGE classification system: partial (including also the indentation length) or complete. In case of fundal indentation, a 3D ultrasound examination is recommended, as only the combination of hysteroscopy and 3D ultrasonography ensures the highest diagnostic accuracy (Grimbizis et al., 2016; Campo et al., 2018)."
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 16,
+      "section_title": "Endometrial features",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "A dedicated section focuses on findings from endometrium.\nIt is recommended to describe whether the endometrium appears synchronous with the phase of the menstrual cycle or consistent with an ongoing hormonal therapy, if any.\nThe following abnormal findings, if present, should be described (Di Spiezio Sardo and Campo, 2021): hypotrophic endometrium; diffuse polypoid thickening; focal polypoid thickening; highly vascularized endometrium; easily bleeding areas; strawberry pattern; cystic dilations of the uterine glands; micropolyps; stromal edema; microcalcifications; ulcerated areas; crumbly consistency; haemorrhagic cysts; small opening on the surface; endometrial vascular dystrophia; endometrial compaction; and/or other.\nThis section additionally records intrauterine lesions. Polyps are described according to morphology (pedunculated, sessile), position on the uterine walls (anterior, posterior, lateral right, lateral left), location (fundus, corpus, isthmus), and dimensions.\nFibroids are classified following the FIGO system (Type 0 to Type 2) (Munro et al., 2011), with systematic documentation on wall involvement, (anterior, posterior, lateral right, lateral left), location (fundus, corpus, isthmus), and size. Suspicion of Type 3 lesions might also be reported.\nSuspected malignant findings are categorized as focal or diffuse lesions, with quantification of cavity involvement (<50% vs >50%) and potential extension toward the myometrium or cervix (Di Spiezio Sardo and Campo, 2021).\nIUAs are classified by site (central, lateral, cornua), extent (less than one third, more tha"
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 16,
+      "section_title": "Endometrial features",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "(<50% vs >50%) and potential extension toward the myometrium or cervix (Di Spiezio Sardo and Campo, 2021).\nIUAs are classified by site (central, lateral, cornua), extent (less than one third, more than one third, or more than two thirds, >1/3, >2/3 of the cavity), and consistency (filmy vs dense) (AAGL-ESGE, 2017).\nIsthmocele is described according to its location from the internal uterine os (isthmus or cervix), classification (simple niche, simple niche with one branch, complex niche), and size (small, medium, large, extreme) (Min et al., 2024). Additional characteristics are fluid/blood retention and vascularization.\nOther intrauterine pathologies, such as retained products of conception (RPOC) or foreign bodies, are also documented when present. The size and the location of RPOCs may be specified in the report (De Wilde et al., 2024)."
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 17,
+      "section_title": "Tubal ostia",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The characteristics of right and left tubal ostia are reported, together with the presence of adhesions, polyps, or abnormal vascularization."
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 18,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The development of a structured template for reporting diagnostic hysteroscopy findings in women with reproductive disorders represents an important step toward standardization in the standardization of reproductive diagnostics. This initiative provides a consensus-based tool designed to improve consistency across centers, enhance communication among clinicians, and facilitate the design of robust scientific studies. In this section, we discuss the rationale and evidence supporting the inclusion of each section and item within the final report."
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 19,
+      "section_title": "Patient characteristics",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Accurate documentation of baseline characteristics is essential for stratifying patients and evaluation of hysteroscopic findings. Age, BMI, hormonal profile (AMH, FSH), and reproductive history have all been shown to impact endometrial receptivity and treatment outcomes (ESHRE Guideline Group on Ovarian Stimulation et al., 2026). Previous uterine surgery (e.g. myomectomy, cesarean section) or infections (e.g. PID) are relevant as they may predispose to IUAs or niche formation (Hooker et al., 2022). Although that information is usually included in the patient’s main records and inclusion in the hysteroscopy report might be a duplication, the working group considers that it is important to be included in the record due to their clinical significance, and as a way to avoid ignoring them."
+    },
+    {
+      "chunk_index": 24,
+      "section_index": 20,
+      "section_title": "Vagina, cervix, and cervical canal",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The evaluation of vaginal and cervical anomalies is necessary to identify congenital malformations or structural barriers that may hinder conception or IVF procedures. Cervical anomalies such as stenosis or synechiae can interfere with embryo transfer or sperm migration (Di Spiezio Sardo et al., 2016). Cervical duplications and septa may also indicate Müllerian anomalies (Grimbizis et al., 2013; Parodi et al., 2022).\nVaginal anomalies, although rare, may include longitudinal non-obstructive or obstructive septa and transverse vaginal septa. These anomalies can have significant implications for reproductive outcomes and may be associated with obstructive symptoms, hematocolpos, or dyspareunia. Importantly, their identification can suggest the presence of more complex Müllerian anomalies (Acién and Acién, 2016).\nDifferentiating between a single cervix with a cervical septum and true cervical duplication is crucial for accurate diagnosis and management planning (Smith et al., 2014). This distinction cannot be made solely by hysteroscopy but requires integration with clinical and imaging data (Miller et al., 2021). The combined use of hysteroscopy, transvaginal ultrasound, and 3-dimensional imaging enhances the diagnostic accuracy in distinguishing these conditions (Grimbizis et al., 2016; Pozzati et al., 2023; Catena et al., 2025a). In cases of a single cervix with a septum, hysteroscopy may reveal a central longitudinal ridge without duplication of cervical canals, whereas true duplication will typically present as two distinct cervical orifices, often associated with complet"
+    },
+    {
+      "chunk_index": 25,
+      "section_index": 20,
+      "section_title": "Vagina, cervix, and cervical canal",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "roscopy may reveal a central longitudinal ridge without duplication of cervical canals, whereas true duplication will typically present as two distinct cervical orifices, often associated with complete uterine septum or bicorporeal uterus."
+    },
+    {
+      "chunk_index": 26,
+      "section_index": 21,
+      "section_title": "Uterine cavity",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Documenting any difficulties in accessing uterine cavity is important for procedures like embryo transfer (D’Angelo et al., 2022). Uterine cavity shape anomalies, such as T-shaped or Y-shaped uterus, were reported as potential factors impairing fertility and pregnancy outcomes; the need for more solid data makes their reporting useful for further research (Di Spiezio Sardo et al., 2020). Further subclassification of dysmorphic uteri, including T-shaped, Y-shaped, I-shaped, and uterus infantilis, has been proposed in recent years, with an increasing need for simultaneous hysteroscopic and ultrasound evaluation of the cavity (Pacheco et al., 2019, 2025; Ludwin et al., 2020). Furthermore, hysteroscopy alone cannot differentiate between septate bicorporeal uterus and/or bicorporeal septate uterus underlining the need of applying 3D ultrasound to improve diagnostic precision (Grimbizis et al., 2016; Ludwin et al., 2018). This combined approach is supported by the concept of the digital hysteroscopic clinic, where real-time hysteroscopy and 3-dimensional ultrasound are employed synergistically to enhance diagnostic accuracy (Campo et al., 2018).\nCongenital uterine anomalies are well-documented factors impairing reproductive outcome despite an existing debate for the need of their treatment (Venetis et al., 2014; Grimbizis et al., 2020; ESHRE Guideline Group on RPL et al., 2023; World Health Organisation Guideline Development Group for Infertility et al., 2026). Thus, the documentation of fundal indentation characteristics by hysteroscopy is extremely important in cases of women w"
+    },
+    {
+      "chunk_index": 27,
+      "section_index": 21,
+      "section_title": "Uterine cavity",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Health Organisation Guideline Development Group for Infertility et al., 2026). Thus, the documentation of fundal indentation characteristics by hysteroscopy is extremely important in cases of women with infertility and/or impaired pregnancy outcomes (Grimbizis, 2019)."
+    },
+    {
+      "chunk_index": 28,
+      "section_index": 22,
+      "section_title": "Endometrial features",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "A comprehensive description of endometrial appearance is a key feature in this consensus. Several hysteroscopic patterns have been associated with endometrial dysfunction, endometritis, or implantation failure. For example, the presence of micropolyps, stromal edema, or increased vascularity has been correlated with chronic endometritis (Bouet et al., 2016; Li et al., 2024). Glandular-cystic changes and irregular vascular patterns may indicate hormonal imbalance or underlying endometrial pathology. The recognition of endometrial post-ovulatory compaction has recently been proposed as a marker of receptivity (Gkrozou et al., 2020).\nEndometrial polyps are associated with abnormal uterine bleeding and infertility, with evidence suggesting improved implantation and pregnancy rates following hysteroscopic polypectomy in selected patients (Spiewankiewicz et al., 2003; Pérez-Medina et al., 2005). Their systematic documentation by size, morphology (sessile or pedunculated), and location is fundamental for evaluation of their clinical impact and management.\nSubmucosal fibroids are linked to impaired implantation and increased miscarriage rates. Their classification using the FIGO system (Type 0 to Type 2 for submucosal types) allows reproducibility and better surgical planning (Munro et al., 2011). Studies have demonstrated improved reproductive outcomes following hysteroscopic myomectomy in women with symptomatic submucosal fibroids (Pritts et al., 2009, 2024; Roy et al., 2010). FIGO type 3 fibroids, which are entirely intramural but overlying the endometrium, are increasingly reco"
+    },
+    {
+      "chunk_index": 29,
+      "section_index": 22,
+      "section_title": "Endometrial features",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "my in women with symptomatic submucosal fibroids (Pritts et al., 2009, 2024; Roy et al., 2010). FIGO type 3 fibroids, which are entirely intramural but overlying the endometrium, are increasingly recognized as potentially relevant in the context of infertility (Favilli et al., 2023). Although they do not distort the endometrial cavity per se, some studies have suggested a possible detrimental effect on implantation due to their proximity to the endometrial–myometrial interface (Etrusco et al., 2023; Favilli et al., 2023). The management of Type 3 fibroids remains controversial, with ongoing debate regarding the indication for surgical removal in asymptomatic women seeking fertility treatment. Their potential documentation in hysteroscopic reports, as they are only partially visible by alterations in the overlying endometrium, is important for their management.\nAlthough rare, the systematic recording of suspicious endometrial lesions is necessary to guide timely histological sampling and further oncological evaluation. Descriptors such as friability, ulceration, and abnormal vascularity are established warning signs of atypical hyperplasia or malignancy (De Angelis et al., 2013). Additional hysteroscopic features associated with endometrial neoplasia include irregular endometrial thickening, papillary excrescences, necrotic or hemorrhagic areas, and spontaneous bleeding upon touch. The presence of atypical vascular patterns, such as densely packed, irregular, or chaotic vessels, may further raise the index of suspicion (Di Spiezio Sardo and Campo, 2021), and when observed in"
+    },
+    {
+      "chunk_index": 30,
+      "section_index": 22,
+      "section_title": "Endometrial features",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ch. The presence of atypical vascular patterns, such as densely packed, irregular, or chaotic vessels, may further raise the index of suspicion (Di Spiezio Sardo and Campo, 2021), and when observed in the context of abnormal uterine bleeding, they have been correlated with an increased risk of endometrial cancer (Clark et al., 2002). Early recognition of these findings during hysteroscopy, followed by targeted biopsy, significantly improves the diagnostic accuracy and enables early oncological referral. Moreover, in selected cases of early-stage endometrial cancer, particularly in young women with reproductive desires, accurate hysteroscopic assessment, and standardized documentation of lesion characteristics may support timely decision-making for fertility-sparing treatment. Recent evidence underscores the importance of detailed endometrial evaluation to guide conservative management strategies (Rodolakis et al., 2023; Catena et al., 2025b).\nIUAs, commonly resulting from infection or trauma (e.g. post-curettage), are a well-recognized cause of infertility, amenorrhea, and miscarriage, due to distortion of the uterine cavity and impairment of endometrial function (Grimbizis et al., 2021; Hanstede et al., 2021). Accurate description of IUA location, extent (<1/3, 1/3–2/3, >2/3 of the cavity), and consistency (filmy vs dense) is essential and reflects the parameters used in established classification systems such as those originally proposed by March and adopted by the American Society of Reproductive Medicine (March, 2011), and further supported by international guidelines ("
+    },
+    {
+      "chunk_index": 31,
+      "section_index": 22,
+      "section_title": "Endometrial features",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "lished classification systems such as those originally proposed by March and adopted by the American Society of Reproductive Medicine (March, 2011), and further supported by international guidelines (AAGL-ESGE, 2017).\nHysteroscopic adhesiolysis remains the gold standard for both diagnosis and treatment of IUA, allowing direct visualization and targeted lysis of adhesions under vision with restoration of cavity anatomy. Evidence consistently shows that hysteroscopic adhesiolysis can restore normal menstrual function and improve fertility outcomes, with conception rates reported to exceed 40% following effective treatment in infertility cohorts (Yu et al., 2008; Hanstede et al., 2021; Munro et al., 2025).\nRecent retrospective analyses also report encouraging pregnancy and live birth rates following adhesiolysis in women with recurrent pregnancy loss and IUA (Hanstede et al., 2021; Qiao et al., 2025). The severity of adhesions significantly influences success, with mild disease having the most favorable reproductive prognosis (Grimbizis et al., 2021; Hanstede et al., 2021; Munro et al., 2025).\nIn addition to surgical technique, the use of mechanical barriers and anti-adhesion gels, as well as second-look hysteroscopy, has been advocated to reduce recurrence rates and improve reproductive outcomes (Grimbizis et al., 2021; Vitale et al., 2022).\nThe growing recognition of isthmocele (uterine niche at the site of cesarean section scar) and its impact on implantation failure, abnormal bleeding, and miscarriage risk justifies its detailed inclusion in hysteroscopic reports. Recent e"
+    },
+    {
+      "chunk_index": 32,
+      "section_index": 22,
+      "section_title": "Endometrial features",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "(uterine niche at the site of cesarean section scar) and its impact on implantation failure, abnormal bleeding, and miscarriage risk justifies its detailed inclusion in hysteroscopic reports. Recent evidence has emphasized its role in reproductive failure and outlined classification systems based on size, residual myometrial thickness, and anatomical complexity (Gubbini et al., 2011; Tower and Frishman, 2013; Klein Meuleman et al., 2023; Min et al., 2024). Hysteroscopic evaluation allows visualization of the defect, associated fluid retention, and vascular abnormalities, which may interfere with embryo implantation or favor endometritis (Dokras et al., 2025)."
+    },
+    {
+      "chunk_index": 33,
+      "section_index": 23,
+      "section_title": "Tubal ostia",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Though hysteroscopy does not directly assess tubal patency, the evaluation of the ostia and surrounding areas can reveal signs of prior salpingitis, occlusion, or peritubal adhesions. Recent studies have proposed that tubal ostial abnormalities may correlate with tubal infertility and reduced IVF success (Pérez-Milán et al., 2025)."
+    },
+    {
+      "chunk_index": 34,
+      "section_index": 24,
+      "section_title": "Strengths and limitations",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "A major strength of this consensus-based template is its ability to bridge the gap between clinical practice and research. By promoting standardized data collection, the structured report enhances not only diagnostic reproducibility but also facilitates the creation of multicenter registries and prospective studies exploring correlations between hysteroscopic findings and reproductive outcomes.\nThe proposed record may also play a pivotal role in training and certification of hysteroscopists, enabling objective evaluation of procedural completeness and reporting accuracy. Furthermore, its adoption may help reduce inter-operator variability, a known limitation in the interpretation of hysteroscopic images and terminology (Carugno et al., 2021).\nHowever, several limitations should be acknowledged. First, although the template is grounded in available literature and expert consensus, the clinical significance, and prognostic impact of all recorded hysteroscopic findings have not been conclusively established. Some abnormalities included in the structured report, particularly subtle endometrial patterns or minor morphological variations, may not yet have robust evidence demonstrating a direct causal relationship with infertility or adverse reproductive outcomes. Therefore, the inclusion of these items should be interpreted as a comprehensive documentation strategy rather than as confirmation of proven clinical relevance.\nSecond, the consensus reflects expert opinion and structured discussion rather than prospective validation studies. The ultimate value of the reporting system w"
+    },
+    {
+      "chunk_index": 35,
+      "section_index": 24,
+      "section_title": "Strengths and limitations",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "firmation of proven clinical relevance.\nSecond, the consensus reflects expert opinion and structured discussion rather than prospective validation studies. The ultimate value of the reporting system will depend on its application in real-world settings and on future research assessing interobserver agreement, feasibility, and correlation between specific hysteroscopic findings and reproductive prognosis, particularly in IVF cycles.\nFuture research should focus on validating the predictive value of individual items, determining which findings carry independent prognostic significance, and refining the template accordingly based on outcome-driven evidence."
+    },
+    {
+      "chunk_index": 36,
+      "section_index": 25,
+      "section_title": "Conclusions",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This international consensus developed by ESGE, ESHRE, and IFFS provides the first structured framework for reporting diagnostic hysteroscopy in women with reproductive disorders. The final template includes comprehensive clinical, anatomical, and pathological parameters based on literature and expert validation.\nThe standardized approach promotes consistent data collection across centers to enhance the value of hysteroscopy in fertility evaluation. It represents a pragmatic tool for clinical care, research, and educational purposes, with the potential to inform predictive models and digital health integration. Its adoption is recommended in both routine clinical settings and IVF programs.\nFuture work will focus on the implementation of the structured report across diverse healthcare systems, translation into additional languages, and validation through prospective outcome studies."
+    }
+  ]
+}

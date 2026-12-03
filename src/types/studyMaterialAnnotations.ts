@@ -5,6 +5,8 @@ export type HighlightStyle = 'highlight' | 'underline' | 'strikethrough';
 export interface StudyHighlight {
   id: string;
   materialId: string;
+  materialMode?: 'summary' | 'book';
+  sectionId?: string | null;
   userId?: string | null;
   textQuote: string;
   color: HighlighterColor;

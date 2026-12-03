@@ -1,0 +1,1948 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T20:31:04+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "64b4da1c92b296d5c4f00fd4a9e721c0a959e1ea2c7578695dc3ddc16326afc2",
+  "page_count": 1,
+  "character_count": 24814,
+  "metadata": {
+    "id": "gl_dir_p2_22",
+    "checklist_id": "DIR-P2-22",
+    "slug": "dir-p2-22-diretrizes-sbccp-nccn-tumores-de-cabeca-e-pescoco-nodulos-cervicais-e-traqueostomia",
+    "title": "Defining physician acceptance of radiosensitivity testing for guiding therapeutic interventions in head and neck cancer: A Delphi consensus study",
+    "organization": "SBCCP / NCCN",
+    "category": "sociedade_br",
+    "priority": "P2",
+    "target_edition": "2024/2025",
+    "original_language": "pt-BR",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13266027/",
+    "doi": "10.1016/j.ctro.2026.101208",
+    "especialidade": "Cirurgia Geral",
+    "tema": "Cabeça e Pescoço",
+    "local_pdf_path": null
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Delphi consensus assessed clinical maturity of radiosensitivity testing in HNC. Experts agreed that biomarkers are not ready for routine treatment adaptation. Conditional use was supported only within prospective clinical trials. Supportive care practices showed high expert agreement. Study defines a translational pathway for biomarker integration. Keywords: Head and neck cancer, Radiotherapy, Radiosensitivity testing, Biomarker, Consensus, Clinical trial Radiosensitivity biomarkers hold promise for personalized radiotherapy but their clinical maturity and acceptability remain uncertain in head and neck cancer (HNC). This study assessed expert consensus on the potential integration of radiosensitivity testing and Normal Tissue Complication Probability (NTCP) modeling to inform therapeutic and supportive decisions. A Delphi consensus survey was conducted among HNC specialists to evaluate perceptions of clinical applicability, validation requirements, and integration of radiosensitivity testing to guide therapeutic interventions, including test-guided treatment modifications and combination with NTCP models. A clear distinction emerged between supportive-care interventions and radiosensitivity test-guided treatment adaptations. Experts agreed that the current level of maturity of radiosensitivity biomarkers and NTCP modeling does not support major changes to primary treatment decisions outside clinical trials. Ten statements reached consensus, including IMRT as standard, individualized nutritional follow-up, and post-treatment surveillance as routine practice; one reached rejection. Partial agreement was observed for radiosensitivity testing in complex cases and for proton referral in high-risk patients, while preventive gastrostomy showed no consensus. Supportive-care measures were consistently considered acceptable in routine practice, whereas biomarker-guided treatment adaptations were mainly supported within clinical trials. External validation confirmed high concordance for supportive-care items and moderate support for trial-based biomarker-guided strategies. Experts considered radiosensitivity testing and NTCP modeling as promising yet not ready for routine therapeutic decision-making. Supportive-care interventions are widely accepted in routine HNC practice, whereas radiosensitivity test-guided treatment adaptations remain investigational and should currently be evaluated within clinical trials."
+    },
+    {
+      "section_index": 2,
+      "title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Despite advances in radiation therapy (RT) planning, delivery, systemic combinations, and supportive care, radiation-induced toxicities remain a major challenge/concern in head and neck cancer (HNC) [1]. Acute toxicities can disrupt RT delivery, leading to unscheduled interruptions, which facilitates tumor repopulation and worsens local control [2]. Long-term sequelae, including dysphagia, xerostomia, fibrosis, osteoradionecrosis, or chronic pain, may compromise essential functions, markedly impair quality of life, and impose substantial societal costs. These toxicities are only partly explained by dosimetric parameters. Clinical observations suggest that severe over-reactions reflect substantial inter-individual variability in normal tissue radiosensitivity, which current radiobiological models poorly capture [3].\nOver recent decades, numerous assays have attempted to measure individual radiosensitivity. Building on these advances, precision radiotherapy seeks to incorporate biological variability into treatment planning, with the dual goal of reducing toxicity and enabling tumoricidal dose delivery in situations where conventional radiotherapy would be limited [4]. In this context, pre-treatment biomarkers of radiosensitivity could inform individualized risk-adapted care pathways, including modifications in dose or fractionation, modifications in volumes, selection of radiation modality, prioritization of proton therapy, or reinforcement of supportive interventions [5]. However, clinical adoption requires robust evidence of predictive value and a clear framework on how such test results should guide treatment adaptation.\nHistorically, several assays explored the biological basis of radiosensitivity [6]. Early fibroblast-based assays (clonogenic survival, micronuclei, comet assay) suggested inter-patient differences but suffered from limited reproducibility and scalability, precluding clinical implementation [7]. Molecular assays have gained traction [8]. Decades of research have demonstrated biological plausibility, from early fibroblast survival assays [9] to more recent molecular approaches based on DNA damage response pathways [5]. The translational COPERNIC program demonstrated that impaired nucleoschuttling of phosphorylated ATM (Ataxia Telangiectasia Mutating) after irradiation correlated with clinical over-reactions [10]. The Radiation-Induced Lymphocyte Apoptosis (RILA) assay quantifies CD8 T-cell apoptosis after ex vivo irradiation [11]. In a large multicenter breast cancer cohort (>500 patients), higher CD8-RILA predicted a lower incidence of late breast fibrosis [12]. Genomic approaches have identified single nucleotide polymorphisms (SNPs) associated with toxicity. In HNC, rs861639, rs1800469, and rs1801321 were associated with acute dermatitis in a recent meta-analysis, although effect sizes were modest [13]. Other SNPs of genes involved in DNA repair (ERCC1 and ERCC5) and apoptosis (MDM2 and TP53) were associated with the severity of radiation-related side-effects (dermatitis, fibrosis, xerostomia, osteoradionecrosis) in HNC patients (Borchiellini et al., 2017). Proteomic and cytokine-based biomarkers, such as AK2 for fibrosis or TGF-β1 trajectories in lung RT, also show biological plausibility but remain insufficiently validated for routine practice [5].\nRecently, phospho-ATM quantification emerged as a candidate marker [14], and translational development led to RadioDtect®, a blood-based assay derived from the ATM pathway [14]. Early studies suggested that when combined with Normal Tissue Complication Probability (NTCP) models, RadioDtect® improved prediction of acute and late toxicity in HNC, representing one of the first attempts to combine dosimetry and biology in clinical practice [15].\nFor radiosensitivity testing to be clinically meaningful, an actionable alternative must exist. In RT, actionable alternatives include modifying the dose or fractionation schedule, substituting concurrent agents, or offering proton therapy when NTCP models show a demonstrable dosimetric advantage and potential side-effect avoidance [16]. This question is particularly relevant in the current context of clinical equipoise regarding proton therapy. While a recent U.S. randomized trial reported encouraging outcomes, suggesting clinically meaningful benefits and renewed interest in broader implementation, a contemporaneous British trial failed to demonstrate a significant advantage, thereby reinforcing ongoing uncertainty [17], [18]. Together, these contrasting findings highlight the need for careful patient selection, rigorous trial design, and continued comparative research before definitive conclusions can be drawn regarding the role of proton therapy. They also support the rationale for ongoing and future trials investigating toxicity reduction strategies with proton therapy compared with IMRT.\nSupportive interventions can also be intensified according to radiosensitivity profiles, including proactive swallowing therapy, prophylactic gastrostomy or nasogastric tube, dietary optimization, and photobiomodulation. The challenge is not only to establish predictive accuracy but also to define how clinicians should respond to test results in real-world settings.\nTo clarify these questions, consensus-based methods provide a structured approach to explore expert opinion. The Delphi process, by anonymizing responses and iteratively refining statements across multiple rounds, provides a robust framework to identify areas of agreement, clarify controversial practices, and set research priorities [19]. The present Delphi study aimed to determine the perceived clinical value and appropriate indications of the use of radiosensitivity testing in patients with HNC, focusing on situations where testing could meaningfully guide treatment adaptation or supportive care."
+    },
+    {
+      "section_index": 3,
+      "title": "Delphi design and objectives",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A modified Delphi consensus was conducted to identify clinical situations in which an ATM-related radiosensitivity test could justify adapting treatment in patients at increased risk of radiation-induced toxicities. The process followed established Delphi methodology, based on iterative anonymous scoring with controlled feedback [19], and applied the 2016 Haute Autorité de Santé (HAS) consensus definitions for agreement, disagreement, and absence of consensus, supplemented by the proportion of raters showing strong agreement (https://www.has-sante.fr/upload/docs/application/pdf/2011–11/guide_methodologique_cf_40_pages_2011-11-03_15-40-2_278.pdf). The primary outcome was the set of statements reaching consensus in favor. Secondary outcomes included mapping results to potential clinical actions—such as proton referral, systemic therapy adjustment, and supportive interventions—and identifying research priorities for prospective validation in test-positive patients."
+    },
+    {
+      "section_index": 4,
+      "title": "Panel composition",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "According to HAS guidance, Delphi processes do not require formal power calculations; a steering committee of 5–8 members and a panel of approximately 15 raters are considered sufficient for content validity.\nA multidisciplinary panel was purposively recruited from French centers with expertise in HNC and normal-tissue toxicity, including radiation oncologists, medical oncologists, and medical physicists/dosimetrists. Eligibility required at least 5 years of post-training experience and current clinical practice in HNC. Thirteen experts participated in both rounds, representing diverse institutions (university hospitals, cancer centers, private clinics and proton centers) and balanced gender distribution.\nTo ensure broader validation and representativeness, a second independent panel of 30 radiation oncologists and head and neck surgeon was later invited to review and score the final consensus statements anonymously.\nParticipation was voluntary and anonymous, and all participants gave informed agreement for data use."
+    },
+    {
+      "section_index": 5,
+      "title": "Development of statements",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Using a scoping review and structured discussion, the steering committee examined a wide range of potential interventions. Some options were judged unethical or impractical (for example, omission of image guidance or selection among IMRT techniques) and were excluded. Decision statements and clinical vignettes were then formulated across four domains: (1) modality selection and plan adaptation, including photon IMRT versus proton therapy, consideration of MR-Linac, and robust/NTCP-driven plan adaptation; (2) concurrent systemic therapy, including switching from high-dose cisplatin to weekly or split-dose schedules, or to non-cisplatin regimens in radiosensitive patients; (3) supportive and preventive measures, including swallowing therapy, psychological support, and nutritional follow-up; (4) enteral access strategies, including prophylactic gastrostomy versus nasogastric tube. Statements were worded precisely, with paired versions where appropriate (for example, “if reimbursed” versus “even if not reimbursed”) to explore potential barriers to implementation. Certain statements explicitly referred to an ATM-related radiosensitivity test (RadioDtect®) with pre-specified sensitivity, specificity, and AUC values derived from published validation studies [14], [15]."
+    },
+    {
+      "section_index": 6,
+      "title": "Delphi procedure",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Panelists rated the appropriateness of test-guided interventions on a 9-point Likert scale (1 = strongly inappropriate, 9 = strongly appropriate). Free-text fields captured rationale, feasibility, and implementation caveats. Round 1 consisted of independent online scoring. Between rounds, anonymized feedback was provided, including medians, interquartile ranges, and synthesized comments. Round 2 invited re-rating of all items without consensus in Round 1. Based on feedback from Round 1, several statements, presented side by side with their Round 1 versions in Table 2, were rephrased before Round 2 to improve clarity, reduce ambiguity, and better specify clinical situations. These modifications primarily involved wording refinement and contextual clarification, without altering the underlying clinical intent of the statements. For each statement, median scores, proportions of ratings in the 7–9 and 1–3 ranges, and consensus categories were calculated according to HAS methodology. Consensus in favor was defined as a median ≥ 7 with no rating in the 1–3 range. Rejection consensus was defined as a median ≤ 3 with no rating in the 7–9 range. Lack of consensus was defined as a median of 4–6 or dispersed scores. Provisional consensus (median ≥ 7 with some votes in 1–3) and provisional negative consensus (median ≤ 3 with some votes in 7–9) were also recorded."
+    },
+    {
+      "section_index": 7,
+      "title": "Qualitative analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Free-text comments were analyzed independently by two investigators using inductive thematic analysis to identify barriers (such as reimbursement or logistics) and enablers (such as NTCP model automation). Ambiguities were clarified in subsequent rounds without altering clinical intent."
+    },
+    {
+      "section_index": 8,
+      "title": "Stopping rules and external validation",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Stopping rules were as follows: (1) at least 80% of items reached either positive or negative consensus, or (2) two rounds were completed with stability of medians (absolute change < 1 point for ≥ 80% of items). Following completion of the two Delphi rounds, according to HAS guideline, a broader group of 30 independent reviewers was invited to evaluate the final consensus statements to ensure external validation and broader representativeness. Responses were anonymized; conflicts of interest were declared and managed a priori. Data were hosted on a secure institutional server, and only aggregated results were shared during feedback. Reporting followed HAS recommendations for Delphi consensus studies."
+    },
+    {
+      "section_index": 9,
+      "title": "Panel participation and external validation",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Thirteen experts participated in both Delphi rounds, representing a diverse mix of public (53.9%) and private (38.5%) institutions, with one participant from an associative or research structure (7.7%). The panel included mainly radiation oncologists (61.5%), along with medical oncologists (23.1%) and head and neck surgeons (23.1%). Nearly all reported treating over 100 head and neck cancer (HNC) patients annually, most frequently with oropharyngeal (28.6%) and oral cavity (27.8%) primaries.\nThe external validation panel included 30 independent head and neck specialists, predominantly radiation oncologists (96.7%) and one head and neck surgeon (3.3%), working in public institutions (60.0%) or private clinics (40.0%). Their professional experience ranged from 5 to over 30 years, and half of them managed more than 40 HNC patients per year. Characteristics of both groups are summarized in Table 1."
+    },
+    {
+      "section_index": 10,
+      "title": "Consensus outcomes",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Across the two Delphi rounds, twenty-six statements were evaluated.\nIn the first round, seven statements reached consensus in favor, primarily related to supportive and organizational measures intended to mitigate radiation-induced toxicities. These included the systematic use of nutritional and physiotherapy support, photobiomodulation for toxicity management, and long-term follow-up after pharyngeal irradiation, as well as the adoption of IMRT as the reference technique and dose optimization in cases at risk of osteoradionecrosis. The perceived strength of evidence was deemed sufficient to warrant their routine use, obviating the need for a clinical trial in view of the lack of equipoise concerning their omission (Table 2).\nThirteen additional statements achieved provisional consensus (either positive or negative), mainly concerning test-guided therapeutic adaptations such as proton referral and fractionated or weekly-dose cisplatin for frail patients, while others addressed supportive care (e.g., smoking and alcohol cessation).\nThe remaining items showed no consensus according to predefined HAS criteria. After controlled feedback and re-rating in the second round, four additional statements reached definitive consensus in favor, including the use of a radiosensitivity test in genetically radiosensitive syndromes, its integration within therapeutic trials, proton referral in case of predicted high toxicity risk, and systematic prophylactic gastrostomy in nutritionally frail patients.\nConversely, one statement concerning the anticipated widespread adoption of MR-Linac within five years achieved rejection consensus. In total, ten statements reached final consensus in favor and one was rejected after two rounds. The detailed distribution of median scores, agreement proportions, and consensus categories across both Delphi rounds is presented in Table 2.\nOverall, the results revealed a clear separation between interventions already integrated into routine clinical practice, mainly supportive-care measures, and those requiring further validation, particularly radiosensitivity test-guided treatment adaptations."
+    },
+    {
+      "section_index": 11,
+      "title": "External validation",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Nine statements that had reached full or near-full consensus were submitted for external validation. Among the nine items, full consensus in favor was achieved for individualized nutritional follow-up (median = 9, IQR = 9–9, 100% ratings 7–9) and long-term post-treatment follow-up (median = 9, IQR = 9–9, 93.3% ratings 7–9). Photobiomodulation also reached borderline consensus (median = 7, IQR = 6–9, 63.3% ratings 7–9). Four additional statements obtained provisional consensus in favor, including the prescription of radiosensitivity testing in complex cases (median = 7.5), in osteoradionecrosis-risk situations (median = 7), in genetically radiosensitive syndromes (median = 7), and for proton-therapy referral when a high toxicity risk is predicted (median = 7).\nAdaptation of treatment modality by either IMRT or proton therapy within a therapeutic trial based on test results reached strong consensus (median = 8, 86.7% ratings 7–9), whereas preventive gastrostomy in nutritionally frail patients showed no clear agreement (median = 6). Detailed results, including medians, interquartile ranges, and consensus categories, are presented in Table 3."
+    },
+    {
+      "section_index": 12,
+      "title": "Qualitative results",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Analysis of free comments revealed some recurrent themes influencing acceptance:\nOverall, experts emphasized the need for prospective multicenter validation and standardized reporting of assay performance before any routine clinical adoption."
+    },
+    {
+      "section_index": 13,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This national Delphi consensus highlights a clear distinction between supportive-care interventions, which are widely accepted in routine practice, and radiosensitivity test-guided treatment adaptations, which remain investigational. The strongest consensus was observed for supportive and organizational measures, particularly individualized nutritional follow-up and long-term surveillance, whereas treatment decisions based on radiosensitivity testing elicited more cautious endorsement. This pattern reflects both the importance of toxicity prevention and the current limitations in the validation of radiosensitivity biomarkers for clinical use.\nSeveral statements that reached consensus, including IMRT as the reference technique, individualized nutritional follow-up, and long-term post-treatment surveillance, reflect established good clinical practice rather than the specific contribution of radiosensitivity testing. Their inclusion in the Delphi process nevertheless provided a useful benchmark to contrast interventions already integrated into routine care with biomarker-driven decisions, which remain less mature and more cautiously endorsed.\nThe highest consensus levels were achieved for individualized nutritional management, systematic long-term surveillance and photobiomodulation. This confirms the central role of multidisciplinary supportive care in mitigating radiation-induced sequelae, in line with recommendations from MASCC [20]. Persistent treatment-related sequelae remain a major source of morbidity, with unmet supportive needs reported in over 40% of patients up to several years after treatment completion [21]. These findings reinforce the consensus emerging from the present Delphi process, emphasizing the importance of long-term survivorship programs integrated into routine RT follow-up. Photobiomodulation also received favorable ratings, though with greater variability, likely reflecting heterogeneous experience and the lack of evidence for preventive photobiomodulation.\nBy contrast, test-guided therapeutic adaptation, including the use of a radiosensitivity biomarker to decide proton-therapy referral or systemic therapy modification, achieved only conditional agreement. The current maturity level of radiosensitivity biomarkers was deemed insufficient to justify major primary treatment modifications outside a clinical trial setting. Statements supporting test-guided primary treatment adaptations, such as proton therapy referral versus IMRT, were nevertheless considered relevant. This perception likely reflects, on the one hand, the recent communication of a first positive phase III trial in favor of protons for oropharyngeal cancer (Frank SJ et al., 2025), and, on the other hand, the limited performance of currently available radiosensitivity blood tests and the absence of prospective data supporting their use for treatment guidance. Enhanced predictive performance has been reported for ATM testing when combined with NTCP models [15], representing one of the earliest attempts to integrate biological and dosimetric risk stratification in head and neck cancer. However, available evidence remains restricted to small cohorts, with only moderately discriminative accuracy (AUC typically < 0.8). Consequently, modifying standard treatment pathways based solely on biomarker results appears justifiable primarily within a clinical trial context. The use of blood-based and NTCP modeling has several preliminary demonstrators, including the RadioDtect ATM-test [15] in patients with HNC, or the RILA test [12] in non-HNC populations and candidate SNP panels [13] (Borchiellini et al., 2017), underscoring that these tools, though promising, remain insufficiently validated for clinical decision-making. The present Delphi exercise confirms that radiosensitivity testing and NTCP modeling are perceived as conditionally acceptable, with their use being justified only within therapeutic trials employing validated assays and supported by established reimbursement frameworks.\nThis study has limitations. The expert panel was limited in numbers, yet Delphi methodology prioritizes expertise diversity over sample size, and participants represented all major institutional categories involved in HNC care. The external validation round strengthened the robustness of the results but did not weight responses according to professional experience, which may explain the dispersion observed for some items. Moreover, the statements were anchored to an ATM-related assay (RadioDtect®), which does not capture the full diversity of radiosensitivity biomarkers under investigation, including genomic and proteomic candidates. It will be critical in future years to yield harmonized reporting of assay performance, sensitivity, specificity, and AUC across the different methods.\nDespite these limitations, this Delphi study delineates a pragmatic roadmap for the clinical integration of radiosensitivity testing in patients with HNC. It identifies clinical scenarios in which treatment-guidance based on radiosensitivity testing in patients with HNC would be most acceptable. It also clarifies the conditions for ethical and regulatory implementation, and defines realistic priorities for future research. Next steps include multicenter prospective validation of biological assays combined with NTCP modelling; the development of standardized performance-metrics and reporting guidelines for radiosensitivity tests, and the incorporation of biomarker-based stratification within randomized radiotherapy trials- for example comparing photon and proton therapies. Through these, radiosensitivity testing may evolve from an exploratory research tool into a key component of personalized radiotherapy planning."
+    },
+    {
+      "section_index": 14,
+      "title": "Conclusion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This Delphi study highlights a clear hierarchy of clinical acceptability in HNC radiotherapy: supportive-care measures are already part of standard practice, whereas radiosensitivity-based treatment adaptations remain investigational and should currently be evaluated within clinical trials. These findings provide a pragmatic framework for the stepwise clinical integration of radiosensitivity biomarkers.\nFunding\nSupported by Neolys Diagnostics."
+    },
+    {
+      "section_index": 15,
+      "title": "Declaration of competing interest",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper."
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "Variable",
+        "Criteria",
+        "%Resp",
+        "Median",
+        "Conclusions",
+        "Variable",
+        "Criteria",
+        "%Resp",
+        "Median",
+        "Conclusions"
+      ],
+      "rows": [
+        [
+          "",
+          "1st Round",
+          "",
+          "",
+          "",
+          "",
+          "2nd Round",
+          "",
+          ""
+        ],
+        [
+          "Radiosensitivity testing-driven therapeutic guidance"
+        ],
+        [
+          "As part of managing a patient with head-and-neck cancer, you systematically use a Normal Tissue Complication Probability (NTCP) model for the organs at risk (OARs)",
+          "1–3",
+          "62",
+          "",
+          "Provisional negative consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "31",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "15",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A predictive test yields sensitivity 80% and specificity 53% (PPV = 0.8, NPV = 0.6), and a less-toxic non-standard alternative is available; you would change your practice",
+          "1–3",
+          "15",
+          "5",
+          "Lack of consensus",
+          "A predictive test yields sensitivity = 80% and specificity = 53% (PPV = 0.8, NPV = 0.6), and a less-toxic, non-standard alternative is available; you would change your practice",
+          "1–3",
+          "38",
+          "6",
+          "Lack of consensus"
+        ],
+        [
+          "4–6",
+          "54",
+          "",
+          "4–6",
+          "23",
+          ""
+        ],
+        [
+          "7–9",
+          "31",
+          "",
+          "7–9",
+          "38",
+          ""
+        ],
+        [
+          "If the combination of NTCP + RadioDtect® performs better than the test alone, and you have an easy-to-use tool (automated NTCP), you are ready to use a less-toxic alternative treatment.",
+          "1–3",
+          "62",
+          "3",
+          "Provisional negative consensus",
+          "If the combination of NTCP + RadioDtect® outperforms the test alone and you have an easy-to-use tool (automated NTCP), you are ready to use a less-toxic treatment alternative.",
+          "1–3",
+          "15",
+          "7",
+          "Provisional consensus"
+        ],
+        [
+          "4–6",
+          "31",
+          "",
+          "4–6",
+          "31",
+          ""
+        ],
+        [
+          "7–9",
+          "15",
+          "",
+          "7–9",
+          "54",
+          ""
+        ],
+        [
+          "You would prescribe the radiosensitivity test in the setting of a radiosensitive genetic syndrome, even if it were not reimbursed",
+          "1–3",
+          "7",
+          "6",
+          "Lack of consensus",
+          "You would prescribe the radiosensitivity test in the presence of a radiosensitive genetic syndrome, even if it were not reimbursed.",
+          "1–3",
+          "0",
+          "7",
+          "Consensus in favor"
+        ],
+        [
+          "4–6",
+          "54",
+          "",
+          "4–6",
+          "31",
+          ""
+        ],
+        [
+          "7–9",
+          "39",
+          "",
+          "7–9",
+          "69",
+          ""
+        ],
+        [
+          "With a predictive radiosensitivity test, you would change the treatment modality based on this test within a therapeutic trial",
+          "1–3",
+          "23",
+          "5",
+          "Lack of consensus",
+          "If you had a predictive radiosensitivity test, would you change the treatment modality on the basis of this test within a therapeutic trial?",
+          "1–3",
+          "0",
+          "9",
+          "Consensus in favor"
+        ],
+        [
+          "4–6",
+          "46",
+          "4–6",
+          "15",
+          ""
+        ],
+        [
+          "7–9",
+          "31",
+          "7–9",
+          "85",
+          ""
+        ],
+        [
+          "If a predictive radiosensitivity test indicates that the patient is at high risk of severe toxicity, you would refer the patient for proton therapy on the basis of this test within a therapeutic trial.",
+          "1–3",
+          "8",
+          "7",
+          "Provisional consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "38",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "54",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "You would prescribe the radiosensitivity test in the presence of a known genetic condition, if it were reimbursed and if that condition confers a risk of radiosensitivity.",
+          "1–3",
+          "15",
+          "9",
+          "Provisional consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "0",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "85",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "You would prescribe the radiosensitivity test in the presence of a known genetic condition, even if it were not reimbursed",
+          "1–3",
+          "8",
+          "6",
+          "Lack of consensus",
+          "You would prescribe the radiosensitivity test in the presence of a radiosensitive genetic syndrome, even if it were not reimbursed.",
+          "1–3",
+          "0",
+          "7",
+          "Consensus in favor"
+        ],
+        [
+          "4–6",
+          "54",
+          "",
+          "4–6",
+          "31",
+          ""
+        ],
+        [
+          "7–9",
+          "38",
+          "",
+          "7–9",
+          "69",
+          ""
+        ],
+        [
+          "If you have a predictive radiosensitivity test for osteoradionecrosis, treatment optimization by dose reduction should be systematic whenever oncologically feasible.",
+          "1–3",
+          "0",
+          "7",
+          "Consensus in favor",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "0",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "100",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A radiosensitivity test (with clinically satisfactory performance) should be used as a medical decision aid to optimize treatment.",
+          "1–3",
+          "8",
+          "7",
+          "Provisional consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "23",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "69",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "You would prescribe the radiosensitivity test in complex clinical situations, if it were reimbursed.",
+          "1–3",
+          "0",
+          "7",
+          "Consensus in favor",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "15",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "85",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Treatment strategies for toxicity reduction in locally advanced head and neck cancer"
+        ],
+        [
+          "IMRT is the reference-standard technique",
+          "1–3",
+          "0",
+          "9",
+          "Consensus in favor",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "0",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "100",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "MR-Linac radiotherapy will be among the routine options for head-and-neck IMRT within 5 years",
+          "1–3",
+          "23",
+          "5",
+          "Lack of consensus",
+          "MR-Linac radiotherapy will be among the routine options for head-and-neck IMRT within 5 years.",
+          "1–3",
+          "46",
+          "4",
+          "Rejection consensus"
+        ],
+        [
+          "4–6",
+          "46",
+          "",
+          "4–6",
+          "54",
+          ""
+        ],
+        [
+          "7–9",
+          "31",
+          "",
+          "7–9",
+          "0",
+          ""
+        ],
+        [
+          "Proton therapy is a validated (established) option.",
+          "1–3",
+          "8",
+          "7",
+          "Provisional consensus",
+          "If a predictive radiosensitivity test indicates that the patient is at risk of severe toxicity, you would refer the patient for proton therapy on the basis of this test within a therapeutic trial.",
+          "1–3",
+          "15",
+          "8",
+          "Consensus in favor"
+        ],
+        [
+          "4–6",
+          "31",
+          "",
+          "4–6",
+          "15",
+          ""
+        ],
+        [
+          "7–9",
+          "62",
+          "",
+          "7–9",
+          "69",
+          ""
+        ],
+        [
+          "For a patient eligible for cisplatin but who appears frail (advanced age ≥ 70 years; reduced physiological reserve), a weekly/split-dose cisplatin regimen is preferable to 100 mg/m2 on days 1, 22, and 43",
+          "1–3",
+          "15",
+          "9",
+          "Provisional consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "8",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "77",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "For a patient eligible for cisplatin but who appears frail (impaired general condition, ECOG 1–2), a split-dose cisplatin regimen is preferable.",
+          "1–3",
+          "15",
+          "8",
+          "Provisional consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "15",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "69",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "For a patient eligible for cisplatin but who appears frail (impaired renal function; creatinine clearance 50–60 mL/min by Cockcroft–Gault), a split-dose cisplatin regimen is preferable",
+          "1–3",
+          "23",
+          "7",
+          "Provisional consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "23",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "54",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "For a patient eligible for cisplatin but who appears frail (pre-existing hearing loss or grade 1 peripheral neuropathy < grade 2), a split-dose cisplatin regimen is preferable.",
+          "1–3",
+          "23",
+          "6",
+          "Lack of consensus",
+          "For a patient eligible for cisplatin but with pre-existing hearing loss or grade-1 (i.e., < grade-2) peripheral neuropathy, a split-dose cisplatin regimen is preferable.",
+          "1–3",
+          "15",
+          "8",
+          "Provisional consensus"
+        ],
+        [
+          "4–6",
+          "38",
+          "",
+          "4–6",
+          "15",
+          ""
+        ],
+        [
+          "7–9",
+          "38",
+          "",
+          "7–9",
+          "69",
+          ""
+        ],
+        [
+          "For a patient eligible for cisplatin but who appears frail (significant cardiovascular comorbidities; heart failure contraindicating the hyper-hydration required with high-dose cisplatin), a split-dose cisplatin regimen is preferable.",
+          "1–3",
+          "23",
+          "7",
+          "Provisional consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "15",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "62",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "For a patient eligible for cisplatin but who appears frail (severe nutritional deficit / major weight loss), a split-dose cisplatin regimen is preferable",
+          "1–3",
+          "23",
+          "7",
+          "Provisional consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "15",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "62",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "For a patient eligible for cisplatin but who appears frail (difficulty ensuring optimal hydration; patients with fluid restrictions such as heart failure, renal failure, ascites), a split-dose cisplatin regimen is preferable.",
+          "1–3",
+          "38",
+          "7",
+          "Provisional consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "8",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "54",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "For a patient eligible for cisplatin but who appears frail (limited hematologic reserve; pre-existing anemia, thrombocytopenia, neutropenia; increased risk of myelosuppression with high-dose cisplatin), a split-dose cisplatin regimen is preferable.",
+          "1–3",
+          "31",
+          "6",
+          "Lack of consensus",
+          "For a patient eligible for cisplatin with limited hematologic reserve and/or pre-existing anemia, thrombocytopenia, neutropenia, and/or an increased risk of myelosuppression with high-dose cisplatin, a split-dose cisplatin regimen is preferable.",
+          "1–3",
+          "15",
+          "7",
+          "Provisional consensus"
+        ],
+        [
+          "4–6",
+          "23",
+          "",
+          "4–6",
+          "23",
+          ""
+        ],
+        [
+          "7–9",
+          "46",
+          "",
+          "7–9",
+          "62",
+          ""
+        ],
+        [
+          "For a cisplatin-ineligible patient (< 70 years, HPV-negative tumor), you use cetuximab.",
+          "1–3",
+          "15",
+          "6",
+          "Lack of consensus",
+          "For a cisplatin-ineligible patient (< 70 years, HPV-negative tumor), you use cetuximab",
+          "1–3",
+          "8",
+          "7",
+          "Provisional consensus"
+        ],
+        [
+          "4–6",
+          "46",
+          "",
+          "4–6",
+          "38",
+          ""
+        ],
+        [
+          "7–9",
+          "38",
+          "",
+          "7–9",
+          "54",
+          ""
+        ],
+        [
+          "For a cisplatin-ineligible patient (< 70 years, HPV-negative tumor), use CarboFu (carboplatin + 5-FU).",
+          "1–3",
+          "31",
+          "5",
+          "Lack of consensus",
+          "For a cisplatin-ineligible patient (< 70 years, HPV-negative tumor), you use CarboFu (carboplatin + 5-FU).",
+          "1–3",
+          "38",
+          "5",
+          "Lack of consensus"
+        ],
+        [
+          "4–6",
+          "31",
+          "",
+          "4–6",
+          "23",
+          ""
+        ],
+        [
+          "7–9",
+          "38",
+          "",
+          "7–9",
+          "38",
+          ""
+        ],
+        [
+          "For a cisplatin-ineligible patient, you use radiotherapy alone.",
+          "1–3",
+          "23",
+          "7",
+          "Provisional consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "23",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "54",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Supportive care in locally advanced head and neck cancer"
+        ],
+        [
+          "For all patients, speech therapy and/or physical therapy sessions are routinely offered before or after treatment to prevent trismus.",
+          "1–3",
+          "23",
+          "5",
+          "Lack of consensus",
+          "For any patient with irradiation of the masticatory muscles, speech therapy and/or physiotherapy sessions are systematically offered before and/or after treatment to prevent trismus.",
+          "1–3",
+          "8",
+          "7",
+          "Provisional consensus"
+        ],
+        [
+          "4–6",
+          "38",
+          "",
+          "4–6",
+          "31",
+          ""
+        ],
+        [
+          "7–9",
+          "38",
+          "",
+          "7–9",
+          "62",
+          ""
+        ],
+        [
+          "For all patients, an adapted physical-activity program is systematically proposed.",
+          "1–3",
+          "31",
+          "4",
+          "Lack of consensus",
+          "For all patients, an adapted physical-activity program is systematically offered, in a more or less formalized manner.",
+          "1–3",
+          "31",
+          "5",
+          "Lack of consensus"
+        ],
+        [
+          "4–6",
+          "62",
+          "",
+          "4–6",
+          "46",
+          ""
+        ],
+        [
+          "7–9",
+          "8",
+          "",
+          "7–9",
+          "23",
+          ""
+        ],
+        [
+          "For all patients, fertility preservation is systematically proposed, or β-hCG is checked for those of childbearing potential after confirming with the patient",
+          "1–3",
+          "38",
+          "5",
+          "Lack of consensus",
+          "For all young patients, fertility preservation is systematically offered; if of childbearing potential, β-hCG is checked after confirming with the patient.",
+          "1–3",
+          "8",
+          "6",
+          "Lack of consensus"
+        ],
+        [
+          "4–6",
+          "31",
+          "",
+          "4–6",
+          "46",
+          ""
+        ],
+        [
+          "7–9",
+          "31",
+          "",
+          "7–9",
+          "46",
+          ""
+        ],
+        [
+          "For all patients, psychological support/counseling is necessary (quality of life).",
+          "1–3",
+          "15",
+          "5",
+          "Lack of consensus",
+          "For all patients, psychological support/counseling is necessary (quality of life).",
+          "1–3",
+          "23",
+          "6",
+          "Lack of consensus"
+        ],
+        [
+          "4–6",
+          "46",
+          "",
+          "4–6",
+          "31",
+          ""
+        ],
+        [
+          "7–9",
+          "38",
+          "",
+          "7–9",
+          "46",
+          ""
+        ],
+        [
+          "For all patients, a personalized dietetic/nutritional follow-up is organized.",
+          "1–3",
+          "0",
+          "9",
+          "Consensus in favor",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "0",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "100",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "For all patients, swallowing rehabilitation is systematically proposed.",
+          "1–3",
+          "8",
+          "6",
+          "Provisional consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "62",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "31",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "For all patients, assistance with smoking and alcohol cessation is systematically proposed.",
+          "1–3",
+          "8",
+          "9",
+          "Provisional consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "0",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "92",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "For all patients, a physiotherapy program is implemented in case of fibrosis or lymphedema",
+          "1–3",
+          "8",
+          "8",
+          "Consensus in favor",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "8",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "85",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "For all patients, specific management of neuropathic pain is systematically considered/implemented.",
+          "1–3",
+          "15",
+          "6",
+          "Provisional consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "38",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "46",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "For patients treated with radiotherapy for oropharyngeal/hypopharyngeal cancer, long-term follow-up is systematically performed to detect and manage late toxicities.",
+          "1–3",
+          "0",
+          "9",
+          "Consensus in favor",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "0",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "100",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "For all patients, photobiomodulation is necessary for the management of skin and mucosal toxicities.",
+          "1–3",
+          "0",
+          "7",
+          "Consensus in favor",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "46",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "54",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Specific practices for gastrostomy and nasogastric tube use in head and neck radiotherapy"
+        ],
+        [
+          "For oral cavity cancer, a prophylactic gastrostomy is systematically proposed.",
+          "1–3",
+          "31",
+          "4",
+          "Lack of consensus",
+          "For oral cavity cancer, a prophylactic gastrostomy is routinely offered when adjuvant radiotherapy is planned.",
+          "1–3",
+          "62",
+          "3",
+          "Provisional negative consensus"
+        ],
+        [
+          "4–6",
+          "62",
+          "",
+          "4–6",
+          "23",
+          ""
+        ],
+        [
+          "7–9",
+          "8",
+          "",
+          "7–9",
+          "15",
+          ""
+        ],
+        [
+          "For any patient with oropharyngeal/hypopharyngeal cancer receiving concurrent chemoradiotherapy, a preventive gastrostomy is systematically required",
+          "1–3",
+          "31",
+          "5",
+          "Lack of consensus",
+          "For any patient with oropharyngeal/hypopharyngeal cancer receiving concurrent chemoradiotherapy, a preventive gastrostomy is systematically required",
+          "1–3",
+          "31",
+          "5",
+          "Lack of consensus"
+        ],
+        [
+          "4–6",
+          "31",
+          "",
+          "4–6",
+          "23",
+          ""
+        ],
+        [
+          "7–9",
+          "38",
+          "",
+          "7–9",
+          "46",
+          ""
+        ],
+        [
+          "For any patient with cancer and bulky tumors likely to cause severe dysphagia, a preventive gastrostomy is systematically required.",
+          "1–3",
+          "15",
+          "7",
+          "Provisional consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "31",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "54",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "For oral cavity cancer, a preventive nasogastric tube is systematically proposed.",
+          "1–3",
+          "54",
+          "3",
+          "Provisional negative consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "38",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "8",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Any patient with frail nutritional status has a preventive gastrostomy systematically required prior to treatment.",
+          "1–3",
+          "23",
+          "6",
+          "Lack of consensus",
+          "Any patient indicated for radiotherapy with frail nutritional status should have a preventive gastrostomy systematically required before treatment",
+          "1–3",
+          "0",
+          "7",
+          "Consensus in favor"
+        ],
+        [
+          "4–6",
+          "38",
+          "",
+          "4–6",
+          "31",
+          ""
+        ],
+        [
+          "7–9",
+          "38",
+          "",
+          "7–9",
+          "69",
+          ""
+        ],
+        [
+          "For any patient with oropharyngeal/hypopharyngeal cancer receiving concurrent chemoradiotherapy, a preventive nasogastric tube is systematically required.",
+          "1–3",
+          "62",
+          "3",
+          "Provisional negative consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "31",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "8",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "For any patient with cancer and bulky tumors likely to cause severe dysphagia, a preventive nasogastric tube is systematically required.",
+          "1–3",
+          "38",
+          "5",
+          "Lack of consensus",
+          "For any patient with bulky tumors likely to cause severe dysphagia, a preventive nasogastric tube is preferred over gastrostomy.",
+          "1–3",
+          "31",
+          "6",
+          "Lack of consensus"
+        ],
+        [
+          "4–6",
+          "46",
+          "",
+          "4–6",
+          "38",
+          ""
+        ],
+        [
+          "7–9",
+          "15",
+          "",
+          "7–9",
+          "31",
+          ""
+        ],
+        [
+          "For any patient with frail nutritional status before treatment, a preventive nasogastric tube is systematically required.",
+          "1–3",
+          "31",
+          "7",
+          "Provisional consensus",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4–6",
+          "8",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "7–9",
+          "62",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "table_index": 2,
+      "page": 1,
+      "headers": [
+        "Variable",
+        "Criteria",
+        "Delphi panel (n = 13), %",
+        "External validation (n = 30), %"
+      ],
+      "rows": [
+        [
+          "Institution type*",
+          "Public*",
+          "53.9",
+          "60.0"
+        ],
+        [
+          "",
+          "Private clinic",
+          "38.5",
+          "40.0"
+        ],
+        [
+          "",
+          "Other",
+          "7.7",
+          "0.0"
+        ],
+        [
+          "Specialty / Profession",
+          "Radiation oncologist",
+          "61.5",
+          "96.7"
+        ],
+        [
+          "",
+          "Medical oncologist",
+          "23.1",
+          "0.0"
+        ],
+        [
+          "",
+          "Surgeon",
+          "23.1",
+          "0.0"
+        ],
+        [
+          "",
+          "Medical physicist",
+          "0.0",
+          "3.3"
+        ],
+        [
+          "Years of professional experience",
+          "≥5 years (all)",
+          "100",
+          "–"
+        ],
+        [
+          "",
+          "5–10",
+          "–",
+          "36.7"
+        ],
+        [
+          "",
+          "11–20",
+          "–",
+          "33.3"
+        ],
+        [
+          "",
+          "21–30",
+          "–",
+          "20.0"
+        ],
+        [
+          "",
+          ">30",
+          "–",
+          "10.0"
+        ],
+        [
+          "Annual HNC cases treated by RT",
+          "<50",
+          "0.0",
+          "10.0"
+        ],
+        [
+          "",
+          "50–100",
+          "7.7",
+          "10.0"
+        ],
+        [
+          "",
+          "100–200",
+          "46.2",
+          "26.7"
+        ],
+        [
+          "",
+          ">200",
+          "46.2",
+          "53.3"
+        ],
+        [
+          "Main tumor sites managed",
+          "Oropharynx",
+          "28.6",
+          "–"
+        ],
+        [
+          "",
+          "Oral cavity",
+          "27.8",
+          "–"
+        ],
+        [
+          "",
+          "Larynx",
+          "15.6",
+          "–"
+        ],
+        [
+          "",
+          "Hypopharynx",
+          "14.9",
+          "–"
+        ],
+        [
+          "",
+          "Nasopharynx",
+          "4.1",
+          "–"
+        ],
+        [
+          "",
+          "Salivary glands",
+          "4.2",
+          "–"
+        ],
+        [
+          "",
+          "Sinonasal",
+          "3.9",
+          "–"
+        ],
+        [
+          "",
+          "Other",
+          "0.1",
+          "–"
+        ]
+      ]
+    },
+    {
+      "table_index": 3,
+      "page": 1,
+      "headers": [
+        "#",
+        "Statement",
+        "Median",
+        "IQR",
+        "% ratings 7–9",
+        "% ratings 1–3",
+        "Consensus category (HAS)"
+      ],
+      "rows": [
+        [
+          "−1",
+          "When a validated and reimbursed radiosensitivity test becomes available, it should be prescribed in clinically complex situations (e.g., multiple comorbidities, prior irradiation, or narrow therapeutic margins).",
+          "7.5",
+          "6–8.5",
+          "66.7%",
+          "3.3%",
+          "Provisional consensus in favor"
+        ],
+        [
+          "−2",
+          "A validated predictive test for osteoradionecrosis should be prescribed whenever treatment optimization by dose reduction is oncologically feasible, regardless of reimbursement status.",
+          "7",
+          "6–8",
+          "70.0%",
+          "16.7%",
+          "Provisional consensus in favor"
+        ],
+        [
+          "−3",
+          "A validated radiosensitivity test should be prescribed in cases of genetically determined radiosensitive syndromes, even if not reimbursed.",
+          "7",
+          "4.5–8.5",
+          "63.3%",
+          "23.3%",
+          "Provisional consensus in favor"
+        ],
+        [
+          "−4",
+          "All patients receiving head-and-neck radiotherapy should undergo individualized dietary and nutritional follow-up.",
+          "9",
+          "9–9",
+          "100%",
+          "0%",
+          "Consensus in favor"
+        ],
+        [
+          "−5",
+          "Long-term follow-up is recommended for all patients treated with head-and-neck radiotherapy to detect and manage late toxicities.",
+          "9",
+          "9–9",
+          "93.3%",
+          "0%",
+          "Consensus in favor"
+        ],
+        [
+          "−6",
+          "Photobiomodulation is recommended for all patients to manage skin and mucosal toxicities.",
+          "7",
+          "6–9",
+          "63.3%",
+          "10.0%",
+          "Consensus in favor (borderline)"
+        ],
+        [
+          "−7",
+          "Any patient indicated for radiotherapy with a fragile nutritional status should systematically receive preventive gastrostomy before treatment.",
+          "6",
+          "5–8",
+          "46.7%",
+          "13.3%",
+          "Lack of consensus"
+        ],
+        [
+          "−8",
+          "When a validated predictive test of radiosensitivity is available, treatment modality may be selected according to the test result within a therapeutic trial.",
+          "8",
+          "7–9",
+          "86.7%",
+          "3.3%",
+          "Consensus in favor"
+        ],
+        [
+          "−9",
+          "If a validated predictive test indicates that a patient is at high risk of severe toxicity, participation in a therapeutic trial evaluating proton therapy based on this test is recommended.",
+          "7",
+          "5–8",
+          "56.7%",
+          "16.7%",
+          "Provisional consensus in favor"
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Delphi consensus assessed clinical maturity of radiosensitivity testing in HNC. Experts agreed that biomarkers are not ready for routine treatment adaptation. Conditional use was supported only within prospective clinical trials. Supportive care practices showed high expert agreement. Study defines a translational pathway for biomarker integration. Keywords: Head and neck cancer, Radiotherapy, Radiosensitivity testing, Biomarker, Consensus, Clinical trial Radiosensitivity biomarkers hold promise for personalized radiotherapy but their clinical maturity and acceptability remain uncertain in head and neck cancer (HNC). This study assessed expert consensus on the potential integration of radiosensitivity testing and Normal Tissue Complication Probability (NTCP) modeling to inform therapeutic and supportive decisions. A Delphi consensus survey was conducted among HNC specialists to evaluate perceptions of clinical applicability, validation requirements, and integration of radiosensitivity testing to guide therapeutic interventions, including test-guided treatment modifications and combination with NTCP models. A clear distinction emerged between supportive-care interventions and radiosensitivity test-guided treatment adaptations. Experts agreed that the current level of maturity of radiosensitivity biomarkers and NTCP modeling does not support major changes to primary treatment decisions outside clinical trials. Ten statements reached consensus, including IMRT as standard, individualized nutritional follow-up, and post-treatment surveillance as routine practice; one reached rej"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "isions outside clinical trials. Ten statements reached consensus, including IMRT as standard, individualized nutritional follow-up, and post-treatment surveillance as routine practice; one reached rejection. Partial agreement was observed for radiosensitivity testing in complex cases and for proton referral in high-risk patients, while preventive gastrostomy showed no consensus. Supportive-care measures were consistently considered acceptable in routine practice, whereas biomarker-guided treatment adaptations were mainly supported within clinical trials. External validation confirmed high concordance for supportive-care items and moderate support for trial-based biomarker-guided strategies. Experts considered radiosensitivity testing and NTCP modeling as promising yet not ready for routine therapeutic decision-making. Supportive-care interventions are widely accepted in routine HNC practice, whereas radiosensitivity test-guided treatment adaptations remain investigational and should currently be evaluated within clinical trials."
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Despite advances in radiation therapy (RT) planning, delivery, systemic combinations, and supportive care, radiation-induced toxicities remain a major challenge/concern in head and neck cancer (HNC) [1]. Acute toxicities can disrupt RT delivery, leading to unscheduled interruptions, which facilitates tumor repopulation and worsens local control [2]. Long-term sequelae, including dysphagia, xerostomia, fibrosis, osteoradionecrosis, or chronic pain, may compromise essential functions, markedly impair quality of life, and impose substantial societal costs. These toxicities are only partly explained by dosimetric parameters. Clinical observations suggest that severe over-reactions reflect substantial inter-individual variability in normal tissue radiosensitivity, which current radiobiological models poorly capture [3].\nOver recent decades, numerous assays have attempted to measure individual radiosensitivity. Building on these advances, precision radiotherapy seeks to incorporate biological variability into treatment planning, with the dual goal of reducing toxicity and enabling tumoricidal dose delivery in situations where conventional radiotherapy would be limited [4]. In this context, pre-treatment biomarkers of radiosensitivity could inform individualized risk-adapted care pathways, including modifications in dose or fractionation, modifications in volumes, selection of radiation modality, prioritization of proton therapy, or reinforcement of supportive interventions [5]. However, clinical adoption requires robust evidence of predictive value and a clear framework on how su"
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "on modality, prioritization of proton therapy, or reinforcement of supportive interventions [5]. However, clinical adoption requires robust evidence of predictive value and a clear framework on how such test results should guide treatment adaptation.\nHistorically, several assays explored the biological basis of radiosensitivity [6]. Early fibroblast-based assays (clonogenic survival, micronuclei, comet assay) suggested inter-patient differences but suffered from limited reproducibility and scalability, precluding clinical implementation [7]. Molecular assays have gained traction [8]. Decades of research have demonstrated biological plausibility, from early fibroblast survival assays [9] to more recent molecular approaches based on DNA damage response pathways [5]. The translational COPERNIC program demonstrated that impaired nucleoschuttling of phosphorylated ATM (Ataxia Telangiectasia Mutating) after irradiation correlated with clinical over-reactions [10]. The Radiation-Induced Lymphocyte Apoptosis (RILA) assay quantifies CD8 T-cell apoptosis after ex vivo irradiation [11]. In a large multicenter breast cancer cohort (>500 patients), higher CD8-RILA predicted a lower incidence of late breast fibrosis [12]. Genomic approaches have identified single nucleotide polymorphisms (SNPs) associated with toxicity. In HNC, rs861639, rs1800469, and rs1801321 were associated with acute dermatitis in a recent meta-analysis, although effect sizes were modest [13]. Other SNPs of genes involved in DNA repair (ERCC1 and ERCC5) and apoptosis (MDM2 and TP53) were associated with the severity"
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "rmatitis in a recent meta-analysis, although effect sizes were modest [13]. Other SNPs of genes involved in DNA repair (ERCC1 and ERCC5) and apoptosis (MDM2 and TP53) were associated with the severity of radiation-related side-effects (dermatitis, fibrosis, xerostomia, osteoradionecrosis) in HNC patients (Borchiellini et al., 2017). Proteomic and cytokine-based biomarkers, such as AK2 for fibrosis or TGF-β1 trajectories in lung RT, also show biological plausibility but remain insufficiently validated for routine practice [5].\nRecently, phospho-ATM quantification emerged as a candidate marker [14], and translational development led to RadioDtect®, a blood-based assay derived from the ATM pathway [14]. Early studies suggested that when combined with Normal Tissue Complication Probability (NTCP) models, RadioDtect® improved prediction of acute and late toxicity in HNC, representing one of the first attempts to combine dosimetry and biology in clinical practice [15].\nFor radiosensitivity testing to be clinically meaningful, an actionable alternative must exist. In RT, actionable alternatives include modifying the dose or fractionation schedule, substituting concurrent agents, or offering proton therapy when NTCP models show a demonstrable dosimetric advantage and potential side-effect avoidance [16]. This question is particularly relevant in the current context of clinical equipoise regarding proton therapy. While a recent U.S. randomized trial reported encouraging outcomes, suggesting clinically meaningful benefits and renewed interest in broader implementation, a contemporane"
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "e regarding proton therapy. While a recent U.S. randomized trial reported encouraging outcomes, suggesting clinically meaningful benefits and renewed interest in broader implementation, a contemporaneous British trial failed to demonstrate a significant advantage, thereby reinforcing ongoing uncertainty [17], [18]. Together, these contrasting findings highlight the need for careful patient selection, rigorous trial design, and continued comparative research before definitive conclusions can be drawn regarding the role of proton therapy. They also support the rationale for ongoing and future trials investigating toxicity reduction strategies with proton therapy compared with IMRT.\nSupportive interventions can also be intensified according to radiosensitivity profiles, including proactive swallowing therapy, prophylactic gastrostomy or nasogastric tube, dietary optimization, and photobiomodulation. The challenge is not only to establish predictive accuracy but also to define how clinicians should respond to test results in real-world settings.\nTo clarify these questions, consensus-based methods provide a structured approach to explore expert opinion. The Delphi process, by anonymizing responses and iteratively refining statements across multiple rounds, provides a robust framework to identify areas of agreement, clarify controversial practices, and set research priorities [19]. The present Delphi study aimed to determine the perceived clinical value and appropriate indications of the use of radiosensitivity testing in patients with HNC, focusing on situations where testing co"
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "he present Delphi study aimed to determine the perceived clinical value and appropriate indications of the use of radiosensitivity testing in patients with HNC, focusing on situations where testing could meaningfully guide treatment adaptation or supportive care."
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 3,
+      "section_title": "Delphi design and objectives",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "A modified Delphi consensus was conducted to identify clinical situations in which an ATM-related radiosensitivity test could justify adapting treatment in patients at increased risk of radiation-induced toxicities. The process followed established Delphi methodology, based on iterative anonymous scoring with controlled feedback [19], and applied the 2016 Haute Autorité de Santé (HAS) consensus definitions for agreement, disagreement, and absence of consensus, supplemented by the proportion of raters showing strong agreement (https://www.has-sante.fr/upload/docs/application/pdf/2011–11/guide_methodologique_cf_40_pages_2011-11-03_15-40-2_278.pdf). The primary outcome was the set of statements reaching consensus in favor. Secondary outcomes included mapping results to potential clinical actions—such as proton referral, systemic therapy adjustment, and supportive interventions—and identifying research priorities for prospective validation in test-positive patients."
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 4,
+      "section_title": "Panel composition",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "According to HAS guidance, Delphi processes do not require formal power calculations; a steering committee of 5–8 members and a panel of approximately 15 raters are considered sufficient for content validity.\nA multidisciplinary panel was purposively recruited from French centers with expertise in HNC and normal-tissue toxicity, including radiation oncologists, medical oncologists, and medical physicists/dosimetrists. Eligibility required at least 5 years of post-training experience and current clinical practice in HNC. Thirteen experts participated in both rounds, representing diverse institutions (university hospitals, cancer centers, private clinics and proton centers) and balanced gender distribution.\nTo ensure broader validation and representativeness, a second independent panel of 30 radiation oncologists and head and neck surgeon was later invited to review and score the final consensus statements anonymously.\nParticipation was voluntary and anonymous, and all participants gave informed agreement for data use."
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 5,
+      "section_title": "Development of statements",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Using a scoping review and structured discussion, the steering committee examined a wide range of potential interventions. Some options were judged unethical or impractical (for example, omission of image guidance or selection among IMRT techniques) and were excluded. Decision statements and clinical vignettes were then formulated across four domains: (1) modality selection and plan adaptation, including photon IMRT versus proton therapy, consideration of MR-Linac, and robust/NTCP-driven plan adaptation; (2) concurrent systemic therapy, including switching from high-dose cisplatin to weekly or split-dose schedules, or to non-cisplatin regimens in radiosensitive patients; (3) supportive and preventive measures, including swallowing therapy, psychological support, and nutritional follow-up; (4) enteral access strategies, including prophylactic gastrostomy versus nasogastric tube. Statements were worded precisely, with paired versions where appropriate (for example, “if reimbursed” versus “even if not reimbursed”) to explore potential barriers to implementation. Certain statements explicitly referred to an ATM-related radiosensitivity test (RadioDtect®) with pre-specified sensitivity, specificity, and AUC values derived from published validation studies [14], [15]."
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 6,
+      "section_title": "Delphi procedure",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Panelists rated the appropriateness of test-guided interventions on a 9-point Likert scale (1 = strongly inappropriate, 9 = strongly appropriate). Free-text fields captured rationale, feasibility, and implementation caveats. Round 1 consisted of independent online scoring. Between rounds, anonymized feedback was provided, including medians, interquartile ranges, and synthesized comments. Round 2 invited re-rating of all items without consensus in Round 1. Based on feedback from Round 1, several statements, presented side by side with their Round 1 versions in Table 2, were rephrased before Round 2 to improve clarity, reduce ambiguity, and better specify clinical situations. These modifications primarily involved wording refinement and contextual clarification, without altering the underlying clinical intent of the statements. For each statement, median scores, proportions of ratings in the 7–9 and 1–3 ranges, and consensus categories were calculated according to HAS methodology. Consensus in favor was defined as a median ≥ 7 with no rating in the 1–3 range. Rejection consensus was defined as a median ≤ 3 with no rating in the 7–9 range. Lack of consensus was defined as a median of 4–6 or dispersed scores. Provisional consensus (median ≥ 7 with some votes in 1–3) and provisional negative consensus (median ≤ 3 with some votes in 7–9) were also recorded."
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 7,
+      "section_title": "Qualitative analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Free-text comments were analyzed independently by two investigators using inductive thematic analysis to identify barriers (such as reimbursement or logistics) and enablers (such as NTCP model automation). Ambiguities were clarified in subsequent rounds without altering clinical intent."
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 8,
+      "section_title": "Stopping rules and external validation",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Stopping rules were as follows: (1) at least 80% of items reached either positive or negative consensus, or (2) two rounds were completed with stability of medians (absolute change < 1 point for ≥ 80% of items). Following completion of the two Delphi rounds, according to HAS guideline, a broader group of 30 independent reviewers was invited to evaluate the final consensus statements to ensure external validation and broader representativeness. Responses were anonymized; conflicts of interest were declared and managed a priori. Data were hosted on a secure institutional server, and only aggregated results were shared during feedback. Reporting followed HAS recommendations for Delphi consensus studies."
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 9,
+      "section_title": "Panel participation and external validation",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Thirteen experts participated in both Delphi rounds, representing a diverse mix of public (53.9%) and private (38.5%) institutions, with one participant from an associative or research structure (7.7%). The panel included mainly radiation oncologists (61.5%), along with medical oncologists (23.1%) and head and neck surgeons (23.1%). Nearly all reported treating over 100 head and neck cancer (HNC) patients annually, most frequently with oropharyngeal (28.6%) and oral cavity (27.8%) primaries.\nThe external validation panel included 30 independent head and neck specialists, predominantly radiation oncologists (96.7%) and one head and neck surgeon (3.3%), working in public institutions (60.0%) or private clinics (40.0%). Their professional experience ranged from 5 to over 30 years, and half of them managed more than 40 HNC patients per year. Characteristics of both groups are summarized in Table 1."
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 10,
+      "section_title": "Consensus outcomes",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Across the two Delphi rounds, twenty-six statements were evaluated.\nIn the first round, seven statements reached consensus in favor, primarily related to supportive and organizational measures intended to mitigate radiation-induced toxicities. These included the systematic use of nutritional and physiotherapy support, photobiomodulation for toxicity management, and long-term follow-up after pharyngeal irradiation, as well as the adoption of IMRT as the reference technique and dose optimization in cases at risk of osteoradionecrosis. The perceived strength of evidence was deemed sufficient to warrant their routine use, obviating the need for a clinical trial in view of the lack of equipoise concerning their omission (Table 2).\nThirteen additional statements achieved provisional consensus (either positive or negative), mainly concerning test-guided therapeutic adaptations such as proton referral and fractionated or weekly-dose cisplatin for frail patients, while others addressed supportive care (e.g., smoking and alcohol cessation).\nThe remaining items showed no consensus according to predefined HAS criteria. After controlled feedback and re-rating in the second round, four additional statements reached definitive consensus in favor, including the use of a radiosensitivity test in genetically radiosensitive syndromes, its integration within therapeutic trials, proton referral in case of predicted high toxicity risk, and systematic prophylactic gastrostomy in nutritionally frail patients.\nConversely, one statement concerning the anticipated widespread adoption of MR-Linac with"
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 10,
+      "section_title": "Consensus outcomes",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "case of predicted high toxicity risk, and systematic prophylactic gastrostomy in nutritionally frail patients.\nConversely, one statement concerning the anticipated widespread adoption of MR-Linac within five years achieved rejection consensus. In total, ten statements reached final consensus in favor and one was rejected after two rounds. The detailed distribution of median scores, agreement proportions, and consensus categories across both Delphi rounds is presented in Table 2.\nOverall, the results revealed a clear separation between interventions already integrated into routine clinical practice, mainly supportive-care measures, and those requiring further validation, particularly radiosensitivity test-guided treatment adaptations."
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 11,
+      "section_title": "External validation",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Nine statements that had reached full or near-full consensus were submitted for external validation. Among the nine items, full consensus in favor was achieved for individualized nutritional follow-up (median = 9, IQR = 9–9, 100% ratings 7–9) and long-term post-treatment follow-up (median = 9, IQR = 9–9, 93.3% ratings 7–9). Photobiomodulation also reached borderline consensus (median = 7, IQR = 6–9, 63.3% ratings 7–9). Four additional statements obtained provisional consensus in favor, including the prescription of radiosensitivity testing in complex cases (median = 7.5), in osteoradionecrosis-risk situations (median = 7), in genetically radiosensitive syndromes (median = 7), and for proton-therapy referral when a high toxicity risk is predicted (median = 7).\nAdaptation of treatment modality by either IMRT or proton therapy within a therapeutic trial based on test results reached strong consensus (median = 8, 86.7% ratings 7–9), whereas preventive gastrostomy in nutritionally frail patients showed no clear agreement (median = 6). Detailed results, including medians, interquartile ranges, and consensus categories, are presented in Table 3."
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 12,
+      "section_title": "Qualitative results",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Analysis of free comments revealed some recurrent themes influencing acceptance:\nOverall, experts emphasized the need for prospective multicenter validation and standardized reporting of assay performance before any routine clinical adoption."
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 13,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This national Delphi consensus highlights a clear distinction between supportive-care interventions, which are widely accepted in routine practice, and radiosensitivity test-guided treatment adaptations, which remain investigational. The strongest consensus was observed for supportive and organizational measures, particularly individualized nutritional follow-up and long-term surveillance, whereas treatment decisions based on radiosensitivity testing elicited more cautious endorsement. This pattern reflects both the importance of toxicity prevention and the current limitations in the validation of radiosensitivity biomarkers for clinical use.\nSeveral statements that reached consensus, including IMRT as the reference technique, individualized nutritional follow-up, and long-term post-treatment surveillance, reflect established good clinical practice rather than the specific contribution of radiosensitivity testing. Their inclusion in the Delphi process nevertheless provided a useful benchmark to contrast interventions already integrated into routine care with biomarker-driven decisions, which remain less mature and more cautiously endorsed.\nThe highest consensus levels were achieved for individualized nutritional management, systematic long-term surveillance and photobiomodulation. This confirms the central role of multidisciplinary supportive care in mitigating radiation-induced sequelae, in line with recommendations from MASCC [20]. Persistent treatment-related sequelae remain a major source of morbidity, with unmet supportive needs reported in over 40% of patients up to s"
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 13,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "d sequelae, in line with recommendations from MASCC [20]. Persistent treatment-related sequelae remain a major source of morbidity, with unmet supportive needs reported in over 40% of patients up to several years after treatment completion [21]. These findings reinforce the consensus emerging from the present Delphi process, emphasizing the importance of long-term survivorship programs integrated into routine RT follow-up. Photobiomodulation also received favorable ratings, though with greater variability, likely reflecting heterogeneous experience and the lack of evidence for preventive photobiomodulation.\nBy contrast, test-guided therapeutic adaptation, including the use of a radiosensitivity biomarker to decide proton-therapy referral or systemic therapy modification, achieved only conditional agreement. The current maturity level of radiosensitivity biomarkers was deemed insufficient to justify major primary treatment modifications outside a clinical trial setting. Statements supporting test-guided primary treatment adaptations, such as proton therapy referral versus IMRT, were nevertheless considered relevant. This perception likely reflects, on the one hand, the recent communication of a first positive phase III trial in favor of protons for oropharyngeal cancer (Frank SJ et al., 2025), and, on the other hand, the limited performance of currently available radiosensitivity blood tests and the absence of prospective data supporting their use for treatment guidance. Enhanced predictive performance has been reported for ATM testing when combined with NTCP models [15], re"
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 13,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "y blood tests and the absence of prospective data supporting their use for treatment guidance. Enhanced predictive performance has been reported for ATM testing when combined with NTCP models [15], representing one of the earliest attempts to integrate biological and dosimetric risk stratification in head and neck cancer. However, available evidence remains restricted to small cohorts, with only moderately discriminative accuracy (AUC typically < 0.8). Consequently, modifying standard treatment pathways based solely on biomarker results appears justifiable primarily within a clinical trial context. The use of blood-based and NTCP modeling has several preliminary demonstrators, including the RadioDtect ATM-test [15] in patients with HNC, or the RILA test [12] in non-HNC populations and candidate SNP panels [13] (Borchiellini et al., 2017), underscoring that these tools, though promising, remain insufficiently validated for clinical decision-making. The present Delphi exercise confirms that radiosensitivity testing and NTCP modeling are perceived as conditionally acceptable, with their use being justified only within therapeutic trials employing validated assays and supported by established reimbursement frameworks.\nThis study has limitations. The expert panel was limited in numbers, yet Delphi methodology prioritizes expertise diversity over sample size, and participants represented all major institutional categories involved in HNC care. The external validation round strengthened the robustness of the results but did not weight responses according to professional experience"
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 13,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "nted all major institutional categories involved in HNC care. The external validation round strengthened the robustness of the results but did not weight responses according to professional experience, which may explain the dispersion observed for some items. Moreover, the statements were anchored to an ATM-related assay (RadioDtect®), which does not capture the full diversity of radiosensitivity biomarkers under investigation, including genomic and proteomic candidates. It will be critical in future years to yield harmonized reporting of assay performance, sensitivity, specificity, and AUC across the different methods.\nDespite these limitations, this Delphi study delineates a pragmatic roadmap for the clinical integration of radiosensitivity testing in patients with HNC. It identifies clinical scenarios in which treatment-guidance based on radiosensitivity testing in patients with HNC would be most acceptable. It also clarifies the conditions for ethical and regulatory implementation, and defines realistic priorities for future research. Next steps include multicenter prospective validation of biological assays combined with NTCP modelling; the development of standardized performance-metrics and reporting guidelines for radiosensitivity tests, and the incorporation of biomarker-based stratification within randomized radiotherapy trials- for example comparing photon and proton therapies. Through these, radiosensitivity testing may evolve from an exploratory research tool into a key component of personalized radiotherapy planning."
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 14,
+      "section_title": "Conclusion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This Delphi study highlights a clear hierarchy of clinical acceptability in HNC radiotherapy: supportive-care measures are already part of standard practice, whereas radiosensitivity-based treatment adaptations remain investigational and should currently be evaluated within clinical trials. These findings provide a pragmatic framework for the stepwise clinical integration of radiosensitivity biomarkers.\nFunding\nSupported by Neolys Diagnostics."
+    },
+    {
+      "chunk_index": 24,
+      "section_index": 15,
+      "section_title": "Declaration of competing interest",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper."
+    }
+  ]
+}

@@ -1,0 +1,831 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T20:34:02+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "6bf4f1db218e8286f3ae266b9daac7c9a0dd520f66cc82cd1818fd465787fc5c",
+  "page_count": 1,
+  "character_count": 25926,
+  "metadata": {
+    "id": "gl_dir_p2_32",
+    "checklist_id": "DIR-P2-32",
+    "slug": "dir-p2-32-diretrizes-sbp-sbot-sbr-aij-purpura-de-henoch-schonlein-iga-ddq-sinovite-transitoria-e-epi",
+    "title": "Clinical practice guideline for pediatric IgA vasculitis in Japan 2023: a digest-secondary publication",
+    "organization": "SBP / SBR / SBOT",
+    "category": "sociedade_br",
+    "priority": "P2",
+    "target_edition": "2024/2025",
+    "original_language": "pt-BR",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13291043/",
+    "doi": "10.1007/s10157-026-02859-0",
+    "especialidade": "Pediatria",
+    "tema": "Reumatologia e Ortopedia Pediátrica",
+    "local_pdf_path": null
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "IgA vasculitis (IgAV) is a common childhood vasculitis characterized by three key symptoms: skin, joint, and abdominal symptoms. This disease is frequently encountered in general pediatric practice. Approximately 30% of IgAV cases develop IgAV nephritis (IgAVN). It is a significant complication that determines the long-term prognosis of the patients. Severe IgAVN cases require evaluation through renal biopsy, and the condition’s severity is important for determining the subsequent treatment strategies. However, Japan currently has no clinical guidelines for pediatric IgAV. In response to a request for their creation, the Japanese Society of Pediatric Nephrology collaborated with the Japanese Society of Nephrology, the Japanese Society of Pediatric Rheumatology, the Japanese Society of Pediatric Gastroenterology and Hepatology, the Japanese Society of Pediatric Dermatology, and the Japanese Society of Dermatological Histopathology to develop these guidelines, which are Japan’s first clinical guidelines for pediatric IgAV, to clarify the basic treatment strategies based on accumulated evidence and to support the provision of high-quality, evidence-based medical care throughout Japan. This article provides a digest version of the 2023 Clinical Guidelines for Pediatric IgAV (in Japanese) (Shindan To Chiryo Sha, Inc., Tokyo, Japan) as a secondary publication in English, with a focus on key points [1, 2].Please verify if the provided city and country are correct and amend if necessary.We corrected the postal number of the Kansai Medical University."
+    },
+    {
+      "section_index": 2,
+      "title": "Guideline development process",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The development of these guidelines required the organization of a guideline steering committee, a guideline development team, and a systematic review team. The committee members included pediatric nephrologists, pediatric rheumatologists, pediatric gastroenterologists, pediatric dermatologists, and skin histopathologists, all specialists in fields related to pediatric IgAV. Nephrologists, general pediatricians, and patients’ guardians also served as external reviewers, providing their opinions. For the systematic review, the keywords for each clinical question (CQ) were defined according to the scope. The search criteria were then developed at the request of the International Medical Information Center, a general incorporated foundation. Subsequently, a comprehensive and systematic literature search was conducted (Supplementary Table 1). Based on the disease frequency, the search primarily used PubMed as the database. The search period extended from January 1, 1966, to July 31, 2021. However, new literature was published during the compilation process; hence, the subsequent literature was also evaluated as necessary. Hand searches were conducted as necessary, with additional literature being included as deemed necessary. As a general rule, peer-reviewed articles that were in English and Japanese were selected.\nPediatric IgAV is a relatively common disease; however, intervention studies in children are scarce, and evidence-based management methods are limited. Therefore, CQ recommendations were limited to pharmacological therapies for which the level of evidence could be determined. For other treatments, the recommendations were written in a narrative format. For the items written in CQ format, the statement and strength of the recommendation grade (Table 1), along with the overall strength of the evidence (Table 2), were presented at the beginning. The gist of the recommendation was explained in the commentary based on the evidence accumulated. The strength of the recommendation and the overall strength of the evidence were determined by a vote among the guideline development committee. A consensus of 70% or more was set as the criterion for adoption. Table 1Strength of recommendation1We recommend2We suggest (weakly recommend)Table 2Strength of the total body of evidenceA(High)We are confident that the true effect is close to the estimate of the effectB(Moderate)The true effect is likely to be closed to the estimate of the effect, but there is a possibility that it is substantially differentC(Low)The true effect may be substantially different from the estimate of the effectD(Very low)The estimate of the effect is very uncertain, and often it will be far from the true effect\nFor CQs that did not reach a 70% consensus, a re-examination was held, and voting was done again until the required consensus was achieved. In February 2023, the final draft underwent external evaluation by the Japanese Society of Nephrology, which solicited public comments. The draft was revised as necessary and finalized."
+    },
+    {
+      "section_index": 3,
+      "title": "Guideline structure",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The guidelines covered the following topics: concept and pathology of pediatric IgAV, epidemiology and prognosis, diagnosis, skin symptoms, skin pathology, arthritis symptoms, gastrointestinal symptoms, rare complications, general treatment overview, concept and pathology of pediatric IgAVN, diagnosis, clinical classification, pathological classification and their correlation with prognosis, and general treatment overview. CQs 1–14 were established regarding treatment. For six of these CQs, the evidence level could be determined. In these CQs, a statement, a recommendation grade, and an evidence summary and commentary were provided. For the remaining eight CQs, evidence summary and commentary were provided."
+    },
+    {
+      "section_index": 4,
+      "title": "Concept and pathogenesis of pediatric IgA vasculitis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "IgAV is a common vasculitis seen in children. It is a small-scale vasculitis characterized by the deposition of IgA1-based immune complexes in the vessel walls. Palpable purpura is present, and leukocytoclastic vasculitis (LCV) is observed in the small vessels in the dermis."
+    },
+    {
+      "section_index": 5,
+      "title": "Epidemiology and prognosis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Ninety percent of pediatric patients with IgAV are under the age of 10. This disease is more prevalent in boys. It tends to be more prevalent in East Asia, including Japan. Compared to adult patients, the gastrointestinal symptoms in pediatric cases are more severe. Although there is a risk of recurrence and persistent renal complications, the prognosis for pediatric IgAV is generally good."
+    },
+    {
+      "section_index": 6,
+      "title": "Diagnosis of pediatric IgA vasculitis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The diagnosis of IgAV is primarily based on purpura. While the diagnosis is easy in typical cases, it can be somewhat difficult when other symptoms precede IgAV. Several classification criteria exist within the vasculitis syndrome, which are used as the diagnostic criteria (Tables 3 and 4) [3, 4]. Table 3The American college of rheumatology 1990 criteria for the classification of Henoch-Schönlein purpura%2． palpable purpura%2． age ≤ 20 years at disease onset%2． gastrointestinal bleeding%2． biopsy showing granulocytes around arterioles or venulesThe presence of any 2 or more of these criteria distinguish HSP from other forms of vasculitisTable 4EULAR/PRINTO/PRES criteria for Henoch-Schönlein purpuraA patient was classified as HSP in the presence of purpura or petechiae (mandatory) with lower limb predominance plus one of four criteria: (1) abdominal pain; (2) histopathology (IgA); (3) arthritis or arthralgia; (4) renal involvementPurpuraPurpura (commonly palpable and in crops) or petechiae, with lower limb predominance, not related to thrombocytopeniaAbdominal painDiffuse abdominal colicky pain with acute onset assessed by history and physical examination. May include intussusception and gastrointestinal bleedingHistopathologyTypically leucocytoclastic vasculitis with predominant IgA deposit or proliferative glomerulonephritis with predominant IgA depositArthritis or arthralgiasArthritis of acute onset defined as joint swelling or joint pain with limitation on motionArthralgia of acute onset defined as joint pain without joint swelling or limitation on motionRenal involvementProteinuria > 0.3 g/24 h or > 30 mmol/mg of urine albumin/creatinine ratio on a spot morning sampleHaematuria or red blood cell casts: > 5 red blood cells/high power field or red blood cells casts in the urinary sediment or ≥ 2 + on dipstick"
+    },
+    {
+      "section_index": 7,
+      "title": "Skin symptoms",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Skin symptoms are typical symptoms of IgAV. They are observed in almost all cases and frequently occur on the lower legs and the buttocks, presenting as multiple, raised, round, purpuric patches measuring a few to 10 mm in size. Joint and abdominal symptoms often occur simultaneously, and skin symptoms usually resolve without scarring within 4 weeks."
+    },
+    {
+      "section_index": 8,
+      "title": "Skin pathology",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The histopathological features of skin lesions in IgAV are characterized by the infiltration of neutrophils, eosinophils, lymphocytes, and histiocytes with nuclear dust and extravasation of red blood cells around small blood vessels (mainly venules) in the upper to middle dermis. Fibrin deposition in some vascular walls and sometimes the surrounding areas is also observed. These features are typically seen in the peak stage of the rash (so-called palpable purpura). However, to demonstrate IgA deposition in vascular walls through immunofluorescence, rash specimens must be taken within 48–72 h of onset. However, in children with a typical skin rash, a skin biopsy is not required to diagnose IgAV."
+    },
+    {
+      "section_index": 9,
+      "title": "Joint symptoms",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Joint symptoms such as pain and swelling, are one of the cardinal features of IgAV. They are observed in 50–80% of pediatric cases and most commonly affect the large joints of the lower limbs, such as the knees and the ankles. They usually resolve spontaneously within 1–5 days. In cases with severe joint pain or a limited range of motion, non-steroidal anti-inflammatory drugs (NSAIDs) or glucocorticoids (GCs) are recommended."
+    },
+    {
+      "section_index": 10,
+      "title": "Gastrointestinal symptoms",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "IgAV often presents with symptoms related to intestinal ischemia, such as abdominal pain, diarrhea, and bloody stools. These gastrointestinal symptoms are observed in 50–80% of pediatric cases. While most cases resolve spontaneously with symptomatic treatment, rare cases of intussusception and small bowel perforation require careful attention. Immunosuppressive therapy, including GCs, is recommended for refractory cases."
+    },
+    {
+      "section_index": 11,
+      "title": "Rare complications",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "IgAV is a systemic small-vessel vasculitis; hence, in addition to the three cardinal signs, other symptoms that are difficult to detect and severe multisystem complications have also been reported in severe cases [5–31]. During IgAV management, attention must be paid to neurological complications such as intracranial hemorrhage, acute encephalopathy, and reversible posterior leukoencephalopathy; respiratory complications such as diffuse alveolar hemorrhage; cardiovascular complications such as myocarditis, valvular disease, coronary artery aneurysm, and thromboembolism; gastrointestinal complications such as pancreatitis and cholecystitis; and genitourinary complications such as obstructive ureteritis and acute scrotum."
+    },
+    {
+      "section_index": 12,
+      "title": "Treatment of IgA vasculitis in children",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "IgAV treatment in children focuses on the treatment of each symptom, including the skin, joint, and abdominal symptoms. It is a self-limited disease; thus, mild cases improve with rest and short-term treatment. However, severe symptoms may require long-term use of GCs, and side effects must be closely monitored. Figure 1 depicts an outline of the treatment for childhood IgA vasculitis [1, 2].Fig. 1An outline of treatment for pediatric IgA vasculitis"
+    },
+    {
+      "section_index": 13,
+      "title": "Concept and pathogenesis of IgA vasculitis nephritis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "IgAVN is a nephropathy associated with IgAV, which occurs in 20–60% of patients within 4–6 weeks after the onset of IgAV. It is an important complication of IgAV that determines the long-term prognosis of patients with IgAV. Moreover, its pathogenesis involves glycosylated IgA1, similar to IgA nephropathy (IgAN) [32, 33]."
+    },
+    {
+      "section_index": 14,
+      "title": "Diagnosis of IgA vasculitis nephritis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "IgAVN is clinically diagnosed when IgAV is present, along with hematuria and proteinuria. A definitive diagnosis is made by performing a histopathological examination of a kidney biopsy. However, in clinical practice, IgAV is sometimes difficult to diagnose, and its differentiation from IgAN can be challenging. Currently, no solid evidence has been cited regarding the indications and timing of a renal biopsy [34]."
+    },
+    {
+      "section_index": 15,
+      "title": "Clinical and pathological classification and their correlation with the prognosis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "IgAVN is a secondary nephritis associated with IgAV. A kidney biopsy is not required for its diagnosis. The histology of a kidney biopsy for IgAVN is pathologically indistinguishable from IgAN. However, unlike IgAN, the severity of IgAVN tends to be determined early in the disease course, and the clinical and histopathological severities at the time of onset correlate with the kidney prognosis (Table 5) [35]. Therefore, treatment is determined by a kidney biopsy and a comprehensive assessment of the clinical symptoms and histopathological findings. Table 5Relationship between ISKDC histological grade, clinical features, and renal prognosisISKDC histological gradeMesangial proliferationClinical featuresRisk of chronic renal failureIMinimal changeOnly hematuria0%IIOnly Mesangial proliferationFocal/DiffuseHematuria/proteinuria < 5%III < 50% of glomeruli show crescentic/segmental lesionsFocal/DiffuseHematuria/proteinuria,acute nephritic syndrome, nephrotic syndrome < 10%IV50–75%of glomeruli show crescentic/segmental lesionsFocal/DiffuseHematuria/proteinuria,acute nephritic syndrome, nephrotic syndrome,rapidly progressive nephritic syndrome25%V ≥ 75%of glomeruli show crescentic/segmental lesionsFocal/DiffuseHematuria/proteinuria,acute nephritic syndrome, nephrotic syndrome,rapidly progressive nephritic syndrome > 50%VIMembranoproliferative nephritis-likeFocal/Diffuse"
+    },
+    {
+      "section_index": 16,
+      "title": "Treatment of pediatric IgA vasculitis nephritis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "IgAVN treatment is often determined by the classification of severity based on pathological findings. In severe cases, immunosuppressive therapy for acute lesions is the mainstay of treatment. For chronic lesions, renoprotective therapy with renin–angiotensin (RA) system inhibitors is selected. Nephritis tends to resolve spontaneously; hence, treatment should be tapered and discontinued once urinary findings normalize. However, in resistant or relapsing cases, the treatment needs to be intensified. The treatment aims to maintain long-term kidney function. To maintain long-term kidney function, it is important to eliminate residual proteinuria. Figure 2 presents an outline of IgAVN treatment [1, 2].Fig. 2An outline of treatment for pediatric IgA vasculitis nephritis"
+    },
+    {
+      "section_index": 17,
+      "title": "Recommendations and statements",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "None."
+    },
+    {
+      "section_index": 18,
+      "title": "Summary of evidence",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "There is no clinical trial evidence for rest and exercise restriction in pediatric and adult IgAV cases. In contrast, several textbooks and the literature describe rest and exercise restriction as viable management and treatment options. It is empirically known that rest and exercise restriction are effective in some cases, primarily for skin symptoms. However, there is little evidence regarding hospitalization for rest or restrictions on school activities, such as physical education, for children too young to rest at home.\nRest and exercise restriction are considered empirical treatments for recurrent skin and joint symptoms due to exercise, but excessive rest and exercise restriction can contribute to stress and muscle weakness. Thus, they should be kept to a minimum based on a patient’s condition and treatment effectiveness."
+    },
+    {
+      "section_index": 19,
+      "title": "Recommendation and Statement",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "None."
+    },
+    {
+      "section_index": 20,
+      "title": "Summary of evidence",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "There is little evidence regarding the effectiveness of hemostatic agents and vasodilators for pediatric patients with IgAV. In contrast, no evidence has been presented to prohibit the administration of traditionally used hemostatic and vascular strengthening drugs (e.g., carbazochrome sodium sulfonate hydrate, tranexamic acid, and ascorbic acid) in the initial treatment of purpura, including that mediated by primary care physicians. Therefore, if these drugs can be confirmed to alleviate anxiety among patients and their parents and not lead to serious side effects, their use might be medically acceptable."
+    },
+    {
+      "section_index": 21,
+      "title": "Recommendation and statement",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Recommendation Grade D\nFor joint symptoms in pediatric patients with IgAV: (1) the use of NSAIDs may be considered, and (2) we recommend not using GCs; however, their use may be considered if severe joint symptoms are present."
+    },
+    {
+      "section_index": 22,
+      "title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Although NSAIDs are commonly used for arthritis in pediatric IgAV, no studies worthy of evidence evaluation are available. The randomized controlled trials (RCTs) examining the efficacy of GCs have confirmed that prednisolone (PSL) improves the severity of joint symptoms, but its effectiveness in shortening the disease duration remains unclear [36, 37]. However, side effects such as weight gain and elevated blood pressure are more frequent in GCs-treated patients compared to placebo-treated patients [36]. Therefore, the risks and benefits of their use must be considered."
+    },
+    {
+      "section_index": 23,
+      "title": "Recommendation and statement",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Recommendation Grade 2C\nWe propose administering GCs to pediatric patients with IgAV to rapidly resolve abdominal pain and reduce its intensity."
+    },
+    {
+      "section_index": 24,
+      "title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "In Japan, GCs are often used to treat abdominal symptoms, particularly abdominal pain, in pediatric patients with IgAV. However, no high-level evidence has yet demonstrated their effectiveness. Two RCTs and four retrospective observational studies compared the severities of abdominal symptoms between GC- and non-GC-treated groups [36, 38–42]. One RCT found no significant difference in the duration of abdominal pain between these two groups [38]. However, another RCT demonstrated a significant reduction in the duration of abdominal pain in the intervention group [36]. In this RCT, the abdominal pain intensity improved in the intervention group, but significant weight gain and increases in diastolic blood pressure were also observed [36]. Three observational studies showed a high rate of abdominal pain resolution within 24 h of initiating GCs administration in the intervention group [39–41]. One study showed that initiating GCs administration within 2 days of admission significantly reduced the risk of abdominal surgery [42]. However, the level of evidence is low; hence, careful consideration is needed on an individual case-by-case basis rather than uniformly administering GCs."
+    },
+    {
+      "section_index": 25,
+      "title": "Recommendations and statements",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "None."
+    },
+    {
+      "section_index": 26,
+      "title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Two RCTs have demonstrated the efficacy of factor XIII preparations for abdominal symptoms in pediatric patients with IgAV [43, 44]. These studies were small-group comparative studies, but reported significant improvements in severity scores, including abdominal symptoms (abdominal pain and bloody stool), in the factor XIII treatment group compared to the non-treatment group [43, 44]. Although the level of evidence is low, other case reports and case series have also reported that factor XIII treatment is effective for abdominal symptoms in approximately 90% of cases in patients with IgAV [45–60]. These findings suggest that factor XIII treatment may be effective for abdominal symptoms in pediatric patients with IgAV and may be considered as a viable treatment option."
+    },
+    {
+      "section_index": 27,
+      "title": "Recommendation and statement",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Recommendation Grade 2D.\nWe recommend administering a histamine H2 receptor antagonist to treat abdominal pain and gastrointestinal bleeding in patients with IgAV."
+    },
+    {
+      "section_index": 28,
+      "title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "An RCT evaluating antiulcer drugs for abdominal symptoms in pediatric IgAV reported that the histamine H2 receptor antagonist (H2RA) ranitidine group significantly reduced the duration of abdominal pain and gastrointestinal bleeding compared to the placebo group [61]. However, no RCTs in Japan have yet reported on the antiulcer drugs approved for pediatric use. Based on these findings, H2RA administration may be effective for abdominal pain and gastrointestinal bleeding in IgAV, and we recommend its use. However, the level of evidence is low.\nCQ7: What additional treatments are available for pediatric patients with severe/refractory IgA vasculitis who are not adequately responsive to glucocorticoids (excluding nephritis)?"
+    },
+    {
+      "section_index": 29,
+      "title": "Recommendations and statements",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "None."
+    },
+    {
+      "section_index": 30,
+      "title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The following treatments have been reported when GCs are ineffective: methylprednisolone (mPSL) pulse therapy [62, 63], intravenous immunoglobulin (IVIG) [64–70], immunosuppressants [12, 22, 71–86], and plasma exchange [87–94]. None of these treatments is supported by sufficient evidence. Reports demonstrating the efficacy of these agents are limited to case reports without clear criteria for their initiation. However, in severely refractory patients, additional treatment might improve the outcomes. Careful selection based on the efficacy and side effects of each treatment may be necessary."
+    },
+    {
+      "section_index": 31,
+      "title": "Recommendations and statements",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Recommendation Grade 1B.\nWe recommend against administering GCs to pediatric patients with IgAV as a preventative measure for IgAVN."
+    },
+    {
+      "section_index": 32,
+      "title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Three RCTs examined the efficacy of GCs for preventing IgAVN in children with IgAV [36, 38, 95]. However, none of these studies demonstrated a preventive effect of GCs against IgAVN. An additional analysis in one of these RCTs found no difference in the long-term renal outcomes [96]. Based on these findings, we recommend not administering GCs to children with IgAV as a preventative measure against childhood purpura nephritis."
+    },
+    {
+      "section_index": 33,
+      "title": "Recommendation and statement",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "None."
+    },
+    {
+      "section_index": 34,
+      "title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The RA system inhibitors are already widely used clinically for pediatric IgAVN; however, no RCTs or prospective studies examining the efficacy of RA system inhibitors alone have yet to be reported. Although most observational studies have reported the combination of RA system inhibitors with immunosuppressants or GCs, a small number of studies have shown that early administration of RA system inhibitors contributes to reduced proteinuria and improved renal prognosis [97–99]. The Kidney Disease Improving Global Outcomes guidelines of 2021 recommend the use of angiotensin-converting enzyme inhibitors or angiotensin II receptor blockers for pediatric cases of IgAVN with persistent proteinuria for 3 months or more [100]. These findings show that although the evidence level is not high, the administration of RA system inhibitors for pediatric IgAVN with persistent proteinuria might slow the progression of renal dysfunction and reduce proteinuria."
+    },
+    {
+      "section_index": 35,
+      "title": "Recommendations and statements",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "No recommendation grade: GCs monotherapy.\nRecommendation grade 2B: Tacrolimus (TAC).\nRecommendation grade 2C: Cyclophosphamide (CPA), azathioprine, cyclosporine (CyA), mycophenolate mofetil, and combination therapy.\nThe usage of GCs and immunosuppressants is recommended for severe pediatric IgAVN cases. However, there is little evidence supporting the efficacy of GC monotherapy in these cases. Accordingly, we suggest the usage of a combination of GCs and immunosuppressants."
+    },
+    {
+      "section_index": 36,
+      "title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Regarding the usage of immunosuppressants in severe pediatric IgAVN cases, RCTs have been conducted on CPA [101], CyA [102], and TAC [103]. Several studies have used GCs in combination, making it difficult to conclude that immunosuppressants alone are effective. However, CyA monotherapy results in a high remission rate, and TAC monotherapy increases the remission rates and reduces the recurrence rates.\nWhile reports demonstrating the efficacy of GC monotherapy are limited to observational studies, and the level of evidence is low, reports regarding combination therapy are limited to single-arm observational studies, and no high-level evidence has yet been made available. However, most observational studies examining the efficacy of immunosuppressants have used GCs in combination; hence, we conclude that the combination of GCs and immunosuppressants, while weak, may provide a basis for recommending its usage."
+    },
+    {
+      "section_index": 37,
+      "title": "Recommendations and statements",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Recommendation Grade 2C.\nmPSL pulse therapy may be effective and considered for severe cases of pediatric IgAVN."
+    },
+    {
+      "section_index": 38,
+      "title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Only one RCT has examined the efficacy of mPSL pulse therapy for pediatric IgAVN. Subsequent long-term observational studies have shown that mPSL pulse therapy, along with immunosuppressants, may be effective in eliminating proteinuria, improving histological findings, and preserving renal function [102, 104]. In addition, small-scale retrospective studies have reported that mPSL pulse therapy is effective in improving proteinuria in early treatment after disease onset and in moderate pediatric IgAVN [105, 106]."
+    },
+    {
+      "section_index": 39,
+      "title": "Recommendations and statements",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "None."
+    },
+    {
+      "section_index": 40,
+      "title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Pulse urokinase therapy may be effective in reducing proteinuria in severe pediatric IgAVN cases; however, no prospective studies have yet examined its effectiveness. Several case reports and retrospective observational studies have been published in Japan, with some showing that pulse urokinase therapy is effective in improving proteinuria, hematuria, and histological findings [107–109]. Therefore, pulse urokinase therapy may be considered as a viable treatment option."
+    },
+    {
+      "section_index": 41,
+      "title": "Recommendations and statements",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "None."
+    },
+    {
+      "section_index": 42,
+      "title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Although there are no RCTs or prospective studies examining the efficacy of plasma exchange (PE) in severe histopathological and clinical cases of IgAVN, including children and adults, several small retrospective studies have reported that PE administered early in the course of the disease is effective and results in improved renal function and reduced urinary protein [91, 110–114]. Furthermore, the American Society for Apheresis guidelines classify PE for rapidly progressive crescentic IgAVN under a Grade 2C, Category III recommendation [115]. Based on these findings, PE administered early in the course of the disease may be effective in treating severe IgAVN cases (patients with rapidly progressive glomerulonephritis, nephrotic syndrome, or high incidence of cellular crescents)."
+    },
+    {
+      "section_index": 43,
+      "title": "Recommendations and statements",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "None."
+    },
+    {
+      "section_index": 44,
+      "title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "No high-level evidence reports (e.g., RCTs or prospective interventional studies) have yet demonstrated the efficacy of the combination of tonsillectomy and mPSL pulse therapy (tonsillectomy pulse therapy) for pediatric IgAVN. This evidence is limited to retrospective observational studies from Japan [116–118]. Tonsillectomy pulse therapy for severe pediatric IgAVN cases is suggested to shorten the time to the resolution of proteinuria and to contribute to preventing recurrence, thereby making it a potential treatment option."
+    },
+    {
+      "section_index": 45,
+      "title": "Conclusion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The guidelines presented herein comprise a digest version of the 2023 Pediatric IgA Vasculitis Management Guidelines as a secondary publication in English, with a focus on the key points. IgAV is a disease encountered relatively frequently in daily clinical practice; however, evidence regarding its treatment is limited. As the guidelines undergo revisions, we hope that research will be conducted to address the clinical issues identified by the current guidelines, including the criteria for the need for rest, the determination of the appropriate timing and indications for kidney biopsy, and additional treatments for severe and relapsing cases with IgAV and IgAVN."
+    },
+    {
+      "section_index": 46,
+      "title": "Supplementary Information",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Below is the link to the electronic supplementary material.Supplementary file1 (DOCX 63 KB)"
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "1",
+        "We recommend"
+      ],
+      "rows": [
+        [
+          "2",
+          "We suggest (weakly recommend)"
+        ]
+      ]
+    },
+    {
+      "table_index": 2,
+      "page": 1,
+      "headers": [
+        "A(High)",
+        "We are confident that the true effect is close to the estimate of the effect"
+      ],
+      "rows": [
+        [
+          "B(Moderate)",
+          "The true effect is likely to be closed to the estimate of the effect, but there is a possibility that it is substantially different"
+        ],
+        [
+          "C(Low)",
+          "The true effect may be substantially different from the estimate of the effect"
+        ],
+        [
+          "D(Very low)",
+          "The estimate of the effect is very uncertain, and often it will be far from the true effect"
+        ]
+      ]
+    },
+    {
+      "table_index": 3,
+      "page": 1,
+      "headers": [
+        "%2． palpable purpura"
+      ],
+      "rows": [
+        [
+          "%2． age ≤ 20 years at disease onset"
+        ],
+        [
+          "%2． gastrointestinal bleeding"
+        ],
+        [
+          "%2． biopsy showing granulocytes around arterioles or venules"
+        ],
+        [
+          "The presence of any 2 or more of these criteria distinguish HSP from other forms of vasculitis"
+        ]
+      ]
+    },
+    {
+      "table_index": 4,
+      "page": 1,
+      "headers": [
+        "A patient was classified as HSP in the presence of purpura or petechiae (mandatory) with lower limb predominance plus one of four criteria: (1) abdominal pain; (2) histopathology (IgA); (3) arthritis or arthralgia; (4) renal involvement"
+      ],
+      "rows": [
+        [
+          "Purpura",
+          "Purpura (commonly palpable and in crops) or petechiae, with lower limb predominance, not related to thrombocytopenia"
+        ],
+        [
+          "Abdominal pain",
+          "Diffuse abdominal colicky pain with acute onset assessed by history and physical examination. May include intussusception and gastrointestinal bleeding"
+        ],
+        [
+          "Histopathology",
+          "Typically leucocytoclastic vasculitis with predominant IgA deposit or proliferative glomerulonephritis with predominant IgA deposit"
+        ],
+        [
+          "Arthritis or arthralgias",
+          "Arthritis of acute onset defined as joint swelling or joint pain with limitation on motionArthralgia of acute onset defined as joint pain without joint swelling or limitation on motion"
+        ],
+        [
+          "Renal involvement",
+          "Proteinuria > 0.3 g/24 h or > 30 mmol/mg of urine albumin/creatinine ratio on a spot morning sampleHaematuria or red blood cell casts: > 5 red blood cells/high power field or red blood cells casts in the urinary sediment or ≥ 2 + on dipstick"
+        ]
+      ]
+    },
+    {
+      "table_index": 5,
+      "page": 1,
+      "headers": [
+        "ISKDC histological grade",
+        "Mesangial proliferation",
+        "Clinical features",
+        "Risk of chronic renal failure"
+      ],
+      "rows": [
+        [
+          "I",
+          "Minimal change",
+          "",
+          "Only hematuria",
+          "0%"
+        ],
+        [
+          "II",
+          "Only Mesangial proliferation",
+          "Focal/Diffuse",
+          "Hematuria/proteinuria",
+          "< 5%"
+        ],
+        [
+          "III",
+          "< 50% of glomeruli show crescentic/segmental lesions",
+          "Focal/Diffuse",
+          "Hematuria/proteinuria,acute nephritic syndrome, nephrotic syndrome",
+          "< 10%"
+        ],
+        [
+          "IV",
+          "50–75%of glomeruli show crescentic/segmental lesions",
+          "Focal/Diffuse",
+          "Hematuria/proteinuria,acute nephritic syndrome, nephrotic syndrome,rapidly progressive nephritic syndrome",
+          "25%"
+        ],
+        [
+          "V",
+          "≥ 75%of glomeruli show crescentic/segmental lesions",
+          "Focal/Diffuse",
+          "Hematuria/proteinuria,acute nephritic syndrome, nephrotic syndrome,rapidly progressive nephritic syndrome",
+          "> 50%"
+        ],
+        [
+          "VI",
+          "Membranoproliferative nephritis-like",
+          "Focal/Diffuse",
+          "",
+          ""
+        ]
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "index": 1,
+      "statement": "Therefore, CQ recommendations were limited to pharmacological therapies for which the level of evidence could be determined."
+    },
+    {
+      "index": 2,
+      "statement": "Furthermore, the American Society for Apheresis guidelines classify PE for rapidly progressive crescentic IgAVN under a Grade 2C, Category III recommendation [115]."
+    }
+  ],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "IgA vasculitis (IgAV) is a common childhood vasculitis characterized by three key symptoms: skin, joint, and abdominal symptoms. This disease is frequently encountered in general pediatric practice. Approximately 30% of IgAV cases develop IgAV nephritis (IgAVN). It is a significant complication that determines the long-term prognosis of the patients. Severe IgAVN cases require evaluation through renal biopsy, and the condition’s severity is important for determining the subsequent treatment strategies. However, Japan currently has no clinical guidelines for pediatric IgAV. In response to a request for their creation, the Japanese Society of Pediatric Nephrology collaborated with the Japanese Society of Nephrology, the Japanese Society of Pediatric Rheumatology, the Japanese Society of Pediatric Gastroenterology and Hepatology, the Japanese Society of Pediatric Dermatology, and the Japanese Society of Dermatological Histopathology to develop these guidelines, which are Japan’s first clinical guidelines for pediatric IgAV, to clarify the basic treatment strategies based on accumulated evidence and to support the provision of high-quality, evidence-based medical care throughout Japan. This article provides a digest version of the 2023 Clinical Guidelines for Pediatric IgAV (in Japanese) (Shindan To Chiryo Sha, Inc., Tokyo, Japan) as a secondary publication in English, with a focus on key points [1, 2].Please verify if the provided city and country are correct and amend if necessary.We corrected the postal number of the Kansai Medical University."
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 2,
+      "section_title": "Guideline development process",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The development of these guidelines required the organization of a guideline steering committee, a guideline development team, and a systematic review team. The committee members included pediatric nephrologists, pediatric rheumatologists, pediatric gastroenterologists, pediatric dermatologists, and skin histopathologists, all specialists in fields related to pediatric IgAV. Nephrologists, general pediatricians, and patients’ guardians also served as external reviewers, providing their opinions. For the systematic review, the keywords for each clinical question (CQ) were defined according to the scope. The search criteria were then developed at the request of the International Medical Information Center, a general incorporated foundation. Subsequently, a comprehensive and systematic literature search was conducted (Supplementary Table 1). Based on the disease frequency, the search primarily used PubMed as the database. The search period extended from January 1, 1966, to July 31, 2021. However, new literature was published during the compilation process; hence, the subsequent literature was also evaluated as necessary. Hand searches were conducted as necessary, with additional literature being included as deemed necessary. As a general rule, peer-reviewed articles that were in English and Japanese were selected.\nPediatric IgAV is a relatively common disease; however, intervention studies in children are scarce, and evidence-based management methods are limited. Therefore, CQ recommendations were limited to pharmacological therapies for which the level of evidence could be de"
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 2,
+      "section_title": "Guideline development process",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "n studies in children are scarce, and evidence-based management methods are limited. Therefore, CQ recommendations were limited to pharmacological therapies for which the level of evidence could be determined. For other treatments, the recommendations were written in a narrative format. For the items written in CQ format, the statement and strength of the recommendation grade (Table 1), along with the overall strength of the evidence (Table 2), were presented at the beginning. The gist of the recommendation was explained in the commentary based on the evidence accumulated. The strength of the recommendation and the overall strength of the evidence were determined by a vote among the guideline development committee. A consensus of 70% or more was set as the criterion for adoption. Table 1Strength of recommendation1We recommend2We suggest (weakly recommend)Table 2Strength of the total body of evidenceA(High)We are confident that the true effect is close to the estimate of the effectB(Moderate)The true effect is likely to be closed to the estimate of the effect, but there is a possibility that it is substantially differentC(Low)The true effect may be substantially different from the estimate of the effectD(Very low)The estimate of the effect is very uncertain, and often it will be far from the true effect\nFor CQs that did not reach a 70% consensus, a re-examination was held, and voting was done again until the required consensus was achieved. In February 2023, the final draft underwent external evaluation by the Japanese Society of Nephrology, which solicited public comments."
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 2,
+      "section_title": "Guideline development process",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "oting was done again until the required consensus was achieved. In February 2023, the final draft underwent external evaluation by the Japanese Society of Nephrology, which solicited public comments. The draft was revised as necessary and finalized."
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 3,
+      "section_title": "Guideline structure",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The guidelines covered the following topics: concept and pathology of pediatric IgAV, epidemiology and prognosis, diagnosis, skin symptoms, skin pathology, arthritis symptoms, gastrointestinal symptoms, rare complications, general treatment overview, concept and pathology of pediatric IgAVN, diagnosis, clinical classification, pathological classification and their correlation with prognosis, and general treatment overview. CQs 1–14 were established regarding treatment. For six of these CQs, the evidence level could be determined. In these CQs, a statement, a recommendation grade, and an evidence summary and commentary were provided. For the remaining eight CQs, evidence summary and commentary were provided."
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 4,
+      "section_title": "Concept and pathogenesis of pediatric IgA vasculitis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "IgAV is a common vasculitis seen in children. It is a small-scale vasculitis characterized by the deposition of IgA1-based immune complexes in the vessel walls. Palpable purpura is present, and leukocytoclastic vasculitis (LCV) is observed in the small vessels in the dermis."
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 5,
+      "section_title": "Epidemiology and prognosis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Ninety percent of pediatric patients with IgAV are under the age of 10. This disease is more prevalent in boys. It tends to be more prevalent in East Asia, including Japan. Compared to adult patients, the gastrointestinal symptoms in pediatric cases are more severe. Although there is a risk of recurrence and persistent renal complications, the prognosis for pediatric IgAV is generally good."
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 6,
+      "section_title": "Diagnosis of pediatric IgA vasculitis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The diagnosis of IgAV is primarily based on purpura. While the diagnosis is easy in typical cases, it can be somewhat difficult when other symptoms precede IgAV. Several classification criteria exist within the vasculitis syndrome, which are used as the diagnostic criteria (Tables 3 and 4) [3, 4]. Table 3The American college of rheumatology 1990 criteria for the classification of Henoch-Schönlein purpura%2． palpable purpura%2． age ≤ 20 years at disease onset%2． gastrointestinal bleeding%2． biopsy showing granulocytes around arterioles or venulesThe presence of any 2 or more of these criteria distinguish HSP from other forms of vasculitisTable 4EULAR/PRINTO/PRES criteria for Henoch-Schönlein purpuraA patient was classified as HSP in the presence of purpura or petechiae (mandatory) with lower limb predominance plus one of four criteria: (1) abdominal pain; (2) histopathology (IgA); (3) arthritis or arthralgia; (4) renal involvementPurpuraPurpura (commonly palpable and in crops) or petechiae, with lower limb predominance, not related to thrombocytopeniaAbdominal painDiffuse abdominal colicky pain with acute onset assessed by history and physical examination. May include intussusception and gastrointestinal bleedingHistopathologyTypically leucocytoclastic vasculitis with predominant IgA deposit or proliferative glomerulonephritis with predominant IgA depositArthritis or arthralgiasArthritis of acute onset defined as joint swelling or joint pain with limitation on motionArthralgia of acute onset defined as joint pain without joint swelling or limitation on motionRenal involvemen"
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 6,
+      "section_title": "Diagnosis of pediatric IgA vasculitis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Arthritis of acute onset defined as joint swelling or joint pain with limitation on motionArthralgia of acute onset defined as joint pain without joint swelling or limitation on motionRenal involvementProteinuria > 0.3 g/24 h or > 30 mmol/mg of urine albumin/creatinine ratio on a spot morning sampleHaematuria or red blood cell casts: > 5 red blood cells/high power field or red blood cells casts in the urinary sediment or ≥ 2 + on dipstick"
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 7,
+      "section_title": "Skin symptoms",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Skin symptoms are typical symptoms of IgAV. They are observed in almost all cases and frequently occur on the lower legs and the buttocks, presenting as multiple, raised, round, purpuric patches measuring a few to 10 mm in size. Joint and abdominal symptoms often occur simultaneously, and skin symptoms usually resolve without scarring within 4 weeks."
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 8,
+      "section_title": "Skin pathology",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The histopathological features of skin lesions in IgAV are characterized by the infiltration of neutrophils, eosinophils, lymphocytes, and histiocytes with nuclear dust and extravasation of red blood cells around small blood vessels (mainly venules) in the upper to middle dermis. Fibrin deposition in some vascular walls and sometimes the surrounding areas is also observed. These features are typically seen in the peak stage of the rash (so-called palpable purpura). However, to demonstrate IgA deposition in vascular walls through immunofluorescence, rash specimens must be taken within 48–72 h of onset. However, in children with a typical skin rash, a skin biopsy is not required to diagnose IgAV."
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 9,
+      "section_title": "Joint symptoms",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Joint symptoms such as pain and swelling, are one of the cardinal features of IgAV. They are observed in 50–80% of pediatric cases and most commonly affect the large joints of the lower limbs, such as the knees and the ankles. They usually resolve spontaneously within 1–5 days. In cases with severe joint pain or a limited range of motion, non-steroidal anti-inflammatory drugs (NSAIDs) or glucocorticoids (GCs) are recommended."
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 10,
+      "section_title": "Gastrointestinal symptoms",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "IgAV often presents with symptoms related to intestinal ischemia, such as abdominal pain, diarrhea, and bloody stools. These gastrointestinal symptoms are observed in 50–80% of pediatric cases. While most cases resolve spontaneously with symptomatic treatment, rare cases of intussusception and small bowel perforation require careful attention. Immunosuppressive therapy, including GCs, is recommended for refractory cases."
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 11,
+      "section_title": "Rare complications",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "IgAV is a systemic small-vessel vasculitis; hence, in addition to the three cardinal signs, other symptoms that are difficult to detect and severe multisystem complications have also been reported in severe cases [5–31]. During IgAV management, attention must be paid to neurological complications such as intracranial hemorrhage, acute encephalopathy, and reversible posterior leukoencephalopathy; respiratory complications such as diffuse alveolar hemorrhage; cardiovascular complications such as myocarditis, valvular disease, coronary artery aneurysm, and thromboembolism; gastrointestinal complications such as pancreatitis and cholecystitis; and genitourinary complications such as obstructive ureteritis and acute scrotum."
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 12,
+      "section_title": "Treatment of IgA vasculitis in children",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "IgAV treatment in children focuses on the treatment of each symptom, including the skin, joint, and abdominal symptoms. It is a self-limited disease; thus, mild cases improve with rest and short-term treatment. However, severe symptoms may require long-term use of GCs, and side effects must be closely monitored. Figure 1 depicts an outline of the treatment for childhood IgA vasculitis [1, 2].Fig. 1An outline of treatment for pediatric IgA vasculitis"
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 13,
+      "section_title": "Concept and pathogenesis of IgA vasculitis nephritis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "IgAVN is a nephropathy associated with IgAV, which occurs in 20–60% of patients within 4–6 weeks after the onset of IgAV. It is an important complication of IgAV that determines the long-term prognosis of patients with IgAV. Moreover, its pathogenesis involves glycosylated IgA1, similar to IgA nephropathy (IgAN) [32, 33]."
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 14,
+      "section_title": "Diagnosis of IgA vasculitis nephritis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "IgAVN is clinically diagnosed when IgAV is present, along with hematuria and proteinuria. A definitive diagnosis is made by performing a histopathological examination of a kidney biopsy. However, in clinical practice, IgAV is sometimes difficult to diagnose, and its differentiation from IgAN can be challenging. Currently, no solid evidence has been cited regarding the indications and timing of a renal biopsy [34]."
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 15,
+      "section_title": "Clinical and pathological classification and their correlation with the prognosis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "IgAVN is a secondary nephritis associated with IgAV. A kidney biopsy is not required for its diagnosis. The histology of a kidney biopsy for IgAVN is pathologically indistinguishable from IgAN. However, unlike IgAN, the severity of IgAVN tends to be determined early in the disease course, and the clinical and histopathological severities at the time of onset correlate with the kidney prognosis (Table 5) [35]. Therefore, treatment is determined by a kidney biopsy and a comprehensive assessment of the clinical symptoms and histopathological findings. Table 5Relationship between ISKDC histological grade, clinical features, and renal prognosisISKDC histological gradeMesangial proliferationClinical featuresRisk of chronic renal failureIMinimal changeOnly hematuria0%IIOnly Mesangial proliferationFocal/DiffuseHematuria/proteinuria < 5%III < 50% of glomeruli show crescentic/segmental lesionsFocal/DiffuseHematuria/proteinuria,acute nephritic syndrome, nephrotic syndrome < 10%IV50–75%of glomeruli show crescentic/segmental lesionsFocal/DiffuseHematuria/proteinuria,acute nephritic syndrome, nephrotic syndrome,rapidly progressive nephritic syndrome25%V ≥ 75%of glomeruli show crescentic/segmental lesionsFocal/DiffuseHematuria/proteinuria,acute nephritic syndrome, nephrotic syndrome,rapidly progressive nephritic syndrome > 50%VIMembranoproliferative nephritis-likeFocal/Diffuse"
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 16,
+      "section_title": "Treatment of pediatric IgA vasculitis nephritis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "IgAVN treatment is often determined by the classification of severity based on pathological findings. In severe cases, immunosuppressive therapy for acute lesions is the mainstay of treatment. For chronic lesions, renoprotective therapy with renin–angiotensin (RA) system inhibitors is selected. Nephritis tends to resolve spontaneously; hence, treatment should be tapered and discontinued once urinary findings normalize. However, in resistant or relapsing cases, the treatment needs to be intensified. The treatment aims to maintain long-term kidney function. To maintain long-term kidney function, it is important to eliminate residual proteinuria. Figure 2 presents an outline of IgAVN treatment [1, 2].Fig. 2An outline of treatment for pediatric IgA vasculitis nephritis"
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 18,
+      "section_title": "Summary of evidence",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "There is no clinical trial evidence for rest and exercise restriction in pediatric and adult IgAV cases. In contrast, several textbooks and the literature describe rest and exercise restriction as viable management and treatment options. It is empirically known that rest and exercise restriction are effective in some cases, primarily for skin symptoms. However, there is little evidence regarding hospitalization for rest or restrictions on school activities, such as physical education, for children too young to rest at home.\nRest and exercise restriction are considered empirical treatments for recurrent skin and joint symptoms due to exercise, but excessive rest and exercise restriction can contribute to stress and muscle weakness. Thus, they should be kept to a minimum based on a patient’s condition and treatment effectiveness."
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 20,
+      "section_title": "Summary of evidence",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "There is little evidence regarding the effectiveness of hemostatic agents and vasodilators for pediatric patients with IgAV. In contrast, no evidence has been presented to prohibit the administration of traditionally used hemostatic and vascular strengthening drugs (e.g., carbazochrome sodium sulfonate hydrate, tranexamic acid, and ascorbic acid) in the initial treatment of purpura, including that mediated by primary care physicians. Therefore, if these drugs can be confirmed to alleviate anxiety among patients and their parents and not lead to serious side effects, their use might be medically acceptable."
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 21,
+      "section_title": "Recommendation and statement",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Recommendation Grade D\nFor joint symptoms in pediatric patients with IgAV: (1) the use of NSAIDs may be considered, and (2) we recommend not using GCs; however, their use may be considered if severe joint symptoms are present."
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 22,
+      "section_title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Although NSAIDs are commonly used for arthritis in pediatric IgAV, no studies worthy of evidence evaluation are available. The randomized controlled trials (RCTs) examining the efficacy of GCs have confirmed that prednisolone (PSL) improves the severity of joint symptoms, but its effectiveness in shortening the disease duration remains unclear [36, 37]. However, side effects such as weight gain and elevated blood pressure are more frequent in GCs-treated patients compared to placebo-treated patients [36]. Therefore, the risks and benefits of their use must be considered."
+    },
+    {
+      "chunk_index": 24,
+      "section_index": 23,
+      "section_title": "Recommendation and statement",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Recommendation Grade 2C\nWe propose administering GCs to pediatric patients with IgAV to rapidly resolve abdominal pain and reduce its intensity."
+    },
+    {
+      "chunk_index": 25,
+      "section_index": 24,
+      "section_title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "In Japan, GCs are often used to treat abdominal symptoms, particularly abdominal pain, in pediatric patients with IgAV. However, no high-level evidence has yet demonstrated their effectiveness. Two RCTs and four retrospective observational studies compared the severities of abdominal symptoms between GC- and non-GC-treated groups [36, 38–42]. One RCT found no significant difference in the duration of abdominal pain between these two groups [38]. However, another RCT demonstrated a significant reduction in the duration of abdominal pain in the intervention group [36]. In this RCT, the abdominal pain intensity improved in the intervention group, but significant weight gain and increases in diastolic blood pressure were also observed [36]. Three observational studies showed a high rate of abdominal pain resolution within 24 h of initiating GCs administration in the intervention group [39–41]. One study showed that initiating GCs administration within 2 days of admission significantly reduced the risk of abdominal surgery [42]. However, the level of evidence is low; hence, careful consideration is needed on an individual case-by-case basis rather than uniformly administering GCs."
+    },
+    {
+      "chunk_index": 26,
+      "section_index": 26,
+      "section_title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Two RCTs have demonstrated the efficacy of factor XIII preparations for abdominal symptoms in pediatric patients with IgAV [43, 44]. These studies were small-group comparative studies, but reported significant improvements in severity scores, including abdominal symptoms (abdominal pain and bloody stool), in the factor XIII treatment group compared to the non-treatment group [43, 44]. Although the level of evidence is low, other case reports and case series have also reported that factor XIII treatment is effective for abdominal symptoms in approximately 90% of cases in patients with IgAV [45–60]. These findings suggest that factor XIII treatment may be effective for abdominal symptoms in pediatric patients with IgAV and may be considered as a viable treatment option."
+    },
+    {
+      "chunk_index": 27,
+      "section_index": 27,
+      "section_title": "Recommendation and statement",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Recommendation Grade 2D.\nWe recommend administering a histamine H2 receptor antagonist to treat abdominal pain and gastrointestinal bleeding in patients with IgAV."
+    },
+    {
+      "chunk_index": 28,
+      "section_index": 28,
+      "section_title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "An RCT evaluating antiulcer drugs for abdominal symptoms in pediatric IgAV reported that the histamine H2 receptor antagonist (H2RA) ranitidine group significantly reduced the duration of abdominal pain and gastrointestinal bleeding compared to the placebo group [61]. However, no RCTs in Japan have yet reported on the antiulcer drugs approved for pediatric use. Based on these findings, H2RA administration may be effective for abdominal pain and gastrointestinal bleeding in IgAV, and we recommend its use. However, the level of evidence is low.\nCQ7: What additional treatments are available for pediatric patients with severe/refractory IgA vasculitis who are not adequately responsive to glucocorticoids (excluding nephritis)?"
+    },
+    {
+      "chunk_index": 29,
+      "section_index": 30,
+      "section_title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The following treatments have been reported when GCs are ineffective: methylprednisolone (mPSL) pulse therapy [62, 63], intravenous immunoglobulin (IVIG) [64–70], immunosuppressants [12, 22, 71–86], and plasma exchange [87–94]. None of these treatments is supported by sufficient evidence. Reports demonstrating the efficacy of these agents are limited to case reports without clear criteria for their initiation. However, in severely refractory patients, additional treatment might improve the outcomes. Careful selection based on the efficacy and side effects of each treatment may be necessary."
+    },
+    {
+      "chunk_index": 30,
+      "section_index": 31,
+      "section_title": "Recommendations and statements",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Recommendation Grade 1B.\nWe recommend against administering GCs to pediatric patients with IgAV as a preventative measure for IgAVN."
+    },
+    {
+      "chunk_index": 31,
+      "section_index": 32,
+      "section_title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Three RCTs examined the efficacy of GCs for preventing IgAVN in children with IgAV [36, 38, 95]. However, none of these studies demonstrated a preventive effect of GCs against IgAVN. An additional analysis in one of these RCTs found no difference in the long-term renal outcomes [96]. Based on these findings, we recommend not administering GCs to children with IgAV as a preventative measure against childhood purpura nephritis."
+    },
+    {
+      "chunk_index": 32,
+      "section_index": 34,
+      "section_title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The RA system inhibitors are already widely used clinically for pediatric IgAVN; however, no RCTs or prospective studies examining the efficacy of RA system inhibitors alone have yet to be reported. Although most observational studies have reported the combination of RA system inhibitors with immunosuppressants or GCs, a small number of studies have shown that early administration of RA system inhibitors contributes to reduced proteinuria and improved renal prognosis [97–99]. The Kidney Disease Improving Global Outcomes guidelines of 2021 recommend the use of angiotensin-converting enzyme inhibitors or angiotensin II receptor blockers for pediatric cases of IgAVN with persistent proteinuria for 3 months or more [100]. These findings show that although the evidence level is not high, the administration of RA system inhibitors for pediatric IgAVN with persistent proteinuria might slow the progression of renal dysfunction and reduce proteinuria."
+    },
+    {
+      "chunk_index": 33,
+      "section_index": 35,
+      "section_title": "Recommendations and statements",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "No recommendation grade: GCs monotherapy.\nRecommendation grade 2B: Tacrolimus (TAC).\nRecommendation grade 2C: Cyclophosphamide (CPA), azathioprine, cyclosporine (CyA), mycophenolate mofetil, and combination therapy.\nThe usage of GCs and immunosuppressants is recommended for severe pediatric IgAVN cases. However, there is little evidence supporting the efficacy of GC monotherapy in these cases. Accordingly, we suggest the usage of a combination of GCs and immunosuppressants."
+    },
+    {
+      "chunk_index": 34,
+      "section_index": 36,
+      "section_title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Regarding the usage of immunosuppressants in severe pediatric IgAVN cases, RCTs have been conducted on CPA [101], CyA [102], and TAC [103]. Several studies have used GCs in combination, making it difficult to conclude that immunosuppressants alone are effective. However, CyA monotherapy results in a high remission rate, and TAC monotherapy increases the remission rates and reduces the recurrence rates.\nWhile reports demonstrating the efficacy of GC monotherapy are limited to observational studies, and the level of evidence is low, reports regarding combination therapy are limited to single-arm observational studies, and no high-level evidence has yet been made available. However, most observational studies examining the efficacy of immunosuppressants have used GCs in combination; hence, we conclude that the combination of GCs and immunosuppressants, while weak, may provide a basis for recommending its usage."
+    },
+    {
+      "chunk_index": 35,
+      "section_index": 37,
+      "section_title": "Recommendations and statements",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Recommendation Grade 2C.\nmPSL pulse therapy may be effective and considered for severe cases of pediatric IgAVN."
+    },
+    {
+      "chunk_index": 36,
+      "section_index": 38,
+      "section_title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Only one RCT has examined the efficacy of mPSL pulse therapy for pediatric IgAVN. Subsequent long-term observational studies have shown that mPSL pulse therapy, along with immunosuppressants, may be effective in eliminating proteinuria, improving histological findings, and preserving renal function [102, 104]. In addition, small-scale retrospective studies have reported that mPSL pulse therapy is effective in improving proteinuria in early treatment after disease onset and in moderate pediatric IgAVN [105, 106]."
+    },
+    {
+      "chunk_index": 37,
+      "section_index": 40,
+      "section_title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Pulse urokinase therapy may be effective in reducing proteinuria in severe pediatric IgAVN cases; however, no prospective studies have yet examined its effectiveness. Several case reports and retrospective observational studies have been published in Japan, with some showing that pulse urokinase therapy is effective in improving proteinuria, hematuria, and histological findings [107–109]. Therefore, pulse urokinase therapy may be considered as a viable treatment option."
+    },
+    {
+      "chunk_index": 38,
+      "section_index": 42,
+      "section_title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Although there are no RCTs or prospective studies examining the efficacy of plasma exchange (PE) in severe histopathological and clinical cases of IgAVN, including children and adults, several small retrospective studies have reported that PE administered early in the course of the disease is effective and results in improved renal function and reduced urinary protein [91, 110–114]. Furthermore, the American Society for Apheresis guidelines classify PE for rapidly progressive crescentic IgAVN under a Grade 2C, Category III recommendation [115]. Based on these findings, PE administered early in the course of the disease may be effective in treating severe IgAVN cases (patients with rapidly progressive glomerulonephritis, nephrotic syndrome, or high incidence of cellular crescents)."
+    },
+    {
+      "chunk_index": 39,
+      "section_index": 44,
+      "section_title": "Evidence summary",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "No high-level evidence reports (e.g., RCTs or prospective interventional studies) have yet demonstrated the efficacy of the combination of tonsillectomy and mPSL pulse therapy (tonsillectomy pulse therapy) for pediatric IgAVN. This evidence is limited to retrospective observational studies from Japan [116–118]. Tonsillectomy pulse therapy for severe pediatric IgAVN cases is suggested to shorten the time to the resolution of proteinuria and to contribute to preventing recurrence, thereby making it a potential treatment option."
+    },
+    {
+      "chunk_index": 40,
+      "section_index": 45,
+      "section_title": "Conclusion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The guidelines presented herein comprise a digest version of the 2023 Pediatric IgA Vasculitis Management Guidelines as a secondary publication in English, with a focus on the key points. IgAV is a disease encountered relatively frequently in daily clinical practice; however, evidence regarding its treatment is limited. As the guidelines undergo revisions, we hope that research will be conducted to address the clinical issues identified by the current guidelines, including the criteria for the need for rest, the determination of the appropriate timing and indications for kidney biopsy, and additional treatments for severe and relapsing cases with IgAV and IgAVN."
+    },
+    {
+      "chunk_index": 41,
+      "section_index": 46,
+      "section_title": "Supplementary Information",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Below is the link to the electronic supplementary material.Supplementary file1 (DOCX 63 KB)"
+    }
+  ]
+}

@@ -1,0 +1,795 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T20:18:09+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "d82efb720c85cab22eaabb510594d28d217aa7b4f4427dc3f32b2ebb24e2cec2",
+  "page_count": 1,
+  "character_count": 52386,
+  "metadata": {
+    "id": "gl_dir_p0_21",
+    "checklist_id": "DIR-P0-21",
+    "slug": "dir-p0-21-protocolos-febrasgo-manual-ms-pre-eclampsia-eclampsia-e-hipertensao-na-gestacao",
+    "title": "ISUOG Consensus Statement on maternal hemodynamic assessment in hypertensive disorders of pregnancy and fetal growth restriction",
+    "organization": "FEBRASGO / Ministério da Saúde",
+    "category": "sociedade_br",
+    "priority": "P0",
+    "target_edition": "2024/2025",
+    "original_language": "pt-BR",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12579779/",
+    "doi": "10.1002/uog.70040",
+    "especialidade": "Obstetrícia",
+    "tema": "Síndromes Hipertensivas na Gestação",
+    "local_pdf_path": null
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Clinical Standards Committee",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The International Society of Ultrasound in Obstetrics and Gynecology (ISUOG) is a scientific organization that encourages sound clinical practice, and high‐quality teaching and research, related to diagnostic imaging in women's healthcare. The ISUOG Clinical Standards Committee (CSC) has the remit to develop Practice Guidelines and Consensus Statements as educational recommendations that provide healthcare practitioners with a consensus‐based approach, from experts, for diagnostic imaging. They are intended to reflect what is considered by ISUOG to be the best practice at the time at which they are issued. Although ISUOG has made every effort to ensure that Guidelines and Consensus Statements are accurate when issued, neither the Society nor any of its employees or members accepts any liability for the consequences of any inaccurate or misleading data, opinions or statements issued by the CSC. The ISUOG CSC documents are not intended to establish a legal standard of care because interpretation of the evidence that underpins them may be influenced by individual circumstances, local protocol and available resources. Approved Guidelines and Consensus Statements can be distributed freely with the permission of ISUOG (info@isuog.org)."
+    },
+    {
+      "section_index": 2,
+      "title": "INTRODUCTION",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Pregnancy presents a unique cardiovascular challenge. Profound maternal hemodynamic adjustments result from a complex interplay between the maternal cardiovascular system and uteroplacental perfusion, which permits fetal development while maintaining healthy maternal homeostasis 1 , 2 , 3 , 4 , 5 . Failure to meet this challenge can lead to maternal hypertensive complications (hypertensive disorders of pregnancy (HDP)) and/or fetal growth disorders (fetal growth restriction (FGR)) 6 , 7 , 8 , 9 .\nMonitoring and management of HDP and FGR has been based largely on maternal blood pressure (BP) monitoring and fetal growth assessment 10 . Promising research offers the prospect of a less reactive and more proactive approach. Maladaptation to the requirements of pregnancy can be detected in a preclinical phase of HDP and FGR by maternal hemodynamic assessment, offering opportunities for targeted hemodynamic interventions 11 , 12 , 13 , 14 , 15 . Pregnancy also serves as a stress test for future cardiovascular health, especially if superimposed upon subclinical cardiometabolic or cardiovascular vulnerabilities 11 , 16 , 17 , 18 , 19 .\nThis Consensus Statement provides an update on the role of maternal hemodynamic assessment in HDP and FGR."
+    },
+    {
+      "section_index": 3,
+      "title": "METHODS",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "A proposal for this Consensus Statement was submitted to and evaluated by the ISUOG CSC. The authors of this Consensus are members of the International Working Group on Maternal Hemodynamics (https://maternalhemodynamics.com/) and were involved in both the development and the writing stages. Members of the International Working Group on Maternal Hemodynamics who were not involved in the writing of this Consensus were invited to review the document (reviewing group) and those who responded are acknowledged. Stakeholders were not included in the writing process.\nThis process was not intended to represent a systematic review. The preselected topics were divided among the authors, who worked in pairs and performed a literature search. T.S. collated the document and proposed the key points. The final document and key points were revised by all authors. Several meetings were organized to discuss any points on which there was not initial consensus, until complete agreement was reached. The document was then finalized after comments from the reviewing group, the ISUOG CSC and the ISUOG Board of Trustees.\nThe authors of this Consensus Statement are experts in the field of maternal hemodynamics and have expressed their opinion based on the available literature and evidence. Any clinician applying this Consensus is expected to use their independent medical judgement in the context of the individual clinical circumstances to determine patient care."
+    },
+    {
+      "section_index": 4,
+      "title": "MATERNAL HEMODYNAMIC ASSESSMENT: METHODOLOGY AND REPRODUCIBILITY",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Traditionally, peripheral BP is measured by auscultation using an arm cuff connected to a manometer. Increasingly, automated oscillometric devices, validated for pregnancy, are becoming the recommended standard 20 , 21 . Further developments have allowed additional analysis of the arterial waveform for estimation of central BP and arterial function. Markers of arterial stiffness and compliance, such as pulsed‐wave velocity and the augmentation index (AIx) 22 , 23 , help to understand the pathophysiology behind HDP and FGR, predict cardiovascular complications, and evaluate and direct prevention and treatment 24 , 25 , 26 ."
+    },
+    {
+      "section_index": 5,
+      "title": "Cardiac output",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Assessment of central hemodynamic factors that determine BP (cardiac output (CO, in L/min) and systemic vascular resistance (SVR, in dyne.s/cm5)) is increasingly accessible using easily operable devices 27 . Considering the pivotal role of central hemodynamic functioning, this Consensus Statement focuses primarily on CO assessment.\nCO is the product of stroke volume (SV) and heart rate (HR) (CO = SV × HR). Accuracy of its evaluation is improved by averaging measurements over several heartbeats 3 , 4 , 5 , to compensate for respiratory variations. After 20 gestational weeks, CO is best evaluated with the woman in a left lateral position, to minimize caval and aortic compression by the gravid uterus 28 , 29 . The heart can rapidly modulate CO in order to meet the demands of pregnancy, with a wide range of normality (4–20 L/min) depending on activity level, age, fitness, body size, gestational age and metabolic rate. While trimester‐specific reference ranges exist, device‐specific normalization, that takes into account maternal age and posture, does not. Indexing for actual or prepregnancy body surface area or height may be of additional value when comparing measurements between individuals 27 , 30 , 31 , 32 . Individual or separate CO measurements can be of value for instant hemodynamic assessment, while repeated or continuous measurements are appropriate for trend analysis.\nWith knowledge of CO and BP, SVR can be calculated ((SVR = 80 × (MAP − RAP)/CO) in dyne.s/cm5), where MAP represents mean arterial pressure and RAP is right atrial pressure. RAP (or central venous pressure) is usually low in pregnancy (0–5 mmHg) and therefore is usually omitted from the calculation 33 , 34 . Arterial function can also be evaluated by Doppler assessment of peripheral vessels, for example the uterine and/or opthalmic arteries."
+    },
+    {
+      "section_index": 6,
+      "title": "Reference techniques",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "CO is determined most accurately by invasive measurements using thermodilution or indicator (lithium) dilution, or by cardiac magnetic resonance imaging (MRI). The former require insertion of intracardiac, central venous and/or arterial catheters (e.g. pulmonary artery catheters), limiting their indication to critically ill pregnant women in an intensive care unit setting 33 , 34 . Cardiac MRI is non‐invasive, but its limited availability and high cost restrict its use in an obstetric context 28 , 35 ."
+    },
+    {
+      "section_index": 7,
+      "title": "Ultrasound",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Transthoracic echocardiography permits non‐invasive assessment of CO by measuring the left ventricular outflow tract diameter and pulsed‐wave Doppler outflow signal along with HR. It has been validated against invasive measurements in severely ill pregnant women and can be considered an alternative reference technique 36 , 37 . Transthoracic echocardiography enables evaluation of systolic and/or diastolic function (assessing ejection fraction using two‐dimensional and/or M‐mode imaging, strain and strain rate using speckle tracking, tricuspid annular plane systolic excursion (TAPSE), and mitral inflow using pulse‐wave and tissue Doppler imaging) and preload assessment (atrial size and inferior vena cava size and collapsibility) 38 , 39 , 40 ."
+    },
+    {
+      "section_index": 8,
+      "title": "Other techniques",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Another means of assessing CO is with a non‐invasive mobile device, using a continuous‐wave Doppler transducer placed in the suprasternal notch 40 . This technique is limited by assumptions regarding the left ventricular outflow tract diameter and acoustic guidance for probe orientation. However, by including more heartbeats in the calculation, the accuracy is enhanced.\nAn inert gas rebreathing technique can be used to calculate CO based on Fick's principle 41 . A blood‐soluble and an insoluble gas are delivered though a closed breathing assembly and relative levels over a few respiratory cycles are measured by a gas analyzer in the mouthpiece. As with pulmonary artery catheters, pulmonary blood flow or right ventricular output is measured, which is usually identical to left ventricular output. In obstetrics, this technique is more suited for research than clinical practice 42 .\nWith impedance and reactance cardiography, a very‐low‐amplitude high‐frequency current is transmitted between skin electrodes on the thorax. CO can be estimated by calculating differences in impedance (bioimpedance) or phase shifts (bioreactance) induced by changing blood flow during the cardiac cycle 43 , 44 . Pulse‐contour analysis estimates CO from a peripheral arterial waveform, which can be obtained invasively or non‐invasively 33 , 45 . Both impedance and reactance cardiography and pulse‐contour methods are operator‐independent and permit continuous monitoring for trend analysis, but their algorithms to calculate CO are based on assumptions that may affect accuracy.\nMost non‐invasive techniques lack validation in pregnancy against reference techniques. The few that have been compared with reference techniques often fail the current rigorous standards for absolute values and trend analysis 46 . Consequently, CO values obtained with one technique are not comparable with those obtained using another technique, and the techniques cannot be used interchangeably. Still, it would be unwise to disregard the benefits from these devices, as their accessibility permits the gathering of large amounts of valuable hemodynamic information. In addition, using a single device repeatedly in the same patient overcomes the differences between techniques and allows the investigation of changes over time. As such, these techniques may be valuable for monitoring changes as pregnancy progresses."
+    },
+    {
+      "section_index": 9,
+      "title": "MATERNAL HEMODYNAMIC ADAPTATION TO HEALTHY PREGNANCY",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "During pregnancy, the mother's body undergoes cardiovascular changes leading to hemodynamic adaptations required to respond to the increasing metabolic and oxygen demands from the uterus, placenta and fetus and to prepare the mother for possible blood loss during delivery (Figure 1). To understand the possible role of maternal hemodynamics in pathological conditions, it is important to understand these changes in healthy pregnancy, as normal maternal hemodynamic adaptation is a prerequisite for development of a normal pregnancy 42 , 47 ."
+    },
+    {
+      "section_index": 10,
+      "title": "Maternal hemodynamic changes in healthy pregnancy",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Maternal hemodynamic changes can be observed during the menstrual cycle. Compared to the follicular phase, during the luteal phase, the HR, plasma volume (PV), CO and central and peripheral arterial compliance are increased, while the MAP and SVR are decreased 48 . Similar changes are present early in pregnancy, from 6 weeks of gestation, prior to the development of a placental circulation 42 , 48 , 49 .\nThe hypothesized mechanism underlying maternal hemodynamic changes in early pregnancy (Figure 2) is that a fall in SVR, by up to 20–25% 50 , acts as the trigger event, most likely due to reduced vascular tone, leading to a decrease in MAP and a compensatory increase in CO51. The initial increase in CO is caused by an increase in HR 48 . These changes are accompanied by renin–angiotensin–aldosterone‐system (RAAS) activation due to increases in renal plasma flow and glomerular filtration rate and reduction in MAP 48 , 51 . The result of RAAS activation is sodium and water reabsorption, with consequent PV expansion, hemodilution and increased preload 52 . The increased preload leads to improved cardiac filling during diastole. Together with decreased cardiac afterload, this results in increased SV and, consequently, in increased CO48. As a result of increased preload, the maternal heart undergoes changes: the left atrial diameter, left ventricular diastolic and systolic dimensions and ventricular wall thickness all increase, resulting overall in increased cardiac mass, surface area (so‐called myocardial eccentric hypertrophy) and performance 5 , 53 . Maternal cardiac morphological changes start at around 8 weeks of gestation, but become significant at around 12 weeks of gestation 52 .\nThe maintenance of CO is also guaranteed by decreased cardiac afterload, which is accomplished by the decrease in SVR, while the normal perfusion pressure is associated with higher arterial compliance 54 . Concomitantly, increased venous compliance accommodates a higher quantity of PV, contributing to preload increase and further maintenance of CO48.\nA detailed discussion of molecular pathways is beyond the scope of this document, but it has been hypothesized that hormonal influences, including estrogen and human chorionic gonadotropin secreted by the synciotrophoblast, and other factors (e.g. relaxin, vascular endothelial factor, nitric oxide (NO)) play a role in physiological maternal hemodynamic adaptation early in pregnancy 48 , which would mean that the earliest maternal hemodynamic changes in pregnancy develop independently from the fetoplacental unit.\nAfter the early first‐trimester changes, healthy pregnancy is characterized by various hemodynamic adaptations, including further increases in CO and PV, decreases in SVR and MAP, and changes in maternal cardiac function."
+    },
+    {
+      "section_index": 11,
+      "title": "Cardiac output",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Increasing cardiac preload and concomitant decreasing afterload result in progressively higher SV and CO in the first trimester of pregnancy. SV increases by 15–25% early in pregnancy and plateaus by about 20 weeks 55 , 56 . In the second half of pregnancy, the increase in SV is reversed, so that near term there is no difference between pregnant and non‐pregnant women 56 . The increased CO is also caused by the higher maternal HR, which increases by 15–30% early in pregnancy and continues to increase gradually until term. The CO increases overall by 20–50% and peaks by mid to late pregnancy, reaching a maximum mean difference of 1.41 L/min between 29 and 35 weeks of gestation 55 , 56 . It remains controversial as to whether CO increases until term 57 or decreases late in pregnancy 58 ; inconsistencies in results between studies can be explained by differences in their design and/or methodology, population and other factors. CO returns to prepregnancy values from 2 weeks postpartum 1 ."
+    },
+    {
+      "section_index": 12,
+      "title": "Plasma volume",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "PV starts to increase early in pregnancy, peaks during the second trimester and changes minimally throughout the third trimester, returning to normal levels after 6 weeks postpartum 4 . Around one‐third of the PV is contained in the arterial compartment, while two‐thirds are located in the venous compartment and represent a hemodynamically inactive intravascular volume 59 ."
+    },
+    {
+      "section_index": 13,
+      "title": "Systemic vascular resistance",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "SVR decreases, with an overall 30% decrease early in pregnancy 55 and nadir in the late second trimester 56 ."
+    },
+    {
+      "section_index": 14,
+      "title": "Mean arterial pressure",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "MAP decreases during pregnancy until 24 weeks of gestation, because the increase in CO is not sufficient to balance the fall in SVR. Both systolic and diastolic BP decrease; however, the reduction in diastolic BP is greater than that in central and brachial systolic BP49. There is also a significant fall in AIx (i.e. arterial stiffness), which explains the reduced central systolic BP. Central systolic BP reflects better than brachial systolic BP the uterine artery pressure, which contributes to the uteroplacental perfusion 49 . The BP returns to baseline levels during the third trimester 55 , 56 ."
+    },
+    {
+      "section_index": 15,
+      "title": "Maternal heart",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Increased preload and concomitant decreased afterload have a positive effect on maternal cardiac function in the first trimester of pregnancy. The change in left ventricular diastolic function in the first trimester appears to be determined by an increased contribution of passive left ventricular filling 4 . In advanced gestation, left ventricular diastolic function seems to worsen progressively, as reflected by a decreased E‐wave to A‐wave (E/A) ratio 4 .\nMorphological changes start in the first trimester and continue throughout pregnancy, peaking around 30 weeks. The left ventricular mass increases by approximately 50% 55 . Myocardial eccentric hypertrophy observed during healthy pregnancy represents a reversible and uncomplicated phenomenon that has usually resolved by 6 months postpartum 60 , 61 ."
+    },
+    {
+      "section_index": 16,
+      "title": "MATERNAL HEMODYNAMIC ADAPTATION TO MULTIPLE PREGNANCY",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "More profound maternal hemodynamic changes have been reported in uncomplicated multiple compared with singleton pregnancies, including higher CO and lower SVR across gestation 62 , 63 , 64 . The greater increase of circulating blood volume and the higher concentrations of vasodilating hormones, such as prostaglandins and progesterone, are thought to drive these changes 65 .\nIn uncomplicated twin gestation, changes in maternal systolic and diastolic function have been documented from the first to the third trimester 66 , 67 , 68 . In particular, diastolic and mean BP show a U‐shaped trend through gestation, reaching their nadir at midgestation. Based on serial echocardiograms, left ventricular systolic function, expressed either by classical parameters (ejection fraction or fractional shortening) or by tissue Doppler parameters (longitudinal contractility, quantified by S′ (myocardial velocity during isovolumetric longitudinal contraction)) worsens progressively during pregnancy 62 , 67 . Moreover, relative diastolic dysfunction is observed, as evidenced by a progressive reduction in the mitral E‐wave and an increase in the A‐wave velocities, together with consistent modifications of the tissue Doppler parameters (reduction in E′ and increase in A′) 67 . These findings indicate that the maternal heart is subjected to profound adjustments during the course of a twin gestation, regardless of whether there are cardiovascular complications.\nThe progressive decrease of ventricular performance may depend on the volume overload 65 , and, in the late stages of apparently uneventful twin gestation, may lead to increased end‐systolic residual volumes in the ventricle, thus contrasting with the early diastolic phase and promoting active atrial contribution to left ventricular filling across the atrioventricular valves. In other words, the late stages of an uncomplicated twin pregnancy at the level of the maternal heart may mimic diastolic dysfunction as observed in the early stages of chronic cardiac insufficiency. It is noteworthy that similar findings, suggestive of early diastolic dysfunction, have been described at postpartum echocardiography in women who developed preterm or severe pre‐eclampsia (PE) in a singleton gestation 17 , 69 .\nAt second‐trimester maternal echocardiography, the left ventricular mass is increased in twin pregnancies compared with singletons, but there are only subtle differences in systolic and diastolic left ventricular functional indices 70 . The pattern of cardiac changes is similar between monochorionic and dichorionic twin pregnancies. These cardiovascular changes resemble those seen in singletons in late gestation and suggest physiological remodeling in response to the increase in volume loading rather than decompensation of the maternal cardiovascular system.\nChanges in maternal cardiac function in uncomplicated twin gestation, from early to late pregnancy, include an increase in CO and a parallel decrease in SVR. It is unclear how these cardiac findings differ with respect to chorionicity. Using serial transthoracic echocardiography, one study reported lower maternal CO in second‐trimester monochorionic vs dichorionic twin pregnancies, possibly because of the smaller increase in the circulating blood volume 66 . In contrast, another study recently showed a higher CO in the second trimester in monochorionic compared to dichorionic twin pregnancies 68 . Most cardiac parameters revert towards the values of early pregnancy soon after delivery, with the exception of some indices of systolic function, such as fractional shortening, ejection fraction and tissue Doppler S′, which have been reported to remain significantly below those observed in the first trimester 67 . This may indicate that the workload caused to the maternal heart by the increased circulating volumes may still affect the ventricular contractility in the early postpartum period and that complete recovery is delayed."
+    },
+    {
+      "section_index": 17,
+      "title": "Maternal hemodynamics in pre‐eclampsia phenotypes",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The first classification of PE phenotypes was based on the timing of clinical disease onset, before (‘early‐onset’) or after (‘late‐onset’) 34 weeks of gestation 71 , 72 . Early‐onset PE typically follows a more aggressive course, presenting with severe symptoms of maternal organ dysfunction or with poor fetal growth that precedes the development of maternal hypertension, in association with serum markers of immune and endothelium activation 73 . The maternal hemodynamic characteristics are markedly different between the two phenotypes, both in the clinical 14 and in the latent 14 , 74 phase of the disease 15 . A new classification system has been proposed that is based on maternal hemodynamics and fetal growth 14 , 15 , 75 , 76 . PE associated with FGR is characterized by low CO and high SVR, in both preclinical and overt phases of the disease. PE associated with normal fetal growth is not characterized by low CO, while the SVR in the preclinical phase of the disease is low and may increase in the overt phase. This classification allows discrimination between two PE phenotypes, one characterized by vascular‐resistance‐induced hypertension (‘resistance‐dominant HDP’) and the other by intravascular‐volume‐induced hypertension (‘volume‐dominant HDP’) (Figure 3). As such, the fundamental physiological definition of BP as the product of CO and SVR (Ohm's law) is pertinent: hypertension is the result of either increased SVR, increased CO or both 6 , 77 .\nThe theory that the placenta is the main etiological driver of PE is challenged by the observation of subclinical abnormal hemodynamic function already present in the preconception stage in women who subsequently developed PE 47 , 78 . An increasing number of clinical, epidemiological and experimental observations support that the abnormal placentation process associated with PE is a result of, rather than a cause of, abnormal maternal hemodynamic function 7 . Latent suboptimal hemodynamic function before conception predisposes not only to gestational complications, but also to early‐onset cardiovascular disease in later life 79 , 80 , 81 . Moreover, abnormal intrauterine hemodynamics may be a direct link between poor fetal growth and early‐onset adult cardiovascular and renal disease 82 . While impaired maternal cardiovascular performance plays a role in the poor development of placentation, we should not overlook the contribution of immune‐system dysfunction, which is observed when defective trophoblast invasion occurs in early gestation 83 . The association between confirmed poor maternal hemodynamics and the immune system should be a focus of future research 84 .\nThe classification of PE into resistance‐dominant or volume‐dominant phenotypes challenges the reported longitudinal hemodynamic evolution from early pregnancy until term in women who eventually develop PE 6 . In all studies reported since 1990, a hemodynamic imbalance between CO and SVR was present at all stages of pregnancy in women who developed PE 8 , 78 , 85 . Early‐onset PE typically presents with first‐trimester increased SVR and a blunted rise of CO 85 . Late‐onset PE, on the other hand, starts with high CO and normal SVR 8 . This imbalance can remain unchanged 8 , 57 , or convert from a high‐CO circulation to a high‐resistance circulation with advancing gestation 8 , probably due to endothelial damage and intravascular overload 86 , thereby establishing a ‘vicious circle’ that, in association with hypoalbuminemia and impaired cerebral blood flow autoregulation, strongly predisposes to eclampsia 87 ."
+    },
+    {
+      "section_index": 18,
+      "title": "Gestational hypertension",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Gestational hypertension (GH) also presents with both volume‐dominant and resistance‐dominant phenotypes 8 , 85 . Contrary to HDP associated with renal damage, abnormal maternal venous Doppler characteristics are absent in GH6, raising the question as to whether PE‐related symptoms of organ dysfunction may relate to venous congestion induced by increased intravenous pressure, reduced venous capacitance or external venous compression due to raised intra‐abdominal pressure 88 .\nOverall, this evidence supports the abandonment of two traditional concepts of obstetrics. Firstly, the mechanistic time‐dependent classification into early‐onset and late‐onset PE has no clinical relevance, and is meaningful only from an epidemiological perspective. Secondly, the very term ‘pre‐eclampsia’ no longer bears any clinical meaning once we recognize the truly different pathophysiological pathways, which simply share similar downstream symptoms. Thus, PE and GH should be considered under the same umbrella, that is, HDP, with different clinical facets. Accordingly, herein, we use the broader term, ‘HDP’, unless otherwise indicated (e.g. when discussing studies focused only on PE)."
+    },
+    {
+      "section_index": 19,
+      "title": "MATERNAL HEMODYNAMICS IN FETAL GROWTH RESTRICTION",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Throughout healthy pregnancy, maternal CO correlates positively with fetal growth velocity and birth weight, and the physiological reduction in SVR is associated with increased birth weight. This is in line with the observation of an interaction between maternal cardiac and placental function 89 ; the decrease in SVR coincides with the reduction of resistance in the uteroplacental circulation. Moreover, there is a significant correlation between fetal Doppler indices and maternal hemodynamics. Maternal SVR, CO, heart contractility and dynamicity of circulation all seem to influence the blood flow rate in the umbilical vein 90 . The evidence of a correlation between maternal, placental and fetal circulations 91 highlights the importance of hemodynamic assessment in cases of inadequate fetal growth.\nThe most common cause of FGR is so‐called uteroplacental insufficiency, resulting from defective placentation, and, traditionally, FGR has been defined as a ‘placental syndrome’ 92 , 93 . The poorly functioning placenta restricts nutrient supply to the fetus and prevents normal fetal growth. This condition is characterized by defective trophoblast invasion, abnormal uterine artery adaptation and increased placental vascular resistance.\nA new interpretation of the pathophysiology of FGR has stemmed from the premise that placental function is dependent on its perfusion 15 , 93 . Thus, adequate systemic cardiovascular adaptation in pregnancy is crucial to ensure optimal placental function. Large population studies have identified the occurrence of FGR as an important risk factor for the development of cardiovascular disease later in a woman's life, with the highest risk in cases of the most severe and early FGR 94 , 95 , regardless of the simultaneous presence of PE.\nThe definition of FGR is based on fetal biometry and Doppler evaluation, and it is classified as early or late according to whether it presents before or after 32 weeks of pregnancy, respectively 96 ."
+    },
+    {
+      "section_index": 20,
+      "title": "Early fetal growth restriction",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Early FGR has low incidence (0.5%) and is characterized by high‐impedance uterine circulation, frequent association with HDP, high risk of perinatal mortality and morbidity, and poor neonatal outcome due to prematurity 97 . While it is known that defective trophoblast invasion with subsequent failure of spiral artery adaptation is associated with early FGR 92 , maternal hemodynamic assessment provides further insight, linking evidence of uteroplacental dysfunction with signs of maternal cardiovascular impairment in pregnancies with early FGR.\nWomen with a prepregnancy or early‐pregnancy abnormal maternal hemodynamic profile, with low CO, high SVR and a hypovolemic state, have an increased risk of developing FGR 47 , 98 , and this hemodynamic profile is maintained during the pregnancy. These hemodynamic alterations can be identified in apparently healthy women at different preclinical stages before manifestation of the disease, and SVR seems to be the most important predictive factor 99 , 100 . The fact that in patients with chronic hypertension there is an increased risk of FGR further supports the hypothesis that the maternal cardiovascular system plays a crucial role in the pathogenesis of abnormal placental function 99 , 101 ."
+    },
+    {
+      "section_index": 21,
+      "title": "Late fetal growth restriction",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Compared with early FGR, late FGR is less closely associated with HDP, abnormal placental development and spiral artery remodeling. The main clinical challenge is its correct identification and diagnosis, firstly, due to the subtle clinical manifestations and, secondly, due to the fact that FGR might also exist in fetuses with size (abdominal circumference (AC) or estimated fetal weight (EFW)) > 10th percentile 97 , 102 , 103 . However, late FGR, with a prevalence of around 5–10%, is much more common than early FGR and thus has an important clinical impact 97 .\nThe association between late FGR and placental histopathological lesions is less evident than that in early FGR, and the differences compared with healthy pregnancy are often very subtle 104 . Late FGR, compared with early FGR, shows less pronounced changes in uterine artery impedance 92 . In about one‐third of all pregnancies, there is a worsening of uterine artery Doppler in the late third trimester 105 , suggesting that this late variation in uterine vascular resistance is not related to trophoblast invasion but is an effect of changes that involve the maternal cardiovascular system 106 . In these cases, there is a higher risk of low birth‐weight percentile 105 . This observation explains the low predictive capacity of uterine artery Doppler velocimetry to identify late FGR and suggests the importance of maternal hemodynamic assessment in these cases. The second trimester may be optimal for maternal cardiovascular assessment for identification of patients at risk of developing late FGR 13 .\nIn pregnancies complicated by late FGR, maternal hemodynamic parameters do not show physiological cardiovascular adaptation, but show a flat, static pattern, with low CO and high SVR 106 ."
+    },
+    {
+      "section_index": 22,
+      "title": "Small‐for‐gestational age",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "When fetal size (AC or EFW) is below the 10th percentile, a priority is to differentiate between small‐for‐gestational age (SGA) and FGR. Some SGA fetuses might be constitutionally small but otherwise healthy and, consequently, at lower risk of adverse outcome. Identification of these pregnancies is important for their correct management and to avoid maternal anxiety and overtreatment. Thus, biophysical parameters other than size are required to differentiate SGA from FGR (e.g. fetal growth velocity, fetoplacental Doppler velocimetry, biomarkers) 97 , 103 , 107 . Maternal hemodynamics could play an important role in differentiating FGR from SGA. A normotensive pregnancy complicated by FGR is characterized by lower maternal HR, lower CO and higher SVR, while a pregnancy with a SGA fetus is characterized by a maternal hemodynamic profile similar to that of a healthy pregnancy 13 , 108 . Assessment of umbilical vein blood flow might provide even more detailed insights into the imbalance between fetal demand and maternal cardiovascular and placental availability 90 , 91 , 109 , 110 ."
+    },
+    {
+      "section_index": 23,
+      "title": "MATERNAL HEMODYNAMICS AND CARDIOVASCULAR DISEASE LATER IN LIFE",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "There is growing evidence that the abnormal hemodynamic and echocardiographic findings that are common in women with HDP do not resolve following delivery. Many women continue to be hypertensive in the immediate postnatal period, with some exhibiting signs of cardiac dysfunction 16 , 17 , 111 , and some are at risk of cardiovascular disease later in life 112 . Data from a recent randomized controlled trial (RCT) suggest that long‐term cardiovascular health may be improved by close monitoring and effective control of BP in the immediate postnatal period 113 . Given these findings, increasingly, the hemodynamic assessment and management of women following HDP is considered important."
+    },
+    {
+      "section_index": 24,
+      "title": "Risk of cardiovascular disease after HDP",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The development of chronic hypertension after pregnancy complicated by HDP largely explains the increased risk of developing cardiovascular disease 111 , 112 . A meta‐analysis showed that postpartum hypertension occurred five times more frequently in the first year following delivery in women affected by HDP112. The risk of HDP and/or chronic hypertension is related to obesity 114 , social deprivation 115 and pre‐existing or gestational diabetes 115 . The association of cardiovascular disease with specific risk factors after an episode of HDP remains subject to diverse interpretation. Dyslipidemia 116 , metabolic syndrome 18 and accelerated rate of systematic atherosclerosis have been discussed regarding their possible link with an increased incidence of cardiovascular disease 117 . It seems likely that a cardiovascular system with subclinical impairment might be stressed by the demands during pregnancy, and/or that the endothelial stress of HDP accelerates damage of a dysfunctional cardiovascular system 118 .\nThe use of cardiovascular risk scoring does not improve prediction of postpartum cardiovascular complications, but, recently, a prediction model including maternal demographic characteristics, BP and echocardiographic parameters in the peripartum period identified women at risk of postpartum hypertension 119 , 120 ."
+    },
+    {
+      "section_index": 25,
+      "title": "Understanding factors that influence HDP for tailored proactive prevention later in life",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "HDP during pregnancy is a critical event affecting future cardiovascular health. Understanding the origin of HDP in pregnancy could help in proactively suggesting tailored preventive measures for the postpartum period and later in life. For instance, HDP associated with high placental oxidative stress, i.e. a high ratio between soluble fms‐like tyrosine kinase‐1 (sFlt‐1) and placental growth factor (PlGF), are more frequently associated with FGR 118 . In the postpartum period, women who had HDP with lower values of PlGF showed worse cardiac structure, increased BP levels and higher lipid levels 121 . A recent meta‐analysis confirmed that women who had early‐onset PE, which is more frequently associated with FGR, had even higher risk of cardiovascular disease later in life 122 .\nWhatever the cause and clinical phenotype of the disease, there is a dose‐dependent effect between severity of HDP and likelihood of adverse cardiovascular outcome 16 . Preventive measures should be guided by a better understanding of the most likely cause of the HDP7."
+    },
+    {
+      "section_index": 26,
+      "title": "Peripartum and postpartum echocardiographic assessment",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Profound echocardiographic changes are seen in most women with HDP, including increased left ventricular mass, cardiac remodeling and diastolic dysfunction 113 , 123 . Women with a history of PE also have altered cardiac structure and evidence of diastolic and myocardial dysfunction in the early years after delivery 124 , 125 . Despite this evidence, there are no recommendations regarding cardiac evaluation after HDP. However, women presenting with symptoms of dyspnea or signs of intravascular volume overload require echocardiographic evaluation 123 .\nCompared to women with HDP and normal echocardiograpy, those with HDP with severe left ventricular remodeling and diastolic dysfunction at echocardiography are more likely to develop chronic hypertension in the next decade 126 ."
+    },
+    {
+      "section_index": 27,
+      "title": "Optimal method and frequency of blood pressure measurement postpartum",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "According to a Norwegian population‐based study, BP life‐course trajectories remained higher in a HDP cohort compared to controls 127 . This study supports the interpretation of HDP not as causal, but rather as a marker of a pre‐existing subclinical disease, and that diastolic BP does not return to ‘normal’ levels during the postpartum period following HDP. Whatever the interpretation, longitudinal BP measurements should be undertaken in the postpartum period, as either home or scheduled ambulatory BP monitoring. One trial proved that postpartum BP telemonitoring is effective, achieving 8‐fold fewer hypertension‐related readmissions 128 . It is well‐tolerated by patients, is a better predictor of end organ damage than clinical measurement 129 and may also reduce ethnic health disparities in postpartum care related to compliance.\nSevere hypertension can occur postpartum, with the average latency period between delivery and BP levels that necessitate treatment being approximately 6 days 130 . These findings suggest that it is sensible to measure BP for at least the first 10 days postpartum 130 . Given the significant diurnal variation in BP in women with HDP, with BP climbing in the afternoon and evening in approximately 50% of women, twice‐daily readings would seem appropriate 131 .\nA trial of postpartum BP self‐monitoring and self‐management via remote medication advice and feedback in women who experienced HDP demonstrated high acceptability, adherence and accuracy, and a significant improvement in BP control 132 . BP control was better whilst on treatment, but, more importantly, the diastolic BP was on average 4.5 mmHg lower 6 months postpartum, approximately 3 months after stopping medication. A follow‐up study 4 years postpartum demonstrated that the diastolic BP was more than 7 mmHg lower in those originally randomized to postpartum BP self‐management vs those treated with standard care 133 . This is highly suggestive of a window of opportunity to optimize long‐term cardiovascular health by optimal monitoring and management of BP postpartum."
+    },
+    {
+      "section_index": 28,
+      "title": "Optimal antihypertensive medication",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Optimal management strategies once hypertension and/or cardiovascular dysfunction has been confirmed postpartum remain largely undetermined. It is likely that the findings from a furosemide RCT could be adopted to treat women with hypervolemic hyperdynamic late preterm or term HDP, using a 5‐day course of 20‐mg oral furosemide 134 . However, no specific guidelines are available for long‐term prevention or therapeutic intervention, except for the American Heart Association's recommendation regarding HDP as an additional risk factor to guide prescription of statins as a risk‐reduction measure 135 .\nAngiotensin‐converting enzyme (ACE) inhibitors were tested in a double‐blind randomized placebo‐controlled trial in the postpartum period in patients who had early‐onset PE 136 . This trial fell short of proving a reduction in SVR, yet patients in the treated arm showed lower diastolic BP, better diastolic function and improved left ventricular remodeling at 6 months postpartum. Obstetrician‐gynecologists, physicians and primary‐care doctors should exploit the ‘fourth trimester’ to help improve the future cardiovascular health of women who have been exposed to HDP."
+    },
+    {
+      "section_index": 29,
+      "title": "IMPLICATIONS FOR PREDICTION, PREVENTION AND MANAGEMENT",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The association between HDP and FGR and maternal changes in cardiovascular function, both before and after development of the clinical syndrome, presents an opportunity for using assessment of maternal hemodynamics in the clinical setting."
+    },
+    {
+      "section_index": 30,
+      "title": "Potential for prediction",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Despite evidence of maternal cardiovascular maladaptation in pregnancies destined to develop HDP and FGR, prediction of these conditions in early pregnancy is not feasible given the wide overlap between physiological and pathological changes. The performance of first‐trimester prediction of PE using biomarkers (PlGF), uterine artery Doppler and maternal characteristics (BP and body mass index (BMI)) presents a promising ‘proof‐of‐principle’ algorithm, and assessment of second‐trimester uterine artery Doppler has been well described 137 ."
+    },
+    {
+      "section_index": 31,
+      "title": "Prevention",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Given the relationship between high SVR prior to pregnancy 47 and risk factors such as high BMI and low PV 138 , 139 , it is tempting to consider that optimizing maternal cardiovascular function prior to pregnancy might reduce the risk of HDP and FGR. Exercise in women with previous PE improves cardiovascular function, returning it to that of a sedentary woman 140 , and results from a meta‐analysis suggest that exercise prior to pregnancy reduces the incidence of placental syndromes 141 . Non‐pharmacological vasoactive dietary nitrates might reduce BP in hypertensive pregnant women 136 . No study has examined the potential for nitrates and exercise in reducing the risk of HDP or PE in high‐risk women, though the rationale for this is compelling. Other treatments, such as low‐dose aspirin 142 , have been proposed for the prevention of PE; however, with the relationship to maternal hemodynamic parameters being unclear, their description is beyond the scope of this document."
+    },
+    {
+      "section_index": 32,
+      "title": "Management of established HDP and/or fetal growth restriction",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Despite major pharmacological advances in the treatment of hypertension in the non‐pregnant population, treatments for hypertension in HDP and PE have remained largely unchanged over the last 50 years. Adrenoceptor antagonists (such as labetalol) and the competitive alpha‐adrenoceptor blocker, doxazosin, calcium channel antagonists (such as nifedipine), vasodilators (such as hydralazine) and centrally acting dopamine antagonists (such as alpha‐methyldopa) are the mainstay of antihypertensive therapy during pregnancy. The definitive treatment for HDP and PE is delivery; hence, iatrogenic preterm birth is common, usually indicated because of uncontrolled maternal hypertension, organ dysfunction or risk of seizures.\nTherapy for HDP principally involves strategies to lower BP. This can be achieved by one or both of two mechanisms: by causing vasodilation and, thus, decreasing SVR, or by decreasing CO. Currently, these treatments are used variably with respect to the timing of onset of HDP and the presence of FGR. Knowledge of the two phenotypes of HDP, resistance‐dominant and volume‐dominant, could provide a potential opportunity for targeted antihypertensive therapy that seeks to compensate for the underlying cardiovascular deficit, although it is important to note that targeting BP in PE may compromise a growth‐restricted fetus 15 . As FGR frequently coexists with PE, especially at earlier gestational ages, at least theoretically, it is important for CO and BP to be maintained in order not to compromise the uteroplacental circulation.\nThe pathophysiological concept of a bimodal hemodynamic pattern of HDP has important clinical implications. The BP‐lowering pharmacological mechanisms of different antihypertensive drugs differ, offering opportunities for phenotype‐specific treatment of hypertension in pregnancy 143 , 144 , 145 . Calcium channel blockers predominantly reduce arteriolar hypertonia, resulting in lower SVR with a subsequent rise in CO 146 , 147 . Beta‐blocking agents are less active in vascular resistance‐dominant HDP and, for this reason, clinical management protocols have been reported proposing the replacement of beta blockers by calcium channel blockers after 24 h in non‐responsive cases 148 . Treatment of women with HDP with beta blockers, including labetalol, has been associated with lower neonatal birth weight 149 ; therefore, their use should be considered carefully in cases of HDP with poor fetal growth. RCTs are currently running to evaluate the gestational and neonatal outcome of targeted antihypertensive treatment in resistance‐dominant or volume‐dominant HDP 143 , 150 .\nDiscrimination between resistance‐dominant HDP and volume‐dominant HDP also challenges general guidelines recommending a ‘one‐for‐all’ pharmacological treatment 151 and stimulates further exploration of the role of targeted pharmacological treatment in both latent and clinical stages of disease. New and currently unexplored management options include treatment with diuretics in cases of volume‐dominant HDP 152 and/or NO donors targeting the activated endothelium of arterial, microcirculatory and venous parts of the circulation 153 , 154 . A previous observational study suggests that vasodilator therapy improves birth weight and growth velocity in FGR 155 . More studies are required to identify whether targeting therapy in HDP in this way achieves better BP control or improved obstetric outcome.\nAdditional preventive and therapeutic approaches include the possible immune‐modulation impact of low‐molecular‐weight heparin in HDP associated with FGR 156 .\nSildenafil prolonged gestation by a non‐significant 4 days 157 and its use in clinical practice has been curtailed due to findings of increased neonatal death due to pulmonary hypertension in trials in pregnancies affected by severe early‐onset FGR 158 , 159 . No benefit in terms of prolongation of gestation has been reported from the use of esomeprazole, pravastatin 160 , 161 or antithrombin 162 . There is evidence to support the prolongation of gestation in expectantly managed PE with administration of metformin, although more studies are needed 163 . NO donor S‐nitrosoglutathione has demonstrated efficacy in improving proteinuria and arterial and platelet function in women with severe early‐onset PE, suggesting a potential disease‐modifying mechanism of action 153 , 164 , 165 ."
+    },
+    {
+      "section_index": 33,
+      "title": "AREAS FOR RESEARCH",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "From the evidence outlined above, it is clear that the assessment of maternal hemodynamics adds information to current knowledge on the pathophysiology of gestational complications. However, it is unclear to what extent these assessments are clinically useful and cost‐efficient. Further research is required to address the following areas."
+    },
+    {
+      "section_index": 34,
+      "title": "Applicability in clinical practice",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Future research should focus on identifying the most effective techniques and maternal hemodynamic parameters, used either individually or in combination, and on establishing their normal reference ranges27. The potential value of assessing the currently unexplored pathophysiological mechanism of the maternal venous system and body water volumes, independently or in combination with cardiac and arterial function, should be investigated 85 . Whether hemodynamic testing is better limited to a selected high‐risk population or offered to all pregnant women should also be explored."
+    },
+    {
+      "section_index": 35,
+      "title": "Screening for gestational complications",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Prospective longitudinal studies that include preconceptional data are required to improve our understanding of changes in maternal hemodynamics and to clarify whether, in pregnancies affected by HDP, the cardiovascular profile is altered due to maladaptation in the index pregnancy, or pre‐existing pathology in the cardiovascular system is unmasked by pregnancy 78 , 166 . The feasibility and relevance of preconceptional screening remains to be explored.\nLittle is known regarding changes in maternal hemodynamics in the preclinical phase, among pregnant women at risk of developing PE who are taking low‐dose aspirin, calcium supplements and/or vitamin C. Furthermore, newly emerging screening strategies using biophysical parameters only should be evaluated 167 . Future prognostic studies are required to evaluate the optimum structure and timing of a screening program that could help to identify women at risk of developing HDP and pregnancy complications. The program should use current available reference ranges for both maternal cardiac function 32 and arterial stiffness 22 . They should report parameters appropriately adjusted for confounding factors and identify optimum timing of, and parameters for, screening.\nPE is a risk factor for short‐ and long‐term cardiovascular disease. Research is required to identify the optimum postpartum screening program that could identify women at risk of long‐term cardiovascular dysfunction and guide future management in subsequent pregnancies 12 , 16 , 18 .\nFew studies have examined changes in maternal hemodynamics among pregnant women with multiple pregnancy or reduced fetal movements, those undergoing induction of labor and those who require regional anesthetics at the time of delivery. Future studies should provide guidance regarding the benefits of maternal hemodynamic assessment in the clinical setting in these cases."
+    },
+    {
+      "section_index": 36,
+      "title": "Diagnosis of medical disorders",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Assessment of maternal hemodynamics, including venous function and volume homeostasis, is useful to discriminate between GH, PE and normotensive FGR 6 , 85 . This approach can also help distinguish volume‐dominant from resistance‐dominant GH6. However, the feasibility and applicability of these methodologies require further evaluation.\nThe use of point‐of‐care/near‐patient testing and continuous monitoring is increasing, revolutionizing maternal healthcare. Future investigators should report maternal hemodynamic parameters appropriately adjusted for confounding factors and identify optimum timing of, and parameters for, screening.\nGestational diabetes is noted to be associated with maladaptation of the cardiovascular system in pregnancy. Future studies are required to evaluate the optimum timing for screening, correlate findings to clinical outcomes and critically evaluate the role of metformin therapy and modulation of arterial stiffness 22 , 168 , 169 , 170 , 171 , 172 ."
+    },
+    {
+      "section_index": 37,
+      "title": "Management of HDP",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Volume‐dominant and resistance‐dominant HDP are two different pathophysiological phenotypes 76 , 106 , 173 . It remains to be determined whether targeted antihypertensive treatment may improve obstetric and neonatal outcome 150 . Large RCTs are needed to evaluate the potential therapeutic benefit of targeting variable components of the maternal hemodynamic maladaptation syndrome observed in pregnant women with HDP. The algorithmic model that combines the Z‐score of multiple parameters of maternal hemodynamics will need further validation to assess whether it could guide treatment and assess the treatment response 174 , 175 . Hemodynamics‐assisted monitoring of gestational complications might be useful to improve obstetric and neonatal outcome, but this approach has yet to be validated 106 , 176 . The implementation of maternal hemodynamic assessment is an opportunity to explore the application and effectiveness of currently unexplored antihypertensive treatments, such as diuretics 176 , 177 , 178 and nitrates 179 , 180 , 181 ."
+    },
+    {
+      "section_index": 38,
+      "title": "Prevention",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "As the subpopulation of younger parturients with morbidities is on the rise, hemodynamic assessment provides opportunities to initiate prevention strategies with the aim of improving maternal cardiovascular function before conception 182 . The same applies to women with a history of PE, in whom prevention strategies could potentially be initiated during the interpregnancy interval 140 . The clinical relevance of these interventions remains to be explored.\nObesity is associated with low‐grade chronic inflammation in adipose tissue, diastolic dysfunction and arterial stiffness 183 ; studies should examine how this contributes in general to vascular dysfunction and, more specifically, to the pathogenesis of hypertension and vascular stiffening 184 , 185 ."
+    },
+    {
+      "section_index": 39,
+      "title": "CONCLUSION",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Maternal hemodynamic assessment provides additional clinical information that is useful for management of pregnancies complicated by HDP and/or FGR. Moreover, it opens a window of opportunity for prediction and prevention of maternal hemodynamic maladaptation, which may benefit both the index pregnancy and future maternal cardiovascular health."
+    },
+    {
+      "section_index": 40,
+      "title": "Collaborators",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "We would like to thank the following members of the International Maternal Hemodynamic Group for their critical revision and contribution to this document:\nJ. J. Duvekot, Department of Obstetrics and Gynecology, Erasmus MC University Medical Center, Rotterdam, the Netherlands\nC. Ghossein‐Doha, Department of Obstetrics and Gynecology, Maastricht University Medical Centre, Maastricht, the Netherlands; and Research School GROW, University of Maastricht, Maastricht, the Netherlands\nC. McEniery, Division of Experimental Medicine and Immunotherapeutics, University of Cambridge, Cambridge, UK\nF. Mecacci, Department of Obstetrics and Gynecology, Department of Experimental, Clinical and Biomedical Sciences, Careggi University Hospital, University of Florence, Florence, Italy\nG. P. Novelli, Division of Cardiology, Depatment of Medicine, Tor Vergata Polyclinic, Rome, Italy\nB. Vasapollo, Department of Surgical Sciences, Tor Vergata University, Rome, Italy; and Department of Obstetrics and Gynecology, Policlinico Casilino Hospital, Rome, Italy\nI. Wilkinson, Division of Experimental Medicine, University of Cambridge, Addenbrooke's Hospital, Cambridge, UK"
+    },
+    {
+      "section_index": 41,
+      "title": "CITATION",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This Consensus Statement should be cited as: ‘Stampalija T, Lees C, Ghi T, Cornette J, Gyselaers W, Ferrazzi E, Mousa T, Spaanderman M, Thilaganathan B, Valensise H and Collaborators. ISUOG Consensus Statement on maternal hemodynamic assessment in hypertensive disorders of pregnancy and fetal growth restriction. Ultrasound Obstet Gynecol 2025; 66: 681–696."
+    },
+    {
+      "section_index": 42,
+      "title": "Contributor Information",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "T. Stampalija, Email: tamara.stampalija@burlo.trieste.it.\nCollaborators:\nJ. J. Duvekot, C. Ghossein‐Doha, C. McEniery, F. Mecacci, G. P. Novelli, B. Vasopollo, and I. Wilkinson"
+    },
+    {
+      "section_index": 43,
+      "title": "DATA AVAILABILITY STATEMENT",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Data sharing is not applicable to this article as no new data were created or analyzed in this study."
+    },
+    {
+      "section_index": 44,
+      "title": "Data Availability Statement",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Data sharing is not applicable to this article as no new data were created or analyzed in this study."
+    }
+  ],
+  "tables": [],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Clinical Standards Committee",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The International Society of Ultrasound in Obstetrics and Gynecology (ISUOG) is a scientific organization that encourages sound clinical practice, and high‐quality teaching and research, related to diagnostic imaging in women's healthcare. The ISUOG Clinical Standards Committee (CSC) has the remit to develop Practice Guidelines and Consensus Statements as educational recommendations that provide healthcare practitioners with a consensus‐based approach, from experts, for diagnostic imaging. They are intended to reflect what is considered by ISUOG to be the best practice at the time at which they are issued. Although ISUOG has made every effort to ensure that Guidelines and Consensus Statements are accurate when issued, neither the Society nor any of its employees or members accepts any liability for the consequences of any inaccurate or misleading data, opinions or statements issued by the CSC. The ISUOG CSC documents are not intended to establish a legal standard of care because interpretation of the evidence that underpins them may be influenced by individual circumstances, local protocol and available resources. Approved Guidelines and Consensus Statements can be distributed freely with the permission of ISUOG (info@isuog.org)."
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 2,
+      "section_title": "INTRODUCTION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Pregnancy presents a unique cardiovascular challenge. Profound maternal hemodynamic adjustments result from a complex interplay between the maternal cardiovascular system and uteroplacental perfusion, which permits fetal development while maintaining healthy maternal homeostasis 1 , 2 , 3 , 4 , 5 . Failure to meet this challenge can lead to maternal hypertensive complications (hypertensive disorders of pregnancy (HDP)) and/or fetal growth disorders (fetal growth restriction (FGR)) 6 , 7 , 8 , 9 .\nMonitoring and management of HDP and FGR has been based largely on maternal blood pressure (BP) monitoring and fetal growth assessment 10 . Promising research offers the prospect of a less reactive and more proactive approach. Maladaptation to the requirements of pregnancy can be detected in a preclinical phase of HDP and FGR by maternal hemodynamic assessment, offering opportunities for targeted hemodynamic interventions 11 , 12 , 13 , 14 , 15 . Pregnancy also serves as a stress test for future cardiovascular health, especially if superimposed upon subclinical cardiometabolic or cardiovascular vulnerabilities 11 , 16 , 17 , 18 , 19 .\nThis Consensus Statement provides an update on the role of maternal hemodynamic assessment in HDP and FGR."
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 3,
+      "section_title": "METHODS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "A proposal for this Consensus Statement was submitted to and evaluated by the ISUOG CSC. The authors of this Consensus are members of the International Working Group on Maternal Hemodynamics (https://maternalhemodynamics.com/) and were involved in both the development and the writing stages. Members of the International Working Group on Maternal Hemodynamics who were not involved in the writing of this Consensus were invited to review the document (reviewing group) and those who responded are acknowledged. Stakeholders were not included in the writing process.\nThis process was not intended to represent a systematic review. The preselected topics were divided among the authors, who worked in pairs and performed a literature search. T.S. collated the document and proposed the key points. The final document and key points were revised by all authors. Several meetings were organized to discuss any points on which there was not initial consensus, until complete agreement was reached. The document was then finalized after comments from the reviewing group, the ISUOG CSC and the ISUOG Board of Trustees.\nThe authors of this Consensus Statement are experts in the field of maternal hemodynamics and have expressed their opinion based on the available literature and evidence. Any clinician applying this Consensus is expected to use their independent medical judgement in the context of the individual clinical circumstances to determine patient care."
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 4,
+      "section_title": "MATERNAL HEMODYNAMIC ASSESSMENT: METHODOLOGY AND REPRODUCIBILITY",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Traditionally, peripheral BP is measured by auscultation using an arm cuff connected to a manometer. Increasingly, automated oscillometric devices, validated for pregnancy, are becoming the recommended standard 20 , 21 . Further developments have allowed additional analysis of the arterial waveform for estimation of central BP and arterial function. Markers of arterial stiffness and compliance, such as pulsed‐wave velocity and the augmentation index (AIx) 22 , 23 , help to understand the pathophysiology behind HDP and FGR, predict cardiovascular complications, and evaluate and direct prevention and treatment 24 , 25 , 26 ."
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 5,
+      "section_title": "Cardiac output",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Assessment of central hemodynamic factors that determine BP (cardiac output (CO, in L/min) and systemic vascular resistance (SVR, in dyne.s/cm5)) is increasingly accessible using easily operable devices 27 . Considering the pivotal role of central hemodynamic functioning, this Consensus Statement focuses primarily on CO assessment.\nCO is the product of stroke volume (SV) and heart rate (HR) (CO = SV × HR). Accuracy of its evaluation is improved by averaging measurements over several heartbeats 3 , 4 , 5 , to compensate for respiratory variations. After 20 gestational weeks, CO is best evaluated with the woman in a left lateral position, to minimize caval and aortic compression by the gravid uterus 28 , 29 . The heart can rapidly modulate CO in order to meet the demands of pregnancy, with a wide range of normality (4–20 L/min) depending on activity level, age, fitness, body size, gestational age and metabolic rate. While trimester‐specific reference ranges exist, device‐specific normalization, that takes into account maternal age and posture, does not. Indexing for actual or prepregnancy body surface area or height may be of additional value when comparing measurements between individuals 27 , 30 , 31 , 32 . Individual or separate CO measurements can be of value for instant hemodynamic assessment, while repeated or continuous measurements are appropriate for trend analysis.\nWith knowledge of CO and BP, SVR can be calculated ((SVR = 80 × (MAP − RAP)/CO) in dyne.s/cm5), where MAP represents mean arterial pressure and RAP is right atrial pressure. RAP (or central venous pressur"
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 5,
+      "section_title": "Cardiac output",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "knowledge of CO and BP, SVR can be calculated ((SVR = 80 × (MAP − RAP)/CO) in dyne.s/cm5), where MAP represents mean arterial pressure and RAP is right atrial pressure. RAP (or central venous pressure) is usually low in pregnancy (0–5 mmHg) and therefore is usually omitted from the calculation 33 , 34 . Arterial function can also be evaluated by Doppler assessment of peripheral vessels, for example the uterine and/or opthalmic arteries."
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 6,
+      "section_title": "Reference techniques",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "CO is determined most accurately by invasive measurements using thermodilution or indicator (lithium) dilution, or by cardiac magnetic resonance imaging (MRI). The former require insertion of intracardiac, central venous and/or arterial catheters (e.g. pulmonary artery catheters), limiting their indication to critically ill pregnant women in an intensive care unit setting 33 , 34 . Cardiac MRI is non‐invasive, but its limited availability and high cost restrict its use in an obstetric context 28 , 35 ."
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 7,
+      "section_title": "Ultrasound",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Transthoracic echocardiography permits non‐invasive assessment of CO by measuring the left ventricular outflow tract diameter and pulsed‐wave Doppler outflow signal along with HR. It has been validated against invasive measurements in severely ill pregnant women and can be considered an alternative reference technique 36 , 37 . Transthoracic echocardiography enables evaluation of systolic and/or diastolic function (assessing ejection fraction using two‐dimensional and/or M‐mode imaging, strain and strain rate using speckle tracking, tricuspid annular plane systolic excursion (TAPSE), and mitral inflow using pulse‐wave and tissue Doppler imaging) and preload assessment (atrial size and inferior vena cava size and collapsibility) 38 , 39 , 40 ."
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 8,
+      "section_title": "Other techniques",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Another means of assessing CO is with a non‐invasive mobile device, using a continuous‐wave Doppler transducer placed in the suprasternal notch 40 . This technique is limited by assumptions regarding the left ventricular outflow tract diameter and acoustic guidance for probe orientation. However, by including more heartbeats in the calculation, the accuracy is enhanced.\nAn inert gas rebreathing technique can be used to calculate CO based on Fick's principle 41 . A blood‐soluble and an insoluble gas are delivered though a closed breathing assembly and relative levels over a few respiratory cycles are measured by a gas analyzer in the mouthpiece. As with pulmonary artery catheters, pulmonary blood flow or right ventricular output is measured, which is usually identical to left ventricular output. In obstetrics, this technique is more suited for research than clinical practice 42 .\nWith impedance and reactance cardiography, a very‐low‐amplitude high‐frequency current is transmitted between skin electrodes on the thorax. CO can be estimated by calculating differences in impedance (bioimpedance) or phase shifts (bioreactance) induced by changing blood flow during the cardiac cycle 43 , 44 . Pulse‐contour analysis estimates CO from a peripheral arterial waveform, which can be obtained invasively or non‐invasively 33 , 45 . Both impedance and reactance cardiography and pulse‐contour methods are operator‐independent and permit continuous monitoring for trend analysis, but their algorithms to calculate CO are based on assumptions that may affect accuracy.\nMost non‐invasive technique"
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 8,
+      "section_title": "Other techniques",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ethods are operator‐independent and permit continuous monitoring for trend analysis, but their algorithms to calculate CO are based on assumptions that may affect accuracy.\nMost non‐invasive techniques lack validation in pregnancy against reference techniques. The few that have been compared with reference techniques often fail the current rigorous standards for absolute values and trend analysis 46 . Consequently, CO values obtained with one technique are not comparable with those obtained using another technique, and the techniques cannot be used interchangeably. Still, it would be unwise to disregard the benefits from these devices, as their accessibility permits the gathering of large amounts of valuable hemodynamic information. In addition, using a single device repeatedly in the same patient overcomes the differences between techniques and allows the investigation of changes over time. As such, these techniques may be valuable for monitoring changes as pregnancy progresses."
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 9,
+      "section_title": "MATERNAL HEMODYNAMIC ADAPTATION TO HEALTHY PREGNANCY",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "During pregnancy, the mother's body undergoes cardiovascular changes leading to hemodynamic adaptations required to respond to the increasing metabolic and oxygen demands from the uterus, placenta and fetus and to prepare the mother for possible blood loss during delivery (Figure 1). To understand the possible role of maternal hemodynamics in pathological conditions, it is important to understand these changes in healthy pregnancy, as normal maternal hemodynamic adaptation is a prerequisite for development of a normal pregnancy 42 , 47 ."
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 10,
+      "section_title": "Maternal hemodynamic changes in healthy pregnancy",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Maternal hemodynamic changes can be observed during the menstrual cycle. Compared to the follicular phase, during the luteal phase, the HR, plasma volume (PV), CO and central and peripheral arterial compliance are increased, while the MAP and SVR are decreased 48 . Similar changes are present early in pregnancy, from 6 weeks of gestation, prior to the development of a placental circulation 42 , 48 , 49 .\nThe hypothesized mechanism underlying maternal hemodynamic changes in early pregnancy (Figure 2) is that a fall in SVR, by up to 20–25% 50 , acts as the trigger event, most likely due to reduced vascular tone, leading to a decrease in MAP and a compensatory increase in CO51. The initial increase in CO is caused by an increase in HR 48 . These changes are accompanied by renin–angiotensin–aldosterone‐system (RAAS) activation due to increases in renal plasma flow and glomerular filtration rate and reduction in MAP 48 , 51 . The result of RAAS activation is sodium and water reabsorption, with consequent PV expansion, hemodilution and increased preload 52 . The increased preload leads to improved cardiac filling during diastole. Together with decreased cardiac afterload, this results in increased SV and, consequently, in increased CO48. As a result of increased preload, the maternal heart undergoes changes: the left atrial diameter, left ventricular diastolic and systolic dimensions and ventricular wall thickness all increase, resulting overall in increased cardiac mass, surface area (so‐called myocardial eccentric hypertrophy) and performance 5 , 53 . Maternal cardiac morpholog"
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 10,
+      "section_title": "Maternal hemodynamic changes in healthy pregnancy",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "and ventricular wall thickness all increase, resulting overall in increased cardiac mass, surface area (so‐called myocardial eccentric hypertrophy) and performance 5 , 53 . Maternal cardiac morphological changes start at around 8 weeks of gestation, but become significant at around 12 weeks of gestation 52 .\nThe maintenance of CO is also guaranteed by decreased cardiac afterload, which is accomplished by the decrease in SVR, while the normal perfusion pressure is associated with higher arterial compliance 54 . Concomitantly, increased venous compliance accommodates a higher quantity of PV, contributing to preload increase and further maintenance of CO48.\nA detailed discussion of molecular pathways is beyond the scope of this document, but it has been hypothesized that hormonal influences, including estrogen and human chorionic gonadotropin secreted by the synciotrophoblast, and other factors (e.g. relaxin, vascular endothelial factor, nitric oxide (NO)) play a role in physiological maternal hemodynamic adaptation early in pregnancy 48 , which would mean that the earliest maternal hemodynamic changes in pregnancy develop independently from the fetoplacental unit.\nAfter the early first‐trimester changes, healthy pregnancy is characterized by various hemodynamic adaptations, including further increases in CO and PV, decreases in SVR and MAP, and changes in maternal cardiac function."
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 11,
+      "section_title": "Cardiac output",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Increasing cardiac preload and concomitant decreasing afterload result in progressively higher SV and CO in the first trimester of pregnancy. SV increases by 15–25% early in pregnancy and plateaus by about 20 weeks 55 , 56 . In the second half of pregnancy, the increase in SV is reversed, so that near term there is no difference between pregnant and non‐pregnant women 56 . The increased CO is also caused by the higher maternal HR, which increases by 15–30% early in pregnancy and continues to increase gradually until term. The CO increases overall by 20–50% and peaks by mid to late pregnancy, reaching a maximum mean difference of 1.41 L/min between 29 and 35 weeks of gestation 55 , 56 . It remains controversial as to whether CO increases until term 57 or decreases late in pregnancy 58 ; inconsistencies in results between studies can be explained by differences in their design and/or methodology, population and other factors. CO returns to prepregnancy values from 2 weeks postpartum 1 ."
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 12,
+      "section_title": "Plasma volume",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "PV starts to increase early in pregnancy, peaks during the second trimester and changes minimally throughout the third trimester, returning to normal levels after 6 weeks postpartum 4 . Around one‐third of the PV is contained in the arterial compartment, while two‐thirds are located in the venous compartment and represent a hemodynamically inactive intravascular volume 59 ."
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 13,
+      "section_title": "Systemic vascular resistance",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "SVR decreases, with an overall 30% decrease early in pregnancy 55 and nadir in the late second trimester 56 ."
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 14,
+      "section_title": "Mean arterial pressure",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "MAP decreases during pregnancy until 24 weeks of gestation, because the increase in CO is not sufficient to balance the fall in SVR. Both systolic and diastolic BP decrease; however, the reduction in diastolic BP is greater than that in central and brachial systolic BP49. There is also a significant fall in AIx (i.e. arterial stiffness), which explains the reduced central systolic BP. Central systolic BP reflects better than brachial systolic BP the uterine artery pressure, which contributes to the uteroplacental perfusion 49 . The BP returns to baseline levels during the third trimester 55 , 56 ."
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 15,
+      "section_title": "Maternal heart",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Increased preload and concomitant decreased afterload have a positive effect on maternal cardiac function in the first trimester of pregnancy. The change in left ventricular diastolic function in the first trimester appears to be determined by an increased contribution of passive left ventricular filling 4 . In advanced gestation, left ventricular diastolic function seems to worsen progressively, as reflected by a decreased E‐wave to A‐wave (E/A) ratio 4 .\nMorphological changes start in the first trimester and continue throughout pregnancy, peaking around 30 weeks. The left ventricular mass increases by approximately 50% 55 . Myocardial eccentric hypertrophy observed during healthy pregnancy represents a reversible and uncomplicated phenomenon that has usually resolved by 6 months postpartum 60 , 61 ."
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 16,
+      "section_title": "MATERNAL HEMODYNAMIC ADAPTATION TO MULTIPLE PREGNANCY",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "More profound maternal hemodynamic changes have been reported in uncomplicated multiple compared with singleton pregnancies, including higher CO and lower SVR across gestation 62 , 63 , 64 . The greater increase of circulating blood volume and the higher concentrations of vasodilating hormones, such as prostaglandins and progesterone, are thought to drive these changes 65 .\nIn uncomplicated twin gestation, changes in maternal systolic and diastolic function have been documented from the first to the third trimester 66 , 67 , 68 . In particular, diastolic and mean BP show a U‐shaped trend through gestation, reaching their nadir at midgestation. Based on serial echocardiograms, left ventricular systolic function, expressed either by classical parameters (ejection fraction or fractional shortening) or by tissue Doppler parameters (longitudinal contractility, quantified by S′ (myocardial velocity during isovolumetric longitudinal contraction)) worsens progressively during pregnancy 62 , 67 . Moreover, relative diastolic dysfunction is observed, as evidenced by a progressive reduction in the mitral E‐wave and an increase in the A‐wave velocities, together with consistent modifications of the tissue Doppler parameters (reduction in E′ and increase in A′) 67 . These findings indicate that the maternal heart is subjected to profound adjustments during the course of a twin gestation, regardless of whether there are cardiovascular complications.\nThe progressive decrease of ventricular performance may depend on the volume overload 65 , and, in the late stages of apparently uneventful"
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 16,
+      "section_title": "MATERNAL HEMODYNAMIC ADAPTATION TO MULTIPLE PREGNANCY",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "gardless of whether there are cardiovascular complications.\nThe progressive decrease of ventricular performance may depend on the volume overload 65 , and, in the late stages of apparently uneventful twin gestation, may lead to increased end‐systolic residual volumes in the ventricle, thus contrasting with the early diastolic phase and promoting active atrial contribution to left ventricular filling across the atrioventricular valves. In other words, the late stages of an uncomplicated twin pregnancy at the level of the maternal heart may mimic diastolic dysfunction as observed in the early stages of chronic cardiac insufficiency. It is noteworthy that similar findings, suggestive of early diastolic dysfunction, have been described at postpartum echocardiography in women who developed preterm or severe pre‐eclampsia (PE) in a singleton gestation 17 , 69 .\nAt second‐trimester maternal echocardiography, the left ventricular mass is increased in twin pregnancies compared with singletons, but there are only subtle differences in systolic and diastolic left ventricular functional indices 70 . The pattern of cardiac changes is similar between monochorionic and dichorionic twin pregnancies. These cardiovascular changes resemble those seen in singletons in late gestation and suggest physiological remodeling in response to the increase in volume loading rather than decompensation of the maternal cardiovascular system.\nChanges in maternal cardiac function in uncomplicated twin gestation, from early to late pregnancy, include an increase in CO and a parallel decrease in SVR. It is unc"
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 16,
+      "section_title": "MATERNAL HEMODYNAMIC ADAPTATION TO MULTIPLE PREGNANCY",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "maternal cardiovascular system.\nChanges in maternal cardiac function in uncomplicated twin gestation, from early to late pregnancy, include an increase in CO and a parallel decrease in SVR. It is unclear how these cardiac findings differ with respect to chorionicity. Using serial transthoracic echocardiography, one study reported lower maternal CO in second‐trimester monochorionic vs dichorionic twin pregnancies, possibly because of the smaller increase in the circulating blood volume 66 . In contrast, another study recently showed a higher CO in the second trimester in monochorionic compared to dichorionic twin pregnancies 68 . Most cardiac parameters revert towards the values of early pregnancy soon after delivery, with the exception of some indices of systolic function, such as fractional shortening, ejection fraction and tissue Doppler S′, which have been reported to remain significantly below those observed in the first trimester 67 . This may indicate that the workload caused to the maternal heart by the increased circulating volumes may still affect the ventricular contractility in the early postpartum period and that complete recovery is delayed."
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 17,
+      "section_title": "Maternal hemodynamics in pre‐eclampsia phenotypes",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The first classification of PE phenotypes was based on the timing of clinical disease onset, before (‘early‐onset’) or after (‘late‐onset’) 34 weeks of gestation 71 , 72 . Early‐onset PE typically follows a more aggressive course, presenting with severe symptoms of maternal organ dysfunction or with poor fetal growth that precedes the development of maternal hypertension, in association with serum markers of immune and endothelium activation 73 . The maternal hemodynamic characteristics are markedly different between the two phenotypes, both in the clinical 14 and in the latent 14 , 74 phase of the disease 15 . A new classification system has been proposed that is based on maternal hemodynamics and fetal growth 14 , 15 , 75 , 76 . PE associated with FGR is characterized by low CO and high SVR, in both preclinical and overt phases of the disease. PE associated with normal fetal growth is not characterized by low CO, while the SVR in the preclinical phase of the disease is low and may increase in the overt phase. This classification allows discrimination between two PE phenotypes, one characterized by vascular‐resistance‐induced hypertension (‘resistance‐dominant HDP’) and the other by intravascular‐volume‐induced hypertension (‘volume‐dominant HDP’) (Figure 3). As such, the fundamental physiological definition of BP as the product of CO and SVR (Ohm's law) is pertinent: hypertension is the result of either increased SVR, increased CO or both 6 , 77 .\nThe theory that the placenta is the main etiological driver of PE is challenged by the observation of subclinical abnormal hem"
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 17,
+      "section_title": "Maternal hemodynamics in pre‐eclampsia phenotypes",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "sion is the result of either increased SVR, increased CO or both 6 , 77 .\nThe theory that the placenta is the main etiological driver of PE is challenged by the observation of subclinical abnormal hemodynamic function already present in the preconception stage in women who subsequently developed PE 47 , 78 . An increasing number of clinical, epidemiological and experimental observations support that the abnormal placentation process associated with PE is a result of, rather than a cause of, abnormal maternal hemodynamic function 7 . Latent suboptimal hemodynamic function before conception predisposes not only to gestational complications, but also to early‐onset cardiovascular disease in later life 79 , 80 , 81 . Moreover, abnormal intrauterine hemodynamics may be a direct link between poor fetal growth and early‐onset adult cardiovascular and renal disease 82 . While impaired maternal cardiovascular performance plays a role in the poor development of placentation, we should not overlook the contribution of immune‐system dysfunction, which is observed when defective trophoblast invasion occurs in early gestation 83 . The association between confirmed poor maternal hemodynamics and the immune system should be a focus of future research 84 .\nThe classification of PE into resistance‐dominant or volume‐dominant phenotypes challenges the reported longitudinal hemodynamic evolution from early pregnancy until term in women who eventually develop PE 6 . In all studies reported since 1990, a hemodynamic imbalance between CO and SVR was present at all stages of pregnancy in women who"
+    },
+    {
+      "chunk_index": 24,
+      "section_index": 17,
+      "section_title": "Maternal hemodynamics in pre‐eclampsia phenotypes",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "rom early pregnancy until term in women who eventually develop PE 6 . In all studies reported since 1990, a hemodynamic imbalance between CO and SVR was present at all stages of pregnancy in women who developed PE 8 , 78 , 85 . Early‐onset PE typically presents with first‐trimester increased SVR and a blunted rise of CO 85 . Late‐onset PE, on the other hand, starts with high CO and normal SVR 8 . This imbalance can remain unchanged 8 , 57 , or convert from a high‐CO circulation to a high‐resistance circulation with advancing gestation 8 , probably due to endothelial damage and intravascular overload 86 , thereby establishing a ‘vicious circle’ that, in association with hypoalbuminemia and impaired cerebral blood flow autoregulation, strongly predisposes to eclampsia 87 ."
+    },
+    {
+      "chunk_index": 25,
+      "section_index": 18,
+      "section_title": "Gestational hypertension",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Gestational hypertension (GH) also presents with both volume‐dominant and resistance‐dominant phenotypes 8 , 85 . Contrary to HDP associated with renal damage, abnormal maternal venous Doppler characteristics are absent in GH6, raising the question as to whether PE‐related symptoms of organ dysfunction may relate to venous congestion induced by increased intravenous pressure, reduced venous capacitance or external venous compression due to raised intra‐abdominal pressure 88 .\nOverall, this evidence supports the abandonment of two traditional concepts of obstetrics. Firstly, the mechanistic time‐dependent classification into early‐onset and late‐onset PE has no clinical relevance, and is meaningful only from an epidemiological perspective. Secondly, the very term ‘pre‐eclampsia’ no longer bears any clinical meaning once we recognize the truly different pathophysiological pathways, which simply share similar downstream symptoms. Thus, PE and GH should be considered under the same umbrella, that is, HDP, with different clinical facets. Accordingly, herein, we use the broader term, ‘HDP’, unless otherwise indicated (e.g. when discussing studies focused only on PE)."
+    },
+    {
+      "chunk_index": 26,
+      "section_index": 19,
+      "section_title": "MATERNAL HEMODYNAMICS IN FETAL GROWTH RESTRICTION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Throughout healthy pregnancy, maternal CO correlates positively with fetal growth velocity and birth weight, and the physiological reduction in SVR is associated with increased birth weight. This is in line with the observation of an interaction between maternal cardiac and placental function 89 ; the decrease in SVR coincides with the reduction of resistance in the uteroplacental circulation. Moreover, there is a significant correlation between fetal Doppler indices and maternal hemodynamics. Maternal SVR, CO, heart contractility and dynamicity of circulation all seem to influence the blood flow rate in the umbilical vein 90 . The evidence of a correlation between maternal, placental and fetal circulations 91 highlights the importance of hemodynamic assessment in cases of inadequate fetal growth.\nThe most common cause of FGR is so‐called uteroplacental insufficiency, resulting from defective placentation, and, traditionally, FGR has been defined as a ‘placental syndrome’ 92 , 93 . The poorly functioning placenta restricts nutrient supply to the fetus and prevents normal fetal growth. This condition is characterized by defective trophoblast invasion, abnormal uterine artery adaptation and increased placental vascular resistance.\nA new interpretation of the pathophysiology of FGR has stemmed from the premise that placental function is dependent on its perfusion 15 , 93 . Thus, adequate systemic cardiovascular adaptation in pregnancy is crucial to ensure optimal placental function. Large population studies have identified the occurrence of FGR as an important risk factor for"
+    },
+    {
+      "chunk_index": 27,
+      "section_index": 19,
+      "section_title": "MATERNAL HEMODYNAMICS IN FETAL GROWTH RESTRICTION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "dequate systemic cardiovascular adaptation in pregnancy is crucial to ensure optimal placental function. Large population studies have identified the occurrence of FGR as an important risk factor for the development of cardiovascular disease later in a woman's life, with the highest risk in cases of the most severe and early FGR 94 , 95 , regardless of the simultaneous presence of PE.\nThe definition of FGR is based on fetal biometry and Doppler evaluation, and it is classified as early or late according to whether it presents before or after 32 weeks of pregnancy, respectively 96 ."
+    },
+    {
+      "chunk_index": 28,
+      "section_index": 20,
+      "section_title": "Early fetal growth restriction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Early FGR has low incidence (0.5%) and is characterized by high‐impedance uterine circulation, frequent association with HDP, high risk of perinatal mortality and morbidity, and poor neonatal outcome due to prematurity 97 . While it is known that defective trophoblast invasion with subsequent failure of spiral artery adaptation is associated with early FGR 92 , maternal hemodynamic assessment provides further insight, linking evidence of uteroplacental dysfunction with signs of maternal cardiovascular impairment in pregnancies with early FGR.\nWomen with a prepregnancy or early‐pregnancy abnormal maternal hemodynamic profile, with low CO, high SVR and a hypovolemic state, have an increased risk of developing FGR 47 , 98 , and this hemodynamic profile is maintained during the pregnancy. These hemodynamic alterations can be identified in apparently healthy women at different preclinical stages before manifestation of the disease, and SVR seems to be the most important predictive factor 99 , 100 . The fact that in patients with chronic hypertension there is an increased risk of FGR further supports the hypothesis that the maternal cardiovascular system plays a crucial role in the pathogenesis of abnormal placental function 99 , 101 ."
+    },
+    {
+      "chunk_index": 29,
+      "section_index": 21,
+      "section_title": "Late fetal growth restriction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Compared with early FGR, late FGR is less closely associated with HDP, abnormal placental development and spiral artery remodeling. The main clinical challenge is its correct identification and diagnosis, firstly, due to the subtle clinical manifestations and, secondly, due to the fact that FGR might also exist in fetuses with size (abdominal circumference (AC) or estimated fetal weight (EFW)) > 10th percentile 97 , 102 , 103 . However, late FGR, with a prevalence of around 5–10%, is much more common than early FGR and thus has an important clinical impact 97 .\nThe association between late FGR and placental histopathological lesions is less evident than that in early FGR, and the differences compared with healthy pregnancy are often very subtle 104 . Late FGR, compared with early FGR, shows less pronounced changes in uterine artery impedance 92 . In about one‐third of all pregnancies, there is a worsening of uterine artery Doppler in the late third trimester 105 , suggesting that this late variation in uterine vascular resistance is not related to trophoblast invasion but is an effect of changes that involve the maternal cardiovascular system 106 . In these cases, there is a higher risk of low birth‐weight percentile 105 . This observation explains the low predictive capacity of uterine artery Doppler velocimetry to identify late FGR and suggests the importance of maternal hemodynamic assessment in these cases. The second trimester may be optimal for maternal cardiovascular assessment for identification of patients at risk of developing late FGR 13 .\nIn pregnancies complica"
+    },
+    {
+      "chunk_index": 30,
+      "section_index": 21,
+      "section_title": "Late fetal growth restriction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "dynamic assessment in these cases. The second trimester may be optimal for maternal cardiovascular assessment for identification of patients at risk of developing late FGR 13 .\nIn pregnancies complicated by late FGR, maternal hemodynamic parameters do not show physiological cardiovascular adaptation, but show a flat, static pattern, with low CO and high SVR 106 ."
+    },
+    {
+      "chunk_index": 31,
+      "section_index": 22,
+      "section_title": "Small‐for‐gestational age",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "When fetal size (AC or EFW) is below the 10th percentile, a priority is to differentiate between small‐for‐gestational age (SGA) and FGR. Some SGA fetuses might be constitutionally small but otherwise healthy and, consequently, at lower risk of adverse outcome. Identification of these pregnancies is important for their correct management and to avoid maternal anxiety and overtreatment. Thus, biophysical parameters other than size are required to differentiate SGA from FGR (e.g. fetal growth velocity, fetoplacental Doppler velocimetry, biomarkers) 97 , 103 , 107 . Maternal hemodynamics could play an important role in differentiating FGR from SGA. A normotensive pregnancy complicated by FGR is characterized by lower maternal HR, lower CO and higher SVR, while a pregnancy with a SGA fetus is characterized by a maternal hemodynamic profile similar to that of a healthy pregnancy 13 , 108 . Assessment of umbilical vein blood flow might provide even more detailed insights into the imbalance between fetal demand and maternal cardiovascular and placental availability 90 , 91 , 109 , 110 ."
+    },
+    {
+      "chunk_index": 32,
+      "section_index": 23,
+      "section_title": "MATERNAL HEMODYNAMICS AND CARDIOVASCULAR DISEASE LATER IN LIFE",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "There is growing evidence that the abnormal hemodynamic and echocardiographic findings that are common in women with HDP do not resolve following delivery. Many women continue to be hypertensive in the immediate postnatal period, with some exhibiting signs of cardiac dysfunction 16 , 17 , 111 , and some are at risk of cardiovascular disease later in life 112 . Data from a recent randomized controlled trial (RCT) suggest that long‐term cardiovascular health may be improved by close monitoring and effective control of BP in the immediate postnatal period 113 . Given these findings, increasingly, the hemodynamic assessment and management of women following HDP is considered important."
+    },
+    {
+      "chunk_index": 33,
+      "section_index": 24,
+      "section_title": "Risk of cardiovascular disease after HDP",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The development of chronic hypertension after pregnancy complicated by HDP largely explains the increased risk of developing cardiovascular disease 111 , 112 . A meta‐analysis showed that postpartum hypertension occurred five times more frequently in the first year following delivery in women affected by HDP112. The risk of HDP and/or chronic hypertension is related to obesity 114 , social deprivation 115 and pre‐existing or gestational diabetes 115 . The association of cardiovascular disease with specific risk factors after an episode of HDP remains subject to diverse interpretation. Dyslipidemia 116 , metabolic syndrome 18 and accelerated rate of systematic atherosclerosis have been discussed regarding their possible link with an increased incidence of cardiovascular disease 117 . It seems likely that a cardiovascular system with subclinical impairment might be stressed by the demands during pregnancy, and/or that the endothelial stress of HDP accelerates damage of a dysfunctional cardiovascular system 118 .\nThe use of cardiovascular risk scoring does not improve prediction of postpartum cardiovascular complications, but, recently, a prediction model including maternal demographic characteristics, BP and echocardiographic parameters in the peripartum period identified women at risk of postpartum hypertension 119 , 120 ."
+    },
+    {
+      "chunk_index": 34,
+      "section_index": 25,
+      "section_title": "Understanding factors that influence HDP for tailored proactive prevention later in life",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "HDP during pregnancy is a critical event affecting future cardiovascular health. Understanding the origin of HDP in pregnancy could help in proactively suggesting tailored preventive measures for the postpartum period and later in life. For instance, HDP associated with high placental oxidative stress, i.e. a high ratio between soluble fms‐like tyrosine kinase‐1 (sFlt‐1) and placental growth factor (PlGF), are more frequently associated with FGR 118 . In the postpartum period, women who had HDP with lower values of PlGF showed worse cardiac structure, increased BP levels and higher lipid levels 121 . A recent meta‐analysis confirmed that women who had early‐onset PE, which is more frequently associated with FGR, had even higher risk of cardiovascular disease later in life 122 .\nWhatever the cause and clinical phenotype of the disease, there is a dose‐dependent effect between severity of HDP and likelihood of adverse cardiovascular outcome 16 . Preventive measures should be guided by a better understanding of the most likely cause of the HDP7."
+    },
+    {
+      "chunk_index": 35,
+      "section_index": 26,
+      "section_title": "Peripartum and postpartum echocardiographic assessment",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Profound echocardiographic changes are seen in most women with HDP, including increased left ventricular mass, cardiac remodeling and diastolic dysfunction 113 , 123 . Women with a history of PE also have altered cardiac structure and evidence of diastolic and myocardial dysfunction in the early years after delivery 124 , 125 . Despite this evidence, there are no recommendations regarding cardiac evaluation after HDP. However, women presenting with symptoms of dyspnea or signs of intravascular volume overload require echocardiographic evaluation 123 .\nCompared to women with HDP and normal echocardiograpy, those with HDP with severe left ventricular remodeling and diastolic dysfunction at echocardiography are more likely to develop chronic hypertension in the next decade 126 ."
+    },
+    {
+      "chunk_index": 36,
+      "section_index": 27,
+      "section_title": "Optimal method and frequency of blood pressure measurement postpartum",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "According to a Norwegian population‐based study, BP life‐course trajectories remained higher in a HDP cohort compared to controls 127 . This study supports the interpretation of HDP not as causal, but rather as a marker of a pre‐existing subclinical disease, and that diastolic BP does not return to ‘normal’ levels during the postpartum period following HDP. Whatever the interpretation, longitudinal BP measurements should be undertaken in the postpartum period, as either home or scheduled ambulatory BP monitoring. One trial proved that postpartum BP telemonitoring is effective, achieving 8‐fold fewer hypertension‐related readmissions 128 . It is well‐tolerated by patients, is a better predictor of end organ damage than clinical measurement 129 and may also reduce ethnic health disparities in postpartum care related to compliance.\nSevere hypertension can occur postpartum, with the average latency period between delivery and BP levels that necessitate treatment being approximately 6 days 130 . These findings suggest that it is sensible to measure BP for at least the first 10 days postpartum 130 . Given the significant diurnal variation in BP in women with HDP, with BP climbing in the afternoon and evening in approximately 50% of women, twice‐daily readings would seem appropriate 131 .\nA trial of postpartum BP self‐monitoring and self‐management via remote medication advice and feedback in women who experienced HDP demonstrated high acceptability, adherence and accuracy, and a significant improvement in BP control 132 . BP control was better whilst on treatment, but, more impor"
+    },
+    {
+      "chunk_index": 37,
+      "section_index": 27,
+      "section_title": "Optimal method and frequency of blood pressure measurement postpartum",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "dback in women who experienced HDP demonstrated high acceptability, adherence and accuracy, and a significant improvement in BP control 132 . BP control was better whilst on treatment, but, more importantly, the diastolic BP was on average 4.5 mmHg lower 6 months postpartum, approximately 3 months after stopping medication. A follow‐up study 4 years postpartum demonstrated that the diastolic BP was more than 7 mmHg lower in those originally randomized to postpartum BP self‐management vs those treated with standard care 133 . This is highly suggestive of a window of opportunity to optimize long‐term cardiovascular health by optimal monitoring and management of BP postpartum."
+    },
+    {
+      "chunk_index": 38,
+      "section_index": 28,
+      "section_title": "Optimal antihypertensive medication",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Optimal management strategies once hypertension and/or cardiovascular dysfunction has been confirmed postpartum remain largely undetermined. It is likely that the findings from a furosemide RCT could be adopted to treat women with hypervolemic hyperdynamic late preterm or term HDP, using a 5‐day course of 20‐mg oral furosemide 134 . However, no specific guidelines are available for long‐term prevention or therapeutic intervention, except for the American Heart Association's recommendation regarding HDP as an additional risk factor to guide prescription of statins as a risk‐reduction measure 135 .\nAngiotensin‐converting enzyme (ACE) inhibitors were tested in a double‐blind randomized placebo‐controlled trial in the postpartum period in patients who had early‐onset PE 136 . This trial fell short of proving a reduction in SVR, yet patients in the treated arm showed lower diastolic BP, better diastolic function and improved left ventricular remodeling at 6 months postpartum. Obstetrician‐gynecologists, physicians and primary‐care doctors should exploit the ‘fourth trimester’ to help improve the future cardiovascular health of women who have been exposed to HDP."
+    },
+    {
+      "chunk_index": 39,
+      "section_index": 29,
+      "section_title": "IMPLICATIONS FOR PREDICTION, PREVENTION AND MANAGEMENT",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The association between HDP and FGR and maternal changes in cardiovascular function, both before and after development of the clinical syndrome, presents an opportunity for using assessment of maternal hemodynamics in the clinical setting."
+    },
+    {
+      "chunk_index": 40,
+      "section_index": 30,
+      "section_title": "Potential for prediction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Despite evidence of maternal cardiovascular maladaptation in pregnancies destined to develop HDP and FGR, prediction of these conditions in early pregnancy is not feasible given the wide overlap between physiological and pathological changes. The performance of first‐trimester prediction of PE using biomarkers (PlGF), uterine artery Doppler and maternal characteristics (BP and body mass index (BMI)) presents a promising ‘proof‐of‐principle’ algorithm, and assessment of second‐trimester uterine artery Doppler has been well described 137 ."
+    },
+    {
+      "chunk_index": 41,
+      "section_index": 31,
+      "section_title": "Prevention",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Given the relationship between high SVR prior to pregnancy 47 and risk factors such as high BMI and low PV 138 , 139 , it is tempting to consider that optimizing maternal cardiovascular function prior to pregnancy might reduce the risk of HDP and FGR. Exercise in women with previous PE improves cardiovascular function, returning it to that of a sedentary woman 140 , and results from a meta‐analysis suggest that exercise prior to pregnancy reduces the incidence of placental syndromes 141 . Non‐pharmacological vasoactive dietary nitrates might reduce BP in hypertensive pregnant women 136 . No study has examined the potential for nitrates and exercise in reducing the risk of HDP or PE in high‐risk women, though the rationale for this is compelling. Other treatments, such as low‐dose aspirin 142 , have been proposed for the prevention of PE; however, with the relationship to maternal hemodynamic parameters being unclear, their description is beyond the scope of this document."
+    },
+    {
+      "chunk_index": 42,
+      "section_index": 32,
+      "section_title": "Management of established HDP and/or fetal growth restriction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Despite major pharmacological advances in the treatment of hypertension in the non‐pregnant population, treatments for hypertension in HDP and PE have remained largely unchanged over the last 50 years. Adrenoceptor antagonists (such as labetalol) and the competitive alpha‐adrenoceptor blocker, doxazosin, calcium channel antagonists (such as nifedipine), vasodilators (such as hydralazine) and centrally acting dopamine antagonists (such as alpha‐methyldopa) are the mainstay of antihypertensive therapy during pregnancy. The definitive treatment for HDP and PE is delivery; hence, iatrogenic preterm birth is common, usually indicated because of uncontrolled maternal hypertension, organ dysfunction or risk of seizures.\nTherapy for HDP principally involves strategies to lower BP. This can be achieved by one or both of two mechanisms: by causing vasodilation and, thus, decreasing SVR, or by decreasing CO. Currently, these treatments are used variably with respect to the timing of onset of HDP and the presence of FGR. Knowledge of the two phenotypes of HDP, resistance‐dominant and volume‐dominant, could provide a potential opportunity for targeted antihypertensive therapy that seeks to compensate for the underlying cardiovascular deficit, although it is important to note that targeting BP in PE may compromise a growth‐restricted fetus 15 . As FGR frequently coexists with PE, especially at earlier gestational ages, at least theoretically, it is important for CO and BP to be maintained in order not to compromise the uteroplacental circulation.\nThe pathophysiological concept of a bimod"
+    },
+    {
+      "chunk_index": 43,
+      "section_index": 32,
+      "section_title": "Management of established HDP and/or fetal growth restriction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "at earlier gestational ages, at least theoretically, it is important for CO and BP to be maintained in order not to compromise the uteroplacental circulation.\nThe pathophysiological concept of a bimodal hemodynamic pattern of HDP has important clinical implications. The BP‐lowering pharmacological mechanisms of different antihypertensive drugs differ, offering opportunities for phenotype‐specific treatment of hypertension in pregnancy 143 , 144 , 145 . Calcium channel blockers predominantly reduce arteriolar hypertonia, resulting in lower SVR with a subsequent rise in CO 146 , 147 . Beta‐blocking agents are less active in vascular resistance‐dominant HDP and, for this reason, clinical management protocols have been reported proposing the replacement of beta blockers by calcium channel blockers after 24 h in non‐responsive cases 148 . Treatment of women with HDP with beta blockers, including labetalol, has been associated with lower neonatal birth weight 149 ; therefore, their use should be considered carefully in cases of HDP with poor fetal growth. RCTs are currently running to evaluate the gestational and neonatal outcome of targeted antihypertensive treatment in resistance‐dominant or volume‐dominant HDP 143 , 150 .\nDiscrimination between resistance‐dominant HDP and volume‐dominant HDP also challenges general guidelines recommending a ‘one‐for‐all’ pharmacological treatment 151 and stimulates further exploration of the role of targeted pharmacological treatment in both latent and clinical stages of disease. New and currently unexplored management options include treatmen"
+    },
+    {
+      "chunk_index": 44,
+      "section_index": 32,
+      "section_title": "Management of established HDP and/or fetal growth restriction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "151 and stimulates further exploration of the role of targeted pharmacological treatment in both latent and clinical stages of disease. New and currently unexplored management options include treatment with diuretics in cases of volume‐dominant HDP 152 and/or NO donors targeting the activated endothelium of arterial, microcirculatory and venous parts of the circulation 153 , 154 . A previous observational study suggests that vasodilator therapy improves birth weight and growth velocity in FGR 155 . More studies are required to identify whether targeting therapy in HDP in this way achieves better BP control or improved obstetric outcome.\nAdditional preventive and therapeutic approaches include the possible immune‐modulation impact of low‐molecular‐weight heparin in HDP associated with FGR 156 .\nSildenafil prolonged gestation by a non‐significant 4 days 157 and its use in clinical practice has been curtailed due to findings of increased neonatal death due to pulmonary hypertension in trials in pregnancies affected by severe early‐onset FGR 158 , 159 . No benefit in terms of prolongation of gestation has been reported from the use of esomeprazole, pravastatin 160 , 161 or antithrombin 162 . There is evidence to support the prolongation of gestation in expectantly managed PE with administration of metformin, although more studies are needed 163 . NO donor S‐nitrosoglutathione has demonstrated efficacy in improving proteinuria and arterial and platelet function in women with severe early‐onset PE, suggesting a potential disease‐modifying mechanism of action 153 , 164 , 165 ."
+    },
+    {
+      "chunk_index": 45,
+      "section_index": 33,
+      "section_title": "AREAS FOR RESEARCH",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "From the evidence outlined above, it is clear that the assessment of maternal hemodynamics adds information to current knowledge on the pathophysiology of gestational complications. However, it is unclear to what extent these assessments are clinically useful and cost‐efficient. Further research is required to address the following areas."
+    },
+    {
+      "chunk_index": 46,
+      "section_index": 34,
+      "section_title": "Applicability in clinical practice",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Future research should focus on identifying the most effective techniques and maternal hemodynamic parameters, used either individually or in combination, and on establishing their normal reference ranges27. The potential value of assessing the currently unexplored pathophysiological mechanism of the maternal venous system and body water volumes, independently or in combination with cardiac and arterial function, should be investigated 85 . Whether hemodynamic testing is better limited to a selected high‐risk population or offered to all pregnant women should also be explored."
+    },
+    {
+      "chunk_index": 47,
+      "section_index": 35,
+      "section_title": "Screening for gestational complications",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Prospective longitudinal studies that include preconceptional data are required to improve our understanding of changes in maternal hemodynamics and to clarify whether, in pregnancies affected by HDP, the cardiovascular profile is altered due to maladaptation in the index pregnancy, or pre‐existing pathology in the cardiovascular system is unmasked by pregnancy 78 , 166 . The feasibility and relevance of preconceptional screening remains to be explored.\nLittle is known regarding changes in maternal hemodynamics in the preclinical phase, among pregnant women at risk of developing PE who are taking low‐dose aspirin, calcium supplements and/or vitamin C. Furthermore, newly emerging screening strategies using biophysical parameters only should be evaluated 167 . Future prognostic studies are required to evaluate the optimum structure and timing of a screening program that could help to identify women at risk of developing HDP and pregnancy complications. The program should use current available reference ranges for both maternal cardiac function 32 and arterial stiffness 22 . They should report parameters appropriately adjusted for confounding factors and identify optimum timing of, and parameters for, screening.\nPE is a risk factor for short‐ and long‐term cardiovascular disease. Research is required to identify the optimum postpartum screening program that could identify women at risk of long‐term cardiovascular dysfunction and guide future management in subsequent pregnancies 12 , 16 , 18 .\nFew studies have examined changes in maternal hemodynamics among pregnant women with"
+    },
+    {
+      "chunk_index": 48,
+      "section_index": 35,
+      "section_title": "Screening for gestational complications",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "risk of long‐term cardiovascular dysfunction and guide future management in subsequent pregnancies 12 , 16 , 18 .\nFew studies have examined changes in maternal hemodynamics among pregnant women with multiple pregnancy or reduced fetal movements, those undergoing induction of labor and those who require regional anesthetics at the time of delivery. Future studies should provide guidance regarding the benefits of maternal hemodynamic assessment in the clinical setting in these cases."
+    },
+    {
+      "chunk_index": 49,
+      "section_index": 36,
+      "section_title": "Diagnosis of medical disorders",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Assessment of maternal hemodynamics, including venous function and volume homeostasis, is useful to discriminate between GH, PE and normotensive FGR 6 , 85 . This approach can also help distinguish volume‐dominant from resistance‐dominant GH6. However, the feasibility and applicability of these methodologies require further evaluation.\nThe use of point‐of‐care/near‐patient testing and continuous monitoring is increasing, revolutionizing maternal healthcare. Future investigators should report maternal hemodynamic parameters appropriately adjusted for confounding factors and identify optimum timing of, and parameters for, screening.\nGestational diabetes is noted to be associated with maladaptation of the cardiovascular system in pregnancy. Future studies are required to evaluate the optimum timing for screening, correlate findings to clinical outcomes and critically evaluate the role of metformin therapy and modulation of arterial stiffness 22 , 168 , 169 , 170 , 171 , 172 ."
+    },
+    {
+      "chunk_index": 50,
+      "section_index": 37,
+      "section_title": "Management of HDP",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Volume‐dominant and resistance‐dominant HDP are two different pathophysiological phenotypes 76 , 106 , 173 . It remains to be determined whether targeted antihypertensive treatment may improve obstetric and neonatal outcome 150 . Large RCTs are needed to evaluate the potential therapeutic benefit of targeting variable components of the maternal hemodynamic maladaptation syndrome observed in pregnant women with HDP. The algorithmic model that combines the Z‐score of multiple parameters of maternal hemodynamics will need further validation to assess whether it could guide treatment and assess the treatment response 174 , 175 . Hemodynamics‐assisted monitoring of gestational complications might be useful to improve obstetric and neonatal outcome, but this approach has yet to be validated 106 , 176 . The implementation of maternal hemodynamic assessment is an opportunity to explore the application and effectiveness of currently unexplored antihypertensive treatments, such as diuretics 176 , 177 , 178 and nitrates 179 , 180 , 181 ."
+    },
+    {
+      "chunk_index": 51,
+      "section_index": 38,
+      "section_title": "Prevention",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "As the subpopulation of younger parturients with morbidities is on the rise, hemodynamic assessment provides opportunities to initiate prevention strategies with the aim of improving maternal cardiovascular function before conception 182 . The same applies to women with a history of PE, in whom prevention strategies could potentially be initiated during the interpregnancy interval 140 . The clinical relevance of these interventions remains to be explored.\nObesity is associated with low‐grade chronic inflammation in adipose tissue, diastolic dysfunction and arterial stiffness 183 ; studies should examine how this contributes in general to vascular dysfunction and, more specifically, to the pathogenesis of hypertension and vascular stiffening 184 , 185 ."
+    },
+    {
+      "chunk_index": 52,
+      "section_index": 39,
+      "section_title": "CONCLUSION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Maternal hemodynamic assessment provides additional clinical information that is useful for management of pregnancies complicated by HDP and/or FGR. Moreover, it opens a window of opportunity for prediction and prevention of maternal hemodynamic maladaptation, which may benefit both the index pregnancy and future maternal cardiovascular health."
+    },
+    {
+      "chunk_index": 53,
+      "section_index": 40,
+      "section_title": "Collaborators",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "We would like to thank the following members of the International Maternal Hemodynamic Group for their critical revision and contribution to this document:\nJ. J. Duvekot, Department of Obstetrics and Gynecology, Erasmus MC University Medical Center, Rotterdam, the Netherlands\nC. Ghossein‐Doha, Department of Obstetrics and Gynecology, Maastricht University Medical Centre, Maastricht, the Netherlands; and Research School GROW, University of Maastricht, Maastricht, the Netherlands\nC. McEniery, Division of Experimental Medicine and Immunotherapeutics, University of Cambridge, Cambridge, UK\nF. Mecacci, Department of Obstetrics and Gynecology, Department of Experimental, Clinical and Biomedical Sciences, Careggi University Hospital, University of Florence, Florence, Italy\nG. P. Novelli, Division of Cardiology, Depatment of Medicine, Tor Vergata Polyclinic, Rome, Italy\nB. Vasapollo, Department of Surgical Sciences, Tor Vergata University, Rome, Italy; and Department of Obstetrics and Gynecology, Policlinico Casilino Hospital, Rome, Italy\nI. Wilkinson, Division of Experimental Medicine, University of Cambridge, Addenbrooke's Hospital, Cambridge, UK"
+    },
+    {
+      "chunk_index": 54,
+      "section_index": 41,
+      "section_title": "CITATION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This Consensus Statement should be cited as: ‘Stampalija T, Lees C, Ghi T, Cornette J, Gyselaers W, Ferrazzi E, Mousa T, Spaanderman M, Thilaganathan B, Valensise H and Collaborators. ISUOG Consensus Statement on maternal hemodynamic assessment in hypertensive disorders of pregnancy and fetal growth restriction. Ultrasound Obstet Gynecol 2025; 66: 681–696."
+    },
+    {
+      "chunk_index": 55,
+      "section_index": 42,
+      "section_title": "Contributor Information",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "T. Stampalija, Email: tamara.stampalija@burlo.trieste.it.\nCollaborators:\nJ. J. Duvekot, C. Ghossein‐Doha, C. McEniery, F. Mecacci, G. P. Novelli, B. Vasopollo, and I. Wilkinson"
+    },
+    {
+      "chunk_index": 56,
+      "section_index": 43,
+      "section_title": "DATA AVAILABILITY STATEMENT",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Data sharing is not applicable to this article as no new data were created or analyzed in this study."
+    },
+    {
+      "chunk_index": 57,
+      "section_index": 44,
+      "section_title": "Data Availability Statement",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Data sharing is not applicable to this article as no new data were created or analyzed in this study."
+    }
+  ]
+}

@@ -16,7 +16,7 @@ let isIndexing = false;
 // Principais Especialidades Canônicas com cores dedicadas
 export const CORE_SPECIALTIES = [
   { name: 'Clínica Médica', color: '#3b82f6' },
-  { name: 'Cirurgia', color: '#10b981' },
+  { name: 'Cirurgia Geral', color: '#10b981' },
   { name: 'Pediatria', color: '#f59e0b' },
   { name: 'Ginecologia', color: '#ec4899' },
   { name: 'Obstetrícia', color: '#8b5cf6' },

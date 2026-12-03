@@ -1,45 +1,31 @@
 ---
 tags: [estado, handoff]
-updated: 2026-11-29
+updated: 2026-12-03
 ---
 
 # 📍 10 - Estado Atual (Handoff)
 
-> **TL;DR:** Revisão EGM da tríade Motor Censitário + Resumos Clínicos + Flashcards FSRS concluída. Todos os 8 itens de ação executados e validados (TypeScript + lint: ✅).
+> **TL;DR:** Reformulação completa da aba `/resumos` → `/materiais` concluída (Etapas 0 a 7), incluindo migração SQL aplicada no Supabase, catálogo limpo 6 Especialidades → 95 Temas → 786 Focos, checklist integrado ao Cronograma, leitor `Resumo`/`Livro` com KaTeX real, Caneta Médica à esquerda por seção/versão, marcações + comentários + criação de flashcards, Sumário fixo à direita retrátil e blocos compactos inline de Questões e Flashcards FSRS.
 
-## 🔄 Em Andamento / Contexto Recente
+## 🔄 Entregas Concluídas
+
+### Reformulação Completa `/resumos` → `/materiais` (2026-12-03)
+
+| Etapa | Escopo Entregue | Status |
+| :--- | :--- | :---: |
+| **Etapa 0** | `katex` + `@types/katex`, migração `20261203013000_evolve_study_materials_for_materiais.sql` (executada no Supabase), `GET /api/student/ink?prefix=...`, `materialsTaxonomy.ts`, `materialsCatalogService.ts`, `/api/materials/catalog`, `/api/materials/[slug]` | ✅ Concluído |
+| **Etapa 1** | Redirects 308 `/resumos` → `/materiais`, `src/proxy.ts`, retrocompatibilidade `TabAvailabilityContext`, links internos atualizados (Sidebar, AppShell, GlobalSearchBar, Cronograma, Caderno de Erros, Dashboard) | ✅ Concluído |
+| **Etapa 2** | Novo catálogo `/materiais` sem KPI cards/boilerplate, expansão 6 Especialidades → Temas → Focos, busca/filtros, `materialsProgressService.ts` e `useMaterialChecklistSync.ts` (checklist de materiais + opção explícita "Confirmar no Cronograma" com `BroadcastChannel`) | ✅ Concluído |
+| **Etapa 3** | Leitor `/materiais/[slug]` (`MaterialReaderShell`, `MaterialTopBar`, `MaterialModeSwitch` `Resumo`/`Livro`, `materialMarkdownParser.ts`, `MaterialInlineText.tsx` com KaTeX recursivo, `MaterialClinicalWidgets.tsx` para `diff-diagnosis`/`clinical-score`, `MaterialTocSidebar` fixo à direita, `MaterialFooterActions`, `MaterialEmptyState`) | ✅ Concluído |
+| **Etapa 4** | Caneta Médica à esquerda com escopo independente (`dockScope: 'materials'`), `prefetchStudyInkPrefix` em 1 requisição HTTP, `StudyInkLayer` particionado por seção e versão (`material:{id}:{mode}:sec:{sectionId}`), emoji `🎨` substituído por `Palette` | ✅ Concluído |
+| **Etapa 5** | Marcações de texto + comentários escopados por versão (`material_mode`, `section_id`) em `user_study_highlights`, `useMaterialHighlights.ts`, aba `Notas` no Sumário e criação de flashcards via `AddFlashcardDrawer` | ✅ Concluído |
+| **Etapa 6** | Modelos compactos inline (`InlineMaterialQuestionBlock.tsx` conectado a `/api/questions`, `/api/questions/solve` e `StudentDataContext`; `InlineMaterialFlashcardBlock.tsx` conectado ao FSRS real), largura expandida (`1040px`–`1160px`) e correção do scroll-lock do Drawer no desktop | ✅ Concluído |
+| **Etapa 7** | Auditoria Chrome DevTools nos 4 viewports (`360px`, `390px`, `768px`, `1440px`) + Definition of Done completo | ✅ Concluído |
 
 ### EGM Review da Tríade (concluído em 2026-11-29)
-
-Rodada completa de revisão com 4 lentes (Codebase Details, Comprehension, Design, Implementation Readiness) nos 3 planos mestres. Todos os 8 itens de ação foram executados:
-
-| Item | Arquivo | Status |
-|---|---|---|
-| Migration `032_create_focus_exam_analytics.sql` | `supabase/migrations/` | ✅ Criado |
-| Trigger com igualdade exata (sem ILIKE) | `032_...sql` | ✅ Corrigido |
-| `UniversalRecurrenceStatsCard.tsx` refatorado | `src/components/study-material/` | ✅ Feito |
-| `StudyMaterialReader.tsx` com `onSelectSubfocus` | `src/components/` | ✅ Feito |
-| `validate_census_integrity.mjs` reescrito (Supabase) | `scripts/` | ✅ Feito |
-| `validate_study_material_design.py` criado | `scripts/` | ✅ Feito |
-| Plano Motor Censitário v1.3.0 — contratos + diagrama | `docs/PLANO_MESTRE_MOTOR_ESTATISTICO_CENSO_BANCO.md` | ✅ Atualizado |
-| Plano Resumos v3.1.0 — contratos Fase 1/3 | `docs/PLANO_MESTRE_RESUMOS_CLINICOS_CANONICOS.md` | ✅ Atualizado |
-| Plano Flashcards v3.1.0 — contratos Fase 1/2 + D0 | `docs/PLANO_MESTRE_FLASHCARDS_FSRS.md` | ✅ Atualizado |
-| `CANONICAL_BANCAS` morto removido | `UniversalRecurrenceStatsCard.tsx` | ✅ Limpo |
-
-**Verificações:**
-- `npx tsc --noEmit --skipLibCheck` → **EXIT 0** (sem erros)
-- `npm run lint` → **EXIT 0** (0 erros, 200 warnings pré-existentes)
-
-## ✅ O que já está consolidado
-- Base médica de 341 livros (~15.111 blocos) catalogada em `src/data/medicalKnowledgeCatalog.json`.
-- Regras de segurança, TRI (`src/utils/irtModel.ts`) e fluxo de Git seguro (`npm run pull` / `npm run submit`).
-- Tríade de planos mestres v3.1.0 com contratos de integração bidirecionais formalizados.
-- ADR `01 - Remoção bancaSampleWeights N_min=6.md` em `docs/brain/decisoes/`.
+- Tríade de planos mestres v3.1.0 + migration `032_create_focus_exam_analytics.sql` + `UniversalRecurrenceStatsCard` + `validate_study_material_design.py`.
 
 ## 🎯 Próximos Passos
-
-- [ ] **Aplicar migration 032 ao Supabase** — `npx supabase db push` (ou via dashboard SQL editor).
-- [ ] **Verificar tipo de `public.questions`** — `SELECT table_type FROM information_schema.tables WHERE table_name = 'questions' AND table_schema = 'public'`. Se for VIEW, o trigger da migration 032 precisa ser redirecionado para as 4 tabelas físicas.
-- [ ] **Implementar `flashcardDistributionEngine.ts`** para consumir `focus_exam_analytics` via Supabase (atualmente usa CSV estático).
-- [ ] **`npm run build`** — rodar build completo de produção após aplicar migration.
-- [ ] **`npm test && npm run test:security`** — verificar suite completa.
+- [ ] Produzir/publicar os conteúdos teóricos (`summary_markdown`, `book_markdown` e blocos `inline-questions`/`inline-flashcards`) dos 786 focos pelo motor editorial quando desejado.
+- [ ] Aplicar migration `032_create_focus_exam_analytics.sql` caso ainda não aplicada no remoto.
+- [ ] Migrar `flashcardDistributionEngine.ts` para consumir `focus_exam_analytics` via Supabase.

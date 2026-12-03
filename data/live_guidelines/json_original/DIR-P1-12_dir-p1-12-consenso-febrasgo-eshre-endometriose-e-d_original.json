@@ -1,0 +1,1174 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T20:22:07+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "84a7d66c0a1e6f22a86a606c802a16abfd9c9bad87bdfd3d76f3a1fdd3fe646f",
+  "page_count": 1,
+  "character_count": 21046,
+  "metadata": {
+    "id": "gl_dir_p1_12",
+    "checklist_id": "DIR-P1-12",
+    "slug": "dir-p1-12-consenso-febrasgo-eshre-endometriose-e-dor-pelvica-cronica",
+    "title": "ESHRE guideline: endometriosis†",
+    "organization": "FEBRASGO / ESHRE",
+    "category": "sociedade_br",
+    "priority": "P1",
+    "target_edition": "2024/2025",
+    "original_language": "pt-BR",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8951218/",
+    "doi": "10.1093/hropen/hoac009",
+    "especialidade": "Ginecologia",
+    "tema": "Endometriose e Dor Pélvica",
+    "local_pdf_path": null
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "How should endometriosis be diagnosed and managed based on the best available evidence\nfrom published literature? The current guideline provides 109 recommendations on diagnosis, treatments for pain\nand infertility, management of disease recurrence, asymptomatic or extrapelvic disease,\nendometriosis in adolescents and postmenopausal women, prevention and the association\nwith cancer. Endometriosis is a chronic condition with a plethora of presentations in terms of not\nonly the occurrence of lesions, but also the presence of signs and symptoms. The most\nimportant symptoms include pain and infertility. The guideline was developed according to the structured methodology for development of\nESHRE guidelines. After formulation of key questions by a group of experts, literature\nsearches and assessments were performed. Papers published up to 1 December 2020 and\nwritten in English were included in the literature review. Based on the collected evidence, recommendations were formulated and discussed within\nspecialist subgroups and then presented to the core guideline development group (GDG)\nuntil consensus was reached. A stakeholder review was organized after finalization of\nthe draft. The final version was approved by the GDG and the ESHRE Executive\nCommittee. This guideline aims to help clinicians to apply best care for women with endometriosis.\nAlthough studies mostly focus on women of reproductive age, the guideline also addresses\nendometriosis in adolescents and postmenopausal women. The guideline outlines the\ndiagnostic process for endometriosis, which challenges laparoscopy and histology as gold\nstandard diagnostic tests. The options for treatment of endometriosis-associated pain\nsymptoms include analgesics, medical treatments and surgery. Non-pharmacological\ntreatments are also discussed. For management of endometriosis-associated infertility,\nsurgical treatment and/or medically assisted reproduction are feasible. While most of\nthe more recent studies confirm previous ESHRE recommendations, there are five topics in\nwhich significant changes to recommendations were required and changes in clinical\npractice are to be expected. The guideline describes different management options but, based on existing evidence,\nno firm recommendations could be formulated on the most appropriate treatments. Also,\nfor specific clinical issues, such as asymptomatic endometriosis or extrapelvic\nendometriosis, the evidence is too scarce to make evidence-based recommendations. The guideline provides clinicians with clear advice on best practice in endometriosis\ncare, based on the best evidence currently available. In addition, a list of research\nrecommendations is provided to stimulate further studies in endometriosis. The guideline was developed and funded by ESHRE, covering expenses associated with the\nguideline meetings, with the literature searches and with the dissemination of the\nguideline. The guideline group members did not receive payments. C.M.B. reports grants\nfrom Bayer Healthcare and the European Commission; Participation on a Data Safety\nMonitoring Board or Advisory Board with ObsEva (Data Safety Monitoring Group) and\nMyovant (Scientific Advisory Group). A.B. reports grants from FEMaLE executive board\nmember and European Commission Horizon 2020 grant; consulting fees from Ethicon Endo\nSurgery, Medtronic; honoraria for lectures from Ethicon; and support for meeting\nattendance from Gedeon Richter; A.H. reports grants from MRC, NIHR, CSO, Roche\nDiagnostics, Astra Zeneca, Ferring; Consulting fees from Roche Diagnostics, Nordic\nPharma, Chugai and Benevolent Al Bio Limited all paid to the institution; a pending\npatent on Serum endometriosis biomarker; he is also Chair of TSC for STOP-OHSS and CERM\ntrials. O.H. reports consulting fees and speaker’s fees from Gedeon Richter and Bayer\nAG; support for attending meetings from Gedeon-Richter, and leadership roles at the\nFinnish Society for Obstetrics and Gynecology and the Nordic federation of the societies\nof obstetrics and gynecology. L.K. reports consulting fees from Gedeon Richter,\nAstraZeneca, Novartis, Dr KADE/Besins, Palleos Healthcare, Roche, Mithra; honoraria for\nlectures from Gedeon Richter, AstraZeneca, Novartis, Dr KADE/Besins, Palleos Healthcare,\nRoche, Mithra; support for attending meetings from Gedeon Richter, AstraZeneca,\nNovartis, Dr KADE/Besins, Palleos Healthcare, Roche, Mithra; he also has a leadership\nrole in the German Society of Gynecological Endocrinology (DGGEF). M.K. reports grants\nfrom French Foundation for Medical Research (FRM), Australian Ministry of Health,\nMedical Research Future Fund and French National Cancer Institute; support for meeting\nattendance from European Society for Gynaecological Endoscopy (ESGE), European Congress\non Endometriosis (EEC) and ESHRE; She is an advisory Board Member, FEMaLe Project\n(Finding Endometriosis Using Machine Learning), Scientific Committee Chair for the\nFrench Foundation for Research on Endometriosis and Scientific Committee Chair for the\nComPaRe-Endometriosis cohort. A.N. reports grants from Merck SA and Ferring; speaker\nfees from Merck SA and Ferring; support for meeting attendance from Merck SA;\nParticipation on a Data Safety Monitoring Board or Advisory Board with Nordic Pharma and\nMerck SA; she also is a board member of medical advisory board, Endometriosis Society,\nthe Netherlands (patients advocacy group) and an executive board member of the World\nEndometriosis Society. E.S. reports grants from National Institute for Health Research\nUK, Rosetrees Trust, Barts and the London Charity; Royalties from De Gruyter (book\neditor); consulting fees from Hologic; speakers fees from Hologic, Johnson &\nJohnson, Medtronic, Intuitive, Olympus and Karl Storz; Participation in the Medicines\nfor Women’s Health Expert Advisory Group with Medicines and Healthcare Products\nRegulatory Agency (MHRA); he is also Ambassador for the World Endometriosis Society.\nC.T. reports grants from Merck SA; Consulting fees from Gedeon Richter, Nordic Pharma\nand Merck SA; speaker fees from Merck SA, all paid to the institution; and support for\nmeeting attendance from Ferring, Gedeon Richter and Merck SA. The other authors have no\nconflicts of interest to declare. This guideline represents the views of ESHRE, which were achieved after careful\nconsideration of the scientific evidence available at the time of preparation. In the\nabsence of scientific evidence on certain aspects, a consensus between the relevant\nESHRE stakeholders has been obtained. Adherence to these clinical practice guidelines does not guarantee a successful\nor specific outcome, nor does it establish a standard of care. Clinical practice\nguidelines do not replace the need for application of clinical judgement to each\nindividual presentation, nor variations based on locality and facility\ntype. ESHRE makes no warranty, express or implied, regarding the clinical practice\nguidelines and specifically excludes any warranties of merchantability and fitness for\na particular use or purpose (Full disclaimer available at\nwww.eshre.eu/guidelines.)."
+    },
+    {
+      "section_index": 2,
+      "title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Endometriosis is a disease characterized by the presence of endometrium-like epithelium and/or stroma outside the endometrium and myometrium, usually with an associated inflammatory process (International Working Group of AAGL, ESGE, ESHRE and WES et al., 2021). The exact prevalence of endometriosis is unknown, but estimates range from 2% to 10% within the general female population and up to 50% in infertile women (Eskenazi and Warner, 1997; Meuleman et al., 2009; Zondervan et al., 2020).\nThe ESHRE Guideline for the Diagnosis and Treatment of Endometriosis (2005) and the ESHRE Guideline: Management of women with endometriosis (2013) have been a reference point for best clinical care in endometriosis for years (Kennedy et al., 2005; Dunselman et al., 2014). Based on continuous new research and developments, it was considered that the last recommendations formulated in 2013/2014 required a revision."
+    },
+    {
+      "section_index": 3,
+      "title": "Materials and methods",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The guideline was developed according to a well-documented methodology that is universal to ESHRE guidelines (Vermeulen et al., 2019). The core guideline development group (GDG) was composed of past members of the guideline group from 2013 and additional experts selected from applicants to a call for experts. All other European experts applying to the call were included as subgroup members, assisting a core group member preparing the guideline on a certain topic. The GDG included two patient representatives, and five patient organizations were represented in the subgroups.\nForty-two key questions were formulated by the GDG, of which seven were answered as narrative questions, and 35 as PICO (Patient, Intervention, Comparison, Outcome) questions. For each PICO question, databases (PubMed/MEDLINE and the Cochrane library) were searched from inception to 1 December 2020, limited to studies written in English. From the literature searches, studies were selected based on the PICO questions, assessed for quality and summarized in evidence tables. GDG subgroup meetings were organized, face-to-face and online, for presentation and discussion of the evidence and draft recommendations by the assigned core group member. Proposed recommendations by the subgroups were then discussed in core group meetings until a consensus was reached. Each recommendation was labelled as strong or weak and a grade was assigned based on the strength of the supporting evidence (High ⊕⊕⊕⊕, Moderate ⊕⊕⊕◯, Low ⊕⊕◯◯ and Very low ⊕◯◯◯). Good practice points (GPPs) based on clinical expertise were added where relevant to clarify the recommendations or to provide further practical advice. ‘Research only’ recommendations were also made, and those interventions should be applied only within the context of research, with appropriate precautions and ethical approval.\nStrong recommendations should be used as a recommendation to be applied for most patients, while weak recommendations require discussion and shared decision-making (Fig. 1).\nFor the narrative questions, a similar literature search was conducted. Collected data were summarized in a narrative summary and conclusions were formulated. In case of insufficient data to provide recommendations in reply to a PICO question, a conclusion was also added. For clarity, these conclusions are labelled ‘conclusion, not recommendation’ in the current paper.\nThe guideline draft and an invitation to participate in the stakeholder review were published on the ESHRE website between 24 June and 15 August 2021. All comments were processed by the core group, either by adapting the content of the guideline and/or by replying to the reviewer. The review process was summarized in the review report, which is published on the ESHRE website (www.eshre.eu/Guidelines). Overall, 56.5% of the 253 comments resulted in an adaptation or correction in the guideline text.\nThis guideline will be considered for update 4 years after publication, with an intermediate assessment of the need for updating 2 years after publication."
+    },
+    {
+      "section_index": 4,
+      "title": "Key questions and recommendations",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The scope of the ESHRE guideline on endometriosis is to provide guidance on the management of endometriosis; either diagnosed or strongly suspected. In line with endometriosis research, terminology and discussion, the guideline is focused on females and menstruation. The GDG recognizes that there are individuals living with endometriosis who are transgender, who do not menstruate, who do not have a uterus or who do not identify with the terms used in the literature. Throughout, the term ‘women with endometriosis’ is used, but this is not intended to isolate, exclude or diminish any individual’s experience nor to discriminate against any group."
+    },
+    {
+      "section_index": 5,
+      "title": "Diagnosis of endometriosis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The recommended diagnostic process for endometriosis is summarized in Fig. 2."
+    },
+    {
+      "section_index": 6,
+      "title": "Does the use of symptom diaries or questionnaires compared to traditional history\ntaking lead to improved or earlier diagnosis of endometrio",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "As no recommendation could be made, the following conclusion was formulated. Although currently no evidence exists that a symptom diary/questionnaire/app reduces the time to diagnosis or leads to earlier diagnosis, the GDG considers their potential benefit in complementing the traditional history taking process as it aids in objectifying pain and empowering women to demonstrate their symptoms (conclusion, not recommendation)."
+    },
+    {
+      "section_index": 7,
+      "title": "Does diagnostic laparoscopy compared to empirical medical treatment result in\nbetter symptom management in women suspected of endometriosis?",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "As there is no evidence of superiority of either approach (Chapron et al., 1998; Byrne et al., 2018; Bafort et al., 2020), the GDG concluded that both diagnostic laparoscopy and imaging combined with empirical treatment (hormonal contraceptives or progestogens) can be considered in women suspected of endometriosis. Pros and cons should be discussed with the patient (conclusion, not recommendation)."
+    },
+    {
+      "section_index": 8,
+      "title": "Does early diagnosis of endometriosis versus late diagnosis lead to better quality\nof life?",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Although no adequate studies exist to support the benefits of early versus late diagnosis, the GDG recommends that in symptomatic women, attempts should be made to relieve symptoms, either by empirical treatment or after a diagnosis of endometriosis (conclusion, not recommendation)."
+    },
+    {
+      "section_index": 9,
+      "title": "Treatment of endometriosis-associated pain",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The recommendations for treatment of pain symptoms linked to endometriosis are summarized in Fig. 3."
+    },
+    {
+      "section_index": 10,
+      "title": "Is surgery effective for treatment of pain associated with endometriosis?",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "It can be concluded that laparoscopic uterosacral nerve ablation (LUNA) is not beneficial as an additional procedure to conventional laparoscopic surgery for endometriosis, as it offers no additional benefit over surgery alone (Proctor et al., 2005). Presacral neurectomy (PSN) is beneficial for treatment of endometriosis-associated midline pain as an adjunct to conventional laparoscopic surgery, but it should be stressed that PSN requires a high degree of skill and is associated with an increased risk of adverse effects such as intraoperative bleeding, and postoperative constipation, urinary urgency and painless first stage of labour (Miller et al., 2020) (conclusion, not recommendation).\nOwing to the heterogeneity of patient populations, surgical approaches, preferences and techniques, the GDG decided not to make any conclusions or recommendations on the techniques to be applied for treatment of pain associated with deep endometriosis (conclusion, not recommendation)."
+    },
+    {
+      "section_index": 11,
+      "title": "Is there a subgroup of women with confirmed endometriosis who respond better to\nsurgery than others?",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "There are currently no prognostic markers that can be used to select patients that would benefit from surgery. Such markers would need to be assessed prior to surgery and predict a clinically meaningful improvement of pain symptoms. In the absence of prognostic markers, no recommendation could be formulated (conclusion, not recommendation)."
+    },
+    {
+      "section_index": 12,
+      "title": "Treatment of endometriosis-associated infertility",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The recommendations for treatment of endometriosis-associated infertility are summarized in Fig. 4."
+    },
+    {
+      "section_index": 13,
+      "title": "Which patients need treatment with assisted reproduction technology after\nsurgery?",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "While no recommendation could be formulated, the GDG concluded that women should be counselled of their chances of becoming pregnant after surgery. To identify patients that may benefit from ART after surgery, the EFI should be used as it is validated, reproducible and cost-effective. The results of other fertility investigations, such as their partner’s sperm analysis, should be taken into account (conclusion, not recommendation)."
+    },
+    {
+      "section_index": 14,
+      "title": "What non-medical management strategies are effective for infertility associated\nwith endometriosis?",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Regarding non-medical strategies on infertility, there is no clear evidence that any non-medical interventions for women with endometriosis will be of benefit to increase the chance of pregnancy. No recommendation can be made to support any non-medical interventions (nutrition, Chinese medicine, electrotherapy, acupuncture, physiotherapy, exercise and psychological interventions) to increase fertility in women with endometriosis. The potential benefits and harms are unclear (conclusion, not recommendation)."
+    },
+    {
+      "section_index": 15,
+      "title": "What is the impact of endometriosis on pregnancy and obstetric outcomes?",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Complications related directly to pre-existing endometriosis lesions are rare, but probably under-reported. Such complications may be related to their decidualization, adhesion formation/stretching and endometriosis-related chronic inflammation. Although rare, they may represent life-threatening situations that may require surgical management (Leone Roberti Maggiore et al., 2016; Leone Roberti Maggiore et al., 2017; Lier et al., 2017; Glavind et al., 2018).\nThe recommendations and information on endometriosis and pregnancy are summarized in Fig. 5."
+    },
+    {
+      "section_index": 16,
+      "title": "Which diagnostic procedures should be applied in adolescents with possible\nendometriosis?",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "In the absence of evidence for adolescents specifically, the recommendations for clinical examination in adults can be applied."
+    },
+    {
+      "section_index": 17,
+      "title": "Is endometriosis still active during menopause and, if so, how should the symptoms\nbe treated?",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The GDG concluded that clinicians should be aware that endometriosis can still be active/symptomatic after menopause (conclusion, not recommendation)."
+    },
+    {
+      "section_index": 18,
+      "title": "Are women with endometriosis at higher risk of experiencing menopause-related major\nhealth concerns?",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Clinicians should be aware that women with endometriosis who have undergone an early bilateral salpingo-oophorectomy as part of their treatment have an increased risk of diminished bone density, dementia and cardiovascular disease. It is also important to note that women with endometriosis have an increased risk of cardiovascular disease, irrespective of whether they have had an early surgical menopause (conclusion, not recommendation)."
+    },
+    {
+      "section_index": 19,
+      "title": "Are somatic mutations in deep endometriosis of patients without cancer predictive\nfor ovarian cancer development and/or progression?",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Based on the limited literature and controversial findings, there is little evidence that somatic mutations in patients with deep endometriosis may be predictive of development and/or progression of ovarian cancer (conclusion, not recommendation)."
+    },
+    {
+      "section_index": 20,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This paper provides an overview of recommendations for diagnosis of endometriosis and treatment of associated symptoms during different stages of life. In addition, guidance is provided on the possible connection with development of cancer, and with regards to prevention. Overall, 109 recommendations have been formulated, 79 supported by research data and 30 GPPs based primarily on clinical expertise. The guidelines are based on the best available evidence or, where data of sufficient quality were absent, on recommendations by the GDG (GPPs).\nThe current guideline and recommendations are an update of the ESHRE endometriosis guidelines published in 2013 and 2005 (Kennedy et al., 2005; Dunselman et al., 2014). The key questions and topics covered in the guideline of 2013 were updated based on data published between 2013 and 2021, where available, and in accordance with changes in clinical practice. The latter applied, for example, to the oral use of danazol and anti-progestogens as a medical treatment and to LUNA, PSN and anti-adhesion agents as surgical interventions. These interventions are still discussed in the guideline, but no longer discussed in recommendations for clinical practice.\nWhile most of the more recent studies confirm previous ESHRE recommendations, there are five topics in which significant changes in clinical practice are to be expected. The first change, primarily based on clinical practice rather than published data, is the evolution in the diagnostic process. While previously a laparoscopy was regarded as the diagnostic gold standard, it is now only recommended in patients with negative imaging results and/or where empirical treatment was unsuccessful or inappropriate. Secondly, studies on GnRH antagonist treatments support their use as an additional (second-line) treatment option. Thirdly, recent data indicate that postoperative medical treatment may be beneficial towards pain management and support a recommendation to offer it to women not desiring immediate pregnancy. Fourthly, the extended administration of GnRH agonist prior to ART treatment to improve live birth rate in infertile women with endometriosis (ultralong protocol) is no longer recommended because of unclear benefits. Finally, the EFI was added as a step in the treatment as it can support decision-making for the most appropriate option to achieve pregnancy after surgery.\nIn addition to the topics discussed in the previous guideline, the current guideline addresses highly important previous gaps in clinical management, with an additional chapter on adolescent endometriosis, information on pregnancy and fertility preservation, and extended information on endometriosis in menopause, as well as data on the link between endometriosis and cancer.\nDespite our best efforts to provide clear guidance on the management of endometriosis using all available evidence, there is still an urgent need for more research both to achieve more clarity on the most appropriate diagnostic and treatment options, and to answer very basic questions as to the natural course of the disease. This guideline provides 30 recommendations for research written to inspire researchers and hopefully also facilitate funding for endometriosis studies (Supplementary Data).\nIn summary, the 2022 ESHRE Guideline: Endometriosis is a comprehensive update of the existing evidence and should assist healthcare professionals in their decision making and patients in their understanding of the management suggestions. Active involvement and input by patient representatives at all stages was central to the success of this endeavour. As such, the guideline was created by medical professionals, patient representatives and specialists in epidemiology and guideline methodology. The detailed guideline document and a patient-friendly version can be accessed via the ESHRE website (https://www.eshre.eu/Guideline/Endometriosis)."
+    },
+    {
+      "section_index": 21,
+      "title": "Supplementary data",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Supplementary data are available at Human Reproduction Open online."
+    },
+    {
+      "section_index": 22,
+      "title": "Data availability",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The full guideline and supporting data (literature report, evidence tables) are available on www.eshre.eu/guidelines."
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "Clinical examination, including vaginal examination where appropriate, should be considered to identify deep nodules or endometriomas in patients with suspected endometriosis, although the diagnostic accuracy is low (Ripps and Martin, 1992; Nezhat et al., 1994; Koninckx et al., 1996; Eskenazi et al., 2001; Chapron et al., 2002; Condous et al., 2007; Bazot et al., 2009; Khawaja et al., 2009; Hudelist et al., 2011; Paulson and Paulson, 2011).",
+        "Strong recommendation⊕○○○"
+      ],
+      "rows": [
+        [
+          "In women with suspected endometriosis, further diagnostic steps, including imaging, should be considered even if the clinical examination is normal.",
+          "Strong recommendation⊕⊕○○"
+        ]
+      ]
+    },
+    {
+      "table_index": 2,
+      "page": 1,
+      "headers": [
+        "Clinicians should not use measurement of biomarkers in endometrial tissue, blood, menstrual or uterine fluids to diagnose endometriosis (Mol et al., 1998; May et al., 2010; May et al., 2011; Liu et al., 2015; Cosar et al., 2016; Gupta et al., 2016; Hirsch et al., 2016; Nisenblat et al., 2016a; Vanhie et al., 2019; Moustafa et al., 2020).",
+        "Strong recommendation⊕⊕⊕○"
+      ],
+      "rows": [
+        [
+          "Clinicians are recommended to use imaging (ultrasound (US) or MRI) in the diagnostic work-up for endometriosis, but they need to be aware that a negative finding does not exclude endometriosis, particularly superficial peritoneal disease (Bazot et al., 2009; Manganaro et al., 2012; Guerriero et al., 2014; Thomeer et al., 2014; Nisenblat et al., 2016b; Moura et al., 2019).",
+          "Strong recommendation⊕⊕○○"
+        ],
+        [
+          "In patients with negative imaging results or where empirical treatment was unsuccessful or inappropriate, the GDG recommends that clinicians consider offering laparoscopy for the diagnosis and treatment of suspected endometriosis.",
+          "GPP"
+        ],
+        [
+          "The GDG recommends that laparoscopic identification of endometriotic lesions is confirmed by histology although negative histology does not entirely rule out the disease.",
+          "GPP"
+        ]
+      ]
+    },
+    {
+      "table_index": 3,
+      "page": 1,
+      "headers": [
+        "Follow-up and psychological support should be considered in women with confirmed endometriosis, particularly deep and ovarian endometriosis, although there is currently no evidence of benefit of regular long-term monitoring for early detection of recurrence, complications, or malignancy (Pittaway, 1990; Matalliotakis et al., 1994; Chen et al., 1998).",
+        "Weak recommendation⊕○○○"
+      ],
+      "rows": [
+        [
+          "The appropriate frequency and type of follow-up or monitoring is unknown and should be individualized based on previous and current treatments, and severity of the disease and symptoms.",
+          "GPP"
+        ]
+      ]
+    },
+    {
+      "table_index": 4,
+      "page": 1,
+      "headers": [
+        "It is recommended to offer women hormone treatment (combined hormonal contraceptives, progestogens, GnRH agonists or GnRH antagonists) as one of the options to reduce endometriosis-associated pain.",
+        "Strong recommendation⊕⊕⊕○"
+      ],
+      "rows": [
+        [
+          "The GDG recommends that clinicians take a shared decision-making approach and take individual preferences, side effects, individual efficacy, costs and availability into consideration when choosing hormone treatments for endometriosis-associated pain.",
+          "GPP"
+        ],
+        [
+          "It is recommended to prescribe women a combined hormonal contraceptive (oral, vaginal ring or transdermal) to reduce endometriosis-associated dyspareunia, dysmenorrhoea and non-menstrual pain (Brown et al., 2018; Jensen et al., 2018; Grandi et al., 2019).",
+          "Strong recommendation⊕⊕○○"
+        ],
+        [
+          "Women suffering from endometriosis-associated dysmenorrhoea can be offered the continuous use of a combined hormonal contraceptive pill (Hee et al., 2013; Zorbas et al., 2015; Muzii et al., 2016b).",
+          "Weak recommendation⊕⊕○○"
+        ],
+        [
+          "It is recommended to prescribe women progestogens to reduce endometriosis-associated pain (Momoeda et al., 2009; Brown et al., 2012; Petraglia et al., 2012; Andres et al., 2015; Dragoman and Gaffield, 2016).",
+          "Strong recommendation⊕⊕○○"
+        ],
+        [
+          "The GDG recommends that clinicians take the different side effect profiles of progestogens into account when prescribing them.",
+          "GPP"
+        ],
+        [
+          "It is recommended to prescribe women a levonorgestrel-releasing intrauterine (LNG-IUS) system or an etonogestrel-releasing subdermal implant to reduce endometriosis-associated pain (Lan et al., 2013; Margatho et al., 2020).",
+          "Strong recommendation⊕⊕⊕○"
+        ],
+        [
+          "It is recommended to prescribe women GnRH agonists to reduce endometriosis-associated pain, although evidence is limited regarding dosage or duration of treatment (Brown et al., 2010; Tang et al., 2017).",
+          "Strong recommendation⊕⊕○○"
+        ],
+        [
+          "The GDG recommends that GnRH agonists are prescribed as second-line (e.g. if hormonal contraceptives or progestogens have been ineffective) due to their side effect profile.",
+          "GPP"
+        ],
+        [
+          "Clinicians should consider prescribing combined hormonal add-back therapy alongside GnRH agonist therapy to prevent bone loss and hypo-oestrogenic symptoms (Wu et al., 2014; Sauerbrun-Cutler and Alvero, 2019).",
+          "Strong recommendation⊕⊕⊕○"
+        ],
+        [
+          "It can be considered to prescribe women GnRH antagonists to reduce endometriosis-associated pain, although evidence is limited regarding dosage or duration of treatment (Taylor et al., 2017; Donnez et al., 2020; Osuga et al., 2021).",
+          "Weak recommendation⊕⊕⊕○"
+        ],
+        [
+          "The GDG recommends that GnRH antagonists are prescribed as second-line (e.g. if hormonal contraceptives or progestogens have been ineffective) owing to their side effect profile.",
+          "GPP"
+        ],
+        [
+          "In women with endometriosis-associated pain refractory to other medical or surgical treatment, it is recommended to prescribe aromatase inhibitors, as they reduce endometriosis-associated pain. Aromatase inhibitors may be prescribed in combination with oral contraceptives, progestogens, GnRH agonists or GnRH antagonists (Ferrero et al., 2011; Almassinokiani et al., 2014; Agarwal and Foster, 2015).",
+          "Strong recommendation⊕⊕○○"
+        ]
+      ]
+    },
+    {
+      "table_index": 5,
+      "page": 1,
+      "headers": [
+        "It is recommended to offer surgery as one of the options to reduce endometriosis-associated pain (Sutton et al., 1994; Franck et al., 2018; Arcoverde et al., 2019; Bafort et al., 2020).",
+        "Strong recommendation⊕⊕○○"
+      ],
+      "rows": [
+        [
+          "When surgery is performed, clinicians may consider excision instead of ablation of endometriosis to reduce endometriosis-associated pain (Wright et al., 2005; Healey et al., 2014; Pundir et al., 2017).",
+          "Weak recommendation ⊕⊕○○"
+        ]
+      ]
+    },
+    {
+      "table_index": 6,
+      "page": 1,
+      "headers": [
+        "When performing surgery in women with ovarian endometrioma, clinicians should perform cystectomy instead of drainage and coagulation, as cystectomy reduces recurrence of endometrioma and endometriosis-associated pain (Hart et al., 2008; Candiani et al., 2020).",
+        "Strong recommendation ⊕⊕○○"
+      ],
+      "rows": [
+        [
+          "When performing surgery in women with ovarian endometrioma, clinicians can consider both cystectomy and CO2 laser vaporization, as both techniques appear to have similar recurrence rates beyond the first year after surgery. Early post-surgical recurrence rates may be lower after cystectomy (Muzii et al., 2005, 2016a; Mossa et al., 2010; Porpora et al., 2010; Carmona et al., 2011; Shaltout et al., 2019).",
+          "Weak recommendation⊕○○○"
+        ],
+        [
+          "When performing surgery for ovarian endometrioma, specific caution should be used to minimize ovarian damage (Busacca et al., 2006; Muzii et al., 2015; Muzii et al., 2016a; Shaltout et al., 2019; Younis et al., 2019).",
+          "Strong recommendation⊕○○○"
+        ],
+        [
+          "Clinicians can consider performing surgical removal of deep endometriosis, as it may reduce endometriosis-associated pain and improves quality of life (Stepniewska et al., 2010; De Cicco et al., 2011; Meuleman et al., 2011; Byrne et al., 2018; Arcoverde et al., 2019; Bendifallah et al., 2020).",
+          "Weak recommendation⊕⊕○○"
+        ],
+        [
+          "The GDG recommends that women with deep endometriosis are referred to a centre of expertise.",
+          "GPP"
+        ],
+        [
+          "The GDG recommends that patients undergoing surgery, particularly for deep endometriosis, are informed of potential risks, benefits and long-term effect on quality of life.",
+          "GPP"
+        ]
+      ]
+    },
+    {
+      "table_index": 7,
+      "page": 1,
+      "headers": [
+        "Clinicians can consider hysterectomy (with or without removal of the ovaries) with removal of all visible endometriosis lesions, in those women who no longer wish to conceive and failed to respond to more conservative treatments. Women should be informed that hysterectomy will not necessarily cure the symptoms or the disease.",
+        "Weak recommendation⊕⊕○○"
+      ],
+      "rows": [
+        [
+          "When a decision is made whether to remove the ovaries, the long-term consequences of early menopause and possible need for hormone replacement therapy should be considered.",
+          "GPP"
+        ],
+        [
+          "The GDG recommends that when hysterectomy is performed, a total hysterectomy is preferred (Namnoum et al., 1995; Sandström et al., 2020; Shakiba et al., 2008).",
+          "GPP"
+        ]
+      ]
+    },
+    {
+      "table_index": 8,
+      "page": 1,
+      "headers": [
+        "It is not recommended to prescribe preoperative hormone treatment to improve the immediate outcome of surgery for pain in women with endometriosis (Chen et al., 2020).",
+        "Strong recommendation⊕⊕○○"
+      ],
+      "rows": [
+        [
+          "Women may be offered postoperative hormone treatment to improve the immediate outcome of surgery for pain in women with endometriosis if not desiring immediate pregnancy (Tanmahasamut et al., 2012; Chen et al., 2020).",
+          "Weak recommendation⊕⊕○○"
+        ]
+      ]
+    },
+    {
+      "table_index": 9,
+      "page": 1,
+      "headers": [
+        "In infertile women with endometriosis, clinicians should not prescribe ovarian suppression treatment to improve fertility (Hughes et al., 2007).",
+        "Strong recommendation⊕⊕○○"
+      ],
+      "rows": [
+        [
+          "Women seeking pregnancy should not be prescribed postoperative hormone suppression with the sole purpose to enhance future pregnancy rates (Chen et al., 2020).",
+          "Strong recommendation⊕⊕○○"
+        ],
+        [
+          "Those women who cannot attempt to or decide not to conceive immediately after surgery may be offered hormone therapy as it does not negatively impact their fertility and improves the immediate outcome of surgery for pain (Chen et al., 2020).",
+          "Weak recommendation⊕⊕○○"
+        ],
+        [
+          "In infertile women with endometriosis, clinicians should not prescribe pentoxifylline, other anti-inflammatory drugs or letrozole outside ovulation-induction to improve natural pregnancy rates (Alborzi et al., 2011; Lu et al., 2012).",
+          "Strong recommendation⊕○○○"
+        ]
+      ]
+    },
+    {
+      "table_index": 10,
+      "page": 1,
+      "headers": [
+        "Operative laparoscopy could be offered as a treatment option for endometriosis-associated infertility in revised American Society for Reproductive Medicine (rASRM) stage I/II endometriosis as it improves the rate of ongoing pregnancy (Jin and Ruiz Beguerie, 2014; Bafort et al., 2020; Hodgson et al., 2020).",
+        "Weak recommendation⊕⊕○○"
+      ],
+      "rows": [
+        [
+          "Clinicians may consider operative laparoscopy for the treatment of endometrioma-associated infertility as it may increase their chance of natural pregnancy, although no data from comparative studies exist (Dan and Limin, 2013; Alborzi et al., 2019; Candiani et al., 2020).",
+          "Weak recommendation⊕○○○"
+        ],
+        [
+          "Although no compelling evidence exists that operative laparoscopy for deep endometriosis improves fertility, operative laparoscopy may represent a treatment option in symptomatic patients wishing to conceive (Meuleman et al., 2011; Vercellini et al., 2012; Iversen et al., 2017).",
+          "Weak recommendation⊕○○○"
+        ],
+        [
+          "The GDG recommends that the decision to perform surgery should be guided by the presence or absence of pain symptoms, patient age and preferences, history of previous surgery, presence of other infertility factors, ovarian reserve and the estimated endometriosis fertility index (EFI).",
+          "GPP"
+        ]
+      ]
+    },
+    {
+      "table_index": 11,
+      "page": 1,
+      "headers": [
+        "In infertile women with rASRM stage I/II endometriosis, clinicians may perform IUI with ovarian stimulation, instead of expectant management or IUI alone, as it increases pregnancy rates (Nulsen et al., 1993; Tummon et al., 1997; Omland et al., 1998).",
+        "Weak recommendation⊕○○○"
+      ],
+      "rows": [
+        [
+          "Although the value of IUI in infertile women with rASRM stage III/IV endometriosis with tubal patency is uncertain, the use of IUI with ovarian stimulation could be considered (van der Houwen et al., 2014).",
+          "Weak recommendation⊕○○○"
+        ],
+        [
+          "ART can be performed for infertility associated with endometriosis, especially if tubal function is compromised, if there is male factor infertility, in case of low EFI and/or if other treatments have failed (Harb et al., 2013; Hamdan et al., 2015b; Senapati et al., 2016; Murta et al., 2018; Muteshi et al., 2018; Alshehre et al., 2021).",
+          "Weak recommendation⊕⊕○○"
+        ],
+        [
+          "A specific protocol for ART in women with endometriosis cannot be recommended. Both GnRH antagonist and agonist protocols can be offered based on patients’ and physicians’ preferences as no difference in pregnancy or live birth rate has been demonstrated (Pabuccu et al., 2007; Rodriguez-Purata et al., 2013; Bastu et al., 2014; Kolanska et al., 2017; Drakopoulos et al., 2018).",
+          "Weak recommendation⊕○○○"
+        ],
+        [
+          "Women with endometriosis can be reassured regarding the safety of ART since the recurrence rates are not increased compared to those women not undergoing ART (Benaglia et al., 2008; Somigliana et al., 2019).",
+          "Weak recommendation⊕⊕⊕○"
+        ],
+        [
+          "In women with endometrioma, clinicians may use antibiotic prophylaxis at the time of oocyte retrieval, although the risk of ovarian abscess formation following follicle aspiration is low.",
+          "GPP"
+        ]
+      ]
+    },
+    {
+      "table_index": 12,
+      "page": 1,
+      "headers": [
+        "The extended administration of GnRH agonist prior to ART treatment to improve live birth rate in infertile women with endometriosis is not recommended, as the benefit is uncertain (Georgiou et al., 2019; Cao et al., 2020; Kaponis et al., 2020).",
+        "Strong recommendation⊕○○○"
+      ],
+      "rows": [
+        [
+          "There is insufficient evidence to recommend prolonged administration of the combined oral contraceptives (COC)/progestogens as a pre-treatment to ART to increase live birth rates (de Ziegler et al., 2010).",
+          "Weak recommendation⊕○○○"
+        ]
+      ]
+    },
+    {
+      "table_index": 13,
+      "page": 1,
+      "headers": [
+        "Clinicians are not recommended to routinely perform surgery prior to ART to improve live birth rates in women with rASRM stage I/II endometriosis, as the potential benefits are unclear (Opoien et al., 2011; Hamdan et al., 2015b).",
+        "Strong recommendation⊕⊕○○"
+      ],
+      "rows": [
+        [
+          "Clinicians are not recommended to routinely perform surgery for ovarian endometrioma prior to ART to improve live birth rates, as the current evidence shows no benefit and surgery is likely to have a negative impact on ovarian reserve (Coccia et al., 2014; Hamdan et al., 2015a; Nickkho-Amiry et al., 2018; Şükür et al., 2021).",
+          "Strong recommendation⊕⊕○○"
+        ],
+        [
+          "Surgery for endometrioma prior to ART can be considered to improve endometriosis-associated pain or accessibility of follicles.",
+          "GPP"
+        ],
+        [
+          "The decision to offer surgical excision of deep endometriosis lesions prior to ART should be guided mainly by pain symptoms and patient preference as its effectiveness on reproductive outcome is uncertain owing to lack of randomized studies (Bianchi et al., 2009; Soriano et al., 2016; Bendifallah et al., 2017; Breteau et al., 2020).",
+          "Strong recommendation⊕○○○"
+        ]
+      ]
+    },
+    {
+      "table_index": 14,
+      "page": 1,
+      "headers": [
+        "Patients should not be advised to become pregnant with the sole purpose of treating endometriosis, as pregnancy does not always lead to improvement of symptoms or reduction of disease progression (Leeners et al., 2018).",
+        "Strong recommendation⊕○○○"
+      ],
+      "rows": [
+        [
+          "Endometriomas may change in appearance during pregnancy. In case of finding an atypical endometrioma during US in pregnancy, it is recommended to refer the patient to a centre with appropriate expertise (Leone Roberti Maggiore et al., 2016).",
+          "Strong recommendation⊕○○○"
+        ]
+      ]
+    },
+    {
+      "table_index": 15,
+      "page": 1,
+      "headers": [
+        "Clinicians should be aware that there may be an increased risk of first trimester miscarriage and ectopic pregnancy in women with endometriosis (Leone Roberti Maggiore et al., 2016; Santulli et al., 2016; Kohl Schwartz et al., 2017; Saraswat et al., 2017; Yong et al., 2020).",
+        "Strong recommendation⊕⊕○○"
+      ],
+      "rows": [
+        [
+          "Clinicians should be aware of endometriosis-associated complications in pregnancy, although these are rare. As these findings are based on low/moderate quality studies, these results should be interpreted with caution and currently do not warrant increased antenatal monitoring or dissuade women from becoming pregnant (Leone Roberti Maggiore et al., 2016; Lalani et al., 2018; Perez-Lopez et al., 2018; Horton et al., 2019).",
+          "Strong recommendation⊕⊕○○"
+        ]
+      ]
+    },
+    {
+      "table_index": 16,
+      "page": 1,
+      "headers": [
+        "When surgery is indicated in women with an endometrioma, clinicians should perform ovarian cystectomy, instead of drainage and electrocoagulation, for the secondary prevention of endometriosis-associated dysmenorrhoea, dyspareunia and non-menstrual pelvic pain. However, the risk of reduced ovarian reserve should be taken into account.",
+        "Strong recommendation⊕⊕○○"
+      ],
+      "rows": [
+        [
+          "Clinicians should consider prescribing the postoperative use of a LNG-IUS system (52 mg) or a combined hormonal contraceptive for at least 18–24 months for the secondary prevention of endometriosis-associated dysmenorrhoea (Seracchioli et al., 2009; Lee et al., 2018; Song et al., 2018; Chen et al., 2020; Zakhari et al., 2021).",
+          "Strong recommendation⊕⊕○○"
+        ],
+        [
+          "After surgical management of ovarian endometrioma in women not immediately seeking conception, clinicians are recommended to offer long-term hormone treatment (e.g. combined hormonal contraceptives) for the secondary prevention of endometrioma and endometriosis-associated related symptom recurrence.",
+          "Strong recommendation⊕○○○"
+        ],
+        [
+          "For the prevention of recurrence of deep endometriosis and associated symptoms, long-term administration of postoperative hormone treatment can be considered.",
+          "Weak recommendation⊕○○○"
+        ],
+        [
+          "Clinicians can perform ART in women with deep endometriosis, as it does not seem to increase endometriosis recurrence per se (Somigliana et al., 2019).",
+          "Weak recommendation⊕⊕⊕○"
+        ]
+      ]
+    },
+    {
+      "table_index": 17,
+      "page": 1,
+      "headers": [
+        "In adolescents, clinicians should take a careful history to identify possible risk factors for endometriosis, such as a positive family history, obstructive genital malformations, early menarche or short menstrual cycle (Geysenbergh et al., 2017).",
+        "Strong recommendation⊕○○○"
+      ],
+      "rows": [
+        [
+          "Clinicians may consider endometriosis in young women presenting with (cyclical) absenteeism from school, or with use of oral contraceptives for treatment of dysmenorrhoea (Chapron et al., 2011).",
+          "Weak recommendation⊕○○○"
+        ],
+        [
+          "In adolescents, clinicians should take a careful history and consider the following symptoms as suggestive of the presence of endometriosis: chronic or acyclical pelvic pain, particularly combined with nausea, dysmenorrhoea, dyschezia, dysuria, dyspareunia;cyclical pelvic pain (Greene et al., 2009; Treloar et al., 2010; Vicino et al., 2010; Yang et al., 2012; DiVasta et al., 2018).",
+          "Strong recommendation⊕○○○"
+        ]
+      ]
+    },
+    {
+      "table_index": 18,
+      "page": 1,
+      "headers": [
+        "The GDG recommends that before performing vaginal examination and/or rectal examination in adolescents, the acceptability should be discussed with the adolescent and her caregiver, taking into consideration the patient’s age and cultural background.",
+        "GPP"
+      ],
+      "rows": [
+        [
+          "Transvaginal US is recommended to be used in adolescents in whom it is appropriate, as it is effective in diagnosing ovarian endometriosis. If a transvaginal scan is not appropriate, MRI, transabdominal, transperineal or transrectal scan may be considered (Yang et al., 2012; Brosens et al., 2013; Martire et al., 2020).",
+          "Strong recommendation⊕⊕○○"
+        ],
+        [
+          "Serum biomarkers (e.g. CA-125) are not recommended for diagnosing or ruling out endometriosis in adolescents (Seckin et al., 2018; Sasamoto et al., 2020).",
+          "Strong recommendation⊕⊕○○"
+        ],
+        [
+          "In adolescents with suspected endometriosis where imaging is negative and medical treatments (with NSAIDs and/or hormonal contraceptives) have not been successful, diagnostic laparoscopy may be considered (Vicino et al., 2010; Shah and Missmer, 2011; Yang et al., 2012; Brosens et al., 2013).",
+          "Weak recommendation⊕⊕○○"
+        ]
+      ]
+    },
+    {
+      "table_index": 19,
+      "page": 1,
+      "headers": [
+        "In adolescents with severe dysmenorrhoea and/or endometriosis-associated pain, clinicians should prescribe hormonal contraceptives or progestogens (systemically or via LNG-IUS) as first-line hormonal hormone therapy because they may be effective and safe. However, it is important to note that some progestogens may decrease bone mineral density (Davis et al., 2005; Yoost et al., 2013; Ebert et al., 2017).",
+        "Strong recommendation⊕○○○"
+      ],
+      "rows": [
+        [
+          "The GDG recommends clinicians consider NSAIDs as treatment for endometriosis-associated pain in adolescents with (suspected) endometriosis, especially if first-line hormone treatment is not an option.",
+          "GPP"
+        ],
+        [
+          "In adolescents with laparoscopically confirmed endometriosis and associated pain in whom hormonal contraceptives or progestogen therapy failed, clinicians may consider prescribing GnRH agonists for up to 1 year, as they are effective and safe when combined with add-back therapy (DiVasta et al., 2015; Gallagher et al., 2017; Gallagher et al., 2018).",
+          "Weak recommendation⊕⊕○○"
+        ],
+        [
+          "The GDG recommends that in young women and adolescents, if GnRH agonist treatment is considered, it should be used only after careful consideration and discussion of potential side effects and potential long-term health risks with a practitioner in a secondary or tertiary care setting.",
+          "GPP"
+        ],
+        [
+          "In adolescents with endometriosis, clinicians may consider surgical removal of endometriosis lesions to manage endometriosis-related symptoms. However, symptom recurrence rates may be considerable, especially when surgery is not followed by hormone treatment (Roman, 2010; Tandoi et al., 2011; Yeung et al., 2011; Lee et al., 2017).",
+          "Weak recommendation⊕○○○"
+        ],
+        [
+          "The GDG recommends that if surgical treatment is indicated in adolescents with endometriosis, it should be performed laparoscopically by an experienced surgeon, and, if possible, complete laparoscopic removal of all present endometriosis should be performed.",
+          "GPP"
+        ],
+        [
+          "In adolescents with endometriosis, clinicians should consider postoperative hormone therapy, as this may suppress recurrence of symptoms (Doyle et al., 2009; Seo et al., 2017).",
+          "Strong recommendation⊕○○○"
+        ]
+      ]
+    },
+    {
+      "table_index": 20,
+      "page": 1,
+      "headers": [
+        "The GDG recommends that adolescents with endometriosis are informed of the potential detrimental effect of ovarian endometriosis and surgery on ovarian reserve and future fertility.",
+        "GPP"
+      ],
+      "rows": [
+        [
+          "Fertility preservation options exist and the GDG recommends that adolescents are informed about them, although the true benefit, safety and indications in adolescents with endometriosis remain unknown.",
+          "GPP"
+        ]
+      ]
+    },
+    {
+      "table_index": 21,
+      "page": 1,
+      "headers": [
+        "Clinicians may consider surgical treatment for postmenopausal women presenting with signs of endometriosis and/or pain to enable histological confirmation of the diagnosis of endometriosis (Redwine, 1994; Clayton et al., 1999; Morotti et al., 2012; Sun et al., 2013; Behera et al., 2006).",
+        "Weak recommendation⊕○○○"
+      ],
+      "rows": [
+        [
+          "The GDG recommends that clinicians acknowledge the uncertainty towards the risk of malignancy in postmenopausal women. If a pelvic mass is detected, the work-up and treatment should be performed according to national oncology guidelines.",
+          "GPP"
+        ],
+        [
+          "For postmenopausal women with endometriosis-associated pain, clinicians may consider aromatase inhibitors as a treatment option especially if surgery is not feasible (Polyzos et al., 2011; Pavone and Bulun, 2012).",
+          "Weak recommendation⊕○○○"
+        ]
+      ]
+    },
+    {
+      "table_index": 22,
+      "page": 1,
+      "headers": [
+        "Clinicians may consider combined menopausal hormone therapy for the treatment of postmenopausal symptoms in women (both after natural and surgical menopause) with a history of endometriosis (Matorras et al., 2002; Gemmell et al., 2017).",
+        "Weak recommendation⊕⊕○○"
+      ],
+      "rows": [
+        [
+          "Clinicians should avoid prescribing oestrogen-only regimens for the treatment of vasomotor symptoms in postmenopausal women with a history of endometriosis, as these regimens may be associated with a higher risk of malignant transformation (Gemmell et al., 2017).",
+          "Strong recommendation⊕⊕○○"
+        ],
+        [
+          "The GDG recommends that clinicians continue to treat women with a history of endometriosis after surgical menopause with combined oestrogen–progestogen at least up to the age of natural menopause.",
+          "GPP"
+        ]
+      ]
+    },
+    {
+      "table_index": 23,
+      "page": 1,
+      "headers": [
+        "Clinicians should be aware of symptoms of extrapelvic endometriosis, such as cyclical shoulder pain, cyclical spontaneous pneumothorax, cyclical cough or nodules which enlarge during menses.",
+        "GPP"
+      ],
+      "rows": [
+        [
+          "It is advisable to discuss diagnosis and management of extrapelvic endometriosis in a multidisciplinary team in a centre with sufficient expertise.",
+          "GPP"
+        ]
+      ]
+    },
+    {
+      "table_index": 24,
+      "page": 1,
+      "headers": [
+        "For abdominal extrapelvic endometriosis, surgical removal is the preferred treatment, when possible, to relieve symptoms. Hormone treatment may also be an option when surgery is not possible or acceptable (Horton et al., 2008; Zhu et al., 2017; Andres et al., 2020; Hirata et al., 2020).",
+        "Weak recommendation⊕○○○"
+      ],
+      "rows": [
+        [
+          "For thoracic endometriosis, hormone treatment can be offered. If surgery is indicated, it should be performed in a multidisciplinary manner involving a thoracic surgeon and/or other relevant specialists (Joseph and Sahn, 1996; Ceccaroni et al., 2013; Nezhat et al., 2014; Gil and Tulandi, 2020; Andres et al., 2020; Vigueras Smith et al., 2021; Ciriaco et al., 2022).",
+          "Weak recommendation⊕○○○"
+        ]
+      ]
+    },
+    {
+      "table_index": 25,
+      "page": 1,
+      "headers": [
+        "The GDG recommends that clinicians should inform and counsel women about any incidental finding of endometriosis.",
+        "GPP"
+      ],
+      "rows": [
+        [
+          "Clinicians should not routinely perform surgical excision/ablation for an incidental finding of asymptomatic endometriosis at the time of surgery (Moen and Stokstad, 2002).",
+          "Strong recommendation⊕○○○"
+        ],
+        [
+          "Clinicians should not prescribe medical treatment in women with incidental finding of endometriosis.",
+          "Strong recommendation⊕○○○"
+        ]
+      ]
+    },
+    {
+      "table_index": 26,
+      "page": 1,
+      "headers": [
+        "Although there is no direct evidence of benefit in preventing endometriosis in the future, women can be advised of aiming for a healthy lifestyle and diet, with reduced alcohol intake and regular physical activity (Hansen and Knudsen, 2013; Parazzini et al., 2013a,b; Bravi et al., 2014; Ricci et al., 2016; Harris et al., 2018; Nodler et al., 2020; Qiu et al., 2020).",
+        "Weak recommendation⊕⊕○○"
+      ],
+      "rows": [
+        [
+          "The usefulness of hormonal contraceptives for the primary prevention of endometriosis is uncertain (Vercellini et al., 2011).",
+          "Weak recommendation⊕⊕○○"
+        ],
+        [
+          "Genetic testing in women with suspected or confirmed endometriosis should only be performed within a research setting.",
+          "RESEARCH-ONLY"
+        ]
+      ]
+    },
+    {
+      "table_index": 27,
+      "page": 1,
+      "headers": [
+        "In women with endometriosis, clinicians should not systematically perform cancer screening beyond the existing population-based cancer screening guidelines (Kvaskoff et al., 2021).",
+        "Strong recommendation⊕⊕○○"
+      ],
+      "rows": [
+        [
+          "Clinicians can consider cancer screening according to local guidelines in individual patients that have additional risk factors, e.g. strong family history, specific germline mutations.",
+          "GPP"
+        ]
+      ]
+    },
+    {
+      "table_index": 28,
+      "page": 1,
+      "headers": [
+        "Signe Altmäe",
+        "Department of Biochemistry and Molecular Biology, Faculty of Sciences, University of Granda, Spain; Div. Obstetrics and Gynaecology, CLINTEC, Karolinska Institutet, Sweden."
+      ],
+      "rows": [
+        [
+          "Baris Ata",
+          "Koc University School of Medicine, Turkey"
+        ],
+        [
+          "Elizabeth Ball",
+          "The Royal London Hospital, Bartshealth NHS Trust and Queen Mary University of London, London, UK; City University London, London, UK"
+        ],
+        [
+          "Fabio Barra",
+          "Academic Unit of Obstetrics and Gynecology, IRCCS Ospedale Policlinico San Martino, Genoa, Italy; Department of Neurosciences, Rehabilitation, Ophthalmology, Genetics, Maternal and Child Health (DiNOGMI), University of Genoa, Genoa, Italy."
+        ],
+        [
+          "Ercan Bastu",
+          "Department of Obstetrics and Gynecology, University of Massachusetts Chan Medical School, USA"
+        ],
+        [
+          "Alexandra Bianco-Anil",
+          "EndoFrance, French patients’ Association, France"
+        ],
+        [
+          "Ulla Breth Knudsen",
+          "Aarhus University, Aarhus, Denmark"
+        ],
+        [
+          "Réka Brubel",
+          "Semmelweis University, Faculty of Medicine, Budapest, Hungary"
+        ],
+        [
+          "Julia Cambitzi",
+          "Pain Management Centre, University College London Hospitals (UCLH), London, UK"
+        ],
+        [
+          "Astrid Cantineau",
+          "University of Groningen, University Medical Center Groningen, Groningen, The Netherlands"
+        ],
+        [
+          "Ying Cheong",
+          "University of Southampton, Complete Fertility Southampton, Southampton, UK"
+        ],
+        [
+          "Angelos Daniilidis",
+          "2nd University Department of Obstetrics & Gynecology, Hippokratio General Hospital, Aristotle University of Thessaloniki, Greece"
+        ],
+        [
+          "Bianca De Bie",
+          "Endometriose Stichting, The Netherlands"
+        ],
+        [
+          "Caterina Exacoustos",
+          "Department of Surgical Sciences, Obstetric and Gynecological Unit, University of Rome ‘Tor Vergata’, Rome, Italy"
+        ],
+        [
+          "Simone Ferrero",
+          "Academic Unit of Obstetrics and Gynecology, IRCCS Ospedale Policlinico San Martino, Genoa, Italy; Department of Neurosciences, Rehabilitation, Ophthalmology, Genetics, Maternal and Child Health (DiNOGMI), University of Genoa, Genoa, Italy"
+        ],
+        [
+          "Tarek Gelbaya",
+          "University Hospitals of Leicester, Leicester, UK"
+        ],
+        [
+          "Josepha Goetz-Collinet",
+          "EndoFrance, French patients’ Association, France"
+        ],
+        [
+          "Gernot Hudelist",
+          "Hospital St. John of God Vienna, Vienna, Austria"
+        ],
+        [
+          "Munawar Hussain",
+          "Southend University Hospital, UK"
+        ],
+        [
+          "Tereza Indrielle-Kelly",
+          "Burton and Derby hospitals NHS Trust, Burton on Trent, UK"
+        ],
+        [
+          "Shaheen Khazali",
+          "Centre for Endometriosis and Minimally Invasive Gynaecology (CEMIG) at The HCA Lister Hospital, Chelsea, London, UK"
+        ],
+        [
+          "Sujata Lalit Kumar",
+          "Department of Women’s and Children’s Health, Karolinska Institutet, Stockholm, Sweden; Stockholm IVF, Stockholm, Sweden"
+        ],
+        [
+          "Umberto Leone Roberti Maggiore",
+          "Department of Gynecologic Oncology, IRCCS National Cancer Institute, Milan, Italy"
+        ],
+        [
+          "Jacques WM Maas",
+          "Maastricht University Medical Centre, Department of Obstetrics and Gynecology and GROW—School for Oncology and Developmental Biology, Maastricht, the Netherlands."
+        ],
+        [
+          "Helen McLaughlin",
+          "Endometriosis advocate, London; Endometriosis UK"
+        ],
+        [
+          "José Metello",
+          "CIRMA, Hospital Garcia de Orta, Almada; GINEMED, MaloClinics, Lisboa, Portugal"
+        ],
+        [
+          "Velja Mijatovic",
+          "Academic Endometriosis Center Amsterdam UMC, Amsterdam, The Netherlands"
+        ],
+        [
+          "Yasaman Miremadi",
+          "The Austrian Society of Sterility, Fertility and Endocrinology, Austria; TFP kinderwunschklinik Wien, Austria"
+        ],
+        [
+          "Charles Muteshi",
+          "University of Oxford, Oxford, UK"
+        ],
+        [
+          "Michelle Nisolle",
+          "University of Liege/CHR Citadelle, Liege, Belgium"
+        ],
+        [
+          "Engin Oral",
+          "Department of Obstetrics and Gynecology, Bezmialem Vakif University Medical Faculty, Istanbul, Turkey"
+        ],
+        [
+          "George Pados",
+          "Aristotle University of Thessaloniki, 1st Dept. OB-GYN, ‘Papageorgiou’ General Hospital, Thessaloniki and Centre for Endoscopic Surgery ‘DIAVALKANIKO’ hospital, Thessaloniki, Greece"
+        ],
+        [
+          "Dana Parades",
+          "Endometriosis Association, Finland"
+        ],
+        [
+          "Nicola Pluchino",
+          "Division of Gynecology and Obstetrics, University Hospital of Geneva, Geneva, Switzerland"
+        ],
+        [
+          "Prasanna Raj Supramaniam",
+          "Endometriosis CaRe Centre Oxford, Nuffield Department of Women’s and Reproductive Health, University of Oxford, UK; Oxford University Hospitals NHS Foundation Trust, Oxford, UK"
+        ],
+        [
+          "Maren Schick",
+          "Institute of Medical Psychology, Center for Psychosocial Medicine, University Hospital Heidelberg, Heidelberg, Germany"
+        ],
+        [
+          "Beata Seeber",
+          "Department of Gynecologic Endocrinology and Reproductive Medicine, Medical University of Innsbruck, Innsbruck, Austria"
+        ],
+        [
+          "Renato Seracchioli",
+          "Division of Gynecology and Human Reproduction Physiopathology, IRCCS Azienda Ospedaliero-Universitaria di Bologna, S. Orsola Hospital, University of Bologna, Bologna, Italy"
+        ],
+        [
+          "Antonio Simone Laganà",
+          "Department of Obstetrics and Gynecology, ‘Filippo Del Ponte’ Hospital, University of Insubria, Varese, Italy"
+        ],
+        [
+          "Andreas Stavroulis",
+          "Endometriosis and Fertility Center, Cyprus; American Medical Center, Nicosia, Cyprus"
+        ],
+        [
+          "Linda Tebache",
+          "University of Liege/CHR Citadelle, Liege, Belgium"
+        ],
+        [
+          "Gürkan Uncu",
+          "Uludag University, Bursa, Turkey"
+        ],
+        [
+          "Uschi Van den Broeck",
+          "Leuven University Fertility Center (LUFC), University Hospitals Leuven, Leuven, Belgium"
+        ],
+        [
+          "Arno van Peperstraten",
+          "University Medical Center Utrecht, The Netherlands"
+        ],
+        [
+          "Attila Vereczkey",
+          "Versys Clinics Human Reproduction Institute, Budapest, Hungary"
+        ],
+        [
+          "Albert Wolthuis",
+          "University Hospitals Leuven, Leuven, Belgium"
+        ],
+        [
+          "Pınar Yalçın Bahat",
+          "Istanbul Saglik Bilimleri University Kanuni Sultan Suleyman Training and Research Hospital, Istanbul, Turkey"
+        ],
+        [
+          "Chadi Yazbeck",
+          "Cherest Fertility Center—Reprogynes Institute, Paris, France; Foch University Hospital, Dept Obstetrics Gynecology and Reproductive Medicine, Suresnes, France"
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "How should endometriosis be diagnosed and managed based on the best available evidence\nfrom published literature? The current guideline provides 109 recommendations on diagnosis, treatments for pain\nand infertility, management of disease recurrence, asymptomatic or extrapelvic disease,\nendometriosis in adolescents and postmenopausal women, prevention and the association\nwith cancer. Endometriosis is a chronic condition with a plethora of presentations in terms of not\nonly the occurrence of lesions, but also the presence of signs and symptoms. The most\nimportant symptoms include pain and infertility. The guideline was developed according to the structured methodology for development of\nESHRE guidelines. After formulation of key questions by a group of experts, literature\nsearches and assessments were performed. Papers published up to 1 December 2020 and\nwritten in English were included in the literature review. Based on the collected evidence, recommendations were formulated and discussed within\nspecialist subgroups and then presented to the core guideline development group (GDG)\nuntil consensus was reached. A stakeholder review was organized after finalization of\nthe draft. The final version was approved by the GDG and the ESHRE Executive\nCommittee. This guideline aims to help clinicians to apply best care for women with endometriosis.\nAlthough studies mostly focus on women of reproductive age, the guideline also addresses\nendometriosis in adolescents and postmenopausal women. The guideline outlines the\ndiagnostic process for endometriosis, which challenges laparoscopy and"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "reproductive age, the guideline also addresses\nendometriosis in adolescents and postmenopausal women. The guideline outlines the\ndiagnostic process for endometriosis, which challenges laparoscopy and histology as gold\nstandard diagnostic tests. The options for treatment of endometriosis-associated pain\nsymptoms include analgesics, medical treatments and surgery. Non-pharmacological\ntreatments are also discussed. For management of endometriosis-associated infertility,\nsurgical treatment and/or medically assisted reproduction are feasible. While most of\nthe more recent studies confirm previous ESHRE recommendations, there are five topics in\nwhich significant changes to recommendations were required and changes in clinical\npractice are to be expected. The guideline describes different management options but, based on existing evidence,\nno firm recommendations could be formulated on the most appropriate treatments. Also,\nfor specific clinical issues, such as asymptomatic endometriosis or extrapelvic\nendometriosis, the evidence is too scarce to make evidence-based recommendations. The guideline provides clinicians with clear advice on best practice in endometriosis\ncare, based on the best evidence currently available. In addition, a list of research\nrecommendations is provided to stimulate further studies in endometriosis. The guideline was developed and funded by ESHRE, covering expenses associated with the\nguideline meetings, with the literature searches and with the dissemination of the\nguideline. The guideline group members did not receive payments. C.M.B. reports grants\nfro"
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "penses associated with the\nguideline meetings, with the literature searches and with the dissemination of the\nguideline. The guideline group members did not receive payments. C.M.B. reports grants\nfrom Bayer Healthcare and the European Commission; Participation on a Data Safety\nMonitoring Board or Advisory Board with ObsEva (Data Safety Monitoring Group) and\nMyovant (Scientific Advisory Group). A.B. reports grants from FEMaLE executive board\nmember and European Commission Horizon 2020 grant; consulting fees from Ethicon Endo\nSurgery, Medtronic; honoraria for lectures from Ethicon; and support for meeting\nattendance from Gedeon Richter; A.H. reports grants from MRC, NIHR, CSO, Roche\nDiagnostics, Astra Zeneca, Ferring; Consulting fees from Roche Diagnostics, Nordic\nPharma, Chugai and Benevolent Al Bio Limited all paid to the institution; a pending\npatent on Serum endometriosis biomarker; he is also Chair of TSC for STOP-OHSS and CERM\ntrials. O.H. reports consulting fees and speaker’s fees from Gedeon Richter and Bayer\nAG; support for attending meetings from Gedeon-Richter, and leadership roles at the\nFinnish Society for Obstetrics and Gynecology and the Nordic federation of the societies\nof obstetrics and gynecology. L.K. reports consulting fees from Gedeon Richter,\nAstraZeneca, Novartis, Dr KADE/Besins, Palleos Healthcare, Roche, Mithra; honoraria for\nlectures from Gedeon Richter, AstraZeneca, Novartis, Dr KADE/Besins, Palleos Healthcare,\nRoche, Mithra; support for attending meetings from Gedeon Richter, AstraZeneca,\nNovartis, Dr KADE/Besins, Palleos Healthcare, Roche, Mithr"
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "r, AstraZeneca, Novartis, Dr KADE/Besins, Palleos Healthcare,\nRoche, Mithra; support for attending meetings from Gedeon Richter, AstraZeneca,\nNovartis, Dr KADE/Besins, Palleos Healthcare, Roche, Mithra; he also has a leadership\nrole in the German Society of Gynecological Endocrinology (DGGEF). M.K. reports grants\nfrom French Foundation for Medical Research (FRM), Australian Ministry of Health,\nMedical Research Future Fund and French National Cancer Institute; support for meeting\nattendance from European Society for Gynaecological Endoscopy (ESGE), European Congress\non Endometriosis (EEC) and ESHRE; She is an advisory Board Member, FEMaLe Project\n(Finding Endometriosis Using Machine Learning), Scientific Committee Chair for the\nFrench Foundation for Research on Endometriosis and Scientific Committee Chair for the\nComPaRe-Endometriosis cohort. A.N. reports grants from Merck SA and Ferring; speaker\nfees from Merck SA and Ferring; support for meeting attendance from Merck SA;\nParticipation on a Data Safety Monitoring Board or Advisory Board with Nordic Pharma and\nMerck SA; she also is a board member of medical advisory board, Endometriosis Society,\nthe Netherlands (patients advocacy group) and an executive board member of the World\nEndometriosis Society. E.S. reports grants from National Institute for Health Research\nUK, Rosetrees Trust, Barts and the London Charity; Royalties from De Gruyter (book\neditor); consulting fees from Hologic; speakers fees from Hologic, Johnson &\nJohnson, Medtronic, Intuitive, Olympus and Karl Storz; Participation in the Medicines\nfor Women’s Health"
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "De Gruyter (book\neditor); consulting fees from Hologic; speakers fees from Hologic, Johnson &\nJohnson, Medtronic, Intuitive, Olympus and Karl Storz; Participation in the Medicines\nfor Women’s Health Expert Advisory Group with Medicines and Healthcare Products\nRegulatory Agency (MHRA); he is also Ambassador for the World Endometriosis Society.\nC.T. reports grants from Merck SA; Consulting fees from Gedeon Richter, Nordic Pharma\nand Merck SA; speaker fees from Merck SA, all paid to the institution; and support for\nmeeting attendance from Ferring, Gedeon Richter and Merck SA. The other authors have no\nconflicts of interest to declare. This guideline represents the views of ESHRE, which were achieved after careful\nconsideration of the scientific evidence available at the time of preparation. In the\nabsence of scientific evidence on certain aspects, a consensus between the relevant\nESHRE stakeholders has been obtained. Adherence to these clinical practice guidelines does not guarantee a successful\nor specific outcome, nor does it establish a standard of care. Clinical practice\nguidelines do not replace the need for application of clinical judgement to each\nindividual presentation, nor variations based on locality and facility\ntype. ESHRE makes no warranty, express or implied, regarding the clinical practice\nguidelines and specifically excludes any warranties of merchantability and fitness for\na particular use or purpose (Full disclaimer available at\nwww.eshre.eu/guidelines.)."
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 2,
+      "section_title": "Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Endometriosis is a disease characterized by the presence of endometrium-like epithelium and/or stroma outside the endometrium and myometrium, usually with an associated inflammatory process (International Working Group of AAGL, ESGE, ESHRE and WES et al., 2021). The exact prevalence of endometriosis is unknown, but estimates range from 2% to 10% within the general female population and up to 50% in infertile women (Eskenazi and Warner, 1997; Meuleman et al., 2009; Zondervan et al., 2020).\nThe ESHRE Guideline for the Diagnosis and Treatment of Endometriosis (2005) and the ESHRE Guideline: Management of women with endometriosis (2013) have been a reference point for best clinical care in endometriosis for years (Kennedy et al., 2005; Dunselman et al., 2014). Based on continuous new research and developments, it was considered that the last recommendations formulated in 2013/2014 required a revision."
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 3,
+      "section_title": "Materials and methods",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The guideline was developed according to a well-documented methodology that is universal to ESHRE guidelines (Vermeulen et al., 2019). The core guideline development group (GDG) was composed of past members of the guideline group from 2013 and additional experts selected from applicants to a call for experts. All other European experts applying to the call were included as subgroup members, assisting a core group member preparing the guideline on a certain topic. The GDG included two patient representatives, and five patient organizations were represented in the subgroups.\nForty-two key questions were formulated by the GDG, of which seven were answered as narrative questions, and 35 as PICO (Patient, Intervention, Comparison, Outcome) questions. For each PICO question, databases (PubMed/MEDLINE and the Cochrane library) were searched from inception to 1 December 2020, limited to studies written in English. From the literature searches, studies were selected based on the PICO questions, assessed for quality and summarized in evidence tables. GDG subgroup meetings were organized, face-to-face and online, for presentation and discussion of the evidence and draft recommendations by the assigned core group member. Proposed recommendations by the subgroups were then discussed in core group meetings until a consensus was reached. Each recommendation was labelled as strong or weak and a grade was assigned based on the strength of the supporting evidence (High ⊕⊕⊕⊕, Moderate ⊕⊕⊕◯, Low ⊕⊕◯◯ and Very low ⊕◯◯◯). Good practice points (GPPs) based on clinical expertise were added where r"
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 3,
+      "section_title": "Materials and methods",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "a grade was assigned based on the strength of the supporting evidence (High ⊕⊕⊕⊕, Moderate ⊕⊕⊕◯, Low ⊕⊕◯◯ and Very low ⊕◯◯◯). Good practice points (GPPs) based on clinical expertise were added where relevant to clarify the recommendations or to provide further practical advice. ‘Research only’ recommendations were also made, and those interventions should be applied only within the context of research, with appropriate precautions and ethical approval.\nStrong recommendations should be used as a recommendation to be applied for most patients, while weak recommendations require discussion and shared decision-making (Fig. 1).\nFor the narrative questions, a similar literature search was conducted. Collected data were summarized in a narrative summary and conclusions were formulated. In case of insufficient data to provide recommendations in reply to a PICO question, a conclusion was also added. For clarity, these conclusions are labelled ‘conclusion, not recommendation’ in the current paper.\nThe guideline draft and an invitation to participate in the stakeholder review were published on the ESHRE website between 24 June and 15 August 2021. All comments were processed by the core group, either by adapting the content of the guideline and/or by replying to the reviewer. The review process was summarized in the review report, which is published on the ESHRE website (www.eshre.eu/Guidelines). Overall, 56.5% of the 253 comments resulted in an adaptation or correction in the guideline text.\nThis guideline will be considered for update 4 years after publication, with an intermediate a"
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 3,
+      "section_title": "Materials and methods",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "lines). Overall, 56.5% of the 253 comments resulted in an adaptation or correction in the guideline text.\nThis guideline will be considered for update 4 years after publication, with an intermediate assessment of the need for updating 2 years after publication."
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 4,
+      "section_title": "Key questions and recommendations",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The scope of the ESHRE guideline on endometriosis is to provide guidance on the management of endometriosis; either diagnosed or strongly suspected. In line with endometriosis research, terminology and discussion, the guideline is focused on females and menstruation. The GDG recognizes that there are individuals living with endometriosis who are transgender, who do not menstruate, who do not have a uterus or who do not identify with the terms used in the literature. Throughout, the term ‘women with endometriosis’ is used, but this is not intended to isolate, exclude or diminish any individual’s experience nor to discriminate against any group."
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 5,
+      "section_title": "Diagnosis of endometriosis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The recommended diagnostic process for endometriosis is summarized in Fig. 2."
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 6,
+      "section_title": "Does the use of symptom diaries or questionnaires compared to traditional history\ntaking lead to improved or earlier diagnosis of endometrio",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "As no recommendation could be made, the following conclusion was formulated. Although currently no evidence exists that a symptom diary/questionnaire/app reduces the time to diagnosis or leads to earlier diagnosis, the GDG considers their potential benefit in complementing the traditional history taking process as it aids in objectifying pain and empowering women to demonstrate their symptoms (conclusion, not recommendation)."
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 7,
+      "section_title": "Does diagnostic laparoscopy compared to empirical medical treatment result in\nbetter symptom management in women suspected of endometriosis?",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "As there is no evidence of superiority of either approach (Chapron et al., 1998; Byrne et al., 2018; Bafort et al., 2020), the GDG concluded that both diagnostic laparoscopy and imaging combined with empirical treatment (hormonal contraceptives or progestogens) can be considered in women suspected of endometriosis. Pros and cons should be discussed with the patient (conclusion, not recommendation)."
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 8,
+      "section_title": "Does early diagnosis of endometriosis versus late diagnosis lead to better quality\nof life?",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Although no adequate studies exist to support the benefits of early versus late diagnosis, the GDG recommends that in symptomatic women, attempts should be made to relieve symptoms, either by empirical treatment or after a diagnosis of endometriosis (conclusion, not recommendation)."
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 9,
+      "section_title": "Treatment of endometriosis-associated pain",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The recommendations for treatment of pain symptoms linked to endometriosis are summarized in Fig. 3."
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 10,
+      "section_title": "Is surgery effective for treatment of pain associated with endometriosis?",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "It can be concluded that laparoscopic uterosacral nerve ablation (LUNA) is not beneficial as an additional procedure to conventional laparoscopic surgery for endometriosis, as it offers no additional benefit over surgery alone (Proctor et al., 2005). Presacral neurectomy (PSN) is beneficial for treatment of endometriosis-associated midline pain as an adjunct to conventional laparoscopic surgery, but it should be stressed that PSN requires a high degree of skill and is associated with an increased risk of adverse effects such as intraoperative bleeding, and postoperative constipation, urinary urgency and painless first stage of labour (Miller et al., 2020) (conclusion, not recommendation).\nOwing to the heterogeneity of patient populations, surgical approaches, preferences and techniques, the GDG decided not to make any conclusions or recommendations on the techniques to be applied for treatment of pain associated with deep endometriosis (conclusion, not recommendation)."
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 11,
+      "section_title": "Is there a subgroup of women with confirmed endometriosis who respond better to\nsurgery than others?",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "There are currently no prognostic markers that can be used to select patients that would benefit from surgery. Such markers would need to be assessed prior to surgery and predict a clinically meaningful improvement of pain symptoms. In the absence of prognostic markers, no recommendation could be formulated (conclusion, not recommendation)."
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 12,
+      "section_title": "Treatment of endometriosis-associated infertility",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The recommendations for treatment of endometriosis-associated infertility are summarized in Fig. 4."
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 13,
+      "section_title": "Which patients need treatment with assisted reproduction technology after\nsurgery?",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "While no recommendation could be formulated, the GDG concluded that women should be counselled of their chances of becoming pregnant after surgery. To identify patients that may benefit from ART after surgery, the EFI should be used as it is validated, reproducible and cost-effective. The results of other fertility investigations, such as their partner’s sperm analysis, should be taken into account (conclusion, not recommendation)."
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 14,
+      "section_title": "What non-medical management strategies are effective for infertility associated\nwith endometriosis?",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Regarding non-medical strategies on infertility, there is no clear evidence that any non-medical interventions for women with endometriosis will be of benefit to increase the chance of pregnancy. No recommendation can be made to support any non-medical interventions (nutrition, Chinese medicine, electrotherapy, acupuncture, physiotherapy, exercise and psychological interventions) to increase fertility in women with endometriosis. The potential benefits and harms are unclear (conclusion, not recommendation)."
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 15,
+      "section_title": "What is the impact of endometriosis on pregnancy and obstetric outcomes?",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Complications related directly to pre-existing endometriosis lesions are rare, but probably under-reported. Such complications may be related to their decidualization, adhesion formation/stretching and endometriosis-related chronic inflammation. Although rare, they may represent life-threatening situations that may require surgical management (Leone Roberti Maggiore et al., 2016; Leone Roberti Maggiore et al., 2017; Lier et al., 2017; Glavind et al., 2018).\nThe recommendations and information on endometriosis and pregnancy are summarized in Fig. 5."
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 16,
+      "section_title": "Which diagnostic procedures should be applied in adolescents with possible\nendometriosis?",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "In the absence of evidence for adolescents specifically, the recommendations for clinical examination in adults can be applied."
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 17,
+      "section_title": "Is endometriosis still active during menopause and, if so, how should the symptoms\nbe treated?",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The GDG concluded that clinicians should be aware that endometriosis can still be active/symptomatic after menopause (conclusion, not recommendation)."
+    },
+    {
+      "chunk_index": 24,
+      "section_index": 18,
+      "section_title": "Are women with endometriosis at higher risk of experiencing menopause-related major\nhealth concerns?",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Clinicians should be aware that women with endometriosis who have undergone an early bilateral salpingo-oophorectomy as part of their treatment have an increased risk of diminished bone density, dementia and cardiovascular disease. It is also important to note that women with endometriosis have an increased risk of cardiovascular disease, irrespective of whether they have had an early surgical menopause (conclusion, not recommendation)."
+    },
+    {
+      "chunk_index": 25,
+      "section_index": 19,
+      "section_title": "Are somatic mutations in deep endometriosis of patients without cancer predictive\nfor ovarian cancer development and/or progression?",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Based on the limited literature and controversial findings, there is little evidence that somatic mutations in patients with deep endometriosis may be predictive of development and/or progression of ovarian cancer (conclusion, not recommendation)."
+    },
+    {
+      "chunk_index": 26,
+      "section_index": 20,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This paper provides an overview of recommendations for diagnosis of endometriosis and treatment of associated symptoms during different stages of life. In addition, guidance is provided on the possible connection with development of cancer, and with regards to prevention. Overall, 109 recommendations have been formulated, 79 supported by research data and 30 GPPs based primarily on clinical expertise. The guidelines are based on the best available evidence or, where data of sufficient quality were absent, on recommendations by the GDG (GPPs).\nThe current guideline and recommendations are an update of the ESHRE endometriosis guidelines published in 2013 and 2005 (Kennedy et al., 2005; Dunselman et al., 2014). The key questions and topics covered in the guideline of 2013 were updated based on data published between 2013 and 2021, where available, and in accordance with changes in clinical practice. The latter applied, for example, to the oral use of danazol and anti-progestogens as a medical treatment and to LUNA, PSN and anti-adhesion agents as surgical interventions. These interventions are still discussed in the guideline, but no longer discussed in recommendations for clinical practice.\nWhile most of the more recent studies confirm previous ESHRE recommendations, there are five topics in which significant changes in clinical practice are to be expected. The first change, primarily based on clinical practice rather than published data, is the evolution in the diagnostic process. While previously a laparoscopy was regarded as the diagnostic gold standard, it is now only rec"
+    },
+    {
+      "chunk_index": 27,
+      "section_index": 20,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "arily based on clinical practice rather than published data, is the evolution in the diagnostic process. While previously a laparoscopy was regarded as the diagnostic gold standard, it is now only recommended in patients with negative imaging results and/or where empirical treatment was unsuccessful or inappropriate. Secondly, studies on GnRH antagonist treatments support their use as an additional (second-line) treatment option. Thirdly, recent data indicate that postoperative medical treatment may be beneficial towards pain management and support a recommendation to offer it to women not desiring immediate pregnancy. Fourthly, the extended administration of GnRH agonist prior to ART treatment to improve live birth rate in infertile women with endometriosis (ultralong protocol) is no longer recommended because of unclear benefits. Finally, the EFI was added as a step in the treatment as it can support decision-making for the most appropriate option to achieve pregnancy after surgery.\nIn addition to the topics discussed in the previous guideline, the current guideline addresses highly important previous gaps in clinical management, with an additional chapter on adolescent endometriosis, information on pregnancy and fertility preservation, and extended information on endometriosis in menopause, as well as data on the link between endometriosis and cancer.\nDespite our best efforts to provide clear guidance on the management of endometriosis using all available evidence, there is still an urgent need for more research both to achieve more clarity on the most appropriate diagno"
+    },
+    {
+      "chunk_index": 28,
+      "section_index": 20,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "s to provide clear guidance on the management of endometriosis using all available evidence, there is still an urgent need for more research both to achieve more clarity on the most appropriate diagnostic and treatment options, and to answer very basic questions as to the natural course of the disease. This guideline provides 30 recommendations for research written to inspire researchers and hopefully also facilitate funding for endometriosis studies (Supplementary Data).\nIn summary, the 2022 ESHRE Guideline: Endometriosis is a comprehensive update of the existing evidence and should assist healthcare professionals in their decision making and patients in their understanding of the management suggestions. Active involvement and input by patient representatives at all stages was central to the success of this endeavour. As such, the guideline was created by medical professionals, patient representatives and specialists in epidemiology and guideline methodology. The detailed guideline document and a patient-friendly version can be accessed via the ESHRE website (https://www.eshre.eu/Guideline/Endometriosis)."
+    },
+    {
+      "chunk_index": 29,
+      "section_index": 21,
+      "section_title": "Supplementary data",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Supplementary data are available at Human Reproduction Open online."
+    },
+    {
+      "chunk_index": 30,
+      "section_index": 22,
+      "section_title": "Data availability",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The full guideline and supporting data (literature report, evidence tables) are available on www.eshre.eu/guidelines."
+    }
+  ]
+}

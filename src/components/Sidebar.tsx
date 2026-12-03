@@ -76,7 +76,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       badge: pendingErrorsCount > 0 ? pendingErrorsCount : undefined
     },
     { id: 'flashcards', label: 'Flashcards', icon: Brain, href: '/flashcards' },
-    { id: 'resumos', label: 'Resumos Clínicos', icon: BookOpen, href: '/resumos' },
+    { id: 'resumos', label: 'Materiais', icon: BookOpen, href: '/materiais' },
     { id: 'listas', label: 'Listas & Pastas', icon: FolderOpen, href: '/listas' },
     { id: 'provas', label: 'Provas na Íntegra', icon: FileText, href: '/provas' },
     { id: 'simulados', label: 'Simulados Oficiais', icon: ClipboardCheck, href: '/simulados' },

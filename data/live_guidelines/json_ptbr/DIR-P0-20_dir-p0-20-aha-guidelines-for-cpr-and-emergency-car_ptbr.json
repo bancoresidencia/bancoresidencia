@@ -1,0 +1,805 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T20:17:45+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "8033d2c4f56459feb30f73544dfa0a37ef395af556fab01e9bf4dda4e15303ef",
+  "page_count": 1,
+  "character_count": 20080,
+  "metadata": {
+    "id": "gl_dir_p0_20",
+    "checklist_id": "DIR-P0-20",
+    "slug": "dir-p0-20-aha-guidelines-for-cpr-and-emergency-cardiovascular-care-acls-pals-bls",
+    "title": "A multinational assessment of work‐related productivity loss and indirect costs from a survey of patients with psoriasis†",
+    "organization": "AHA / SBC",
+    "category": "sociedade_internacional",
+    "priority": "P0",
+    "target_edition": "2025",
+    "original_language": "en",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7497177/",
+    "doi": "10.1136/bmjoq-2026-004616",
+    "especialidade": "Clínica Médica",
+    "tema": "Medicina de Emergência",
+    "local_pdf_path": null,
+    "title_ptbr": "A multinational assessment of work‐related productivity loss and indirect costs from a survey of patients with psoriasis†"
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Total work productivity loss (WPL) and associated indirect costs contribute to the economic burden of psoriasis. To estimate total WPL and related indirect costs, and identify predictors of WPL associated with psoriasis severity in France, Germany, Spain, the U.K. and Italy (EU5) and the U.S.A. Data from the 2015 Adelphi Real World Psoriasis Disease Specific Programme, analysed for absenteeism, presenteeism and total WPL, were quantified (0–100%) from participants who completed the Work Productivity and Activity Impairment (WPAI) instrument. These measures were converted to indirect costs using the human capital method. Univariate and multivariate statistical analyses controlling for patient demographic and clinical characteristics were conducted. Of the 936 respondents (29·6% U.S.A., 70·4% EU5) who completed the WPAI, 32·6%, 40·7% and 26·6% had mild [body surface area (BSA) 0–2%], moderate (BSA 3–10%) and severe (BSA > 10%) psoriasis, respectively. Average age, Dermatology Life Quality Index (DLQI) score and BSA were, respectively, 42·4 years, 5·1 and 9·6%; and 37·2% of respondents were female. Mean percentages of total WPL for respondents with mild, moderate and severe psoriasis were 10·1%, 18·9% and 29·4%, respectively. Presenteeism contributed considerably more to total WPL than did absenteeism across all countries and disease severity classes. Mean annual indirect costs per patient due to WPL ranged from 3742 U.S. dollars in Spain to 9591 U.S. dollars in the U.S.A. Multivariate regression showed that a one‐unit increase in DLQI score increases total WPL by 1·8% (P < 0·001). WPL increased progressively with increasing DLQI scores and BSA, confirming the relationship between psoriasis severity and its economic burden. What's already known about this topic? The economic burden of psoriasis is exceptionally high given the high prevalence and lifelong nature of the condition. Several studies have attempted to assess the overall economic burden of psoriasis but there is a lack of comparative data from different countries, and issues around inconsistent methodologies, including statistical analyses. Total work productivity loss (WPL) and associated indirect costs are believed to contribute to the economic burden of psoriasis. What does this study add? This study measured total WPL and indirect costs via the same method and at the same time point in the U.S.A., France, Germany, Spain, U.K. and Italy. Total WPL increased progressively with psoriasis disease severity. Disease severity and Dermatology Life Quality Index scores significantly correlated with WPL after controlling for patient demographic and clinical characteristics. The U.S.A. had the highest annual mean indirect costs associated with total WPL. Linked Comment: Drabo et al. Br J Dermatol 2020; 183:420–421. Linked Comment: Drabo et al. Br J Dermatol 2020; 183:420–421. Plain language summary available online"
+    },
+    {
+      "section_index": 2,
+      "title": "Patients and methods",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This study was designed and conducted with consideration of the Standards for Reporting Qualitative Research.12 A complete description of the survey methods was previously published.13, 14, 15 Data were collected in line with European Pharmaceutical Market Research Association guidelines16 and did not require ethics committee approval. The survey was performed in full accordance with the U.S. Health Insurance Portability and Accountability Act 1996,17 and Health Information Technology for Economic and Clinical Health Act legislation.18 Patients provided informed consent for use of their de‐identified, anonymized and aggregated data for research purposes and publication in scientific journals."
+    },
+    {
+      "section_index": 3,
+      "title": "Adelphi Real World Psoriasis Disease Specific Programme",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Data were drawn from the Adelphi Real World Psoriasis Disease Specific Programme (DSP), which involved a retrospective, cross‐sectional survey of U.S. and EU5 patients with psoriasis treated by a dermatologist between January and March 2015. The DSP provides impartial observations of real‐world clinical practice from a physician and matched patient viewpoint. It evaluates the impact of psoriasis in areas such as health‐related quality of life (HRQoL) and work productivity through data collection and analyses in multiple locations.\nDermatologists provided data for 10 consecutive consultation patients (> 18 years of age) with a confirmed diagnosis of psoriasis and at least one of the following criteria: currently receiving or ever having received an oral retinoid, immunosuppressant or biologic; or ever having physician‐reported moderate/severe psoriasis; or ever having a physician‐reported body surface area (BSA) > 10% affected by psoriasis. Each physician captured patient demographics, socioeconomic status, clinical severity and treatment satisfaction traits.\nPatients were invited to voluntarily complete a form incorporating the three‐level version of the EuroQol five‐dimensional questionnaire (EQ‐5D‐3L),19 the Dermatology Life Quality Index (DLQI)20 and the Work Productivity and Activity Impairment Questionnaire (WPAI).21\nThe DLQI consists of 10 questions covering six domains, giving an overall response range of 0–30, where lower scores represent better HRQoL.20, 22 WPAI consists of six questions designed to assess the impact of their condition on their ability to work and perform regular activities.23 Assessment of the validity and reproducibility of the WPAI was previously published.21, 22, 25, 26 The Charlson comorbidity index predicts the one‐year mortality for a patient who may have a range of comorbid conditions.27"
+    },
+    {
+      "section_index": 4,
+      "title": "Data analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Comparisons of patient demographics, socioeconomic traits, disease severity, HRQoL and treatment patterns across countries were made using standard descriptive statistics. We defined mild, moderate and severe psoriasis as BSA affected of 0–2%, 3–10%, and > 10%, respectively.28\nAbsenteeism was defined as the percentage of time missed from work due to psoriasis calculated for the prior 7 days. Presenteeism, which is the percentage of reduced productivity due to psoriasis while at work, was calculated for the prior 7 days using a scale of 0–10. Total WPL, defined as the percentage of total reduced productivity due to psoriasis, was calculated by combining absenteeism and presenteeism data.5\nAbsenteeism, presenteeism and total WPL were quantified (0–100%) for DSP participants completing the WPAI instrument. Qualitative comparisons across the U.S. and EU5 population norms of absenteeism, presenteeism and total WPL were conducted.29"
+    },
+    {
+      "section_index": 5,
+      "title": "Calculation of indirect costs",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Indirect costs due to lost productivity were derived from absenteeism, presenteeism and total WPL using the human capital method,30, 31 utilizing 2015 gross domestic product (GDP) per capita estimates for all countries. All costs were calculated in 2015 U.S. dollars.32\nFor each respondent, absenteeism and presenteeism data were used to calculate the number of hours for which psoriasis impaired work productivity. This was used along with the patient's estimated hourly pay rate to calculate lost productivity due to overall work impairment because of psoriasis during the past year. Results were expressed as proportion of the 2015 GDP per capita."
+    },
+    {
+      "section_index": 6,
+      "title": "Statistical analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Univariate and multivariate statistical analyses were conducted to control for patient demographic and clinical characteristics. To estimate the multivariate relationship between patient characteristics including HRQoL, absenteeism, presenteeism and total WPL, generalized linear models were applied with a logit link function and binomial distribution family (e.g. fractional logit model).30, 33"
+    },
+    {
+      "section_index": 7,
+      "title": "Demographic and clinical characteristics",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "From 3897 identified patient files, 936 patients ≥ 18 years of age with positive reported work hours completed the WPAI (Fig. 1), including 277 patients (29·6%) from the U.S.A. and 659 patients (70·4%) from EU5 (Table 1).\nMean patient age across all countries was 42·4 years and 37·2% of patients were female, with the U.S.A. having the highest proportion (42·6%). In the pooled sample, 92·6% of patients were white, with lower proportions in the U.K. and U.S.A. (82·8% and 86·6%, respectively) than in Italy and France (98·6% and 97·3%, respectively, P < 0·001).\nMean BSA of psoriasis involvement was 9·6%. Spain, Italy and the U.K. had the highest proportions of patients with mild disease, whereas the U.S.A. and Germany had the highest proportions of patients with moderate disease (P < 0·001). Mean DLQI score was 5·1, with patients from Germany having the highest and patients from Italy having the lowest mean DLQI score (6·1 and 3·3, respectively, P < 0·001).\nThere were notable differences between countries in body mass index (P < 0·001, Table 1), therapy type, days on prescription and BSA prior to receiving current therapy (P < 0·001, Table 2)."
+    },
+    {
+      "section_index": 8,
+      "title": "Analysis by severity of psoriasis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "In the pooled analysis, the average hours of total WPL (as a percentage of work hours) for patients with mild, moderate and severe psoriasis were 10·1% [95% confidence interval (CI) 8·4–11·8], 18·9% (95% CI 16·9–20·8) and 29·4% (95% CI 26·5–32·4), respectively. Presenteeism contributed the most to total WPL, with a relatively low contribution from absenteeism across all severity levels (Fig. 2a).\nAverage indirect costs associated with total WPL for patients with mild, moderate and severe psoriasis were 3592 U.S. dollars (95% CI 2806–4378), 7478 U.S. dollars (95% CI 6575–8382) and 12 194 U.S. dollars (95% CI 10 886–13 501), respectively. Again, presenteeism contributed the most to indirect costs associated with total WPL (Fig. 2b)."
+    },
+    {
+      "section_index": 9,
+      "title": "Analysis by country",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Mean percentage of work hours lost per patient relative to total WPL was highest in Italy (25·0%, 95% CI 21·8–28·2) and lowest in the U.K. (12·7%, 95% CI 5·7–19·8). The highest mean percentage of work hours lost due to absenteeism was in Germany (5·8%, 95% CI 3·7–8·0) and due to presenteeism in Italy [(22·5%, 95% CI 19·3–25·6) (Fig. 3a).\nMean annual indirect costs due to WPL per patient were highest in the U.S.A. (9591 U.S. dollars, 95% CI 8407–10 775), reflecting a particularly high contribution from presenteeism (9173 U.S. dollars, 95% CI 8063–10 283).\nPresenteeism costs constituted the majority of costs in all countries (> 85%), with average absenteeism costs generally being < 1000 U.S. dollars per patient. Germany was the exception, as mean costs due to absenteeism were higher at 3281 U.S. dollars (95% CI 1936–4626), representing 35% of total WPL costs. The lowest mean costs due to total WPL were in Spain (3742 U.S. dollars, 95% CI 3036–4449) (Fig. 3b)."
+    },
+    {
+      "section_index": 10,
+      "title": "Predictors of total work productivity loss",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The summary analysis in Table 3 demonstrates that severe psoriasis was associated with 3·9% and 9·1% greater WPL than moderate and mild disease, respectively (P = 0·001). Appendix S1 contains full results of the multivariate analysis (see Supporting Information).\nHaving another autoimmune disease in addition to psoriasis (e.g. Crohn disease, rheumatoid arthritis, lupus) was associated with 11·0% higher total WPL than not having another autoimmune disease (P < 0·001). Being a patient in Italy was associated with a total WPL 15·5% higher than being a patient in the U.S.A. (P < 0·001).\nFigure 4 illustrates the impact of increasing DLQI score on each outcome. In particular, a one‐unit increase in the DLQI score increased total WPL by 1·8% (P < 0·001). This further demonstrates the important contribution of presenteeism to total WPL, given the strong linear relationship between these parameters."
+    },
+    {
+      "section_index": 11,
+      "title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This study addresses a research gap on the economic burden of psoriasis by providing intercountry comparative data on total WPL and associated costs. Results demonstrate that WPL is a major contributor to indirect costs related to psoriasis. After controlling for patient demographic and clinical characteristics, disease severity and HRQoL were correlated with WPL.\nInformation on WPL directly relating to psoriasis and its associated indirect cost estimates is limited. Some studies estimated productivity losses due to any health problems, which may have overestimated the contribution of psoriasis in costs associated with WPL.34 Furthermore, the value of other studies directly assessing lost productivity due to psoriasis may be limited given low patient numbers and considerable variability in methodology and subsequent results.35, 36\nA study evaluating the economic burden of moderate‐to‐severe plaque psoriasis among Canadian adults reported mean lost productivity costs of 3442 Canadian dollars per patient, which accounted for 43% of the mean annual costs of psoriasis.37 In a Finnish study, psoriasis accounted for 38% of the total lost productivity costs, with other medical reasons contributing 62%. One‐fifth of patients reported absenteeism due to psoriasis and one‐third of patients worked despite their psoriasis.6\nOur study converts loss of work hours relative to WPL into indirect costs, which provides an important insight into differentiating the potential financial impact of absenteeism from that of presenteeism. Prior work suggests limitations regarding the conversion of presenteeism into lost productivity.38 However, research in this area continues to evolve and our study, with its robust methodology across countries, improves upon prior work.\nThis study contributes to the evidence on the economic burden of psoriasis by measuring total WPL and related indirect costs using the same methodology at the same time point in six countries. In addition, it provides insight into predictors of WPL associated with psoriasis severity. We compared factors such as patient demographics, socioeconomic traits, disease severity, HRQoL and treatment patterns across countries, all of which showed to have an important influence on WPL and related indirect costs among patients with psoriasis.1, 2, 8, 11, 39, 40 Our study showed that on average the proportion of work hours lost due to total WPL is about 30% in patients with severe psoriasis. Furthermore, we found that total WPL increases progressively with severity of disease that was translated to increases in indirect costs. Presenteeism contributes considerably more than absenteeism to total WPL and associated costs across all levels of disease severity and all countries studied.\nThis finding is consistent with growing evidence regarding the importance of presenteeism related to other conditions. One study suggested that presenteeism accounts for up to 87% of costs related to WPL in patients with arthritic pain and 74% in patients with back pain.41 Another study suggested that presenteeism accounts for 68% of the cost of health‐related lost productive time in obese employees.42 Furthermore, in a cross‐sectional study of U.S. patients with rheumatoid arthritis, the contribution of presenteeism to total lost productivity costs was approximately 70%.43\nOur study provides important insights into differences across countries, with Italy demonstrating the greatest loss of work hours due to total WPL. The U.S.A. had the highest annual mean indirect costs associated with WPL, which reflects the higher GDP per capita in the U.S.A. These high costs in the U.S.A. were noted, despite the corresponding figures for mean percentage of work hours lost per patient being lower compared with Germany and Italy, possibly reflecting potential differences in clinical treatment practices between countries. Some differences in WPL and economic impact may reflect the variation in the proportion of patients with severe psoriasis and societal differences between countries, as well as the relative contribution of absenteeism vs. presenteeism across countries. In this regard, absenteeism contributed more to total WPL in Germany than in other countries.\nThe DSP survey was an observational design to provide a holistic benchmark of the psoriasis patient population. The DSP may underestimate the WPL because it does not consider patients who might become employed if their psoriasis were less severe/better controlled. Although physicians are requested to collect data on a series of consecutive patients to avoid selection bias, in the absence of true randomization, this process is contingent on reporting by the participating physician. Physician selection bias may also introduce potential limitations, as the physicians surveyed provide a pragmatic sample and may not be completely representative of the overall population of physicians treating psoriasis.\nThis study consisted of patients who have had moderate‐to‐severe psoriasis at some point in their disease history, that is patients who would have potentially been eligible at some point to receive biological medication. Patients who have been assessed by their physician as ever having only mild psoriasis were excluded from the sample. Therefore, this study can be generalized in the population who have at some point been moderate/severe, including those patients who might be assessed currently with mild disease but who have previously had a history of moderate‐to‐severe psoriasis. Further research would be needed to assess differences in subgroups of patients with mild disease, comparing any differences in patients who currently have mild psoriasis but who have a history of severe disease compared with those who only ever had mild psoriasis.\nThis study enhances our understanding of intercountry differences in patient characteristics by surveying patients in a similar time frame. However, these intercountry comparisons need to be interpreted i"
+    },
+    {
+      "section_index": 12,
+      "title": "Acknowledgments",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Medical writing support was provided by Dr Gail Gartshore, on behalf of Adelphi Real World."
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "",
+        "Pooled",
+        "U.S.A.",
+        "U.K.",
+        "DEU",
+        "ESP",
+        "FRA",
+        "ITA",
+        "P‐value"
+      ],
+      "rows": [
+        [
+          "Sample size, n",
+          "936",
+          "277",
+          "29",
+          "185",
+          "157",
+          "150",
+          "138",
+          ""
+        ],
+        [
+          "Age (years), mean (95% CI)",
+          "42·4 (41·7–43·0)",
+          "42·3 (41·0–43·6)",
+          "42·6 (38·5–46·6)",
+          "40·1 (38·7–41·6)",
+          "43·2 (41·6–44·7)",
+          "43·6 (42·0–45·3)",
+          "43·1 (41·7–44·6)",
+          "0·0242c"
+        ],
+        [
+          "Female, n (%)",
+          "348 (37·2)",
+          "118 (42·6)",
+          "12 (41·4)",
+          "69 (37·3)",
+          "54 (34·4)",
+          "54 (36·0)",
+          "41 (29·7)",
+          "0·179d"
+        ],
+        [
+          "Race, n (%)"
+        ],
+        [
+          "White",
+          "867 (92·6)",
+          "240 (86·6)",
+          "24 (82·8)",
+          "178 (96·2)",
+          "143 (91·1)",
+          "146 (97·3)",
+          "136 (98·6)",
+          "< 0·001d"
+        ],
+        [
+          "Nonwhitea",
+          "69 (7·4)",
+          "37 (13·4)",
+          "5 (17·2)",
+          "7 (3·8)",
+          "14 (8·9)",
+          "4 (2·7)",
+          "2 (1·4)",
+          ""
+        ],
+        [
+          "Other autoimmune disease, n b",
+          "26",
+          "13",
+          "0",
+          "3",
+          "7",
+          "2",
+          "1",
+          "0·063d"
+        ],
+        [
+          "Charlson comorbidity score, mean (95% CI)",
+          "5·1 (4·8–5·4)",
+          "5·4 (4·8–5·9)",
+          "3·8 (1·9–5·7)",
+          "6·1 (5·3–6·9)",
+          "4·4 (3·7–5·1)",
+          "5·9 (4·9–6·8)",
+          "3·3 (2·7–3·9)",
+          "0·0873c"
+        ],
+        [
+          "BMI, n (%)"
+        ],
+        [
+          "30+",
+          "110 (11·8)",
+          "58 (20·9)",
+          "9 (31·0)",
+          "14 (7·6)",
+          "11 (7·0)",
+          "13 (8·7)",
+          "5 (3·6)",
+          "< 0·001d"
+        ],
+        [
+          "27 to < 30",
+          "211 (22·5)",
+          "82 (29·6)",
+          "5 (17·2)",
+          "37 (20·0)",
+          "35 (22·3)",
+          "26 (17·3)",
+          "26 (18·8)",
+          ""
+        ],
+        [
+          "25 to < 27",
+          "208 (22·2)",
+          "52 (18·8)",
+          "2 (6·9)",
+          "45 (24·3)",
+          "37 (23·6)",
+          "22 (14·7)",
+          "50 (36·2)",
+          ""
+        ],
+        [
+          "23 to < 25",
+          "188 (20·1)",
+          "45 (16·2)",
+          "7 (24·1)",
+          "41 (22·2)",
+          "30 (19·1)",
+          "35 (23·3)",
+          "30 (21·7)",
+          ""
+        ],
+        [
+          "20 to < 23",
+          "173 (18·5)",
+          "32 (11·6)",
+          "4 (13·8)",
+          "38 (20·5)",
+          "31 (19·7)",
+          "46 (30·7)",
+          "22 (15·9)",
+          ""
+        ],
+        [
+          "< 20 or not stated",
+          "46 (4·9)",
+          "8 (2·9)",
+          "2 (6·9)",
+          "10 (5·4)",
+          "13 (8·3)",
+          "8 (5·3)",
+          "5 (3·6)",
+          ""
+        ]
+      ]
+    },
+    {
+      "table_index": 2,
+      "page": 1,
+      "headers": [
+        "",
+        "Pooled",
+        "U.S.A.a",
+        "U.K.",
+        "DEU",
+        "ESP",
+        "FRA",
+        "ITA",
+        "P‐value"
+      ],
+      "rows": [
+        [
+          "Sample size, n",
+          "936",
+          "277",
+          "29",
+          "185",
+          "157",
+          "150",
+          "138",
+          ""
+        ],
+        [
+          "Body surface area, n (%)",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "< 0·001d"
+        ],
+        [
+          "Mild (0–2%)",
+          "305 (32·6)",
+          "64 (23·1)",
+          "13 (44·8)",
+          "43 (23·2)",
+          "70 (44·6)",
+          "52 (34·7)",
+          "63 (45·7)"
+        ],
+        [
+          "Moderate (3–10%)",
+          "381 (40·7)",
+          "120 (43·3)",
+          "10 (34·5)",
+          "76 (41·1)",
+          "63 (40·1)",
+          "57 (38·0)",
+          "55 (39·9)"
+        ],
+        [
+          "Severe (> 10%)",
+          "249 (26·6)",
+          "93 (33·6)",
+          "6 (20·7)",
+          "66 (35·7)",
+          "23 (14·6)",
+          "41 (27·3)",
+          "20 (14·5)"
+        ],
+        [
+          "DLQI score, mean (95% CI)",
+          "5·1 (4·8–5·4)",
+          "5·4 (4·8–5·9)",
+          "3·8 (1·9–5·7)",
+          "6·1 (5·3–6·9)",
+          "4·4 (3·7–5·1)",
+          "5·8 (4·9–6·8)",
+          "3·3 (2·7–3·9)",
+          "< 0·001e"
+        ],
+        [
+          "Therapy type, n (%)b"
+        ],
+        [
+          "Biologic",
+          "431 (46·0)",
+          "146 (52·7)",
+          "11 (37·9)",
+          "58 (31·4)",
+          "76 (48·4)",
+          "61 (40·7)",
+          "79 (57·2)",
+          "< 0·001d"
+        ],
+        [
+          "Systemic",
+          "384 (41·0)",
+          "96 (34·7)",
+          "16 (55·2)",
+          "62 (33·5)",
+          "75 (47·8)",
+          "78 (52·0)",
+          "57 (41·3)",
+          ""
+        ],
+        [
+          "Topical or phototherapy",
+          "115 (12·3)",
+          "32 (11·6)",
+          "2 (6·9)",
+          "64 (34·6)",
+          "5 (3·2)",
+          "10 (6·7)",
+          "2 (1·4)",
+          ""
+        ],
+        [
+          "None",
+          "6 (0·6)",
+          "3 (1·1)",
+          "0 (0·0)",
+          "1 (0·5)",
+          "1 (0·6)",
+          "1 (0·7)",
+          "0 (0·0)",
+          ""
+        ],
+        [
+          "BSA prior to current treatment, n (%)"
+        ],
+        [
+          "Quartile 1 (0–10%)",
+          "237 (25·3)",
+          "81 (29·2)",
+          "10 (34·5)",
+          "40 (21·6)",
+          "43 (27·4)",
+          "32 (21·3)",
+          "31 (22·5)",
+          "< 0·001d"
+        ],
+        [
+          "Quartile 2 (11–20%)",
+          "353 (37·7)",
+          "100 (36·1)",
+          "7 (24·1)",
+          "88 (47·6)",
+          "55 (35·0)",
+          "58 (38·7)",
+          "45 (32·6)",
+          ""
+        ],
+        [
+          "Quartile 3 (21–30%)",
+          "175 (18·7)",
+          "49 (17·7)",
+          "0 (0·0)",
+          "28 (15·1)",
+          "29 (18·5)",
+          "31 (20·7)",
+          "38 (27·5)",
+          ""
+        ],
+        [
+          "Quartile 4 (31–90%)",
+          "164 (17·5)",
+          "47 (17·0)",
+          "9 (31·0)",
+          "27 (14·6)",
+          "29 (18·5)",
+          "28 (18·7)",
+          "24 (17·4)",
+          ""
+        ],
+        [
+          "Not reported",
+          "7 (0·7)",
+          "0 (0·0)",
+          "3 (10·3)",
+          "2 (1·1)",
+          "1 (0·6)",
+          "1 (0·7)",
+          "0 (0·0)",
+          ""
+        ],
+        [
+          "Days on prescription, n (%)c"
+        ],
+        [
+          "Quartile 1 (0–5 days)",
+          "207 (22·1)",
+          "61 (22·0)",
+          "6 (20·7)",
+          "23 (12·4)",
+          "38 (24·2)",
+          "51 (34·0)",
+          "28 (20·3)",
+          "< 0·001d"
+        ],
+        [
+          "Quartile 2 (6–12 days)",
+          "263 (28·1)",
+          "69 (24·9)",
+          "5 (17·2)",
+          "46 (24·9)",
+          "58 (36·9)",
+          "31 (20·7)",
+          "54(39·1)",
+          ""
+        ],
+        [
+          "Quartile 3 (13–18 days)",
+          "126 (13·5)",
+          "41 (14·8)",
+          "4 (13·8)",
+          "25 (13·5)",
+          "22 (14·0)",
+          "17 (11·3)",
+          "17 (12·3)",
+          ""
+        ],
+        [
+          "Quartile 4 (19–168 days)",
+          "194 (20·7)",
+          "63 (22·7)",
+          "5 (17·2)",
+          "21 (11·4)",
+          "30 (19·1)",
+          "38 (25·3)",
+          "37 (26·8)",
+          ""
+        ],
+        [
+          "Not reported",
+          "146 (15·6)",
+          "43 (15·5)",
+          "9 (31·0)",
+          "70 (37·8)",
+          "9 (5·7)",
+          "13 (8·7)",
+          "2 (1·4)",
+          ""
+        ]
+      ]
+    },
+    {
+      "table_index": 3,
+      "page": 1,
+      "headers": [
+        "",
+        "Absent hours",
+        "Present hours",
+        "Work productivity loss hours"
+      ],
+      "rows": [
+        [
+          "Marginal effect",
+          "Standard error",
+          "P‐value",
+          "Marginal effect",
+          "Standard error",
+          "P‐value",
+          "Marginal effect",
+          "Standard error",
+          "P‐value"
+        ],
+        [
+          "DLQI score",
+          "0·0031",
+          "0·0003",
+          "< 0·001",
+          "0·0164",
+          "0·0014",
+          "< 0·001",
+          "0·0180",
+          "0·0013",
+          "< 0·001"
+        ],
+        [
+          "Body surface area"
+        ],
+        [
+          "Mild (0–2%)",
+          "0·0017",
+          "0·0070",
+          "0·81",
+          "–0·0971",
+          "0·0291",
+          "0·001",
+          "–0·0907",
+          "0·0276",
+          "0·001"
+        ],
+        [
+          "Moderate (3–10%)",
+          "–0·0066",
+          "0·0036",
+          "0·064",
+          "–0·0394",
+          "0·0188",
+          "0·036",
+          "–0·0393",
+          "0·0181",
+          "0·03"
+        ],
+        [
+          "Severe (> 10%)",
+          "Reference",
+          "",
+          "",
+          "Reference",
+          "",
+          "",
+          "Reference",
+          "",
+          ""
+        ],
+        [
+          "Other autoimmune diseasea",
+          "0·0112",
+          "0·0094",
+          "0·232",
+          "0·0996",
+          "0·0257",
+          "< 0·001",
+          "0·1099",
+          "0·0199",
+          "< 0·001"
+        ],
+        [
+          "Country"
+        ],
+        [
+          "Italy",
+          "0·0451",
+          "0·0025",
+          "< 0·001",
+          "0·1319",
+          "0·0053",
+          "< 0·001",
+          "0·1550",
+          "0·0033",
+          "< 0·001"
+        ],
+        [
+          "U.S.A.",
+          "Reference",
+          "",
+          "",
+          "Reference",
+          "",
+          "",
+          "Reference",
+          "",
+          ""
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Total work productivity loss (WPL) and associated indirect costs contribute to the economic burden of psoriasis. To estimate total WPL and related indirect costs, and identify predictors of WPL associated with psoriasis severity in France, Germany, Spain, the U.K. and Italy (EU5) and the U.S.A. Data from the 2015 Adelphi Real World Psoriasis Disease Specific Programme, analysed for absenteeism, presenteeism and total WPL, were quantified (0–100%) from participants who completed the Work Productivity and Activity Impairment (WPAI) instrument. These measures were converted to indirect costs using the human capital method. Univariate and multivariate statistical analyses controlling for patient demographic and clinical characteristics were conducted. Of the 936 respondents (29·6% U.S.A., 70·4% EU5) who completed the WPAI, 32·6%, 40·7% and 26·6% had mild [body surface area (BSA) 0–2%], moderate (BSA 3–10%) and severe (BSA > 10%) psoriasis, respectively. Average age, Dermatology Life Quality Index (DLQI) score and BSA were, respectively, 42·4 years, 5·1 and 9·6%; and 37·2% of respondents were female. Mean percentages of total WPL for respondents with mild, moderate and severe psoriasis were 10·1%, 18·9% and 29·4%, respectively. Presenteeism contributed considerably more to total WPL than did absenteeism across all countries and disease severity classes. Mean annual indirect costs per patient due to WPL ranged from 3742 U.S. dollars in Spain to 9591 U.S. dollars in the U.S.A. Multivariate regression showed that a one‐unit increase in DLQI score increases total WPL by 1·8% (P < 0·"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "r patient due to WPL ranged from 3742 U.S. dollars in Spain to 9591 U.S. dollars in the U.S.A. Multivariate regression showed that a one‐unit increase in DLQI score increases total WPL by 1·8% (P < 0·001). WPL increased progressively with increasing DLQI scores and BSA, confirming the relationship between psoriasis severity and its economic burden. What's already known about this topic? The economic burden of psoriasis is exceptionally high given the high prevalence and lifelong nature of the condition. Several studies have attempted to assess the overall economic burden of psoriasis but there is a lack of comparative data from different countries, and issues around inconsistent methodologies, including statistical analyses. Total work productivity loss (WPL) and associated indirect costs are believed to contribute to the economic burden of psoriasis. What does this study add? This study measured total WPL and indirect costs via the same method and at the same time point in the U.S.A., France, Germany, Spain, U.K. and Italy. Total WPL increased progressively with psoriasis disease severity. Disease severity and Dermatology Life Quality Index scores significantly correlated with WPL after controlling for patient demographic and clinical characteristics. The U.S.A. had the highest annual mean indirect costs associated with total WPL. Linked Comment: Drabo et al. Br J Dermatol 2020; 183:420–421. Linked Comment: Drabo et al. Br J Dermatol 2020; 183:420–421. Plain language summary available online"
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 2,
+      "section_title": "Patients and methods",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This study was designed and conducted with consideration of the Standards for Reporting Qualitative Research.12 A complete description of the survey methods was previously published.13, 14, 15 Data were collected in line with European Pharmaceutical Market Research Association guidelines16 and did not require ethics committee approval. The survey was performed in full accordance with the U.S. Health Insurance Portability and Accountability Act 1996,17 and Health Information Technology for Economic and Clinical Health Act legislation.18 Patients provided informed consent for use of their de‐identified, anonymized and aggregated data for research purposes and publication in scientific journals."
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 3,
+      "section_title": "Adelphi Real World Psoriasis Disease Specific Programme",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Data were drawn from the Adelphi Real World Psoriasis Disease Specific Programme (DSP), which involved a retrospective, cross‐sectional survey of U.S. and EU5 patients with psoriasis treated by a dermatologist between January and March 2015. The DSP provides impartial observations of real‐world clinical practice from a physician and matched patient viewpoint. It evaluates the impact of psoriasis in areas such as health‐related quality of life (HRQoL) and work productivity through data collection and analyses in multiple locations.\nDermatologists provided data for 10 consecutive consultation patients (> 18 years of age) with a confirmed diagnosis of psoriasis and at least one of the following criteria: currently receiving or ever having received an oral retinoid, immunosuppressant or biologic; or ever having physician‐reported moderate/severe psoriasis; or ever having a physician‐reported body surface area (BSA) > 10% affected by psoriasis. Each physician captured patient demographics, socioeconomic status, clinical severity and treatment satisfaction traits.\nPatients were invited to voluntarily complete a form incorporating the three‐level version of the EuroQol five‐dimensional questionnaire (EQ‐5D‐3L),19 the Dermatology Life Quality Index (DLQI)20 and the Work Productivity and Activity Impairment Questionnaire (WPAI).21\nThe DLQI consists of 10 questions covering six domains, giving an overall response range of 0–30, where lower scores represent better HRQoL.20, 22 WPAI consists of six questions designed to assess the impact of their condition on their ability to work and"
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 3,
+      "section_title": "Adelphi Real World Psoriasis Disease Specific Programme",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "giving an overall response range of 0–30, where lower scores represent better HRQoL.20, 22 WPAI consists of six questions designed to assess the impact of their condition on their ability to work and perform regular activities.23 Assessment of the validity and reproducibility of the WPAI was previously published.21, 22, 25, 26 The Charlson comorbidity index predicts the one‐year mortality for a patient who may have a range of comorbid conditions.27"
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 4,
+      "section_title": "Data analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Comparisons of patient demographics, socioeconomic traits, disease severity, HRQoL and treatment patterns across countries were made using standard descriptive statistics. We defined mild, moderate and severe psoriasis as BSA affected of 0–2%, 3–10%, and > 10%, respectively.28\nAbsenteeism was defined as the percentage of time missed from work due to psoriasis calculated for the prior 7 days. Presenteeism, which is the percentage of reduced productivity due to psoriasis while at work, was calculated for the prior 7 days using a scale of 0–10. Total WPL, defined as the percentage of total reduced productivity due to psoriasis, was calculated by combining absenteeism and presenteeism data.5\nAbsenteeism, presenteeism and total WPL were quantified (0–100%) for DSP participants completing the WPAI instrument. Qualitative comparisons across the U.S. and EU5 population norms of absenteeism, presenteeism and total WPL were conducted.29"
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 5,
+      "section_title": "Calculation of indirect costs",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Indirect costs due to lost productivity were derived from absenteeism, presenteeism and total WPL using the human capital method,30, 31 utilizing 2015 gross domestic product (GDP) per capita estimates for all countries. All costs were calculated in 2015 U.S. dollars.32\nFor each respondent, absenteeism and presenteeism data were used to calculate the number of hours for which psoriasis impaired work productivity. This was used along with the patient's estimated hourly pay rate to calculate lost productivity due to overall work impairment because of psoriasis during the past year. Results were expressed as proportion of the 2015 GDP per capita."
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 6,
+      "section_title": "Statistical analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Univariate and multivariate statistical analyses were conducted to control for patient demographic and clinical characteristics. To estimate the multivariate relationship between patient characteristics including HRQoL, absenteeism, presenteeism and total WPL, generalized linear models were applied with a logit link function and binomial distribution family (e.g. fractional logit model).30, 33"
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 7,
+      "section_title": "Demographic and clinical characteristics",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "From 3897 identified patient files, 936 patients ≥ 18 years of age with positive reported work hours completed the WPAI (Fig. 1), including 277 patients (29·6%) from the U.S.A. and 659 patients (70·4%) from EU5 (Table 1).\nMean patient age across all countries was 42·4 years and 37·2% of patients were female, with the U.S.A. having the highest proportion (42·6%). In the pooled sample, 92·6% of patients were white, with lower proportions in the U.K. and U.S.A. (82·8% and 86·6%, respectively) than in Italy and France (98·6% and 97·3%, respectively, P < 0·001).\nMean BSA of psoriasis involvement was 9·6%. Spain, Italy and the U.K. had the highest proportions of patients with mild disease, whereas the U.S.A. and Germany had the highest proportions of patients with moderate disease (P < 0·001). Mean DLQI score was 5·1, with patients from Germany having the highest and patients from Italy having the lowest mean DLQI score (6·1 and 3·3, respectively, P < 0·001).\nThere were notable differences between countries in body mass index (P < 0·001, Table 1), therapy type, days on prescription and BSA prior to receiving current therapy (P < 0·001, Table 2)."
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 8,
+      "section_title": "Analysis by severity of psoriasis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "In the pooled analysis, the average hours of total WPL (as a percentage of work hours) for patients with mild, moderate and severe psoriasis were 10·1% [95% confidence interval (CI) 8·4–11·8], 18·9% (95% CI 16·9–20·8) and 29·4% (95% CI 26·5–32·4), respectively. Presenteeism contributed the most to total WPL, with a relatively low contribution from absenteeism across all severity levels (Fig. 2a).\nAverage indirect costs associated with total WPL for patients with mild, moderate and severe psoriasis were 3592 U.S. dollars (95% CI 2806–4378), 7478 U.S. dollars (95% CI 6575–8382) and 12 194 U.S. dollars (95% CI 10 886–13 501), respectively. Again, presenteeism contributed the most to indirect costs associated with total WPL (Fig. 2b)."
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 9,
+      "section_title": "Analysis by country",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Mean percentage of work hours lost per patient relative to total WPL was highest in Italy (25·0%, 95% CI 21·8–28·2) and lowest in the U.K. (12·7%, 95% CI 5·7–19·8). The highest mean percentage of work hours lost due to absenteeism was in Germany (5·8%, 95% CI 3·7–8·0) and due to presenteeism in Italy [(22·5%, 95% CI 19·3–25·6) (Fig. 3a).\nMean annual indirect costs due to WPL per patient were highest in the U.S.A. (9591 U.S. dollars, 95% CI 8407–10 775), reflecting a particularly high contribution from presenteeism (9173 U.S. dollars, 95% CI 8063–10 283).\nPresenteeism costs constituted the majority of costs in all countries (> 85%), with average absenteeism costs generally being < 1000 U.S. dollars per patient. Germany was the exception, as mean costs due to absenteeism were higher at 3281 U.S. dollars (95% CI 1936–4626), representing 35% of total WPL costs. The lowest mean costs due to total WPL were in Spain (3742 U.S. dollars, 95% CI 3036–4449) (Fig. 3b)."
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 10,
+      "section_title": "Predictors of total work productivity loss",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The summary analysis in Table 3 demonstrates that severe psoriasis was associated with 3·9% and 9·1% greater WPL than moderate and mild disease, respectively (P = 0·001). Appendix S1 contains full results of the multivariate analysis (see Supporting Information).\nHaving another autoimmune disease in addition to psoriasis (e.g. Crohn disease, rheumatoid arthritis, lupus) was associated with 11·0% higher total WPL than not having another autoimmune disease (P < 0·001). Being a patient in Italy was associated with a total WPL 15·5% higher than being a patient in the U.S.A. (P < 0·001).\nFigure 4 illustrates the impact of increasing DLQI score on each outcome. In particular, a one‐unit increase in the DLQI score increased total WPL by 1·8% (P < 0·001). This further demonstrates the important contribution of presenteeism to total WPL, given the strong linear relationship between these parameters."
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 11,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This study addresses a research gap on the economic burden of psoriasis by providing intercountry comparative data on total WPL and associated costs. Results demonstrate that WPL is a major contributor to indirect costs related to psoriasis. After controlling for patient demographic and clinical characteristics, disease severity and HRQoL were correlated with WPL.\nInformation on WPL directly relating to psoriasis and its associated indirect cost estimates is limited. Some studies estimated productivity losses due to any health problems, which may have overestimated the contribution of psoriasis in costs associated with WPL.34 Furthermore, the value of other studies directly assessing lost productivity due to psoriasis may be limited given low patient numbers and considerable variability in methodology and subsequent results.35, 36\nA study evaluating the economic burden of moderate‐to‐severe plaque psoriasis among Canadian adults reported mean lost productivity costs of 3442 Canadian dollars per patient, which accounted for 43% of the mean annual costs of psoriasis.37 In a Finnish study, psoriasis accounted for 38% of the total lost productivity costs, with other medical reasons contributing 62%. One‐fifth of patients reported absenteeism due to psoriasis and one‐third of patients worked despite their psoriasis.6\nOur study converts loss of work hours relative to WPL into indirect costs, which provides an important insight into differentiating the potential financial impact of absenteeism from that of presenteeism. Prior work suggests limitations regarding the conversion of p"
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 11,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "t costs, which provides an important insight into differentiating the potential financial impact of absenteeism from that of presenteeism. Prior work suggests limitations regarding the conversion of presenteeism into lost productivity.38 However, research in this area continues to evolve and our study, with its robust methodology across countries, improves upon prior work.\nThis study contributes to the evidence on the economic burden of psoriasis by measuring total WPL and related indirect costs using the same methodology at the same time point in six countries. In addition, it provides insight into predictors of WPL associated with psoriasis severity. We compared factors such as patient demographics, socioeconomic traits, disease severity, HRQoL and treatment patterns across countries, all of which showed to have an important influence on WPL and related indirect costs among patients with psoriasis.1, 2, 8, 11, 39, 40 Our study showed that on average the proportion of work hours lost due to total WPL is about 30% in patients with severe psoriasis. Furthermore, we found that total WPL increases progressively with severity of disease that was translated to increases in indirect costs. Presenteeism contributes considerably more than absenteeism to total WPL and associated costs across all levels of disease severity and all countries studied.\nThis finding is consistent with growing evidence regarding the importance of presenteeism related to other conditions. One study suggested that presenteeism accounts for up to 87% of costs related to WPL in patients with arthritic pain an"
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 11,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "g evidence regarding the importance of presenteeism related to other conditions. One study suggested that presenteeism accounts for up to 87% of costs related to WPL in patients with arthritic pain and 74% in patients with back pain.41 Another study suggested that presenteeism accounts for 68% of the cost of health‐related lost productive time in obese employees.42 Furthermore, in a cross‐sectional study of U.S. patients with rheumatoid arthritis, the contribution of presenteeism to total lost productivity costs was approximately 70%.43\nOur study provides important insights into differences across countries, with Italy demonstrating the greatest loss of work hours due to total WPL. The U.S.A. had the highest annual mean indirect costs associated with WPL, which reflects the higher GDP per capita in the U.S.A. These high costs in the U.S.A. were noted, despite the corresponding figures for mean percentage of work hours lost per patient being lower compared with Germany and Italy, possibly reflecting potential differences in clinical treatment practices between countries. Some differences in WPL and economic impact may reflect the variation in the proportion of patients with severe psoriasis and societal differences between countries, as well as the relative contribution of absenteeism vs. presenteeism across countries. In this regard, absenteeism contributed more to total WPL in Germany than in other countries.\nThe DSP survey was an observational design to provide a holistic benchmark of the psoriasis patient population. The DSP may underestimate the WPL because it does not"
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 11,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Germany than in other countries.\nThe DSP survey was an observational design to provide a holistic benchmark of the psoriasis patient population. The DSP may underestimate the WPL because it does not consider patients who might become employed if their psoriasis were less severe/better controlled. Although physicians are requested to collect data on a series of consecutive patients to avoid selection bias, in the absence of true randomization, this process is contingent on reporting by the participating physician. Physician selection bias may also introduce potential limitations, as the physicians surveyed provide a pragmatic sample and may not be completely representative of the overall population of physicians treating psoriasis.\nThis study consisted of patients who have had moderate‐to‐severe psoriasis at some point in their disease history, that is patients who would have potentially been eligible at some point to receive biological medication. Patients who have been assessed by their physician as ever having only mild psoriasis were excluded from the sample. Therefore, this study can be generalized in the population who have at some point been moderate/severe, including those patients who might be assessed currently with mild disease but who have previously had a history of moderate‐to‐severe psoriasis. Further research would be needed to assess differences in subgroups of patients with mild disease, comparing any differences in patients who currently have mild psoriasis but who have a history of severe disease compared with those who only ever had mild psoriasis.\nThis"
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 11,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "patients with mild disease, comparing any differences in patients who currently have mild psoriasis but who have a history of severe disease compared with those who only ever had mild psoriasis.\nThis study enhances our understanding of intercountry differences in patient characteristics by surveying patients in a similar time frame. However, these intercountry comparisons need to be interpreted in light of differences in healthcare and social security systems; particularly regarding the U.S.A., where private insurance is much more common than in the EU. Further detailed research is needed on a country level to assess the relative societal burden of psoriasis in different countries, as fundamental differences in provision of health and social care could result in different policy measures for treating patients. Finally, our comparisons between patient groups considered general morbidity as captured within the Charlson comorbidity index. Other factors not captured within this index may also result in differences in disease burden and cost. This, too, is an area for future research.\nThe human capital method used to estimate productivity costs assumes that companies employ personnel until the marginal value of a worker's productivity equals the marginal costs of labour, or the worker's wage. However, in the real world an absent worker may be replaced on an interim basis or permanently, often by a less suitable employee, thus incurring recruitment and training costs, while still generating some productivity. These factors are not considered in the human capital method.44 Howeve"
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 11,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ntly, often by a less suitable employee, thus incurring recruitment and training costs, while still generating some productivity. These factors are not considered in the human capital method.44 However, given that in our study absenteeism was not a large contributor to total WPL, the impact of absenteeism in the real world should be relatively small. It should also be considered that applying the same GDP per capita to all patients within a country does not reflect variations within that country such as income distribution. Finally, the economic impact of patients who are unemployed due to their psoriasis is not accounted for in our analysis. This may lead to an underestimation of the potential for improvement in WPL if the burden of psoriasis was decreased by treatments. In addition, because by design only patients in employment were included, the authors are not able to quantify the costs of patients who were unemployed because of psoriasis; again, this is an area for further investigation.\nLastly, due to the small sample size in some countries (i.e. the U.K.), the recommendations and conclusions drawn from our study have to be interpreted with caution and carefully considered before generalizing to other populations/countries.\nIn conclusion, this study contributes to our understanding of the global economic burden of psoriasis by demonstrating that WPL correlates with severity of psoriasis and HRQoL in the employed population. It also provides an important insight into predictors of total WPL associated with psoriasis in six countries. Consequently, therapies that effect"
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 11,
+      "section_title": "Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ty of psoriasis and HRQoL in the employed population. It also provides an important insight into predictors of total WPL associated with psoriasis in six countries. Consequently, therapies that effectively treat psoriasis and improve HRQoL are likely to have a positive impact on WPL and hence the considerable economic burden of psoriasis."
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 12,
+      "section_title": "Acknowledgments",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Medical writing support was provided by Dr Gail Gartshore, on behalf of Adelphi Real World."
+    }
+  ],
+  "translation_info": {
+    "mode": "llm_high_fidelity_ptbr",
+    "model": "gemini-4-hydrogen:medium",
+    "translated_at": "2026-12-02T20:36:53+00:00",
+    "fidelity_verified": true
+  }
+}

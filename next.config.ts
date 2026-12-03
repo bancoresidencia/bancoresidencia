@@ -42,6 +42,8 @@ const nextConfig: NextConfig = {
     return [
       { source: '/questions', destination: '/questoes', permanent: true },
       { source: '/banco', destination: '/questoes', permanent: true },
+      { source: '/resumos', destination: '/materiais', permanent: true },
+      { source: '/resumos/:path*', destination: '/materiais/:path*', permanent: true },
       { source: '/stats', destination: '/desempenho', permanent: true },
       { source: '/home', destination: '/dashboard', permanent: true },
       { source: '/settings', destination: '/configuracoes', permanent: true },

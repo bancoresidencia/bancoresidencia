@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T20:27:09+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "f1144be5f59bd05a97084ada7b3b59c5f146541fa168c7002e0bc313a0a71f64",
+  "page_count": 1,
+  "character_count": 329,
+  "metadata": {
+    "id": "gl_dir_p2_03",
+    "checklist_id": "DIR-P2-03",
+    "slug": "dir-p2-03-diretrizes-abhh-ash-ms-anemias-carenciais-doenca-falciforme-leucemias-linfomas-e-hemoterap",
+    "title": "ASH sickle cell disease CPKD guidelines report",
+    "organization": "ABHH / ASH / MS",
+    "category": "sociedade_br",
+    "priority": "P2",
+    "target_edition": "2024/2025",
+    "original_language": "pt-BR",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12657290/",
+    "doi": "10.1182/bloodadvances.2025016989",
+    "especialidade": "Clínica Médica",
+    "tema": "Hematologia",
+    "local_pdf_path": null
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Seção",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Conflict-of-interest disclosure: The authors declare no competing financial interests."
+    },
+    {
+      "section_index": 2,
+      "title": "Acknowledgments",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Contribution: R.I.L., M.V., T.W., and S.L. reviewed the abstracts and data from the updated literature search; R.I.L. wrote the initial manuscript draft; and M.V., T.W., and S.L. provided critical feedback and edits for the final manuscript."
+    }
+  ],
+  "tables": [],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Seção",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Conflict-of-interest disclosure: The authors declare no competing financial interests."
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 2,
+      "section_title": "Acknowledgments",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Contribution: R.I.L., M.V., T.W., and S.L. reviewed the abstracts and data from the updated literature search; R.I.L. wrote the initial manuscript draft; and M.V., T.W., and S.L. provided critical feedback and edits for the final manuscript."
+    }
+  ]
+}

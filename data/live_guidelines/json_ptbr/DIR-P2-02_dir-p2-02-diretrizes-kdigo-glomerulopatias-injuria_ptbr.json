@@ -1,0 +1,1054 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T19:51:25+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "378a8b1369c1bf683eb9edb2c4de88aa44daa5728fd46e650c33ba22268fb1d1",
+  "page_count": 1,
+  "character_count": 31055,
+  "metadata": {
+    "id": "gl_dir_p2_02",
+    "checklist_id": "DIR-P2-02",
+    "slug": "dir-p2-02-diretrizes-kdigo-glomerulopatias-injuria-renal-aguda-ira-e-disturbios-eletroliticos",
+    "title": "KDIGO-based acute kidney injury criteria operate differently in hospitals and the community—findings from a large population cohort",
+    "organization": "KDIGO / SBN",
+    "category": "sociedade_internacional",
+    "priority": "P2",
+    "target_edition": "2024/2025",
+    "original_language": "en",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4876971/",
+    "doi": "10.1093/ndt/gfw052",
+    "especialidade": "Clínica Médica",
+    "tema": "Nefrologia",
+    "local_pdf_path": null,
+    "title_ptbr": "KDIGO-based acute kidney injury criteria operate differently in hospitals and the community—findings from a large population cohort"
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Early recognition of acute kidney injury (AKI) is important. It frequently develops first in the community. KDIGO-based AKI e-alert criteria may help clinicians recognize AKI in hospitals, but their suitability for application in the community is unknown. In a large renal cohort (n = 50 835) in one UK health authority, we applied the NHS England AKI ‘e-alert’ criteria to identify and follow three AKI groups: hospital-acquired AKI (HA-AKI), community-acquired AKI admitted to hospital within 7 days (CAA-AKI) and community-acquired AKI not admitted within 7 days (CANA-AKI). We assessed how AKI criteria operated in each group, based on prior blood tests (number and time lag). We compared 30-day, 1- and 5-year mortality, 90-day renal recovery and chronic renal replacement therapy (RRT). In total, 4550 patients met AKI e-alert criteria, 61.1% (2779/4550) with HA-AKI, 22.9% (1042/4550) with CAA-AKI and 16.0% (729/4550) with CANA-AKI. The median number of days since last blood test differed between groups (1, 52 and 69 days, respectively). Thirty-day mortality was similar for HA-AKI and CAA-AKI, but significantly lower for CANA-AKI (24.2, 20.2 and 2.6%, respectively). Five-year mortality was high in all groups, but followed a similar pattern (67.1, 64.7 and 46.2%). Differences in 5-year mortality among those not admitted could be explained by adjusting for comorbidities and restricting to 30-day survivors (hazard ratio 0.91, 95% confidence interval 0.80–1.04, versus hospital AKI). Those with CANA-AKI (versus CAA-AKI) had greater non-recovery at 90 days (11.8 versus 3.5%, P < 0.001) and chronic RRT at 5 years (3.7 versus 1.2%, P < 0.001). KDIGO-based AKI criteria operate differently in hospitals and in the community. Some patients may not require immediate admission but are at substantial risk of a poor long-term outcome."
+    },
+    {
+      "section_index": 2,
+      "title": "INTRODUCTION",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Acute kidney injury (AKI) is common, serious and under-recognized [1, 2]. The Kidney Disease: Improving Global Outcomes (KDIGO) creatinine change criteria are typically used for diagnosis [3]. There is a need to recognize AKI early to minimize preventable harm [4]. This has led to growing international interest in AKI ‘e-alerts’, based on KDIGO criteria, to warn clinicians when serum creatinine is rising abruptly in hospital patients [5–8]. However, an AKI episode is often already established before a patient reaches hospital [6, 9, 10]. AKI e-alerts are therefore also being considered for the community [5].\nThe KDIGO criteria define AKI based on changes in creatinine that are ‘presumed to have occurred within the prior 7 days’ [3]. Not all patients have had tests within a week, and this has led to pragmatic adaptations when operationalizing the KDIGO criteria in clinical practice (e-alerts) and in clinical research [11]. For example, AKI e-alerts developed by NHS England use three different look-back periods to accommodate this difficulty [5]. We have previously shown that these adaptations involve a ‘trade-off’ between identifying all clinically relevant AKI patients and misclassifying patients who do not have AKI [11, 12]. Importantly, this trade-off may not be the same for patients in the community who do not receive blood tests with the same regularity. This has consequences for whether the same criteria can be used to detect relevant AKI patients both in and out of hospital.\nWhile it is acknowledged that AKI frequently emerges first in the community, this is based on hospital-only studies that identified patients who already had an elevated serum creatinine at the time of hospital admission [6, 9, 10]. These studies do not describe AKI occurring in the community that has not led to hospital admission. Hospital-only studies also cannot confirm whether the same criteria perform consistently in all clinical settings or remain clinically relevant without the context of a hospital admission. While one previous study has focussed on AKI in the community without hospital admission, it did not use a conventional application of the KDIGO criteria and did not provide a comparison with patients who were subsequently admitted or already in hospital [13].\nGrampian Laboratory Outcomes Morbidity and Mortality Study-II (GLOMMS-II) is a population cohort linking national and regional data sources in a single UK health authority (adult population 438 332 [14]). It has been extensively used in renal research, including in the study of AKI definitions, and has been described in detail previously [11, 15–17]. Uniquely, all biochemistry is provided by a single biochemistry service, regardless of clinical location (inpatient, outpatient, community), ensuring that AKI in both primary and secondary care has been appropriately represented. Data linkage enables follow-up without formal patient recruitment, which minimizes any selection biases.\nThe aim of this study was to understand whether AKI e-alert criteria used in hospitals have similar implications when applied in the community, including those later admitted and not admitted. We used GLOMMS-II to describe three AKI groups: hospital-acquired AKI (HA-AKI), community-acquired AKI patients who were admitted to hospital within 7 days (CAA-AKI) and community-acquired AKI not admitted within 7 days (CANA-AKI). We described the characteristics of patients in each group, explored how the AKI e-alert criteria performed and compared their short- and long-term outcomes."
+    },
+    {
+      "section_index": 3,
+      "title": "Population",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "GLOMMS-II is a population cohort developed through novel data linkage of regional biochemistry to hospital episode data and the Scottish Renal Registry (SRR) for chronic renal replacement therapy (RRT), morbidity and outcomes [11, 16]. Information Services Division (ISD) Scotland refreshed these linkages using the community health index (CHI), a unique identifier for all residents in Scotland, to connect the timing of each AKI episode to individual hospital admissions. There were no patients without a CHI indexed in the ISD population ‘spine’, meaning that all records were linkable. ISD reports a precision of 99.9% for record linkages [18]. Use of GLOMMS-II was approved by regional research ethics and privacy advisory committees, and managed in Grampian Data Safe Haven [19].\nGLOMMS-II includes 50 835 patients, 29 729 with at least one abnormal (estimated glomerular filtration rate, eGFR <60 mL/min/1.73 m2) result in 2003, and a ∼20% sample (21 106) of all those with normal results in 2003, with biochemistry from 1999 to 2009 for baseline and follow-up (Figure 1). A single biochemistry service processed all blood samples. All serum creatinines were isotope dilution mass spectrometry (IDMS) aligned. Patients with prior chronic RRT were excluded from this analysis. FIGURE 1:Flowchart of GLOMMS II cohort including AKI subgroups. AKI, acute kidney injury; HA-AKI, hospital AKI; CAA-AKI, community AKI admitted within 7 days; CANA-AKI, community AKI not admitted within 7 days. In sensitivity analysis, the proportions after multiplying out the sampled fraction were 61.0% HA-AKI, 22.1% CAA-AKI and 16.8% CANA-AKI."
+    },
+    {
+      "section_index": 4,
+      "title": "Exposure—hospital-acquired and community-acquired AKI",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "We applied the NHS England AKI e-alert Criteria 1–3 (Table 1) to identify AKI in 2003. We defined the first blood result meeting AKI criteria as the start of an ‘AKI episode’, and the corresponding value of the prior ‘look-back’ test was used as the ‘baseline’. From this baseline, we assigned AKI severity Stages 1–3 at initial diagnosis, and at peak severity using the highest creatinine within 90 days of AKI onset (Table 1). We have previously reported the application and good diagnostic performance of this algorithm elsewhere [11, 12]. Table 1.Description of AKI criteria, AKI group allocation and 90-day recovery statusDefinitionDescriptionAKI criteria (1 of 3 required) Criterion 1Serum creatinine ≥1.5 times higher than the median of all creatinine values 8–365 days ago Criterion 2Serum creatinine ≥1.5 times higher than the lowest creatinine within 7 days Criterion 3Serum creatinine >26 µmol/L higher than the lowest creatinine within 48 hAKI severity stage Stage 1Rise in creatinine of >26 µmol/L or index/baseline ≥1.5 and <2 Stage 2Index/baseline ≥2 and <3 Stage 3Index/baseline ≥3; or ≥1.5 and index creatinine >354 µmol/L (or 3 times the upper reference interval if age <18 years)AKI group HA-AKIPatient in hospital for >1 day when AKI developed CAA-AKIAKI presenting in the community and admitted within 7 days or presenting on the first day of hospital admission CANA-AKIAKI presenting in the community. Patient not subsequently admitted within 7 days90-day recovery status Complete recoveryLatest creatinine within 90 days of AKI <1.2 times higher than the baseline creatinine Partial recoveryLatest creatinine within 90 days of AKI <1.5 and ≥1.2 times higher than the baseline creatinine Non-recoveryLowest creatinine within 90 days of AKI ≥1.5 times higher than the baseline creatinine ‘Untested’No repeat blood tests taken within 90 days of AKI diagnosisAKI, acute kidney injury; HA-AKI, hospital AKI; CAA-AKI, community AKI admitted within 7 days; CANA-AKI, community AKI not admitted within 7 days.\nWe compared three AKI groups (Table 1): HA-AKI, CAA-AKI and CANA-AKI. We categorized AKI groups by linking the first AKI episode in 2003 to the closest hospital admission. AKI was ‘hospital-acquired’ if it developed in patients already in hospital (≥1 day) (HA-AKI). AKI was ‘community-acquired’ if it first developed in the community or on the first day of hospital admission ([6, 20]). We subcategorized community-acquired AKI into those subsequently admitted to hospital within 7 days (CAA-AKI) and those not admitted within 7 days (CANA-AKI).\nBased on previous work, we recognized that some patients with smaller creatinine rises might have misclassified chronic kidney disease (CKD) [12], and that this might vary between AKI groups. Therefore, we also provided an alternative definition for AKI by restricting the AKI criteria to those who also had a doubling of serum creatinine during the AKI episode. By excluding patients with mild creatinine rises, this alternative definition misclassifies fewer patients with CKD [12]."
+    },
+    {
+      "section_index": 5,
+      "title": "Outcomes",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "AKI patients were followed for up to 5 years from the date of first AKI. We described the operational performance of AKI criteria by reporting which AKI criteria were met on initial diagnosis, the number of days since last prior blood test and the number of blood tests in the prior year. We also reported initial and peak AKI severity stage for each AKI group and the number of patients meeting AKI criteria who also had a doubling of serum creatinine. We recorded mortality (from the national death registry) at 30 days, and 1 and 5 years after AKI onset. We determined renal recovery at 90 days, comparing the last creatinine within 90 days of AKI with the baseline creatinine (Table 1). We assessed whether patients had any repeat tests within 7 and 90 days of AKI onset. Finally, we recorded chronic RRT at 1 and 5 years. We defined chronic RRT using UK renal registry and SRR criteria [21]."
+    },
+    {
+      "section_index": 6,
+      "title": "Covariates of interest",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "We reported age, sex, level of deprivation (most deprived quintile of the Scottish Index of Multiple Deprivation, SIMD) and rural location (settlement of <3000 people) [22]. We identified patients in nursing homes or residential care at the time of AKI, the annual quarter in which AKI occurred, and, if admitted, the specialty involved during admission with the following priority where more than one was involved: critical care, surgical, care of the elderly, medical and ‘other’ ward (e.g. obstetrics, psychiatry). We collected all comorbidity events in the previous 5 years using International Classification of Diseases (ICD-10) codes for Charlson comorbidities (see Table 2 for list) as previously described and validated [23, 24]. The four-variable Modification of Diet in Renal Disease (MDRD) eGFR is currently reported in the health region, and we used this to describe baseline renal function in four eGFR groups: normal ≥60, mild 45–59, moderate 30–44 and severe impairment <30 mL/min/1.73 m2. Table 2.Cohort characteristics by AKI groupHA-AKICAA-AKICANA-AKIn27791042729Median age in years (IQR)77 (68–84)73 (61–82)72 (60–79)Age ≥70 years1994 (71.8)a606 (58.2)408 (56.0)Female1455 (52.4)542 (52.0)465 (63.8)Baseline eGFR group (mL/min/1.73 m2) ≥601649 (59.3)681 (65.4)451 (61.9) 45–59527 (19.0)196 (18.8)129 (17.7) 30–44391 (14.1)117 (11.2)104 (14.3) 0–29212 (7.6)48 (4.6)45 (6.2)Year quarter January–March807 (29.0)321 (30.8)215 (29.5) April–June686 (24.7)259 (24.9)173 (23.7) July–September608 (21.9)222 (21.3)182 (25.0) October–December678 (24.4)240 (23.0)159 (21.8)Specialty (if admitted) Medicine879 (31.6)499 (47.9) Elderly care425 (15.3)160 (15.4) Surgical466 (16.8)194 (18.6) Critical care787 (28.3)148 (14.2) Other222 (8.0)41 (3.9)Patient location Residential care119 (4.3)92 (8.8)22 (3.0) Deprived area (SIMD)255 (9.2)99 (9.5)48 (6.6) Rural location752 (27.1)252 (24.2)223 (30.6)Charlson comorbidities from admissions in previous 5 yearsb Myocardial infarction578 (20.8)77 (7.4)62 (8.5) Cardiac failure601 (21.6)109 (10.5)107 (14.7) Peripheral vascular disease326 (11.7)81 (7.8)37 (5.1) Cerebrovascular disease444 (16.0)81 (7.8)42 (5.8) Dementia186 (6.7)44 (4.2)16 (2.2) Chronic pulmonary disease445 (16.0)140 (13.4)52 (7.1) Rheumatic134 (4.8)37 (3.6)39 (5.3) Peptic ulcer153 (5.5)47 (4.5)27 (3.7) Liver disease—mild95 (3.4)27 (2.6)20 (2.7) Liver disease—severe50 (1.8)11 (1.1)11 (1.5) Diabetes—uncomplicated432 (15.5)156 (15.0)90 (12.3) Diabetes—complicated80 (2.9)33 (3.2)9 (1.2) Hemiplegia63 (2.3)13 (1.2)6 (0.8) Malignancy549 (19.8)214 (20.5)95 (13.0) Metastatic malignancy177 (6.4)77 (7.4)23 (3.2) Any vascular diseasec1542 (55.5)370 (35.5)228 (31.3) 0 diseases573 (20.6)398 (38.2)371 (50.9) 1 disease894 (32.2)324 (31.1)174 (23.9) 2 diseases751 (27.0)191 (18.3)118 (16.2) 3 or more diseases561 (20.2)129 (12.4)66 (9.0)AKI, acute kidney injury; eGFR, estimated glomerular filtration rate; IQR, interquartile range; HA-AKI, hospital AKI; CAA-AKI, community AKI admitted within 7 days; CANA-AKI, community AKI not admitted within 7 days; SIMD, Scottish Index of Multiple Deprivation.aPercentage of group unless otherwise specified.bHuman immunodeficiency virus data suppressed to avoid identification.cVascular disease includes peripheral vascular disease, diabetes, cerebrovascular disease, myocardial infarction and cardiac failure."
+    },
+    {
+      "section_index": 7,
+      "title": "Analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "We described patient characteristics and the AKI e-alert criteria performance in each of the three AKI groups. Previous studies have separated hospital and community AKI based on different time cut-offs for AKI presentation (e.g. AKI on the day of admission only or AKI up to 48 h after hospital admission) [6, 9]. Therefore, we also reported the number of patients newly meeting AKI criteria on each admission day and their corresponding 30-day mortality. In addition, as our cohort included a 20% sample of patients with normal results, we checked in a sensitivity analysis that the proportions in each AKI group were similar after multiplying out the sampled fraction.\nWe compared 30-day, and 1- and 5-year mortality between AKI groups and plotted Kaplan–Meier survival curves first unadjusted, then limited to 30-day survivors, and then limited to 30-day survivors and adjusted for age, sex, baseline eGFR and all Charlson comorbidities (listed in Table 2). We used Cox proportional hazards regression to determine the unadjusted and adjusted risk of death for community-acquired AKI admitted and not admitted relative to hospital-acquired AKI both in the short term (30 days) and in the long term (subsequent 5 years in 30-day survivors). We checked the proportional hazards assumption using log–log survival plots. Continuous variables (age, baseline eGFR) were tested with linear, quadratic terms and in categories to determine whether the linear term was adequate. As a sensitivity analysis to provide additional context for AKI outcomes, we also reported 5-year mortality for all people admitted to hospital in 2003, with and without renal impairment at hospital admission (eGFR < or ≥60 mL/min/1.73 m2), who did not experience AKI in 2003.\nBetween AKI groups, we compared recovery status at 90 days, the number of patients who received repeat blood tests within 7 and 90 days and the number of patients receiving chronic RRT at 1 and 5 years. Analysis was performed using Stata/SE 13.0 (StataCorp)."
+    },
+    {
+      "section_index": 8,
+      "title": "Cohort characteristics",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Of 50 835 patients, 4550 (9.0%) had AKI (Figure 1). The majority (61.1%) were HA-AKI, but a substantial proportion occurred in the community (22.9% CAA-AKI and 16.0% CANA-AKI). Those with HA-AKI were older, received more critical care and had more comorbidities (Table 2)."
+    },
+    {
+      "section_index": 9,
+      "title": "Performance of AKI criteria",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "We compared each AKI group to determine whether differences in the testing pattern between community and hospitalized patients impacted on how the AKI criteria operated (Table 3). Compared with CAA-AKI and CANA-AKI, those with HA-AKI had more prior tests (median number 7 versus 4 and 5, respectively) and more recent tests (median days between AKI and last test 1 versus 52 and 69). Accordingly, there was substantial difference in how the AKI criteria operated. Those with HA-AKI more frequently met AKI Criteria 2 and 3 (change from prior 7 days), whereas those with CAA-AKI and CANA-AKI more frequently met AKI Criterion 1 (change from prior 8–365 days). Those with CAA-AKI also experienced the greatest creatinine rises (based on AKI stage and doubling of creatinine). Table 3.Performance of AKI criteria by AKI groupHA-AKICAA-AKICANA-AKIn (%)an (%)an (%)an27791042729AKI criteria met at first presentation Criterion 1 (8–365 days)1209 (43.5)a968 (92.9)685 (94.0) Criterion 2 (7 days)1246 (44.8)111 (10.7)47 (6.4) Criterion 3 (48 h)1624 (58.4)50 (4.8)31 (4.3) Criterion 1 met only606 (21.8)901 (86.5)661 (90.7) Median number of tests in previous year (IQR)7 (3–13)4 (2–11)5 (2–11) Median days since last prior test (IQR)1 (1–3)52 (14–140)69 (22–168)Initial AKI stage at first detection 12337 (84.1)688 (66.0)624 (85.6) 2316 (11.4)211 (20.2)76 (10.4) 3126 (4.5)143 (13.7)29 (4.0)Peak AKI stage over 90 days 11868 (67.2)554 (53.2)564 (77.4) 2574 (20.7)272 (26.1)97 (13.3) 3337 (12.1)216 (20.7)68 (9.3) Doubling of creatinine900 (32.4)480 (46.1)155 (21.3)AKI, acute kidney injury; eGFR, estimated glomerular filtration rate; IQR, interquartile range; HA-AKI, hospital AKI; CAA-AKI, community AKI admitted within 7 days; CANA-AKI, community AKI not admitted within 7 days.aPercentages reported for each group unless otherwise specified."
+    },
+    {
+      "section_index": 10,
+      "title": "Day of AKI detection",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "As previous studies separated hospital and community AKI at different time points, we assessed whether this would impact on the proportion of AKI attributed to the community and the subsequent mortality (Figure 2). A total of 38.9% of all AKI events presented in the community or on the day of admission. Alternative definitions would have led to a larger proportion with community AKI (10.2 and 9.3% developed AKI on admission days 2 and 3, respectively). FIGURE 2:Number of patients with newly detected acute kidney injury (AKI) each day of admission and subsequent 30-day mortality (%). *Number of days in brackets represents as a denominator the median of number of days exposed in the group during that admission period. Error bars represent 95% confidence intervals (CI)."
+    },
+    {
+      "section_index": 11,
+      "title": "Outcomes—mortality",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Thirty-day mortality was similar for HA-AKI and CAA-AKI, but lower for CANA-AKI (respectively, 24.2, 20.2 and 2.6%) (Table 4). At 5 years, mortality was substantial in all groups but still lower for CANA-AKI (67.1, 64.7 and 46.2%). However, as shown in the Figure 3 survival curves, the mortality difference (Figure 3A) was attenuated by excluding patients who died within 30 days (Figure 3B) and adjusting for age and comorbidities (Figure 3C). To provide a context, we also determined 5-year mortality for those admitted to hospital who did not have AKI. Five-year mortality was 41.3% in those with baseline renal impairment (n = 6486) and 20.7% in those with normal baseline function (n = 7584). Table 4.Outcomes in hospital and community AKIHA-AKICAA-AKICANA-AKIn (%)n (%)P-value*n (%)P-value*n2779104272930-day mortality673 (24.2)211 (20.2)0.01019 (2.6)<0.0011-year mortality1192 (42.9)441 (42.3)0.751124 (17.0)<0.0015-year mortality1864 (67.1)674 (64.7)0.163337 (46.2)<0.0011-year chronic RRT27 (1.0)5 (0.5)0.13720 (2.7)<0.0015-year chronic RRT44 (1.6)12 (1.2)0.32327 (3.7)<0.001Median days to chronic RRT among those who received chronic RRT (IQR)204 (77–468)490 (49–845)0.346192 (59–482)0.943Recovery status at 90 days Dead883 (31.8)318 (30.5)46 (6.3) Chronic RRT13 (0.5)2 (0.2)9 (1.2) Untested203 (7.3)102 (9.8)209 (28.7) No recovery94 (3.4)36 (3.5)86 (11.8) Partial recovery316 (11.4)71 (6.8)128 (17.6) Full recovery1270 (45.7)513 (49.2)<0.001251 (34.4)<0.001Repeat testing (among those alive and without RRT) No repeat tests at 7 days444 (18.6)187 (20.4)0.251593 (81.7)<0.001 No repeat tests at 90 days203 (10.8)102 (14.1)0.017209 (31.0)<0.001AKI, acute kidney injury; RRT, renal replacement therapy; IQR, interquartile range; HA-AKI, hospital AKI; CAA-AKI, community AKI admitted within 7 days; CANA-AKI, community AKI not admitted within 7 days.*P-values versus HA-AKI, χ2 test for comparing proportions, Wilcoxon rank-sum for non-parametric comparison. FIGURE 3:Kaplan–Meier survival in patients with HA-AKI, CAA-AKI and CANA-AKI (A) unadjusted; (B) limited to 30-day survivors; (C) adjusted (for age, baseline eGFR and all Charlson comorbidities as in Table 5) and limited to 30-day survivors. CAA-AKI, community AKI admitted within 7 days; CANA-AKI, community AKI not admitted within 7 days; HA-AKI, hospital acquired AKI. Note that survival curves in (B) and (C) start to fall from 0 years + 30 days. Mortality for CANA-AKI was significantly reduced in (B) but not in (C), as reported in Table 5.\nIn multivariate analysis (reference group HA-AKI), 30-day mortality was similar for CAA-AKI versus HA-AKI (adjusted hazard ratio, HR 1.06, 95% confidence interval, CI 0.89–1.25), but lower in CANA-AKI (HR 0.13, 95% CI 0.07–0.18) (Table 5). Among those still alive at 30 days, adjusted 5-year mortality in CANA-AKI was not significantly lower versus HA-AKI (HR 0.91, 95% CI 0.80–1.04). These results were similar when the analysis was restricted to only those with a doubling of serum creatinine. In summary, mortality was similar for HA-AKI and CAA-AKI. For CANA-AKI, while short-term mortality was low, the long-term mortality was substantial and not statistically significantly different after adjustment. Table 5.Thirty-day mortality and 5-year mortality (in 30-day survivors) by AKI groupHR (95% CI) for short-term mortality (within 30 days)HR (95% CI) for long-term mortality (in 30-day survivors)UnadjustedAge–sex adjustedComorbidity adjustedaUnadjustedAge–sex adjustedComorbidity adjustedaHA-AKI1.00 (ref)1.00 (ref)1.00 (ref)1.00 (ref)1.0 (ref)1.00 (ref)CAA-AKI0.86 (0.73–1.01)0.95 (0.81–1.12)1.06 (0.89–1.25)1.00 (0.90–1.11)1.16 (1.04–1.29)1.21 (1.09–1.35)CANA-AKI0.10 (0.06–0.16)0.11 (0.07–0.18)0.13 (0.08–0.22)0.68 (0.60–0.77)0.83 (0.74–0.94)0.91 (0.80–1.04)HA-AKI and doubling of creatinineb1.00 (ref)1.00 (ref)1.00 (ref)1.00 (ref)1.00 (ref)1.00 (ref)CAA-AKI and doubling of creatinineb0.73 (0.59–0.90)0.78 (0.63–0.96)0.93 (0.74–1.16)0.99 (0.84–1.18)1.08 (0.90–1.28)1.15 (0.96–1.38)CANA-AKI and doubling of creatinineb0.16 (0.09–0.31)0.19 (0.10–0.35)0.20 (0.11–0.38)0.76 (0.59–0.98)0.94 (0.72–1.21)1.03 (0.78–1.35)AKI, acute kidney injury; HR, hazard ratio; CI, confidence interval; HA-AKI, hospital AKI; CAA-AKI, community AKI admitted within 7 days; CANA-AKI, community AKI not admitted within 7 days.aAdjustment includes age, sex, baseline eGFR, history of myocardial infarction, cardiac failure, peripheral vascular disease, cerebrovascular disease, dementia, chronic pulmonary disease, rheumatic disease, mild chronic liver disease, severe chronic liver disease, diabetes mellitus with complications, diabetes mellitus without complications, hemiplegia, malignancy, metastatic malignancy and human immunodeficiency virus.bDoubling of serum creatinine during AKI episode used as an alternative definition of AKI excluding those with mild creatinine rises."
+    },
+    {
+      "section_index": 12,
+      "title": "Outcomes—recovery, repeat tests and chronic RRT",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "As reported in Table 4, non-recovery at 90 days was most common in CANA-AKI. CANA-AKI patients also frequently had no repeat test within 7 days (81.3%) and 90 days (31.0%) of AKI onset. At 5 years, a higher percentage of CANA-AKI patients had initiated chronic RRT than HA-AKI or CAA-AKI (3.7 versus 1.6 and 1.2%, respectively). In further analysis of those who initiated RRT, the median number of days since last test prior to the AKI episode was not prolonged in any group (33 versus 1 and 14 days, respectively), suggesting that misclassification of slow CKD progression would not account for the increased RRT in CANA-AKI, although rapid progression could still be an explanation."
+    },
+    {
+      "section_index": 13,
+      "title": "DISCUSSION",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Despite AKI frequently initiating in the community, and despite the need for early recognition of AKI, this is the first large population-based study to explore the implications of applying the same systematic AKI criteria to patients both admitted and not admitted within 7 days. Using NHS England AKI ‘e-alert’ criteria, we report that a substantial proportion of AKI originates in the community, but that AKI criteria operate differently in the community due to less frequent testing. Nevertheless, in those admitted, HA-AKI and CAA-AKI had similar outcomes despite differing antecedent circumstances and baseline characteristics. Notably, 16% of all AKI was not associated with admission within 7 days (CANA-AKI). In this group, the short-term mortality was low, but long-term mortality was substantial.\nThe high rate of chronic RRT (1 in 30) and lack of repeat testing in CANA-AKI was unexpected. One explanation could be misclassification of rapidly progressing CKD patients when the AKI criteria are applied outside the hospital setting. The low 30-day mortality might also suggest a less ‘acute’ insult in CANA-AKI. However, the creatinine changes were recent even among those not admitted (median 33 days) and this suggests rapid deterioration. Thus, even if AKI criteria misclassify some ‘CKD’ patients in the community, they do still identify a group of patients with significant recent kidney function change, and the lack of repeat testing in this group is therefore still a concern.\nThis analysis is consistent with previous studies. We confirm that a high proportion of AKI in hospital first originates in the community. While two previous studies reported an even higher proportion [6, 9], this can be explained by the inclusion of patients developing AKI up to 48 h after admission in one study (many of which we classified as HA-AKI) [9], and the assumption of normal baseline renal function if baseline was missing in the other study [6], which could lead to some CKD patients admitted from the community being misclassified as AKI [25]. Our analysis adds greater detail by revealing that AKI criteria perform differently in patients who develop AKI in the community, and that hospital-based studies overlook a sizable group of patients who meet the same AKI criteria, but are not admitted within 7 days. Our short-term mortality findings among HA-AKI (24.2%) and CAA-AKI (20.2%) were also similar to previous reports (28.9 and 20.6%, respectively) [6]. Our analysis goes further by reporting a lower short-term mortality among those not admitted (2.6%), and a high incidence of poor long-term outcomes in all groups irrespective of clinical setting.\nThis analysis has several strengths: its large size, the use of an unselected population and the availability of all blood tests in a single integrated biochemistry service, minimizing the loss of important baseline data. The use of the widely adopted NHS ‘e-alert’ criteria also makes the findings relevant for practising clinicians.\nA relative limitation is our dependence on blood results alone, when the diagnosis of AKI is clinical [3]. We did not include clinical verification, or measures of urine output in our criteria for AKI or proteinuria for baseline CKD. Without clinical verification, patients with baseline CKD can be misclassified due to either repeat sampling variability or infrequent testing [12, 26]. We identified clear differences in how the same criteria functioned when applied in different clinical contexts, and indeed, this is one of the main findings of our analysis. Nevertheless, regardless of the antecedent circumstances, we have shown that pragmatic application of KDIGO-based AKI criteria in the community still identifies clinically relevant patients and in sensitivity analysis we showed that our mortality findings were similar when those with milder creatinine rises (less than double) were excluded. Another limitation is the study year (2003). While this enabled a study of long-term outcomes, recent UK initiatives to raise the awareness of AKI may lead to improvements in monitoring, and the impact of these initiatives should be explored in the future [27]. Also, we described only isolated AKI episodes. Future work should describe the scale and impact of recurrent AKI events on outcomes in community patients, preferably with a non-AKI community comparator group. Future work should also explore whether there are differences in prescribing patterns (e.g. stopping and restarting drugs) in response to AKI in each of these clinical settings.\nOur analysis contains two key messages for clinicians. First, many patients first met AKI criteria while still in the community, which suggests that strategies to improve AKI recognition should involve the community. We recognize that responding to community blood tests is challenging as many results return outside of working hours and AKI can occur unexpectedly. The sizable short-term mortality difference between community AKI patients who were and were not admitted within 7 days demonstrates the importance of good clinical judgement (rather than a reliance on blood tests) to prioritize acutely ill patients and avoid unnecessary hospital admissions [28]. Second, regardless of how they operated, AKI criteria identified relevant patients in all settings. AKI criteria may operate differently in the community, but these patients still merit proactive reassessment to confirm or understand why creatinine changes have occurred and manage future risks to avoid recurrence and long-term complications.\nOverall, the pragmatic application of the KDIGO AKI criteria in the form of e-alerts results in different performance in different clinical settings, but they still identify patients at risk of poor outcomes. Those who are not admitted may have low short-term mortality, but non-recovery, chronic RRT and long-term mortality are nevertheless high. Thus, patients meeting AKI criteria in the community may not always require hospital "
+    },
+    {
+      "section_index": 14,
+      "title": "CONFLICT OF INTEREST STATEMENT",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "None declared. The results presented in this paper have not been published previously in whole or part."
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "Definition",
+        "Description"
+      ],
+      "rows": [
+        [
+          "AKI criteria (1 of 3 required)"
+        ],
+        [
+          "Criterion 1",
+          "Serum creatinine ≥1.5 times higher than the median of all creatinine values 8–365 days ago"
+        ],
+        [
+          "Criterion 2",
+          "Serum creatinine ≥1.5 times higher than the lowest creatinine within 7 days"
+        ],
+        [
+          "Criterion 3",
+          "Serum creatinine >26 µmol/L higher than the lowest creatinine within 48 h"
+        ],
+        [
+          "AKI severity stage"
+        ],
+        [
+          "Stage 1",
+          "Rise in creatinine of >26 µmol/L or index/baseline ≥1.5 and <2"
+        ],
+        [
+          "Stage 2",
+          "Index/baseline ≥2 and <3"
+        ],
+        [
+          "Stage 3",
+          "Index/baseline ≥3; or ≥1.5 and index creatinine >354 µmol/L (or 3 times the upper reference interval if age <18 years)"
+        ],
+        [
+          "AKI group"
+        ],
+        [
+          "HA-AKI",
+          "Patient in hospital for >1 day when AKI developed"
+        ],
+        [
+          "CAA-AKI",
+          "AKI presenting in the community and admitted within 7 days or presenting on the first day of hospital admission"
+        ],
+        [
+          "CANA-AKI",
+          "AKI presenting in the community. Patient not subsequently admitted within 7 days"
+        ],
+        [
+          "90-day recovery status"
+        ],
+        [
+          "Complete recovery",
+          "Latest creatinine within 90 days of AKI <1.2 times higher than the baseline creatinine"
+        ],
+        [
+          "Partial recovery",
+          "Latest creatinine within 90 days of AKI <1.5 and ≥1.2 times higher than the baseline creatinine"
+        ],
+        [
+          "Non-recovery",
+          "Lowest creatinine within 90 days of AKI ≥1.5 times higher than the baseline creatinine"
+        ],
+        [
+          "‘Untested’",
+          "No repeat blood tests taken within 90 days of AKI diagnosis"
+        ]
+      ]
+    },
+    {
+      "table_index": 2,
+      "page": 1,
+      "headers": [
+        "",
+        "HA-AKI",
+        "CAA-AKI",
+        "CANA-AKI"
+      ],
+      "rows": [
+        [
+          "n",
+          "2779",
+          "1042",
+          "729"
+        ],
+        [
+          "Median age in years (IQR)",
+          "77 (68–84)",
+          "73 (61–82)",
+          "72 (60–79)"
+        ],
+        [
+          "Age ≥70 years",
+          "1994 (71.8)a",
+          "606 (58.2)",
+          "408 (56.0)"
+        ],
+        [
+          "Female",
+          "1455 (52.4)",
+          "542 (52.0)",
+          "465 (63.8)"
+        ],
+        [
+          "Baseline eGFR group (mL/min/1.73 m2)"
+        ],
+        [
+          "≥60",
+          "1649 (59.3)",
+          "681 (65.4)",
+          "451 (61.9)"
+        ],
+        [
+          "45–59",
+          "527 (19.0)",
+          "196 (18.8)",
+          "129 (17.7)"
+        ],
+        [
+          "30–44",
+          "391 (14.1)",
+          "117 (11.2)",
+          "104 (14.3)"
+        ],
+        [
+          "0–29",
+          "212 (7.6)",
+          "48 (4.6)",
+          "45 (6.2)"
+        ],
+        [
+          "Year quarter"
+        ],
+        [
+          "January–March",
+          "807 (29.0)",
+          "321 (30.8)",
+          "215 (29.5)"
+        ],
+        [
+          "April–June",
+          "686 (24.7)",
+          "259 (24.9)",
+          "173 (23.7)"
+        ],
+        [
+          "July–September",
+          "608 (21.9)",
+          "222 (21.3)",
+          "182 (25.0)"
+        ],
+        [
+          "October–December",
+          "678 (24.4)",
+          "240 (23.0)",
+          "159 (21.8)"
+        ],
+        [
+          "Specialty (if admitted)"
+        ],
+        [
+          "Medicine",
+          "879 (31.6)",
+          "499 (47.9)",
+          ""
+        ],
+        [
+          "Elderly care",
+          "425 (15.3)",
+          "160 (15.4)",
+          ""
+        ],
+        [
+          "Surgical",
+          "466 (16.8)",
+          "194 (18.6)",
+          ""
+        ],
+        [
+          "Critical care",
+          "787 (28.3)",
+          "148 (14.2)",
+          ""
+        ],
+        [
+          "Other",
+          "222 (8.0)",
+          "41 (3.9)",
+          ""
+        ],
+        [
+          "Patient location"
+        ],
+        [
+          "Residential care",
+          "119 (4.3)",
+          "92 (8.8)",
+          "22 (3.0)"
+        ],
+        [
+          "Deprived area (SIMD)",
+          "255 (9.2)",
+          "99 (9.5)",
+          "48 (6.6)"
+        ],
+        [
+          "Rural location",
+          "752 (27.1)",
+          "252 (24.2)",
+          "223 (30.6)"
+        ],
+        [
+          "Charlson comorbidities from admissions in previous 5 yearsb"
+        ],
+        [
+          "Myocardial infarction",
+          "578 (20.8)",
+          "77 (7.4)",
+          "62 (8.5)"
+        ],
+        [
+          "Cardiac failure",
+          "601 (21.6)",
+          "109 (10.5)",
+          "107 (14.7)"
+        ],
+        [
+          "Peripheral vascular disease",
+          "326 (11.7)",
+          "81 (7.8)",
+          "37 (5.1)"
+        ],
+        [
+          "Cerebrovascular disease",
+          "444 (16.0)",
+          "81 (7.8)",
+          "42 (5.8)"
+        ],
+        [
+          "Dementia",
+          "186 (6.7)",
+          "44 (4.2)",
+          "16 (2.2)"
+        ],
+        [
+          "Chronic pulmonary disease",
+          "445 (16.0)",
+          "140 (13.4)",
+          "52 (7.1)"
+        ],
+        [
+          "Rheumatic",
+          "134 (4.8)",
+          "37 (3.6)",
+          "39 (5.3)"
+        ],
+        [
+          "Peptic ulcer",
+          "153 (5.5)",
+          "47 (4.5)",
+          "27 (3.7)"
+        ],
+        [
+          "Liver disease—mild",
+          "95 (3.4)",
+          "27 (2.6)",
+          "20 (2.7)"
+        ],
+        [
+          "Liver disease—severe",
+          "50 (1.8)",
+          "11 (1.1)",
+          "11 (1.5)"
+        ],
+        [
+          "Diabetes—uncomplicated",
+          "432 (15.5)",
+          "156 (15.0)",
+          "90 (12.3)"
+        ],
+        [
+          "Diabetes—complicated",
+          "80 (2.9)",
+          "33 (3.2)",
+          "9 (1.2)"
+        ],
+        [
+          "Hemiplegia",
+          "63 (2.3)",
+          "13 (1.2)",
+          "6 (0.8)"
+        ],
+        [
+          "Malignancy",
+          "549 (19.8)",
+          "214 (20.5)",
+          "95 (13.0)"
+        ],
+        [
+          "Metastatic malignancy",
+          "177 (6.4)",
+          "77 (7.4)",
+          "23 (3.2)"
+        ],
+        [
+          "Any vascular diseasec",
+          "1542 (55.5)",
+          "370 (35.5)",
+          "228 (31.3)"
+        ],
+        [
+          "0 diseases",
+          "573 (20.6)",
+          "398 (38.2)",
+          "371 (50.9)"
+        ],
+        [
+          "1 disease",
+          "894 (32.2)",
+          "324 (31.1)",
+          "174 (23.9)"
+        ],
+        [
+          "2 diseases",
+          "751 (27.0)",
+          "191 (18.3)",
+          "118 (16.2)"
+        ],
+        [
+          "3 or more diseases",
+          "561 (20.2)",
+          "129 (12.4)",
+          "66 (9.0)"
+        ]
+      ]
+    },
+    {
+      "table_index": 3,
+      "page": 1,
+      "headers": [
+        "",
+        "HA-AKI",
+        "CAA-AKI",
+        "CANA-AKI"
+      ],
+      "rows": [
+        [
+          "n (%)a",
+          "n (%)a",
+          "n (%)a"
+        ],
+        [
+          "n",
+          "2779",
+          "1042",
+          "729"
+        ],
+        [
+          "AKI criteria met at first presentation"
+        ],
+        [
+          "Criterion 1 (8–365 days)",
+          "1209 (43.5)a",
+          "968 (92.9)",
+          "685 (94.0)"
+        ],
+        [
+          "Criterion 2 (7 days)",
+          "1246 (44.8)",
+          "111 (10.7)",
+          "47 (6.4)"
+        ],
+        [
+          "Criterion 3 (48 h)",
+          "1624 (58.4)",
+          "50 (4.8)",
+          "31 (4.3)"
+        ],
+        [
+          "Criterion 1 met only",
+          "606 (21.8)",
+          "901 (86.5)",
+          "661 (90.7)"
+        ],
+        [
+          "Median number of tests in previous year (IQR)",
+          "7 (3–13)",
+          "4 (2–11)",
+          "5 (2–11)"
+        ],
+        [
+          "Median days since last prior test (IQR)",
+          "1 (1–3)",
+          "52 (14–140)",
+          "69 (22–168)"
+        ],
+        [
+          "Initial AKI stage at first detection"
+        ],
+        [
+          "1",
+          "2337 (84.1)",
+          "688 (66.0)",
+          "624 (85.6)"
+        ],
+        [
+          "2",
+          "316 (11.4)",
+          "211 (20.2)",
+          "76 (10.4)"
+        ],
+        [
+          "3",
+          "126 (4.5)",
+          "143 (13.7)",
+          "29 (4.0)"
+        ],
+        [
+          "Peak AKI stage over 90 days"
+        ],
+        [
+          "1",
+          "1868 (67.2)",
+          "554 (53.2)",
+          "564 (77.4)"
+        ],
+        [
+          "2",
+          "574 (20.7)",
+          "272 (26.1)",
+          "97 (13.3)"
+        ],
+        [
+          "3",
+          "337 (12.1)",
+          "216 (20.7)",
+          "68 (9.3)"
+        ],
+        [
+          "Doubling of creatinine",
+          "900 (32.4)",
+          "480 (46.1)",
+          "155 (21.3)"
+        ]
+      ]
+    },
+    {
+      "table_index": 4,
+      "page": 1,
+      "headers": [
+        "",
+        "HA-AKI",
+        "CAA-AKI",
+        "CANA-AKI"
+      ],
+      "rows": [
+        [
+          "n (%)",
+          "n (%)",
+          "P-value*",
+          "n (%)",
+          "P-value*"
+        ],
+        [
+          "n",
+          "2779",
+          "1042",
+          "",
+          "729",
+          ""
+        ],
+        [
+          "30-day mortality",
+          "673 (24.2)",
+          "211 (20.2)",
+          "0.010",
+          "19 (2.6)",
+          "<0.001"
+        ],
+        [
+          "1-year mortality",
+          "1192 (42.9)",
+          "441 (42.3)",
+          "0.751",
+          "124 (17.0)",
+          "<0.001"
+        ],
+        [
+          "5-year mortality",
+          "1864 (67.1)",
+          "674 (64.7)",
+          "0.163",
+          "337 (46.2)",
+          "<0.001"
+        ],
+        [
+          "1-year chronic RRT",
+          "27 (1.0)",
+          "5 (0.5)",
+          "0.137",
+          "20 (2.7)",
+          "<0.001"
+        ],
+        [
+          "5-year chronic RRT",
+          "44 (1.6)",
+          "12 (1.2)",
+          "0.323",
+          "27 (3.7)",
+          "<0.001"
+        ],
+        [
+          "Median days to chronic RRT among those who received chronic RRT (IQR)",
+          "204 (77–468)",
+          "490 (49–845)",
+          "0.346",
+          "192 (59–482)",
+          "0.943"
+        ],
+        [
+          "Recovery status at 90 days"
+        ],
+        [
+          "Dead",
+          "883 (31.8)",
+          "318 (30.5)",
+          "",
+          "46 (6.3)",
+          ""
+        ],
+        [
+          "Chronic RRT",
+          "13 (0.5)",
+          "2 (0.2)",
+          "",
+          "9 (1.2)",
+          ""
+        ],
+        [
+          "Untested",
+          "203 (7.3)",
+          "102 (9.8)",
+          "",
+          "209 (28.7)",
+          ""
+        ],
+        [
+          "No recovery",
+          "94 (3.4)",
+          "36 (3.5)",
+          "",
+          "86 (11.8)",
+          ""
+        ],
+        [
+          "Partial recovery",
+          "316 (11.4)",
+          "71 (6.8)",
+          "",
+          "128 (17.6)",
+          ""
+        ],
+        [
+          "Full recovery",
+          "1270 (45.7)",
+          "513 (49.2)",
+          "<0.001",
+          "251 (34.4)",
+          "<0.001"
+        ],
+        [
+          "Repeat testing (among those alive and without RRT)"
+        ],
+        [
+          "No repeat tests at 7 days",
+          "444 (18.6)",
+          "187 (20.4)",
+          "0.251",
+          "593 (81.7)",
+          "<0.001"
+        ],
+        [
+          "No repeat tests at 90 days",
+          "203 (10.8)",
+          "102 (14.1)",
+          "0.017",
+          "209 (31.0)",
+          "<0.001"
+        ]
+      ]
+    },
+    {
+      "table_index": 5,
+      "page": 1,
+      "headers": [
+        "",
+        "HR (95% CI) for short-term mortality (within 30 days)",
+        "HR (95% CI) for long-term mortality (in 30-day survivors)"
+      ],
+      "rows": [
+        [
+          "Unadjusted",
+          "Age–sex adjusted",
+          "Comorbidity adjusteda",
+          "Unadjusted",
+          "Age–sex adjusted",
+          "Comorbidity adjusteda"
+        ],
+        [
+          "HA-AKI",
+          "1.00 (ref)",
+          "1.00 (ref)",
+          "1.00 (ref)",
+          "1.00 (ref)",
+          "1.0 (ref)",
+          "1.00 (ref)"
+        ],
+        [
+          "CAA-AKI",
+          "0.86 (0.73–1.01)",
+          "0.95 (0.81–1.12)",
+          "1.06 (0.89–1.25)",
+          "1.00 (0.90–1.11)",
+          "1.16 (1.04–1.29)",
+          "1.21 (1.09–1.35)"
+        ],
+        [
+          "CANA-AKI",
+          "0.10 (0.06–0.16)",
+          "0.11 (0.07–0.18)",
+          "0.13 (0.08–0.22)",
+          "0.68 (0.60–0.77)",
+          "0.83 (0.74–0.94)",
+          "0.91 (0.80–1.04)"
+        ],
+        [
+          "HA-AKI and doubling of creatinineb",
+          "1.00 (ref)",
+          "1.00 (ref)",
+          "1.00 (ref)",
+          "1.00 (ref)",
+          "1.00 (ref)",
+          "1.00 (ref)"
+        ],
+        [
+          "CAA-AKI and doubling of creatinineb",
+          "0.73 (0.59–0.90)",
+          "0.78 (0.63–0.96)",
+          "0.93 (0.74–1.16)",
+          "0.99 (0.84–1.18)",
+          "1.08 (0.90–1.28)",
+          "1.15 (0.96–1.38)"
+        ],
+        [
+          "CANA-AKI and doubling of creatinineb",
+          "0.16 (0.09–0.31)",
+          "0.19 (0.10–0.35)",
+          "0.20 (0.11–0.38)",
+          "0.76 (0.59–0.98)",
+          "0.94 (0.72–1.21)",
+          "1.03 (0.78–1.35)"
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Early recognition of acute kidney injury (AKI) is important. It frequently develops first in the community. KDIGO-based AKI e-alert criteria may help clinicians recognize AKI in hospitals, but their suitability for application in the community is unknown. In a large renal cohort (n = 50 835) in one UK health authority, we applied the NHS England AKI ‘e-alert’ criteria to identify and follow three AKI groups: hospital-acquired AKI (HA-AKI), community-acquired AKI admitted to hospital within 7 days (CAA-AKI) and community-acquired AKI not admitted within 7 days (CANA-AKI). We assessed how AKI criteria operated in each group, based on prior blood tests (number and time lag). We compared 30-day, 1- and 5-year mortality, 90-day renal recovery and chronic renal replacement therapy (RRT). In total, 4550 patients met AKI e-alert criteria, 61.1% (2779/4550) with HA-AKI, 22.9% (1042/4550) with CAA-AKI and 16.0% (729/4550) with CANA-AKI. The median number of days since last blood test differed between groups (1, 52 and 69 days, respectively). Thirty-day mortality was similar for HA-AKI and CAA-AKI, but significantly lower for CANA-AKI (24.2, 20.2 and 2.6%, respectively). Five-year mortality was high in all groups, but followed a similar pattern (67.1, 64.7 and 46.2%). Differences in 5-year mortality among those not admitted could be explained by adjusting for comorbidities and restricting to 30-day survivors (hazard ratio 0.91, 95% confidence interval 0.80–1.04, versus hospital AKI). Those with CANA-AKI (versus CAA-AKI) had greater non-recovery at 90 days (11.8 versus 3.5%, P < 0.001)"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "to 30-day survivors (hazard ratio 0.91, 95% confidence interval 0.80–1.04, versus hospital AKI). Those with CANA-AKI (versus CAA-AKI) had greater non-recovery at 90 days (11.8 versus 3.5%, P < 0.001) and chronic RRT at 5 years (3.7 versus 1.2%, P < 0.001). KDIGO-based AKI criteria operate differently in hospitals and in the community. Some patients may not require immediate admission but are at substantial risk of a poor long-term outcome."
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 2,
+      "section_title": "INTRODUCTION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Acute kidney injury (AKI) is common, serious and under-recognized [1, 2]. The Kidney Disease: Improving Global Outcomes (KDIGO) creatinine change criteria are typically used for diagnosis [3]. There is a need to recognize AKI early to minimize preventable harm [4]. This has led to growing international interest in AKI ‘e-alerts’, based on KDIGO criteria, to warn clinicians when serum creatinine is rising abruptly in hospital patients [5–8]. However, an AKI episode is often already established before a patient reaches hospital [6, 9, 10]. AKI e-alerts are therefore also being considered for the community [5].\nThe KDIGO criteria define AKI based on changes in creatinine that are ‘presumed to have occurred within the prior 7 days’ [3]. Not all patients have had tests within a week, and this has led to pragmatic adaptations when operationalizing the KDIGO criteria in clinical practice (e-alerts) and in clinical research [11]. For example, AKI e-alerts developed by NHS England use three different look-back periods to accommodate this difficulty [5]. We have previously shown that these adaptations involve a ‘trade-off’ between identifying all clinically relevant AKI patients and misclassifying patients who do not have AKI [11, 12]. Importantly, this trade-off may not be the same for patients in the community who do not receive blood tests with the same regularity. This has consequences for whether the same criteria can be used to detect relevant AKI patients both in and out of hospital.\nWhile it is acknowledged that AKI frequently emerges first in the community, this is based on"
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 2,
+      "section_title": "INTRODUCTION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "es for whether the same criteria can be used to detect relevant AKI patients both in and out of hospital.\nWhile it is acknowledged that AKI frequently emerges first in the community, this is based on hospital-only studies that identified patients who already had an elevated serum creatinine at the time of hospital admission [6, 9, 10]. These studies do not describe AKI occurring in the community that has not led to hospital admission. Hospital-only studies also cannot confirm whether the same criteria perform consistently in all clinical settings or remain clinically relevant without the context of a hospital admission. While one previous study has focussed on AKI in the community without hospital admission, it did not use a conventional application of the KDIGO criteria and did not provide a comparison with patients who were subsequently admitted or already in hospital [13].\nGrampian Laboratory Outcomes Morbidity and Mortality Study-II (GLOMMS-II) is a population cohort linking national and regional data sources in a single UK health authority (adult population 438 332 [14]). It has been extensively used in renal research, including in the study of AKI definitions, and has been described in detail previously [11, 15–17]. Uniquely, all biochemistry is provided by a single biochemistry service, regardless of clinical location (inpatient, outpatient, community), ensuring that AKI in both primary and secondary care has been appropriately represented. Data linkage enables follow-up without formal patient recruitment, which minimizes any selection biases.\nThe aim of this study w"
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 2,
+      "section_title": "INTRODUCTION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "in both primary and secondary care has been appropriately represented. Data linkage enables follow-up without formal patient recruitment, which minimizes any selection biases.\nThe aim of this study was to understand whether AKI e-alert criteria used in hospitals have similar implications when applied in the community, including those later admitted and not admitted. We used GLOMMS-II to describe three AKI groups: hospital-acquired AKI (HA-AKI), community-acquired AKI patients who were admitted to hospital within 7 days (CAA-AKI) and community-acquired AKI not admitted within 7 days (CANA-AKI). We described the characteristics of patients in each group, explored how the AKI e-alert criteria performed and compared their short- and long-term outcomes."
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 3,
+      "section_title": "Population",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "GLOMMS-II is a population cohort developed through novel data linkage of regional biochemistry to hospital episode data and the Scottish Renal Registry (SRR) for chronic renal replacement therapy (RRT), morbidity and outcomes [11, 16]. Information Services Division (ISD) Scotland refreshed these linkages using the community health index (CHI), a unique identifier for all residents in Scotland, to connect the timing of each AKI episode to individual hospital admissions. There were no patients without a CHI indexed in the ISD population ‘spine’, meaning that all records were linkable. ISD reports a precision of 99.9% for record linkages [18]. Use of GLOMMS-II was approved by regional research ethics and privacy advisory committees, and managed in Grampian Data Safe Haven [19].\nGLOMMS-II includes 50 835 patients, 29 729 with at least one abnormal (estimated glomerular filtration rate, eGFR <60 mL/min/1.73 m2) result in 2003, and a ∼20% sample (21 106) of all those with normal results in 2003, with biochemistry from 1999 to 2009 for baseline and follow-up (Figure 1). A single biochemistry service processed all blood samples. All serum creatinines were isotope dilution mass spectrometry (IDMS) aligned. Patients with prior chronic RRT were excluded from this analysis. FIGURE 1:Flowchart of GLOMMS II cohort including AKI subgroups. AKI, acute kidney injury; HA-AKI, hospital AKI; CAA-AKI, community AKI admitted within 7 days; CANA-AKI, community AKI not admitted within 7 days. In sensitivity analysis, the proportions after multiplying out the sampled fraction were 61.0% HA-AKI, 22."
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 3,
+      "section_title": "Population",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "KI, community AKI admitted within 7 days; CANA-AKI, community AKI not admitted within 7 days. In sensitivity analysis, the proportions after multiplying out the sampled fraction were 61.0% HA-AKI, 22.1% CAA-AKI and 16.8% CANA-AKI."
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 4,
+      "section_title": "Exposure—hospital-acquired and community-acquired AKI",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "We applied the NHS England AKI e-alert Criteria 1–3 (Table 1) to identify AKI in 2003. We defined the first blood result meeting AKI criteria as the start of an ‘AKI episode’, and the corresponding value of the prior ‘look-back’ test was used as the ‘baseline’. From this baseline, we assigned AKI severity Stages 1–3 at initial diagnosis, and at peak severity using the highest creatinine within 90 days of AKI onset (Table 1). We have previously reported the application and good diagnostic performance of this algorithm elsewhere [11, 12]. Table 1.Description of AKI criteria, AKI group allocation and 90-day recovery statusDefinitionDescriptionAKI criteria (1 of 3 required) Criterion 1Serum creatinine ≥1.5 times higher than the median of all creatinine values 8–365 days ago Criterion 2Serum creatinine ≥1.5 times higher than the lowest creatinine within 7 days Criterion 3Serum creatinine >26 µmol/L higher than the lowest creatinine within 48 hAKI severity stage Stage 1Rise in creatinine of >26 µmol/L or index/baseline ≥1.5 and <2 Stage 2Index/baseline ≥2 and <3 Stage 3Index/baseline ≥3; or ≥1.5 and index creatinine >354 µmol/L (or 3 times the upper reference interval if age <18 years)AKI group HA-AKIPatient in hospital for >1 day when AKI developed CAA-AKIAKI presenting in the community and admitted within 7 days or presenting on the first day of hospital admission CANA-AKIAKI presenting in the community. Patient not subsequently admitted within 7 days90-day recovery status Complete recoveryLatest creatinine within 90 days of AKI <1.2 times higher than the baseline creatinine Pa"
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 4,
+      "section_title": "Exposure—hospital-acquired and community-acquired AKI",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "nting in the community. Patient not subsequently admitted within 7 days90-day recovery status Complete recoveryLatest creatinine within 90 days of AKI <1.2 times higher than the baseline creatinine Partial recoveryLatest creatinine within 90 days of AKI <1.5 and ≥1.2 times higher than the baseline creatinine Non-recoveryLowest creatinine within 90 days of AKI ≥1.5 times higher than the baseline creatinine ‘Untested’No repeat blood tests taken within 90 days of AKI diagnosisAKI, acute kidney injury; HA-AKI, hospital AKI; CAA-AKI, community AKI admitted within 7 days; CANA-AKI, community AKI not admitted within 7 days.\nWe compared three AKI groups (Table 1): HA-AKI, CAA-AKI and CANA-AKI. We categorized AKI groups by linking the first AKI episode in 2003 to the closest hospital admission. AKI was ‘hospital-acquired’ if it developed in patients already in hospital (≥1 day) (HA-AKI). AKI was ‘community-acquired’ if it first developed in the community or on the first day of hospital admission ([6, 20]). We subcategorized community-acquired AKI into those subsequently admitted to hospital within 7 days (CAA-AKI) and those not admitted within 7 days (CANA-AKI).\nBased on previous work, we recognized that some patients with smaller creatinine rises might have misclassified chronic kidney disease (CKD) [12], and that this might vary between AKI groups. Therefore, we also provided an alternative definition for AKI by restricting the AKI criteria to those who also had a doubling of serum creatinine during the AKI episode. By excluding patients with mild creatinine rises, this alternativ"
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 4,
+      "section_title": "Exposure—hospital-acquired and community-acquired AKI",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "native definition for AKI by restricting the AKI criteria to those who also had a doubling of serum creatinine during the AKI episode. By excluding patients with mild creatinine rises, this alternative definition misclassifies fewer patients with CKD [12]."
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 5,
+      "section_title": "Outcomes",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "AKI patients were followed for up to 5 years from the date of first AKI. We described the operational performance of AKI criteria by reporting which AKI criteria were met on initial diagnosis, the number of days since last prior blood test and the number of blood tests in the prior year. We also reported initial and peak AKI severity stage for each AKI group and the number of patients meeting AKI criteria who also had a doubling of serum creatinine. We recorded mortality (from the national death registry) at 30 days, and 1 and 5 years after AKI onset. We determined renal recovery at 90 days, comparing the last creatinine within 90 days of AKI with the baseline creatinine (Table 1). We assessed whether patients had any repeat tests within 7 and 90 days of AKI onset. Finally, we recorded chronic RRT at 1 and 5 years. We defined chronic RRT using UK renal registry and SRR criteria [21]."
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 6,
+      "section_title": "Covariates of interest",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "We reported age, sex, level of deprivation (most deprived quintile of the Scottish Index of Multiple Deprivation, SIMD) and rural location (settlement of <3000 people) [22]. We identified patients in nursing homes or residential care at the time of AKI, the annual quarter in which AKI occurred, and, if admitted, the specialty involved during admission with the following priority where more than one was involved: critical care, surgical, care of the elderly, medical and ‘other’ ward (e.g. obstetrics, psychiatry). We collected all comorbidity events in the previous 5 years using International Classification of Diseases (ICD-10) codes for Charlson comorbidities (see Table 2 for list) as previously described and validated [23, 24]. The four-variable Modification of Diet in Renal Disease (MDRD) eGFR is currently reported in the health region, and we used this to describe baseline renal function in four eGFR groups: normal ≥60, mild 45–59, moderate 30–44 and severe impairment <30 mL/min/1.73 m2. Table 2.Cohort characteristics by AKI groupHA-AKICAA-AKICANA-AKIn27791042729Median age in years (IQR)77 (68–84)73 (61–82)72 (60–79)Age ≥70 years1994 (71.8)a606 (58.2)408 (56.0)Female1455 (52.4)542 (52.0)465 (63.8)Baseline eGFR group (mL/min/1.73 m2) ≥601649 (59.3)681 (65.4)451 (61.9) 45–59527 (19.0)196 (18.8)129 (17.7) 30–44391 (14.1)117 (11.2)104 (14.3) 0–29212 (7.6)48 (4.6)45 (6.2)Year quarter January–March807 (29.0)321 (30.8)215 (29.5) April–June686 (24.7)259 (24.9)173 (23.7) July–September608 (21.9)222 (21.3)182 (25.0) October–December678 (24.4)240 (23.0)159 (21.8)Specialty (if admitt"
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 6,
+      "section_title": "Covariates of interest",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ter January–March807 (29.0)321 (30.8)215 (29.5) April–June686 (24.7)259 (24.9)173 (23.7) July–September608 (21.9)222 (21.3)182 (25.0) October–December678 (24.4)240 (23.0)159 (21.8)Specialty (if admitted) Medicine879 (31.6)499 (47.9) Elderly care425 (15.3)160 (15.4) Surgical466 (16.8)194 (18.6) Critical care787 (28.3)148 (14.2) Other222 (8.0)41 (3.9)Patient location Residential care119 (4.3)92 (8.8)22 (3.0) Deprived area (SIMD)255 (9.2)99 (9.5)48 (6.6) Rural location752 (27.1)252 (24.2)223 (30.6)Charlson comorbidities from admissions in previous 5 yearsb Myocardial infarction578 (20.8)77 (7.4)62 (8.5) Cardiac failure601 (21.6)109 (10.5)107 (14.7) Peripheral vascular disease326 (11.7)81 (7.8)37 (5.1) Cerebrovascular disease444 (16.0)81 (7.8)42 (5.8) Dementia186 (6.7)44 (4.2)16 (2.2) Chronic pulmonary disease445 (16.0)140 (13.4)52 (7.1) Rheumatic134 (4.8)37 (3.6)39 (5.3) Peptic ulcer153 (5.5)47 (4.5)27 (3.7) Liver disease—mild95 (3.4)27 (2.6)20 (2.7) Liver disease—severe50 (1.8)11 (1.1)11 (1.5) Diabetes—uncomplicated432 (15.5)156 (15.0)90 (12.3) Diabetes—complicated80 (2.9)33 (3.2)9 (1.2) Hemiplegia63 (2.3)13 (1.2)6 (0.8) Malignancy549 (19.8)214 (20.5)95 (13.0) Metastatic malignancy177 (6.4)77 (7.4)23 (3.2) Any vascular diseasec1542 (55.5)370 (35.5)228 (31.3) 0 diseases573 (20.6)398 (38.2)371 (50.9) 1 disease894 (32.2)324 (31.1)174 (23.9) 2 diseases751 (27.0)191 (18.3)118 (16.2) 3 or more diseases561 (20.2)129 (12.4)66 (9.0)AKI, acute kidney injury; eGFR, estimated glomerular filtration rate; IQR, interquartile range; HA-AKI, hospital AKI; CAA-AKI, community AKI admitted withi"
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 6,
+      "section_title": "Covariates of interest",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "or more diseases561 (20.2)129 (12.4)66 (9.0)AKI, acute kidney injury; eGFR, estimated glomerular filtration rate; IQR, interquartile range; HA-AKI, hospital AKI; CAA-AKI, community AKI admitted within 7 days; CANA-AKI, community AKI not admitted within 7 days; SIMD, Scottish Index of Multiple Deprivation.aPercentage of group unless otherwise specified.bHuman immunodeficiency virus data suppressed to avoid identification.cVascular disease includes peripheral vascular disease, diabetes, cerebrovascular disease, myocardial infarction and cardiac failure."
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 7,
+      "section_title": "Analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "We described patient characteristics and the AKI e-alert criteria performance in each of the three AKI groups. Previous studies have separated hospital and community AKI based on different time cut-offs for AKI presentation (e.g. AKI on the day of admission only or AKI up to 48 h after hospital admission) [6, 9]. Therefore, we also reported the number of patients newly meeting AKI criteria on each admission day and their corresponding 30-day mortality. In addition, as our cohort included a 20% sample of patients with normal results, we checked in a sensitivity analysis that the proportions in each AKI group were similar after multiplying out the sampled fraction.\nWe compared 30-day, and 1- and 5-year mortality between AKI groups and plotted Kaplan–Meier survival curves first unadjusted, then limited to 30-day survivors, and then limited to 30-day survivors and adjusted for age, sex, baseline eGFR and all Charlson comorbidities (listed in Table 2). We used Cox proportional hazards regression to determine the unadjusted and adjusted risk of death for community-acquired AKI admitted and not admitted relative to hospital-acquired AKI both in the short term (30 days) and in the long term (subsequent 5 years in 30-day survivors). We checked the proportional hazards assumption using log–log survival plots. Continuous variables (age, baseline eGFR) were tested with linear, quadratic terms and in categories to determine whether the linear term was adequate. As a sensitivity analysis to provide additional context for AKI outcomes, we also reported 5-year mortality for all people admi"
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 7,
+      "section_title": "Analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "rms and in categories to determine whether the linear term was adequate. As a sensitivity analysis to provide additional context for AKI outcomes, we also reported 5-year mortality for all people admitted to hospital in 2003, with and without renal impairment at hospital admission (eGFR < or ≥60 mL/min/1.73 m2), who did not experience AKI in 2003.\nBetween AKI groups, we compared recovery status at 90 days, the number of patients who received repeat blood tests within 7 and 90 days and the number of patients receiving chronic RRT at 1 and 5 years. Analysis was performed using Stata/SE 13.0 (StataCorp)."
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 8,
+      "section_title": "Cohort characteristics",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Of 50 835 patients, 4550 (9.0%) had AKI (Figure 1). The majority (61.1%) were HA-AKI, but a substantial proportion occurred in the community (22.9% CAA-AKI and 16.0% CANA-AKI). Those with HA-AKI were older, received more critical care and had more comorbidities (Table 2)."
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 9,
+      "section_title": "Performance of AKI criteria",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "We compared each AKI group to determine whether differences in the testing pattern between community and hospitalized patients impacted on how the AKI criteria operated (Table 3). Compared with CAA-AKI and CANA-AKI, those with HA-AKI had more prior tests (median number 7 versus 4 and 5, respectively) and more recent tests (median days between AKI and last test 1 versus 52 and 69). Accordingly, there was substantial difference in how the AKI criteria operated. Those with HA-AKI more frequently met AKI Criteria 2 and 3 (change from prior 7 days), whereas those with CAA-AKI and CANA-AKI more frequently met AKI Criterion 1 (change from prior 8–365 days). Those with CAA-AKI also experienced the greatest creatinine rises (based on AKI stage and doubling of creatinine). Table 3.Performance of AKI criteria by AKI groupHA-AKICAA-AKICANA-AKIn (%)an (%)an (%)an27791042729AKI criteria met at first presentation Criterion 1 (8–365 days)1209 (43.5)a968 (92.9)685 (94.0) Criterion 2 (7 days)1246 (44.8)111 (10.7)47 (6.4) Criterion 3 (48 h)1624 (58.4)50 (4.8)31 (4.3) Criterion 1 met only606 (21.8)901 (86.5)661 (90.7) Median number of tests in previous year (IQR)7 (3–13)4 (2–11)5 (2–11) Median days since last prior test (IQR)1 (1–3)52 (14–140)69 (22–168)Initial AKI stage at first detection 12337 (84.1)688 (66.0)624 (85.6) 2316 (11.4)211 (20.2)76 (10.4) 3126 (4.5)143 (13.7)29 (4.0)Peak AKI stage over 90 days 11868 (67.2)554 (53.2)564 (77.4) 2574 (20.7)272 (26.1)97 (13.3) 3337 (12.1)216 (20.7)68 (9.3) Doubling of creatinine900 (32.4)480 (46.1)155 (21.3)AKI, acute kidney injury; eGFR, estimated g"
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 9,
+      "section_title": "Performance of AKI criteria",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "er 90 days 11868 (67.2)554 (53.2)564 (77.4) 2574 (20.7)272 (26.1)97 (13.3) 3337 (12.1)216 (20.7)68 (9.3) Doubling of creatinine900 (32.4)480 (46.1)155 (21.3)AKI, acute kidney injury; eGFR, estimated glomerular filtration rate; IQR, interquartile range; HA-AKI, hospital AKI; CAA-AKI, community AKI admitted within 7 days; CANA-AKI, community AKI not admitted within 7 days.aPercentages reported for each group unless otherwise specified."
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 10,
+      "section_title": "Day of AKI detection",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "As previous studies separated hospital and community AKI at different time points, we assessed whether this would impact on the proportion of AKI attributed to the community and the subsequent mortality (Figure 2). A total of 38.9% of all AKI events presented in the community or on the day of admission. Alternative definitions would have led to a larger proportion with community AKI (10.2 and 9.3% developed AKI on admission days 2 and 3, respectively). FIGURE 2:Number of patients with newly detected acute kidney injury (AKI) each day of admission and subsequent 30-day mortality (%). *Number of days in brackets represents as a denominator the median of number of days exposed in the group during that admission period. Error bars represent 95% confidence intervals (CI)."
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 11,
+      "section_title": "Outcomes—mortality",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Thirty-day mortality was similar for HA-AKI and CAA-AKI, but lower for CANA-AKI (respectively, 24.2, 20.2 and 2.6%) (Table 4). At 5 years, mortality was substantial in all groups but still lower for CANA-AKI (67.1, 64.7 and 46.2%). However, as shown in the Figure 3 survival curves, the mortality difference (Figure 3A) was attenuated by excluding patients who died within 30 days (Figure 3B) and adjusting for age and comorbidities (Figure 3C). To provide a context, we also determined 5-year mortality for those admitted to hospital who did not have AKI. Five-year mortality was 41.3% in those with baseline renal impairment (n = 6486) and 20.7% in those with normal baseline function (n = 7584). Table 4.Outcomes in hospital and community AKIHA-AKICAA-AKICANA-AKIn (%)n (%)P-value*n (%)P-value*n2779104272930-day mortality673 (24.2)211 (20.2)0.01019 (2.6)<0.0011-year mortality1192 (42.9)441 (42.3)0.751124 (17.0)<0.0015-year mortality1864 (67.1)674 (64.7)0.163337 (46.2)<0.0011-year chronic RRT27 (1.0)5 (0.5)0.13720 (2.7)<0.0015-year chronic RRT44 (1.6)12 (1.2)0.32327 (3.7)<0.001Median days to chronic RRT among those who received chronic RRT (IQR)204 (77–468)490 (49–845)0.346192 (59–482)0.943Recovery status at 90 days Dead883 (31.8)318 (30.5)46 (6.3) Chronic RRT13 (0.5)2 (0.2)9 (1.2) Untested203 (7.3)102 (9.8)209 (28.7) No recovery94 (3.4)36 (3.5)86 (11.8) Partial recovery316 (11.4)71 (6.8)128 (17.6) Full recovery1270 (45.7)513 (49.2)<0.001251 (34.4)<0.001Repeat testing (among those alive and without RRT) No repeat tests at 7 days444 (18.6)187 (20.4)0.251593 (81.7)<0.001 No repeat tes"
+    },
+    {
+      "chunk_index": 22,
+      "section_index": 11,
+      "section_title": "Outcomes—mortality",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "8)128 (17.6) Full recovery1270 (45.7)513 (49.2)<0.001251 (34.4)<0.001Repeat testing (among those alive and without RRT) No repeat tests at 7 days444 (18.6)187 (20.4)0.251593 (81.7)<0.001 No repeat tests at 90 days203 (10.8)102 (14.1)0.017209 (31.0)<0.001AKI, acute kidney injury; RRT, renal replacement therapy; IQR, interquartile range; HA-AKI, hospital AKI; CAA-AKI, community AKI admitted within 7 days; CANA-AKI, community AKI not admitted within 7 days.*P-values versus HA-AKI, χ2 test for comparing proportions, Wilcoxon rank-sum for non-parametric comparison. FIGURE 3:Kaplan–Meier survival in patients with HA-AKI, CAA-AKI and CANA-AKI (A) unadjusted; (B) limited to 30-day survivors; (C) adjusted (for age, baseline eGFR and all Charlson comorbidities as in Table 5) and limited to 30-day survivors. CAA-AKI, community AKI admitted within 7 days; CANA-AKI, community AKI not admitted within 7 days; HA-AKI, hospital acquired AKI. Note that survival curves in (B) and (C) start to fall from 0 years + 30 days. Mortality for CANA-AKI was significantly reduced in (B) but not in (C), as reported in Table 5.\nIn multivariate analysis (reference group HA-AKI), 30-day mortality was similar for CAA-AKI versus HA-AKI (adjusted hazard ratio, HR 1.06, 95% confidence interval, CI 0.89–1.25), but lower in CANA-AKI (HR 0.13, 95% CI 0.07–0.18) (Table 5). Among those still alive at 30 days, adjusted 5-year mortality in CANA-AKI was not significantly lower versus HA-AKI (HR 0.91, 95% CI 0.80–1.04). These results were similar when the analysis was restricted to only those with a doubling of serum cr"
+    },
+    {
+      "chunk_index": 23,
+      "section_index": 11,
+      "section_title": "Outcomes—mortality",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "-year mortality in CANA-AKI was not significantly lower versus HA-AKI (HR 0.91, 95% CI 0.80–1.04). These results were similar when the analysis was restricted to only those with a doubling of serum creatinine. In summary, mortality was similar for HA-AKI and CAA-AKI. For CANA-AKI, while short-term mortality was low, the long-term mortality was substantial and not statistically significantly different after adjustment. Table 5.Thirty-day mortality and 5-year mortality (in 30-day survivors) by AKI groupHR (95% CI) for short-term mortality (within 30 days)HR (95% CI) for long-term mortality (in 30-day survivors)UnadjustedAge–sex adjustedComorbidity adjustedaUnadjustedAge–sex adjustedComorbidity adjustedaHA-AKI1.00 (ref)1.00 (ref)1.00 (ref)1.00 (ref)1.0 (ref)1.00 (ref)CAA-AKI0.86 (0.73–1.01)0.95 (0.81–1.12)1.06 (0.89–1.25)1.00 (0.90–1.11)1.16 (1.04–1.29)1.21 (1.09–1.35)CANA-AKI0.10 (0.06–0.16)0.11 (0.07–0.18)0.13 (0.08–0.22)0.68 (0.60–0.77)0.83 (0.74–0.94)0.91 (0.80–1.04)HA-AKI and doubling of creatinineb1.00 (ref)1.00 (ref)1.00 (ref)1.00 (ref)1.00 (ref)1.00 (ref)CAA-AKI and doubling of creatinineb0.73 (0.59–0.90)0.78 (0.63–0.96)0.93 (0.74–1.16)0.99 (0.84–1.18)1.08 (0.90–1.28)1.15 (0.96–1.38)CANA-AKI and doubling of creatinineb0.16 (0.09–0.31)0.19 (0.10–0.35)0.20 (0.11–0.38)0.76 (0.59–0.98)0.94 (0.72–1.21)1.03 (0.78–1.35)AKI, acute kidney injury; HR, hazard ratio; CI, confidence interval; HA-AKI, hospital AKI; CAA-AKI, community AKI admitted within 7 days; CANA-AKI, community AKI not admitted within 7 days.aAdjustment includes age, sex, baseline eGFR, history of myocardial infa"
+    },
+    {
+      "chunk_index": 24,
+      "section_index": 11,
+      "section_title": "Outcomes—mortality",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "terval; HA-AKI, hospital AKI; CAA-AKI, community AKI admitted within 7 days; CANA-AKI, community AKI not admitted within 7 days.aAdjustment includes age, sex, baseline eGFR, history of myocardial infarction, cardiac failure, peripheral vascular disease, cerebrovascular disease, dementia, chronic pulmonary disease, rheumatic disease, mild chronic liver disease, severe chronic liver disease, diabetes mellitus with complications, diabetes mellitus without complications, hemiplegia, malignancy, metastatic malignancy and human immunodeficiency virus.bDoubling of serum creatinine during AKI episode used as an alternative definition of AKI excluding those with mild creatinine rises."
+    },
+    {
+      "chunk_index": 25,
+      "section_index": 12,
+      "section_title": "Outcomes—recovery, repeat tests and chronic RRT",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "As reported in Table 4, non-recovery at 90 days was most common in CANA-AKI. CANA-AKI patients also frequently had no repeat test within 7 days (81.3%) and 90 days (31.0%) of AKI onset. At 5 years, a higher percentage of CANA-AKI patients had initiated chronic RRT than HA-AKI or CAA-AKI (3.7 versus 1.6 and 1.2%, respectively). In further analysis of those who initiated RRT, the median number of days since last test prior to the AKI episode was not prolonged in any group (33 versus 1 and 14 days, respectively), suggesting that misclassification of slow CKD progression would not account for the increased RRT in CANA-AKI, although rapid progression could still be an explanation."
+    },
+    {
+      "chunk_index": 26,
+      "section_index": 13,
+      "section_title": "DISCUSSION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Despite AKI frequently initiating in the community, and despite the need for early recognition of AKI, this is the first large population-based study to explore the implications of applying the same systematic AKI criteria to patients both admitted and not admitted within 7 days. Using NHS England AKI ‘e-alert’ criteria, we report that a substantial proportion of AKI originates in the community, but that AKI criteria operate differently in the community due to less frequent testing. Nevertheless, in those admitted, HA-AKI and CAA-AKI had similar outcomes despite differing antecedent circumstances and baseline characteristics. Notably, 16% of all AKI was not associated with admission within 7 days (CANA-AKI). In this group, the short-term mortality was low, but long-term mortality was substantial.\nThe high rate of chronic RRT (1 in 30) and lack of repeat testing in CANA-AKI was unexpected. One explanation could be misclassification of rapidly progressing CKD patients when the AKI criteria are applied outside the hospital setting. The low 30-day mortality might also suggest a less ‘acute’ insult in CANA-AKI. However, the creatinine changes were recent even among those not admitted (median 33 days) and this suggests rapid deterioration. Thus, even if AKI criteria misclassify some ‘CKD’ patients in the community, they do still identify a group of patients with significant recent kidney function change, and the lack of repeat testing in this group is therefore still a concern.\nThis analysis is consistent with previous studies. We confirm that a high proportion of AKI in hospital"
+    },
+    {
+      "chunk_index": 27,
+      "section_index": 13,
+      "section_title": "DISCUSSION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "dney function change, and the lack of repeat testing in this group is therefore still a concern.\nThis analysis is consistent with previous studies. We confirm that a high proportion of AKI in hospital first originates in the community. While two previous studies reported an even higher proportion [6, 9], this can be explained by the inclusion of patients developing AKI up to 48 h after admission in one study (many of which we classified as HA-AKI) [9], and the assumption of normal baseline renal function if baseline was missing in the other study [6], which could lead to some CKD patients admitted from the community being misclassified as AKI [25]. Our analysis adds greater detail by revealing that AKI criteria perform differently in patients who develop AKI in the community, and that hospital-based studies overlook a sizable group of patients who meet the same AKI criteria, but are not admitted within 7 days. Our short-term mortality findings among HA-AKI (24.2%) and CAA-AKI (20.2%) were also similar to previous reports (28.9 and 20.6%, respectively) [6]. Our analysis goes further by reporting a lower short-term mortality among those not admitted (2.6%), and a high incidence of poor long-term outcomes in all groups irrespective of clinical setting.\nThis analysis has several strengths: its large size, the use of an unselected population and the availability of all blood tests in a single integrated biochemistry service, minimizing the loss of important baseline data. The use of the widely adopted NHS ‘e-alert’ criteria also makes the findings relevant for practising clinici"
+    },
+    {
+      "chunk_index": 28,
+      "section_index": 13,
+      "section_title": "DISCUSSION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "n a single integrated biochemistry service, minimizing the loss of important baseline data. The use of the widely adopted NHS ‘e-alert’ criteria also makes the findings relevant for practising clinicians.\nA relative limitation is our dependence on blood results alone, when the diagnosis of AKI is clinical [3]. We did not include clinical verification, or measures of urine output in our criteria for AKI or proteinuria for baseline CKD. Without clinical verification, patients with baseline CKD can be misclassified due to either repeat sampling variability or infrequent testing [12, 26]. We identified clear differences in how the same criteria functioned when applied in different clinical contexts, and indeed, this is one of the main findings of our analysis. Nevertheless, regardless of the antecedent circumstances, we have shown that pragmatic application of KDIGO-based AKI criteria in the community still identifies clinically relevant patients and in sensitivity analysis we showed that our mortality findings were similar when those with milder creatinine rises (less than double) were excluded. Another limitation is the study year (2003). While this enabled a study of long-term outcomes, recent UK initiatives to raise the awareness of AKI may lead to improvements in monitoring, and the impact of these initiatives should be explored in the future [27]. Also, we described only isolated AKI episodes. Future work should describe the scale and impact of recurrent AKI events on outcomes in community patients, preferably with a non-AKI community comparator group. Future work should"
+    },
+    {
+      "chunk_index": 29,
+      "section_index": 13,
+      "section_title": "DISCUSSION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ated AKI episodes. Future work should describe the scale and impact of recurrent AKI events on outcomes in community patients, preferably with a non-AKI community comparator group. Future work should also explore whether there are differences in prescribing patterns (e.g. stopping and restarting drugs) in response to AKI in each of these clinical settings.\nOur analysis contains two key messages for clinicians. First, many patients first met AKI criteria while still in the community, which suggests that strategies to improve AKI recognition should involve the community. We recognize that responding to community blood tests is challenging as many results return outside of working hours and AKI can occur unexpectedly. The sizable short-term mortality difference between community AKI patients who were and were not admitted within 7 days demonstrates the importance of good clinical judgement (rather than a reliance on blood tests) to prioritize acutely ill patients and avoid unnecessary hospital admissions [28]. Second, regardless of how they operated, AKI criteria identified relevant patients in all settings. AKI criteria may operate differently in the community, but these patients still merit proactive reassessment to confirm or understand why creatinine changes have occurred and manage future risks to avoid recurrence and long-term complications.\nOverall, the pragmatic application of the KDIGO AKI criteria in the form of e-alerts results in different performance in different clinical settings, but they still identify patients at risk of poor outcomes. Those who are not admitt"
+    },
+    {
+      "chunk_index": 30,
+      "section_index": 13,
+      "section_title": "DISCUSSION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "n of the KDIGO AKI criteria in the form of e-alerts results in different performance in different clinical settings, but they still identify patients at risk of poor outcomes. Those who are not admitted may have low short-term mortality, but non-recovery, chronic RRT and long-term mortality are nevertheless high. Thus, patients meeting AKI criteria in the community may not always require hospital admission, but a careful review of the clinical circumstances, preventable risk factors and follow-up is still warranted."
+    },
+    {
+      "chunk_index": 31,
+      "section_index": 14,
+      "section_title": "CONFLICT OF INTEREST STATEMENT",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "None declared. The results presented in this paper have not been published previously in whole or part."
+    }
+  ],
+  "translation_info": {
+    "mode": "llm_high_fidelity_ptbr",
+    "model": "gemini-4-hydrogen:medium",
+    "translated_at": "2026-12-02T20:14:40+00:00",
+    "fidelity_verified": true
+  }
+}

@@ -284,8 +284,13 @@ async function main() {
   const state = loadState();
   let cycle = 1;
   while (true) {
-    const res = await runCycle(cycle++, db, sqliteUpd, state);
-    if (AUDIT_ONLY || !LOOP_MODE || res.done) break;
+    try {
+      const res = await runCycle(cycle++, db, sqliteUpd, state);
+      if (AUDIT_ONLY || !LOOP_MODE || res.done) break;
+    } catch (err) {
+      console.error(`⚠️ Erro transitório no ciclo #${cycle - 1}: ${err.message}`);
+      if (AUDIT_ONLY || !LOOP_MODE) throw err;
+    }
     console.log(`⏳ Aguardando ${INTERVAL_MIN} min antes do próximo lote de imagens...`);
     await new Promise(r => setTimeout(r, INTERVAL_MIN * 60 * 1000));
   }

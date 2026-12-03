@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T19:33:21+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "b771a65cf777cdeb9b78da3190865ca5f24bb221fcec1a64a1da869e122dda7a",
+  "page_count": 1,
+  "character_count": 288,
+  "metadata": {
+    "id": "gl_dir_p0_02",
+    "checklist_id": "DIR-P0-02",
+    "slug": "dir-p0-02-esc-aha-guidelines-for-the-management-of-elevated-blood-pressure-and-hypertension",
+    "title": "2024 ESC Guidelines for the management of elevated blood pressure and hypertension: what is new in pharmacotherapy?",
+    "organization": "ESC / AHA-ACC",
+    "category": "sociedade_internacional",
+    "priority": "P0",
+    "target_edition": "2024/2025",
+    "original_language": "en",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11805683/",
+    "doi": "10.1093/ehjcvp/pvae084",
+    "especialidade": "Clínica Médica",
+    "tema": "Cardiologia",
+    "local_pdf_path": null,
+    "title_ptbr": "2024 ESC Guidelines for the management of elevated blood pressure and hypertension: what is new in pharmacotherapy?"
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Conflitos de interesse",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "O Dr. McCarthy recebe apoio de um Prêmio de Desenvolvimento de Carreira do National Heart, Lung, and Blood Institute (K23HL167659) e recebeu taxas de consultoria/honorários da Roche Diagnostic, Abbott Laboratories, New Amsterdam Pharma e HeartFlow, Inc. Os demais autores não têm nada a declarar."
+    }
+  ],
+  "tables": [],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Conflicts of interest",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Dr McCarthy is supported by a National Heart, Lung, And Blood Institute Career Development Award (K23HL167659) and has received consulting fees/honorarium from Roche Diagnostic, Abbott Laboratories, New Amsterdam Pharma, and HeartFlow, Inc. The remaining authors have nothing to disclose."
+    }
+  ],
+  "translation_info": {
+    "mode": "llm_high_fidelity_ptbr",
+    "model": "gemini-4-hydrogen:medium",
+    "translated_at": "2026-12-02T20:04:13+00:00",
+    "fidelity_verified": true
+  }
+}

@@ -279,7 +279,7 @@ export const TabAvailabilityProvider: React.FC<{ children: React.ReactNode }> = 
     if (cleanPath.startsWith('/flashcards')) {
       return PLATFORM_TABS.find((t) => t.key === 'flashcards');
     }
-    if (cleanPath.startsWith('/resumos')) {
+    if (cleanPath.startsWith('/materiais') || cleanPath.startsWith('/resumos')) {
       return PLATFORM_TABS.find((t) => t.key === 'resumos');
     }
     if (cleanPath.startsWith('/listas')) {

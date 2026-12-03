@@ -1,7 +1,7 @@
 {
   "version": "1.2.0",
-  "generated_at": "2026-12-02T19:18:47+00:00",
-  "reference_date": "2026-12-02",
+  "generated_at": "2026-12-03T03:09:21+00:00",
+  "reference_date": "2026-12-03",
   "coverage_audit": {
     "total_registry_guidelines": 115,
     "taxonomy_total_themes": 95,
@@ -284,9 +284,9 @@
       "tema": "Cardiologia",
       "official_portal": "https://www.portal.cardiol.br/diretrizes",
       "org_key": "SBC",
-      "status": "ready_to_upload",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-02",
@@ -300,9 +300,9 @@
       "tema": "Cardiologia",
       "official_portal": "https://www.escardio.org/Guidelines",
       "org_key": "ESC",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-03",
@@ -316,9 +316,9 @@
       "tema": "Endocrinologia e Metabologia",
       "official_portal": "https://diretriz.diabetes.org.br/",
       "org_key": "SBD",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-04",
@@ -332,7 +332,7 @@
       "tema": "Endocrinologia e Metabologia",
       "official_portal": "https://diabetesjournals.org/care",
       "org_key": "ADA",
-      "status": "pending",
+      "status": "paywall_manual",
       "local_pdf_path": null,
       "uploaded_at": null
     },
@@ -348,9 +348,9 @@
       "tema": "Cardiologia",
       "official_portal": "https://www.portal.cardiol.br/diretrizes",
       "org_key": "SBC",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-06",
@@ -364,9 +364,9 @@
       "tema": "Cardiologia",
       "official_portal": "https://www.portal.cardiol.br/diretrizes",
       "org_key": "SBC",
-      "status": "ready_to_upload",
+      "status": "uploaded",
       "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P0\\DIR-P0-06_dir-p0-06-diretriz-brasileira-de-insuficienci_931badf4.pdf",
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-07",
@@ -380,9 +380,9 @@
       "tema": "Cardiologia",
       "official_portal": "https://www.portal.cardiol.br/diretrizes",
       "org_key": "SBC",
-      "status": "ready_to_upload",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-08",
@@ -396,9 +396,9 @@
       "tema": "Imunizações",
       "official_portal": "https://www.gov.br/saude/pt-br/vacinacao/calendario",
       "org_key": "MS",
-      "status": "ready_to_upload",
+      "status": "uploaded",
       "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P0\\DIR-P0-08_dir-p0-08-calendario-nacional-de-vacinacao-pn_3395abd5.pdf",
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-09",
@@ -412,9 +412,9 @@
       "tema": "Infectologia",
       "official_portal": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue",
       "org_key": "MS",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P0\\DIR-P0-09_dir-p0-09-manual-de-diagnostico-e-manejo-clin_2dcb72fb.pdf",
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-10",
@@ -428,9 +428,9 @@
       "tema": "Infecções Genitais e ISTs",
       "official_portal": "https://www.gov.br/conitec/pt-br",
       "org_key": "MS",
-      "status": "ready_to_upload",
+      "status": "uploaded",
       "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P0\\DIR-P0-10_dir-p0-10-pcdt-para-atencao-integral-as-pesso_b40f0a2c.pdf",
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-11",
@@ -444,9 +444,9 @@
       "tema": "Infectologia",
       "official_portal": "https://www.gov.br/aids/pt-br/central-de-conteudo/pcdts",
       "org_key": "MS",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P0\\DIR-P0-11_dir-p0-11-pcdt-manejo-da-infeccao-pelo-hiv-em_7c130382.pdf",
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-12",
@@ -460,9 +460,9 @@
       "tema": "Infectologia",
       "official_portal": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/t/tuberculose",
       "org_key": "MS",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P0\\DIR-P0-12_dir-p0-12-manual-de-recomendacoes-para-o-cont_7578aba6.pdf",
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-13",
@@ -476,9 +476,9 @@
       "tema": "Oncologia Ginecológica",
       "official_portal": "https://www.gov.br/inca/pt-br",
       "org_key": "INCA",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-14",
@@ -492,7 +492,7 @@
       "tema": "Mastologia",
       "official_portal": "https://www.gov.br/inca/pt-br",
       "org_key": "INCA",
-      "status": "pending",
+      "status": "paywall_manual",
       "local_pdf_path": null,
       "uploaded_at": null
     },
@@ -508,9 +508,9 @@
       "tema": "Pneumologia",
       "official_portal": "https://ginasthma.org/reports/",
       "org_key": "SBPT",
-      "status": "paywall_manual",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-16",
@@ -524,9 +524,9 @@
       "tema": "Pneumologia",
       "official_portal": "https://goldcopd.org/gold-reports/",
       "org_key": "SBPT",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-17",
@@ -540,9 +540,9 @@
       "tema": "Nefrologia",
       "official_portal": "https://kdigo.org/guidelines/",
       "org_key": "KDIGO",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-18",
@@ -556,9 +556,9 @@
       "tema": "Medicina Intensiva",
       "official_portal": "https://www.sccm.org/SurvivingSepsisCampaign",
       "org_key": "SSC",
-      "status": "ready_to_upload",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-19",
@@ -572,9 +572,9 @@
       "tema": "Trauma e Emergência Cirúrgica",
       "official_portal": "https://www.facs.org/quality-programs/trauma/education/advanced-trauma-life-support/",
       "org_key": "ATLS",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P0\\DIR-P0-19_dir-p0-19-atls-advanced-trauma-life-support-a_fccc53d6.pdf",
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-20",
@@ -588,9 +588,9 @@
       "tema": "Medicina de Emergência",
       "official_portal": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines",
       "org_key": "AHA",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-21",
@@ -604,9 +604,9 @@
       "tema": "Síndromes Hipertensivas na Gestação",
       "official_portal": "https://www.febrasgo.org.br/",
       "org_key": "FEBRASGO",
-      "status": "paywall_manual",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-22",
@@ -620,7 +620,7 @@
       "tema": "Puerpério e Lactação",
       "official_portal": "https://www.febrasgo.org.br/",
       "org_key": "FEBRASGO",
-      "status": "pending",
+      "status": "paywall_manual",
       "local_pdf_path": null,
       "uploaded_at": null
     },
@@ -636,9 +636,9 @@
       "tema": "Assistência Pré-Natal",
       "official_portal": "https://www.gov.br/saude/pt-br",
       "org_key": "MS",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P0\\DIR-P0-23_dir-p0-23-manual-de-gestacao-de-alto-risco-ca_a09c39c0.pdf",
+      "uploaded_at": "2026-12-03T03:07:59+00:00"
     },
     {
       "id": "DIR-P0-24",
@@ -652,9 +652,9 @@
       "tema": "Neonatologia",
       "official_portal": "https://www.sbp.com.br/reanimacao/",
       "org_key": "SBP",
-      "status": "ready_to_upload",
+      "status": "uploaded",
       "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P0\\DIR-P0-24_dir-p0-24-diretrizes-de-reanimacao-neonatal-3_5dfd69f8.pdf",
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-25",
@@ -668,9 +668,9 @@
       "tema": "Vigilância em Saúde",
       "official_portal": "https://www.gov.br/saude/pt-br/composicao/svsa",
       "org_key": "MS",
-      "status": "ready_to_upload",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-26",
@@ -684,9 +684,9 @@
       "tema": "Vigilância em Saúde",
       "official_portal": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa",
       "org_key": "MS",
-      "status": "ready_to_upload",
-      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P0\\DIR-P0-26_dir-p0-26-guia-de-vigilancia-em-saude-volume-_b941a38f.pdf",
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P0\\DIR-P0-26_dir-p0-26-guia-de-vigilancia-em-saude-volume-_ee919eb7.pdf",
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-27",
@@ -700,9 +700,9 @@
       "tema": "Infecções na Gestação",
       "official_portal": "https://www.gov.br/aids/pt-br/central-de-conteudo/pcdts",
       "org_key": "MS",
-      "status": "ready_to_upload",
-      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P0\\DIR-P0-27_dir-p0-27-pcdt-de-prevencao-da-transmissao-ve_b40f0a2c.pdf",
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": null,
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-28",
@@ -716,9 +716,9 @@
       "tema": "Cardiologia",
       "official_portal": "https://www.escardio.org/Guidelines",
       "org_key": "ESC",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-29",
@@ -732,9 +732,9 @@
       "tema": "Legislação Sanitária e SUS",
       "official_portal": "https://www.gov.br/saude/pt-br",
       "org_key": "MS",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P0\\DIR-P0-29_dir-p0-29-legislacao-estruturante-do-sus-cf-8_7aeaf082.pdf",
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-30",
@@ -748,9 +748,9 @@
       "tema": "Hemorragias da Primeira Metade",
       "official_portal": "https://www.febrasgo.org.br/",
       "org_key": "FEBRASGO",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P0-31",
@@ -764,7 +764,7 @@
       "tema": "Hemorragias da Segunda Metade",
       "official_portal": "https://www.febrasgo.org.br/",
       "org_key": "FEBRASGO",
-      "status": "pending",
+      "status": "paywall_manual",
       "local_pdf_path": null,
       "uploaded_at": null
     },
@@ -796,9 +796,9 @@
       "tema": "Pneumologia",
       "official_portal": "https://sbpt.org.br/portal/diretrizes/",
       "org_key": "SBPT",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-02",
@@ -812,9 +812,9 @@
       "tema": "Pneumologia",
       "official_portal": "https://www.escardio.org/Guidelines",
       "org_key": "ESC",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-03",
@@ -828,9 +828,9 @@
       "tema": "Neurologia",
       "official_portal": "https://www.abneuro.org.br/",
       "org_key": "ABN",
-      "status": "paywall_manual",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-04",
@@ -844,9 +844,9 @@
       "tema": "Cardiologia",
       "official_portal": "https://www.portal.cardiol.br/diretrizes",
       "org_key": "SBC",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-05",
@@ -860,9 +860,9 @@
       "tema": "Hepatologia",
       "official_portal": "https://sbhepatologia.org.br/",
       "org_key": "SBH",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P1\\DIR-P1-05_dir-p1-05-pcdt-hepatites-virais-b-c-e-delta-d_85834df7.pdf",
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-06",
@@ -876,9 +876,9 @@
       "tema": "Gastroenterologia",
       "official_portal": "https://gi.org/guidelines/",
       "org_key": "SBH",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-07",
@@ -892,9 +892,9 @@
       "tema": "Endocrinologia e Metabologia",
       "official_portal": "https://www.endocrino.org.br/",
       "org_key": "SBEM",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-08",
@@ -908,9 +908,9 @@
       "tema": "Abdome Agudo",
       "official_portal": "https://www.wses.org.uk/guidelines/",
       "org_key": "ATLS",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-09",
@@ -924,9 +924,9 @@
       "tema": "Perioperatório e Metabologia",
       "official_portal": "https://www.portal.cardiol.br/diretrizes",
       "org_key": "SBC",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-10",
@@ -940,7 +940,7 @@
       "tema": "Parede Abdominal e Hérnias",
       "official_portal": "https://cbc.org.br/",
       "org_key": "ATLS",
-      "status": "pending",
+      "status": "paywall_manual",
       "local_pdf_path": null,
       "uploaded_at": null
     },
@@ -956,7 +956,7 @@
       "tema": "Planejamento Familiar e Contracepção",
       "official_portal": "https://www.who.int/publications",
       "org_key": "WHO",
-      "status": "pending",
+      "status": "paywall_manual",
       "local_pdf_path": null,
       "uploaded_at": null
     },
@@ -972,9 +972,9 @@
       "tema": "Endometriose e Dor Pélvica",
       "official_portal": "https://www.febrasgo.org.br/",
       "org_key": "FEBRASGO",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-13",
@@ -988,9 +988,9 @@
       "tema": "Climatério e Menopausa",
       "official_portal": "https://www.febrasgo.org.br/",
       "org_key": "FEBRASGO",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-14",
@@ -1004,9 +1004,9 @@
       "tema": "Parto e Assistência Obstétrica",
       "official_portal": "https://www.gov.br/conitec/pt-br",
       "org_key": "MS",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P1\\DIR-P1-14_dir-p1-14-diretriz-nacional-de-assistencia-ao_0f823962.pdf",
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-15",
@@ -1020,9 +1020,9 @@
       "tema": "Intercorrências Clínicas na Gestação",
       "official_portal": "https://www.febrasgo.org.br/",
       "org_key": "FEBRASGO",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-16",
@@ -1036,9 +1036,9 @@
       "tema": "Puericultura e Nutrição",
       "official_portal": "https://www.sbp.com.br/documentos-cientificos/",
       "org_key": "SBP",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P1\\DIR-P1-16_dir-p1-16-documentos-cientificos-sbp-aleitame_6d1ef727.pdf",
+      "uploaded_at": "2026-12-03T03:04:27+00:00"
     },
     {
       "id": "DIR-P1-17",
@@ -1052,9 +1052,9 @@
       "tema": "Pneumologia Pediátrica",
       "official_portal": "https://www.sbp.com.br/documentos-cientificos/",
       "org_key": "SBP",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-18",
@@ -1068,9 +1068,9 @@
       "tema": "Neonatologia",
       "official_portal": "https://www.sbp.com.br/documentos-cientificos/",
       "org_key": "SBP",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-19",
@@ -1084,9 +1084,9 @@
       "tema": "Infectologia Pediátrica",
       "official_portal": "https://www.sbp.com.br/documentos-cientificos/",
       "org_key": "SBP",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-20",
@@ -1100,9 +1100,9 @@
       "tema": "Infectologia",
       "official_portal": "https://www.gov.br/saude/pt-br",
       "org_key": "MS",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P1\\DIR-P1-20_dir-p1-20-pcdt-hanseniase-leishmanioses-malar_b941a38f.pdf",
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-21",
@@ -1116,9 +1116,9 @@
       "tema": "Infectologia",
       "official_portal": "https://www.idsociety.org/practice-guideline/",
       "org_key": "SBI",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-22",
@@ -1132,9 +1132,9 @@
       "tema": "Atenção Primária à Saúde",
       "official_portal": "https://www.gov.br/saude/pt-br",
       "org_key": "MS",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-23",
@@ -1148,9 +1148,9 @@
       "tema": "Ética Médica e Bioética",
       "official_portal": "https://portal.cfm.org.br/",
       "org_key": "MS",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P1\\DIR-P1-23_dir-p1-23-codigo-de-etica-medica-cfm-resoluco_b5786e41.pdf",
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-24",
@@ -1164,8 +1164,8 @@
       "tema": "Saúde do Trabalhador",
       "official_portal": "https://www.gov.br/saude/pt-br",
       "org_key": "MS",
-      "status": "ready_to_upload",
-      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P1\\DIR-P1-24_dir-p1-24-lista-de-doencas-relacionadas-ao-tr_b8f2f77b.pdf",
+      "status": "paywall_manual",
+      "local_pdf_path": null,
       "uploaded_at": null
     },
     {
@@ -1180,9 +1180,9 @@
       "tema": "Urologia",
       "official_portal": "https://uroweb.org/guidelines",
       "org_key": "SBU",
-      "status": "ready_to_upload",
-      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P1\\DIR-P1-25_dir-p1-25-diretrizes-sbu-eau-aua-litiase-urin_7f4ab51a.pdf",
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": null,
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-26",
@@ -1196,9 +1196,9 @@
       "tema": "Medicina Intensiva",
       "official_portal": "https://amib.org.br/",
       "org_key": "SSC",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T03:04:27+00:00"
     },
     {
       "id": "DIR-P1-27",
@@ -1212,9 +1212,9 @@
       "tema": "Vitalidade e Sofrimento Fetal",
       "official_portal": "https://www.febrasgo.org.br/",
       "org_key": "FEBRASGO",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-28",
@@ -1228,9 +1228,9 @@
       "tema": "Prematuridade e Amniorrexe",
       "official_portal": "https://www.febrasgo.org.br/",
       "org_key": "FEBRASGO",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-29",
@@ -1244,9 +1244,9 @@
       "tema": "Sangramento e Patologias Benignas",
       "official_portal": "https://www.febrasgo.org.br/",
       "org_key": "FEBRASGO",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-30",
@@ -1260,9 +1260,9 @@
       "tema": "Ginecologia Endócrina",
       "official_portal": "https://www.febrasgo.org.br/",
       "org_key": "FEBRASGO",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-31",
@@ -1276,9 +1276,9 @@
       "tema": "Sexualidade e Violência Sexual",
       "official_portal": "https://www.gov.br/saude/pt-br",
       "org_key": "MS",
-      "status": "ready_to_upload",
-      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P1\\DIR-P1-31_dir-p1-31-norma-tecnica-ms-prevencao-e-tratam_b8f2f77b.pdf",
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P1\\DIR-P1-31_dir-p1-31-norma-tecnica-ms-prevencao-e-tratam_537ca75f.pdf",
+      "uploaded_at": "2026-12-03T03:04:27+00:00"
     },
     {
       "id": "DIR-P1-32",
@@ -1292,9 +1292,9 @@
       "tema": "Gastroenterologia Pediátrica",
       "official_portal": "https://www.sbp.com.br/documentos-cientificos/",
       "org_key": "SBP",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-33",
@@ -1308,9 +1308,9 @@
       "tema": "Nefrologia Pediátrica",
       "official_portal": "https://www.sbp.com.br/documentos-cientificos/",
       "org_key": "SBP",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T03:04:27+00:00"
     },
     {
       "id": "DIR-P1-34",
@@ -1324,9 +1324,9 @@
       "tema": "Técnica Cirúrgica e Infecção",
       "official_portal": "https://www.gov.br/anvisa/pt-br",
       "org_key": "MS",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-35",
@@ -1340,9 +1340,9 @@
       "tema": "Queimaduras e Cirurgia Plástica",
       "official_portal": "https://www.gov.br/saude/pt-br",
       "org_key": "MS",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P1\\DIR-P1-35_dir-p1-35-manual-ms-sbq-isbi-cartilha-e-diret_4b69e98c.pdf",
+      "uploaded_at": "2026-12-03T03:07:59+00:00"
     },
     {
       "id": "DIR-P1-36",
@@ -1356,7 +1356,7 @@
       "tema": "Cirurgia Hepatobiliar e Esplênica",
       "official_portal": "https://sbhepatologia.org.br/",
       "org_key": "SBH",
-      "status": "pending",
+      "status": "paywall_manual",
       "local_pdf_path": null,
       "uploaded_at": null
     },
@@ -1372,9 +1372,9 @@
       "tema": "Coloproctologia e Intestino Delgado",
       "official_portal": "https://sbcp.org.br/",
       "org_key": "ATLS",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-38",
@@ -1388,9 +1388,9 @@
       "tema": "Cirurgia Oncológica",
       "official_portal": "https://www.sboc.org.br/diretrizes",
       "org_key": "INCA",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-39",
@@ -1404,9 +1404,9 @@
       "tema": "Políticas e Redes Assistenciais",
       "official_portal": "https://www.gov.br/saude/pt-br",
       "org_key": "MS",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P1\\DIR-P1-39_dir-p1-39-politicas-e-redes-de-atencao-a-saud_36478f13.pdf",
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-40",
@@ -1420,9 +1420,9 @@
       "tema": "Epidemiologia Clínica e Rastreamento",
       "official_portal": "https://www.uspreventiveservicestaskforce.org/",
       "org_key": "MS",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P1\\DIR-P1-40_dir-p1-40-caderno-de-atencao-primaria-ms-rast_29e31194.pdf",
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P1-41",
@@ -1436,9 +1436,9 @@
       "tema": "Medicina Legal e Documentação",
       "official_portal": "https://www.gov.br/saude/pt-br",
       "org_key": "MS",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P1\\DIR-P1-41_dir-p1-41-manual-de-preenchimento-da-declarac_f41f5aec.pdf",
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-01",
@@ -1452,9 +1452,9 @@
       "tema": "Reumatologia",
       "official_portal": "https://www.reumatologia.org.br/",
       "org_key": "SBR",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-02",
@@ -1468,9 +1468,9 @@
       "tema": "Nefrologia",
       "official_portal": "https://kdigo.org/guidelines/",
       "org_key": "KDIGO",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-03",
@@ -1484,9 +1484,9 @@
       "tema": "Hematologia",
       "official_portal": "https://abhh.org.br/",
       "org_key": "ABHH",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-04",
@@ -1500,9 +1500,9 @@
       "tema": "Oncologia Clínica",
       "official_portal": "https://www.sboc.org.br/diretrizes",
       "org_key": "INCA",
-      "status": "ready_to_upload",
-      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P2\\DIR-P2-04_dir-p2-04-diretrizes-sboc-nccn-esmo-cancer-co_d50f5b38.pdf",
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": null,
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-05",
@@ -1516,9 +1516,9 @@
       "tema": "Psiquiatria",
       "official_portal": "https://www.abp.org.br/",
       "org_key": "ABP",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-06",
@@ -1532,9 +1532,9 @@
       "tema": "Neurologia",
       "official_portal": "https://www.abneuro.org.br/",
       "org_key": "ABN",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-07",
@@ -1548,9 +1548,9 @@
       "tema": "Dermatologia",
       "official_portal": "https://www.sbd.org.br/",
       "org_key": "SBDerm",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-08",
@@ -1564,9 +1564,9 @@
       "tema": "Geriatria",
       "official_portal": "https://sbgg.org.br/",
       "org_key": "MS",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-09",
@@ -1596,9 +1596,9 @@
       "tema": "Alergia e Imunologia",
       "official_portal": "https://asbai.org.br/",
       "org_key": "SBP",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-11",
@@ -1612,9 +1612,9 @@
       "tema": "Cirurgia Vascular",
       "official_portal": "https://sbacv.org.br/",
       "org_key": "ATLS",
-      "status": "ready_to_upload",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-12",
@@ -1628,9 +1628,9 @@
       "tema": "Cirurgia Esofagogástrica e Bariátrica",
       "official_portal": "https://www.sbcbm.org.br/",
       "org_key": "ATLS",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-13",
@@ -1644,9 +1644,9 @@
       "tema": "Anestesiologia e Via Aérea",
       "official_portal": "https://www.sbahq.org/",
       "org_key": "ATLS",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-14",
@@ -1660,9 +1660,9 @@
       "tema": "Ortopedia e Traumatologia",
       "official_portal": "https://sbot.org.br/",
       "org_key": "SBOT",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-15",
@@ -1676,9 +1676,9 @@
       "tema": "Otorrinolaringologia",
       "official_portal": "https://aborlccf.org.br/",
       "org_key": "MS",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-16",
@@ -1692,9 +1692,9 @@
       "tema": "Toxicologia Clínica",
       "official_portal": "https://www.gov.br/saude/pt-br",
       "org_key": "MS",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-17",
@@ -1708,9 +1708,9 @@
       "tema": "Uroginecologia",
       "official_portal": "https://www.febrasgo.org.br/",
       "org_key": "FEBRASGO",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-18",
@@ -1724,9 +1724,9 @@
       "tema": "Transplantes de Órgãos Sólidos",
       "official_portal": "https://site.abto.org.br/",
       "org_key": "MS",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-19",
@@ -1756,9 +1756,9 @@
       "tema": "Oftalmologia",
       "official_portal": "https://www.cbo.net.br/",
       "org_key": "MS",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-21",
@@ -1772,9 +1772,9 @@
       "tema": "Semiologia e Propedêutica Médica",
       "official_portal": "https://www.portal.cardiol.br/diretrizes",
       "org_key": "SBC",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-22",
@@ -1788,9 +1788,9 @@
       "tema": "Cabeça e Pescoço",
       "official_portal": "https://sbccp.org.br/",
       "org_key": "INCA",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-23",
@@ -1804,9 +1804,9 @@
       "tema": "Cirurgia Torácica e Endoscopia",
       "official_portal": "https://sobed.org.br/",
       "org_key": "SBPT",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-24",
@@ -1820,9 +1820,9 @@
       "tema": "Neurocirurgia e Cirurgia Cardíaca",
       "official_portal": "https://www.portal.cardiol.br/diretrizes",
       "org_key": "AHA",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-25",
@@ -1836,9 +1836,9 @@
       "tema": "Medicina do Adolescente",
       "official_portal": "https://www.sbp.com.br/documentos-cientificos/",
       "org_key": "SBP",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P2\\DIR-P2-25_dir-p2-25-caderneta-e-diretrizes-ms-sbp-saude_f6bc8e21.pdf",
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-26",
@@ -1852,9 +1852,9 @@
       "tema": "Cirurgia e Urologia Pediátrica",
       "official_portal": "https://www.sbp.com.br/documentos-cientificos/",
       "org_key": "SBP",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-27",
@@ -1868,9 +1868,9 @@
       "tema": "Cardiologia Pediátrica",
       "official_portal": "https://www.sbp.com.br/documentos-cientificos/",
       "org_key": "SBP",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-28",
@@ -1884,9 +1884,9 @@
       "tema": "Endocrinologia Pediátrica",
       "official_portal": "https://www.sbp.com.br/documentos-cientificos/",
       "org_key": "SBP",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-29",
@@ -1900,9 +1900,9 @@
       "tema": "Hematologia Pediátrica",
       "official_portal": "https://www.sbp.com.br/documentos-cientificos/",
       "org_key": "SBP",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-30",
@@ -1916,9 +1916,9 @@
       "tema": "Oncologia Pediátrica",
       "official_portal": "https://www.gov.br/inca/pt-br",
       "org_key": "INCA",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-31",
@@ -1932,9 +1932,9 @@
       "tema": "Neurologia Pediátrica",
       "official_portal": "https://www.sbp.com.br/documentos-cientificos/",
       "org_key": "SBP",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-32",
@@ -1948,9 +1948,9 @@
       "tema": "Reumatologia e Ortopedia Pediátrica",
       "official_portal": "https://www.sbp.com.br/documentos-cientificos/",
       "org_key": "SBP",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-33",
@@ -1964,9 +1964,9 @@
       "tema": "Alergia e Imunologia Pediátrica",
       "official_portal": "https://www.sbp.com.br/documentos-cientificos/",
       "org_key": "SBP",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-34",
@@ -1980,9 +1980,9 @@
       "tema": "Dermatologia e Genética Pediátrica",
       "official_portal": "https://www.sbp.com.br/documentos-cientificos/",
       "org_key": "SBP",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-35",
@@ -1996,9 +1996,9 @@
       "tema": "Embriologia e Fisiologia Obstétrica",
       "official_portal": "https://www.febrasgo.org.br/",
       "org_key": "FEBRASGO",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-36",
@@ -2012,9 +2012,9 @@
       "tema": "Medicina Fetal e Gemelaridade",
       "official_portal": "https://www.febrasgo.org.br/",
       "org_key": "FEBRASGO",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-37",
@@ -2028,9 +2028,9 @@
       "tema": "Fundamentos e Cirurgia Ginecológica",
       "official_portal": "https://www.febrasgo.org.br/",
       "org_key": "FEBRASGO",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-38",
@@ -2044,9 +2044,9 @@
       "tema": "Infertilidade e Reprodução Assistida",
       "official_portal": "https://www.febrasgo.org.br/",
       "org_key": "FEBRASGO",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-39",
@@ -2060,9 +2060,9 @@
       "tema": "História e Modelos Assistenciais",
       "official_portal": "https://www.gov.br/saude/pt-br",
       "org_key": "MS",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-40",
@@ -2076,9 +2076,9 @@
       "tema": "Demografia e Indicadores Sanitários",
       "official_portal": "https://www.gov.br/saude/pt-br",
       "org_key": "MS",
-      "status": "pending",
-      "local_pdf_path": null,
-      "uploaded_at": null
+      "status": "uploaded",
+      "local_pdf_path": "D:\\bancoresidencia\\data\\live_guidelines\\pdfs\\P2\\DIR-P2-40_dir-p2-40-indicadores-basicos-para-a-saude-no_c382ed40.pdf",
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-41",
@@ -2092,9 +2092,9 @@
       "tema": "Estudos Epidemiológicos e Causalidade",
       "official_portal": "https://www.equator-network.org/",
       "org_key": "MS",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     },
     {
       "id": "DIR-P2-42",
@@ -2108,9 +2108,9 @@
       "tema": "Bioestatística",
       "official_portal": "https://www.gov.br/conitec/pt-br",
       "org_key": "MS",
-      "status": "pending",
+      "status": "uploaded",
       "local_pdf_path": null,
-      "uploaded_at": null
+      "uploaded_at": "2026-12-03T02:55:12+00:00"
     }
   ],
   "exams_checklist": {

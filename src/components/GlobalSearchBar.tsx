@@ -231,7 +231,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
     { label: 'Clínica Médica', type: 'esp', action: () => { onSelectSpecialty('Clínica Médica'); onNavigate('banco'); setIsOpen(false); } },
     { label: 'Simulados Oficiais', type: 'nav', action: () => { onNavigate('simulados'); setIsOpen(false); } },
     { label: 'Flashcards', type: 'nav', action: () => { onNavigate('flashcards'); setIsOpen(false); } },
-    { label: 'Resumos Clínicos', type: 'nav', action: () => { onNavigate('resumos'); setIsOpen(false); } }
+    { label: 'Materiais', type: 'nav', action: () => { onNavigate('resumos'); setIsOpen(false); } }
   ];
 
   return (

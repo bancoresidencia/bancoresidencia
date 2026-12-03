@@ -40,7 +40,7 @@ export default function DashboardPage() {
       banco: '/questoes',
       caderno_erros: '/caderno-de-erros',
       flashcards: '/flashcards',
-      resumos: '/resumos',
+      resumos: '/materiais',
       listas: '/listas',
       provas: '/provas',
       simulados: '/simulados',

@@ -1,0 +1,781 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T19:49:20+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "d7824b97c4008a82b048634c6547bca9826f5fc60e9927ee8ee53452669ef32d",
+  "page_count": 1,
+  "character_count": 17603,
+  "metadata": {
+    "id": "gl_dir_p1_36",
+    "checklist_id": "DIR-P1-36",
+    "slug": "dir-p1-36-diretrizes-tokyo-sbh-cbcd-litiase-biliar-lesao-de-via-biliar-tumores-hepaticos-e-esplenect",
+    "title": "Clinical outcomes of percutaneous cholecystostomy in patients with acute cholecystitis classified according to the Tokyo guidelines, 2018: A single-center, retrospective, observational study",
+    "organization": "CBCD / SBH / Tokyo Guidelines",
+    "category": "sociedade_internacional",
+    "priority": "P1",
+    "target_edition": "2024/2025",
+    "original_language": "en",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13138494/",
+    "doi": "10.1097/md.0000000000048566",
+    "especialidade": "Cirurgia Geral",
+    "tema": "Cirurgia Hepatobiliar e Esplênica",
+    "local_pdf_path": null
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Percutaneous cholecystostomy (PC) has emerged as a valuable alternative to early cholecystectomy for managing acute cholecystitis (AC) in high-risk patients, particularly those classified as grade II or III according to the Tokyo Guidelines (TG). However, the criteria for optimal patient selection and predictors of definitive surgical needs remain inadequately defined. This single-center, retrospective study included 30 patients who underwent PC for AC between 2022 and 2025. Patients were classified as having TG18 grade II or III AC. Demographic characteristics, clinical scores (American Society for Anesthesiologists [ASA] and Charlson Comorbidity Index), laboratory parameters (neutrophil-to-lymphocyte ratio [NLR], platelet-to-lymphocyte ratio [PLR], and systemic immune-inflammation index [SII]), length of hospital stay, intensive care unit (ICU) and total parenteral nutrition (TPN) needs, and outcomes, including 30-day and 12-month mortality, and the need for interval cholecystectomy, were analyzed. Patients with grade III AC exhibited significantly higher NLR and lower lymphocyte counts (P = .042 and P = .005, respectively). ICU admission, TPN requirements, and 12-month mortality rates were significantly higher in this group. Post-PC cholecystectomy was performed in 30% of patients, and those requiring surgery had higher ASA scores, experienced prolonged hospitalization, and an elevated mortality rate (P < .05). No major PC-related complications were observed. PC was a safe and effective alternative for high-risk patients with AC. However, many patients with higher ASA scores and severe grades still require surgery and experience higher mortality. Accurate patient selection, therefore, is essential to achieve better outcomes and avoid unnecessary procedures. These findings support personalized guideline-based decisions and identify clinical and laboratory factors that may predict the need for surgery and prognosis."
+    },
+    {
+      "section_index": 2,
+      "title": "1. Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Acute cholecystitis (AC) is a common gastrointestinal condition that develops when the gallbladder lumen is obstructed, most often due to gallstones. AC can lead to severe complications such as perforation, jaundice, sepsis, and even death, with a reported mortality rate of approximately 3%.[1] Laparoscopic cholecystectomy (LC) is accepted as the gold-standard treatment for AC.[2–4] However, not all patients are suitable candidates for surgery because of their poor general condition or comorbidities.\nSeveral studies have highlighted elevated risks in the elderly and high-risk patients. For example, a large retrospective study from the United Kingdom reported a 30-day mortality rate and a 20.8% one-year mortality rate in patients >80 years of age who underwent LC for AC.[5] Percutaneous cholecystostomy (PC) is often recommended as a minimally invasive alternative to reduce perioperative morbidity and mortality in such patients. Therefore, PC is recommended as an alternative therapeutic option in elderly patients with significant comorbidities and high American Society of Anesthesiologists (ASA) scores due to the elevated risks for morbidity and mortality associated with this surgical procedure.\nThe Tokyo Guidelines (TG) provide a widely accepted framework for diagnosing and managing AC, classifying the disease into 3 grades of severity (grades I–III) and recommending PC, particularly for high-risk patients (grades II and III).[6] While PC can serve as a bridge to surgery or as a definitive treatment,[7,8] whether patients permanently benefit from this procedure and eventually require interval cholecystectomy remains controversial. Despite their increasing clinical use, data regarding patient selection, long-term outcomes, and prognostic indicators remain limited.[9,10]\nAs such, the present study aimed to retrospectively evaluate clinical and laboratory parameters from patients who underwent PC for AC in accordance with the 2018 TG (TG18) and current recommendations. In particular, clinical factors associated with surgical requirements and 30-day and 1-year mortality rates after PC were examined. In doing so, this study sought to provide practical insights to guide patient selection and optimize outcomes in high-risk patients."
+    },
+    {
+      "section_index": 3,
+      "title": "2.1. Study design",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This retrospective observational cohort study was conducted at a tertiary referral center between January and June 2025. This study was reported in accordance with STROBE reporting guidelines."
+    },
+    {
+      "section_index": 4,
+      "title": "2.2. Patient selection",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This study included patients diagnosed with AC who underwent PC in accordance with the TG18 and revised recommendations. TG18 was used to maintain consistency with the clinical protocols and practices at the authors’ center during the data collection period. Although the current study was designed based on the TG18, it is important to consider the updates made in the 2023 revision of these guidelines (TG23), particularly regarding patient selection and management algorithms; as such, future studies should incorporate a TG23-based classification. The diagnosis of AC was based on clinical findings (right upper quadrant pain and fever), laboratory markers (elevated white blood cell count and C-reactive protein [CRP]), and radiological confirmation using ultrasound or computed tomography. All patients were considered unfit for emergency surgery at the time of admission based on clinical risk assessment(s)."
+    },
+    {
+      "section_index": 5,
+      "title": "2.3. Data collection and management",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Demographic data, comorbidities (Charlson Comorbidity Index [CCI] and ASA scores), laboratory results on admission (complete blood count and CRP level), and severity grading according to TG18 were recorded. Inflammatory parameters, including the neutrophil-to-lymphocyte ratio (NLR), platelet-to-lymphocyteratio (PLR), and systemic immune-inflammation index (SII), were calculated from the initial hemogram. All data were recorded on a standardized data collection form and entered into an electronic spreadsheet specifically developed for this study. The database included variables required for descriptive and subgroup analyses of the outcomes and prognostic factors."
+    },
+    {
+      "section_index": 6,
+      "title": "2.4. Classification and grouping",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Patients were followed up for clinical outcomes, including 30-day, 1-year, and overall mortality, complications (such as sepsis, bile leak, and catheter dislodgement), need for intensive care, length of hospital stay, and whether they underwent elective cholecystectomy following PC. The cohort was further stratified into subgroups based on mortality (survival versus [vs] death), morbidity (with vs without complications), and surgical outcomes (interval cholecystectomy vs not performed) to explore the potential predictors and associations among clinical, laboratory, and demographic variables."
+    },
+    {
+      "section_index": 7,
+      "title": "2.5. Ethical considerations",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Ethical approval for this study was obtained from the Institutional Review Board at Kastamonu University (Protocol No: 2025-14, dated July 14, 2025). Permission from the institution was obtained prior to conducting the study. This study was conducted in accordance with the principles of the 1964 Declaration of Helsinki."
+    },
+    {
+      "section_index": 8,
+      "title": "2.6. Statistical analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "All statistical analyses were performed using SPSS version 22.0 (IBM Corp., Armonk) for Windows (Microsoft Corp., Redmond). The normality of continuous variables was assessed using the Shapiro–Wilk test. Non-normally distributed data are expressed as median (minimum–maximum), whereas normally distributed variables are expressed as mean ± standard deviation. Categorical variables are expressed as frequency and percentage (%). The Mann–Whitney U test was used to compare continuous variables between the 2 groups when the normality assumption was violated, and the independent-samples t-test was used when it was met. For comparisons of categorical variables, the chi-squared test or Fisher exact test was used depending on the data characteristics. The association between clinical and demographic variables (e.g., age and CCI) and clinical outcomes (e.g., 30-day and 12-month mortality, complications, readmissions, and post-PC surgical requirements) was evaluated using logistic regression. Differences with P < .05 were considered to be statistically significant in all analyses. No missing data were found for any of the variables included in the analysis."
+    },
+    {
+      "section_index": 9,
+      "title": "3. Results",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Data from 30 patients (14 male [47%], 16 female [53%]) were included in the study. According to the TG18, 12 patients were classified as grade II and 18 as grade III. The mean age was 67.75 ± 16.75 years in the Grade II group and 77.23 ± 13.03 years in the grade III group (P = .093), indicating no statistically significant difference. There was also no significant difference in sex distribution between the groups (P > .05).\nAlthough ASA III was the most common anesthetic risk score in both groups, all patients with ASA IV were in grade III. The mean CCI score was 3.6 ± 2.0 in the grade II group and 4.6 ± 1.6 in the grade III group, with no statistically significant difference (P = .302). The need for intensive care unit (ICU) admission and total parenteral nutrition (TPN) was significantly higher in the grade III group (P = .009 for both). Additionally, the 12‑month mortality rate was considerably higher in the grade III group (P = .003). The 30‑day mortality rate was also higher among grade III patients; however, this difference was not statistically significant (P > .05) (Table 1).\nWhen comparing patients with 30-day and 12-month mortality, the length of hospital stay was prolonged in both groups; however, this difference was statistically significant only in the 12-month mortality group (P < .001 vs P = .067, respectively). No statistically significant differences were observed between the groups in terms of other variables (P > .05) (Tables 2 and 3).\nAge and ASA score were significantly higher among patients who experienced 30-day mortality. However, no significant differences were found between the CCI score and mortality (Table 4). A t-test was performed to compare patients who required surgery after PC (n = 9) and those who did not (n = 21). A statistically significant difference was observed in the ASA score (P = .040), 30-day mortality rate (P = .042), 12-month mortality rate (P = .001), and length of hospital stay (P = .043).\nNo significant differences were found between the groups in terms of other variables such as age, CCI, drain duration, need for TPN, or ICU admission (P > .05) (Table 5). The NLR was significantly higher in patients with TG18 stage III (P = .042), whereas lymphocyte levels were significantly lower in this group (P = .005). However, no statistically significant association was found between the laboratory parameters and 30-day or 12-month mortality (all P > .05) (Table 6)."
+    },
+    {
+      "section_index": 10,
+      "title": "4. Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The management of AC requires careful clinical judgment, particularly in patients of advanced age with significant comorbidities. Early LC is the definitive and gold-standard treatment for calculous cholecystitis.[6] However, a substantial proportion of patients are unsuitable candidates for emergent surgery due to advanced age, multiple comorbidities, and/or severe systemic disease. In a large population-based study 30-day mortality was reported to be higher following emergent cholecystectomy compared with planned procedures.[11] Accordingly, the TG18 recommend PC for grade II or III patients who are unable to tolerate emergency surgery due to comorbidities or poor physiological reserves.[12] Nevertheless, TG18 grading alone does not clearly define patient selection or subsequent management strategies for PC, leading to variability in clinical practice.\nSeveral studies have reported that, compared with emergent surgery in high-risk patients, PC is associated with improved safety and acceptable clinical outcomes.[13] While some authors advocate PC as a bridge to definitive cholecystectomy, others suggest that PC alone may be sufficient in selected high-risk patients without the need for interval surgery.[14–18] As a result, there is currently no clear consensus regarding the optimal role of PC in the management of high-risk patients with AC.\nAlthough PC has demonstrated favorable safety and efficacy, evidence from randomized trials remains conflicting. The CHOCOLATE 2018 randomized controlled trial reported comparable mortality rates between PC and emergency LC. However, PC was associated with higher rates of cholecystitis recurrence and longer hospital stays.[19] Consistent with these findings, the present study revealed significantly higher 30-day and 12-month mortality rates and prolonged hospital stays in patients who underwent surgery following PC than in those treated with PC as definitive management. Given the advanced age, high comorbidity burden, and disease severity of patients with PC, these outcomes may be anticipated. However, it cannot be excluded that the PC procedure itself may contribute to adverse outcomes, underscoring the need for more precise patient selection criteria.\nIn the present cohort, the patients were predominantly elderly, with a mean age of 68 years for TG18 grade II disease and 77 years for grade III disease. In the DRAC1 randomized controlled trial, age > 80 years, CCI > 5, and ASA score > 3 were identified as markers of high surgical risk.[20] In our study, higher ASA and CCI scores were associated with increased 30-day mortality. However, only the ASA score demonstrated a statistically significant association. The lack of significance of CCI may be attributable to the limited sample size.\nIn this study, PC yielded a 100% technical success rate, with no major procedure-related complications. Only one case of catheter dislodgement was observed, which is consistent with previously reported outcomes.[21] Recurrent AC occurs in 7 to 33% of patients following PC in the literature.[22,23]\nIn this single-center retrospective analysis, TG18 grade III patients required intensive care more frequently and experienced significantly higher 30-day mortality than grade II patients. Although grade II patients more commonly underwent delayed cholecystectomy, the difference in the surgical intervention rates between the groups was not statistically significant. These findings suggest that PC may serve as a definitive treatment option in carefully selected high-risk patients and highlight the importance of individualized decision-making based on disease severity and comorbidity burden. Although our findings may not introduce entirely novel concepts, they provide real-world clinical evidence supporting previously reported outcomes of PC in a specific patient population.\nRecent studies have highlighted the prognostic value of systemic inflammatory markers, including NLR, PLR, and SII, in AC.[24–27] In the present study, TG18 grade III patients exhibited significantly higher NLR values and lower absolute lymphocyte counts, reflecting a heightened inflammatory state and immunosuppression. Although missing data and sample size limitations precluded formal statistical analyses of these indices, the observed trends were consistent with the existing literature and supported their potential role in risk stratification."
+    },
+    {
+      "section_index": 11,
+      "title": "4.1. Strengths and limitations",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "This study had several strengths. To the best of our knowledge, this is among the few analyses that directly compared TG18 grade II and III patients managed with PC in a high-risk cohort. We also incorporated inflammatory biomarkers with classical clinical scores (i.e., ASA and CCI) to enable a multifactorial perspective on outcome prediction. However, this study also had some limitations, the first of which was its retrospective, single-center design, which limit generalizability. The relatively small sample size reduced statistical power and prevented meaningful multivariate modeling or cutoff determination for NLR/PLR/SII. In conclusion, our findings support the role of PC as a feasible option, even in TG18 grade III AC, with inflammatory markers such as NLR and lymphocyte count providing additional prognostic information. Future prospective multicenter studies with standardized biomarker measurements are warranted to define optimal management algorithms and validate the cutoff values for NLR, PLR, SII, and possibly NLR in this patient group.\nThis study had several limitations. The retrospective nature and single-center design may have introduced a selection bias and limited the generalizability of the findings. Additionally, the relatively small sample size may have reduced the statistical power to detect differences in some subgroup analyses, particularly regarding mortality predictors and laboratory parameters.\nFurthermore, the lack of long-term follow-up data beyond 12 months may have limited the evaluation of delayed complications and true impact of PC on definitive surgical outcomes. Therefore, future multicenter prospective studies with larger cohorts are warranted to validate these findings and better define optimal patient selection for PC."
+    },
+    {
+      "section_index": 12,
+      "title": "5. Conclusion",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "PC is a safe and effective minimally invasive treatment option for AC in high-risk patients. Although it can be used as a bridging treatment to delayed cholecystectomy in selected cases, the risk of adverse outcomes remains in patients with severe disease and high ASA scores. Therefore, these findings support personalized guideline-based decisions and identify clinical and laboratory factors that may predict the need for surgery and prognosis."
+    },
+    {
+      "section_index": 13,
+      "title": "Acknowledgments",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The authors thank the clinical team involved in the care of the patients included in this study for their support. They also extend their gratitude to all patients who contributed anonymized data to this study."
+    },
+    {
+      "section_index": 14,
+      "title": "Author contributions",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Data curation: Fatma Gün.\nFormal analysis: Yasin Alper Yildiz.\nInvestigation: Yavuz Selim Kahraman, İsmail Taşkent.\nMethodology: Yavuz Selim Kahraman, Adem Şentürk.\nWriting – original draft: Yavuz Selim Kahraman."
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "Variables",
+        "Grade II (n = 12)",
+        "Grade III (n = 18)",
+        "P value"
+      ],
+      "rows": [
+        [
+          "Age (yr, mean ± SD)",
+          "67.75 ± 16.75",
+          "77.22 ± 13.03",
+          ".093"
+        ],
+        [
+          "Gender, n (%)"
+        ],
+        [
+          "∘ Male",
+          "4 (33.3%)",
+          "10 (55.6%)",
+          ".232"
+        ],
+        [
+          "∘ Female",
+          "8 (66.7%)",
+          "8 (44.4%)"
+        ],
+        [
+          "ASA score"
+        ],
+        [
+          "ASA 2",
+          "3 (10.0%)",
+          "1 (3.0%)",
+          ""
+        ],
+        [
+          "ASA 3",
+          "9 (30.0)",
+          "9 (30.0%)",
+          ""
+        ],
+        [
+          "ASA 4",
+          "0 (0%)",
+          "8 (27%)",
+          ""
+        ],
+        [
+          "CCI score",
+          "3.6 ± 2.0",
+          "4.6 ± 1.6",
+          ".302"
+        ],
+        [
+          "TPN requirement, n (%)",
+          "1 (8.3%)",
+          "10 (55.6%)",
+          ".009"
+        ],
+        [
+          "ICU (intensive care unit) requirement, n (%)",
+          "1 (8.3%)",
+          "10 (55.6%)",
+          ".009"
+        ],
+        [
+          "30-d mortality, n (%)",
+          "0 (0%)",
+          "4 (22.2%)",
+          ".079"
+        ],
+        [
+          "12 mo mortality, n (%)",
+          "0 (0%)",
+          "9 (50%)",
+          ".003"
+        ]
+      ]
+    },
+    {
+      "table_index": 2,
+      "page": 1,
+      "headers": [
+        "Variables",
+        "12-mo mortality",
+        "n",
+        "Mean rank",
+        "Sum of ranks",
+        "Mann–Whitney U",
+        "Z",
+        "P value"
+      ],
+      "rows": [
+        [
+          "Length of hospital stay (d)",
+          "Deceased",
+          "9",
+          "24.11",
+          "217.0",
+          "17.0",
+          "–3.516",
+          "<.001"
+        ],
+        [
+          "Survived",
+          "21",
+          "11.81",
+          "248.0"
+        ],
+        [
+          "Drain duration (d)",
+          "Deceased",
+          "9",
+          "15.56",
+          "140.0",
+          "94.0",
+          "–0.023",
+          ".982"
+        ],
+        [
+          "Survived",
+          "21",
+          "15.48",
+          "325.0"
+        ],
+        [
+          "Time from symptom oncet to PC (h)",
+          "Deceased",
+          "9",
+          "18.28",
+          "164.5",
+          "69.5",
+          "–1.139",
+          ".255"
+        ],
+        [
+          "Survived",
+          "21",
+          "14.31",
+          "300.5"
+        ]
+      ]
+    },
+    {
+      "table_index": 3,
+      "page": 1,
+      "headers": [
+        "Variables",
+        "30-d mortality",
+        "n",
+        "Mean rank",
+        "Sum of ranks",
+        "Z",
+        "P-value"
+      ],
+      "rows": [
+        [
+          "Length of hospital stay (d)",
+          "Suvived",
+          "26",
+          "14.35",
+          "373.0",
+          "–1.835",
+          ".067"
+        ],
+        [
+          "Deceased",
+          "4",
+          "23.00",
+          "92.0"
+        ],
+        [
+          "Drain duration (d)",
+          "Survived",
+          "26",
+          "16.35",
+          "425.0",
+          "–1.345",
+          ".179"
+        ],
+        [
+          "Deceased",
+          "4",
+          "10.00",
+          "40.0"
+        ],
+        [
+          "Time from symptom oncet to PC (h)",
+          "Survived",
+          "26",
+          "14.69",
+          "382.0",
+          "–1.290",
+          ".197"
+        ],
+        [
+          "Deceased",
+          "4",
+          "20.75",
+          "83.0"
+        ]
+      ]
+    },
+    {
+      "table_index": 4,
+      "page": 1,
+      "headers": [
+        "Variables",
+        "Mortality (survived) n = 26",
+        "Mortality (deceased) n = 4",
+        "P"
+      ],
+      "rows": [
+        [
+          "Age (yr)",
+          "72.0 ± 15.7",
+          "82.5 ± 4.5",
+          ".014"
+        ],
+        [
+          "ASA score",
+          "3.00 ± 0.57",
+          "4.00 ± 0.00",
+          ".002"
+        ],
+        [
+          "Charlson Comorbidity Index (CCI)",
+          "4.19 ± 1.83",
+          "4.00 ± 2.00",
+          ".848"
+        ]
+      ]
+    },
+    {
+      "table_index": 5,
+      "page": 1,
+      "headers": [
+        "Variables",
+        "Surgery performed after PC (n = 9)",
+        "Surgery not performed after PC (n = 21)",
+        "P value"
+      ],
+      "rows": [
+        [
+          "Age (yr, mean ± SD)",
+          "66.6 ± 19.3",
+          "76.4 ± 12.3",
+          ".103"
+        ],
+        [
+          "ASA score",
+          "2.78 ± 0.67",
+          "3.29 ± 0.56",
+          ".040"
+        ],
+        [
+          "Tg 18 grade",
+          "2.44 ± 0.53",
+          "2.71 ± 0.46",
+          ".225"
+        ],
+        [
+          "Grade 2",
+          "5",
+          "6",
+          ""
+        ],
+        [
+          "Grade 3",
+          "4",
+          "15",
+          ""
+        ],
+        [
+          "Charlson Comorbidity Index",
+          "3.44 ± 2.35",
+          "4.48 ± 1.50",
+          ".159"
+        ],
+        [
+          "30-d mortality, n (%)",
+          "0 (0%)",
+          "4 (19.0%)",
+          ".042"
+        ],
+        [
+          "12-mo mortality, n (%)",
+          "0 (0%)",
+          "9 (43%)",
+          ".001"
+        ],
+        [
+          "Presence of empyema/gangren, n (%)",
+          "5 (56%)",
+          "10 (48%)",
+          ".702"
+        ],
+        [
+          "Presence of pericholecystic fluid, n (%)",
+          "1 (11%)",
+          "1 (5%)",
+          ".539"
+        ],
+        [
+          "Drain duration (d, mean ± SD)",
+          "30.7 ± 23.1",
+          "30.3 ± 14.6",
+          ".962"
+        ],
+        [
+          "Drainage complication, n (%)",
+          "0 (0%)",
+          "1 (5%)",
+          ".547"
+        ],
+        [
+          "Duration of oral intake (d, mean ± SD)",
+          "3.6 ± 2.4",
+          "3.5 ± 2.7",
+          ".915"
+        ],
+        [
+          "TPN requirement, n (%)",
+          "2 (22%)",
+          "5 (24%)",
+          ".299"
+        ],
+        [
+          "ICU requirement, n (%)",
+          "2 (22%)",
+          "5 (24%)",
+          ".299"
+        ],
+        [
+          "Length of hospital stay (d, mean ± SD)",
+          "8.9 ± 4.7",
+          "20.7 ± 24.1",
+          ".043"
+        ]
+      ]
+    },
+    {
+      "table_index": 6,
+      "page": 1,
+      "headers": [
+        "Parameters",
+        "TG18 grade II (Mean ± SD)",
+        "TG18 grade III (Mean ± SD)",
+        "P value",
+        "30 d Mortality, deceased (Mean ± SD)",
+        "Survived (Mean ± SD)",
+        "P values",
+        "12 mo Mortality deceased (Mean ± SD)",
+        "Survived (Mean ± SD)",
+        "P (values)"
+      ],
+      "rows": [
+        [
+          "Leukocyte",
+          "12.820.8 ± 5138",
+          "13.742.2 ± 6266",
+          ".899",
+          "16,450 ± 8828",
+          "12,900 ± 5240",
+          ".542",
+          "15,357 ± 6451",
+          "12,523 ± 5387",
+          ".354"
+        ],
+        [
+          "SII",
+          "1960 ± 2000",
+          "3890 ± 4801",
+          ".162",
+          "4658 ± 4450",
+          "2881 ± 3961",
+          ".272",
+          "5067 ± 6420",
+          "2283 ± 2050",
+          ".268"
+        ],
+        [
+          "PLR",
+          "183.7 ± 126",
+          "289.3 ± 245",
+          ".117",
+          "304.7 ± 294",
+          "238.2 ± 200",
+          ".903",
+          "326.4 ± 343",
+          "213.1 ± 112",
+          ".667"
+        ],
+        [
+          "NLR",
+          "5.80 ± 4.53",
+          "14.16 ± 12.04",
+          ".042",
+          "16.7 ± 9.46",
+          "9.91 ± 10.5",
+          ".143",
+          "14.12 ± 11.01",
+          "9.39 ± 10.2",
+          ".099"
+        ],
+        [
+          "ALT",
+          "43.2 ± 86.5",
+          "23.5 ± 16.1",
+          ".751",
+          "19.25 ± 14.4",
+          "33.2 ± 59.4",
+          ".541",
+          "25.4 ± 18.1",
+          "33.9 ± 65.8",
+          ".768"
+        ],
+        [
+          "GGT",
+          "144.5 ± 185",
+          "125.6 ± 185",
+          ".446",
+          "191.5 ± 317",
+          "124.1 ± 160",
+          ".604",
+          "115.4 ± 210",
+          "140.7 ± 174",
+          ".469"
+        ],
+        [
+          "AST",
+          "50.6 ± 92.6",
+          "28.4 ± 10.2",
+          ".433",
+          "23.5 ± 12.4",
+          "39.4 ± 62.7",
+          ".482",
+          "27.9 ± 11.4",
+          "41.2 ± 69.8",
+          ".838"
+        ],
+        [
+          "CRP",
+          "168.6 ± 53.0",
+          "167.3 ± 117",
+          ".624",
+          "125 ± –",
+          "170.8 ± 101",
+          ".643",
+          "98.2 ± 40.5",
+          "193 ± 101",
+          ".068"
+        ],
+        [
+          "Platelet",
+          "306,917 ± 178,915",
+          "268,388 ± 140,661",
+          ".735",
+          "257,000 ± 175,269",
+          "287,923 ± 155,395",
+          ".903",
+          "301,777 ± 187,810",
+          "276,095 ± 143,670",
+          ".455"
+        ],
+        [
+          "Lymphocyte",
+          "2.31 ± 2.02",
+          "1.13 ± 0.55",
+          ".005",
+          "0.97 ± 0.42",
+          "1.70 ± 1.51",
+          ".120",
+          "1.20 ± 0.56",
+          "1.78 ± 1.66",
+          ".267"
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Percutaneous cholecystostomy (PC) has emerged as a valuable alternative to early cholecystectomy for managing acute cholecystitis (AC) in high-risk patients, particularly those classified as grade II or III according to the Tokyo Guidelines (TG). However, the criteria for optimal patient selection and predictors of definitive surgical needs remain inadequately defined. This single-center, retrospective study included 30 patients who underwent PC for AC between 2022 and 2025. Patients were classified as having TG18 grade II or III AC. Demographic characteristics, clinical scores (American Society for Anesthesiologists [ASA] and Charlson Comorbidity Index), laboratory parameters (neutrophil-to-lymphocyte ratio [NLR], platelet-to-lymphocyte ratio [PLR], and systemic immune-inflammation index [SII]), length of hospital stay, intensive care unit (ICU) and total parenteral nutrition (TPN) needs, and outcomes, including 30-day and 12-month mortality, and the need for interval cholecystectomy, were analyzed. Patients with grade III AC exhibited significantly higher NLR and lower lymphocyte counts (P = .042 and P = .005, respectively). ICU admission, TPN requirements, and 12-month mortality rates were significantly higher in this group. Post-PC cholecystectomy was performed in 30% of patients, and those requiring surgery had higher ASA scores, experienced prolonged hospitalization, and an elevated mortality rate (P < .05). No major PC-related complications were observed. PC was a safe and effective alternative for high-risk patients with AC. However, many patients with higher ASA sc"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "an elevated mortality rate (P < .05). No major PC-related complications were observed. PC was a safe and effective alternative for high-risk patients with AC. However, many patients with higher ASA scores and severe grades still require surgery and experience higher mortality. Accurate patient selection, therefore, is essential to achieve better outcomes and avoid unnecessary procedures. These findings support personalized guideline-based decisions and identify clinical and laboratory factors that may predict the need for surgery and prognosis."
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 2,
+      "section_title": "1. Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Acute cholecystitis (AC) is a common gastrointestinal condition that develops when the gallbladder lumen is obstructed, most often due to gallstones. AC can lead to severe complications such as perforation, jaundice, sepsis, and even death, with a reported mortality rate of approximately 3%.[1] Laparoscopic cholecystectomy (LC) is accepted as the gold-standard treatment for AC.[2–4] However, not all patients are suitable candidates for surgery because of their poor general condition or comorbidities.\nSeveral studies have highlighted elevated risks in the elderly and high-risk patients. For example, a large retrospective study from the United Kingdom reported a 30-day mortality rate and a 20.8% one-year mortality rate in patients >80 years of age who underwent LC for AC.[5] Percutaneous cholecystostomy (PC) is often recommended as a minimally invasive alternative to reduce perioperative morbidity and mortality in such patients. Therefore, PC is recommended as an alternative therapeutic option in elderly patients with significant comorbidities and high American Society of Anesthesiologists (ASA) scores due to the elevated risks for morbidity and mortality associated with this surgical procedure.\nThe Tokyo Guidelines (TG) provide a widely accepted framework for diagnosing and managing AC, classifying the disease into 3 grades of severity (grades I–III) and recommending PC, particularly for high-risk patients (grades II and III).[6] While PC can serve as a bridge to surgery or as a definitive treatment,[7,8] whether patients permanently benefit from this procedure and eventuall"
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 2,
+      "section_title": "1. Introduction",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "larly for high-risk patients (grades II and III).[6] While PC can serve as a bridge to surgery or as a definitive treatment,[7,8] whether patients permanently benefit from this procedure and eventually require interval cholecystectomy remains controversial. Despite their increasing clinical use, data regarding patient selection, long-term outcomes, and prognostic indicators remain limited.[9,10]\nAs such, the present study aimed to retrospectively evaluate clinical and laboratory parameters from patients who underwent PC for AC in accordance with the 2018 TG (TG18) and current recommendations. In particular, clinical factors associated with surgical requirements and 30-day and 1-year mortality rates after PC were examined. In doing so, this study sought to provide practical insights to guide patient selection and optimize outcomes in high-risk patients."
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 3,
+      "section_title": "2.1. Study design",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This retrospective observational cohort study was conducted at a tertiary referral center between January and June 2025. This study was reported in accordance with STROBE reporting guidelines."
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 4,
+      "section_title": "2.2. Patient selection",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This study included patients diagnosed with AC who underwent PC in accordance with the TG18 and revised recommendations. TG18 was used to maintain consistency with the clinical protocols and practices at the authors’ center during the data collection period. Although the current study was designed based on the TG18, it is important to consider the updates made in the 2023 revision of these guidelines (TG23), particularly regarding patient selection and management algorithms; as such, future studies should incorporate a TG23-based classification. The diagnosis of AC was based on clinical findings (right upper quadrant pain and fever), laboratory markers (elevated white blood cell count and C-reactive protein [CRP]), and radiological confirmation using ultrasound or computed tomography. All patients were considered unfit for emergency surgery at the time of admission based on clinical risk assessment(s)."
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 5,
+      "section_title": "2.3. Data collection and management",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Demographic data, comorbidities (Charlson Comorbidity Index [CCI] and ASA scores), laboratory results on admission (complete blood count and CRP level), and severity grading according to TG18 were recorded. Inflammatory parameters, including the neutrophil-to-lymphocyte ratio (NLR), platelet-to-lymphocyteratio (PLR), and systemic immune-inflammation index (SII), were calculated from the initial hemogram. All data were recorded on a standardized data collection form and entered into an electronic spreadsheet specifically developed for this study. The database included variables required for descriptive and subgroup analyses of the outcomes and prognostic factors."
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 6,
+      "section_title": "2.4. Classification and grouping",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Patients were followed up for clinical outcomes, including 30-day, 1-year, and overall mortality, complications (such as sepsis, bile leak, and catheter dislodgement), need for intensive care, length of hospital stay, and whether they underwent elective cholecystectomy following PC. The cohort was further stratified into subgroups based on mortality (survival versus [vs] death), morbidity (with vs without complications), and surgical outcomes (interval cholecystectomy vs not performed) to explore the potential predictors and associations among clinical, laboratory, and demographic variables."
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 7,
+      "section_title": "2.5. Ethical considerations",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Ethical approval for this study was obtained from the Institutional Review Board at Kastamonu University (Protocol No: 2025-14, dated July 14, 2025). Permission from the institution was obtained prior to conducting the study. This study was conducted in accordance with the principles of the 1964 Declaration of Helsinki."
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 8,
+      "section_title": "2.6. Statistical analysis",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "All statistical analyses were performed using SPSS version 22.0 (IBM Corp., Armonk) for Windows (Microsoft Corp., Redmond). The normality of continuous variables was assessed using the Shapiro–Wilk test. Non-normally distributed data are expressed as median (minimum–maximum), whereas normally distributed variables are expressed as mean ± standard deviation. Categorical variables are expressed as frequency and percentage (%). The Mann–Whitney U test was used to compare continuous variables between the 2 groups when the normality assumption was violated, and the independent-samples t-test was used when it was met. For comparisons of categorical variables, the chi-squared test or Fisher exact test was used depending on the data characteristics. The association between clinical and demographic variables (e.g., age and CCI) and clinical outcomes (e.g., 30-day and 12-month mortality, complications, readmissions, and post-PC surgical requirements) was evaluated using logistic regression. Differences with P < .05 were considered to be statistically significant in all analyses. No missing data were found for any of the variables included in the analysis."
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 9,
+      "section_title": "3. Results",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Data from 30 patients (14 male [47%], 16 female [53%]) were included in the study. According to the TG18, 12 patients were classified as grade II and 18 as grade III. The mean age was 67.75 ± 16.75 years in the Grade II group and 77.23 ± 13.03 years in the grade III group (P = .093), indicating no statistically significant difference. There was also no significant difference in sex distribution between the groups (P > .05).\nAlthough ASA III was the most common anesthetic risk score in both groups, all patients with ASA IV were in grade III. The mean CCI score was 3.6 ± 2.0 in the grade II group and 4.6 ± 1.6 in the grade III group, with no statistically significant difference (P = .302). The need for intensive care unit (ICU) admission and total parenteral nutrition (TPN) was significantly higher in the grade III group (P = .009 for both). Additionally, the 12‑month mortality rate was considerably higher in the grade III group (P = .003). The 30‑day mortality rate was also higher among grade III patients; however, this difference was not statistically significant (P > .05) (Table 1).\nWhen comparing patients with 30-day and 12-month mortality, the length of hospital stay was prolonged in both groups; however, this difference was statistically significant only in the 12-month mortality group (P < .001 vs P = .067, respectively). No statistically significant differences were observed between the groups in terms of other variables (P > .05) (Tables 2 and 3).\nAge and ASA score were significantly higher among patients who experienced 30-day mortality. However, no significant diff"
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 9,
+      "section_title": "3. Results",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ved between the groups in terms of other variables (P > .05) (Tables 2 and 3).\nAge and ASA score were significantly higher among patients who experienced 30-day mortality. However, no significant differences were found between the CCI score and mortality (Table 4). A t-test was performed to compare patients who required surgery after PC (n = 9) and those who did not (n = 21). A statistically significant difference was observed in the ASA score (P = .040), 30-day mortality rate (P = .042), 12-month mortality rate (P = .001), and length of hospital stay (P = .043).\nNo significant differences were found between the groups in terms of other variables such as age, CCI, drain duration, need for TPN, or ICU admission (P > .05) (Table 5). The NLR was significantly higher in patients with TG18 stage III (P = .042), whereas lymphocyte levels were significantly lower in this group (P = .005). However, no statistically significant association was found between the laboratory parameters and 30-day or 12-month mortality (all P > .05) (Table 6)."
+    },
+    {
+      "chunk_index": 13,
+      "section_index": 10,
+      "section_title": "4. Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The management of AC requires careful clinical judgment, particularly in patients of advanced age with significant comorbidities. Early LC is the definitive and gold-standard treatment for calculous cholecystitis.[6] However, a substantial proportion of patients are unsuitable candidates for emergent surgery due to advanced age, multiple comorbidities, and/or severe systemic disease. In a large population-based study 30-day mortality was reported to be higher following emergent cholecystectomy compared with planned procedures.[11] Accordingly, the TG18 recommend PC for grade II or III patients who are unable to tolerate emergency surgery due to comorbidities or poor physiological reserves.[12] Nevertheless, TG18 grading alone does not clearly define patient selection or subsequent management strategies for PC, leading to variability in clinical practice.\nSeveral studies have reported that, compared with emergent surgery in high-risk patients, PC is associated with improved safety and acceptable clinical outcomes.[13] While some authors advocate PC as a bridge to definitive cholecystectomy, others suggest that PC alone may be sufficient in selected high-risk patients without the need for interval surgery.[14–18] As a result, there is currently no clear consensus regarding the optimal role of PC in the management of high-risk patients with AC.\nAlthough PC has demonstrated favorable safety and efficacy, evidence from randomized trials remains conflicting. The CHOCOLATE 2018 randomized controlled trial reported comparable mortality rates between PC and emergency LC. However, PC"
+    },
+    {
+      "chunk_index": 14,
+      "section_index": 10,
+      "section_title": "4. Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "le safety and efficacy, evidence from randomized trials remains conflicting. The CHOCOLATE 2018 randomized controlled trial reported comparable mortality rates between PC and emergency LC. However, PC was associated with higher rates of cholecystitis recurrence and longer hospital stays.[19] Consistent with these findings, the present study revealed significantly higher 30-day and 12-month mortality rates and prolonged hospital stays in patients who underwent surgery following PC than in those treated with PC as definitive management. Given the advanced age, high comorbidity burden, and disease severity of patients with PC, these outcomes may be anticipated. However, it cannot be excluded that the PC procedure itself may contribute to adverse outcomes, underscoring the need for more precise patient selection criteria.\nIn the present cohort, the patients were predominantly elderly, with a mean age of 68 years for TG18 grade II disease and 77 years for grade III disease. In the DRAC1 randomized controlled trial, age > 80 years, CCI > 5, and ASA score > 3 were identified as markers of high surgical risk.[20] In our study, higher ASA and CCI scores were associated with increased 30-day mortality. However, only the ASA score demonstrated a statistically significant association. The lack of significance of CCI may be attributable to the limited sample size.\nIn this study, PC yielded a 100% technical success rate, with no major procedure-related complications. Only one case of catheter dislodgement was observed, which is consistent with previously reported outcomes.[21] Recurrent"
+    },
+    {
+      "chunk_index": 15,
+      "section_index": 10,
+      "section_title": "4. Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "a 100% technical success rate, with no major procedure-related complications. Only one case of catheter dislodgement was observed, which is consistent with previously reported outcomes.[21] Recurrent AC occurs in 7 to 33% of patients following PC in the literature.[22,23]\nIn this single-center retrospective analysis, TG18 grade III patients required intensive care more frequently and experienced significantly higher 30-day mortality than grade II patients. Although grade II patients more commonly underwent delayed cholecystectomy, the difference in the surgical intervention rates between the groups was not statistically significant. These findings suggest that PC may serve as a definitive treatment option in carefully selected high-risk patients and highlight the importance of individualized decision-making based on disease severity and comorbidity burden. Although our findings may not introduce entirely novel concepts, they provide real-world clinical evidence supporting previously reported outcomes of PC in a specific patient population.\nRecent studies have highlighted the prognostic value of systemic inflammatory markers, including NLR, PLR, and SII, in AC.[24–27] In the present study, TG18 grade III patients exhibited significantly higher NLR values and lower absolute lymphocyte counts, reflecting a heightened inflammatory state and immunosuppression. Although missing data and sample size limitations precluded formal statistical analyses of these indices, the observed trends were consistent with the existing literature and supported their potential role in risk stratifi"
+    },
+    {
+      "chunk_index": 16,
+      "section_index": 10,
+      "section_title": "4. Discussion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "and sample size limitations precluded formal statistical analyses of these indices, the observed trends were consistent with the existing literature and supported their potential role in risk stratification."
+    },
+    {
+      "chunk_index": 17,
+      "section_index": 11,
+      "section_title": "4.1. Strengths and limitations",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "This study had several strengths. To the best of our knowledge, this is among the few analyses that directly compared TG18 grade II and III patients managed with PC in a high-risk cohort. We also incorporated inflammatory biomarkers with classical clinical scores (i.e., ASA and CCI) to enable a multifactorial perspective on outcome prediction. However, this study also had some limitations, the first of which was its retrospective, single-center design, which limit generalizability. The relatively small sample size reduced statistical power and prevented meaningful multivariate modeling or cutoff determination for NLR/PLR/SII. In conclusion, our findings support the role of PC as a feasible option, even in TG18 grade III AC, with inflammatory markers such as NLR and lymphocyte count providing additional prognostic information. Future prospective multicenter studies with standardized biomarker measurements are warranted to define optimal management algorithms and validate the cutoff values for NLR, PLR, SII, and possibly NLR in this patient group.\nThis study had several limitations. The retrospective nature and single-center design may have introduced a selection bias and limited the generalizability of the findings. Additionally, the relatively small sample size may have reduced the statistical power to detect differences in some subgroup analyses, particularly regarding mortality predictors and laboratory parameters.\nFurthermore, the lack of long-term follow-up data beyond 12 months may have limited the evaluation of delayed complications and true impact of PC on definitive"
+    },
+    {
+      "chunk_index": 18,
+      "section_index": 11,
+      "section_title": "4.1. Strengths and limitations",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ty predictors and laboratory parameters.\nFurthermore, the lack of long-term follow-up data beyond 12 months may have limited the evaluation of delayed complications and true impact of PC on definitive surgical outcomes. Therefore, future multicenter prospective studies with larger cohorts are warranted to validate these findings and better define optimal patient selection for PC."
+    },
+    {
+      "chunk_index": 19,
+      "section_index": 12,
+      "section_title": "5. Conclusion",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "PC is a safe and effective minimally invasive treatment option for AC in high-risk patients. Although it can be used as a bridging treatment to delayed cholecystectomy in selected cases, the risk of adverse outcomes remains in patients with severe disease and high ASA scores. Therefore, these findings support personalized guideline-based decisions and identify clinical and laboratory factors that may predict the need for surgery and prognosis."
+    },
+    {
+      "chunk_index": 20,
+      "section_index": 13,
+      "section_title": "Acknowledgments",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The authors thank the clinical team involved in the care of the patients included in this study for their support. They also extend their gratitude to all patients who contributed anonymized data to this study."
+    },
+    {
+      "chunk_index": 21,
+      "section_index": 14,
+      "section_title": "Author contributions",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Data curation: Fatma Gün.\nFormal analysis: Yasin Alper Yildiz.\nInvestigation: Yavuz Selim Kahraman, İsmail Taşkent.\nMethodology: Yavuz Selim Kahraman, Adem Şentürk.\nWriting – original draft: Yavuz Selim Kahraman."
+    }
+  ]
+}

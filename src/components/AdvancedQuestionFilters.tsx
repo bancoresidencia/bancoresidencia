@@ -236,7 +236,7 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
 
   // Estado local para quantidade a resolver
   const [resolveCount, setResolveCount] = useState<number>(50);
-  const [showCustomQtd, setShowCustomQtd] = useState<boolean>(false);
+  const [countInput, setCountInput] = useState<string>('50');
   const [isOptionsOpen, setIsOptionsOpen] = useState<boolean>(false);
   const [isYearsOpen, setIsYearsOpen] = useState<boolean>(false);
   const [isFilterTransitioning, setIsFilterTransitioning] = useState<boolean>(false);
@@ -575,7 +575,50 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
   const handleSelectTotalPreset = (nextTotal: number) => {
     const clamped = Math.max(1, Math.min(200, nextTotal));
     setResolveCount(clamped);
-    setShowCustomQtd(false);
+    setCountInput(String(clamped));
+    if (hasCustomQuotas && distributionItems.length > 0) {
+      setQuotasByItem(buildBalancedQuotas(distributionItems, clamped));
+    }
+  };
+
+  const handleCountInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const digitsOnly = e.target.value.replace(/\D/g, '');
+    if (digitsOnly === '') {
+      setCountInput('');
+      return;
+    }
+
+    const parsed = parseInt(digitsOnly, 10);
+    if (Number.isNaN(parsed)) return;
+
+    if (parsed === 0) {
+      setCountInput('0');
+      return;
+    }
+
+    const clamped = Math.max(1, Math.min(200, parsed));
+    setCountInput(parsed > 200 ? String(clamped) : digitsOnly);
+    setResolveCount(clamped);
+    if (hasCustomQuotas && distributionItems.length > 0) {
+      setQuotasByItem(buildBalancedQuotas(distributionItems, clamped));
+    }
+  };
+
+  const handleCountInputBlur = () => {
+    if (countInput === '') {
+      setCountInput(String(resolveCount));
+      return;
+    }
+
+    const parsed = parseInt(countInput, 10);
+    if (Number.isNaN(parsed)) {
+      setCountInput(String(resolveCount));
+      return;
+    }
+
+    const clamped = Math.max(1, Math.min(200, parsed));
+    setResolveCount(clamped);
+    setCountInput(String(clamped));
     if (hasCustomQuotas && distributionItems.length > 0) {
       setQuotasByItem(buildBalancedQuotas(distributionItems, clamped));
     }
@@ -604,6 +647,7 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
 
     if (finalSum > 0) {
       setResolveCount(finalSum);
+      setCountInput(String(finalSum));
     }
 
     // Se estava sem filtro clínico ativo (modo 6 grandes áreas), seleciona automaticamente as áreas com cota > 0
@@ -2406,47 +2450,38 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
                     key={num}
                     type="button"
                     onClick={() => handleSelectTotalPreset(num)}
-                    className={`px-2 py-1 rounded-md text-xs font-bold tabular-nums transition-all cursor-pointer ${resolveCount === num && !showCustomQtd
+                    className={`px-2 py-1 rounded-md text-xs font-bold tabular-nums transition-all cursor-pointer ${resolveCount === num
                       ? 'text-white shadow-xs'
                       : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white bg-zinc-100 dark:bg-zinc-900 sm:bg-transparent'
                       }`}
                     style={{
-                      backgroundColor: resolveCount === num && !showCustomQtd ? accentConfig.primaryHex : undefined
+                      backgroundColor: resolveCount === num ? accentConfig.primaryHex : undefined
                     }}
                   >
                     {num}
                   </button>
                 ))}
 
-                <button
-                  type="button"
-                  onClick={() => setShowCustomQtd(!showCustomQtd)}
-                  className={`px-1.5 py-1 rounded-md text-[11px] font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 transition-all cursor-pointer ${showCustomQtd || ![20, 50, 100].includes(resolveCount)
-                    ? 'text-white font-bold'
-                    : ''
-                    }`}
-                  style={{
-                    backgroundColor: (showCustomQtd || ![20, 50, 100].includes(resolveCount)) ? accentConfig.primaryHex : undefined,
-                    borderColor: (showCustomQtd || ![20, 50, 100].includes(resolveCount)) ? accentConfig.primaryHex : undefined
-                  }}
-                >
-                  {![20, 50, 100].includes(resolveCount) && !showCustomQtd ? resolveCount : '+'}
-                </button>
-
-                {showCustomQtd && (
+                <div className="flex items-center gap-1 ml-0.5">
                   <input
-                    type="number"
-                    min={1}
-                    max={200}
-                    value={resolveCount}
-                    onChange={(e) => {
-                      const val = parseInt(e.target.value, 10) || 1;
-                      handleSelectTotalPreset(val);
-                    }}
-                    className="w-14 text-center font-bold text-base sm:text-xs tabular-nums bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-md py-1 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)]"
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    aria-label="Quantidade de questões"
+                    value={countInput}
+                    onChange={handleCountInputChange}
+                    onBlur={handleCountInputBlur}
+                    className={`w-12 sm:w-14 text-center font-bold text-base sm:text-xs tabular-nums bg-white dark:bg-zinc-900 border rounded-md py-1 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)] transition-colors ${
+                      ![20, 50, 100].includes(resolveCount)
+                        ? 'border-[var(--primary-color)] ring-1 ring-[var(--primary-color)]/30'
+                        : 'border-zinc-300 dark:border-zinc-700'
+                    }`}
                     placeholder="Qtd"
                   />
-                )}
+                  <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                    questões
+                  </span>
+                </div>
               </div>
             </div>
 

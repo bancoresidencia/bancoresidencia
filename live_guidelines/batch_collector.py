@@ -19,6 +19,8 @@ from .translator import build_ptbr_guideline_json
 def run_all_priorities(
     priorities: tuple[str, ...] = ("P0", "P1", "P2"),
     translate_en: bool = True,
+    skip_resolve: bool = False,
+    trust_verified: bool = False,
 ) -> dict[str, Any]:
     ensure_dirs()
     conn = get_conn()
@@ -38,15 +40,18 @@ def run_all_priorities(
     conn.close()
     print(f"[INIT] Reenfileiradas {requeued_pmc} diretrizes PMC para API oficial Europe PMC.", flush=True)
 
-    # 2. Resolve official URLs/DOIs across all requested priorities
-    ref_res = resolve_from_supabase_references(min_year=2023)
-    print(f"[RESOLVE REFS] {json.dumps(ref_res, ensure_ascii=False)}", flush=True)
+    # 2. Resolve official URLs/DOIs across all requested priorities (unless already resolved by official_discovery)
+    ref_res: dict[str, Any] = {"skipped": True}
+    epmc_summary: dict[str, Any] = {"skipped": True}
+    if not skip_resolve:
+        ref_res = resolve_from_supabase_references(min_year=2023)
+        print(f"[RESOLVE REFS] {json.dumps(ref_res, ensure_ascii=False)}", flush=True)
 
-    epmc_summary: dict[str, Any] = {}
-    for prio in priorities:
-        r = resolve_via_europepmc(priority=prio, limit=50)
-        epmc_summary[prio] = r
-        print(f"[RESOLVE EPMC {prio}] {json.dumps(r, ensure_ascii=False)}", flush=True)
+        epmc_summary = {}
+        for prio in priorities:
+            r = resolve_via_europepmc(priority=prio, limit=50)
+            epmc_summary[prio] = r
+            print(f"[RESOLVE EPMC {prio}] {json.dumps(r, ensure_ascii=False)}", flush=True)
 
     # 3. Collect all `discovered` guidelines in priority order P0 -> P1 -> P2
     per_priority: dict[str, dict[str, int]] = {}
@@ -69,7 +74,7 @@ def run_all_priorities(
         print(f"\n--- COLETANDO {prio}: {len(targets)} diretrizes com URL oficial ---", flush=True)
         for cid in targets:
             # First extract integrally (fast & resilient); translate EN -> pt-BR right after if requested
-            res = collect_single_guideline(cid, use_llm_translation=False)
+            res = collect_single_guideline(cid, use_llm_translation=False, trust_verified_url=trust_verified)
             st = res.get("status", "other")
             if st == "ready_to_upload":
                 counts["ready_to_upload"] += 1
@@ -114,16 +119,19 @@ def run_all_priorities(
                     continue
             orig = json.loads(Path(r["local_original_json_path"]).read_text(encoding="utf-8"))
             t0 = time.time()
-            tr = build_ptbr_guideline_json(orig, use_llm=True, max_sections_llm=25)
-            conn = get_conn()
-            conn.execute(
-                "UPDATE official_guidelines_catalog SET title_ptbr = COALESCE(?, title_ptbr), local_ptbr_json_path = ?, updated_at = ? WHERE id = ?",
-                (tr.get("title_ptbr"), tr["local_ptbr_json_path"], utc_now_iso(), r["id"]),
-            )
-            conn.commit()
-            conn.close()
-            translated_en += 1
-            print(f"  [PT-BR OK] {r['checklist_id']} ({tr['translated_sections']} seções em {time.time()-t0:.1f}s)", flush=True)
+            try:
+                tr = build_ptbr_guideline_json(orig, use_llm=True, max_sections_llm=25)
+                conn = get_conn()
+                conn.execute(
+                    "UPDATE official_guidelines_catalog SET title_ptbr = COALESCE(?, title_ptbr), local_ptbr_json_path = ?, updated_at = ? WHERE id = ?",
+                    (tr.get("title_ptbr"), tr["local_ptbr_json_path"], utc_now_iso(), r["id"]),
+                )
+                conn.commit()
+                conn.close()
+                translated_en += 1
+                print(f"  [PT-BR OK] {r['checklist_id']} ({tr['translated_sections']} seções em {time.time()-t0:.1f}s)", flush=True)
+            except Exception as exc:
+                print(f"  [PT-BR WARN] {r['checklist_id']}: {exc}", flush=True)
 
     # Final totals
     conn = get_conn()
@@ -155,5 +163,14 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser()
     p.add_argument("--no-translate", action="store_true")
+    p.add_argument("--skip-resolve", action="store_true")
+    p.add_argument("--trust-verified", action="store_true")
+    p.add_argument("--priorities", default="P0,P1,P2")
     args = p.parse_args()
-    run_all_priorities(translate_en=not args.no_translate)
+    prios = tuple(x.strip() for x in args.priorities.split(",") if x.strip())
+    run_all_priorities(
+        priorities=prios,
+        translate_en=not args.no_translate,
+        skip_resolve=args.skip_resolve,
+        trust_verified=args.trust_verified,
+    )

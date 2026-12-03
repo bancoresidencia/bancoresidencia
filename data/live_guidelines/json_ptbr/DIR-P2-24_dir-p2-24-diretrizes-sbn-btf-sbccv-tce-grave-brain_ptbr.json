@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T19:57:26+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "0b2409df421b3d66977fe47ebc6100cd223894f86ad6e260241cd5bbcd300d0b",
+  "page_count": 1,
+  "character_count": 7262,
+  "metadata": {
+    "id": "gl_dir_p2_24",
+    "checklist_id": "DIR-P2-24",
+    "slug": "dir-p2-24-diretrizes-sbn-btf-sbccv-tce-grave-brain-trauma-foundation-hemorragia-subaracnoidea-e-ciru",
+    "title": "Adherence to brain trauma foundation guidelines for intracranial pressure monitoring in severe traumatic brain injury and the effect on outcome: A population-based study",
+    "organization": "BTF / SBN / SBCCV",
+    "category": "sociedade_internacional",
+    "priority": "P2",
+    "target_edition": "2024/2025",
+    "original_language": "en",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7265350/",
+    "doi": "10.25259/sni_123_2020",
+    "especialidade": "Cirurgia Geral",
+    "tema": "Neurocirurgia e Cirurgia Cardíaca",
+    "local_pdf_path": null,
+    "title_ptbr": "Adherence to brain trauma foundation guidelines for intracranial pressure monitoring in severe traumatic brain injury and the effect on outcome: A population-based study"
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Severe traumatic brain injury (TBI) is a significant cause of death and disability. The objective of this study was to provide an overview of whether adherence to brain trauma foundation (BTF) guidelines improved outcomes following TBI utilizing intracranial pressure (ICP) monitoring. This cohort study between 2000 and 2013 involved 1848 patients who sustained severe blunt TBI. Outcomes were correlated with whether or not ICP monitoring was utilized based on BTF guidelines. The BTF guideline adherence rate for utilizing ICP monitoring in patients with TBI was 30% in 1848 patients. Adherence rates positively correlated with younger age, high injury severity scores, lower Glasgow Coma Scores, abnormal computed tomography scans of the head, performance of a craniotomy, neurocritical care unit admission, the lack of alcohol intoxication, and the absence of a cardiac arrest. Greater adherence to BTF guidelines was associated with higher mortality rates (OR 2.01, 95% CI: 1.56–2.59, P < 0.001), and increase ICU and hospital lengths of stay (P < 0.001). Adherence rates to BTF guidelines for ICP monitoring in patients with severe TBI were low. Further, these rates varied across centers and were correlated with higher mortality and morbidity rates. Although ICP insertion may be an indicator of TBI severity, the current BTF criteria for insertion of ICP monitors may fail to identify patients likely to benefit. Keywords: Brain injury guideline, Brain trauma foundation guideline, Traumatic brain injury"
+    },
+    {
+      "section_index": 2,
+      "title": "INTRODUCTION",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Traumatic brain injury (TBI) is a significant cause of death and disability around the world.[3,12] Elevated intracranial pressure (ICP) is an important cause of secondary brain injury and is consistently associated with worse outcome.[8]\nThe brain trauma foundation (BTF) guidelines are supposed to be strictly adhered to for the management of TBI. The BTF recommends continuous ICP monitoring in all salvageable severe TBI patients (Glasgow Coma Score [GCS] ≤8) with a computed tomography (CT) scan revealing intracranial pathology. They are also to be utilized for severe TBI patients with a normal CT scan, but who exhibit two or more of the following risk factors: age over 40 years, unilateral or bilateral motor posturing, or a systolic blood pressure of <90 mm Hg.[2,4]\nIt has been suggested that implementation and adherence to BTF guidelines correlate with improvement in neurological outcome and reduction in mortality following severe TBI. However, there is significant variability in the use of ICP monitors and inconsistency in adherence to BTF guidelines across neurosurgical centers.[1,5,10,11]\nHere, we evaluated the extent to which BTF guidelines for continuous ICP monitoring in severe TBI patients were being performed, and how it impacted outcomes."
+    },
+    {
+      "section_index": 3,
+      "title": "MATERIALS AND METHODS",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "We obtained IRB approval for this population-based retrospective cohort study of TBI patients. From 2000 to 2013, 5449 patients with TBI from three trauma centers were evaluated [Table 1]. Multiple demographic and clinical variables were collected from the trauma registry database [Table 2].\nThe study population was stratified into two-study arms based on the adherence to BTF guidelines for insertion of ICP monitoring; (1) patients with severe TBI (GCS ≤8) and an abnormal CT scan, (2) patients with severe TBI without CT abnormalities, but with at least two of the following: age >40 years old, unilateral or bilateral motor posturing (GCS motor score ≤3), and/or a systolic blood pressure <90 mm Hg."
+    },
+    {
+      "section_index": 4,
+      "title": "Evaluation of outcomes",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Primary outcomes included assessment of adherence to BTF guidelines, and in-hospital mortality. Secondary outcomes assessed morbidity including ICU and hospital length of stay (LOS), discharge disposition, and others."
+    },
+    {
+      "section_index": 5,
+      "title": "Statistical methods and bias",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Univariate and multivariate logistic and linear regression were used to assess outcome. A purposeful selection method was deployed using variables after univariate analysis to identify the predictors of adherence and confounders effect on outcome.\nAll statistical analyses were performed using Stata 13.1. P < 0.05 was considered statistically significant."
+    },
+    {
+      "section_index": 6,
+      "title": "Adherence rates to BTF criteria",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "There were 1848 patients who met the BTF guidelines for ICP monitoring; of these, 1606 had abnormal CT scans.\nThe adherence rate to BTF guidelines for the insertion of an ICP monitor in TBI patients was highest among those with abnormal CT studies (1606 patients; 33.31%) versus normal CT’s (8.68% of 242 patients). Notably, just 556 (30.09%) patients received ICP monitors [Figure 1]."
+    },
+    {
+      "section_index": 7,
+      "title": "Predicting ICP monitoring adherence",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Baseline demographics, injury characteristics, and the model of care systems for ICP adherence and nonadherence groups were analyzed [Table 3]. Significant predictors for guideline adherence included: younger patient age, higher injury severity scores (ISS), lower GCS, the absence of alcohol intoxication, a CT scan abnormality, requiring craniotomy, and the absence of a cardiac arrest [Table 4].\nStrict adherence to BTF criteria for ICP monitoring in TBI patients was lowest in the specialized neurological program within a general ICU model (center). Further, the general ICU model (center) had a lower adherence rate versus the neurocritical model (center) [Table 4]."
+    },
+    {
+      "section_index": 8,
+      "title": "Summary of morbidity and mortality rates",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "In-hospital, the mortality was 42% in the adherent group and 32% in nonadherent group [Table 5], (crude OR: 1.54 P = 0.0001) (adjusted OR: 2.01 P = 0.0001). Increased age, higher ISS score, lower GCS, and cardiac arrest all increased mortality rates; CT abnormality and performing craniotomies did not [Table 6].\nAdherence to ICP monitoring following BTF guidelines was associated with an average higher LOS in the ICU (>7 days), and hospital (>14 days). Other variables were associated with longer ventilation times, ICU and length of hospital stays are listed in [Tables 7 and 8].\nIn the sensitivity analysis from excluding patients who died within 48 h of admission, the association between adherence to BTF of ICP monitoring and mortality was greater (OR: 4.59 P = 0.0001)."
+    },
+    {
+      "section_index": 9,
+      "title": "DISCUSSION",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Our study showed that ICP monitoring was performed in a minority of patients with severe traumatic brain injuries who meet the current BTF criteria (30.1%). Adherence rates were significantly different across different critical care units; this rate is even lower than those reported in UK (43% and 46%), Austria (56%),[1,6,9] and systematic review studies (46.4%).[7]\nAdherence was lower in patients with a normal CT scan and two or more risk factors; age, BP, and motor GCS (9%) versus patients with abnormal intracranial finding (33%). This suggests that clinicians are likely not convinced that ICP monitoring in this subgroup of severe TBI patients is necessary.\nIn this study, ICP monitoring was associated with the higher mortality and morbidity despite controlling multiple confounders."
+    },
+    {
+      "section_index": 10,
+      "title": "CONCLUSION",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "In a large sample of Canadian TBI patients, adherence to BTF guidelines for ICP monitoring was low and varied across centers, especially if CT studies were normal. Further, ICP monitoring was associated with the higher mortality rates and ICU/hospital lengths of stay."
+    },
+    {
+      "section_index": 11,
+      "title": "Contributor Information",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Yahya H. Khormi, Email: khormins@gmail.com.\nAmbikaipakan Senthilselvan, Email: sentil@ualberta.ca.\nCian O’kelly, Email: cokelly@ualberta.ca.\nDavid Zygun, Email: zygun@ualberta.ca."
+    },
+    {
+      "section_index": 12,
+      "title": "Declaration of patient consent",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Institutional Review Board permission obtained for the study."
+    },
+    {
+      "section_index": 13,
+      "title": "Financial support and sponsorship",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Nil."
+    },
+    {
+      "section_index": 14,
+      "title": "Conflicts of interest",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "There are no conflicts of interest."
+    }
+  ],
+  "tables": [],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Severe traumatic brain injury (TBI) is a significant cause of death and disability. The objective of this study was to provide an overview of whether adherence to brain trauma foundation (BTF) guidelines improved outcomes following TBI utilizing intracranial pressure (ICP) monitoring. This cohort study between 2000 and 2013 involved 1848 patients who sustained severe blunt TBI. Outcomes were correlated with whether or not ICP monitoring was utilized based on BTF guidelines. The BTF guideline adherence rate for utilizing ICP monitoring in patients with TBI was 30% in 1848 patients. Adherence rates positively correlated with younger age, high injury severity scores, lower Glasgow Coma Scores, abnormal computed tomography scans of the head, performance of a craniotomy, neurocritical care unit admission, the lack of alcohol intoxication, and the absence of a cardiac arrest. Greater adherence to BTF guidelines was associated with higher mortality rates (OR 2.01, 95% CI: 1.56–2.59, P < 0.001), and increase ICU and hospital lengths of stay (P < 0.001). Adherence rates to BTF guidelines for ICP monitoring in patients with severe TBI were low. Further, these rates varied across centers and were correlated with higher mortality and morbidity rates. Although ICP insertion may be an indicator of TBI severity, the current BTF criteria for insertion of ICP monitors may fail to identify patients likely to benefit. Keywords: Brain injury guideline, Brain trauma foundation guideline, Traumatic brain injury"
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 2,
+      "section_title": "INTRODUCTION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Traumatic brain injury (TBI) is a significant cause of death and disability around the world.[3,12] Elevated intracranial pressure (ICP) is an important cause of secondary brain injury and is consistently associated with worse outcome.[8]\nThe brain trauma foundation (BTF) guidelines are supposed to be strictly adhered to for the management of TBI. The BTF recommends continuous ICP monitoring in all salvageable severe TBI patients (Glasgow Coma Score [GCS] ≤8) with a computed tomography (CT) scan revealing intracranial pathology. They are also to be utilized for severe TBI patients with a normal CT scan, but who exhibit two or more of the following risk factors: age over 40 years, unilateral or bilateral motor posturing, or a systolic blood pressure of <90 mm Hg.[2,4]\nIt has been suggested that implementation and adherence to BTF guidelines correlate with improvement in neurological outcome and reduction in mortality following severe TBI. However, there is significant variability in the use of ICP monitors and inconsistency in adherence to BTF guidelines across neurosurgical centers.[1,5,10,11]\nHere, we evaluated the extent to which BTF guidelines for continuous ICP monitoring in severe TBI patients were being performed, and how it impacted outcomes."
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 3,
+      "section_title": "MATERIALS AND METHODS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "We obtained IRB approval for this population-based retrospective cohort study of TBI patients. From 2000 to 2013, 5449 patients with TBI from three trauma centers were evaluated [Table 1]. Multiple demographic and clinical variables were collected from the trauma registry database [Table 2].\nThe study population was stratified into two-study arms based on the adherence to BTF guidelines for insertion of ICP monitoring; (1) patients with severe TBI (GCS ≤8) and an abnormal CT scan, (2) patients with severe TBI without CT abnormalities, but with at least two of the following: age >40 years old, unilateral or bilateral motor posturing (GCS motor score ≤3), and/or a systolic blood pressure <90 mm Hg."
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 4,
+      "section_title": "Evaluation of outcomes",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Primary outcomes included assessment of adherence to BTF guidelines, and in-hospital mortality. Secondary outcomes assessed morbidity including ICU and hospital length of stay (LOS), discharge disposition, and others."
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 5,
+      "section_title": "Statistical methods and bias",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Univariate and multivariate logistic and linear regression were used to assess outcome. A purposeful selection method was deployed using variables after univariate analysis to identify the predictors of adherence and confounders effect on outcome.\nAll statistical analyses were performed using Stata 13.1. P < 0.05 was considered statistically significant."
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 6,
+      "section_title": "Adherence rates to BTF criteria",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "There were 1848 patients who met the BTF guidelines for ICP monitoring; of these, 1606 had abnormal CT scans.\nThe adherence rate to BTF guidelines for the insertion of an ICP monitor in TBI patients was highest among those with abnormal CT studies (1606 patients; 33.31%) versus normal CT’s (8.68% of 242 patients). Notably, just 556 (30.09%) patients received ICP monitors [Figure 1]."
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 7,
+      "section_title": "Predicting ICP monitoring adherence",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Baseline demographics, injury characteristics, and the model of care systems for ICP adherence and nonadherence groups were analyzed [Table 3]. Significant predictors for guideline adherence included: younger patient age, higher injury severity scores (ISS), lower GCS, the absence of alcohol intoxication, a CT scan abnormality, requiring craniotomy, and the absence of a cardiac arrest [Table 4].\nStrict adherence to BTF criteria for ICP monitoring in TBI patients was lowest in the specialized neurological program within a general ICU model (center). Further, the general ICU model (center) had a lower adherence rate versus the neurocritical model (center) [Table 4]."
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 8,
+      "section_title": "Summary of morbidity and mortality rates",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "In-hospital, the mortality was 42% in the adherent group and 32% in nonadherent group [Table 5], (crude OR: 1.54 P = 0.0001) (adjusted OR: 2.01 P = 0.0001). Increased age, higher ISS score, lower GCS, and cardiac arrest all increased mortality rates; CT abnormality and performing craniotomies did not [Table 6].\nAdherence to ICP monitoring following BTF guidelines was associated with an average higher LOS in the ICU (>7 days), and hospital (>14 days). Other variables were associated with longer ventilation times, ICU and length of hospital stays are listed in [Tables 7 and 8].\nIn the sensitivity analysis from excluding patients who died within 48 h of admission, the association between adherence to BTF of ICP monitoring and mortality was greater (OR: 4.59 P = 0.0001)."
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 9,
+      "section_title": "DISCUSSION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Our study showed that ICP monitoring was performed in a minority of patients with severe traumatic brain injuries who meet the current BTF criteria (30.1%). Adherence rates were significantly different across different critical care units; this rate is even lower than those reported in UK (43% and 46%), Austria (56%),[1,6,9] and systematic review studies (46.4%).[7]\nAdherence was lower in patients with a normal CT scan and two or more risk factors; age, BP, and motor GCS (9%) versus patients with abnormal intracranial finding (33%). This suggests that clinicians are likely not convinced that ICP monitoring in this subgroup of severe TBI patients is necessary.\nIn this study, ICP monitoring was associated with the higher mortality and morbidity despite controlling multiple confounders."
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 10,
+      "section_title": "CONCLUSION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "In a large sample of Canadian TBI patients, adherence to BTF guidelines for ICP monitoring was low and varied across centers, especially if CT studies were normal. Further, ICP monitoring was associated with the higher mortality rates and ICU/hospital lengths of stay."
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 11,
+      "section_title": "Contributor Information",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Yahya H. Khormi, Email: khormins@gmail.com.\nAmbikaipakan Senthilselvan, Email: sentil@ualberta.ca.\nCian O’kelly, Email: cokelly@ualberta.ca.\nDavid Zygun, Email: zygun@ualberta.ca."
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 12,
+      "section_title": "Declaration of patient consent",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Institutional Review Board permission obtained for the study."
+    }
+  ],
+  "translation_info": {
+    "mode": "llm_high_fidelity_ptbr",
+    "model": "gemini-4-hydrogen:medium",
+    "translated_at": "2026-12-02T20:14:45+00:00",
+    "fidelity_verified": true
+  }
+}

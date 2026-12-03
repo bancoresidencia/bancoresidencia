@@ -221,7 +221,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                   simulados: '/simulados',
                   caderno_erros: '/caderno-de-erros',
                   flashcards: '/flashcards',
-                  resumos: '/resumos',
+                  resumos: '/materiais',
                   listas: '/listas',
                   stats: '/desempenho',
                   ranking: '/ranking',

@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0.0",
+  "extracted_at": "2026-12-02T20:25:07+00:00",
+  "source_type": "official_europepmc_jats_xml",
+  "document_sha256": "669011dbd78cbf396d0029dd187c822216ee2e27387e94ee70b2d2de668c456c",
+  "page_count": 1,
+  "character_count": 11435,
+  "metadata": {
+    "id": "gl_dir_p1_33",
+    "checklist_id": "DIR-P1-33",
+    "slug": "dir-p1-33-diretrizes-sbp-sbn-itu-na-infancia-sindrome-nefrotica-gnpe-e-shu-pediatrica",
+    "title": "The 2025 KDIGO guideline on the management of nephrotic syndrome in children: a comment of the European Renal Association Immunonephrology Working Group",
+    "organization": "SBP / SBN / KDIGO",
+    "category": "sociedade_br",
+    "priority": "P1",
+    "target_edition": "2024/2025",
+    "original_language": "pt-BR",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12789865/",
+    "doi": "10.1093/ckj/sfaf381",
+    "especialidade": "Pediatria",
+    "tema": "Nefrologia Pediátrica",
+    "local_pdf_path": null
+  },
+  "sections": [
+    {
+      "section_index": 1,
+      "title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Despite advances and therapeutic progress, nephrotic syndrome (NS) in childhood remains challenging due to its heterogeneous presentation, variable response to treatment and the potential of adverse long-term kidney outcomes. The recently published KDIGO 2025 clinical practice guideline for the management of NS in children refines the definitions of relapse, infrequently- and frequently-relapsing NS and steroid-resistant NS. Herein we describe the revised definitions, summarize the key updates of the KDIGO 2025 guidelines and comment on the new treatment algorithm from a European viewpoint, highlighting the need for individualized approaches to minimize toxicity and optimize long-term kidney outcomes in NS in children."
+    },
+    {
+      "section_index": 2,
+      "title": "INTRODUCTION",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Despite advances and therapeutic progress, nephrotic syndrome (NS) in childhood remains challenging due its heterogeneous presentation, variable response to treatment and the potential for adverse long-term kidney outcomes. Since the publication of the Kidney Disease: Improving Global Outcomes (KDIGO) 2021 guidelines for the management of glomerular diseases [1], new evidence has provided insights into therapeutic approaches for managing paediatric NS, thus the KDIGO has recently updated the clinical practice guidelines for the management of NS in children [2]. Herein we describe the revised definitions, summarize the key updates of the KDIGO 2025 guidelines and comment on the new treatment algorithm from a European viewpoint (Fig. 1)."
+    },
+    {
+      "section_index": 3,
+      "title": "Clinical characteristics and definitions",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The 2025 KDIGO update clarifies some clinical characteristics and definitions of NS in children (see Table 1 for a summary). The definition of nephrotic-range proteinuria has been expanded to include further clarifications for additional testing strategies. More granularities have been added to the definition of relapse, now specifying that recurrence of proteinuria in children must occur after complete remission.\nThe definition of infrequently relapsing NS has been partially modified, lowering the number of relapses from <4 relapses per 12 months in any subsequent 12-month period to <3 relapses. Definitions of frequently relapsing nephrotic syndrome (FRNS) have been adjusted in a similar fashion. A clarification statement has also been added to the definition of steroid-resistant nephrotic syndrome (SRNS). A steroid-sensitive late response is defined as complete remission between weeks 4 and 6 of treatment with glucocorticoids (GCs), if such a patient achieved partial remission within the first 4 weeks. In contrast, steroid-resistance per se is defined as the absence of complete remission within 4 weeks at a standard dose, implying that if no partial response is observed at 4 weeks, the patient can be safely considered steroid-resistant. Further details are highlighted in Table 1."
+    },
+    {
+      "section_index": 4,
+      "title": "Treatment algorithm for NS in children",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Treatment of children with NS aims at achieving and prolonging remission while minimizing the morbidity of GC exposure and preserving GC sensitivity.\nIn the 2021 KDIGO guideline, evidence from three smaller studies [3–5] and from the pivotal PREDNOS trial (ISRCTN10900733; EudraCT 2012-003476-39) [6] led to the new recommendation that treatment of the first episode of NS in children should not be prolonged beyond 8–12 weeks in total. The PREDNOS trial demonstrated that extending therapy from 8 weeks to 16 weeks did not alter the time to first relapse, the risk of steroid dependency or the requirement for alternative therapy, while a shorter duration of GC treatment improved quality of life [6]. Specifically, in children <12 years of age with new-onset NS, without syndromic features or family history, oral GCs should be given daily for 4 or 6 weeks. In children with a complete response, this should be followed by alternate-day GCs for 4 weeks or 6 weeks, respectively. In non-responders, i.e. steroid resistance, genetic testing, a kidney biopsy, calcineurin inhibition and renin–angiotensin system (RAS) blockade should be considered (see below). This new recommendation, which eliminated longer tapering regimens that had been used in many European countries, has been reaffirmed in the 2025 KDIGO update.\nRegarding prevention of relapses, the 2025 KDIGO update incorporated some important modifications of the 2021 version. Previous data, on which the 2021 guideline statements were based, demonstrated that relapses of NS in children may follow intercurrent infections, most commonly upper respiratory infections [7], and that relapses could be prevented by administering low-dose GCs for 5–7 days at the onset of the infection [8–11]. However, data from the PREDNOS2 trial (ISRCTN10900733; EudraCT 2012-003476-39) in 365 children with relapsing steroid-sensitive NS with or without immunosuppression showed no benefit of prednisolone over placebo in preventing the incidence of first infection-related relapse {42.7 versus 44.3% [95% confidence interval (CI) −0.14–0.10], P = .70}, overall relapse rate [incidence rate ratio 0.89 (95% CI 0.74–1.07)] and the rate of adverse events or quality of life [11, 12]. Consequently, the updated guidelines now recommend that daily GCs during episodes of upper respiratory tract or other infections should be avoided in children with FRNS and steroid-dependent NS (SDNS). However, three additional administrations of low-dose (0.5 mg/kg/day) prednisone or prednisolone may be considered at the onset of an upper respiratory tract infection in children with FRNS or SDNS who are already taking low-dose, alternate-day prednisolone and have a history of repeated infection-associated relapses or significant GC-related morbidity. This reflects a broader European consensus towards minimizing steroid toxicity and avoiding non-evidence-based administration of steroids."
+    },
+    {
+      "section_index": 5,
+      "title": "Treatment of children with relapses",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Management of children presenting with disease relapses remained unchanged in the KDIGO 2025 update. However, a particular emphasis of Practice Point 1.3.3.3 (KDIGO 2021 Practice Point 4.3.2.3) focuses on GC-sparing approaches (see below) in children with signs of GC-related toxicity, including strategies to taper GCs in a more rapid way. The recommendation to use GC-sparing agents in those with serious adverse events to GC prescription or SDNS remains unchanged in the KDIGO 2025 update."
+    },
+    {
+      "section_index": 6,
+      "title": "How to use GC-sparing agents",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Long-term GCs carry a substantial risk of side effects. A meta-analysis of 26 randomized controlled trials including 1311 children with steroid-sensitive nephrotic syndrome (SSNS) and FRNS [13] and a systematic review of 43 studies including 2428 children with SSNS [14] demonstrated that GC-sparing agents, such as cyclophosphamide, chlorambucil, levamisole, azathioprine, mycophenolate mofetil (MMF), rituximab (RTX) and calcineurin inhibitors (CNIs), are effective in preventing relapses compared with placebo or no treatment. Thus the updated KDIGO guideline maintains the recommendation that children with FRNS who develop serious GC-related adverse effects and those with SDNS should receive GC-sparing agents to prevent relapses rather than continued GC monotherapy or no treatment. Children should ideally be in remission with GCs prior to initiating GC-sparing agents. Continuation of GCs is advised for ≥2 weeks following the initiation of these agents.\nSince studies comparing GC-sparing agents are lacking or insufficiently powered [14], the updated 2025 guidelines, consistent with the International Pediatric Nephrology Association guidelines on SSNS [15], placed all oral GC-sparing agents on the same level, listing them without order of preference. RTX, an anti-CD20 monoclonal antibody, was instead indicated as an agent in children with more severe forms who fail to achieve stable remission with an oral GC-sparing agent. Based on very old evidence on cyclophosphamide [16] and on more robust data for levamisole [17, 18], it was suggested that among GC-sparing agents for SSNS, oral cyclophosphamide and levamisole may be preferred in frequently relapsing forms, while MMF, RTX and CNIs may be favoured in SDNS. In complex forms of FRNS or SDNS, the use of MMF after RTX can decrease the risk of treatment failure, as shown by an important Japanese study [19]. Overall, this modified approach considers issues relating to resources in different parts of the world and may be less applicable to European children with FRNS and SDNS forms of NS, who will most frequently receive MMF and/or RTX, given the high efficacy and safety profile of these agents. Notably, data from a European study in 160 FRNS patients demonstrated that levamisole was effective in preventing relapses in the Indian subgroup; however, it exhibited a smaller benefit in the European subgroup [20], revealing regional differences in treatment response. Collectively, due to their efficacy and safety, MMF and B cell–depleting agents are the preferred steroid-sparing agents in FRNS or SDNS in most European centres, with levamisole being an alternative steroid-sparing agent due to its low cost and favourable safety profile. As evidenced retrospectively, obinutuzumab was effective in inducing B cell depletion and sustaining remission in children with SDNS or FRNS [21], and currently an ongoing trial in Europe is evaluating the efficacy and safety of obinutuzumab versus MMF in paediatric NS (NCT05627557)."
+    },
+    {
+      "section_index": 7,
+      "title": "SRNS in children",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "Children who do not respond to 4–6 weeks of standard GC therapy are defined as ‘steroid resistant’. The vast majority of those who respond will do so within 4 weeks, but to allow for the small margin of error, in those children who at 4 weeks have obtained only a partial response, 2 additional weeks are used to confirm their sensitivity, while if no partial response is seen at 4 weeks the child can be safely considered steroid resistant. This definition has major implications in terms of prognosis and management. Children with SRNS are at substantial risk for progressing to kidney failure, whereas preserved sensitivity to GCs carries only a minimal risk. A kidney biopsy and genetic screening for genes coding for podocyte proteins are important to establish aetiology, and RAS blockade should be initiated whenever possible, with care to maintain acceptable serum creatinine and potassium levels. In terms of management, patients in whom secondary forms are excluded and with no pathogenic variants may well benefit from CNIs, which should be started immediately and given for at least 6–12 months at adequate doses. Due to the rarity of the condition and the lack of randomized controlled trials in the literature, the 2025 KDIGO update did not modify its treatment recommendations for children with SRNS. The European practice aligns with the KDIGO, emphasizing the need for genetic testing and cautious use of CNIs as first-line agents along with general measures [2]. In addition to SSNS, measuring anti-nephrin antibodies in SRNS may inform treatment strategies in the future. Due to variability in assay sensitivity and specificity and lack of standardization, a validation of the technique measuring anti-nephrin antibodies is required before its broad clinical or research implementation [22]."
+    },
+    {
+      "section_index": 8,
+      "title": "CONCLUSIONS",
+      "page_start": 1,
+      "page_end": 1,
+      "content": "The KDIGO 2025 update refines definitions and management strategies of paediatric NS, underscoring the need for shorter steroid duration to minimize toxicity, early use of steroid-sparing agents and careful management of relapses and steroid dependency. From a European perspective, these recommendations align with current clinical practice and highlight the importance of genetic testing and personalized strategies."
+    }
+  ],
+  "tables": [
+    {
+      "table_index": 1,
+      "page": 1,
+      "headers": [
+        "Characteristics",
+        "KDIGO 2025 clinical practice guideline for the management of NS in children",
+        "KDIGO 2021 clinical practice guideline for the management of glomerular diseases"
+      ],
+      "rows": [
+        [
+          "Nephrotic-range proteinuria",
+          "UPCR ≥200 mg/mmol (2 g/g) in a spot urine or proteinuria ≥1000 mg/m2/day in a 24-h urine sample corresponding to 3+ (300–1000 mg/dl) or 4+ (≥1000 mg/dl) by urine dipstick",
+          "First morning or a24-h PCR ≥2 g/g (or 200 mg/mmol or ≥3+ dipstick)"
+        ],
+        [
+          "NSb",
+          "Nephrotic-range proteinuria and either hypoalbuminemia [serum albumin <30 g/l (3 g/dl)] or oedema when albumin level is not available",
+          "Nephrotic-range proteinuria and either hypoalbuminemia [serum albumin <30 g/l (3 g/dl)] or oedema when albumin level is not available"
+        ],
+        [
+          "Complete remission",
+          "First morning urine or a24-h UPCR ≤200 mg/g (0.2 g/g or 20 mg/mmol or negative or trace dipstick or <100 mg/m2/day) on ≥3 consecutive days",
+          "First morning or a24-h PCR ≤200 mg/g (or 20 mg/mmol or negative or trace dipstick) on three or more consecutive occasions"
+        ],
+        [
+          "Partial remission",
+          "First morning urine or a24-h UPCR >200 mg/g (0.2 g/g) but <2 g/g (or >20 and <200 mg/mmol) and, if available, serum albumin ≥30 g/l (3 g/dl)",
+          "First morning or a24-h PCR ≥200 mg/g but <2 g/g (or >20 and <200 mg/mmol) and, if available, serum albumin ≥30 g/l (3 g/dl)"
+        ],
+        [
+          "Relapse",
+          "Recurrence of nephrotic-range proteinuria in a child who had previously achieved complete remission. In children, relapse is commonly assessed by urine dipstick and is thus defined as dipstick ≥3+ for 3 consecutive days",
+          "Recurrence of nephrotic-range proteinuria. In children, relapse is commonly assessed by urine dipstick and is thus defined as dipstick ≥3+ for 3 consecutive days"
+        ],
+        [
+          "SSNSb",
+          "Complete remission within 4 weeks of prednisone or prednisolone at standard dose",
+          "Complete remission after 4 weeks of prednisone or prednisolone at standard dose"
+        ],
+        [
+          "Infrequently relapsing NS",
+          "<2 relapses in the 6 months following remission of the initial episode or <3 relapses in any subsequent 12-month period",
+          "<2 relapses per 6 months within 6 months of disease onset or <4 relapses per 12 months in any subsequent 12-month period"
+        ],
+        [
+          "FRNS",
+          "≥2 relapses in the first 6 months following remission of the initial episode or ≥3 relapses per 12 months in any subsequent 12-month period",
+          "≥2 relapses per 6 months within 6 months of disease onset or ≥4 relapses per 12 months in any subsequent 12-month period"
+        ],
+        [
+          "SDNS",
+          "2 consecutive relapses during recommended prednisone or prednisolone therapy for first presentation or relapse (either at full-dose or during tapering) or within 14 days of prednisone or prednisolone discontinuation",
+          "2 consecutive relapses during therapy with prednisone or prednisolone (either a full dose or during tapering) or within 15 days of prednisone or prednisolone discontinuation"
+        ],
+        [
+          "SRNSb",
+          "Lack of complete remission within 4 weeks of therapy with daily prednisone or prednisolone at standard dose",
+          "Lack of complete remission at 4 weeks of therapy with daily prednisone or prednisolone at standard dose"
+        ],
+        [
+          "Confirmation period",
+          "Time period between 4 and 6 weeks from prednisone or prednisolone initiation during which response to further oral prednisone or prednisolone and/or pulses of intravenous methylprednisolone and RAS inhibitor are ascertained in patients achieving only partial remission at 4 weeks. A patient achieving complete remission at 6 weeks is defined as a late responder. A patient not achieving complete remission at 6 weeks, although he has achieved partial remission at 4 weeks, is defined as steroid-resistant nephrotic syndrome",
+          "–"
+        ],
+        [
+          "Late responder (SSNS)",
+          "A patient with new-onset nephrotic syndrome achieving complete remission during the confirmation period (i.e. between 4 and 6 weeks of prednisone or prednisolone therapy)",
+          "Complete remission at 6 weeks"
+        ],
+        [
+          "CNI-responsive SRNSb",
+          "Partial remission with 6 months of treatment and/or complete remission with 12 months of treatment with a CNI at adequate doses and/or levels",
+          "Partial remission after 6 months of treatment and/or complete remission after 12 months of treatment with a CNI at adequate doses and/or levels"
+        ],
+        [
+          "CNI-resistant SRNSb",
+          "Absence of partial remission with at least 6 months of treatment with a CNI at adequate doses and/or levels",
+          "Absence of partial remission after at least 6 months of treatment with a CNI at adequate doses and/or levels"
+        ],
+        [
+          "Multidrug-resistant SRNSb",
+          "Absence of complete remission with 12 months of treatment with two mechanistically distinct GC-sparing agents at standard doses",
+          "Absence of complete remission after 12 months of treatment with two mechanistically distinct GC-sparing agents at standard doses"
+        ],
+        [
+          "Secondary SRNSb",
+          "A steroid-sensitive nephrotic syndrome patient at disease onset who at a subsequent relapse fails to achieve remission within 4 weeks of therapy with daily prednisone or prednisolone at standard dose",
+          "A steroid-sensitive nephrotic syndrome patient at disease onset who at a subsequent relapse fails to achieve remission after 4 weeks of therapy with daily prednisone or prednisolone at standard dose"
+        ]
+      ]
+    }
+  ],
+  "recommendations": [],
+  "images": [],
+  "chunks": [
+    {
+      "chunk_index": 1,
+      "section_index": 1,
+      "section_title": "Resumo / Abstract",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Despite advances and therapeutic progress, nephrotic syndrome (NS) in childhood remains challenging due to its heterogeneous presentation, variable response to treatment and the potential of adverse long-term kidney outcomes. The recently published KDIGO 2025 clinical practice guideline for the management of NS in children refines the definitions of relapse, infrequently- and frequently-relapsing NS and steroid-resistant NS. Herein we describe the revised definitions, summarize the key updates of the KDIGO 2025 guidelines and comment on the new treatment algorithm from a European viewpoint, highlighting the need for individualized approaches to minimize toxicity and optimize long-term kidney outcomes in NS in children."
+    },
+    {
+      "chunk_index": 2,
+      "section_index": 2,
+      "section_title": "INTRODUCTION",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Despite advances and therapeutic progress, nephrotic syndrome (NS) in childhood remains challenging due its heterogeneous presentation, variable response to treatment and the potential for adverse long-term kidney outcomes. Since the publication of the Kidney Disease: Improving Global Outcomes (KDIGO) 2021 guidelines for the management of glomerular diseases [1], new evidence has provided insights into therapeutic approaches for managing paediatric NS, thus the KDIGO has recently updated the clinical practice guidelines for the management of NS in children [2]. Herein we describe the revised definitions, summarize the key updates of the KDIGO 2025 guidelines and comment on the new treatment algorithm from a European viewpoint (Fig. 1)."
+    },
+    {
+      "chunk_index": 3,
+      "section_index": 3,
+      "section_title": "Clinical characteristics and definitions",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The 2025 KDIGO update clarifies some clinical characteristics and definitions of NS in children (see Table 1 for a summary). The definition of nephrotic-range proteinuria has been expanded to include further clarifications for additional testing strategies. More granularities have been added to the definition of relapse, now specifying that recurrence of proteinuria in children must occur after complete remission.\nThe definition of infrequently relapsing NS has been partially modified, lowering the number of relapses from <4 relapses per 12 months in any subsequent 12-month period to <3 relapses. Definitions of frequently relapsing nephrotic syndrome (FRNS) have been adjusted in a similar fashion. A clarification statement has also been added to the definition of steroid-resistant nephrotic syndrome (SRNS). A steroid-sensitive late response is defined as complete remission between weeks 4 and 6 of treatment with glucocorticoids (GCs), if such a patient achieved partial remission within the first 4 weeks. In contrast, steroid-resistance per se is defined as the absence of complete remission within 4 weeks at a standard dose, implying that if no partial response is observed at 4 weeks, the patient can be safely considered steroid-resistant. Further details are highlighted in Table 1."
+    },
+    {
+      "chunk_index": 4,
+      "section_index": 4,
+      "section_title": "Treatment algorithm for NS in children",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Treatment of children with NS aims at achieving and prolonging remission while minimizing the morbidity of GC exposure and preserving GC sensitivity.\nIn the 2021 KDIGO guideline, evidence from three smaller studies [3–5] and from the pivotal PREDNOS trial (ISRCTN10900733; EudraCT 2012-003476-39) [6] led to the new recommendation that treatment of the first episode of NS in children should not be prolonged beyond 8–12 weeks in total. The PREDNOS trial demonstrated that extending therapy from 8 weeks to 16 weeks did not alter the time to first relapse, the risk of steroid dependency or the requirement for alternative therapy, while a shorter duration of GC treatment improved quality of life [6]. Specifically, in children <12 years of age with new-onset NS, without syndromic features or family history, oral GCs should be given daily for 4 or 6 weeks. In children with a complete response, this should be followed by alternate-day GCs for 4 weeks or 6 weeks, respectively. In non-responders, i.e. steroid resistance, genetic testing, a kidney biopsy, calcineurin inhibition and renin–angiotensin system (RAS) blockade should be considered (see below). This new recommendation, which eliminated longer tapering regimens that had been used in many European countries, has been reaffirmed in the 2025 KDIGO update.\nRegarding prevention of relapses, the 2025 KDIGO update incorporated some important modifications of the 2021 version. Previous data, on which the 2021 guideline statements were based, demonstrated that relapses of NS in children may follow intercurrent infections, most commonly"
+    },
+    {
+      "chunk_index": 5,
+      "section_index": 4,
+      "section_title": "Treatment algorithm for NS in children",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "ant modifications of the 2021 version. Previous data, on which the 2021 guideline statements were based, demonstrated that relapses of NS in children may follow intercurrent infections, most commonly upper respiratory infections [7], and that relapses could be prevented by administering low-dose GCs for 5–7 days at the onset of the infection [8–11]. However, data from the PREDNOS2 trial (ISRCTN10900733; EudraCT 2012-003476-39) in 365 children with relapsing steroid-sensitive NS with or without immunosuppression showed no benefit of prednisolone over placebo in preventing the incidence of first infection-related relapse {42.7 versus 44.3% [95% confidence interval (CI) −0.14–0.10], P = .70}, overall relapse rate [incidence rate ratio 0.89 (95% CI 0.74–1.07)] and the rate of adverse events or quality of life [11, 12]. Consequently, the updated guidelines now recommend that daily GCs during episodes of upper respiratory tract or other infections should be avoided in children with FRNS and steroid-dependent NS (SDNS). However, three additional administrations of low-dose (0.5 mg/kg/day) prednisone or prednisolone may be considered at the onset of an upper respiratory tract infection in children with FRNS or SDNS who are already taking low-dose, alternate-day prednisolone and have a history of repeated infection-associated relapses or significant GC-related morbidity. This reflects a broader European consensus towards minimizing steroid toxicity and avoiding non-evidence-based administration of steroids."
+    },
+    {
+      "chunk_index": 6,
+      "section_index": 5,
+      "section_title": "Treatment of children with relapses",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Management of children presenting with disease relapses remained unchanged in the KDIGO 2025 update. However, a particular emphasis of Practice Point 1.3.3.3 (KDIGO 2021 Practice Point 4.3.2.3) focuses on GC-sparing approaches (see below) in children with signs of GC-related toxicity, including strategies to taper GCs in a more rapid way. The recommendation to use GC-sparing agents in those with serious adverse events to GC prescription or SDNS remains unchanged in the KDIGO 2025 update."
+    },
+    {
+      "chunk_index": 7,
+      "section_index": 6,
+      "section_title": "How to use GC-sparing agents",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Long-term GCs carry a substantial risk of side effects. A meta-analysis of 26 randomized controlled trials including 1311 children with steroid-sensitive nephrotic syndrome (SSNS) and FRNS [13] and a systematic review of 43 studies including 2428 children with SSNS [14] demonstrated that GC-sparing agents, such as cyclophosphamide, chlorambucil, levamisole, azathioprine, mycophenolate mofetil (MMF), rituximab (RTX) and calcineurin inhibitors (CNIs), are effective in preventing relapses compared with placebo or no treatment. Thus the updated KDIGO guideline maintains the recommendation that children with FRNS who develop serious GC-related adverse effects and those with SDNS should receive GC-sparing agents to prevent relapses rather than continued GC monotherapy or no treatment. Children should ideally be in remission with GCs prior to initiating GC-sparing agents. Continuation of GCs is advised for ≥2 weeks following the initiation of these agents.\nSince studies comparing GC-sparing agents are lacking or insufficiently powered [14], the updated 2025 guidelines, consistent with the International Pediatric Nephrology Association guidelines on SSNS [15], placed all oral GC-sparing agents on the same level, listing them without order of preference. RTX, an anti-CD20 monoclonal antibody, was instead indicated as an agent in children with more severe forms who fail to achieve stable remission with an oral GC-sparing agent. Based on very old evidence on cyclophosphamide [16] and on more robust data for levamisole [17, 18], it was suggested that among GC-sparing agents for SSNS, o"
+    },
+    {
+      "chunk_index": 8,
+      "section_index": 6,
+      "section_title": "How to use GC-sparing agents",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "remission with an oral GC-sparing agent. Based on very old evidence on cyclophosphamide [16] and on more robust data for levamisole [17, 18], it was suggested that among GC-sparing agents for SSNS, oral cyclophosphamide and levamisole may be preferred in frequently relapsing forms, while MMF, RTX and CNIs may be favoured in SDNS. In complex forms of FRNS or SDNS, the use of MMF after RTX can decrease the risk of treatment failure, as shown by an important Japanese study [19]. Overall, this modified approach considers issues relating to resources in different parts of the world and may be less applicable to European children with FRNS and SDNS forms of NS, who will most frequently receive MMF and/or RTX, given the high efficacy and safety profile of these agents. Notably, data from a European study in 160 FRNS patients demonstrated that levamisole was effective in preventing relapses in the Indian subgroup; however, it exhibited a smaller benefit in the European subgroup [20], revealing regional differences in treatment response. Collectively, due to their efficacy and safety, MMF and B cell–depleting agents are the preferred steroid-sparing agents in FRNS or SDNS in most European centres, with levamisole being an alternative steroid-sparing agent due to its low cost and favourable safety profile. As evidenced retrospectively, obinutuzumab was effective in inducing B cell depletion and sustaining remission in children with SDNS or FRNS [21], and currently an ongoing trial in Europe is evaluating the efficacy and safety of obinutuzumab versus MMF in paediatric NS (NCT0562755"
+    },
+    {
+      "chunk_index": 9,
+      "section_index": 6,
+      "section_title": "How to use GC-sparing agents",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "tion and sustaining remission in children with SDNS or FRNS [21], and currently an ongoing trial in Europe is evaluating the efficacy and safety of obinutuzumab versus MMF in paediatric NS (NCT05627557)."
+    },
+    {
+      "chunk_index": 10,
+      "section_index": 7,
+      "section_title": "SRNS in children",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Children who do not respond to 4–6 weeks of standard GC therapy are defined as ‘steroid resistant’. The vast majority of those who respond will do so within 4 weeks, but to allow for the small margin of error, in those children who at 4 weeks have obtained only a partial response, 2 additional weeks are used to confirm their sensitivity, while if no partial response is seen at 4 weeks the child can be safely considered steroid resistant. This definition has major implications in terms of prognosis and management. Children with SRNS are at substantial risk for progressing to kidney failure, whereas preserved sensitivity to GCs carries only a minimal risk. A kidney biopsy and genetic screening for genes coding for podocyte proteins are important to establish aetiology, and RAS blockade should be initiated whenever possible, with care to maintain acceptable serum creatinine and potassium levels. In terms of management, patients in whom secondary forms are excluded and with no pathogenic variants may well benefit from CNIs, which should be started immediately and given for at least 6–12 months at adequate doses. Due to the rarity of the condition and the lack of randomized controlled trials in the literature, the 2025 KDIGO update did not modify its treatment recommendations for children with SRNS. The European practice aligns with the KDIGO, emphasizing the need for genetic testing and cautious use of CNIs as first-line agents along with general measures [2]. In addition to SSNS, measuring anti-nephrin antibodies in SRNS may inform treatment strategies in the future. Due to va"
+    },
+    {
+      "chunk_index": 11,
+      "section_index": 7,
+      "section_title": "SRNS in children",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "g and cautious use of CNIs as first-line agents along with general measures [2]. In addition to SSNS, measuring anti-nephrin antibodies in SRNS may inform treatment strategies in the future. Due to variability in assay sensitivity and specificity and lack of standardization, a validation of the technique measuring anti-nephrin antibodies is required before its broad clinical or research implementation [22]."
+    },
+    {
+      "chunk_index": 12,
+      "section_index": 8,
+      "section_title": "CONCLUSIONS",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "The KDIGO 2025 update refines definitions and management strategies of paediatric NS, underscoring the need for shorter steroid duration to minimize toxicity, early use of steroid-sparing agents and careful management of relapses and steroid dependency. From a European perspective, these recommendations align with current clinical practice and highlight the importance of genetic testing and personalized strategies."
+    }
+  ]
+}

@@ -1,88 +1,65 @@
 {
-  "requeued_pmc": 6,
+  "requeued_pmc": 4,
   "resolve_refs": {
-    "official_recent_refs_pool": 132,
-    "pending_guidelines_checked": 87,
-    "resolved_official_urls": 5
+    "skipped": true
   },
   "resolve_epmc": {
-    "P0": {
-      "checked": 19,
-      "resolved_via_europepmc": 9
-    },
-    "P1": {
-      "checked": 40,
-      "resolved_via_europepmc": 8
-    },
-    "P2": {
-      "checked": 42,
-      "resolved_via_europepmc": 1
-    }
+    "skipped": true
   },
   "collected_by_priority": {
     "P0": {
-      "attempted": 24,
-      "ready_to_upload": 7,
+      "attempted": 11,
+      "ready_to_upload": 8,
       "paywall_manual": 3,
-      "rejected_mismatch": 14,
+      "rejected_mismatch": 0,
       "other": 0
     },
     "P1": {
-      "attempted": 12,
-      "ready_to_upload": 3,
-      "paywall_manual": 1,
-      "rejected_mismatch": 8,
+      "attempted": 27,
+      "ready_to_upload": 23,
+      "paywall_manual": 4,
+      "rejected_mismatch": 0,
       "other": 0
     },
     "P2": {
-      "attempted": 3,
-      "ready_to_upload": 2,
+      "attempted": 35,
+      "ready_to_upload": 35,
       "paywall_manual": 0,
-      "rejected_mismatch": 1,
+      "rejected_mismatch": 0,
       "other": 0
     }
   },
-  "international_translated_ptbr": 4,
+  "international_translated_ptbr": 11,
   "final_breakdown": [
     {
       "priority": "P0",
       "pipeline_status": "paywall_manual",
-      "cnt": 3
-    },
-    {
-      "priority": "P0",
-      "pipeline_status": "pending",
-      "cnt": 19
+      "cnt": 5
     },
     {
       "priority": "P0",
       "pipeline_status": "ready_to_upload",
-      "cnt": 10
+      "cnt": 27
     },
     {
       "priority": "P1",
       "pipeline_status": "paywall_manual",
-      "cnt": 1
+      "cnt": 4
     },
     {
       "priority": "P1",
-      "pipeline_status": "pending",
+      "pipeline_status": "ready_to_upload",
       "cnt": 37
     },
     {
-      "priority": "P1",
-      "pipeline_status": "ready_to_upload",
-      "cnt": 3
-    },
-    {
       "priority": "P2",
       "pipeline_status": "pending",
-      "cnt": 40
+      "cnt": 2
     },
     {
       "priority": "P2",
       "pipeline_status": "ready_to_upload",
-      "cnt": 2
+      "cnt": 40
     }
   ]
 }

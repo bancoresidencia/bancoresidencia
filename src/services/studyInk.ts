@@ -98,6 +98,40 @@ function extractRemoteDocumentId(doc: string): string {
   return doc
 }
 
+const prefetchedPrefixes = new Set<string>()
+
+/**
+ * Hidrata em 1 única requisição HTTP todos os documentos de tinta que compartilham um prefixo
+ * (ex.: `material:{materialId}:{mode}:`), evitando N+1 requisições por seção em capítulos longos.
+ */
+export async function prefetchStudyInkPrefix(prefix: string, owner: string): Promise<void> {
+  if (typeof window === 'undefined' || !owner || owner === 'guest') return
+  const cacheKey = `${owner}::${prefix}`
+  if (prefetchedPrefixes.has(cacheKey)) return
+  prefetchedPrefixes.add(cacheKey)
+
+  try {
+    const res = await fetch(`/api/student/ink?prefix=${encodeURIComponent(prefix)}`)
+    if (!res.ok) return
+    const json = (await res.json()) as {
+      success?: boolean
+      documents?: Record<string, InkStroke[]>
+    }
+    if (!json.success || !json.documents) return
+
+    for (const [remoteDocId, strokes] of Object.entries(json.documents)) {
+      if (!Array.isArray(strokes) || strokes.length === 0) continue
+      const baseDoc = JSON.stringify([owner, remoteDocId])
+      const existing = getSynchronousLocalInk(baseDoc, 1)
+      if (existing.length === 0) {
+        setSynchronousLocalInk(baseDoc, 1, strokes)
+      }
+    }
+  } catch {
+    prefetchedPrefixes.delete(cacheKey)
+  }
+}
+
 export async function readInk(
   document: string,
   attemptNumber = 1,
