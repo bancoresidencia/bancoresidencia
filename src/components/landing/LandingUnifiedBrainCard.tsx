@@ -403,7 +403,7 @@ export const LandingUnifiedBrainCard = memo(function LandingUnifiedBrainCard({
               >
                 <h4 className="text-sm sm:text-[15px] font-bold text-zinc-950 dark:text-zinc-100 leading-snug">
                   {phase1.title.slice(0, -phase1.highlight.length)}
-                  <span className="bg-[image:var(--journey-text-gradient)] bg-clip-text text-transparent font-black">
+                  <span className="text-[color:var(--journey-accent)] font-black">
                     {phase1.highlight}
                   </span>
                 </h4>
@@ -417,7 +417,7 @@ export const LandingUnifiedBrainCard = memo(function LandingUnifiedBrainCard({
                 <div className="pt-3 border-t border-zinc-200/60 dark:border-zinc-800/60 animate-in fade-in slide-in-from-top-1 duration-300">
                   <h4 className="text-sm sm:text-[15px] font-bold text-zinc-950 dark:text-zinc-100 leading-snug">
                     {phase2.title.slice(0, -phase2.highlight.length)}
-                    <span className="bg-[image:var(--journey-text-gradient)] bg-clip-text text-transparent font-black">
+                    <span className="text-[color:var(--journey-accent)] font-black">
                       {phase2.highlight}
                     </span>
                   </h4>
@@ -435,7 +435,7 @@ export const LandingUnifiedBrainCard = memo(function LandingUnifiedBrainCard({
               <div className="space-y-2">
                 <h4 className="text-base sm:text-lg font-black text-zinc-950 dark:text-zinc-100 leading-snug">
                   {phase3.title.slice(0, -phase3.highlight.length)}
-                  <span className="bg-[image:var(--journey-text-gradient)] bg-clip-text text-transparent">
+                  <span className="text-[color:var(--journey-accent)]">
                     {phase3.highlight}
                   </span>
                 </h4>

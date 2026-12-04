@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { GraduationCap } from 'lucide-react';
 import { TOP_FEATURED_BANCAS, FeaturedBancaItem } from './landingData';
 
@@ -45,14 +46,11 @@ export const LandingInstitutionsStrip: React.FC<LandingInstitutionsStripProps> =
                 >
                   <span className="w-6 h-6 rounded-lg bg-white border border-zinc-200/80 flex items-center justify-center p-0.5 shrink-0 overflow-hidden">
                     {banca.logoSlug ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <Image
                         src={`/images/institutions/${banca.logoSlug}.webp`}
                         alt=""
                         width={20}
                         height={20}
-                        loading="lazy"
-                        decoding="async"
                         className="w-[20px] h-[20px] object-contain"
                       />
                     ) : (

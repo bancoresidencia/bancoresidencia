@@ -137,55 +137,8 @@ export const LandingIntroSection: React.FC<LandingIntroSectionProps> = React.mem
       };
     }, [embeddedMode]);
 
-    // Transição 100% automática com esvaecimento (cross-dissolve suave)
-    useEffect(() => {
-      const section = sectionRef.current;
-      if (!section) return;
-
-      let inView = typeof IntersectionObserver === 'undefined';
-      let interval: number | undefined;
-      let fadeTimer: number | undefined;
-
-      const stopCarousel = () => {
-        window.clearInterval(interval);
-        window.clearTimeout(fadeTimer);
-        interval = undefined;
-        fadeTimer = undefined;
-      };
-
-      const syncCarousel = () => {
-        const active = inView && !document.hidden;
-        section.dataset.animationPaused = active ? 'false' : 'true';
-        if (!active) {
-          if (fadeTimer !== undefined) setFadeState('visible');
-          stopCarousel();
-          return;
-        }
-        if (interval !== undefined) return;
-
-        interval = window.setInterval(() => {
-          setFadeState('fading');
-          fadeTimer = window.setTimeout(() => {
-            fadeTimer = undefined;
-            setDisplayedIndex((previous) => (previous + 1) % PILLARS.length);
-            setFadeState('visible');
-          }, FADE_OUT_DURATION_MS);
-        }, SLIDE_DURATION_MS);
-      };
-
-      const observer = inView ? null : new IntersectionObserver(([entry]) => {
-        inView = entry.intersectionRatio >= 0.01;
-        syncCarousel();
-      }, { rootMargin: '-64px 0px 0px', threshold: 0.01 });
-      observer?.observe(section);
-      if (inView) syncCarousel();
-      document.addEventListener('visibilitychange', syncCarousel);
-      return () => {
-        stopCarousel();
-        observer?.disconnect();
-        document.removeEventListener('visibilitychange', syncCarousel);
-      };
-    }, []);
+    // Carrossel automático removido para manter o H1 estável e permitir leitura sem sobrecarga;
+    // os 4 pilares continuam navegáveis por clique nos cards abaixo.
 
     const activePillar = PILLARS[displayedIndex];
     const CardIcon = activePillar.icon;
@@ -670,22 +623,14 @@ export const LandingIntroSection: React.FC<LandingIntroSectionProps> = React.mem
               style={slideTransitionStyle}
               className="flex flex-col items-center will-change-[opacity,transform,filter]"
             >
-              {/* Título Monumental Padronizado (Mesmo tamanho para todas as letras em maiúsculo) */}
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[62px] xl:text-[68px] font-black tracking-[-0.035em] text-zinc-950 dark:text-white overflow-visible text-center">
-                <span
-                  className="block pt-1 pb-0.5 px-2 bg-clip-text text-transparent overflow-visible"
-                  style={highlightTextStyle}
-                >
-                  {activePillar.headlineLines.map((line, idx) => (
-                    <span key={idx} className="block leading-[1.06] sm:leading-[1.04]">
-                      {line}
-                    </span>
-                  ))}
-                </span>
+              {/* Título Principal Estável (sem troca automática nem gradient-text) */}
+              <h1 className="text-3xl sm:text-5xl md:text-[52px] xl:text-[56px] font-black tracking-[-0.035em] leading-[1.06] text-zinc-950 dark:text-white text-center text-balance">
+                Questões comentadas, flashcards e resumos para sua{' '}
+                <span className="text-[var(--primary-color)]">aprovação na Residência</span>
               </h1>
 
-              {/* Frase Oficial com Distância Curta e Estritamente Padronizada para Todos os Slides */}
-              <p className="mt-2.5 sm:mt-3 text-base sm:text-lg md:text-xl lg:text-[21px] xl:text-[22px] font-medium tracking-[-0.02em] text-zinc-700 dark:text-zinc-300 max-w-md sm:max-w-lg xl:max-w-[480px] 2xl:max-w-xl text-balance leading-snug sm:leading-normal text-center">
+              {/* Frase Objetiva do Pilar Selecionado */}
+              <p className="mt-3 sm:mt-4 text-base sm:text-lg md:text-xl font-medium tracking-[-0.015em] text-zinc-700 dark:text-zinc-300 max-w-md sm:max-w-lg xl:max-w-[520px] text-balance leading-snug sm:leading-normal text-center">
                 {activePillar.subtitle}
               </p>
             </div>

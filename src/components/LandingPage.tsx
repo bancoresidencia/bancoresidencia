@@ -5,9 +5,6 @@ import dynamic from 'next/dynamic';
 import { LandingHeader } from '@/components/landing/LandingHeader';
 import { LandingBrainHero } from '@/components/LandingBrainHero';
 import { LandingInstitutionsAndMapSection } from '@/components/landing/LandingInstitutionsAndMapSection';
-import { LandingEcosystemShowcase } from '@/components/landing/LandingEcosystemShowcase';
-import { LandingPricingSection } from '@/components/landing/LandingPricingSection';
-import { LandingFaqAndFooter } from '@/components/landing/LandingFaqAndFooter';
 import { LandingSections } from '@/components/landing/LandingSections';
 
 const LandingInsidePlatformSection = dynamic(
@@ -20,6 +17,18 @@ const LandingInsidePlatformSection = dynamic(
       </div>
     )
   }
+);
+
+const LandingEcosystemShowcase = dynamic(
+  () => import('@/components/landing/LandingEcosystemShowcase').then((m) => m.LandingEcosystemShowcase)
+);
+
+const LandingPricingSection = dynamic(
+  () => import('@/components/landing/LandingPricingSection').then((m) => m.LandingPricingSection)
+);
+
+const LandingFaqAndFooter = dynamic(
+  () => import('@/components/landing/LandingFaqAndFooter').then((m) => m.LandingFaqAndFooter)
 );
 
 interface LandingPageProps {

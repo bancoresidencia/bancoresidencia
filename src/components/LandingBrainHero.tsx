@@ -337,14 +337,20 @@ export const LandingBrainHero: React.FC<LandingBrainHeroProps> = ({
               style={{ transform: 'translate3d(0, 0, 0) scale(1)' }}
               className="absolute top-[26%] z-10 flex h-[46%] w-full max-w-[620px] items-center justify-center motion-reduce:transition-none lg:relative lg:top-auto lg:h-[76svh] lg:w-[670px] lg:max-w-[670px] will-change-transform"
             >
-              <HippocampusDissectionScene
-                scrollProgressRef={scrollProgressRef}
-                isDark={isDark}
-                accentConfig={accentConfig}
-                getPreparedModel={getPreparedModel}
-                onLoaded={settleScene}
-                onUnavailable={settleScene}
-              />
+              <div
+                className={`w-full h-full flex items-center justify-center transition-opacity duration-700 ease-out motion-reduce:transition-none ${
+                  _scenePhase === 'settled' ? 'opacity-100' : 'opacity-0'
+                }`}
+              >
+                <HippocampusDissectionScene
+                  scrollProgressRef={scrollProgressRef}
+                  isDark={isDark}
+                  accentConfig={accentConfig}
+                  getPreparedModel={getPreparedModel}
+                  onLoaded={settleScene}
+                  onUnavailable={settleScene}
+                />
+              </div>
             </div>
 
             {/* 3. TERCEIRA DOBRA: Card Unificado da Jornada Clínica à direita (com margens laterais harmônicas) */}
