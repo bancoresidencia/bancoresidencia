@@ -49,7 +49,7 @@ export function HippocampusGlobalSplash() {
 
   return (
     <div
-      className="hippo-opening-splash fixed inset-0 z-[99999] flex select-none items-center justify-center overflow-hidden bg-[#09090b] text-white"
+      className="hippo-opening-splash fixed inset-0 z-[99999] flex select-none items-center justify-center overflow-hidden bg-[var(--bg-page,#09090b)] text-[var(--fg-primary,#ffffff)]"
       data-exiting={isExiting}
       aria-hidden="true"
     >

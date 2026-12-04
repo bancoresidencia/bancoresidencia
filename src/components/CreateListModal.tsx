@@ -250,15 +250,15 @@ export const CreateListModal: React.FC<CreateListModalProps> = ({
                     onChange={(e) => setNewFolderParentId(e.target.value || null)}
                     className="w-full bg-zinc-50 dark:bg-[var(--bg-input)] border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] cursor-pointer"
                   >
-                    <option value="">📁 Pasta Raiz (Nível 1)</option>
+                    <option value="">Raiz</option>
                     {rootFolders.map((r) => {
                       const lvl2s = getSubfolders(r.id);
                       return (
                         <React.Fragment key={r.id}>
-                          <option value={r.id}>📁 {r.name} (Nível 1 → criará Nível 2)</option>
+                          <option value={r.id}>{r.name}</option>
                           {lvl2s.map((l2) => (
                             <option key={l2.id} value={l2.id}>
-                              &nbsp;&nbsp;↳ 📁 {l2.name} (Nível 2 → criará Nível 3)
+                              &nbsp;&nbsp;— {l2.name}
                             </option>
                           ))}
                         </React.Fragment>
@@ -291,20 +291,20 @@ export const CreateListModal: React.FC<CreateListModalProps> = ({
               onChange={(e) => setSelectedFolderId(e.target.value || null)}
               className="w-full bg-zinc-50 dark:bg-[var(--bg-input)] border border-zinc-200 dark:border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] cursor-pointer"
             >
-              <option value="">📁 Sem pasta (Salvar na raiz de listas)</option>
+              <option value="">Sem pasta (Raiz)</option>
               {rootFolders.map((r) => {
                 const lvl2s = getSubfolders(r.id);
                 return (
                   <React.Fragment key={r.id}>
-                    <option value={r.id}>📁 {r.name} (Nível 1)</option>
+                    <option value={r.id}>{r.name}</option>
                     {lvl2s.map((l2) => {
                       const lvl3s = getSubfolders(l2.id);
                       return (
                         <React.Fragment key={l2.id}>
-                          <option value={l2.id}>&nbsp;&nbsp;↳ 📁 {l2.name} (Nível 2)</option>
+                          <option value={l2.id}>&nbsp;&nbsp;— {l2.name}</option>
                           {lvl3s.map((l3) => (
                             <option key={l3.id} value={l3.id}>
-                              &nbsp;&nbsp;&nbsp;&nbsp;↳ ↳ 📁 {l3.name} (Nível 3)
+                              &nbsp;&nbsp;&nbsp;&nbsp;—— {l3.name}
                             </option>
                           ))}
                         </React.Fragment>

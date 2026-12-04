@@ -490,7 +490,10 @@ export const DailyHabitsAndHourlyExplorer: React.FC<DailyHabitsAndHourlyExplorer
             <p className="text-xs text-zinc-600 dark:text-zinc-400">Estimativa baseada no seu ritmo recente</p>
           </div>
           <div className="mt-4 w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
-            <div className="bg-[var(--primary-color)] h-full rounded-full w-[78%]" />
+            <div
+              className="bg-[var(--primary-color)] h-full rounded-full transition-all duration-700 ease-out"
+              style={{ width: `${Math.min(100, Math.round((generalHabits.projecaoMensal / Math.max(1, dailyGoal * 30)) * 100))}%` }}
+            />
           </div>
         </div>
 

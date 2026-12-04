@@ -5,11 +5,6 @@ import {
   X,
   TrendingUp,
   Award,
-  Zap,
-  Target,
-  ChevronRight,
-  Flame,
-  Calendar,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -22,7 +17,6 @@ import {
   ReferenceLine,
 } from 'recharts';
 import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
 import { cn } from '@/components/ui/cn';
 import type { StudentWeeklyDataPoint, LeaderboardStudent } from '@/types/ranking';
 
@@ -62,32 +56,15 @@ export function StudentEvolutionDrawer({
 
   if (!isOpen) return null;
 
-  // Se não houver histórico real, gerar 8 pontos simulados crescentes baseados no percentil atual
-  const currentPerc = student?.percentile ?? 50;
-  const currentAcc = student?.accuracy ?? 75;
-  const currentXP = student?.xp ?? 200;
+  const dataPoints: StudentWeeklyDataPoint[] = history && history.length >= 2 ? history : [];
+  const hasRealHistory = dataPoints.length >= 2;
 
-  const dataPoints: StudentWeeklyDataPoint[] = (history && history.length > 0)
-    ? history
-    : Array.from({ length: 8 }, (_, i) => {
-      const factor = (i + 1) / 8;
-      return {
-        week: `Sem ${i + 1}`,
-        dateLabel: `Semana ${i + 1}`,
-        percentile: Math.min(99.9, Math.max(10, Math.round((currentPerc * (0.6 + 0.4 * factor)) * 10) / 10)),
-        accuracy: Math.min(100, Math.max(20, Math.round((currentAcc * (0.7 + 0.3 * factor)) * 10) / 10)),
-        totalAnswered: Math.round((student?.totalAnswered ?? 100) * factor),
-        rank: Math.max(1, Math.round(500 * (1 - factor * 0.8))),
-        xp: Math.round(currentXP * factor),
-      };
-    });
+  const firstPoint = hasRealHistory ? dataPoints[0] : null;
+  const lastPoint = hasRealHistory ? dataPoints[dataPoints.length - 1] : null;
 
-  const firstPoint = dataPoints[0];
-  const lastPoint = dataPoints[dataPoints.length - 1];
-
-  const percentileDelta = Math.round((lastPoint.percentile - firstPoint.percentile) * 10) / 10;
-  const accuracyDelta = Math.round((lastPoint.accuracy - firstPoint.accuracy) * 10) / 10;
-  const xpEarned = Math.round((lastPoint.xp - firstPoint.xp) * 10) / 10;
+  const percentileDelta = firstPoint && lastPoint ? Math.round((lastPoint.percentile - firstPoint.percentile) * 10) / 10 : 0;
+  const accuracyDelta = firstPoint && lastPoint ? Math.round((lastPoint.accuracy - firstPoint.accuracy) * 10) / 10 : 0;
+  const xpEarned = firstPoint && lastPoint ? Math.round((lastPoint.xp - firstPoint.xp) * 10) / 10 : 0;
 
   return (
     <div
@@ -131,6 +108,18 @@ export function StudentEvolutionDrawer({
 
         {/* Corpo com Scroll */}
         <div className="flex-1 space-y-5 overflow-y-auto p-5">
+          {!hasRealHistory ? (
+            <div className="rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-6 text-center dark:border-zinc-800 dark:bg-zinc-900/50 space-y-2">
+              <TrendingUp className="mx-auto size-7 text-zinc-400" />
+              <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                Histórico semanal em consolidação
+              </h3>
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 max-w-sm mx-auto leading-relaxed">
+                O gráfico de evolução semanal aparece automaticamente após pelo menos 2 semanas de atividade registrada na liga.
+              </p>
+            </div>
+          ) : (
+            <>
           {/* Seletor de Métrica do Gráfico */}
           <div className="flex rounded-xl bg-zinc-100 p-1 dark:bg-zinc-900">
             <button
@@ -273,9 +262,11 @@ export function StudentEvolutionDrawer({
               <span>Diagnóstico de Trajetória</span>
             </div>
             <p className="mt-1 leading-relaxed text-zinc-700 dark:text-zinc-300">
-              Sua evolução demonstra consistência em direção às notas de corte dos principais programas de Residência Médica. Mantenha o ciclo de questões semanais e a revisão de erros para consolidar sua posição na faixa oficial.
+              Mantenha o ciclo de questões semanais e a revisão de erros para consolidar sua posição na faixa oficial.
             </p>
           </div>
+            </>
+          )}
         </div>
 
         {/* Rodapé com botão de fechar */}

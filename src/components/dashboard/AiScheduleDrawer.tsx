@@ -6,18 +6,17 @@ import {
   Check,
   Plus,
   Clock,
-  Brain,
   Trophy,
   CheckCircle2,
   Target,
   Zap,
   RotateCcw,
   ShieldCheck,
-  Info
+  Info,
+  X
 } from 'lucide-react';
 import { DailyScheduleSlot, AiScheduleAnalysis, AiDecisionBadge } from './scheduleTypes';
 import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
-import { BackArrowButton } from '@/components/ui/BackArrowButton';
 
 // Ícone Oficial do Google
 const GoogleIcon = ({ className = "w-3.5 h-3.5" }: { className?: string }) => (
@@ -166,39 +165,34 @@ export const AiScheduleDrawer: React.FC<AiScheduleDrawerProps> = ({
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Sugestão de horários livres"
       className="fixed inset-0 z-[65] flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl max-h-[92dvh] bg-white dark:bg-[#121215] border border-[var(--accent-border)] rounded-2xl sm:rounded-2xl shadow-2xl flex flex-col z-10 animate-in zoom-in-95 duration-200 overflow-hidden"
+        className="relative w-full max-w-2xl max-h-[92dvh] bg-white dark:bg-[#121215] border border-[var(--accent-border)] rounded-2xl shadow-2xl flex flex-col z-10 animate-in zoom-in-95 duration-200 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* CABEÇALHO DO DRAWER CENTRAL SECUNDÁRIO */}
-        <div className="p-4 sm:p-5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between shrink-0 bg-[var(--accent-subtle)] dark:bg-zinc-900/60">
+        <div className="p-4 sm:p-5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between shrink-0 bg-zinc-50/70 dark:bg-zinc-900/60">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[var(--primary-color)] to-indigo-600 text-white flex items-center justify-center shadow-xs shrink-0">
-              <Layers className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-xl bg-[var(--accent-subtle)] text-[var(--primary-color)] flex items-center justify-center shrink-0">
+              <Clock className="w-4.5 h-4.5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="font-heading text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
-                  Otimização de Horários Livres (Preceptor IA)
-                </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)] hidden sm:inline-block">
-                  Decisão Metacognitiva
-                </span>
-              </div>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Cruzamento real de pontos cegos, FSRS, caderno de erros e cronobiologia médica
-              </p>
-            </div>
+            <h3 className="font-heading text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              Sugestão de horários livres
+            </h3>
           </div>
-          <BackArrowButton
+          <button
+            type="button"
             onClick={onClose}
-            variant="ghost"
-            title="Fechar pré-visualização"
-            ariaLabel="Fechar pré-visualização"
-          />
+            aria-label="Fechar pré-visualização"
+            className="p-2 rounded-xl text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
 
         {/* FEEDBACK DE SUCESSO (SE HOUVER) */}
@@ -213,11 +207,11 @@ export const AiScheduleDrawer: React.FC<AiScheduleDrawerProps> = ({
         <div className="p-4 sm:p-6 overflow-y-auto space-y-4 flex-1 custom-scrollbar">
           {/* Card de Resumo da Análise e Gaps Livres */}
           {analysis && (
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-[var(--primary-color)] via-indigo-50/30 to-purple-50/40 dark:from-[var(--primary-color)] dark:via-zinc-900/40 dark:to-purple-950/20 border border-[var(--accent-border)] space-y-2.5">
+            <div className="p-4 rounded-2xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] space-y-2.5">
               <div className="flex items-center gap-2">
-                <Brain className="w-4 h-4 text-[var(--primary-color)] shrink-0" />
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--primary-color)]">
-                  Diagnóstico Estratégico do Preceptor Virtual
+                <Target className="w-4 h-4 text-[var(--primary-color)] shrink-0" />
+                <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                  Resumo da recomendação
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-200 font-medium leading-relaxed">
@@ -368,18 +362,17 @@ export const AiScheduleDrawer: React.FC<AiScheduleDrawerProps> = ({
                     </div>
                   )}
 
-                  {/* PAINEL EXPLICATIVO: POR QUE A IA TOMOU ESSA DECISÃO */}
                   <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800 space-y-2">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-zinc-800 dark:text-zinc-200">
-                      <Brain className="w-3.5 h-3.5 text-[var(--primary-color)]" />
-                      <span>Por que a IA tomou essa decisão?</span>
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200">
+                      <Info className="w-3.5 h-3.5 text-[var(--primary-color)]" />
+                      <span>Critério da sugestão</span>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-zinc-600 dark:text-zinc-300">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-600 dark:text-zinc-300">
                       {decision?.whyThisTopic && (
                         <div className="space-y-0.5">
-                          <span className="font-bold text-zinc-500 dark:text-zinc-400 text-[10px] uppercase tracking-wider block">
-                            🎯 Por que este tema:
+                          <span className="font-semibold text-zinc-500 dark:text-zinc-400 text-[11px] block">
+                            Por que este tema:
                           </span>
                           <p className="leading-relaxed">
                             {decision.whyThisTopic}
@@ -389,8 +382,8 @@ export const AiScheduleDrawer: React.FC<AiScheduleDrawerProps> = ({
 
                       {decision?.whyThisTime && (
                         <div className="space-y-0.5">
-                          <span className="font-bold text-zinc-500 dark:text-zinc-400 text-[10px] uppercase tracking-wider block">
-                            ⚡ Por que este horário:
+                          <span className="font-semibold text-zinc-500 dark:text-zinc-400 text-[11px] block">
+                            Por que este horário:
                           </span>
                           <p className="leading-relaxed">
                             {decision.whyThisTime}
@@ -400,15 +393,15 @@ export const AiScheduleDrawer: React.FC<AiScheduleDrawerProps> = ({
                     </div>
 
                     {decision?.pedagogicalObjective && (
-                      <div className="pt-1.5 border-t border-zinc-200/60 dark:border-zinc-800/80 text-[10px] text-[var(--primary-color)] flex items-center gap-1.5">
-                        <Layers className="w-3 h-3 text-[var(--primary-color)] shrink-0" />
-                        <span><strong>Objetivo Imediato:</strong> {decision.pedagogicalObjective}</span>
+                      <div className="pt-1.5 border-t border-zinc-200/60 dark:border-zinc-800/80 text-xs text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
+                        <Layers className="w-3.5 h-3.5 text-[var(--primary-color)] shrink-0" />
+                        <span><strong>Objetivo:</strong> {decision.pedagogicalObjective}</span>
                       </div>
                     )}
 
                     {!decision && sug.rationale && (
-                      <p className="text-[11px] text-[var(--primary-color)] italic pt-0.5">
-                        💡 {sug.rationale}
+                      <p className="text-xs text-zinc-600 dark:text-zinc-300 pt-0.5">
+                        {sug.rationale}
                       </p>
                     )}
                   </div>

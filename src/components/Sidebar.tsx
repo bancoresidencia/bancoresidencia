@@ -18,7 +18,7 @@ import {
   ShieldCheck,
   AlertOctagon,
   Flag,
-  Brain,
+  Layers,
   FileText,
   ShieldAlert,
   Clock,
@@ -75,7 +75,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       href: '/caderno-de-erros',
       badge: pendingErrorsCount > 0 ? pendingErrorsCount : undefined
     },
-    { id: 'flashcards', label: 'Flashcards', icon: Brain, href: '/flashcards' },
+    { id: 'flashcards', label: 'Flashcards', icon: Layers, href: '/flashcards' },
     { id: 'resumos', label: 'Materiais', icon: BookOpen, href: '/materiais' },
     { id: 'listas', label: 'Listas & Pastas', icon: FolderOpen, href: '/listas' },
     { id: 'provas', label: 'Provas na Íntegra', icon: FileText, href: '/provas' },
@@ -157,6 +157,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       >
         {menuItems.map((item) => {
           const Icon = item.icon;
+          const showGroupDivider = item.id === 'listas' || item.id === 'stats' || item.id === 'admin_usuarios';
           const isActive = pathname
             ? pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href))
             : activeTab === item.id;
@@ -233,15 +234,34 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </Link>
           );
 
+          const groupDivider = showGroupDivider ? (
+            <div
+              className={
+                isCollapsed
+                  ? 'w-6 border-t border-zinc-200 dark:border-zinc-800 my-1.5'
+                  : 'border-t border-zinc-200/80 dark:border-zinc-800/80 my-2 mx-2'
+              }
+              aria-hidden="true"
+            />
+          ) : null;
+
           if (isCollapsed && !isMobileDrawer) {
             return (
-              <Tooltip key={item.id} content={item.label} position="right">
-                {linkContent}
-              </Tooltip>
+              <React.Fragment key={item.id}>
+                {groupDivider}
+                <Tooltip content={item.label} position="right">
+                  {linkContent}
+                </Tooltip>
+              </React.Fragment>
             );
           }
 
-          return linkContent;
+          return (
+            <React.Fragment key={item.id}>
+              {groupDivider}
+              {linkContent}
+            </React.Fragment>
+          );
         })}
       </div>
 

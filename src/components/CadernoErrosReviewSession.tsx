@@ -402,7 +402,7 @@ export const CadernoErrosReviewSession: React.FC<CadernoErrosReviewSessionProps>
       <div className="space-y-6 animate-in fade-in duration-200">
         <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800 p-6 sm:p-8 rounded-2xl shadow-sm text-center space-y-6">
           <div
-            className="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center shadow-md animate-bounce"
+            className="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center shadow-sm"
             style={{
               backgroundColor: accentConfig.bgRgba,
               color: accentConfig.primaryHex,

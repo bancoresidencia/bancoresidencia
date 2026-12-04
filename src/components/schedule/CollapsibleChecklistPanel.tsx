@@ -69,8 +69,8 @@ export const CollapsibleChecklistPanel: React.FC<CollapsibleChecklistPanelProps>
   onOpenFullChecklist,
   summaryStats
 }) => {
-  // Começa expandido por padrão exibindo apenas os cards das especialidades
-  const [isExpanded, setIsExpanded] = useState<boolean>(true);
+  // Começa recolhido na aba Calendário para manter o calendário em destaque acima da dobra
+  const [isExpanded, setIsExpanded] = useState<boolean>(false);
 
   const activeCustom =
     customChecklists.find((c) => c.id === activeCustomChecklistId) || customChecklists[0];

@@ -5,7 +5,7 @@ import {
   Underline,
   Strikethrough,
   StickyNote,
-  Brain,
+  Layers,
   Sliders,
   X,
   Check
@@ -179,9 +179,9 @@ export const StudySelectionFloatingMenu: React.FC<StudySelectionFloatingMenuProp
             type="button"
             onClick={() => onCreateFlashcardAuto(selectedText, sentenceContext)}
             title="Criar Flashcard Automático (Cloze/Pergunta instantânea)"
-            className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl text-[11px] sm:text-xs font-bold bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white shadow-xs transition-transform active:scale-95 cursor-pointer touch-manipulation"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl text-[11px] sm:text-xs font-semibold bg-[var(--primary-color)] hover:opacity-90 text-white shadow-xs transition-transform active:scale-95 cursor-pointer touch-manipulation"
           >
-            <Brain className="w-3.5 h-3.5 shrink-0" />
+            <Layers className="w-3.5 h-3.5 shrink-0" />
             <span><span className="hidden sm:inline">Criar </span>Flashcard</span>
           </button>
 

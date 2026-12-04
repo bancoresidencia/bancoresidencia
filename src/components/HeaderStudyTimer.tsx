@@ -185,7 +185,7 @@ export const HeaderStudyTimer: React.FC = () => {
           <div className="flex items-center gap-1 sm:gap-1.5 bg-amber-500/10 border border-amber-500/30 rounded-2xl p-1 shadow-2xs animate-in fade-in duration-150 max-w-full min-w-0">
             {/* Display Congelado com Ícone Pause */}
             <div className="flex items-center gap-1 px-1.5 sm:px-2 py-1 shrink-0">
-              <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400">❙❙</span>
+              <Pause className="w-3 h-3 text-amber-600 dark:text-amber-400 shrink-0" aria-hidden="true" />
               <span className="font-[var(--font-inter)] text-[11px] sm:text-sm font-black tabular-nums tracking-tight text-amber-700 dark:text-amber-300">
                 {formattedTime}
               </span>

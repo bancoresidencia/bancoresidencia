@@ -108,14 +108,9 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
             >
               <FolderPlus className="w-4 h-4" />
             </div>
-            <div>
-              <h3 id="modal-send-folder-title" className="text-base font-bold text-zinc-900 dark:text-white font-heading">
-                Salvar Questão em uma Pasta
-              </h3>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Selecione a pasta onde deseja guardar esta questão para revisar depois
-              </p>
-            </div>
+            <h3 id="modal-send-folder-title" className="text-base font-bold text-zinc-900 dark:text-white font-heading">
+              Salvar questão em pasta
+            </h3>
           </div>
           <BackArrowButton
             onClick={onClose}
@@ -185,15 +180,15 @@ export const SendQuestionToFolderModal: React.FC<SendQuestionToFolderModalProps>
                 onChange={(e) => setNewFolderParentId(e.target.value || null)}
                 className="w-full bg-white dark:bg-[var(--bg-input)] border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] cursor-pointer"
               >
-                <option value="">📁 Pasta Maior (Nível 1 - Raiz)</option>
+                <option value="">Raiz</option>
                 {rootFolders.map((r) => {
                   const lvl2s = getSubfolders(r.id);
                   return (
                     <React.Fragment key={r.id}>
-                      <option value={r.id}>📁 {r.name} (Nível 1 → criará Nível 2)</option>
+                      <option value={r.id}>{r.name}</option>
                       {lvl2s.map((l2) => (
                         <option key={l2.id} value={l2.id}>
-                          &nbsp;&nbsp;↳ 📁 {l2.name} (Nível 2 → criará Nível 3)
+                          &nbsp;&nbsp;— {l2.name}
                         </option>
                       ))}
                     </React.Fragment>

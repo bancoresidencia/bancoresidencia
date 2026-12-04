@@ -439,7 +439,7 @@ export function PracticeExam({
   if (!attempt || attempt.questions.length === 0) {
     return (
       <div className="min-h-[50vh] flex flex-col items-center justify-center p-8 space-y-4 max-w-lg mx-auto text-center">
-        <AlertTriangle className="w-12 h-12 text-amber-500 animate-bounce" />
+        <AlertTriangle className="w-12 h-12 text-amber-500" />
         <h3 className="font-heading font-black text-lg text-zinc-900 dark:text-white">
           Não foi possível abrir o caderno
         </h3>
@@ -575,15 +575,15 @@ export function PracticeExam({
 
             {/* Cronômetro Oficial do Edital */}
             <div
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-2xl border font-mono font-bold text-xs transition-all ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-2xl border font-sans tabular-nums font-bold text-xs transition-colors ${
                 attempt.closed
                   ? 'bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400'
                   : isTimeAlert
-                  ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 animate-pulse'
+                  ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300'
                   : 'bg-[var(--accent-subtle)] border-[var(--accent-border)] text-[var(--primary-color)]'
               }`}
             >
-              <Clock className={`w-4 h-4 ${isTimeAlert ? 'text-rose-600 dark:text-rose-400 animate-spin' : ''}`} />
+              <Clock className={`w-4 h-4 ${isTimeAlert ? 'text-rose-600 dark:text-rose-400' : ''}`} />
               <span>
                 {attempt.closed
                   ? 'Encerrado'
@@ -632,14 +632,11 @@ export function PracticeExam({
       {attempt.closed && examResults && (
         <div className="bento-card bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-1 text-center sm:text-left">
-            <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
-              Desempenho Geral Homologado
-            </span>
             <h2 className="font-heading font-black text-2xl text-zinc-900 dark:text-white">
               {examResults.correct} de {examResults.total} acertos ({examResults.percentage}%)
             </h2>
             <p className="text-xs text-zinc-600 dark:text-zinc-400">
-              Respostas e gabarito oficial liberados abaixo para revisão cirúrgica.
+              Gabarito oficial liberado abaixo para revisão.
             </p>
           </div>
 

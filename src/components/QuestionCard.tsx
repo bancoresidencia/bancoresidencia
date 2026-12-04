@@ -2003,7 +2003,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
         <div
           ref={statementRef} data-ink-block="statement"
           data-highlightable="true"
-          className={`${statementSizeClass} text-zinc-950 dark:text-zinc-100 font-medium whitespace-pre-line tracking-normal select-text text-left sm:text-justify hyphens-auto break-words`}
+          className={`${statementSizeClass} text-zinc-950 dark:text-zinc-100 font-medium whitespace-pre-line tracking-normal select-text text-left break-words`}
         >
           {renderHighlightedText(question.statement, 'statement')}
         </div>
@@ -2623,7 +2623,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                   >
                     <div className="flex items-center gap-2 text-[var(--primary-color)] font-bold text-xs sm:text-sm">
                       <Lightbulb className="w-4 h-4 text-[var(--primary-color)] shrink-0" />
-                      <span>Take-Home Message</span>
+                      <span>Ponto-chave</span>
                     </div>
                     <div className="flex items-center gap-1.5 text-[11px] text-[var(--primary-color)] font-medium">
                       <span>{openTopics['takeHome'] ? 'Ocultar' : 'Ver Mensagem'}</span>

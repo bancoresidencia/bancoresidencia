@@ -1033,7 +1033,7 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
                 : 'bg-zinc-100/80 dark:bg-zinc-800/60 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                 }`}
             >
-              <span>Cartões do HR</span>
+              <span>Oficiais</span>
               <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-zinc-200/70 dark:bg-zinc-700/70 font-mono">
                 {platformFlashcards.length}
               </span>

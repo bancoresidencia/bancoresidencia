@@ -122,7 +122,7 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
             <p
               key={blockId}
               data-ink-block={blockId}
-              className="text-[15px] sm:text-base leading-[1.78] text-zinc-700 dark:text-zinc-300 break-words"
+              className="max-w-[70ch] text-[15px] sm:text-base leading-[1.78] text-zinc-700 dark:text-zinc-300 break-words"
             >
               <MaterialInlineText text={block.text} />
             </p>
@@ -134,7 +134,7 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
             <ul
               key={blockId}
               data-ink-block={blockId}
-              className="space-y-2 pl-5 list-disc marker:text-[var(--primary-color)] text-[15px] sm:text-base leading-[1.75] text-zinc-700 dark:text-zinc-300"
+              className="max-w-[70ch] space-y-2 pl-5 list-disc marker:text-[var(--primary-color)] text-[15px] sm:text-base leading-[1.75] text-zinc-700 dark:text-zinc-300"
             >
               {block.items.map((item, itemIdx) => (
                 <li key={itemIdx} className="pl-1 break-words">
@@ -150,7 +150,7 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
             <ol
               key={blockId}
               data-ink-block={blockId}
-              className="space-y-2.5 pl-5 list-decimal marker:font-semibold marker:text-[var(--primary-color)] text-[15px] sm:text-base leading-[1.75] text-zinc-700 dark:text-zinc-300"
+              className="max-w-[70ch] space-y-2.5 pl-5 list-decimal marker:font-semibold marker:text-[var(--primary-color)] text-[15px] sm:text-base leading-[1.75] text-zinc-700 dark:text-zinc-300"
             >
               {block.items.map((item, itemIdx) => (
                 <li key={itemIdx} className="pl-1 break-words">

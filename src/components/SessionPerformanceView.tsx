@@ -338,25 +338,9 @@ export const SessionPerformanceView: React.FC<SessionPerformanceViewProps> = ({
             >
               <Trophy className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span
-                  className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider"
-                  style={{
-                    backgroundColor: accentConfig.bgRgba,
-                    color: accentConfig.primaryHex
-                  }}
-                >
-                  Resolução Finalizada
-                </span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white mt-0.5 tracking-tight">
-                Desempenho da Sessão
-              </h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Métricas de precisão e diagnóstico clínico por área médica.
-              </p>
-            </div>
+            <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white tracking-tight">
+              Desempenho da Sessão
+            </h2>
           </div>
 
           {/* Botão de Retorno Rápido aos Filtros */}

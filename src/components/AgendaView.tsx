@@ -764,7 +764,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
           setCalendarSyncMode('api');
 
           if (typeof window !== 'undefined') {
-            localStorage.setItem('bancoresidencia_google_access_token', accessToken);
+            localStorage.removeItem('bancoresidencia_google_access_token');
             localStorage.setItem('bancoresidencia_google_calendar_mode', 'api');
             localStorage.setItem('bancoresidencia_google_calendar_connected', 'true');
           }
@@ -1527,13 +1527,11 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                   return (
                     <div
                       key={sess.id}
-                      className="p-2.5 rounded-xl bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all flex items-center justify-between gap-2.5 relative overflow-hidden"
+                      className="p-2.5 rounded-xl bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors flex items-center justify-between gap-2.5"
                     >
-                      {/* Faixa lateral cromática da especialidade médica */}
-                      <div className="absolute left-0 top-0 bottom-0 w-1" style={{ backgroundColor: specColor }} />
-
-                      <div className="min-w-0 pl-1.5 space-y-0.5">
-                        <div className="flex items-center gap-1.5 min-w-0">
+                      <div className="min-w-0 space-y-0.5">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: specColor }} aria-hidden="true" />
                           <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 truncate">
                             {topicTitle}
                           </span>

@@ -137,7 +137,7 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
               style={{ backgroundColor: accentConfig.primaryHex }}
             >
               {schemeType === 'bipolar' ? (
-                <Flame className="w-4 h-4" />
+                <Layers className="w-4 h-4" />
               ) : schemeType === 'pipeline' ? (
                 <ArrowRight className="w-4 h-4" />
               ) : schemeType === 'scenarios' ? (
@@ -204,7 +204,7 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
               {rawData.leftColumn?.alert && (
                 <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-900 dark:text-rose-300 font-medium leading-snug">
                   <strong className="block font-bold text-rose-950 dark:text-rose-200 mb-0.5">
-                    ⚠️ Atenção de Prova:
+                    Atenção de prova:
                   </strong>
                   {rawData.leftColumn.alert}
                 </div>
@@ -232,7 +232,7 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
               {rawData.rightColumn?.alert && (
                 <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-900 dark:text-amber-300 font-medium leading-snug">
                   <strong className="block font-bold text-amber-950 dark:text-amber-200 mb-0.5">
-                    🎯 Pegadinha Clássica de Banca:
+                    Pegadinha clássica de banca:
                   </strong>
                   {rawData.rightColumn.alert}
                 </div>

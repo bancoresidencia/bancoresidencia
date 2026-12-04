@@ -26,7 +26,7 @@ export const MaterialSectionRenderer: React.FC<MaterialSectionRendererProps> = (
   return (
     <section
       id={section.title ? section.id : undefined}
-      className="relative isolate scroll-mt-28 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] p-4 sm:p-5 space-y-4"
+      className="relative isolate scroll-mt-28 pt-7 first:pt-2 border-t border-zinc-200/80 dark:border-zinc-800/80 first:border-t-0 space-y-4"
     >
       <StudyInkLayer content={inkDocId} />
 
@@ -34,13 +34,9 @@ export const MaterialSectionRenderer: React.FC<MaterialSectionRendererProps> = (
         {section.title && (
           <h2
             data-ink-block={`${section.id}-title`}
-            className="flex items-center gap-2.5 text-lg sm:text-[19px] font-bold text-zinc-900 dark:text-zinc-50 leading-snug pb-2 border-b border-zinc-200/80 dark:border-zinc-800/80"
+            className="font-heading text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-snug"
           >
-            <span
-              className="h-5 w-1 shrink-0 rounded-full bg-[var(--primary-color)]"
-              aria-hidden="true"
-            />
-            <span>{section.title}</span>
+            {section.title}
           </h2>
         )}
 

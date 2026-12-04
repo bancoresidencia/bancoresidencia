@@ -1832,7 +1832,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
       setGoogleAccessToken(tokenFromHash);
       setCalendarSyncMode('api');
       if (typeof window !== 'undefined') {
-        localStorage.setItem('bancoresidencia_google_access_token', tokenFromHash);
+        localStorage.removeItem('bancoresidencia_google_access_token');
         localStorage.setItem('bancoresidencia_google_calendar_mode', 'api');
         localStorage.setItem('bancoresidencia_google_calendar_connected', 'true');
       }
@@ -1952,7 +1952,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
           setCalendarSyncMode('api');
 
           if (typeof window !== 'undefined') {
-            localStorage.setItem('bancoresidencia_google_access_token', accessToken);
+            localStorage.removeItem('bancoresidencia_google_access_token');
             localStorage.setItem('bancoresidencia_google_calendar_mode', 'api');
             localStorage.setItem('bancoresidencia_google_calendar_connected', 'true');
           }
@@ -4071,50 +4071,12 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                         }}
                         className="w-full sm:w-auto text-xs font-semibold"
                         title="Treino expresso de 10 questões calibradas pelo modelo psicométrico TRI (~12 min)"
-                        leftIcon={<Zap className="w-3.5 h-3.5 text-amber-500" />}
+                        leftIcon={<Target className="w-3.5 h-3.5" />}
                       >
-                        Blitz TRI (10Q • 12 min)
+                        Blitz TRI (10Q · 12 min)
                       </Button>
                     </div>
                   </div>
-
-                  {/* VISÃO EXPANDIDA ADAPTATIVA: Top Subtemas Críticos da Área */}
-                  {Boolean(cardConfig.customHeight ? cardConfig.customHeight > 175 : false) && (
-                    <div className="pt-2.5 space-y-2 border-t border-zinc-100 dark:border-zinc-800/80 animate-in fade-in duration-200">
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
-                          <Target className="w-3.5 h-3.5 text-[var(--primary-color)]" />
-                          Subtemas de Maior Incidência na Banca
-                        </span>
-                        <span className="text-[10px] text-zinc-400">Radar de Incidência</span>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-[10px]">
-                        {[
-                          { title: 'Insuficiência Cardíaca', badge: '24% da banca' },
-                          { title: 'Sepse e Choque Séptico', badge: '19% da banca' },
-                          { title: 'Doença Renal Crônica', badge: '15% da banca' },
-                        ].map((sub, idx) => (
-                          <button
-                            key={idx}
-                            type="button"
-                            onClick={() => handlePracticeArea(recommendedArea.filterName)}
-                            className="p-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800 text-left hover:border-[var(--accent-border)] transition-colors flex flex-col justify-between cursor-pointer"
-                          >
-                            <span className="font-bold text-zinc-800 dark:text-zinc-200 truncate">{sub.title}</span>
-                            <span className="text-[9px] text-[var(--primary-color)] font-semibold mt-1 tabular-nums">{sub.badge}</span>
-                          </button>
-                        ))}
-                      </div>
-
-                      {Boolean(cardConfig.customHeight ? cardConfig.customHeight > 175 : false) && (
-                        <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[10px] text-zinc-500 dark:text-zinc-400">
-                          <span>Impacto no Percentil: <strong className="text-emerald-600 dark:text-emerald-400">+6.8 pontos</strong></span>
-                          <span>Tempo Médio Sugerido: <strong>35 minutos</strong></span>
-                        </div>
-                      )}
-                    </div>
-                  )}
                 </div>
               </FigmaCardWrapper>
             );

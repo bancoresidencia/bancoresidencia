@@ -126,7 +126,7 @@ export const EmbeddedCheckoutScreen: React.FC<EmbeddedCheckoutScreenProps> = ({
             Olá{firstName ? `, ${firstName}` : ''}! Quase pronto para começar.
           </h1>
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1 max-w-2xl">
-            Ative sua assinatura abaixo para ter acesso irrestrito às 133k+ questões, provas oficiais e inteligência clínica com <strong>garantia de reembolso instantâneo</strong>.
+            Ative sua assinatura abaixo para ter acesso irrestrito às mais de 200 mil questões, provas oficiais e estatísticas clínicas com <strong>garantia de reembolso em 7 dias</strong>.
           </p>
         </div>
 

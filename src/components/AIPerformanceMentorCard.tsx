@@ -112,13 +112,13 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
     }
   };
 
-  // Se houver questões respondidas, busca em background para estar pronto quando o aluno expandir
+  // Busca o diagnóstico sob demanda apenas quando o aluno expande o card
   useEffect(() => {
-    if (!data && !isLoading && (stats.totalAnswered || 0) > 0) {
+    if (isExpanded && !data && !isLoading && (stats.totalAnswered || 0) > 0) {
       fetchDiagnosis(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stats.totalAnswered]);
+  }, [isExpanded, stats.totalAnswered]);
 
   const handleStartRecovery = async () => {
     if (!data?.recomendacaoPratica || !onStartRecoverySession) return;
@@ -178,13 +178,17 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
   return (
     <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl overflow-hidden shadow-sm transition-all duration-300">
       {/* Header do Card (clicável para expandir/recolher - Fechado por padrão no Raio-X) */}
-      <div 
-        onClick={() => setIsExpanded(!isExpanded)}
-        className={`p-3.5 sm:p-4.5 flex items-center justify-between gap-3 bg-zinc-50/70 dark:bg-zinc-900/60 cursor-pointer select-none hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors ${
+      <div
+        className={`p-3.5 sm:p-4.5 flex items-center justify-between gap-3 bg-zinc-50/70 dark:bg-zinc-900/60 transition-colors ${
           isExpanded ? 'border-b border-[var(--card-border)]' : ''
         }`}
       >
-        <div className="flex items-center gap-3">
+        <button
+          type="button"
+          aria-expanded={isExpanded}
+          onClick={() => setIsExpanded(!isExpanded)}
+          className="flex items-center gap-3 flex-1 min-w-0 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] rounded-xl"
+        >
           <div
             className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-xs"
             style={{
@@ -192,27 +196,20 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
               color: accentConfig.primaryHex
             }}
           >
-            <Layers className="w-4.5 h-4.5 animate-pulse" />
+            <Layers className="w-4.5 h-4.5" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h3 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white tracking-tight">
-                Mentor IA
-              </h3>
-            </div>
-          </div>
-        </div>
+          <h3 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white tracking-tight">
+            Mentor IA
+          </h3>
+        </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           {data && isExpanded && (
             <button
               type="button"
               disabled={isLoading}
-              onClick={(e) => {
-                e.stopPropagation();
-                fetchDiagnosis(true);
-              }}
-              className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer shadow-2xs disabled:opacity-60"
+              onClick={() => fetchDiagnosis(true)}
+              className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer shadow-2xs disabled:opacity-60"
               title="Atualizar diagnóstico do Mentor IA"
             >
               <RotateCcw className={`w-3.5 h-3.5 sm:w-3 sm:h-3 ${isLoading ? 'animate-spin' : ''}`} style={{ color: accentConfig.primaryHex }} />
@@ -220,16 +217,19 @@ export const AIPerformanceMentorCard: React.FC<AIPerformanceMentorCardProps> = (
             </button>
           )}
 
-          <div
-            className="flex items-center justify-center w-8 h-8 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 shadow-2xs hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors"
-            title={isExpanded ? 'Recolher Mentor' : 'Expandir Mentor'}
+          <button
+            type="button"
+            aria-expanded={isExpanded}
+            aria-label={isExpanded ? 'Recolher Mentor IA' : 'Expandir Mentor IA'}
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="flex items-center justify-center w-8 h-8 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 shadow-2xs hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
           >
             {isExpanded ? (
               <ChevronUp className="w-4 h-4" />
             ) : (
               <ChevronDown className="w-4 h-4" style={{ color: accentConfig.primaryHex }} />
             )}
-          </div>
+          </button>
         </div>
       </div>
 

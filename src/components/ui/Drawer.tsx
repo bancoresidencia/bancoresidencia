@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useId } from 'react';
+import { X } from 'lucide-react';
 import { cn } from './cn';
-import { BackArrowButton } from './BackArrowButton';
 import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
 
 export interface DrawerProps {
@@ -26,6 +26,7 @@ export const Drawer: React.FC<DrawerProps> = ({
   children,
   className
 }) => {
+  const titleId = useId();
   useOverlayDismiss({ isOpen, onClose });
 
   useEffect(() => {
@@ -43,6 +44,7 @@ export const Drawer: React.FC<DrawerProps> = ({
     <div
       role="dialog"
       aria-modal="true"
+      aria-labelledby={title ? titleId : undefined}
       className={cn(
         'fixed inset-0 z-50 flex',
         side === 'right' ? 'justify-end' : 'justify-start'
@@ -66,10 +68,18 @@ export const Drawer: React.FC<DrawerProps> = ({
         {(title || subtitle) && (
           <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-[var(--border-default)]">
             <div className="min-w-0">
-              {title && <h2 className="ds-h2 truncate">{title}</h2>}
+              {title && <h2 id={titleId} className="ds-h2 truncate">{title}</h2>}
               {subtitle && <p className="text-xs text-[var(--fg-muted)] mt-0.5">{subtitle}</p>}
             </div>
-            <BackArrowButton onClick={onClose} variant="ghost" title="Fechar (Esc)" ariaLabel="Fechar" />
+            <button
+              type="button"
+              onClick={onClose}
+              title="Fechar (Esc)"
+              aria-label="Fechar"
+              className="p-2 rounded-xl text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
         )}
         <div className="flex-1 overflow-y-auto p-5">{children}</div>

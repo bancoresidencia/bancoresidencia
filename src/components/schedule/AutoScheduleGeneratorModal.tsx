@@ -105,11 +105,8 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
             </div>
             <div>
               <h2 id="generator-title" className="text-base font-bold text-zinc-900 dark:text-zinc-100">
-                Gerador Inteligente de Cronograma
+                Gerar cronograma
               </h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Distribuição automática dos Focos priorizando a incidência da sua prova.
-              </p>
             </div>
           </div>
           <BackArrowButton
@@ -186,8 +183,7 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
                   }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                    <span className="text-[var(--primary-color)] font-sans tabular-nums">01.</span>
+                  <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
                     Ciclos em Escadinha (Recomendado)
                   </span>
                   {strategy === 'spiral_cycle' && (
@@ -210,8 +206,7 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
                   }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                    <span className="text-[var(--primary-color)] font-sans tabular-nums">02.</span>
+                  <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
                     Proporcional Clássico por Especialidade
                   </span>
                   {strategy === 'proportional_classic' && (
@@ -234,8 +229,7 @@ export const AutoScheduleGeneratorModal: React.FC<AutoScheduleGeneratorModalProp
                   }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                    <span className="text-[var(--primary-color)] font-sans tabular-nums">03.</span>
+                  <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
                     Sequencial por Tema (Imersão Total)
                   </span>
                   {strategy === 'sequential_theme' && (

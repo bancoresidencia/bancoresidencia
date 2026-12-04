@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Filter, Calendar, Building2, BookOpen, Layers, ChevronDown, Check, RotateCcw } from 'lucide-react';
 import { PerformanceFilterState, Modalidade, PeriodFilter } from '@/types';
 import { mockInstitutionsList, mockBancas } from '@/data/mockQuestions';
@@ -20,6 +20,25 @@ export const PerformanceFilterBar: React.FC<PerformanceFilterBarProps> = ({
   const { accentConfig } = useTheme();
   const [isOpenInstitutions, setIsOpenInstitutions] = useState(false);
   const [instSearch, setInstSearch] = useState('');
+  const institutionsDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpenInstitutions) return;
+    const handleMouseDown = (e: MouseEvent) => {
+      if (institutionsDropdownRef.current && !institutionsDropdownRef.current.contains(e.target as Node)) {
+        setIsOpenInstitutions(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpenInstitutions(false);
+    };
+    document.addEventListener('mousedown', handleMouseDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleMouseDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpenInstitutions]);
 
   const filteredInstitutions = React.useMemo(() => {
     if (!instSearch.trim()) return mockInstitutionsList;
@@ -52,14 +71,9 @@ export const PerformanceFilterBar: React.FC<PerformanceFilterBarProps> = ({
           >
             <Filter className="w-4.5 h-4.5" />
           </div>
-          <div>
-            <h2 className="font-heading text-sm sm:text-base font-bold text-zinc-900 dark:text-white">
-              Filtros de Desempenho & Métricas
-            </h2>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              Personalize a amostra para cálculo do percentil e estatísticas
-            </p>
-          </div>
+          <h2 className="font-heading text-sm sm:text-base font-bold text-zinc-900 dark:text-white">
+            Filtros de Desempenho
+          </h2>
         </div>
 
         <div className="flex items-center gap-2.5">
@@ -113,12 +127,11 @@ export const PerformanceFilterBar: React.FC<PerformanceFilterBarProps> = ({
             className="w-full bg-zinc-50 dark:bg-[var(--bg-input)] border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-900 dark:text-white font-medium rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] cursor-pointer shadow-sm"
           >
             <option value="1d">1 Dia (Hoje)</option>
-            <option value="1d">1 Dia (Hoje)</option>
             <option value="7d">7 Dias (Padrão)</option>
             <option value="30d">Últimos 30 dias</option>
             <option value="mes">Mês Atual</option>
-            <option value="6m">Últimos 6 meses</option>
             <option value="3m">Últimos 3 meses</option>
+            <option value="6m">Últimos 6 meses</option>
             <option value="custom">Período Livre</option>
             <option value="2026.1">Semestre 2026.1 (Jan - Jun)</option>
             <option value="2026.2">Semestre 2026.2 (Jul - Dez)</option>
@@ -127,7 +140,7 @@ export const PerformanceFilterBar: React.FC<PerformanceFilterBarProps> = ({
         </div>
 
         {/* Instituição */}
-        <div className="relative">
+        <div className="relative" ref={institutionsDropdownRef}>
           <label className="block text-xs font-bold text-zinc-600 dark:text-zinc-400 mb-1.5 flex items-center justify-between">
             <span className="flex items-center gap-1.5">
               <Building2 className="w-3.5 h-3.5 text-purple-500" />
@@ -173,13 +186,16 @@ export const PerformanceFilterBar: React.FC<PerformanceFilterBarProps> = ({
                 filteredInstitutions.map((inst) => {
                   const isChecked = filters.institutions.includes(inst);
                   return (
-                    <label
+                    <button
                       key={inst}
+                      type="button"
+                      role="option"
+                      aria-selected={isChecked}
                       onClick={() => toggleInstitution(inst)}
-                      className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer text-xs text-zinc-700 dark:text-zinc-200 transition-colors"
+                      className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer text-xs text-left text-zinc-700 dark:text-zinc-200 transition-colors"
                     >
                       <div
-                        className={`w-4 h-4 rounded-md border flex items-center justify-center transition-colors ${
+                        className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
                           isChecked
                             ? 'bg-[var(--primary-color)] border-[var(--accent-border)] text-white'
                             : 'border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800'
@@ -188,7 +204,7 @@ export const PerformanceFilterBar: React.FC<PerformanceFilterBarProps> = ({
                         {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
                       </div>
                       <span className="truncate">{inst}</span>
-                    </label>
+                    </button>
                   );
                 })
               )}

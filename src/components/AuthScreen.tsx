@@ -297,7 +297,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
           {/* Destaque do Plano Selecionado (se houver) */}
           {selectedPlanTitle && (
-            <div className="mt-3 p-3 rounded-2xl bg-gradient-to-r from-[var(--primary-color)] via-emerald-500/10 to-transparent border border-[var(--accent-border)] text-xs animate-fadeIn space-y-1">
+            <div className="mt-3 p-3 rounded-2xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] text-xs animate-fadeIn space-y-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-[var(--primary-color)] font-bold min-w-0">
                   <Layers className="w-4 h-4 text-[var(--primary-color)] shrink-0" />

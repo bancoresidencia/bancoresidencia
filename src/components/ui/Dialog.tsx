@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { X } from 'lucide-react';
 import { cn } from './cn';
-import { BackArrowButton } from './BackArrowButton';
 import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
 
 export interface DialogProps {
@@ -69,13 +69,15 @@ export const Dialog: React.FC<DialogProps> = ({
         )}
       >
         {showCloseButton && (
-          <BackArrowButton
+          <button
+            type="button"
             onClick={onClose}
-            variant="ghost"
-            title="Voltar (Esc)"
-            ariaLabel="Voltar"
-            className="absolute top-3.5 right-3.5 z-10"
-          />
+            title="Fechar (Esc)"
+            aria-label="Fechar"
+            className="absolute top-3.5 right-3.5 z-10 p-2 rounded-xl text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
         )}
         {children}
       </div>

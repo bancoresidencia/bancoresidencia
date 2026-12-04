@@ -7,7 +7,7 @@ import {
   StickyNote,
   Trash2,
   X,
-  Brain
+  Layers
 } from 'lucide-react';
 import {
   HighlighterColor,
@@ -167,9 +167,9 @@ export const HighlightDetailPopover: React.FC<HighlightDetailPopoverProps> = ({
               onClose();
             }}
             title="Criar Flashcard deste destaque"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white transition-transform active:scale-95 cursor-pointer shadow-xs ml-0.5"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold bg-[var(--primary-color)] hover:opacity-90 text-white transition-transform active:scale-95 cursor-pointer shadow-xs ml-0.5"
           >
-            <Brain className="w-3.5 h-3.5" />
+            <Layers className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Criar Flashcard</span>
           </button>
         )}

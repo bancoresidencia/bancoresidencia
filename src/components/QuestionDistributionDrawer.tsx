@@ -2,6 +2,7 @@
 
 import React, { useMemo } from 'react';
 import { PieChart, Scale, X, Minus, Plus, Play, Loader2, RotateCcw } from 'lucide-react';
+import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
 
 export interface DistributionItem {
   id: string;
@@ -63,6 +64,8 @@ export const QuestionDistributionDrawer: React.FC<QuestionDistributionDrawerProp
   onResetCustom,
   onStartWithDistribution
 }) => {
+  useOverlayDismiss({ isOpen, onClose });
+
   const sumAllocated = useMemo(() => {
     return items.reduce((acc, item) => acc + (quotas[item.name] ?? 0), 0);
   }, [items, quotas]);

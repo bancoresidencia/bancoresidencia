@@ -311,11 +311,14 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Configuração inicial"
       className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl bg-white dark:bg-[#16171a] border border-zinc-200 dark:border-zinc-800 rounded-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[calc(100dvh-1.25rem)] sm:max-h-[92dvh] overflow-hidden"
+        className="relative w-full max-w-2xl bg-white dark:bg-[#16171a] border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl flex flex-col max-h-[calc(100dvh-1.25rem)] sm:max-h-[92dvh] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
 
@@ -325,16 +328,13 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
             <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
               <Logo variant="full" className="h-7 sm:h-9 w-auto max-w-[125px] sm:max-w-[180px] shrink-0" />
               <div className="min-w-0 border-l border-zinc-200 dark:border-zinc-800 pl-2.5 sm:pl-3">
-                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)] inline-block">
-                  Onboarding
-                </span>
-                <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block mt-0.5 truncate">
-                  {currentStep <= 7 ? `Passo ${currentStep}/7 · ${stepTitles[currentStep]}` : 'Tudo pronto!'}
+                <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-200 block truncate">
+                  {currentStep <= 7 ? `Passo ${currentStep} de 7 · ${stepTitles[currentStep]}` : 'Tudo pronto!'}
                 </span>
               </div>
             </div>
 
-            {/* Indicador visual de progresso (7 barras) */}
+            {/* Indicador visual de progresso (7 barras) + Pular */}
             <div className="flex items-center gap-2 shrink-0">
               <div className="hidden sm:flex items-center gap-1">
                 {[1, 2, 3, 4, 5, 6, 7].map((s) => (
@@ -351,12 +351,13 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 ))}
               </div>
 
-              <BackArrowButton
+              <button
+                type="button"
                 onClick={onClose}
-                variant="ghost"
-                title="Voltar (Esc)"
-                ariaLabel="Voltar"
-              />
+                className="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+              >
+                Pular
+              </button>
             </div>
           </div>
 

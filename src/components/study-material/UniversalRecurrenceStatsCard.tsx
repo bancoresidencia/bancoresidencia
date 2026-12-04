@@ -221,8 +221,9 @@ export function UniversalRecurrenceStatsCard({
         </div>
         <div className="p-5 sm:p-6">
           <div className="rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/50 dark:bg-amber-950/20 p-4 text-sm text-zinc-700 dark:text-zinc-300">
-            <p className="font-semibold text-amber-700 dark:text-amber-400 mb-1">
-              📊 Amostra em consolidação
+            <p className="font-semibold text-amber-700 dark:text-amber-400 mb-1 flex items-center gap-1.5">
+              <BarChart3 className="w-4 h-4 shrink-0" />
+              <span>Amostra em consolidação</span>
             </p>
             <p>
               Temos{' '}
@@ -234,10 +235,10 @@ export function UniversalRecurrenceStatsCard({
               <button
                 type="button"
                 onClick={() => onSelectSubfocus('', selectedBanca)}
-                className="mt-3 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-xs transition-all hover:opacity-90"
+                className="mt-3 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-xs transition-opacity hover:opacity-90 cursor-pointer"
                 style={{ backgroundColor: accentConfig.primaryHex }}
               >
-                🎯 Praticar estas {currentTotal} questões da banca {selectedBanca}
+                Praticar estas {currentTotal} questões da banca {selectedBanca}
               </button>
             )}
           </div>

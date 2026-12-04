@@ -523,20 +523,14 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
                   <h1 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-50 tracking-tight">
                     Caderno de Erros
                   </h1>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 uppercase tracking-wider">
-                    Remediação Ativa
-                  </span>
                 </div>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
-                  Mapeamento de vulnerabilidades clínicas ordenado automaticamente pela menor taxa de acerto.
-                </p>
               </div>
 
               {/* Indicadores Dinâmicos de Status */}
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-0.5">
                 {/* 1. Pendentes */}
                 <div className="px-3 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-rose-500" />
                   <span className="text-xs text-rose-700 dark:text-rose-300 font-medium">
                     Pendentes: <strong className="font-bold text-rose-700 dark:text-rose-300">{metrics.pendentes}</strong>
                   </span>
@@ -567,22 +561,18 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
               <Button
                 size="sm"
                 variant="primary"
-                leftIcon={<Zap className="w-4 h-4 fill-white" />}
+                leftIcon={<Target className="w-4 h-4" />}
                 onClick={() => {
                   const allPending = groupedItems.flatMap((g) => g.pendingQuestionIds);
                   if (allPending.length > 0) handleResolveErrors(allPending);
                 }}
-                className="w-full sm:w-auto font-bold text-xs shadow-md hover:scale-102 active:scale-98 transition-all"
+                className="w-full sm:w-auto font-bold text-xs shadow-sm transition-opacity hover:opacity-95"
                 style={{
                   backgroundColor: accentConfig.primaryHex,
-                  boxShadow: `0 4px 14px -3px ${accentConfig.bgRgba}`
                 }}
               >
-                Resolver Todas as Pendências ({metrics.pendentes})
+                Resolver pendentes ({metrics.pendentes})
               </Button>
-              <span className="text-[11px] text-zinc-400 dark:text-zinc-500">
-                Sessão focada nos seus erros
-              </span>
             </div>
           )}
         </div>
@@ -894,6 +884,9 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
       {/* ============================================================ */}
       {selectedModalGroup && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedModalGroup.name}
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150 font-inter"
           onClick={() => setSelectedModalGroup(null)}
         >
@@ -903,7 +896,10 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
           >
             {/* Header do Modal */}
             <div className="p-4 sm:p-5 border-b border-zinc-100 dark:border-zinc-800 flex items-start justify-between gap-3 shrink-0">
-              <div className="space-y-1 min-w-0">
+              <div className="space-y-0.5 min-w-0">
+                <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 tracking-tight truncate">
+                  {selectedModalGroup.name}
+                </h2>
                 {(() => {
                   const modalHierarchy =
                     selectedModalGroup.level === 'tema'
@@ -912,27 +908,24 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
                       ? [selectedModalGroup.specialty, selectedModalGroup.tema].filter(Boolean).join(' › ')
                       : selectedModalGroup.level === 'subfoco'
                       ? [selectedModalGroup.specialty, selectedModalGroup.tema, selectedModalGroup.foco].filter(Boolean).join(' › ')
-                      : 'Especialidade';
+                      : null;
 
-                  return (
-                    modalHierarchy ? (
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 block">
-                        {modalHierarchy}
-                      </span>
-                    ) : null
-                  );
+                  return modalHierarchy ? (
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 truncate">
+                      {modalHierarchy}
+                    </p>
+                  ) : null;
                 })()}
-                <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 tracking-tight truncate">
-                  {selectedModalGroup.name}
-                </h2>
               </div>
 
-              <BackArrowButton
+              <button
+                type="button"
                 onClick={() => setSelectedModalGroup(null)}
-                variant="ghost"
-                title="Fechar"
-                ariaLabel="Fechar remediação"
-              />
+                aria-label="Fechar remediação"
+                className="p-2 rounded-xl text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
             {/* Conteúdo com Dados Reais do Aluno */}
@@ -1032,7 +1025,7 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
                       className="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 shadow-xs"
                       style={{ backgroundColor: accentConfig.primaryHex }}
                     >
-                      <Zap className="w-5 h-5 fill-white" />
+                      <Target className="w-5 h-5" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <h4 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
@@ -1040,7 +1033,7 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
                       </h4>
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs tabular-nums text-zinc-500 dark:text-zinc-400 mt-0.5">
                         <span>{selectedModalGroup.pendingErrorsCount} questões</span>
-                        <span>•</span>
+                        <span>·</span>
                         <span>~{selectedModalGroup.pendingErrorsCount * 2} min estimados</span>
                       </div>
                     </div>
@@ -1062,10 +1055,10 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
                 </div>
 
                 {/* Opção 2: Flashcards Direcionados */}
-                <div className="p-4 rounded-2xl bg-white dark:bg-[#18181b] border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                <div className="p-4 rounded-2xl bg-white dark:bg-[#18181b] border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
-                      <Brain className="w-5 h-5" />
+                      <Layers className="w-5 h-5" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <h4 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">

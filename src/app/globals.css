@@ -118,7 +118,6 @@ div:has(> #next-logo) {
   opacity: 0;
   transform: translate3d(0, 56px, 0) scale(0.96);
   transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
 }
 
 /* Estado 1: Em foco / Ativo */
@@ -417,6 +416,22 @@ html.dark .hippo-glass-subcard {
   --study-green-hover: #059669;
   --study-green-subtle: rgba(16, 185, 129, 0.14);
   --study-green-border: rgba(16, 185, 129, 0.35);
+}
+
+/* Browser surfaces: seleção, cursor e foco de teclado padronizados */
+::selection {
+  background-color: var(--accent-subtle);
+  color: var(--foreground);
+}
+
+input,
+textarea {
+  caret-color: var(--primary-color);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
 html.dark {

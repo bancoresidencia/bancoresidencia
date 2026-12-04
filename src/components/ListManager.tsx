@@ -176,14 +176,9 @@ export const ListManager: React.FC<ListManagerProps> = ({
     <div className="space-y-6">
       {/* Barra de Título e Botões de Ação */}
       <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 p-6 rounded-2xl shadow-sm flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="font-heading text-lg font-bold text-zinc-900 dark:text-white">
-            Listas de Questões & Árvore de Pastas
-          </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-            Organize suas listas de questões por temas, bancas de residência e pastas
-          </p>
-        </div>
+        <h2 className="font-heading text-lg font-bold text-zinc-900 dark:text-white">
+          Listas de Questões e Pastas
+        </h2>
 
         <div className="flex items-center gap-2.5">
           <button
@@ -243,15 +238,15 @@ export const ListManager: React.FC<ListManagerProps> = ({
                 onChange={(e) => setFolderParentId(e.target.value ? e.target.value : null)}
                 className="w-full bg-zinc-50 dark:bg-[var(--bg-input)] border border-zinc-200 dark:border-zinc-800 rounded-xl px-3.5 py-2.5 text-base sm:text-xs min-h-[44px] text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] cursor-pointer"
               >
-                <option value="">📁 Pasta Maior (Nível 1 - Raiz)</option>
+                <option value="">Raiz</option>
                 {rootFolders.map((r) => {
                   const lvl2s = getSubfolders(r.id);
                   return (
                     <React.Fragment key={r.id}>
-                      <option value={r.id}>📁 {r.name} (Nível 1 → criará Nível 2)</option>
+                      <option value={r.id}>{r.name}</option>
                       {lvl2s.map((l2) => (
                         <option key={l2.id} value={l2.id}>
-                          &nbsp;&nbsp;↳ 📁 {l2.name} (Nível 2 → criará Nível 3)
+                          &nbsp;&nbsp;— {l2.name}
                         </option>
                       ))}
                     </React.Fragment>

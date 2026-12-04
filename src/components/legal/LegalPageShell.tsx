@@ -5,7 +5,7 @@ import { LEGAL_ENTITY, LEGAL_NAV_LINKS, LEGAL_VERSIONS } from '@/config/legal';
 
 interface LegalPageShellProps {
   currentPath: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   subtitle: React.ReactNode;
   icon: React.ReactNode;
@@ -14,7 +14,6 @@ interface LegalPageShellProps {
 
 export function LegalPageShell({
   currentPath,
-  eyebrow,
   title,
   subtitle,
   icon,
@@ -59,14 +58,9 @@ export function LegalPageShell({
             <div className="w-12 h-12 rounded-2xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--primary-color)] shrink-0">
               {icon}
             </div>
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--primary-color)]">
-                {eyebrow}
-              </span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
-                {title}
-              </h1>
-            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
+              {title}
+            </h1>
           </div>
           <div className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed space-y-2">
             {subtitle}

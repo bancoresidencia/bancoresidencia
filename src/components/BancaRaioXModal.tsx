@@ -1,11 +1,10 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { Target, Building2, TrendingUp, AlertTriangle, Lightbulb, Loader2, BookOpen } from 'lucide-react';
+import { Target, Building2, TrendingUp, AlertTriangle, Lightbulb, Loader2, BookOpen, X } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { AdvancedFilterState } from '@/types';
 import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
-import { BackArrowButton } from '@/components/ui/BackArrowButton';
 
 interface BancaRaioXModalProps {
   isOpen: boolean;
@@ -94,42 +93,39 @@ export function BancaRaioXModal({ isOpen, onClose, onApplyFilters, initialBanca 
   };
 
   return (
-    <div 
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Raio-X da banca ${selectedBanca}`}
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
       onClick={onClose}
     >
-      <div 
+      <div
         className="w-full max-w-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Topo do Modal */}
         <div className="flex items-center justify-between p-4 sm:p-5 border-b border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-900/50">
           <div className="flex items-center gap-2.5">
-            <div 
+            <div
               className="w-8 h-8 rounded-xl flex items-center justify-center shadow-xs"
               style={{ backgroundColor: accentConfig.primaryHex + '18', color: accentConfig.primaryHex }}
             >
               <Target className="w-4 h-4" />
             </div>
-            <div>
-              <h3 className="text-base font-bold text-zinc-900 dark:text-white tracking-tight flex items-center gap-1.5">
-                <span>Raio-X da Banca Examinadora</span>
-                <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]">
-                  Inteligência Estatística
-                </span>
-              </h3>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Padrão de cobrança, temas mais quentes e perfil de pegadinhas
-              </p>
-            </div>
+            <h3 className="text-base font-bold text-zinc-900 dark:text-white tracking-tight">
+              Raio-X: {selectedBanca}
+            </h3>
           </div>
 
-          <BackArrowButton
+          <button
+            type="button"
             onClick={onClose}
-            variant="ghost"
-            title="Fechar"
-            ariaLabel="Fechar Raio-X"
-          />
+            aria-label="Fechar Raio-X"
+            className="p-2 rounded-xl text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
 
         {/* Seletor de Bancas Populares */}
@@ -165,7 +161,7 @@ export function BancaRaioXModal({ isOpen, onClose, onApplyFilters, initialBanca 
           {isLoading ? (
             <div className="py-16 flex flex-col items-center justify-center gap-3 text-zinc-500">
               <Loader2 className="w-6 h-6 animate-spin text-[var(--primary-color)]" />
-              <span className="text-xs font-medium">Analisando histórico de questões da banca com IA...</span>
+              <span className="text-xs font-medium">Carregando histórico da banca...</span>
             </div>
           ) : error ? (
             <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
@@ -174,35 +170,25 @@ export function BancaRaioXModal({ isOpen, onClose, onApplyFilters, initialBanca 
           ) : data ? (
             <>
               {/* 1. KPIs Rápidos da Banca */}
-              <div className="grid grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-2 gap-2.5">
                 <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
-                  <span className="text-[10px] text-zinc-400 font-semibold uppercase tracking-wider block mb-1">
-                    Acervo Mapeado
+                  <span className="text-xs text-zinc-500 dark:text-zinc-400 font-medium block mb-1">
+                    Acervo mapeado
                   </span>
-                  <span className="text-base sm:text-lg font-black text-zinc-900 dark:text-white font-mono">
+                  <span className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white font-sans tabular-nums">
                     {data.totalQuestions.toLocaleString('pt-BR')}
                   </span>
-                  <span className="text-[10px] text-zinc-500 block">questões oficiais</span>
+                  <span className="text-[11px] text-zinc-500 block">questões oficiais</span>
                 </div>
 
                 <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
-                  <span className="text-[10px] text-zinc-400 font-semibold uppercase tracking-wider block mb-1">
-                    Dificuldade
+                  <span className="text-xs text-zinc-500 dark:text-zinc-400 font-medium block mb-1">
+                    Dificuldade predominante
                   </span>
-                  <span className="text-base sm:text-lg font-black text-zinc-900 dark:text-white">
+                  <span className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
                     {data.analysis.dificuldadePredominante || 'Alta'}
                   </span>
-                  <span className="text-[10px] text-zinc-500 block">padrão de cobrança</span>
-                </div>
-
-                <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
-                  <span className="text-[10px] text-zinc-400 font-semibold uppercase tracking-wider block mb-1">
-                    Corte Estimado
-                  </span>
-                  <span className="text-base sm:text-lg font-black text-emerald-600 dark:text-emerald-400 font-mono">
-                    80% - 86%
-                  </span>
-                  <span className="text-[10px] text-zinc-500 block">percentil competitivo</span>
+                  <span className="text-[11px] text-zinc-500 block">padrão de cobrança</span>
                 </div>
               </div>
 

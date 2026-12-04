@@ -57,18 +57,19 @@ export const StudyHighlighterBar: React.FC<StudyHighlighterBarProps> = ({
       {/* Botão de Ligar/Desligar Modo Marca-Texto Rápido */}
       <button
         type="button"
+        aria-pressed={isHighlighterActive}
         onClick={onToggleHighlighter}
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
           isHighlighterActive
             ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-xs'
             : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800'
         }`}
-        title={isHighlighterActive ? 'Modo Marca-texto Ativo (basta selecionar no texto para grifar na hora)' : 'Clique para ativar o marca-texto'}
+        title={isHighlighterActive ? 'Modo Marca-texto Ativo (selecione no texto para grifar)' : 'Ativar marca-texto'}
       >
         <Highlighter className="w-3.5 h-3.5" />
         <span className="hidden sm:inline">Marca-texto</span>
         {isHighlighterActive && (
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
         )}
       </button>
 
@@ -126,8 +127,9 @@ export const StudyHighlighterBar: React.FC<StudyHighlighterBarProps> = ({
       {/* Botão Sublinhado (U) */}
       <button
         type="button"
+        aria-pressed={activeStyle === 'underline'}
         onClick={() => onSelectStyle(activeStyle === 'underline' ? 'highlight' : 'underline')}
-        className={`p-1.5 rounded-xl transition-all cursor-pointer ${
+        className={`p-1.5 rounded-xl transition-colors cursor-pointer ${
           activeStyle === 'underline'
             ? 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30'
             : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800'
@@ -140,8 +142,9 @@ export const StudyHighlighterBar: React.FC<StudyHighlighterBarProps> = ({
       {/* Botão Tachado / Risco (S) */}
       <button
         type="button"
+        aria-pressed={activeStyle === 'strikethrough'}
         onClick={() => onSelectStyle(activeStyle === 'strikethrough' ? 'highlight' : 'strikethrough')}
-        className={`p-1.5 rounded-xl transition-all cursor-pointer ${
+        className={`p-1.5 rounded-xl transition-colors cursor-pointer ${
           activeStyle === 'strikethrough'
             ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30'
             : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800'

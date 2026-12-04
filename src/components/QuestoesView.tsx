@@ -760,8 +760,23 @@ export const QuestoesView: React.FC = () => {
       // Modal de criação de flashcards aberto: não dispara atalhos da página por trás
       if (document.querySelector('[data-flashcard-modal="true"]')) return;
 
-      // Atalho Esc ou Alt + ArrowLeft para retornar aos filtros
+      // Atalho Esc ou Alt + ArrowLeft: fecha menus abertos primeiro antes de retornar aos filtros
       if (e.key === 'Escape' || (e.altKey && e.key === 'ArrowLeft')) {
+        if (isTopHighlighterMenuOpen) {
+          e.preventDefault();
+          setIsTopHighlighterMenuOpen(false);
+          return;
+        }
+        if (isTopFontSizeMenuOpen) {
+          e.preventDefault();
+          setIsTopFontSizeMenuOpen(false);
+          return;
+        }
+        if (isQuestionSequenceOpen) {
+          e.preventDefault();
+          setIsQuestionSequenceOpen(false);
+          return;
+        }
         if (!isShortcutsModalOpen && !isReportDrawerOpen && !isCreateCadernoModalOpen) {
           e.preventDefault();
           handleReturnToFilters();

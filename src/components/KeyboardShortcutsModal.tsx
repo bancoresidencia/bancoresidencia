@@ -1,9 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Keyboard } from 'lucide-react';
+import { Keyboard, X } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
-import { BackArrowButton } from '@/components/ui/BackArrowButton';
 import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
 
 interface KeyboardShortcutsModalProps {
@@ -76,7 +75,7 @@ const SHORTCUT_GROUPS: ShortcutGroup[] = [
     category: 'Ferramentas de Estudo',
     items: [
       {
-        keys: ['M', 'H'],
+        keys: ['M'],
         description: 'Menu e alternância de cor do marca-texto'
       },
       {
@@ -135,34 +134,19 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
             >
               <Keyboard className="w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-base font-black font-sans text-zinc-900 dark:text-white tracking-tight">
-                  Atalhos do Teclado
-                </h2>
-                <span
-                  className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border shadow-2xs"
-                  style={{
-                    backgroundColor: accentConfig.primaryHex + '20',
-                    borderColor: accentConfig.primaryHex + '45',
-                    color: accentConfig.primaryHex
-                  }}
-                >
-                  Produtividade
-                </span>
-              </div>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium mt-0.5">
-                Navegue e resolva questões com máxima agilidade sem precisar do mouse
-              </p>
-            </div>
+            <h2 className="text-base font-bold font-sans text-zinc-900 dark:text-white tracking-tight">
+              Atalhos do Teclado
+            </h2>
           </div>
 
-          <BackArrowButton
+          <button
+            type="button"
             onClick={onClose}
-            size="sm"
-            title="Voltar (Esc)"
-            ariaLabel="Voltar"
-          />
+            aria-label="Fechar atalhos do teclado"
+            className="p-2 rounded-xl text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
 
         {/* Content - Totalmente adaptável */}

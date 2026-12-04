@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Folder } from '@/types';
 import { useTheme } from '@/context/ThemeContext';
+import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
 
 export interface FolderBranchSelectorPopoverProps {
   isOpen: boolean;
@@ -50,6 +51,8 @@ export const FolderBranchSelectorPopover: React.FC<FolderBranchSelectorPopoverPr
   const [creatingUnderParentId, setCreatingUnderParentId] = useState<string | null | undefined>(undefined);
   const [newFolderName, setNewFolderName] = useState('');
   const [isCreatingFolder, setIsCreatingFolder] = useState(false);
+
+  useOverlayDismiss({ isOpen, onClose });
 
   // Sincroniza título sugerido quando o seletor é aberto
   useEffect(() => {
@@ -194,8 +197,7 @@ export const FolderBranchSelectorPopover: React.FC<FolderBranchSelectorPopoverPr
         </div>
 
         {isCreatingChildHere && (
-          <form
-            onSubmit={handleConfirmNewFolder}
+          <div
             className="flex items-center gap-1.5 py-1.5 pr-2"
             style={{ paddingLeft: `${28 + depth * 16}px` }}
           >
@@ -203,12 +205,20 @@ export const FolderBranchSelectorPopover: React.FC<FolderBranchSelectorPopoverPr
               type="text"
               value={newFolderName}
               onChange={(e) => setNewFolderName(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  handleConfirmNewFolder(e);
+                }
+              }}
               placeholder={`Subpasta em ${folder.name}...`}
               autoFocus
               className="flex-1 min-w-0 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-lg px-2.5 py-1 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)]"
             />
             <button
-              type="submit"
+              type="button"
+              onClick={handleConfirmNewFolder}
               disabled={!newFolderName.trim() || isCreatingFolder}
               className="px-2.5 py-1 rounded-lg text-[11px] font-bold text-white disabled:opacity-40 cursor-pointer shrink-0"
               style={{ backgroundColor: accentConfig.primaryHex }}
@@ -220,10 +230,11 @@ export const FolderBranchSelectorPopover: React.FC<FolderBranchSelectorPopoverPr
               onClick={() => setCreatingUnderParentId(undefined)}
               className="p-1 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-white cursor-pointer"
               title="Cancelar"
+              aria-label="Cancelar criação de subpasta"
             >
               <X className="w-3.5 h-3.5" />
             </button>
-          </form>
+          </div>
         )}
 
         {hasChildren && isExpanded && (
@@ -401,7 +412,7 @@ export const FolderBranchSelectorPopover: React.FC<FolderBranchSelectorPopoverPr
               ) : (
                 <FolderIcon className="w-3.5 h-3.5" />
               )}
-              <span>{isSaving ? 'Iniciando...' : 'Selecionar pasta'}</span>
+              <span>{isSaving ? 'Iniciando...' : 'Criar e iniciar'}</span>
             </button>
           </div>
         </form>

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {
-  Brain,
+  Layers,
   Play,
   Shuffle,
   Star,
@@ -60,7 +60,7 @@ export const AnkiCompactHeader: React.FC<AnkiCompactHeaderProps> = ({
               border: `1px solid ${accentConfig.borderRgba}`
             }}
           >
-            <Brain className="w-4 h-4 stroke-[2.2]" />
+            <Layers className="w-4 h-4 stroke-[2]" />
           </div>
 
           <div className="flex items-center gap-2">

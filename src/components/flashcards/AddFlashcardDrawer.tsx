@@ -2,7 +2,6 @@
 
 import React, { useState, useRef, useMemo } from 'react';
 import {
-  Brain,
   CheckCircle2,
   Check,
   Star,
@@ -10,7 +9,8 @@ import {
   ChevronDown,
   ChevronRight,
   FolderPlus,
-  Layers
+  Layers,
+  X
 } from 'lucide-react';
 import { CustomFlashcardDeck, FlashcardItem } from '@/types/flashcards';
 import { useTheme } from '@/context/ThemeContext';
@@ -20,7 +20,6 @@ import { clinicalHierarchy } from '@/data/mockQuestions';
 import { formatSubSubfocoDisplay } from '@/components/AdvancedQuestionFilters';
 import { SPECIALTY_CONFIGS } from '../FlashcardsView';
 import { useOverlayDismiss } from '@/hooks/useOverlayDismiss';
-import { BackArrowButton } from '@/components/ui/BackArrowButton';
 import {
   FlashcardImageField,
   extractClipboardImageFile,
@@ -340,24 +339,21 @@ export const AddFlashcardDrawer: React.FC<AddFlashcardDrawerProps> = ({
               className="w-9 h-9 rounded-2xl flex items-center justify-center text-white shrink-0 shadow-xs"
               style={{ backgroundColor: accentConfig.primaryHex }}
             >
-              <Brain className="w-4.5 h-4.5" />
+              <Layers className="w-4.5 h-4.5" />
             </div>
-            <div>
-              <h3 className="font-heading font-black text-base text-zinc-900 dark:text-zinc-100">
-                {editingCardId ? 'Editar Flashcard' : 'Novo Cartão'}
-              </h3>
-              <p className="text-[11px] text-zinc-500">
-                Escolha ou digite o baralho de destino e crie seu cartão com suporte a Cloze.
-              </p>
-            </div>
+            <h3 className="font-heading font-bold text-base text-zinc-900 dark:text-zinc-100">
+              {editingCardId ? 'Editar Flashcard' : 'Novo Cartão'}
+            </h3>
           </div>
 
-          <BackArrowButton
+          <button
+            type="button"
             onClick={onClose}
-            variant="ghost"
-            title="Fechar"
-            ariaLabel="Fechar formulário de flashcard"
-          />
+            aria-label="Fechar formulário de flashcard"
+            className="p-2 rounded-xl text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
 
         {/* Toast Interno */}

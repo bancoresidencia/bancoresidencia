@@ -28,7 +28,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
       )}
     >
       <div className="flex items-center justify-between gap-2 min-w-0">
-        <span className="ds-overline truncate">{label}</span>
+        <span className="text-xs font-medium text-[var(--fg-muted)] truncate">{label}</span>
         {icon && (
           <span
             className={cn(

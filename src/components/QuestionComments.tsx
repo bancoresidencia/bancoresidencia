@@ -274,12 +274,6 @@ export const QuestionComments: React.FC<QuestionCommentsProps> = ({
             {comments.length}
           </span>
         </button>
-
-        {!isOpen && comments.length > 0 && (
-          <span className="text-[11px] text-zinc-400 dark:text-zinc-500 hidden sm:inline">
-            Clique para ver e participar da discussão
-          </span>
-        )}
       </div>
 
       {isOpen && (
@@ -304,12 +298,7 @@ export const QuestionComments: React.FC<QuestionCommentsProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-                <MessageSquare className="w-3.5 h-3.5 text-[var(--primary-color)]" />
-                <span>Espaço colaborativo para tirar dúvidas e fixar conceitos</span>
-              </div>
-
+            <div className="flex items-center justify-end">
               <button
                 type="submit"
                 disabled={!newComment.trim() || isSubmitting}
