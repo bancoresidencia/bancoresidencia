@@ -48,7 +48,8 @@ import {
   Scissors,
   ShieldCheck,
   Flower2,
-  Footprints
+  Footprints,
+  Pencil
 } from 'lucide-react';
 import { UserStats, PerformanceFilterState, PeriodFilter, Modalidade, UserAnswerItem } from '@/types';
 import { UserAccount } from '@/types/auth';
@@ -63,6 +64,7 @@ import { DEFAULT_STATS_OVERVIEW_CARDS } from './dashboard/dashboardDefaults';
 import { FigmaCardWrapper } from './dashboard/FigmaCardWrapper';
 import { FigmaCustomizerBar } from './dashboard/FigmaCustomizerBar';
 import { CompactMeter, CompactTrend, CompactHours } from './dashboard/CompactChart';
+import { aggregateChartSeries, ChartGranularity } from '@/utils/chartAggregation';
 import { CardCanvas } from './dashboard/CardCanvas';
 import { useStudyTimer } from '@/context/StudyTimerContext';
 import { StudyTimeView } from './dashboard/StudyTimeView';
@@ -372,7 +374,26 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
   user
 }) => {
   const { mode, accentConfig, isDashboardCustomizing, setIsDashboardCustomizing, setCanCustomizeLayout } = useTheme();
-  const { dailyGoal } = useStudentData();
+  const { dailyGoal, accuracyGoal, updateAccuracyGoal } = useStudentData();
+  const [isEditingAccuracyGoal, setIsEditingAccuracyGoal] = useState(false);
+  const [accuracyGoalDraft, setAccuracyGoalDraft] = useState(String(accuracyGoal));
+  const [evolutionGranularity, setEvolutionGranularity] = useState<ChartGranularity>('day');
+
+  useEffect(() => {
+    if (!isEditingAccuracyGoal) {
+      setAccuracyGoalDraft(String(accuracyGoal));
+    }
+  }, [accuracyGoal, isEditingAccuracyGoal]);
+
+  const commitAccuracyGoal = useCallback(() => {
+    const parsed = Number(accuracyGoalDraft);
+    if (!Number.isNaN(parsed) && parsed >= 1 && parsed <= 100) {
+      updateAccuracyGoal(parsed);
+    } else {
+      setAccuracyGoalDraft(String(accuracyGoal));
+    }
+    setIsEditingAccuracyGoal(false);
+  }, [accuracyGoalDraft, accuracyGoal, updateAccuracyGoal]);
 
   // Sub-abas principais: Visão Geral | Especialidades | Raio-X de Erros
   const [activeSubTab, setActiveSubTab] = useState<StatsSubTab>('overview');
@@ -851,6 +872,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
     interface DailyRawItem {
       label: string;
       date: string;
+      dateKey: string;
       dateFull: string;
       resolvidas: number;
       acertos: number;
@@ -901,6 +923,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
       dailyRawItems.push({
         label,
         date: dateFormatted,
+        dateKey: `${d.getFullYear()}-${monthStr}-${dayStr}`,
         dateFull,
         resolvidas: dayAns,
         acertos: dayCor,
@@ -1665,7 +1688,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     {/* Card 1: Volume Resolvido */}
                     <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
                       <div>
-                        <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center justify-between mb-2.5">
                           <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                             Volume Resolvido
                           </span>
@@ -1674,10 +1697,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                             {activeMetrics.trendVolume}
                           </span>
                         </div>
-                        <div className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums">
+                        <div className="text-4xl sm:text-[2.75rem] font-extrabold text-zinc-900 dark:text-white tracking-tight leading-none mb-1 font-sans tabular-nums">
                           <AnimatedCounter value={activeMetrics.answered} />
                         </div>
-                        <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                        <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-snug">
                           <AnimatedCounter value={activeMetrics.unique} /> únicas e{' '}
                           <span className="text-zinc-800 dark:text-zinc-200 font-medium"><AnimatedCounter value={activeMetrics.ineditas} /> inéditas</span>
                         </p>
@@ -1711,7 +1734,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     {/* Card 2: Acertos Líquidos */}
                     <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
                       <div>
-                        <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center justify-between mb-2.5">
                           <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                             Acertos Líquidos
                           </span>
@@ -1720,10 +1743,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                             Consistente
                           </span>
                         </div>
-                        <div className="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 tracking-tight mb-1 font-sans tabular-nums">
+                        <div className="text-4xl sm:text-[2.75rem] font-extrabold text-emerald-600 dark:text-emerald-400 tracking-tight leading-none mb-1 font-sans tabular-nums">
                           <AnimatedCounter value={activeMetrics.correct} />
                         </div>
-                        <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                        <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-snug">
                           <span className="text-rose-600 dark:text-rose-400 font-medium"><AnimatedCounter value={activeMetrics.incorrect} /> erros</span> mapeados no período
                         </p>
                       </div>
@@ -1741,7 +1764,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                 return (
                   <FigmaCardWrapper
                     compactIcon={<Target aria-hidden="true" />}
-                    compactContent={<CompactMeter value={activeMetrics.accuracy} goal={80} />}
+                    compactContent={<CompactMeter value={activeMetrics.accuracy} goal={accuracyGoal} />}
                     summary={`${activeMetrics.accuracy.toFixed(1)}%`}
                     key={cardConfig.id}
                     config={cardConfig}
@@ -1751,10 +1774,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     onUpdateSettings={updateStatsCardSettings}
                     onToggleVisibility={toggleOverviewVisibility}
                   >
-                    {/* Card 3: Aproveitamento (com marcador de meta em 80%) */}
+                    {/* Card 3: Aproveitamento (com marcador de meta editável) */}
                     <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
                       <div>
-                        <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center justify-between mb-2.5">
                           <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                             Aproveitamento
                           </span>
@@ -1772,13 +1795,61 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                             {activeMetrics.trendAproveitamento}
                           </span>
                         </div>
-                        <div className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums">
+                        <div className="text-4xl sm:text-[2.75rem] font-extrabold text-zinc-900 dark:text-white tracking-tight leading-none mb-1 font-sans tabular-nums">
                           <AnimatedCounter value={activeMetrics.accuracy} decimals={1} suffix="%" />
                         </div>
-                        <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                          Taxa bruta (meta:{' '}
-                          <span className="text-emerald-600 dark:text-emerald-400 font-medium">≥ 80% ideal</span>)
-                        </p>
+                        <div className="text-xs text-zinc-600 dark:text-zinc-400 leading-snug flex items-center gap-1.5 min-h-[22px]">
+                          {isEditingAccuracyGoal ? (
+                            <form
+                              onSubmit={(e) => {
+                                e.preventDefault();
+                                commitAccuracyGoal();
+                              }}
+                              className="inline-flex items-center gap-1"
+                            >
+                              <span className="font-medium text-zinc-700 dark:text-zinc-300">Meta</span>
+                              <input
+                                type="number"
+                                min={1}
+                                max={100}
+                                autoFocus
+                                aria-label="Meta de aproveitamento em porcentagem"
+                                value={accuracyGoalDraft}
+                                onChange={(e) => setAccuracyGoalDraft(e.target.value)}
+                                onBlur={commitAccuracyGoal}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Escape') {
+                                    setAccuracyGoalDraft(String(accuracyGoal));
+                                    setIsEditingAccuracyGoal(false);
+                                  }
+                                }}
+                                className="w-14 px-1.5 py-0.5 rounded-md border border-[var(--primary-color)] bg-[var(--bg-subtle)] text-zinc-900 dark:text-white font-bold font-sans tabular-nums text-base sm:text-xs focus:outline-none"
+                              />
+                              <span className="font-semibold">%</span>
+                            </form>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setAccuracyGoalDraft(String(accuracyGoal));
+                                setIsEditingAccuracyGoal(true);
+                              }}
+                              title="Clique para alterar sua meta de aproveitamento"
+                              className="inline-flex items-center gap-1 font-medium hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer group/meta"
+                            >
+                              <span>Meta</span>
+                              <span
+                                className={`font-bold tabular-nums ${activeMetrics.accuracy >= accuracyGoal
+                                    ? 'text-emerald-600 dark:text-emerald-400'
+                                    : 'text-zinc-800 dark:text-zinc-200'
+                                  }`}
+                              >
+                                {accuracyGoal}%
+                              </span>
+                              <Pencil className="w-3 h-3 opacity-50 group-hover/meta:opacity-100 transition-opacity" />
+                            </button>
+                          )}
+                        </div>
                       </div>
                       <div className="mt-5 w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full relative">
                         <div
@@ -1786,9 +1857,9 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                           style={{ width: `${Math.min(100, activeMetrics.accuracy)}%` }}
                         />
                         <div
-                          title="Meta de 80%"
-                          className="w-0.5 h-3 bg-zinc-900 dark:bg-white absolute -top-0.5 rounded shadow-xs"
-                          style={{ left: '80%' }}
+                          title={`Meta de ${accuracyGoal}%`}
+                          className="w-0.5 h-3 bg-zinc-900 dark:bg-white absolute -top-0.5 rounded shadow-xs transition-all duration-300"
+                          style={{ left: `${Math.min(100, Math.max(0, accuracyGoal))}%` }}
                         />
                       </div>
                     </div>
@@ -1812,7 +1883,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     {/* Card 4: Ritmo Médio */}
                     <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
                       <div>
-                        <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center justify-between mb-2.5">
                           <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                             Ritmo Médio
                           </span>
@@ -1824,10 +1895,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                             Ideal &lt; 2m 30s
                           </span>
                         </div>
-                        <div className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-1 font-sans tabular-nums">
+                        <div className="text-4xl sm:text-[2.75rem] font-extrabold text-zinc-900 dark:text-white tracking-tight leading-none mb-1 font-sans tabular-nums">
                           <AnimatedCounter value={activeMetrics.ritmoMedioSeconds} formatAsTime />
                         </div>
-                        <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                        <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-snug">
                           {activeMetrics.ritmoMedioSeconds > 0
                             ? 'Tempo médio / questão'
                             : 'Sem sessões cronometradas no período'}
@@ -1863,18 +1934,18 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                     {/* Gráfico de Evolução Diária (Questões/Acertos) */}
                     <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-6 space-y-4">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        {/* Título limpo 'Evolução' e Pílulas Rápidas de Período */}
-                        <div className="flex flex-wrap items-center gap-3">
+                        {/* Título limpo 'Evolução', Pílulas Rápidas de Período e Agrupamento de Barras */}
+                        <div className="flex flex-wrap items-center gap-2.5 min-w-0">
                           <h2 className="text-base font-bold text-zinc-900 dark:text-white font-heading tracking-tight">
                             Evolução
                           </h2>
 
                           {/* Seletor rápido de janelas: 30D (Padrão), 3M, 6M, Livre */}
-                          <div className="flex items-center bg-zinc-100 dark:bg-zinc-900/90 p-0.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 text-xs">
+                          <div className="flex items-center max-w-full overflow-x-auto scrollbar-none bg-zinc-100 dark:bg-zinc-900/90 p-0.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 text-xs">
                             <button
                               type="button"
                               onClick={() => onFilterChange({ ...filters, period: '30d' })}
-                              className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '30d'
+                              className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap ${filters.period === '30d'
                                   ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
                                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                                 }`}
@@ -1884,7 +1955,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                             <button
                               type="button"
                               onClick={() => onFilterChange({ ...filters, period: '3m' })}
-                              className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '3m'
+                              className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap ${filters.period === '3m'
                                   ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
                                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                                 }`}
@@ -1894,7 +1965,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                             <button
                               type="button"
                               onClick={() => onFilterChange({ ...filters, period: '6m' })}
-                              className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '6m'
+                              className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap ${filters.period === '6m'
                                   ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
                                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                                 }`}
@@ -1904,7 +1975,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                             <button
                               type="button"
                               onClick={() => setIsCalendarOpen(true)}
-                              className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer flex items-center gap-1 ${filters.period === 'custom'
+                              className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer flex items-center gap-1 whitespace-nowrap ${filters.period === 'custom'
                                   ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
                                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                                 }`}
@@ -1912,6 +1983,34 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                               <Calendar className="w-3 h-3" />
                               <span>Livre</span>
                             </button>
+                          </div>
+
+                          {/* Seletor de agrupamento das barras: Dia, 3 Dias, 7 Dias, Mês */}
+                          <div
+                            role="group"
+                            aria-label="Agrupamento das barras de evolução"
+                            className="flex items-center max-w-full overflow-x-auto scrollbar-none bg-zinc-100 dark:bg-zinc-900/90 p-0.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 text-xs"
+                          >
+                            {(
+                              [
+                                { id: 'day', label: 'Dia' },
+                                { id: '3d', label: '3 Dias' },
+                                { id: '7d', label: '7 Dias' },
+                                { id: 'month', label: 'Mês' }
+                              ] as const
+                            ).map((opt) => (
+                              <button
+                                key={opt.id}
+                                type="button"
+                                onClick={() => setEvolutionGranularity(opt.id)}
+                                className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap ${evolutionGranularity === opt.id
+                                    ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                                  }`}
+                              >
+                                {opt.label}
+                              </button>
+                            ))}
                           </div>
                         </div>
 
@@ -1935,7 +2034,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                       <div className="h-64 sm:h-72 w-full pt-2">
                         <ResponsiveContainer width="100%" height="100%">
                           <ComposedChart
-                            data={activeMetrics.chartData}
+                            data={aggregateChartSeries(activeMetrics.dailyRawItems, evolutionGranularity)}
                             margin={{ top: 20, right: 12, left: -22, bottom: 0 }}
                           >
                             <CartesianGrid
@@ -1966,7 +2065,19 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                               stackId="evolution"
                               fill="#F43F5E"
                               isAnimationActive={false}
-                              maxBarSize={filters.period === '6m' ? 10 : filters.period === '3m' ? 14 : 26}
+                              maxBarSize={
+                                evolutionGranularity === 'month'
+                                  ? 44
+                                  : evolutionGranularity === '7d'
+                                  ? 34
+                                  : evolutionGranularity === '3d'
+                                  ? 28
+                                  : filters.period === '6m'
+                                  ? 10
+                                  : filters.period === '3m'
+                                  ? 14
+                                  : 26
+                              }
                             />
 
                             {/* Barra Verde Acima (Acertos) */}
@@ -1977,7 +2088,19 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
                               fill="#10B981"
                               radius={[3, 3, 0, 0]}
                               isAnimationActive={false}
-                              maxBarSize={filters.period === '6m' ? 10 : filters.period === '3m' ? 14 : 26}
+                              maxBarSize={
+                                evolutionGranularity === 'month'
+                                  ? 44
+                                  : evolutionGranularity === '7d'
+                                  ? 34
+                                  : evolutionGranularity === '3d'
+                                  ? 28
+                                  : filters.period === '6m'
+                                  ? 10
+                                  : filters.period === '3m'
+                                  ? 14
+                                  : 26
+                              }
                             />
 
                             {/* Linha de Tendência de Questões Totais (Opacidade reduzida) */}

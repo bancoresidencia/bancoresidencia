@@ -542,6 +542,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          accuracy_goal: number | null
           avatar_url: string | null
           college: string | null
           created_at: string | null
@@ -574,6 +575,7 @@ export type Database = {
           username: string | null
         }
         Insert: {
+          accuracy_goal?: number | null
           avatar_url?: string | null
           college?: string | null
           created_at?: string | null
@@ -606,6 +608,7 @@ export type Database = {
           username?: string | null
         }
         Update: {
+          accuracy_goal?: number | null
           avatar_url?: string | null
           college?: string | null
           created_at?: string | null

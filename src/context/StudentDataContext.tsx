@@ -50,6 +50,8 @@ interface StudentDataContextType {
   dailyGoal: number;
   customDailyGoal: number | null;
   updateDailyGoal: (newGoal: number) => void;
+  accuracyGoal: number;
+  updateAccuracyGoal: (newGoal: number) => void;
   folders: Folder[];
   lists: QuestionList[];
   activeListId: string | null;
@@ -336,6 +338,13 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
     return uid ? `bancoresidencia_custom_daily_goal_${uid}` : 'bancoresidencia_custom_daily_goal_guest';
   }, []);
 
+  const [customAccuracyGoal, setCustomAccuracyGoal] = useState<number | null>(null);
+  const accuracyGoal = customAccuracyGoal ?? user?.accuracyGoal ?? 80;
+
+  const getAccuracyGoalStorageKey = useCallback((uid?: string | null) => {
+    return uid ? `bancoresidencia_custom_accuracy_goal_${uid}` : 'bancoresidencia_custom_accuracy_goal_guest';
+  }, []);
+
   // Hidratação instantânea do cache local (0ms, funciona 100% offline) isolada por conta
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -374,10 +383,17 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
       } else {
         setCustomDailyGoal(null);
       }
+
+      const savedAccuracyGoal = localStorage.getItem(getAccuracyGoalStorageKey(user?.id));
+      if (savedAccuracyGoal && !Number.isNaN(Number(savedAccuracyGoal))) {
+        setCustomAccuracyGoal(Number(savedAccuracyGoal));
+      } else {
+        setCustomAccuracyGoal(null);
+      }
     } catch (e) {
       console.warn('Erro ao hidratar cache local do estudante:', e);
     }
-  }, [user?.id, getUserAnswersStorageKey, getDailyGoalStorageKey]);
+  }, [user?.id, getUserAnswersStorageKey, getDailyGoalStorageKey, getAccuracyGoalStorageKey]);
 
   const isSyncingRef = useRef(false);
   const lastSyncTimestampRef = useRef<number>(0);
@@ -431,6 +447,12 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
             setCustomDailyGoal(data.profile.daily_goal);
             try {
               localStorage.setItem(getDailyGoalStorageKey(user.id), String(data.profile.daily_goal));
+            } catch { }
+          }
+          if (typeof data.profile?.accuracy_goal === 'number' && data.profile.accuracy_goal >= 1 && data.profile.accuracy_goal <= 100) {
+            setCustomAccuracyGoal(data.profile.accuracy_goal);
+            try {
+              localStorage.setItem(getAccuracyGoalStorageKey(user.id), String(data.profile.accuracy_goal));
             } catch { }
           }
           if (data.profile?.preferences && typeof window !== 'undefined') {
@@ -489,6 +511,7 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
         setLists([]);
         setBookmarkedQuestionIds({});
         setCustomDailyGoal(null);
+        setCustomAccuracyGoal(null);
       }
     });
 
@@ -533,6 +556,9 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
         } else if (e.key === getDailyGoalStorageKey(user?.id)) {
           const val = Number(e.newValue);
           if (!Number.isNaN(val) && val > 0) setCustomDailyGoal(val);
+        } else if (e.key === getAccuracyGoalStorageKey(user?.id)) {
+          const val = Number(e.newValue);
+          if (!Number.isNaN(val) && val >= 1 && val <= 100) setCustomAccuracyGoal(val);
         } else if (e.key === 'bancoresidencia_question_font_size') {
           setFontSizeState(e.newValue as 'xs' | 'sm' | 'base' | 'lg' | 'xl');
         }
@@ -555,7 +581,7 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('storage', handleStorage);
     };
-  }, [user?.id, refreshUserData, getUserAnswersStorageKey, getDailyGoalStorageKey]);
+  }, [user?.id, refreshUserData, getUserAnswersStorageKey, getDailyGoalStorageKey, getAccuracyGoalStorageKey]);
 
   const dailyGoalDebounceRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -583,6 +609,33 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
       }, 500);
     }
   }, [user?.id, getDailyGoalStorageKey]);
+
+  const accuracyGoalDebounceRef = useRef<NodeJS.Timeout | null>(null);
+
+  const updateAccuracyGoal = useCallback((newGoal: number) => {
+    const safeGoal = Math.max(1, Math.min(100, Math.round(newGoal)));
+    setCustomAccuracyGoal(safeGoal);
+    try {
+      localStorage.setItem(getAccuracyGoalStorageKey(user?.id), String(safeGoal));
+    } catch { }
+
+    if (user?.id && user.id !== 'demo-student') {
+      if (accuracyGoalDebounceRef.current) {
+        clearTimeout(accuracyGoalDebounceRef.current);
+      }
+      accuracyGoalDebounceRef.current = setTimeout(async () => {
+        try {
+          const supabase = createClient();
+          await supabase
+            .from('profiles')
+            .update({ accuracy_goal: safeGoal })
+            .eq('id', user.id);
+        } catch (err) {
+          console.warn('[StudentDataContext] Erro ao sincronizar meta de aproveitamento no Supabase:', err);
+        }
+      }, 500);
+    }
+  }, [user?.id, getAccuracyGoalStorageKey]);
 
   // Sincronização inicial e reativa de Tamanho de Fonte
   useEffect(() => {
@@ -1243,6 +1296,8 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
         dailyGoal,
         customDailyGoal,
         updateDailyGoal,
+        accuracyGoal,
+        updateAccuracyGoal,
         folders,
         lists,
         activeListId,

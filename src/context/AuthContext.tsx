@@ -82,6 +82,7 @@ function buildFallbackAccountFromSessionUser(supabaseUser: MinimalSupabaseUser):
     college: (supabaseUser.user_metadata?.college as string) || '',
     graduationYear: (supabaseUser.user_metadata?.graduation_year as number) || 2026,
     dailyGoal: 30,
+    accuracyGoal: 80,
     targetExamName: (supabaseUser.user_metadata?.target_exam_name as string) || undefined,
     targetExamDate: (supabaseUser.user_metadata?.target_exam_date as string) || undefined,
     subscriptionPlan,
@@ -666,6 +667,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         college: profile?.college || (supabaseUser.user_metadata?.college as string) || '',
         graduationYear: profile?.graduation_year || (supabaseUser.user_metadata?.graduation_year as number) || 2026,
         dailyGoal: profile?.daily_goal || 30,
+        accuracyGoal: profile?.accuracy_goal || 80,
         phone: profile?.phone || '',
         state: profile?.state || '',
         targetExamName,
@@ -1113,6 +1115,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (data.college !== undefined) updatePayload.college = data.college;
       if (data.graduationYear !== undefined) updatePayload.graduation_year = data.graduationYear;
       if (data.dailyGoal !== undefined) updatePayload.daily_goal = data.dailyGoal;
+      if (data.accuracyGoal !== undefined) updatePayload.accuracy_goal = data.accuracyGoal;
       if (data.phone !== undefined) updatePayload.phone = data.phone;
       if (data.state !== undefined) updatePayload.state = data.state;
       if (data.avatarUrl !== undefined) {

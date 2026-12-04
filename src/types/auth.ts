@@ -16,6 +16,7 @@ export interface UserAccount {
   college?: string;
   graduationYear?: number;
   dailyGoal: number;
+  accuracyGoal?: number;
   phone?: string;
   state?: string;
   rankingOptOut?: boolean;
@@ -49,6 +50,7 @@ export interface UpdateProfileData {
   college?: string;
   graduationYear?: number;
   dailyGoal?: number;
+  accuracyGoal?: number;
   phone?: string;
   state?: string;
   rankingOptOut?: boolean;

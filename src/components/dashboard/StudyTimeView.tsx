@@ -36,6 +36,7 @@ import { UserAnswerItem, PerformanceFilterState } from '@/types';
 import { useTheme } from '@/context/ThemeContext';
 import { getLocalDateStr } from '@/context/StudyTimerContext';
 import { formatSecondsToDetailed } from './StudyTimeAnalyticsCard';
+import { aggregateChartSeries, ChartGranularity } from '@/utils/chartAggregation';
 
 export interface StudyTimeViewProps {
   sessions: StudySession[];
@@ -200,6 +201,7 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
   const [selectedSpecialty, setSelectedSpecialty] = useState<CanonicalSpecialtyName | null>(null);
   const [hoveredPieIndex, setHoveredPieIndex] = useState<number | null>(null);
   const [themeSearchQuery, setThemeSearchQuery] = useState('');
+  const [timeGranularity, setTimeGranularity] = useState<ChartGranularity>('day');
 
   // 1. Cálculos de Top Cards
   const totalSeconds = useMemo(() => {
@@ -255,30 +257,27 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
 
     const entries = Array.from(dayMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));
 
-    // Média móvel (3 dias)
-    return entries.map(([key, data], idx, arr) => {
+    // Média móvel e agrupamento (Dia, 3 Dias, 7 Dias, Mês)
+    const dailySeries = entries.map(([key, data]) => {
       const hours = Number((data.seconds / 3600).toFixed(2));
-      const windowItems = arr.slice(Math.max(0, idx - 2), idx + 1);
-      const avgWindowSecs = windowItems.reduce((acc, curr) => acc + curr[1].seconds, 0) / windowItems.length;
-      const trendHours = Number((avgWindowSecs / 3600).toFixed(1));
-
       const dayStr = String(data.dateObj.getDate()).padStart(2, '0');
       const monthStr = String(data.dateObj.getMonth() + 1).padStart(2, '0');
-      const isToday = key === now.toISOString().slice(0, 10);
+      const isToday = key === getLocalDateStr(now);
 
       return {
-        key,
+        dateKey: key,
         date: key,
         label: isToday ? 'Hoje' : `${dayStr}/${monthStr}`,
         dateFull: data.dateObj.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }),
         studySeconds: data.seconds,
         studyHours: hours,
         studyHoursFormatted: formatSecondsToDetailed(data.seconds),
-        sessionsCount: data.count,
-        trendStudyHours: trendHours
+        sessionsCount: data.count
       };
     });
-  }, [sessions, filters.period]);
+
+    return aggregateChartSeries(dailySeries, timeGranularity);
+  }, [sessions, filters.period, timeGranularity]);
 
   // 3. Agrupamento Canônico nas 5 Grandes Especialidades
   const canonicalSpecialtyData = useMemo(() => {
@@ -416,10 +415,10 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                 {periodLabel}
               </span>
             </div>
-            <div className="text-3xl sm:text-4xl font-black text-zinc-900 dark:text-white tracking-tight mb-1 font-[var(--font-inter)] tabular-nums">
+            <div className="text-4xl sm:text-[2.75rem] font-extrabold text-zinc-900 dark:text-white tracking-tight leading-none mb-1 font-sans tabular-nums">
               {formatSecondsToDetailed(totalSeconds)}
             </div>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-snug">
               Horas líquidas registradas no período
             </p>
           </div>
@@ -442,11 +441,11 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                 {activeDaysCount} {activeDaysCount === 1 ? 'dia ativo' : 'dias ativos'}
               </span>
             </div>
-            <div className="text-3xl sm:text-4xl font-black text-zinc-900 dark:text-white tracking-tight mb-1 font-[var(--font-inter)] tabular-nums">
+            <div className="text-4xl sm:text-[2.75rem] font-extrabold text-zinc-900 dark:text-white tracking-tight leading-none mb-1 font-sans tabular-nums">
               {formatSecondsToDetailed(avgDailySeconds)}
               <span className="text-base sm:text-lg font-medium text-zinc-500 dark:text-zinc-400 ml-1">/ dia</span>
             </div>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-snug">
               Ritmo de dedicação por dia de estudo
             </p>
           </div>
@@ -471,10 +470,10 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                 Média ~{formatSecondsToDetailed(avgSessionSeconds)} / sessão
               </span>
             </div>
-            <div className="text-3xl sm:text-4xl font-black text-zinc-900 dark:text-white tracking-tight mb-1 font-[var(--font-inter)] tabular-nums">
+            <div className="text-4xl sm:text-[2.75rem] font-extrabold text-zinc-900 dark:text-white tracking-tight leading-none mb-1 font-sans tabular-nums">
               {sessions.length}
             </div>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-snug">
               Blocos de estudo concluídos com cronômetro
             </p>
           </div>
@@ -492,7 +491,7 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
       {/* 2. GRÁFICO DE EVOLUÇÃO DIÁRIA (BARRAS DE HORAS DE ESTUDO + FILTROS) */}
       <div className="bg-[var(--bg-card)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-6 space-y-4 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 min-w-0">
             <div className="flex items-center gap-2">
               <h2 className="text-base font-bold text-zinc-900 dark:text-white font-heading tracking-tight">
                 Evolução do Tempo de Estudo
@@ -504,7 +503,7 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
               <button
                 type="button"
                 onClick={() => onFilterChange({ ...filters, period: '30d' })}
-                className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '30d'
+                className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap ${filters.period === '30d'
                   ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
@@ -514,7 +513,7 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
               <button
                 type="button"
                 onClick={() => onFilterChange({ ...filters, period: '3m' })}
-                className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '3m'
+                className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap ${filters.period === '3m'
                   ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
@@ -524,7 +523,7 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
               <button
                 type="button"
                 onClick={() => onFilterChange({ ...filters, period: '6m' })}
-                className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${filters.period === '6m'
+                className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap ${filters.period === '6m'
                   ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
@@ -534,7 +533,7 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenCalendar?.()}
-                className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer flex items-center gap-1 ${filters.period === 'custom'
+                className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer flex items-center gap-1 whitespace-nowrap ${filters.period === 'custom'
                   ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
@@ -542,6 +541,34 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                 <Calendar className="w-3 h-3" />
                 <span>Livre</span>
               </button>
+            </div>
+
+            {/* Seletor de agrupamento das barras: Dia, 3 Dias, 7 Dias, Mês */}
+            <div
+              role="group"
+              aria-label="Agrupamento das barras de tempo de estudo"
+              className="flex items-center max-w-full overflow-x-auto scrollbar-none bg-zinc-100 dark:bg-zinc-900/90 p-0.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 text-xs"
+            >
+              {(
+                [
+                  { id: 'day', label: 'Dia' },
+                  { id: '3d', label: '3 Dias' },
+                  { id: '7d', label: '7 Dias' },
+                  { id: 'month', label: 'Mês' }
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setTimeGranularity(opt.id)}
+                  className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap ${timeGranularity === opt.id
+                    ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                    }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -592,7 +619,19 @@ export const StudyTimeView: React.FC<StudyTimeViewProps> = ({
                 fill="#6366F1"
                 radius={[4, 4, 0, 0]}
                 isAnimationActive={false}
-                maxBarSize={filters.period === '6m' ? 10 : filters.period === '3m' ? 14 : 26}
+                maxBarSize={
+                  timeGranularity === 'month'
+                    ? 44
+                    : timeGranularity === '7d'
+                    ? 34
+                    : timeGranularity === '3d'
+                    ? 28
+                    : filters.period === '6m'
+                    ? 10
+                    : filters.period === '3m'
+                    ? 14
+                    : 26
+                }
               />
               <Line
                 type="monotone"
