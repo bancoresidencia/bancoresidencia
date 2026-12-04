@@ -104,12 +104,13 @@ export async function PATCH(req: NextRequest) {
 
     const db = getSupabaseAdmin();
 
-    // Checa disponibilidade de username (case-insensitive)
+    // Checa disponibilidade de username (case-insensitive, escapando curingas LIKE % e _)
     if (typeof updates.username === 'string') {
+      const escapedUsername = updates.username.replace(/[\\%_]/g, '\\$&');
       const { data: conflict } = await db
         .from('profiles')
         .select('id')
-        .ilike('username', updates.username)
+        .ilike('username', escapedUsername)
         .neq('id', auth.user.id)
         .limit(1);
 

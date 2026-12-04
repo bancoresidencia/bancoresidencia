@@ -536,9 +536,13 @@ export function parseAnkiSqliteBuffer(dbBuffer: Buffer): {
  * Analisa textos de exportação do Anki ("Notas em Texto Puro" e "Cartões em Texto Simples")
  * bem como CSVs e TSVs convencionais com metadados e diretivas (#separator, #html, #tags column)
  */
+const MAX_TEXT_IMPORT_CARDS = 25000;
+const MAX_TEXT_LINE_LENGTH = 32768;
+
 export function parseAnkiText(
   content: string,
-  format: FlashcardImportFormat = 'auto'
+  format: FlashcardImportFormat = 'auto',
+  maxCards = MAX_TEXT_IMPORT_CARDS
 ): { cards: ParsedImportCard[]; detectedDeck?: string } {
   const lines = content.split(/\r?\n/);
   let delimiter = '\t';
@@ -563,12 +567,15 @@ export function parseAnkiText(
         const colNum = parseInt(lower.replace('#tags column:', '').trim(), 10);
         if (!isNaN(colNum) && colNum > 0) tagColumnIndex = colNum - 1;
       } else if (lower.startsWith('#deck:')) {
-        detectedDeck = trimmed.substring(6).trim();
+        detectedDeck = trimmed.substring(6).trim().slice(0, 200);
       }
       continue;
     }
 
-    dataLines.push(line);
+    if (dataLines.length >= maxCards) {
+      break;
+    }
+    dataLines.push(line.length > MAX_TEXT_LINE_LENGTH ? line.slice(0, MAX_TEXT_LINE_LENGTH) : line);
   }
 
   // Se não houve diretiva explícita, detecta o delimitador estatisticamente da 1ª linha
@@ -724,9 +731,11 @@ export function parseUniversalFlashcardFile(
     const textCards: ParsedImportCard[] = [];
     let detectedDeck = '';
     for (const [k, textBuf] of Object.entries(unzipped)) {
+      if (textCards.length >= MAX_TEXT_IMPORT_CARDS) break;
       if (k.endsWith('.csv') || k.endsWith('.tsv') || k.endsWith('.txt')) {
+        const remaining = MAX_TEXT_IMPORT_CARDS - textCards.length;
         const textStr = textBuf.toString('utf8');
-        const parsed = parseAnkiText(textStr, requestedFormat);
+        const parsed = parseAnkiText(textStr, requestedFormat, remaining);
         textCards.push(...parsed.cards);
         if (parsed.detectedDeck) detectedDeck = parsed.detectedDeck;
       }

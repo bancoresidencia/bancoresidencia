@@ -4,6 +4,7 @@ import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
 import { recordAuditEvent } from '@/lib/audit';
 import { QuestionReport, ReportStatus } from '@/types';
 import { findCanonicalQuestionsByIdsOrCodes } from '@/services/canonicalQuestionStore';
+import { isStrictAdminRole, extractTrustedClientIpFromHeaders } from '@/utils/security';
 
 export const dynamic = 'force-dynamic';
 
@@ -107,6 +108,7 @@ export async function GET(req: NextRequest) {
     }
 
     // 4. Monta a lista estruturada de QuestionReport compatível com a tipagem
+    const isStrictAdmin = isStrictAdminRole(auth.role);
     const enrichedReports: QuestionReport[] = rawReports.map((row: Record<string, unknown>) => {
       const rowStatus = String(row.status || 'pending');
       const uiStatus: ReportStatus =
@@ -116,7 +118,9 @@ export async function GET(req: NextRequest) {
       const pRow = row.user_id ? profileMap.get(String(row.user_id)) : undefined;
 
       const userName = (pRow?.name as string) || (row.user_name as string) || 'Estudante';
-      const userEmail = (pRow?.email as string) || (row.user_email as string) || undefined;
+      const userEmail = isStrictAdmin
+        ? ((pRow?.email as string) || (row.user_email as string) || undefined)
+        : undefined;
 
       return {
         id: String(row.id),
@@ -134,11 +138,11 @@ export async function GET(req: NextRequest) {
           ? {
               id: String(pRow.id),
               name: (pRow.name as string) || undefined,
-              email: (pRow.email as string) || undefined,
-              college: (pRow.college as string) || undefined,
+              email: isStrictAdmin ? ((pRow.email as string) || undefined) : undefined,
+              college: isStrictAdmin ? ((pRow.college as string) || undefined) : undefined,
               specialtyTarget: (pRow.specialty_target as string) || undefined,
               avatarUrl: (pRow.avatar_url as string) || undefined,
-              role: (pRow.role as string) || undefined,
+              role: isStrictAdmin ? ((pRow.role as string) || undefined) : undefined,
               isRegistered: true
             }
           : undefined,
@@ -249,7 +253,7 @@ export async function PATCH(req: NextRequest) {
     }
 
     // Registra na trilha de auditoria
-    const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
+    const clientIp = extractTrustedClientIpFromHeaders(req.headers);
     await recordAuditEvent({
       userId: auth.user?.id || null,
       userEmail: auth.user?.email || (auth.isM2M ? 'm2m-service-role' : null),

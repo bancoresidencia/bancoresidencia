@@ -2,39 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
 import { verifyStudentSession } from '@/lib/supabase/studentAuth';
+import { isRateLimited } from '@/lib/rateLimiter';
 
 export const dynamic = 'force-dynamic';
-
-interface ReportRateLimitEntry {
-  count: number;
-  resetAt: number;
-}
-const reportRateLimitMap = new Map<string, ReportRateLimitEntry>();
-const MAX_REPORT_RATE_LIMIT_ENTRIES = 5000;
-
-function isReportRateLimited(key: string): boolean {
-  const now = Date.now();
-  if (reportRateLimitMap.size >= MAX_REPORT_RATE_LIMIT_ENTRIES) {
-    for (const [k, v] of reportRateLimitMap.entries()) {
-      if (v.resetAt < now) reportRateLimitMap.delete(k);
-    }
-    while (reportRateLimitMap.size >= MAX_REPORT_RATE_LIMIT_ENTRIES) {
-      const oldestKey = reportRateLimitMap.keys().next().value;
-      if (oldestKey === undefined) break;
-      reportRateLimitMap.delete(oldestKey);
-    }
-  }
-  const entry = reportRateLimitMap.get(key);
-  if (!entry || entry.resetAt < now) {
-    reportRateLimitMap.set(key, { count: 1, resetAt: now + 60000 });
-    return false;
-  }
-  if (entry.count >= 20) {
-    return true;
-  }
-  entry.count++;
-  return false;
-}
 
 export async function POST(req: NextRequest) {
   try {
@@ -42,8 +12,8 @@ export async function POST(req: NextRequest) {
     const auth = await verifyStudentSession(req);
     if (!auth.authorized || !auth.user) {
       return NextResponse.json(
-        { success: false, error: 'Faça login na plataforma para enviar apontamentos à curadoria.' },
-        { status: 401 }
+        { success: false, error: auth.error || 'Faça login na plataforma para enviar apontamentos à curadoria.' },
+        { status: auth.status || 401 }
       );
     }
 
@@ -54,7 +24,7 @@ export async function POST(req: NextRequest) {
       (auth.user.user_metadata?.full_name as string) ||
       'Estudante';
 
-    if (isReportRateLimited(`user:${sessionUserId}`)) {
+    if (await isRateLimited('question_report_user', sessionUserId, 20, 60)) {
       return NextResponse.json(
         { success: false, error: 'Limite de reportes excedido. Por favor, aguarde alguns instantes.' },
         { status: 429 }

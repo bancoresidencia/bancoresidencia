@@ -17,7 +17,15 @@ export async function POST(request: Request) {
     const { code } = await request.json();
     if (typeof code !== 'string' || code.length > 20) return NextResponse.json({ message: 'Código inválido.' }, { status: 400 });
     const result = await validateBackendReferralCoupon(code, user.id, user.user_metadata?.name);
-    return NextResponse.json(result, { status: result.valid ? 200 : 422 });
+    return NextResponse.json(
+      {
+        valid: result.valid,
+        discountPercent: result.discountPercent,
+        referrerName: result.referrerName,
+        message: result.message
+      },
+      { status: result.valid ? 200 : 422 }
+    );
   } catch {
     return NextResponse.json({ message: 'Não foi possível verificar o cupom.' }, { status: 503 });
   }

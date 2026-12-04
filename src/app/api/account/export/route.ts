@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyStudentSession } from '@/lib/supabase/studentAuth';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
+import { isRateLimited } from '@/lib/rateLimiter';
 import { LEGAL_ENTITY } from '@/config/legal';
 
-async function safeSelectByUserId(
+async function safeSelectByColumn(
   table: string,
-  userId: string,
+  column: string,
+  value: string,
   columns = '*',
   limit = 5000
 ): Promise<unknown[]> {
@@ -13,13 +15,22 @@ async function safeSelectByUserId(
     const { data, error } = await getSupabaseAdmin()
       .from(table)
       .select(columns)
-      .eq('user_id', userId)
+      .eq(column, value)
       .limit(limit);
     if (error || !data) return [];
     return data;
   } catch {
     return [];
   }
+}
+
+async function safeSelectByUserId(
+  table: string,
+  userId: string,
+  columns = '*',
+  limit = 5000
+): Promise<unknown[]> {
+  return safeSelectByColumn(table, 'user_id', userId, columns, limit);
 }
 
 /**
@@ -29,9 +40,19 @@ async function safeSelectByUserId(
  */
 export async function GET(req: NextRequest) {
   try {
-    const { user, authorized } = await verifyStudentSession(req);
+    const { user, authorized, status, error: authError } = await verifyStudentSession(req);
     if (!authorized || !user) {
-      return NextResponse.json({ error: 'Sessão inválida. Faça login novamente.' }, { status: 401 });
+      return NextResponse.json(
+        { error: authError || 'Sessão inválida. Faça login novamente.' },
+        { status: status || 401 }
+      );
+    }
+
+    if (await isRateLimited('account_export', user.id, 3, 3600)) {
+      return NextResponse.json(
+        { error: 'Limite de exportações de dados atingido. Aguarde antes de solicitar novamente.' },
+        { status: 429, headers: { 'Retry-After': '3600' } }
+      );
     }
 
     const db = getSupabaseAdmin();
@@ -64,7 +85,7 @@ export async function GET(req: NextRequest) {
       db
         .from('profiles')
         .select(
-          'id, full_name, email, avatar_url, phone, role, username, ranking_opt_out, public_profile_enabled, plan_tier, subscription_status, subscription_expires_at, terms_version, terms_accepted_at, is_adult_or_supervised, deleted_at, deletion_scheduled_for, created_at, updated_at'
+          'id, name, email, avatar_url, phone, role, username, ranking_opt_out, public_profile_enabled, subscription_plan, subscription_status, subscription_expires_at, terms_version, terms_accepted_at, is_adult_or_supervised, deleted_at, deletion_scheduled_for, created_at, updated_at'
         )
         .eq('id', user.id)
         .maybeSingle(),
@@ -90,8 +111,17 @@ export async function GET(req: NextRequest) {
         user.id,
         'id, plan_id, plan_name, amount, currency, status, payment_method, installments, guarantee_expires_at, refund_requested_at, created_at, updated_at'
       ),
-      safeSelectByUserId('ambassador_referrals', user.id),
-      safeSelectByUserId('ambassador_withdrawals', user.id),
+      safeSelectByColumn(
+        'ambassador_referrals',
+        'referrer_id',
+        user.id,
+        'id, referral_code, student_name, student_email_masked, plan_name, net_amount, commission_amount, status, confirmed_at, matures_at'
+      ),
+      safeSelectByUserId(
+        'ambassador_withdrawals',
+        user.id,
+        'id, amount, pix_key, pix_key_type, valid_referrals_count, status, receipt_url, requested_at, processed_at'
+      ),
       safeSelectByUserId(
         'legal_consents',
         user.id,

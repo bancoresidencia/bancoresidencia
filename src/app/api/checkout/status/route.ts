@@ -5,6 +5,7 @@ import { synchronizePayment } from '@/services/paymentFulfillmentService';
 
 import { checkoutOrderId } from '@/utils/checkoutOrderId';
 import { createClient } from '@/lib/supabase/server';
+import { isRateLimited } from '@/lib/rateLimiter';
 
 export async function GET(req: NextRequest) {
   try {
@@ -21,19 +22,41 @@ export async function GET(req: NextRequest) {
     const user = auth.user;
 
     if (!auth.authorized || !user) {
-      return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
+      return NextResponse.json({ error: auth.error || 'Não autorizado' }, { status: auth.status || 401 });
+    }
+
+    if (await isRateLimited('checkout_status_user', user.id, 30, 60)) {
+      return NextResponse.json(
+        { error: 'Muitas consultas de pagamento em pouco tempo. Aguarde um instante.' },
+        { status: 429, headers: { 'Retry-After': '60' } }
+      );
     }
 
     const paymentService = getPaymentService();
+    const supabaseServer = await createClient();
     if (attempt) {
       const id = checkoutOrderId(user.id, attempt);
-      const { data: order } = await (await createClient()).from('orders').select('mp_payment_id')
+      const { data: order } = await supabaseServer.from('orders').select('mp_payment_id')
         .eq('user_id', user.id).eq('id', id).maybeSingle().throwOnError();
       if (!order) return NextResponse.json({ found: false });
       paymentId = order.mp_payment_id;
       if (!paymentId) {
         const found = await paymentService.search({ options: { external_reference: id, limit: 1 } });
         paymentId = found.results?.[0]?.id || null;
+      }
+    } else if (paymentId) {
+      // Verifica propriedade na tabela local antes de consultar a API do Mercado Pago (evita oráculo de existência)
+      const { data: ownedOrder } = await supabaseServer
+        .from('orders')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('mp_payment_id', paymentId)
+        .maybeSingle();
+      if (!ownedOrder) {
+        return NextResponse.json(
+          { error: 'Pagamento não encontrado.', status: 'not_found' },
+          { status: 404 }
+        );
       }
     }
     if (!paymentId) return NextResponse.json({ found: false });
@@ -46,8 +69,8 @@ export async function GET(req: NextRequest) {
     // Blindagem BOLA / IDOR: Validação estrita de que o pagamento pertence ao usuário autenticado
     if (!paymentUserId || paymentUserId !== user.id) {
       return NextResponse.json(
-        { error: 'Acesso negado: este pagamento não pertence à sua conta.', status: 'forbidden' },
-        { status: 403 }
+        { error: 'Pagamento não encontrado.', status: 'not_found' },
+        { status: 404 }
       );
     }
 

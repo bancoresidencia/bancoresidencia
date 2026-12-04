@@ -55,6 +55,7 @@ export interface RankingProfile {
   state?: string | null;
   ranking_opt_out?: boolean | null;
   public_profile_enabled?: boolean | null;
+  deleted_at?: string | null;
 }
 
 export interface IntegrityFlagRecord {
@@ -227,7 +228,8 @@ export function createLeaderboardSnapshot(
   for (const [userId, userAnswers] of answersByUser) {
     const profile = profilesById.get(userId);
     const { displayName, username } = resolveDisplayName(profile);
-    const rankingOptOut = Boolean(profile?.ranking_opt_out);
+    const isSoftDeleted = Boolean(profile?.deleted_at);
+    const rankingOptOut = Boolean(profile?.ranking_opt_out) || isSoftDeleted;
     const publicProfileEnabled = profile?.public_profile_enabled !== false && !rankingOptOut;
 
     const rawLeagueAttempts: RawLeagueAttempt[] = [];
@@ -251,7 +253,7 @@ export function createLeaderboardSnapshot(
       if (formatSaoPauloDayKey(timestamp).slice(0, 7) === leagueMonth) {
         monthVolumeAnswered++;
       }
-      xp += calculateQuestionXP(answer.is_correct);
+      xp += calculateQuestionXP(correct);
 
       const bancaName = answer.banca?.trim();
       if (bancaName && bancaName !== 'Geral' && bancaName !== 'Todas') {

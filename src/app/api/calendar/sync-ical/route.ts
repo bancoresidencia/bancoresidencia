@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import dns from 'node:dns/promises';
 import ical from 'node-ical';
 import { verifyStudentSession } from '@/lib/supabase/studentAuth';
+import { isRateLimited } from '@/lib/rateLimiter';
+import { safeErrorMessage } from '@/utils/security';
 import {
   validateIcalUrlFormat,
   isPrivateOrReservedIp,
@@ -30,8 +32,15 @@ export async function POST(req: NextRequest) {
     const auth = await verifyStudentSession(req);
     if (!auth.authorized || !auth.user) {
       return NextResponse.json(
-        { error: 'Faça login na plataforma para sincronizar sua agenda.' },
-        { status: 401 }
+        { error: auth.error || 'Faça login na plataforma para sincronizar sua agenda.' },
+        { status: auth.status || 401 }
+      );
+    }
+
+    if (await isRateLimited('ical_sync', auth.user.id, 10, 60)) {
+      return NextResponse.json(
+        { error: 'Muitas sincronizações de agenda em pouco tempo. Aguarde um minuto.' },
+        { status: 429, headers: { 'Retry-After': '60' } }
       );
     }
 
@@ -284,7 +293,7 @@ export async function POST(req: NextRequest) {
   } catch (error: unknown) {
     console.error('[Sync iCal Error]', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Falha ao processar o arquivo da agenda.' },
+      { error: safeErrorMessage(error, 'Falha ao processar o arquivo da agenda.') },
       { status: 500 }
     );
   }

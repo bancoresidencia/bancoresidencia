@@ -24,12 +24,13 @@ interface FallbackEntry {
 }
 const fallbackMap = new Map<string, FallbackEntry>();
 
-function isRateLimitedInMemory(id: string, limit: number, windowSeconds: number): boolean {
+function isRateLimitedInMemory(id: string, limit: number, windowSeconds: number, delta = 1): boolean {
+  const safeDelta = Math.max(1, Math.trunc(delta));
   const now = Date.now();
   const entry = fallbackMap.get(id);
   if (entry && entry.resetAt > now) {
-    if (entry.count >= limit) return true;
-    entry.count++;
+    if (entry.count + safeDelta > limit) return true;
+    entry.count += safeDelta;
     return false;
   }
   // Limpeza simples para evitar crescimento ilimitado em dev
@@ -39,59 +40,76 @@ function isRateLimitedInMemory(id: string, limit: number, windowSeconds: number)
       if (fallbackMap.size < 1500) break;
     }
   }
-  fallbackMap.set(id, { count: 1, resetAt: now + windowSeconds * 1000 });
+  if (safeDelta > limit) return true;
+  fallbackMap.set(id, { count: safeDelta, resetAt: now + windowSeconds * 1000 });
   return false;
 }
 
-// ---------------------------------------------------------------------------
-// Backend Supabase (produção)
-// ---------------------------------------------------------------------------
+export type RateLimitFallbackMode = 'open' | 'memory' | 'closed';
 
 /**
  * Verifica e incrementa atomicamente o rate limit via Supabase RPC.
- *
- * @param prefix    Namespace do limite (ex: 'ai_user', 'solve_ip')
- * @param key       Identificador único dentro do namespace (userId, ip hash)
- * @param limit     Número máximo de requisições permitidas na janela
- * @param windowSeconds  Duração da janela em segundos (padrão: 60)
- * @returns `true` se o limite foi EXCEDIDO (bloquear), `false` se permitido
  */
 export async function isRateLimited(
   prefix: string,
   key: string,
   limit: number,
-  windowSeconds = 60
+  windowSeconds = 60,
+  fallbackMode: RateLimitFallbackMode = 'open'
 ): Promise<boolean> {
+  return isRateLimitedByAmount(prefix, key, limit, windowSeconds, 1, fallbackMode);
+}
+
+/**
+ * Verifica e incrementa atomicamente o rate limit por quantidade (`delta`),
+ * útil para cotas por número de questões (ex: 100/hora e 800/dia).
+ */
+export async function isRateLimitedByAmount(
+  prefix: string,
+  key: string,
+  limit: number,
+  windowSeconds = 60,
+  delta = 1,
+  fallbackMode: RateLimitFallbackMode = 'open'
+): Promise<boolean> {
+  const safeDelta = Math.max(1, Math.trunc(delta));
   const id = `${prefix}:${key}`;
   const isProduction = process.env.NODE_ENV === 'production';
 
-  // Em dev sem service key configurada: fallback em memória (comportamento seguro)
   if (!isProduction) {
-    return isRateLimitedInMemory(id, limit, windowSeconds);
+    return isRateLimitedInMemory(id, limit, windowSeconds, safeDelta);
   }
+
+  const resolveFallback = (): boolean => {
+    if (fallbackMode === 'closed') return true;
+    if (fallbackMode === 'memory') return isRateLimitedInMemory(id, limit, windowSeconds, safeDelta);
+    return false;
+  };
 
   try {
     const supabase = getSupabaseAdmin();
 
-    // Incremento atômico via função PL/pgSQL — sem race conditions
-    const { data, error } = await supabase.rpc('rate_limit_increment', {
-      p_id: id,
-      p_window_s: windowSeconds,
-    });
+    const { data, error } = safeDelta === 1
+      ? await supabase.rpc('rate_limit_increment', {
+          p_id: id,
+          p_window_s: windowSeconds,
+        })
+      : await supabase.rpc('rate_limit_increment_by', {
+          p_id: id,
+          p_window_s: windowSeconds,
+          p_delta: safeDelta,
+        });
 
     if (error) {
-      // Em caso de falha do banco (ex: timeout), fail-open com aviso:
-      // preferimos não bloquear usuários legítimos a derrubar a plataforma.
-      // O risco de Denial-of-Wallet em um único burst de falha é aceitável.
-      console.warn('[RateLimiter] Supabase RPC falhou, fail-open:', error.message);
-      return false;
+      console.warn('[RateLimiter] Supabase RPC falhou:', error.message);
+      return resolveFallback();
     }
 
     const count = typeof data === 'number' ? data : Number(data);
     return count > limit;
   } catch (err) {
-    console.warn('[RateLimiter] Exceção inesperada, fail-open:', err);
-    return false;
+    console.warn('[RateLimiter] Exceção inesperada:', err);
+    return resolveFallback();
   }
 }
 

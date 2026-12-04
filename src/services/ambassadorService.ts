@@ -135,31 +135,37 @@ export async function getBackendAmbassadorStats(userId: string, userName?: strin
   try {
     const supabase = getSupabaseAdmin();
 
-    // 1. Busca vendas registradas no PostgreSQL
+    // 1. Busca vendas registradas no PostgreSQL (exclui pedidos com estorno CDC em andamento)
     const { data: dbSales, error: salesErr } = await supabase
       .from('ambassador_referrals')
-      .select('*')
+      .select('*, orders:order_id(refund_requested_at)')
       .eq('referrer_id', userId)
       .order('confirmed_at', { ascending: false });
 
     if (!salesErr && dbSales) {
-      rawSales = dbSales.map((s) => ({
-        id: s.id,
-        studentName: s.student_name,
-        studentEmailMasked: s.student_email_masked,
-        planName: s.plan_name,
-        planAmount: Number(s.plan_amount),
-        discountApplied: Number(s.discount_applied),
-        netAmount: Number(s.net_amount),
-        commissionAmount: Number(s.commission_amount),
-        date: new Date(s.confirmed_at).toLocaleDateString('pt-BR'),
-        confirmedAt: s.confirmed_at,
-        maturesAt: s.matures_at,
-        retentionDays: s.retention_days || AMBASSADOR_CONFIG.retentionDays,
-        isMatured: false,
-        daysRemaining: 0,
-        status: s.status as 'confirmed' | 'refunded' | 'cancelled'
-      }));
+      rawSales = dbSales
+        .filter((s) => {
+          const linkedOrder = (s as { orders?: { refund_requested_at?: string | null } | Array<{ refund_requested_at?: string | null }> | null }).orders;
+          const reqAt = Array.isArray(linkedOrder) ? linkedOrder[0]?.refund_requested_at : linkedOrder?.refund_requested_at;
+          return !reqAt;
+        })
+        .map((s) => ({
+          id: s.id,
+          studentName: s.student_name,
+          studentEmailMasked: s.student_email_masked,
+          planName: s.plan_name,
+          planAmount: Number(s.plan_amount),
+          discountApplied: Number(s.discount_applied),
+          netAmount: Number(s.net_amount),
+          commissionAmount: Number(s.commission_amount),
+          date: new Date(s.confirmed_at).toLocaleDateString('pt-BR'),
+          confirmedAt: s.confirmed_at,
+          maturesAt: s.matures_at,
+          retentionDays: s.retention_days || AMBASSADOR_CONFIG.retentionDays,
+          isMatured: false,
+          daysRemaining: 0,
+          status: s.status as 'confirmed' | 'refunded' | 'cancelled'
+        }));
     } else {
       rawSales = memoryFallback.sales[userId] || [];
     }
@@ -184,11 +190,13 @@ export async function getBackendAmbassadorStats(userId: string, userName?: strin
       rawWithdrawals = memoryFallback.withdrawals[userId] || [];
     }
 
-    // 3. Busca solicitações de reembolso de plano no PostgreSQL
+    // 3. Busca solicitações ativas (pending/approved) de reembolso de plano no PostgreSQL
     const { data: dbRefund, error: refErr } = await supabase
       .from('ambassador_refund_requests')
       .select('id')
       .eq('user_id', userId)
+      .in('status', ['pending', 'approved'])
+      .limit(1)
       .maybeSingle();
 
     if (!refErr && dbRefund) {
@@ -335,47 +343,8 @@ export async function validateBackendReferralCoupon(
         };
       }
 
-      // 3.1. Fallback resiliente: Aluno recém-criado cujo referral_code ainda não foi populado no banco
-      if (/^(MED|DR|DRA)-[A-Z0-9]{2,}(?:-[A-Z0-9]{1,})?$/.test(clean)) {
-        const parts = clean.split('-');
-        const namePart = parts[1];
-        const idPart = parts[2];
-        if (namePart && idPart && idPart.length >= 2) {
-          const { data: candidates } = await supabase
-            .from('profiles')
-            .select('id, name, referral_code')
-            .ilike('name', `${namePart}%`)
-            .limit(5);
-
-          if (candidates && candidates.length > 0) {
-            const matching = candidates.find((c) => {
-              const cleanId = (c.id || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
-              return cleanId.startsWith(idPart) || cleanId.slice(0, 3) === idPart;
-            });
-            if (matching) {
-              await supabase
-                .from('profiles')
-                .update({ referral_code: clean })
-                .eq('id', matching.id);
-
-              if (matching.id === buyerUserId) {
-                return {
-                  valid: false,
-                  discountPercent: 0,
-                  message: 'Você não pode utilizar seu próprio código de indicação na sua própria conta.'
-                };
-              }
-              return {
-                valid: true,
-                discountPercent: AMBASSADOR_CONFIG.discountPercent,
-                referrerId: matching.id,
-                referrerName: matching.name || 'Estudante Embaixador',
-                message: `Código ${clean} validado com sucesso!`
-              };
-            }
-          }
-        }
-      }
+      // Validação exige correspondência exata em public.profiles.referral_code
+      // (auto-gerado na criação do perfil pela migration 20261123160000).
     } catch (err) {
       console.warn('[AmbassadorService] Erro ao validar cupom no banco:', err);
     }
@@ -553,6 +522,24 @@ export async function requestBackendPlanRefund(
   if (isSupabaseAdminConfigured()) {
     try {
       const supabase = getSupabaseAdmin();
+
+      // Exige pedido pago ativo (status = 'approved' e sem estorno CDC solicitado)
+      const { data: paidOrder, error: orderErr } = await supabase
+        .from('orders')
+        .select('id')
+        .eq('user_id', userId)
+        .eq('status', 'approved')
+        .is('refund_requested_at', null)
+        .limit(1)
+        .maybeSingle();
+
+      if (orderErr || !paidOrder) {
+        return {
+          success: false,
+          message: 'Você precisa possuir uma assinatura paga ativa e não estornada para solicitar o reembolso da Meta 10.'
+        };
+      }
+
       const { error } = await supabase.from('ambassador_refund_requests').insert({
         user_id: userId,
         valid_referrals_count: stats.validSalesCount,

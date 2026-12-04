@@ -1,3 +1,4 @@
+import nodeCrypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { getPaymentService } from '@/lib/mercadopago';
@@ -32,11 +33,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 1.1 Blindagem anti-card-testing: rate limiting persistente por usuário e por IP
+    // 1.1 Blindagem anti-card-testing: rate limiting persistente por usuário e por IP (fallback em memória, nunca fail-open)
     const clientIp = extractTrustedClientIp(req);
     const [userLimited, ipLimited] = await Promise.all([
-      isRateLimited('checkout_user', user.id, CHECKOUT_RATE_LIMIT_USER_MAX, CHECKOUT_RATE_LIMIT_WINDOW_S),
-      isRateLimited('checkout_ip', clientIp, CHECKOUT_RATE_LIMIT_IP_MAX, CHECKOUT_RATE_LIMIT_WINDOW_S),
+      isRateLimited('checkout_user', user.id, CHECKOUT_RATE_LIMIT_USER_MAX, CHECKOUT_RATE_LIMIT_WINDOW_S, 'memory'),
+      isRateLimited('checkout_ip', clientIp, CHECKOUT_RATE_LIMIT_IP_MAX, CHECKOUT_RATE_LIMIT_WINDOW_S, 'memory'),
     ]);
     if (userLimited || ipLimited) {
       return NextResponse.json(
@@ -58,9 +59,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!paymentData || typeof paymentData !== 'object' || !paymentData.payment_method_id) {
+    const ALLOWED_PAYMENT_METHODS = new Set([
+      'pix', 'visa', 'master', 'amex', 'elo', 'hipercard', 'diners', 'cabal', 'debvisa', 'debmaster'
+    ]);
+    if (!paymentData || typeof paymentData !== 'object' || typeof paymentData.payment_method_id !== 'string' || !ALLOWED_PAYMENT_METHODS.has(paymentData.payment_method_id)) {
       return NextResponse.json(
-        { error: 'Dados de pagamento inválidos.' },
+        { error: 'Método de pagamento inválido ou não suportado.' },
         { status: 400 }
       );
     }
@@ -108,7 +112,7 @@ export async function POST(req: NextRequest) {
       !Number.isInteger(installments) ||
       installments < 1 ||
       installments > selectedPlan.maxInstallments ||
-      (!isPix && typeof paymentData.token !== 'string')
+      (!isPix && (typeof paymentData.token !== 'string' || paymentData.token.trim().length === 0))
     ) {
       return NextResponse.json({ error: 'Confira os dados do pagamento.' }, { status: 400 });
     }
@@ -119,6 +123,17 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { success: false, resetAttempt: true, error: idValidation.error || 'CPF/CNPJ inválido.' },
         { status: 400 }
+      );
+    }
+
+    const cpfHash = nodeCrypto.createHash('sha256').update(idValidation.number).digest('hex').slice(0, 24);
+    if (await isRateLimited('checkout_cpf', cpfHash, CHECKOUT_RATE_LIMIT_USER_MAX, CHECKOUT_RATE_LIMIT_WINDOW_S, 'memory')) {
+      return NextResponse.json(
+        {
+          error: 'Muitas tentativas para este documento em pouco tempo. Aguarde alguns minutos.',
+          success: false
+        },
+        { status: 429, headers: { 'Retry-After': '120' } }
       );
     }
 
@@ -237,11 +252,16 @@ export async function POST(req: NextRequest) {
     const pointOfInteraction = mpResponse.point_of_interaction;
     const pixData = pointOfInteraction?.transaction_data;
 
+    const safeStatusDetail =
+      status === 'rejected'
+        ? 'cc_rejected_other_reason'
+        : mpResponse.status_detail;
+
     return NextResponse.json({
       success: true,
       paymentId,
       status,
-      statusDetail: mpResponse.status_detail,
+      statusDetail: safeStatusDetail,
       isPix,
       amount,
       discountPercent,

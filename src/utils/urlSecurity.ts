@@ -349,9 +349,17 @@ export async function safeFetchBufferWithLimit(
 
   return new Promise((resolve, reject) => {
     let settled = false;
+    let totalTimer: ReturnType<typeof setTimeout> | null = null;
+    const clearTotalTimer = () => {
+      if (totalTimer) {
+        clearTimeout(totalTimer);
+        totalTimer = null;
+      }
+    };
     const finishError = (err: Error) => {
       if (settled) return;
       settled = true;
+      clearTotalTimer();
       reject(err);
     };
 
@@ -403,6 +411,7 @@ export async function safeFetchBufferWithLimit(
         res.on('end', () => {
           if (settled) return;
           settled = true;
+          clearTotalTimer();
           resolve({
             status,
             ok: status >= 200 && status < 300,
@@ -425,6 +434,11 @@ export async function safeFetchBufferWithLimit(
     req.on('error', (reqErr) => {
       finishError(reqErr instanceof Error ? reqErr : new Error(String(reqErr)));
     });
+
+    totalTimer = setTimeout(() => {
+      req.destroy();
+      finishError(new Error('Request timeout atingido.'));
+    }, timeoutMs);
 
     req.end();
   });

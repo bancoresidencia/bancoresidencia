@@ -7,7 +7,7 @@ import { guidelinesKnowledgeService } from '@/services/guidelinesKnowledgeServic
 import { verifyAdminSession } from '@/lib/supabase/adminAuth';
 import { sanitizePostgrestTerm, extractTrustedClientIpFromHeaders } from '@/utils/security';
 import { timingSafeEqualStrings } from '@/utils/serverCrypto';
-import { isAiRateLimited } from '@/lib/aiProtection';
+import { isAiRateLimited, AI_PROMPT_INJECTION_GUARD, sanitizeAiUntrustedInput, wrapUntrustedAiData } from '@/lib/aiProtection';
 import { FocusExamAnalytics } from '@/types/analytics';
 import { StudyMaterialItem } from '@/types/flashcards';
 
@@ -200,69 +200,59 @@ export async function POST(req: NextRequest) {
       console.warn('[StudyGenerator] Falha ao consultar medicalKnowledgeService:', knowledgeErr);
     }
 
-    if (customGuidelineText) {
-      retrievedChunksText += `\n\n[DIRETRIZ ADICIONAL ENVIADA PELO PRECEPTOR]:\n${customGuidelineText}`;
-    }
-
     let summaryMarkdown = '';
     const providersUsed: Record<string, string> = {};
-
-    // Serialização dos dados censitários para injeção no markdown
     const examStatsJsonString = examStats.length > 0
       ? JSON.stringify({ totalQuestions, items: examStats }, null, 2)
       : '{}';
 
-    // =========================================================================
-    // ETAPA 3: GERAÇÃO EXCLUSIVA DO RESUMO CLÍNICO CANÔNICO (VERTEX AI / GEMINI PRO)
-    // =========================================================================
+    const safeEspecialidade = sanitizeAiUntrustedInput(especialidade, 80);
+    const safeTema = sanitizeAiUntrustedInput(tema, 120);
+    const safeFoco = sanitizeAiUntrustedInput(foco, 120);
+    const safeGuidelineBlock = customGuidelineText
+      ? `\n\n[DIRETRIZ ADICIONAL ENVIADA PELO PRECEPTOR]:\n${sanitizeAiUntrustedInput(customGuidelineText, 30000)}`
+      : '';
+    const wrappedGuidelinesData = wrapUntrustedAiData(
+      'guideline_chunks_and_references',
+      `${sanitizeAiUntrustedInput(retrievedChunksText, 35000)}${safeGuidelineBlock}` ||
+        'Utilize as diretrizes médicas oficiais vigentes mais recentes (2024-2026) das sociedades brasileiras e internacionais.'
+    );
+
     const summaryPrompt = `
-Você é o Preceptor Sênior da Plataforma Banco Residência (Especialidade: ${especialidade}).
-Sua missão é redigir o RESUMO CLÍNICO PADRÃO-OURO de Alto Rendimento para o foco "${foco}" (Tema: "${tema}").
+Solicitação de resumo clínico:
+- Especialidade: ${safeEspecialidade}
+- Tema: ${safeTema}
+- Foco: ${safeFoco}
+
+DADOS ESTATÍSTICOS DO BANCO DE QUESTÕES (insira na seção 1 dentro de \`\`\`exam-stats):
+${examStatsJsonString}
+
+TRECHOS DA BASE DE DIRETRIZES OFICIAIS E LIVROS:
+${wrappedGuidelinesData}
+`;
+
+    const systemInstruction = `${AI_PROMPT_INJECTION_GUARD}
+
+Você é o Preceptor Sênior da Plataforma Banco Residência (Especialidade: ${safeEspecialidade}).
+Sua missão é redigir o RESUMO CLÍNICO PADRÃO-OURO de Alto Rendimento para o foco "${safeFoco}" (Tema: "${safeTema}").
 
 OBEDEÇA ESTRITAMENTE AO DESIGN SYSTEM CANÔNICO (med-study-design-system v2.8.0):
 
 1. NÃO crie título H1 no corpo do texto (o leitor da plataforma já renderiza o título oficial).
 2. Seção 1 obrigatória: "## 1. O Que Mais Cai nas Provas de Residência Médica"
    - Apresente um parágrafo analítico curto mencionando a cobrança nas bancas líderes (ENARE, USP, UNICAMP, PSU-MG).
-   - Insira o token do componente Donut Recharts serializando os dados reais em JSON exatamente assim:
-   \`\`\`exam-stats
-${examStatsJsonString}
-   \`\`\`
+   - Insira o token do componente Donut Recharts serializando os dados reais em JSON dentro de \`\`\`exam-stats.
 3. PROIBIÇÃO ABSOLUTA DE META-TÍTULOS ABSTRATOS:
-   - É terminantemente proibido utilizar títulos como "## 2. Definições Modernas", "## 3. Matriz 2x2" ou "## 4. Algoritmo Decisório".
    - CADA CABEÇALHO ## DEVE CONTER O NOME CLÍNICO REAL DA PATOLOGIA, CRITÉRIO, ESTADIAMENTO OU CONDUTA.
-   (Exemplo: "## 2. Critérios Diagnósticos, Quadro Clínico & Parâmetros de Gravidade de ${foco}", "## 4. Cascata Farmacológica Escalonada & Condutas de Emergência").
-   Esses títulos alimentam diretamente a barra flutuante de navegação rápida (sectionPills) do estudante.
 4. SEÇÃO MANDATÓRIA DE RUPTURA DE PARADIGMA:
-   Insira a subseção comparativa destacando as mudanças recentes de conduta:
    ### 🔄 O Que Mudou na Diretriz Recente? (Ruptura de Paradigma)
-   Apresente uma tabela comparativa com:
-   | Ponto de Conduta | Prática Antiga (Pegadinha Frequente das Bancas) | Nova Conduta Oficial Homologada | Diretriz Vigente / Ano |
-   Destaque a pegadinha clássica em que as bancas usam a conduta antiga revogada como distrator.
-5. ESQUEMAS VISUAIS NATIVOS EM MATRIZ 2x2 (GRADE) & TABELAS:
-   - Para classificações de 4 elementos ou polaridades (Risco vs Proteção), estruture em Matriz 2x2 (2 colunas x 2 linhas) com badges e microcopy arejado.
-   - Para estadiamentos extensos e tabelas de doses/drogas, use tabelas nativas de markdown com alinhamento explícito (| :--- | :---: | :--- |).
-6. ALGORITMO DECISÓRIO & PASSO A PASSO SINTÉTICO:
-   - Precedendo qualquer fluxograma, apresente de 3 a 5 passos numerados objetivos.
-   - Cada passo deve abrir com: "**[Ponto Principal]:** [Regra de ouro em negrito]".
-   - PROIBIDO USAR MERMAID ESCURO (\`\`\`mermaid). PROIBIDO GERAR SVGs ARTIFICIAIS.
-7. FÓRMULAS MÉDICAS EM KATEX:
-   - Fórmulas clínicas matemáticas devem usar LaTeX centralizado elegante: $$\\text{Nome} = \\frac{A}{B}$$
-8. CAIXAS DE AVISO E ARMADILHAS DE PROVA:
-   > [!WARNING] Armadilha Clássica de Prova: [Explicar o distrator que a banca usa para derrubar o candidato]
-9. SEÇÃO FINAL NO RODAPÉ:
-   "## Diretrizes Oficiais & Consensos de Referência"
-   - Liste os consensos oficiais aplicáveis indicando claramente o órgão emissor e o ano (ex: Ministério da Saúde 2024, FEBRASGO 2024, SBC, ATLS 11ª ed).
-   - NUNCA coloque referências no topo do resumo.
-
-DADOS ESTATÍSTICOS DO BANCO DE QUESTÕES:
-${JSON.stringify(examStats, null, 2)}
-
-TRECHOS DA BASE DE DIRETRIZES OFICIAIS E LIVROS:
-${retrievedChunksText || 'Utilize as diretrizes médicas oficiais vigentes mais recentes (2024-2026) das sociedades brasileiras e internacionais.'}
-`;
-
-    const systemInstruction = 'Você é um médico preceptor especialista em provas de residência médica. Redija o resumo clínico canônico cirúrgico, fundamentado nas diretrizes vigentes mais recentes. Responda apenas com o markdown canônico, sem saudações ou comentários introdutórios.';
+   Apresente tabela comparativa: | Ponto de Conduta | Prática Antiga (Pegadinha Frequente das Bancas) | Nova Conduta Oficial Homologada | Diretriz Vigente / Ano |
+5. ESQUEMAS VISUAIS NATIVOS EM MATRIZ 2x2 (GRADE) & TABELAS.
+6. ALGORITMO DECISÓRIO & PASSO A PASSO SINTÉTICO (PROIBIDO MERMAID ESCURO E SVGs ARTIFICIAIS).
+7. FÓRMULAS MÉDICAS EM KATEX: $$\\text{Nome} = \\frac{A}{B}$$
+8. CAIXAS DE AVISO: > [!WARNING] Armadilha Clássica de Prova: [...]
+9. SEÇÃO FINAL NO RODAPÉ: "## Diretrizes Oficiais & Consensos de Referência".
+Responda apenas com o markdown canônico, sem saudações ou comentários introdutórios.`;
 
     if (mode === 'vertex_only' || mode === 'hybrid') {
       const vertexRes = await callVertexAi({
@@ -276,9 +266,9 @@ ${retrievedChunksText || 'Utilize as diretrizes médicas oficiais vigentes mais 
       summaryMarkdown = vertexRes.content;
       providersUsed.summary = `${vertexRes.provider} (${vertexRes.modelUsed})`;
     } else {
-      const fullPrompt = `${systemInstruction}\n\n${summaryPrompt}`;
-      summaryMarkdown = await callGeminiAi(fullPrompt, {
-        temperature: 0.1
+      summaryMarkdown = await callGeminiAi(summaryPrompt, {
+        temperature: 0.1,
+        systemInstruction
       });
       providersUsed.summary = 'google_ai_studio (gemini-flash)';
     }
@@ -424,7 +414,7 @@ ${retrievedChunksText || 'Utilize as diretrizes médicas oficiais vigentes mais 
             summary_snippet: studyMaterialItem.summarySnippet,
             markdown_content: studyMaterialItem.markdownContent,
             key_points: studyMaterialItem.keyPoints,
-            status: 'published',
+            status: validationChecks.some((c) => c.status === 'failed') ? 'draft' : 'published',
             updated_at: new Date().toISOString()
           },
           { onConflict: 'id' }

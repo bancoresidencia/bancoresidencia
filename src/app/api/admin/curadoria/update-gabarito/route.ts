@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { verifyAdminSession } from '@/lib/supabase/adminAuth';
 import { getSupabaseAdmin, isSupabaseAdminConfigured } from '@/lib/supabase/adminClient';
 import { recordAuditEvent } from '@/lib/audit';
+import { extractTrustedClientIpFromHeaders } from '@/utils/security';
 import {
   findCanonicalQuestionByIdOrCode,
   updateCanonicalQuestion
@@ -126,10 +127,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const clientIp =
-      req.headers.get('x-forwarded-for')?.split(',')[0].trim() ||
-      req.headers.get('x-real-ip') ||
-      'unknown-ip';
+    const clientIp = extractTrustedClientIpFromHeaders(req.headers);
 
     // 3. Registro imutável de auditoria da alteração de gabarito
     const auditAction = updatePayload.is_anulada ? 'ANULATE_QUESTION' : 'UPDATE_GABARITO';

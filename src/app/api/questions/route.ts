@@ -15,8 +15,11 @@ import { calculateHierarchyFallback } from '@/services/questionFallback';
 import {
   sanitizePostgrestQuotedValue,
   validateQuestionId,
-  safeErrorMessage
+  safeErrorMessage,
+  extractTrustedClientIpFromHeaders
 } from '@/utils/security';
+import { isRateLimited } from '@/lib/rateLimiter';
+import { resolveAuthenticatedUser } from '@/lib/serverQuestionCache';
 import { Question } from '@/types';
 import { hierarchyQuestionCounts } from '@/data/hierarchyCounts';
 import {
@@ -116,8 +119,45 @@ async function queryStudyQuestions(req: NextRequest, body: StudyQuestionRequest)
   const action = body.action;
   const mode = action === 'facets' || action === 'catalog' || action === 'ids' || action === 'count' ? action : 'list';
 
-  const page = Math.max(1, Math.min(100000, Math.trunc(Number(body.page) || 1)));
-  const size = Math.max(1, Math.min(mode === 'ids' ? 200 : 50, Math.trunc(Number(body.pageSize) || 20)));
+  const supabaseAdmin = getSupabaseAdmin();
+  const authenticatedUser = await resolveAuthenticatedUser(req, supabaseAdmin);
+  const clientIp = extractTrustedClientIpFromHeaders(req.headers);
+
+  if (!authenticatedUser) {
+    if (await isRateLimited('questions_guest_ip', clientIp, 20, 60)) {
+      return NextResponse.json(
+        { error: 'Muitas consultas em pouco tempo. Faça login ou aguarde alguns segundos.' },
+        { status: 429, headers: { 'Retry-After': '60' } }
+      );
+    }
+  } else {
+    const [minLimited, hourLimited] = await Promise.all([
+      isRateLimited('questions_user_min', authenticatedUser.id, 40, 60),
+      isRateLimited('questions_user_hour', authenticatedUser.id, 400, 3600)
+    ]);
+    if (minLimited || hourLimited) {
+      return NextResponse.json(
+        { error: 'Limite de consultas ao banco de questões atingido. Aguarde antes de continuar.' },
+        { status: 429, headers: { 'Retry-After': hourLimited ? '600' : '60' } }
+      );
+    }
+  }
+
+  const rawPage = Math.max(1, Math.trunc(Number(body.page) || 1));
+  const rawSize = Math.max(1, Math.trunc(Number(body.pageSize) || 20));
+
+  // Visitantes não autenticados podem navegar apenas pelas 3 primeiras páginas (máx 20/pág)
+  if (!authenticatedUser && (mode === 'list' || mode === 'ids') && rawPage > 3) {
+    return NextResponse.json(
+      { error: 'Faça login gratuitamente para explorar mais páginas do banco de questões.', requiresAuth: true },
+      { status: 401 }
+    );
+  }
+
+  const maxPage = authenticatedUser ? 200 : 3;
+  const maxPageSize = !authenticatedUser ? 20 : (mode === 'ids' ? 200 : 50);
+  const page = Math.min(maxPage, rawPage);
+  const size = Math.min(maxPageSize, rawSize);
   const authHeader = req.headers.get('authorization');
   const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7).trim() : undefined;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -148,10 +188,10 @@ async function queryStudyQuestions(req: NextRequest, body: StudyQuestionRequest)
     }
   }
 
-  const supabase = publicCount && url && publicKey
-    ? createPublicSupabaseClient(url, publicKey, {
-      auth: { persistSession: false, autoRefreshToken: false }
-    })
+  // Como `anon` foi revogado de query_study_questions, chamadas públicas (visitantes/contagens)
+  // passam exclusivamente pelo servidor via supabaseAdmin após validação e rate limit.
+  const supabase = (publicCount || !authenticatedUser)
+    ? supabaseAdmin
     : token && url && publicKey
       ? createPublicSupabaseClient(url, publicKey, {
         global: { headers: { Authorization: `Bearer ${token}` } },
@@ -160,10 +200,7 @@ async function queryStudyQuestions(req: NextRequest, body: StudyQuestionRequest)
       : await createSupabaseServerClient();
 
   const executeRpc = async (): Promise<{ payload?: unknown; errorCode?: string }> => {
-    const [{ data, error }, student] = await Promise.all([
-      supabase.rpc('query_study_questions', { p_filters: normalized, p_mode: mode, p_page: page, p_size: size }),
-      mode === 'list' ? supabase.auth.getUser(token) : Promise.resolve(null)
-    ]);
+    const { data, error } = await supabase.rpc('query_study_questions', { p_filters: normalized, p_mode: mode, p_page: page, p_size: size });
 
     // Compatibilidade regressiva enquanto a migração p_mode = 'count' não estiver aplicada no Postgres remoto
     if (!error && data === null && mode === 'count') {
@@ -200,7 +237,7 @@ async function queryStudyQuestions(req: NextRequest, body: StudyQuestionRequest)
     return {
       payload: {
         questions, total, page, pageSize: size, totalPages: Math.ceil(total / size),
-        sessionTicket: generateSessionTicket(student?.data.user?.id || 'anonymous', questions.map((question) => question.id))
+        sessionTicket: generateSessionTicket(authenticatedUser?.id || 'anonymous', questions.map((question) => question.id))
       }
     };
   };

@@ -324,11 +324,18 @@ export async function POST(req: NextRequest) {
       ? body.currentMinutes
       : (typeof userContext.currentMinutes === 'number' ? userContext.currentMinutes : -1);
 
+    const clampInt = (raw: unknown, fallback: number, max = 10_000): number => {
+      const n = typeof raw === 'number' ? raw : Number(raw);
+      if (!Number.isFinite(n) || n < 0) return fallback;
+      return Math.min(Math.floor(n), max);
+    };
+
     const areaName = userContext.recommendedArea || 'Clínica Médica';
     const targetExam = userContext.targetExamName || 'ENARE 2026';
-    const dailyGoal = userContext.dailyGoal || 30;
-    const dueTodayFsrs = userContext.spacedRepetition?.dueToday || 0;
-    const pendingErrors = userContext.errorNotebook?.pendingCount || 0;
+    const dailyGoal = clampInt(userContext.dailyGoal, 30, 500);
+    const todayAnswered = clampInt(userContext.todayAnswered, 0, 5000);
+    const dueTodayFsrs = clampInt(userContext.spacedRepetition?.dueToday, 0, 10_000);
+    const pendingErrors = clampInt(userContext.errorNotebook?.pendingCount, 0, 10_000);
 
     // 1. Calcula os intervalos livres matematicamente a partir de AGORA
     const freeGaps = calculateFreeGaps(events, currentMinutes >= 0 ? currentMinutes : undefined);
@@ -347,13 +354,16 @@ export async function POST(req: NextRequest) {
 
     // 3. Tenta enriquecer com Gemini AI para raciocínio preceptor personalizado (systemInstruction isolada)
     try {
+      const safeCurrentTime = typeof userContext.currentTime === 'string' && /^\d{2}:\d{2}$/.test(userContext.currentTime.trim())
+        ? userContext.currentTime.trim()
+        : 'agora';
       const systemInstruction = `${AI_PROMPT_INJECTION_GUARD}
 
 Você é o Coordenador Pedagógico e Preceptor Médico de Residência Médica da plataforma Banco Residência.
 O estudante conectou o calendário e solicitou uma alocação cirúrgica de horários para HOJE, baseada nos dados enviados na mensagem do usuário.
 
 DIRETRIZES DE DECISÃO PEDAGÓGICA (MANDATÓRIAS):
-1. NUNCA sugira horários no passado (antes de ${sanitizeAiUntrustedInput(userContext.currentTime || 'agora', 20)}).
+1. NUNCA sugira horários no passado (antes de ${safeCurrentTime}).
 2. Se houver flashcards FSRS vencendo hoje (${dueTodayFsrs} cards), OBRIGATORIAMENTE aloque uma sessão de 20 a 35 min de flashcards FSRS.
 3. Se houver erros pendentes (${pendingErrors} erros), aloque uma sessão de Caderno de Erros.
 4. Para temas densos (Treino TRI de questões no subtema fraco), priorize horários com maior energia mental do aluno ou janelas amplas.
@@ -396,7 +406,7 @@ Responda OBRIGATORIAMENTE em JSON válido com a seguinte estrutura:
         'student_schedule_context',
         [
           `Exame de Residência Alvo: ${sanitizeAiUntrustedInput(targetExam, 80)}`,
-          `Meta Diária de Questões: ${dailyGoal} (Já respondeu: ${userContext.todayAnswered || 0}Q)`,
+          `Meta Diária de Questões: ${dailyGoal} (Já respondeu: ${todayAnswered}Q)`,
           `Área Prioritária de Foco: ${sanitizeAiUntrustedInput(areaName, 80)}`,
           `Subtemas Críticos: ${sanitizeAiUntrustedInput(JSON.stringify(userContext.criticalWeaknesses || []), 1200)}`,
           `Caderno de Erros (Pendentes): ${pendingErrors}`,
@@ -439,24 +449,28 @@ Responda OBRIGATORIAMENTE em JSON válido com a seguinte estrutura:
       }>(aiResponse);
 
       if (parsed?.suggestions && Array.isArray(parsed.suggestions) && parsed.suggestions.length > 0) {
-        const validatedSuggestions: StudySuggestion[] = parsed.suggestions.map((s, idx) => {
+        const allowedCategories = new Set(['estudo', 'revisao', 'simulado', 'pausa']);
+        const allowedActions = new Set(['treinar', 'revisar_erros', 'simulado', 'descansar']);
+        const validatedSuggestions: StudySuggestion[] = parsed.suggestions.slice(0, 12).map((s, idx) => {
           const [startH, startM] = (s.startTime || '08:00').split(':').map(Number);
           const [endH, endM] = (s.endTime || '09:00').split(':').map(Number);
           const startMinutes = (startH || 0) * 60 + (startM || 0);
           const endMinutes = (endH || 0) * 60 + (endM || 0);
+          const safeCategory = typeof s.category === 'string' && allowedCategories.has(s.category) ? s.category : 'estudo';
+          const safeAction = typeof s.action === 'string' && allowedActions.has(s.action) ? s.action : 'treinar';
 
           return {
-            id: s.id || `ai_sug_${Date.now()}_${idx}`,
-            title: s.title || `Treino de Questões: ${areaName}`,
-            category: s.category || 'estudo',
+            id: typeof s.id === 'string' ? s.id.slice(0, 64) : `ai_sug_${Date.now()}_${idx}`,
+            title: (typeof s.title === 'string' && s.title.slice(0, 140)) || `Treino de Questões: ${areaName}`,
+            category: safeCategory,
             startTime: s.startTime,
             endTime: s.endTime,
             startMinutes,
             endMinutes: Math.max(endMinutes, startMinutes + 15),
             source: 'plataforma',
-            action: s.action || 'treinar',
-            description: s.description || 'Bloco de estudo adaptativo calibrado pelo Preceptor IA',
-            rationale: s.rationale || 'Otimização pedagógica baseada no seu desempenho e horários livres.',
+            action: safeAction,
+            description: (typeof s.description === 'string' && s.description.slice(0, 400)) || 'Bloco de estudo adaptativo calibrado pelo Preceptor IA',
+            rationale: (typeof s.rationale === 'string' && s.rationale.slice(0, 300)) || 'Otimização pedagógica baseada no seu desempenho e horários livres.',
             aiDecision: s.aiDecision || {
               whyThisTopic: `Foco direcionado para alavancar seu rendimento em ${areaName}.`,
               whyThisTime: 'Encaixado estrategicamente nos horários livres da sua rotina.',

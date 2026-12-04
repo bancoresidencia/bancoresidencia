@@ -31,10 +31,23 @@ const isDev = process.env.NODE_ENV === 'development';
 const motionStudioEnabled = isDev && process.env.HIPPOCAMPUS_MOTION_STUDIO === '1';
 const motionStudioOrigin = 'http://localhost:5200';
 
-function buildCsp(nonce: string): string {
+function buildCsp(nonce: string, isCheckout = false): string {
   const connectExtra = motionStudioEnabled
     ? ` ${motionStudioOrigin} ws://localhost:5200`
     : '';
+  const scriptThirdParties = isCheckout
+    ? ' https://sdk.mercadopago.com https://http2.mlstatic.com'
+    : ' https://sdk.mercadopago.com https://http2.mlstatic.com https://accounts.google.com https://www.googletagmanager.com https://connect.facebook.net';
+  const imgSrc = isCheckout
+    ? "img-src 'self' data: blob: https://http2.mlstatic.com https://*.mercadopago.com https://*.mercadolibre.com"
+    : "img-src 'self' data: blob: https:";
+  const connectSrc = isCheckout
+    ? `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.mercadopago.com https://www.mercadopago.com https://http2.mlstatic.com https://secure-fields.mercadopago.com https://api-static.mercadopago.com https://www.mercadolibre.com https://api.mercadolibre.com${connectExtra}`
+    : `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.mercadopago.com https://www.mercadopago.com https://http2.mlstatic.com https://secure-fields.mercadopago.com https://api-static.mercadopago.com https://www.mercadolibre.com https://api.mercadolibre.com https://accounts.google.com https://www.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net${connectExtra}`;
+  const frameSrc = isCheckout
+    ? "frame-src 'self' https://*.mercadopago.com https://www.mercadopago.com.br"
+    : "frame-src 'self' https://accounts.google.com https://*.mercadopago.com https://www.mercadopago.com.br";
+
   return [
     "default-src 'self'",
     // 'strict-dynamic' + nonce: scripts carregados por scripts confiáveis também são permitidos.
@@ -43,14 +56,14 @@ function buildCsp(nonce: string): string {
     `script-src 'nonce-${nonce}' 'strict-dynamic'` +
     (isDev ? " 'unsafe-eval'" : '') +
     " 'wasm-unsafe-eval'" +
-    ' https://sdk.mercadopago.com https://http2.mlstatic.com https://accounts.google.com https://www.googletagmanager.com https://connect.facebook.net',
+    scriptThirdParties,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
     "style-src-attr 'unsafe-inline'",
     "style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
-    "img-src 'self' data: blob: https:",
+    imgSrc,
     "font-src 'self' data: https://fonts.gstatic.com",
-    `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.mercadopago.com https://www.mercadopago.com https://http2.mlstatic.com https://secure-fields.mercadopago.com https://api-static.mercadopago.com https://www.mercadolibre.com https://api.mercadolibre.com https://accounts.google.com https://www.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net${connectExtra}`,
-    "frame-src 'self' https://accounts.google.com https://*.mercadopago.com https://www.mercadopago.com.br",
+    connectSrc,
+    frameSrc,
     "frame-ancestors 'none'",
     "object-src 'none'",
     "base-uri 'self'",
@@ -196,7 +209,8 @@ export async function proxy(request: NextRequest) {
 
   if (!isApiRoute) {
     const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
-    cspValue = buildCsp(nonce);
+    const isCheckoutRoute = pathname === '/checkout' || pathname.startsWith('/checkout/');
+    cspValue = buildCsp(nonce, isCheckoutRoute);
 
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set('x-nonce', nonce);

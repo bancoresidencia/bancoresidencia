@@ -43,8 +43,19 @@ export async function sendAccountDeletionConfirmationEmail(
     timeZone: 'America/Sao_Paulo',
   }).format(new Date(params.scheduledDeletionDateIso));
 
+  let validatedCancelUrl: string;
+  try {
+    const parsedUrl = new URL(params.cancelUrl);
+    if (parsedUrl.protocol !== 'https:' && !(process.env.NODE_ENV !== 'production' && parsedUrl.protocol === 'http:')) {
+      return { sent: false, skippedReason: 'INVALID_CANCEL_URL_PROTOCOL' };
+    }
+    validatedCancelUrl = parsedUrl.toString();
+  } catch {
+    return { sent: false, skippedReason: 'INVALID_CANCEL_URL' };
+  }
+
   const safeName = escapeHtml((params.userName || 'Estudante').trim().slice(0, 80));
-  const safeCancelUrl = escapeHtml(params.cancelUrl);
+  const safeCancelUrl = escapeHtml(validatedCancelUrl);
 
   const html = `
     <div style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 580px; margin: 0 auto; padding: 24px; color: #18181b; background: #ffffff;">

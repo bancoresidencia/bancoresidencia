@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
 import {
   validateQuestionId,
-  isPrivilegedRole,
   extractTrustedClientIpFromHeaders,
   safeErrorMessage
 } from '@/utils/security';
@@ -10,73 +9,25 @@ import { verifySessionTicket } from '@/utils/securityTickets';
 import { findCanonicalQuestionsByIdsOrCodes } from '@/services/canonicalQuestionStore';
 import {
   CANONICAL_SOLVE_COLUMNS,
+  enforceProQuestionQuota,
   formatWatermarkedResolution,
+  hasActiveProOrAdminAccess,
   resolveAuthenticatedUser,
   setCachedQuestion
 } from '@/lib/serverQuestionCache';
 import { isDiscursiveQuestionType, normalizeOfficialAnswerKey } from '@/utils/discursiveResolution';
+import { isRateLimited } from '@/lib/rateLimiter';
 
 export const dynamic = 'force-dynamic';
 
-interface RateLimitEntry {
-  count: number;
-  resetAt: number;
-}
-const batchRateLimitMap = new Map<string, RateLimitEntry>();
-const BATCH_RATE_LIMIT_WINDOW_MS = 60 * 1000;
-const MAX_BATCH_REQUESTS_PER_WINDOW = 30;
-const MAX_BATCH_SIZE = 50;
-const MAX_MAP_SIZE = 3000;
-
-function isBatchRateLimited(key: string): boolean {
-  const now = Date.now();
-  const entry = batchRateLimitMap.get(key);
-
-  if (entry && entry.resetAt >= now) {
-    if (entry.count >= MAX_BATCH_REQUESTS_PER_WINDOW) return true;
-    entry.count++;
-    return false;
-  }
-
-  if (entry) batchRateLimitMap.delete(key);
-
-  if (batchRateLimitMap.size >= MAX_MAP_SIZE) {
-    const oldest = batchRateLimitMap.keys().next().value;
-    if (oldest) batchRateLimitMap.delete(oldest);
-  }
-
-  batchRateLimitMap.set(key, { count: 1, resetAt: now + BATCH_RATE_LIMIT_WINDOW_MS });
-  return false;
-}
-
-interface UserCadenceEntry {
-  batchCount: number;
-  firstRequestAt: number;
-}
-const userCadenceMap = new Map<string, UserCadenceEntry>();
-
-function checkUserCadence(userId: string): boolean {
-  const now = Date.now();
-  const entry = userCadenceMap.get(userId);
-
-  if (!entry || now - entry.firstRequestAt > 30000) {
-    if (userCadenceMap.size >= MAX_MAP_SIZE) {
-      const oldest = userCadenceMap.keys().next().value;
-      if (oldest) userCadenceMap.delete(oldest);
-    }
-    userCadenceMap.set(userId, { batchCount: 1, firstRequestAt: now });
-    return true;
-  }
-
-  entry.batchCount++;
-  return entry.batchCount <= 10;
-}
+const MAX_BATCH_REQUESTS_PER_WINDOW = 20;
+const MAX_BATCH_SIZE = 20;
 
 export async function POST(req: NextRequest) {
   try {
     const clientIp = extractTrustedClientIpFromHeaders(req.headers);
 
-    if (isBatchRateLimited(`ip_${clientIp}`)) {
+    if (await isRateLimited('solve_batch_ip', clientIp, MAX_BATCH_REQUESTS_PER_WINDOW, 60)) {
       return NextResponse.json(
         {
           success: false,
@@ -122,18 +73,13 @@ export async function POST(req: NextRequest) {
     }
 
     // Blindagem de Paywall & Anti-Scraping: solve-batch é estritamente exclusivo para assinantes Pro/Premium ativos ou Admins
-    const now = Date.now();
     const { data: profile } = await supabaseAdmin
       .from('profiles')
       .select('role, subscription_plan, subscription_status, subscription_expires_at')
       .eq('id', authenticatedUser.id)
       .maybeSingle();
 
-    const plan = (profile?.subscription_plan || 'free').toLowerCase();
-    const expiresAt = profile?.subscription_expires_at ? Date.parse(profile.subscription_expires_at) : 0;
-    const isProActive = (plan === 'pro' || plan === 'premium')
-      && profile?.subscription_status === 'active' && expiresAt > now;
-    const isEligibleForBatch = isPrivilegedRole(profile?.role) || isProActive;
+    const isEligibleForBatch = hasActiveProOrAdminAccess(profile);
 
     if (!isEligibleForBatch) {
       return NextResponse.json(
@@ -157,8 +103,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Telemetria de Cadência Humana
-    if (!checkUserCadence(authenticatedUser.id) || isBatchRateLimited(`user_${authenticatedUser.id}`)) {
+    // Telemetria de Cadência Humana (persistente via Supabase, resistente a multi-instância serverless)
+    const [cadenceLimited, userWindowLimited] = await Promise.all([
+      isRateLimited('solve_batch_cadence', authenticatedUser.id, 5, 30),
+      isRateLimited('solve_batch_user', authenticatedUser.id, MAX_BATCH_REQUESTS_PER_WINDOW, 60)
+    ]);
+    if (cadenceLimited || userWindowLimited) {
       return NextResponse.json(
         {
           success: false,
@@ -167,6 +117,30 @@ export async function POST(req: NextRequest) {
         {
           status: 429,
           headers: { 'Retry-After': '10' }
+        }
+      );
+    }
+
+    // Teto humano anti-scraping para Pro/Premium: 100 questões/hora e 800/dia (registra IP em audit_logs)
+    const quotaCheck = await enforceProQuestionQuota({
+      req,
+      userId: authenticatedUser.id,
+      role: profile?.role,
+      questionCount: validIds.length,
+      route: '/api/questions/solve-batch'
+    });
+    if (!quotaCheck.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          limitReached: true,
+          error: quotaCheck.reason === 'daily'
+            ? 'Limite diário de segurança (800 questões/dia) atingido. Tente novamente amanhã.'
+            : 'Limite horário de segurança (100 questões/hora) atingido. Aguarde antes de continuar.'
+        },
+        {
+          status: 429,
+          headers: { 'Retry-After': quotaCheck.reason === 'daily' ? '3600' : '600' }
         }
       );
     }
@@ -207,6 +181,7 @@ export async function POST(req: NextRequest) {
     > = {};
 
     const userIdForWatermark = authenticatedUser.id;
+    const now = Date.now();
 
     rows.forEach((row) => {
       // Aquece o cache compartilhado para que /api/questions/solve não releia a questão do banco

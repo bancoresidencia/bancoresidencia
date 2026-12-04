@@ -11,6 +11,24 @@ export interface StudentAuthResult {
   status: number;
 }
 
+export interface VerifyStudentOptions {
+  allowSoftDeleted?: boolean;
+}
+
+async function isAccountSoftDeleted(userId: string): Promise<boolean> {
+  try {
+    const { data, error } = await getSupabaseAdmin()
+      .from('profiles')
+      .select('deleted_at')
+      .eq('id', userId)
+      .maybeSingle();
+    if (error) return false;
+    return Boolean(data?.deleted_at);
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Validador rigoroso de autenticação de estudante para Route Handlers da API.
  * 
@@ -18,9 +36,29 @@ export interface StudentAuthResult {
  * 1. Suporta cabeçalho Authorization: Bearer <access_token> (testes automatizados e chamadas de API).
  * 2. Suporta cookies de sessão HTTP-only sincronizados via @supabase/ssr no navegador.
  * 3. Retorna status 401 para requisições anônimas ou com tokens expirados/inválidos.
+ * 4. Bloqueia contas em período de exclusão LGPD (deleted_at IS NOT NULL) com status 403,
+ *    exceto quando options.allowSoftDeleted === true (uso restrito a /api/account/reactivate).
  */
-export async function verifyStudentSession(req?: Request): Promise<StudentAuthResult> {
+export async function verifyStudentSession(
+  req?: Request,
+  options?: VerifyStudentOptions
+): Promise<StudentAuthResult> {
   try {
+    const checkSoftDelete = async (user: User): Promise<StudentAuthResult> => {
+      if (!options?.allowSoftDeleted && (await isAccountSoftDeleted(user.id))) {
+        return {
+          authorized: false,
+          error: 'Sua conta está pendente de exclusão. Reative-a em /reativar-conta para voltar a usar a plataforma.',
+          status: 403
+        };
+      }
+      return {
+        authorized: true,
+        user,
+        status: 200
+      };
+    };
+
     // 1. Verificação via Cabeçalho Authorization (Bearer token)
     if (req) {
       const authHeader = req.headers.get('authorization');
@@ -50,11 +88,7 @@ export async function verifyStudentSession(req?: Request): Promise<StudentAuthRe
             const supabaseAdmin = getSupabaseAdmin();
             const { data: { user: tokenUser }, error: tokenErr } = await supabaseAdmin.auth.getUser(token);
             if (!tokenErr && tokenUser) {
-              return {
-                authorized: true,
-                user: tokenUser,
-                status: 200
-              };
+              return checkSoftDelete(tokenUser);
             }
           } catch {
             // Continua para tentativa via cookies
@@ -68,11 +102,7 @@ export async function verifyStudentSession(req?: Request): Promise<StudentAuthRe
       const supabaseServer = await createClient();
       const { data: { user: cookieUser }, error: cookieErr } = await supabaseServer.auth.getUser();
       if (!cookieErr && cookieUser) {
-        return {
-          authorized: true,
-          user: cookieUser,
-          status: 200
-        };
+        return checkSoftDelete(cookieUser);
       }
     } catch {
       // Falha ao ler cookies (ex: execução fora de contexto HTTP ou ausência de headers)

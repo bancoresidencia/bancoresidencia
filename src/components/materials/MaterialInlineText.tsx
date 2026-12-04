@@ -9,6 +9,15 @@ interface MaterialInlineTextProps {
   depth?: number;
 }
 
+function escapeHtmlFallback(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function renderKatexHtml(expression: string, displayMode: boolean): string {
   try {
     return katex.renderToString(expression, {
@@ -18,7 +27,7 @@ function renderKatexHtml(expression: string, displayMode: boolean): string {
       trust: false
     });
   } catch {
-    return expression;
+    return escapeHtmlFallback(expression);
   }
 }
 

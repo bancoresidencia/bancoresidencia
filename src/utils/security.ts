@@ -87,14 +87,14 @@ export function extractTrustedClientIpFromHeaders(
     return isValidIpAddress(candidate) ? candidate : null;
   };
 
-  if (isVercel) {
-    const vercelIp = sanitizeIpCandidate(headers.get('x-vercel-forwarded-for')?.split(',')[0]);
-    if (vercelIp) return vercelIp;
-  }
-
   if (trustCf) {
     const cfIp = sanitizeIpCandidate(headers.get('cf-connecting-ip') || headers.get('true-client-ip'));
     if (cfIp) return cfIp;
+  }
+
+  if (isVercel) {
+    const vercelIp = sanitizeIpCandidate(headers.get('x-vercel-forwarded-for')?.split(',')[0]);
+    if (vercelIp) return vercelIp;
   }
 
   if (trustRealIp) {

@@ -519,18 +519,20 @@ export function getAmbassadorStats(userId: string, userName?: string): Ambassado
 }
 
 /**
- * Salva os dados de PIX do embaixador
+ * Não persiste chave PIX (CPF/telefone/e-mail) em localStorage por segurança (LGPD).
+ * Remove eventuais chaves legadas gravadas anteriormente no navegador.
  */
 export function saveAmbassadorPixKey(
   userId: string,
-  key: string,
-  type: 'cpf' | 'email' | 'phone' | 'random'
+  _key: string,
+  _type: 'cpf' | 'email' | 'phone' | 'random'
 ): void {
   if (typeof window !== 'undefined') {
-    localStorage.setItem(
-      `${STORAGE_PREFIX}pix_${userId}`,
-      JSON.stringify({ key: key.trim(), type })
-    );
+    try {
+      localStorage.removeItem(`${STORAGE_PREFIX}pix_${userId}`);
+    } catch {
+      // ignora erro de storage
+    }
   }
 }
 
@@ -560,8 +562,11 @@ export function requestAmbassadorPixWithdrawal(
     };
   }
 
-  const newWithdrawn = parseFloat((stats.withdrawnBalance + amount).toFixed(2));
-  localStorage.setItem(`${STORAGE_PREFIX}withdrawn_${userId}`, newWithdrawn.toString());
+  // Em produção, não grava histórico com chave PIX em localStorage (PII financeiro)
+  if (process.env.NODE_ENV !== 'production') {
+    const newWithdrawn = parseFloat((stats.withdrawnBalance + amount).toFixed(2));
+    localStorage.setItem(`${STORAGE_PREFIX}withdrawn_${userId}`, newWithdrawn.toString());
+  }
 
   const newWithdrawal: AmbassadorWithdrawalRecord = {
     id: 'pix_' + Math.random().toString(36).substring(2, 9),
@@ -572,17 +577,11 @@ export function requestAmbassadorPixWithdrawal(
     status: 'pending'
   };
 
-  const rawWithdrawals = localStorage.getItem(`${STORAGE_PREFIX}withdrawals_${userId}`);
-  let withdrawals: AmbassadorWithdrawalRecord[] = [];
-  if (rawWithdrawals) {
-    try {
-      withdrawals = JSON.parse(rawWithdrawals);
-    } catch {
-      withdrawals = [];
-    }
+  try {
+    localStorage.removeItem(`${STORAGE_PREFIX}withdrawals_${userId}`);
+  } catch {
+    // ignora erro de storage
   }
-  withdrawals.unshift(newWithdrawal);
-  localStorage.setItem(`${STORAGE_PREFIX}withdrawals_${userId}`, JSON.stringify(withdrawals));
 
   return {
     success: true,

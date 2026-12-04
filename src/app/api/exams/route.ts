@@ -1,11 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCertifiedExams, getCertifiedExamsStats } from '@/services/certifiedExamsService';
-import { sanitizePostgrestTerm } from '@/utils/security';
+import { isRateLimited } from '@/lib/rateLimiter';
+import { extractTrustedClientIpFromHeaders, sanitizePostgrestTerm } from '@/utils/security';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: NextRequest) {
   try {
+    const clientIp = extractTrustedClientIpFromHeaders(request.headers);
+    if (await isRateLimited('exams_list_ip', clientIp, 30, 60)) {
+      return NextResponse.json(
+        { success: false, error: 'Muitas consultas de provas oficiais. Aguarde um instante.' },
+        { status: 429, headers: { 'Retry-After': '60' } }
+      );
+    }
     const { searchParams } = new URL(request.url);
 
     // Endpoint de estatísticas rápidas

@@ -5,14 +5,15 @@ import { isRateLimited } from '@/lib/rateLimiter';
 import {
   validateQuestionId,
   UUID_REGEX,
-  isPrivilegedRole,
   extractTrustedClientIp,
   safeErrorMessage
 } from '@/utils/security';
 import { deriveDomainSecret } from '@/utils/serverCrypto';
 import {
+  enforceProQuestionQuota,
   formatWatermarkedResolution,
   getOrFetchCachedQuestion,
+  hasActiveProOrAdminAccess,
   resolveAuthenticatedUser
 } from '@/lib/serverQuestionCache';
 import { isDiscursiveQuestionType, normalizeOfficialAnswerKey } from '@/utils/discursiveResolution';
@@ -184,16 +185,11 @@ export async function POST(req: NextRequest) {
 
     // Verificação de Plano e Elegibilidade (CRÍTICO: executado ANTES de qualquer entrega de gabarito!)
     let isUnlimitedPlan = false;
+    let userRole: string | null = null;
     if (authenticatedUser && profileResult.data) {
       const profile = profileResult.data;
-      const isAdminOrCurator = isPrivilegedRole(profile?.role);
-      const plan = (profile?.subscription_plan || 'free').toLowerCase();
-      const status = profile?.subscription_status || 'inactive';
-      const expiresAt = profile?.subscription_expires_at ? new Date(profile.subscription_expires_at).getTime() : null;
-      const isNotExpired = expiresAt !== null ? expiresAt > now : false;
-      const isProOrPremium = Boolean((plan === 'pro' || plan === 'premium') && status === 'active' && isNotExpired);
-
-      isUnlimitedPlan = isAdminOrCurator || isProOrPremium;
+      userRole = profile?.role ?? null;
+      isUnlimitedPlan = hasActiveProOrAdminAccess(profile);
     }
 
     // Blindagem Anti-Scraping & Paywall: isPrefetch é exclusivo para assinantes Pro/Premium ativos!
@@ -285,6 +281,32 @@ export async function POST(req: NextRequest) {
             { status: 403 }
           );
         }
+      }
+    }
+
+    // Teto humano anti-scraping para Pro/Premium: 100 questões/hora e 800/dia (registra IP em audit_logs)
+    if (authenticatedUser && isUnlimitedPlan && !readOnly) {
+      const quotaCheck = await enforceProQuestionQuota({
+        req,
+        userId: authenticatedUser.id,
+        role: userRole,
+        questionCount: 1,
+        route: '/api/questions/solve'
+      });
+      if (!quotaCheck.allowed) {
+        return NextResponse.json(
+          {
+            success: false,
+            limitReached: true,
+            error: quotaCheck.reason === 'daily'
+              ? 'Limite diário de segurança (800 questões/dia) atingido. Tente novamente amanhã.'
+              : 'Limite horário de segurança (100 questões/hora) atingido. Aguarde antes de continuar.'
+          },
+          {
+            status: 429,
+            headers: { 'Retry-After': quotaCheck.reason === 'daily' ? '3600' : '600' }
+          }
+        );
       }
     }
 

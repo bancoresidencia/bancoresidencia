@@ -19,9 +19,16 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const { user, authorized } = await verifyStudentSession(req);
-    if (!authorized || !user) return NextResponse.json({ error: 'Faça login novamente.' }, { status: 401 });
+    const { user, authorized, status, error: authError } = await verifyStudentSession(req);
+    if (!authorized || !user) return NextResponse.json({ error: authError || 'Faça login novamente.' }, { status: status || 401 });
+    const { isRateLimited } = await import('@/lib/rateLimiter');
+    if (await isRateLimited('checkout_refund_user', user.id, 5, 60)) {
+      return NextResponse.json({ error: 'Muitas solicitações de estorno. Aguarde um minuto.' }, { status: 429, headers: { 'Retry-After': '60' } });
+    }
     const { orderId } = await req.json();
+    if (typeof orderId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(orderId)) {
+      return NextResponse.json({ error: 'Pedido inválido.' }, { status: 400 });
+    }
     const db = getSupabaseAdmin();
     const { data: order } = await db.from('orders').select('id,mp_payment_id,status,guarantee_expires_at,refund_requested_at')
       .eq('user_id',user.id).eq('id',orderId).maybeSingle().throwOnError();

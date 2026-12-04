@@ -53,6 +53,12 @@ export async function POST(req: NextRequest) {
     }
 
     const totalQuestions = totalCount || rows?.length || 0;
+    if (totalQuestions === 0) {
+      return NextResponse.json(
+        { success: false, error: 'Nenhuma questão encontrada para a banca informada.' },
+        { status: 404 }
+      );
+    }
     const specialtyDist: Record<string, number> = {};
     const difficultyDist: Record<string, number> = { 'Fácil': 0, 'Médio': 0, 'Difícil': 0 };
     const temaFrequency: Record<string, number> = {};

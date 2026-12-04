@@ -1,19 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { verifyStudentSession } from '@/lib/supabase/studentAuth';
+import { safeErrorMessage } from '@/utils/security';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(req: NextRequest) {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-      error: authErr
-    } = await supabase.auth.getUser();
-
-    if (authErr || !user) {
-      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    const auth = await verifyStudentSession(req);
+    if (!auth.authorized || !auth.user) {
+      return NextResponse.json({ success: false, error: auth.error || 'Unauthorized' }, { status: auth.status || 401 });
     }
+    const user = auth.user;
+    const supabase = await createClient();
 
     const { searchParams } = new URL(req.url);
     const prefix = searchParams.get('prefix')?.trim();
@@ -35,7 +34,7 @@ export async function GET(req: NextRequest) {
         .order('document_id', { ascending: true });
 
       if (error) {
-        return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+        return NextResponse.json({ success: false, error: safeErrorMessage(error, 'Erro ao consultar anotações.') }, { status: 500 });
       }
 
       const documents: Record<string, unknown[]> = {};
@@ -66,7 +65,7 @@ export async function GET(req: NextRequest) {
         .maybeSingle();
 
       if (error) {
-        return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+        return NextResponse.json({ success: false, error: safeErrorMessage(error, 'Erro ao consultar anotações.') }, { status: 500 });
       }
 
       return NextResponse.json({
@@ -80,7 +79,7 @@ export async function GET(req: NextRequest) {
     // Retorna todos os registros da questão ordenados por tentativa
     const { data, error } = await query.order('attempt_number', { ascending: true });
     if (error) {
-      return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+      return NextResponse.json({ success: false, error: safeErrorMessage(error, 'Erro ao consultar anotações.') }, { status: 500 });
     }
 
     const attempts = data ?? [];
@@ -94,22 +93,18 @@ export async function GET(req: NextRequest) {
       strokes: latestAttempt?.strokes ?? []
     });
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Internal Server Error';
-    return NextResponse.json({ success: false, error: message }, { status: 500 });
+    return NextResponse.json({ success: false, error: safeErrorMessage(err, 'Erro interno ao consultar anotações.') }, { status: 500 });
   }
 }
 
 export async function POST(req: NextRequest) {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-      error: authErr
-    } = await supabase.auth.getUser();
-
-    if (authErr || !user) {
-      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    const auth = await verifyStudentSession(req);
+    if (!auth.authorized || !auth.user) {
+      return NextResponse.json({ success: false, error: auth.error || 'Unauthorized' }, { status: auth.status || 401 });
     }
+    const user = auth.user;
+    const supabase = await createClient();
 
     const body = await req.json();
     const { document_id: rawDocId, attempt_number = 1, strokes } = body;
@@ -144,7 +139,7 @@ export async function POST(req: NextRequest) {
       );
 
     if (upsertErr) {
-      return NextResponse.json({ success: false, error: upsertErr.message }, { status: 500 });
+      return NextResponse.json({ success: false, error: safeErrorMessage(upsertErr, 'Erro ao salvar anotações.') }, { status: 500 });
     }
 
     return NextResponse.json({
@@ -154,7 +149,6 @@ export async function POST(req: NextRequest) {
       count: strokes.length
     });
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Internal Server Error';
-    return NextResponse.json({ success: false, error: message }, { status: 500 });
+    return NextResponse.json({ success: false, error: safeErrorMessage(err, 'Erro interno ao salvar anotações.') }, { status: 500 });
   }
 }

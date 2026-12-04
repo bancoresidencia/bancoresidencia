@@ -60,6 +60,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (currentRequest.status !== 'pending') {
+      return NextResponse.json(
+        { success: false, error: `Esta solicitação de reembolso já foi finalizada (status: ${currentRequest.status}).` },
+        { status: 409 }
+      );
+    }
+
     const now = new Date().toISOString();
     const targetStatus = action === 'approve' ? 'approved' : 'rejected';
 
@@ -69,18 +76,27 @@ export async function POST(req: NextRequest) {
       updated_at: now
     };
 
+    // Guarda atômica contra TOCTOU e reversão de reembolso já aprovado
     const { data: updatedRequest, error: updateErr } = await supabase
       .from('ambassador_refund_requests')
       .update(updates)
       .eq('id', refundRequestId)
+      .eq('status', 'pending')
       .select('id, user_id, valid_referrals_count, status, requested_at, processed_at')
-      .single();
+      .maybeSingle();
 
     if (updateErr) {
       console.error('[AdminRefundProcess] Erro ao processar reembolso:', updateErr);
       return NextResponse.json(
         { success: false, error: 'Falha ao atualizar status da solicitação de reembolso.' },
         { status: 500 }
+      );
+    }
+
+    if (!updatedRequest) {
+      return NextResponse.json(
+        { success: false, error: 'Esta solicitação de reembolso já foi processada por outra operação concorrente.' },
+        { status: 409 }
       );
     }
 

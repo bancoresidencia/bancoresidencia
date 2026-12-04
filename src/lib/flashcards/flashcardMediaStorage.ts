@@ -45,6 +45,12 @@ export async function convertAndUploadFlashcardMedia(
 
   let cleanWebpBuffer: Buffer;
   try {
+    const allowedRasterFormats = new Set(['jpeg', 'png', 'webp', 'gif', 'bmp', 'tiff']);
+    const meta = await sharp(rawBuffer, { limitInputPixels: 40_000_000 }).metadata();
+    if (!meta.format || !allowedRasterFormats.has(meta.format)) {
+      throw new Error('Formato de imagem não suportado.');
+    }
+
     cleanWebpBuffer = await sharp(rawBuffer, { limitInputPixels: 40_000_000 })
       .rotate()
       .resize({

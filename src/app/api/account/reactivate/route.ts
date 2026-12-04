@@ -2,6 +2,9 @@ import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyStudentSession } from '@/lib/supabase/studentAuth';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
+import { isRateLimited } from '@/lib/rateLimiter';
+import { recordAuditEvent } from '@/lib/audit';
+import { extractTrustedClientIpFromHeaders } from '@/utils/security';
 
 /**
  * GET /api/account/reactivate
@@ -9,7 +12,7 @@ import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
  */
 export async function GET(req: NextRequest) {
   try {
-    const { user, authorized } = await verifyStudentSession(req);
+    const { user, authorized } = await verifyStudentSession(req, { allowSoftDeleted: true });
     if (!authorized || !user) {
       return NextResponse.json({ error: 'Sessão inválida.' }, { status: 401 });
     }
@@ -49,6 +52,14 @@ export async function GET(req: NextRequest) {
  */
 export async function POST(req: NextRequest) {
   try {
+    const clientIp = extractTrustedClientIpFromHeaders(req.headers);
+    if (await isRateLimited('account_reactivate_ip', clientIp, 10, 3600)) {
+      return NextResponse.json(
+        { error: 'Muitas tentativas de reativação em pouco tempo. Aguarde antes de tentar novamente.' },
+        { status: 429, headers: { 'Retry-After': '3600' } }
+      );
+    }
+
     const body = (await req.json().catch(() => ({}))) as { token?: unknown };
     const rawToken = typeof body.token === 'string' ? body.token.trim() : '';
     const db = getSupabaseAdmin();
@@ -76,7 +87,7 @@ export async function POST(req: NextRequest) {
       targetUserId = profile.id;
       scheduledFor = profile.deletion_scheduled_for;
     } else {
-      const { user, authorized } = await verifyStudentSession(req);
+      const { user, authorized } = await verifyStudentSession(req, { allowSoftDeleted: true });
       if (!authorized || !user) {
         return NextResponse.json(
           { error: 'Faça login novamente para confirmar a reativação da sua conta.' },
@@ -127,18 +138,20 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    try {
-      await db.from('audit_logs').insert({
-        action: 'lgpd_soft_delete_cancelled',
-        actor_id: targetUserId,
-        metadata: {
-          reactivated_at: new Date().toISOString(),
-          method: rawToken ? 'email_token' : 'login_confirmation',
-        },
-      });
-    } catch {
-      // Não bloqueia reativação
-    }
+    await recordAuditEvent({
+      userId: targetUserId,
+      userRole: 'student',
+      action: 'LGPD_SOFT_DELETE_CANCELLED',
+      entityType: 'user',
+      entityId: targetUserId || 'unknown',
+      newValues: {
+        reactivated_at: new Date().toISOString(),
+        method: rawToken ? 'email_token' : 'login_confirmation',
+      },
+      reason: 'Cancelamento de exclusão e reativação de conta dentro da carência LGPD',
+      ipAddress: clientIp,
+      userAgent: req.headers.get('user-agent'),
+    }).catch(() => {});
 
     return NextResponse.json({
       success: true,

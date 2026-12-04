@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { verifyStudentSession } from '@/lib/supabase/studentAuth';
+import { safeErrorMessage } from '@/utils/security';
 import { SelectedTaxonomy, StudyType } from '@/types/studyTimer';
 
 export const dynamic = 'force-dynamic';
@@ -69,20 +71,17 @@ function pruneDailyActiveMap(
   return Object.fromEntries(validEntries.slice(0, maxDays));
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-      error: authErr
-    } = await supabase.auth.getUser();
-
-    if (authErr || !user) {
+    const auth = await verifyStudentSession(req);
+    if (!auth.authorized || !auth.user) {
       return NextResponse.json(
-        { success: false, authenticated: false },
-        { status: 401 }
+        { success: false, authenticated: false, error: auth.error },
+        { status: auth.status || 401 }
       );
     }
+    const user = auth.user;
+    const supabase = await createClient();
 
     const { data: profile, error: profileErr } = await supabase
       .from('profiles')
@@ -92,7 +91,7 @@ export async function GET() {
 
     if (profileErr) {
       return NextResponse.json(
-        { success: false, error: profileErr.message },
+        { success: false, error: safeErrorMessage(profileErr, 'Erro ao consultar estado do relógio.') },
         { status: 500 }
       );
     }
@@ -128,25 +127,24 @@ export async function GET() {
       activeTimerState: validTimer
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Erro interno ao consultar estado do relógio.';
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: safeErrorMessage(err, 'Erro interno ao consultar estado do relógio.') },
+      { status: 500 }
+    );
   }
 }
 
 export async function POST(req: NextRequest) {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-      error: authErr
-    } = await supabase.auth.getUser();
-
-    if (authErr || !user) {
+    const auth = await verifyStudentSession(req);
+    if (!auth.authorized || !auth.user) {
       return NextResponse.json(
-        { success: false, error: 'Sessão não autenticada.' },
-        { status: 401 }
+        { success: false, error: auth.error || 'Sessão não autenticada.' },
+        { status: auth.status || 401 }
       );
     }
+    const user = auth.user;
+    const supabase = await createClient();
 
     const body = (await req.json()) as TimerStatePostBody;
     const hasDailyUpdate =

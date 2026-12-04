@@ -132,20 +132,26 @@ async function loadQuestions(database: Database, ids: string[]): Promise<Ranking
 async function loadProfilesBatch(database: Database, ids: string[]): Promise<RankingProfile[]> {
   const extended = await database
     .from('profiles')
-    .select('id, name, username, avatar_url, college, specialty_target, graduation_year, state, ranking_opt_out, public_profile_enabled')
+    .select('id, name, username, avatar_url, college, specialty_target, graduation_year, state, ranking_opt_out, public_profile_enabled, deleted_at')
     .in('id', ids);
 
   if (!extended.error && extended.data) {
     return extended.data as unknown as RankingProfile[];
   }
 
-  // Fallback resiliente caso a migração ainda não tenha sido aplicada no remoto
-  const fallback = await database
-    .from('profiles')
-    .select('id, name, avatar_url, college, specialty_target, graduation_year, state')
-    .in('id', ids);
-  if (fallback.error || !fallback.data) throw new Error('Falha ao consultar os perfis do ranking.');
-  return fallback.data as unknown as RankingProfile[];
+  // Fallback permitido estritamente se alguma coluna nova ainda não existir (42703);
+  // em qualquer outro erro transitório, falha fechado (fail-closed) para nunca expor perfis privados/opted-out.
+  if (extended.error?.code === '42703') {
+    const fallback = await database
+      .from('profiles')
+      .select('id, name, username, avatar_url, college, specialty_target, graduation_year, state, ranking_opt_out, public_profile_enabled')
+      .in('id', ids);
+    if (!fallback.error && fallback.data) {
+      return fallback.data as unknown as RankingProfile[];
+    }
+  }
+
+  throw new Error('Falha ao consultar os perfis do ranking.');
 }
 
 async function loadIntegrityFlags(database: Database, leagueMonth: string): Promise<IntegrityFlagRecord[]> {

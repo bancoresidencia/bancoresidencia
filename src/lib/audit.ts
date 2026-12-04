@@ -16,7 +16,11 @@ export interface AuditEventParams {
     | 'SUBSCRIPTION_UPDATE'
     | 'ROLE_UPDATE'
     | 'PAYOUT_PROCESS'
-    | 'REFUND_PROCESS';
+    | 'REFUND_PROCESS'
+    | 'LGPD_SOFT_DELETE_REQUESTED'
+    | 'LGPD_SOFT_DELETE_CANCELLED'
+    | 'LGPD_HARD_DELETE_COMPLETED'
+    | 'SCRAPING_QUOTA_EXCEEDED';
   entityType: 'question' | 'question_report' | 'exam' | 'user' | 'system';
   entityId: string;
   oldValues?: Record<string, unknown> | null;

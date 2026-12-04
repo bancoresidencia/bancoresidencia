@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Script from 'next/script';
+import { usePathname } from 'next/navigation';
 import { Cookie, Settings2, X, Check } from 'lucide-react';
 import { LEGAL_VERSIONS } from '@/config/legal';
 
@@ -129,14 +130,18 @@ export function CookieConsentAndAnalytics({ nonce }: { nonce?: string }) {
     setShowPreferences(false);
   };
 
+  const pathname = usePathname();
+  const isCheckoutRoute = pathname === '/checkout' || pathname?.startsWith('/checkout/');
+
   const canLoadGtm =
     hydrated &&
+    !isCheckoutRoute &&
     Boolean(consent?.analytics || consent?.marketing) &&
     SAFE_GTM_ID_REGEX.test(GTM_ID);
   const canLoadGa =
-    hydrated && Boolean(consent?.analytics) && SAFE_GA_ID_REGEX.test(GA_MEASUREMENT_ID);
+    hydrated && !isCheckoutRoute && Boolean(consent?.analytics) && SAFE_GA_ID_REGEX.test(GA_MEASUREMENT_ID);
   const canLoadMeta =
-    hydrated && Boolean(consent?.marketing) && SAFE_PIXEL_ID_REGEX.test(META_PIXEL_ID);
+    hydrated && !isCheckoutRoute && Boolean(consent?.marketing) && SAFE_PIXEL_ID_REGEX.test(META_PIXEL_ID);
 
   return (
     <>

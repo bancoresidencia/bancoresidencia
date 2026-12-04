@@ -69,17 +69,37 @@ export async function POST(req: NextRequest) {
       updated_at: now.toISOString()
     };
 
+    const VALID_PAID_PLANS = new Set(['pro', 'premium', 'free']);
     if (action === 'grant_pro') {
-      const selectedPlan = plan || 'pro';
-      const days = Number(durationDays) > 0 ? Number(durationDays) : 30;
+      const selectedPlan = typeof plan === 'string' && plan.trim() ? plan.trim().toLowerCase() : 'pro';
+      if (!VALID_PAID_PLANS.has(selectedPlan) || selectedPlan === 'free') {
+        return NextResponse.json(
+          { success: false, error: 'Plano inválido. Permitidos: pro, premium.' },
+          { status: 400 }
+        );
+      }
+      const days = Number(durationDays) > 0 && Number.isFinite(Number(durationDays)) ? Number(durationDays) : 30;
       const targetExpiration = expiresAt ? new Date(expiresAt) : new Date(now.getTime() + days * 86400000);
+      if (Number.isNaN(targetExpiration.getTime())) {
+        return NextResponse.json(
+          { success: false, error: 'Data de expiração inválida.' },
+          { status: 400 }
+        );
+      }
 
       updates.subscription_plan = selectedPlan;
       updates.subscription_status = 'active';
       updates.subscription_started_at = now.toISOString();
       updates.subscription_expires_at = targetExpiration.toISOString();
     } else if (action === 'extend') {
-      const days = Number(durationDays) > 0 ? Number(durationDays) : 30;
+      const currentPlan = String(currentProfile.subscription_plan || 'free').toLowerCase();
+      if (currentPlan === 'free') {
+        return NextResponse.json(
+          { success: false, error: 'Não é possível estender uma assinatura gratuita. Use grant_pro para conceder acesso.' },
+          { status: 400 }
+        );
+      }
+      const days = Number(durationDays) > 0 && Number.isFinite(Number(durationDays)) ? Number(durationDays) : 30;
       const currentExpiry = currentProfile.subscription_expires_at
         ? new Date(currentProfile.subscription_expires_at)
         : now;
@@ -89,7 +109,9 @@ export async function POST(req: NextRequest) {
       updates.subscription_expires_at = newExpiry.toISOString();
       updates.subscription_status = 'active';
     } else if (action === 'cancel') {
+      updates.subscription_plan = 'free';
       updates.subscription_status = 'canceled';
+      updates.subscription_expires_at = now.toISOString();
     } else if (action === 'set_role') {
       if (!role || !['student', 'curator', 'admin'].includes(role)) {
         return NextResponse.json(
@@ -115,20 +137,26 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Mantém auth.users.app_metadata.role sincronizado com public.profiles.role (elimina divergência pós-rebaixamento)
+    // Mantém auth.users.app_metadata sincronizado com public.profiles (role e assinatura)
+    const { data: authUserData, error: getAuthErr } = await supabase.auth.admin.getUserById(userId);
+    const existingAppMeta = (authUserData?.user?.app_metadata || {}) as Record<string, unknown>;
+    const syncedAppMeta: Record<string, unknown> = { ...existingAppMeta };
     if (action === 'set_role' && role) {
-      const { data: authUserData, error: getAuthErr } = await supabase.auth.admin.getUserById(userId);
-      const existingAppMeta = (authUserData?.user?.app_metadata || {}) as Record<string, unknown>;
-      const { error: metaErr } = getAuthErr
-        ? { error: getAuthErr }
-        : await supabase.auth.admin.updateUserById(userId, {
-            app_metadata: {
-              ...existingAppMeta,
-              role
-            }
-          });
+      syncedAppMeta.role = role;
+    } else {
+      syncedAppMeta.subscription_plan = updatedProfile.subscription_plan;
+      syncedAppMeta.subscription_status = updatedProfile.subscription_status;
+      syncedAppMeta.subscription_expires_at = updatedProfile.subscription_expires_at;
+    }
 
-      if (metaErr) {
+    const { error: metaErr } = getAuthErr
+      ? { error: getAuthErr }
+      : await supabase.auth.admin.updateUserById(userId, {
+          app_metadata: syncedAppMeta
+        });
+
+    if (metaErr) {
+      if (action === 'set_role') {
         // Reverte profiles.role para manter consistência entre banco e Auth
         await supabase
           .from('profiles')
@@ -140,6 +168,7 @@ export async function POST(req: NextRequest) {
           { status: 500 }
         );
       }
+      console.warn('[AdminSubscription] Falha não bloqueante ao sincronizar assinatura em app_metadata:', metaErr);
     }
 
     await recordAuditEvent({

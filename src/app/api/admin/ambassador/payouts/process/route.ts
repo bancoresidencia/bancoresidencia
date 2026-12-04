@@ -61,6 +61,29 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (currentWithdrawal.status !== 'pending' && currentWithdrawal.status !== 'processing') {
+      return NextResponse.json(
+        { success: false, error: `Este saque já foi finalizado (status: ${currentWithdrawal.status}).` },
+        { status: 409 }
+      );
+    }
+
+    if (action === 'complete' && receiptUrl) {
+      let validReceiptUrl = false;
+      try {
+        const parsedReceipt = new URL(receiptUrl);
+        validReceiptUrl = parsedReceipt.protocol === 'https:';
+      } catch {
+        validReceiptUrl = false;
+      }
+      if (!validReceiptUrl) {
+        return NextResponse.json(
+          { success: false, error: 'A URL do comprovante deve utilizar o protocolo HTTPS.' },
+          { status: 400 }
+        );
+      }
+    }
+
     const now = new Date().toISOString();
     const targetStatus = action === 'complete' ? 'completed' : 'rejected';
     const finalNotes = adminNotes || (action === 'complete' ? 'Saque liquidado com sucesso via PIX.' : 'Saque rejeitado pela administração.');
@@ -76,18 +99,27 @@ export async function POST(req: NextRequest) {
       updates.receipt_url = receiptUrl;
     }
 
+    // Guarda atômica contra TOCTOU e reversão de estado terminal (impede double-spend por re-crédito)
     const { data: updatedWithdrawal, error: updateErr } = await supabase
       .from('ambassador_withdrawals')
       .update(updates)
       .eq('id', withdrawalId)
+      .in('status', ['pending', 'processing'])
       .select('id, user_id, amount, pix_key, pix_key_type, status, receipt_url, admin_notes, requested_at, processed_at')
-      .single();
+      .maybeSingle();
 
     if (updateErr) {
       console.error('[AdminPayoutProcess] Erro ao processar saque:', updateErr);
       return NextResponse.json(
         { success: false, error: 'Falha ao atualizar status do saque.' },
         { status: 500 }
+      );
+    }
+
+    if (!updatedWithdrawal) {
+      return NextResponse.json(
+        { success: false, error: 'Este saque já foi processado por outra operação concorrente.' },
+        { status: 409 }
       );
     }
 

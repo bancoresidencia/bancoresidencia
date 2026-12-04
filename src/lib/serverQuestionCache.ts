@@ -4,6 +4,9 @@ import { createClient as createSupabaseServerClient } from '@/lib/supabase/serve
 import { findCanonicalQuestionByIdOrCode } from '@/services/canonicalQuestionStore';
 import { injectZeroWidthWatermark } from '@/utils/watermark';
 import { sanitizeMedicalText, unpackStructuredCommentary } from '@/utils/textSanitizer';
+import { isRateLimitedByAmount } from '@/lib/rateLimiter';
+import { recordAuditEvent } from '@/lib/audit';
+import { extractTrustedClientIpFromHeaders, isPrivilegedRole } from '@/utils/security';
 
 export interface CachedQuestionData {
   id: string;
@@ -124,28 +127,44 @@ export async function resolveAuthenticatedUser(
   req: NextRequest,
   supabaseAdmin: SupabaseClient
 ): Promise<{ id: string } | null> {
+  let userId: string | null = null;
   const authHeader = req.headers.get('authorization');
   if (authHeader && authHeader.startsWith('Bearer ')) {
     const token = authHeader.substring(7).trim();
     if (token.length > 20) {
       const { data: { user: authUser } } = await supabaseAdmin.auth.getUser(token);
       if (authUser) {
-        return { id: authUser.id };
+        userId = authUser.id;
       }
     }
   }
 
-  try {
-    const supabaseServer = await createSupabaseServerClient();
-    const { data: { user: cookieUser } } = await supabaseServer.auth.getUser();
-    if (cookieUser) {
-      return { id: cookieUser.id };
+  if (!userId) {
+    try {
+      const supabaseServer = await createSupabaseServerClient();
+      const { data: { user: cookieUser } } = await supabaseServer.auth.getUser();
+      if (cookieUser) {
+        userId = cookieUser.id;
+      }
+    } catch {
+      // visitante não autenticado
     }
-  } catch {
-    // visitante não autenticado
   }
 
-  return null;
+  if (!userId) return null;
+
+  try {
+    const { data: profile } = await supabaseAdmin
+      .from('profiles')
+      .select('deleted_at')
+      .eq('id', userId)
+      .maybeSingle();
+    if (profile?.deleted_at) return null;
+  } catch {
+    // segue caso coluna não exista em ambiente local legado
+  }
+
+  return { id: userId };
 }
 
 /**
@@ -187,4 +206,76 @@ export function formatWatermarkedResolution(
   });
 
   return { commentary, options };
+}
+
+export const PRO_HOURLY_QUESTION_LIMIT = 100;
+export const PRO_DAILY_QUESTION_LIMIT = 800;
+
+export function hasActiveProOrAdminAccess(profile: {
+  role?: string | null;
+  subscription_plan?: string | null;
+  subscription_status?: string | null;
+  subscription_expires_at?: string | null;
+} | null | undefined): boolean {
+  if (!profile) return false;
+  if (isPrivilegedRole(profile.role)) return true;
+  const plan = (profile.subscription_plan || 'free').toLowerCase();
+  const expiresAt = profile.subscription_expires_at ? Date.parse(profile.subscription_expires_at) : 0;
+  return (plan === 'pro' || plan === 'premium') && profile.subscription_status === 'active' && expiresAt > Date.now();
+}
+
+/**
+ * Teto humano anti-scraping para assinantes Pro/Premium (100/hora e 800/dia),
+ * contabilizado por questão entregue e compartilhado entre /solve e /solve-batch.
+ * Registra IP, User-Agent e contagem em audit_logs quando o teto é excedido.
+ */
+export async function enforceProQuestionQuota(params: {
+  req: NextRequest;
+  userId: string;
+  role?: string | null;
+  questionCount: number;
+  route: '/api/questions/solve' | '/api/questions/solve-batch';
+}): Promise<{ allowed: boolean; reason?: 'hourly' | 'daily' }> {
+  if (isPrivilegedRole(params.role)) {
+    return { allowed: true };
+  }
+
+  const now = new Date();
+  const hourBucket = now.toISOString().slice(0, 13); // YYYY-MM-DDTHH (UTC)
+  const dayBucket = now.toISOString().slice(0, 10);  // YYYY-MM-DD (UTC)
+  const delta = Math.max(1, Math.trunc(params.questionCount));
+
+  const [hourlyExceeded, dailyExceeded] = await Promise.all([
+    isRateLimitedByAmount('pro_q_hour', `${params.userId}:${hourBucket}`, PRO_HOURLY_QUESTION_LIMIT, 3600, delta, 'memory'),
+    isRateLimitedByAmount('pro_q_day', `${params.userId}:${dayBucket}`, PRO_DAILY_QUESTION_LIMIT, 86400, delta, 'memory')
+  ]);
+
+  if (!hourlyExceeded && !dailyExceeded) {
+    return { allowed: true };
+  }
+
+  const reason = dailyExceeded ? 'daily' : 'hourly';
+  const clientIp = extractTrustedClientIpFromHeaders(params.req.headers);
+
+  await recordAuditEvent({
+    userId: params.userId,
+    userRole: params.role || 'student',
+    action: 'SCRAPING_QUOTA_EXCEEDED',
+    entityType: 'user',
+    entityId: params.userId,
+    newValues: {
+      route: params.route,
+      reason,
+      requestedQuestions: delta,
+      hourlyLimit: PRO_HOURLY_QUESTION_LIMIT,
+      dailyLimit: PRO_DAILY_QUESTION_LIMIT,
+      hourBucket,
+      dayBucket
+    },
+    reason: `Bloqueio anti-scraping (${reason === 'daily' ? '800/dia' : '100/hora'}) em ${params.route}`,
+    ipAddress: clientIp,
+    userAgent: params.req.headers.get('user-agent')
+  }).catch(() => {});
+
+  return { allowed: false, reason };
 }

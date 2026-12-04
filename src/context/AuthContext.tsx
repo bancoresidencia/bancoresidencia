@@ -555,7 +555,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (typeof window !== 'undefined') {
           try {
             if (next) {
-              localStorage.setItem(STORAGE_CACHED_USER_KEY, JSON.stringify(next));
+              const {
+                phone: _omittedPhone,
+                role: _omittedRole,
+                subscriptionPlan: _omittedPlan,
+                subscriptionStatus: _omittedStatus,
+                subscriptionExpiresAt: _omittedExpires,
+                ...safeCachedUser
+              } = next;
+              void _omittedPhone;
+              void _omittedRole;
+              void _omittedPlan;
+              void _omittedStatus;
+              void _omittedExpires;
+              localStorage.setItem(STORAGE_CACHED_USER_KEY, JSON.stringify(safeCachedUser));
             } else {
               localStorage.removeItem(STORAGE_CACHED_USER_KEY);
             }
@@ -572,7 +585,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const profileResponse = await resolveWithTimeout(
         supabase
           .from('profiles')
-          .select('*')
+          .select(
+            'id, name, role, avatar_url, specialty_target, college, graduation_year, daily_goal, phone, state, target_exam_name, target_exam_date, preferences, subscription_plan, subscription_status, subscription_duration, subscription_expires_at, guarantee_expires_at, referral_code, referred_by_code, created_at'
+          )
           .eq('id', supabaseUser.id)
           .maybeSingle(),
         AUTH_PROFILE_TIMEOUT_MS
@@ -699,7 +714,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (cached) {
           const parsed = JSON.parse(cached);
           if (parsed && typeof parsed === 'object' && parsed.id) {
-            setUser(parsed as UserAccount);
+            setUser({
+              ...(parsed as UserAccount),
+              role: 'student',
+              subscriptionPlan: 'free',
+              subscriptionStatus: 'inactive',
+              subscriptionExpiresAt: undefined
+            });
             setIsLoading(false);
           }
         }

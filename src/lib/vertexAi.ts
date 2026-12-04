@@ -145,17 +145,14 @@ async function getGoogleCloudAccessToken(creds: VertexAiCredentials): Promise<st
 export async function callVertexAi(params: VertexCallParams): Promise<VertexCallResult> {
   const creds = getVertexCredentials();
 
-  const fullPromptForStudio = params.systemInstruction
-    ? `${params.systemInstruction}\n\n${params.prompt}`
-    : params.prompt;
-
-  // FALLBACK SEGURO: se ainda não configurou as credenciais GCP, roda via AI Studio gratuito
+  // FALLBACK SEGURO: se ainda não configurou as credenciais GCP, roda via AI Studio gratuito mantendo systemInstruction isolado
   if (!creds) {
     console.warn('[VertexAI] Credenciais GCP não configuradas no .env.local. Executando fallback via Google AI Studio...');
     try {
-      const studioContent = await callGeminiAi(fullPromptForStudio, {
+      const studioContent = await callGeminiAi(params.prompt, {
         temperature: params.temperature ?? 0.2,
-        responseMimeType: params.responseMimeType
+        responseMimeType: params.responseMimeType,
+        systemInstruction: params.systemInstruction
       });
       return {
         success: true,
@@ -236,9 +233,10 @@ export async function callVertexAi(params: VertexCallParams): Promise<VertexCall
       console.error(`[VertexAI] Erro HTTP ${response.status}:`, errText);
       
       console.warn('[VertexAI] Ativando fallback para Google AI Studio...');
-      const fallbackContent = await callGeminiAi(fullPromptForStudio, {
+      const fallbackContent = await callGeminiAi(params.prompt, {
         temperature: params.temperature ?? 0.2,
-        responseMimeType: params.responseMimeType
+        responseMimeType: params.responseMimeType,
+        systemInstruction: params.systemInstruction
       });
       return {
         success: true,
@@ -268,9 +266,10 @@ export async function callVertexAi(params: VertexCallParams): Promise<VertexCall
     console.error('[VertexAI] Falha na execução:', errorMsg);
 
     try {
-      const fallbackContent = await callGeminiAi(fullPromptForStudio, {
+      const fallbackContent = await callGeminiAi(params.prompt, {
         temperature: params.temperature ?? 0.2,
-        responseMimeType: params.responseMimeType
+        responseMimeType: params.responseMimeType,
+        systemInstruction: params.systemInstruction
       });
       return {
         success: true,

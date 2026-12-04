@@ -3,6 +3,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { verifyStudentSession } from '@/lib/supabase/studentAuth';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
 import { createClient } from '@/lib/supabase/server';
+import { isRateLimited } from '@/lib/rateLimiter';
+import { recordAuditEvent } from '@/lib/audit';
+import { extractTrustedClientIpFromHeaders } from '@/utils/security';
 import { LEGAL_ENTITY, LEGAL_VERSIONS } from '@/config/legal';
 import { sendAccountDeletionConfirmationEmail } from '@/services/resendEmailService';
 
@@ -16,9 +19,19 @@ import { sendAccountDeletionConfirmationEmail } from '@/services/resendEmailServ
  */
 export async function POST(req: NextRequest) {
   try {
-    const { user, authorized } = await verifyStudentSession(req);
+    const { user, authorized, status, error: authError } = await verifyStudentSession(req);
     if (!authorized || !user) {
-      return NextResponse.json({ error: 'Sessão inválida. Faça login novamente.' }, { status: 401 });
+      return NextResponse.json(
+        { error: authError || 'Sessão inválida. Faça login novamente.' },
+        { status: status || 401 }
+      );
+    }
+
+    if (await isRateLimited('account_delete', user.id, 3, 3600)) {
+      return NextResponse.json(
+        { error: 'Muitas solicitações de exclusão em pouco tempo. Aguarde antes de tentar novamente.' },
+        { status: 429, headers: { 'Retry-After': '3600' } }
+      );
     }
 
     const body = (await req.json().catch(() => ({}))) as { confirmText?: unknown };
@@ -41,9 +54,16 @@ export async function POST(req: NextRequest) {
 
     const { data: profile } = await db
       .from('profiles')
-      .select('full_name, email')
+      .select('name, email, deleted_at')
       .eq('id', user.id)
       .maybeSingle();
+
+    if (profile?.deleted_at) {
+      return NextResponse.json(
+        { error: 'Esta conta já possui uma solicitação de exclusão ativa.' },
+        { status: 409 }
+      );
+    }
 
     const { error: updateErr } = await db
       .from('profiles')
@@ -63,20 +83,22 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Auditoria sem PII direta
-    try {
-      await db.from('audit_logs').insert({
-        action: 'lgpd_soft_delete_requested',
-        actor_id: user.id,
-        metadata: {
-          deleted_at: now.toISOString(),
-          deletion_scheduled_for: scheduledFor.toISOString(),
-          grace_days: LEGAL_VERSIONS.deletionGraceDays,
-        },
-      });
-    } catch {
-      // Não bloqueia fluxo se tabela de auditoria diferir em ambiente local
-    }
+    // Auditoria canônica sem PII direta
+    await recordAuditEvent({
+      userId: user.id,
+      userRole: 'student',
+      action: 'LGPD_SOFT_DELETE_REQUESTED',
+      entityType: 'user',
+      entityId: user.id,
+      newValues: {
+        deleted_at: now.toISOString(),
+        deletion_scheduled_for: scheduledFor.toISOString(),
+        grace_days: LEGAL_VERSIONS.deletionGraceDays,
+      },
+      reason: 'Solicitação de exclusão de conta (LGPD Art. 18, VI)',
+      ipAddress: extractTrustedClientIpFromHeaders(req.headers),
+      userAgent: req.headers.get('user-agent'),
+    }).catch(() => {});
 
     // Envia e-mail de confirmação com link de cancelamento (via Resend)
     const appOrigin = (process.env.NEXT_PUBLIC_APP_URL || LEGAL_ENTITY.siteUrl).replace(/\/$/, '');
@@ -87,7 +109,7 @@ export async function POST(req: NextRequest) {
     if (recipientEmail) {
       const dispatch = await sendAccountDeletionConfirmationEmail({
         to: recipientEmail,
-        userName: profile?.full_name || (user.user_metadata?.name as string | undefined),
+        userName: profile?.name || (user.user_metadata?.name as string | undefined),
         cancelUrl,
         scheduledDeletionDateIso: scheduledFor.toISOString(),
       });

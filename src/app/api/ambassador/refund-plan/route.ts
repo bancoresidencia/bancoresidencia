@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyStudentSession } from '@/lib/supabase/studentAuth';
 import { requestBackendPlanRefund } from '@/services/ambassadorService';
+import { isRateLimited } from '@/lib/rateLimiter';
 import { safeErrorMessage } from '@/utils/security';
 
 export async function POST(req: NextRequest) {
@@ -10,12 +11,19 @@ export async function POST(req: NextRequest) {
 
     if (!auth.authorized || !authUser) {
       return NextResponse.json(
-        { error: 'Acesso não autorizado: faça login para solicitar o reembolso.', success: false },
-        { status: 401 }
+        { error: auth.error || 'Acesso não autorizado: faça login para solicitar o reembolso.', success: false },
+        { status: auth.status || 401 }
       );
     }
 
     const effectiveUserId = authUser.id;
+    if (await isRateLimited('ambassador_refund_user', effectiveUserId, 5, 60)) {
+      return NextResponse.json(
+        { error: 'Muitas solicitações em pouco tempo. Aguarde um minuto.', success: false },
+        { status: 429, headers: { 'Retry-After': '60' } }
+      );
+    }
+
     const res = await requestBackendPlanRefund(effectiveUserId);
 
     if (!res.success) {

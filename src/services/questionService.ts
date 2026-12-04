@@ -196,12 +196,20 @@ export function buildClinicalFilterClauses(filters: ExtendedFilterState): Clinic
     if (focoList) orParts.push(`foco.in.(${focoList})`);
   }
   if (standaloneSubfocos.size > 0) {
-    const subList = Array.from(standaloneSubfocos).map((s) => `"${s}"`).join(',');
-    orParts.push(`subfoco.in.(${subList})`);
+    const subList = Array.from(standaloneSubfocos)
+      .map((s) => sanitizePostgrestQuotedValue(s))
+      .filter(Boolean)
+      .map((s) => `"${s}"`)
+      .join(',');
+    if (subList) orParts.push(`subfoco.in.(${subList})`);
   }
   if (selectedSubSubfocos.size > 0) {
-    const ssList = Array.from(selectedSubSubfocos).map((ss) => `"${ss}"`).join(',');
-    orParts.push(`sub_subfoco.in.(${ssList})`);
+    const ssList = Array.from(selectedSubSubfocos)
+      .map((ss) => sanitizePostgrestQuotedValue(ss))
+      .filter(Boolean)
+      .map((ss) => `"${ss}"`)
+      .join(',');
+    if (ssList) orParts.push(`sub_subfoco.in.(${ssList})`);
   }
 
   return {
