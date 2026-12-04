@@ -32,7 +32,7 @@ export async function requestStudyQuestions<Result>(request: StudyRequest, signa
   const body = JSON.stringify({ ...request, filters });
   const load = () => fetch('/api/questions', {
     method: 'POST', headers, signal, body,
-    credentials: isPublicCount ? 'omit' : 'same-origin'
+    credentials: 'same-origin'
   });
   const response = await load().catch((error: unknown) => {
     if (signal?.aborted) throw error;
