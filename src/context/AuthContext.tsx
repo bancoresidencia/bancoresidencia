@@ -586,7 +586,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         supabase
           .from('profiles')
           .select(
-            'id, name, role, avatar_url, specialty_target, college, graduation_year, daily_goal, phone, state, target_exam_name, target_exam_date, preferences, subscription_plan, subscription_status, subscription_duration, subscription_expires_at, guarantee_expires_at, referral_code, referred_by_code, created_at'
+            'id, name, role, avatar_url, specialty_target, college, graduation_year, daily_goal, accuracy_goal, phone, state, target_exam_name, target_exam_date, preferences, subscription_plan, subscription_status, subscription_duration, subscription_expires_at, guarantee_expires_at, referral_code, referred_by_code, created_at'
           )
           .eq('id', supabaseUser.id)
           .maybeSingle(),
