@@ -672,7 +672,10 @@ export const LandingIntroSection: React.FC<LandingIntroSectionProps> = React.mem
             >
               {/* Título Principal com Troca Automática */}
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[62px] xl:text-[68px] font-black tracking-[-0.035em] text-zinc-950 dark:text-white overflow-visible text-center">
-                <span className="block pt-1 pb-0.5 px-2 text-[var(--primary-color)] overflow-visible">
+                <span
+                  className="block pt-1 pb-0.5 px-2 overflow-visible transition-colors duration-300"
+                  style={{ color: activePillar.glowColor }}
+                >
                   {activePillar.headlineLines.map((line, idx) => (
                     <span key={idx} className="block leading-[1.06] sm:leading-[1.04]">
                       {line}
