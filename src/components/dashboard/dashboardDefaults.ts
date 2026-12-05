@@ -35,13 +35,24 @@ export const DEFAULT_HOME_CARDS: DashboardCardConfig[] = [
     settings: { showIcons: true, showDetails: true, compactMode: false }
   },
   {
+    id: 'home_ultima_sessao',
+    title: 'Última Sessão e Listas',
+    colSpan: 12,
+    minColSpan: 6,
+    minHeight: 65,
+    maxHeight: 420,
+    order: 3,
+    isVisible: true,
+    settings: { showIcons: true, showDetails: true, compactMode: false }
+  },
+  {
     id: 'home_percentil',
     title: 'Percentil TRI & Ranking',
     colSpan: 4,
     minColSpan: 3,
     minHeight: 65,
     maxHeight: 320,
-    order: 3,
+    order: 4,
     isVisible: true,
     settings: { showIcons: true, showDetails: true, compactMode: false }
   },
@@ -52,7 +63,7 @@ export const DEFAULT_HOME_CARDS: DashboardCardConfig[] = [
     minColSpan: 4,
     minHeight: 65,
     maxHeight: 340,
-    order: 4,
+    order: 5,
     isVisible: true,
     settings: { showIcons: true, showDetails: true, compactMode: false }
   },
@@ -63,7 +74,7 @@ export const DEFAULT_HOME_CARDS: DashboardCardConfig[] = [
     minColSpan: 3,
     minHeight: 65,
     maxHeight: 1200,
-    order: 5,
+    order: 6,
     isVisible: true,
     settings: { showIcons: true, showDetails: true, compactMode: false }
   },
@@ -74,7 +85,7 @@ export const DEFAULT_HOME_CARDS: DashboardCardConfig[] = [
     minColSpan: 4,
     minHeight: 65,
     maxHeight: 600,
-    order: 6,
+    order: 7,
     isVisible: true,
     settings: { showIcons: true, showDetails: true, compactMode: false }
   },
@@ -85,7 +96,7 @@ export const DEFAULT_HOME_CARDS: DashboardCardConfig[] = [
     minColSpan: 4,
     minHeight: 65,
     maxHeight: 700,
-    order: 7,
+    order: 8,
     isVisible: true,
     settings: { showIcons: true, showDetails: true, compactMode: false }
   },
@@ -96,7 +107,7 @@ export const DEFAULT_HOME_CARDS: DashboardCardConfig[] = [
     minColSpan: 3,
     minHeight: 65,
     maxHeight: 350,
-    order: 8,
+    order: 9,
     isVisible: false,
     settings: { showIcons: true, showDetails: true, compactMode: false }
   },
@@ -107,7 +118,7 @@ export const DEFAULT_HOME_CARDS: DashboardCardConfig[] = [
     minColSpan: 3,
     minHeight: 65,
     maxHeight: 360,
-    order: 9,
+    order: 10,
     isVisible: false,
     settings: { showIcons: true, showDetails: true, compactMode: false }
   }

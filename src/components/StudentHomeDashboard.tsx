@@ -23,6 +23,8 @@ import {
   CalendarDays,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
+  BookOpen,
   AlertTriangle,
   RotateCcw,
   Layers,
@@ -186,7 +188,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
     toggleVisibility,
     restoreDefaults,
     autoConformLayout,
-  } = useDashboardLayout('bancoresidencia_layout_home_v11', DEFAULT_HOME_CARDS);
+  } = useDashboardLayout('bancoresidencia_layout_home_v12', DEFAULT_HOME_CARDS);
 
   // Fonte única da verdade para personalização (sincronizada globalmente com o ThemeContext)
   const isCustomizing = Boolean(isDashboardCustomizing);
@@ -202,6 +204,17 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
 
   // Período ativo do card de Aproveitamento (Geral vs Últimos 7 Dias)
   const [accuracyPeriod, setAccuracyPeriod] = useState<'geral' | '7d'>('geral');
+  const [showRecentSessions, setShowRecentSessions] = useState(false);
+
+  const sortedRecentLists = useMemo(() => {
+    if (!allLists || allLists.length === 0) return [];
+    return [...allLists].sort((a, b) => {
+      const timeA = new Date(a.updatedAt || a.createdAt || 0).getTime();
+      const timeB = new Date(b.updatedAt || b.createdAt || 0).getTime();
+      if (timeB !== timeA) return timeB - timeA;
+      return (b.inProgress ? 1 : 0) - (a.inProgress ? 1 : 0);
+    });
+  }, [allLists]);
 
   // Cálculo das métricas dinâmicas por período (Geral vs 7 Dias)
   const periodStats = React.useMemo(() => {
@@ -3100,9 +3113,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                           variant="primary"
                           size="sm"
                           onClick={() => {
-                            if (activeCaderno) {
-                              onContinueList(activeCaderno);
-                            } else if (currentOfficialExam?.status === 'em_andamento') {
+                            if (currentOfficialExam?.status === 'em_andamento') {
                               handleLaunchOfficialExam(
                                 currentOfficialExam.institution,
                                 currentOfficialExam.year,
@@ -3115,28 +3126,36 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                           leftIcon={<Play className="w-3.5 h-3.5 fill-current" />}
                           className="font-bold text-xs sm:text-sm px-4 py-2 shadow-xs hover:opacity-95 active:scale-[0.98] transition-all"
                           title={
-                            activeCaderno
-                              ? `Continuar caderno: ${activeCaderno.title}`
-                              : currentOfficialExam?.status === 'em_andamento'
-                                ? `Continuar prova: ${currentOfficialExam.institution} ${currentOfficialExam.year}`
-                                : 'Ir direto para o Banco de Questões'
+                            currentOfficialExam?.status === 'em_andamento'
+                              ? `Continuar prova: ${currentOfficialExam.institution} ${currentOfficialExam.year}`
+                              : 'Ir direto para o Banco de Questões'
                           }
                         >
-                          {activeCaderno
-                            ? 'Continuar Caderno'
-                            : currentOfficialExam?.status === 'em_andamento'
-                              ? `Continuar ${currentOfficialExam.institution}`
-                              : 'Resolver Questões'}
+                          {currentOfficialExam?.status === 'em_andamento'
+                            ? `Continuar ${currentOfficialExam.institution}`
+                            : 'Resolver Questões'}
                         </Button>
 
                         <Button
                           variant="outline"
                           size="sm"
                           onClick={() => onNavigate('resumos')}
-                          className="font-semibold text-xs px-3.5 py-2 hidden sm:inline-flex"
-                          title="Acessar materiais de apoio e resumos teóricos"
+                          leftIcon={<BookOpen className="w-3.5 h-3.5" />}
+                          className="font-semibold text-xs px-3.5 py-2 bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 shadow-2xs"
+                          title="Acessar Materiais de Estudo"
                         >
-                          Materiais de Apoio
+                          Materiais
+                        </Button>
+
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => onNavigate('flashcards')}
+                          leftIcon={<Zap className="w-3.5 h-3.5" />}
+                          className="font-semibold text-xs px-3.5 py-2 bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 shadow-2xs"
+                          title="Acessar Flashcards"
+                        >
+                          Flashcards
                         </Button>
                       </div>
                     </div>
@@ -3446,39 +3465,54 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
 
                     <div className="h-20 sm:h-22 flex items-end justify-between gap-1.5 pt-1.5 pb-1 px-0.5">
                       {weeklyDays.map((day, idx) => {
-                        const maxVolume = Math.max(dailyGoal || 30, ...weeklyDays.map((d) => d.answered));
-                        const heightPercent = day.answered > 0 ? Math.min(100, Math.max(14, Math.round((day.answered / maxVolume) * 100))) : 0;
+                        const goalTarget = Math.max(1, dailyGoal || 30);
+                        const isGoalMet = day.answered >= goalTarget;
+                        const heightPercent = day.answered > 0 ? Math.min(100, Math.max(14, Math.round((day.answered / goalTarget) * 100))) : 0;
 
                         return (
                           <div key={idx} className="flex-1 flex flex-col items-center h-full justify-end group relative cursor-default">
                             {/* Tooltip com quantidade e data ao passar o mouse */}
                             <div className={`absolute bottom-full hidden group-hover:block pointer-events-none bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-[10px] font-bold font-sans px-2 py-0.5 rounded-md shadow-md z-20 w-max max-w-[42cqw] whitespace-normal ${idx < 3 ? 'left-0' : idx > 3 ? 'right-0' : 'left-1/2 -translate-x-1/2'}`}>
-                              {day.answered} Q • {day.dateFormatted}
+                              {day.answered}/{goalTarget} Q • {day.dateFormatted}
                             </div>
 
                             {/* Micro-contagem minimalista acima da barra */}
                             <span
                               className={`text-[10px] font-sans tabular-nums leading-none mb-1 ${day.answered > 0
-                                ? day.isToday
+                                ? day.isToday || isGoalMet
                                   ? 'font-bold'
                                   : 'font-semibold text-zinc-700 dark:text-zinc-300'
                                 : 'text-zinc-400 dark:text-zinc-600 select-none'
                                 }`}
-                              style={day.isToday && day.answered > 0 ? { color: primaryTextSafe } : undefined}
+                              style={(day.isToday || isGoalMet) && day.answered > 0 ? { color: primaryTextSafe } : undefined}
                             >
                               {day.answered > 0 ? day.answered : ''}
                             </span>
 
-                            {/* Barra com acabamento limpo e linha base sutil nos dias sem questões */}
-                            <div className="w-full max-w-[22px] sm:max-w-[26px] bg-zinc-100/80 dark:bg-zinc-800/35 rounded-xl overflow-hidden flex flex-col justify-end flex-1 p-0.5 border border-zinc-200/40 dark:border-zinc-800/60 group-hover:border-zinc-300/70 dark:group-hover:border-zinc-700/70 transition-colors">
+                            {/* Barra com acabamento limpo e destaque com brilho quando atinge a meta */}
+                            <div
+                              className={`w-full max-w-[22px] sm:max-w-[26px] bg-zinc-100/80 dark:bg-zinc-800/35 rounded-xl overflow-hidden flex flex-col justify-end flex-1 p-0.5 border transition-all ${
+                                isGoalMet
+                                  ? 'border-zinc-300/80 dark:border-zinc-700/80'
+                                  : 'border-zinc-200/40 dark:border-zinc-800/60 group-hover:border-zinc-300/70 dark:group-hover:border-zinc-700/70'
+                              }`}
+                              style={
+                                isGoalMet && accentConfig.primaryHex
+                                  ? { boxShadow: `0 0 10px ${accentConfig.primaryHex}33` }
+                                  : undefined
+                              }
+                            >
                               {day.answered > 0 ? (
                                 <div
-                                  className={`w-full rounded-lg transition-all duration-500 ease-out ${day.isToday ? 'shadow-xs' : ''}`}
+                                  className={`w-full rounded-lg transition-all duration-500 ease-out ${isGoalMet ? 'brightness-110' : day.isToday ? 'shadow-xs' : ''}`}
                                   style={{
                                     height: `${heightPercent}%`,
-                                    backgroundColor: day.isToday
+                                    backgroundColor: day.isToday || isGoalMet
                                       ? accentConfig.primaryHex
-                                      : (accentConfig.primaryHex ? `${accentConfig.primaryHex}cc` : undefined)
+                                      : (accentConfig.primaryHex ? `${accentConfig.primaryHex}cc` : undefined),
+                                    boxShadow: isGoalMet && accentConfig.primaryHex
+                                      ? `0 0 12px ${accentConfig.primaryHex}80, inset 0 1px 2px rgba(255,255,255,0.45)`
+                                      : undefined
                                   }}
                                 />
                               ) : (
@@ -3800,6 +3834,181 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
               </FigmaCardWrapper>
             );
           }
+          if (cardConfig.id === 'home_ultima_sessao') {
+            const latestItem = sortedRecentLists[0] || null;
+            const extraItems = sortedRecentLists.slice(1, 5);
+            const isSessionItem = (item: QuestionList) =>
+              item.title.startsWith('Sessão ·') || item.title.startsWith('Sessão ');
+
+            return (
+              <FigmaCardWrapper
+                compactIcon={<Layers aria-hidden="true" />}
+                compactContent={
+                  <>
+                    <strong className="truncate">{latestItem ? latestItem.title : 'Nenhuma sessão'}</strong>
+                    {latestItem && (
+                      <small className="tabular-nums">
+                        {latestItem.completedQuestions}/{latestItem.totalQuestions} questões
+                      </small>
+                    )}
+                  </>
+                }
+                summary={latestItem ? latestItem.title : 'Sem sessões recentes'}
+                key={cardConfig.id}
+                config={cardConfig}
+                className={`self-stretch ${!isCustomizing ? 'bento-stagger-item' : ''}`}
+                isCustomizing={isCustomizing}
+                isSelected={selectedCardId === cardConfig.id}
+                onSelect={(id) => setSelectedCardId(id)}
+                onUpdateSettings={updateCardSettings}
+                onToggleVisibility={toggleVisibility}
+              >
+                <div
+                  style={staggerStyle}
+                  onClick={() => {
+                    if (extraItems.length > 0) {
+                      setShowRecentSessions((prev) => !prev);
+                    }
+                  }}
+                  className={`bento-card bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)] rounded-2xl p-3.5 sm:p-4 shadow-xs flex flex-col gap-3 transition-colors ${
+                    extraItems.length > 0 ? 'cursor-pointer hover:border-zinc-300 dark:hover:border-zinc-700' : ''
+                  }`}
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div
+                        className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border border-zinc-200/70 dark:border-zinc-800/80 shadow-2xs"
+                        style={{
+                          backgroundColor: accentConfig.bgRgba,
+                          color: accentConfig.primaryHex
+                        }}
+                      >
+                        <Layers className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                            {latestItem
+                              ? isSessionItem(latestItem)
+                                ? 'Última Sessão'
+                                : 'Última Lista'
+                              : 'Retomar Estudo'}
+                          </span>
+                          {latestItem && (
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 tabular-nums">
+                              {latestItem.completedQuestions}/{latestItem.totalQuestions} questões ({latestItem.progressPercentage}%)
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-sm font-bold text-zinc-900 dark:text-white truncate mt-0.5">
+                          {latestItem
+                            ? latestItem.title
+                            : 'Inicie uma resolução em Questões para salvar sua sessão automaticamente'}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 flex-wrap shrink-0">
+                      {latestItem ? (
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onContinueList(latestItem);
+                          }}
+                          leftIcon={<Play className="w-3.5 h-3.5 fill-current" />}
+                          className="h-8 font-bold text-xs px-3 whitespace-nowrap"
+                        >
+                          Continuar
+                        </Button>
+                      ) : (
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onNavigate('banco');
+                          }}
+                          leftIcon={<Play className="w-3.5 h-3.5 fill-current" />}
+                          className="h-8 font-bold text-xs px-3 whitespace-nowrap"
+                        >
+                          Resolver Questões
+                        </Button>
+                      )}
+
+                      {extraItems.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setShowRecentSessions((prev) => !prev);
+                          }}
+                          className="h-8 px-2.5 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/60 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 text-[11px] font-semibold inline-flex items-center gap-1 whitespace-nowrap transition-colors cursor-pointer"
+                        >
+                          <span>Mais recentes ({extraItems.length})</span>
+                          <ChevronDown
+                            className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                              showRecentSessions ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onNavigate('listas');
+                        }}
+                        className="h-8 px-2.5 rounded-lg text-[11px] font-semibold text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100/80 dark:hover:bg-zinc-800/80 inline-flex items-center gap-1 whitespace-nowrap transition-colors cursor-pointer"
+                      >
+                        <span>Ver todas as listas</span>
+                        <ArrowRight className="w-3 h-3" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {showRecentSessions && extraItems.length > 0 && (
+                    <div
+                      onClick={(e) => e.stopPropagation()}
+                      className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 grid grid-cols-1 sm:grid-cols-2 gap-2 animate-in fade-in duration-150 cursor-default"
+                    >
+                      {extraItems.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onContinueList(item);
+                          }}
+                          className="flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-zinc-50/90 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 text-left transition-all cursor-pointer group"
+                        >
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                                {isSessionItem(item) ? 'Sessão' : 'Lista'}
+                              </span>
+                              <span className="text-[10px] text-zinc-400 tabular-nums">
+                                · {item.completedQuestions}/{item.totalQuestions}
+                              </span>
+                            </div>
+                            <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 truncate">
+                              {item.title}
+                            </p>
+                          </div>
+                          <span className="text-[11px] font-bold text-[var(--primary-color)] shrink-0 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                            Continuar
+                            <ArrowRight className="w-3 h-3" />
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </FigmaCardWrapper>
+            );
+          }
           if (cardConfig.id === 'home_percentil') {
             return (
               <FigmaCardWrapper
@@ -3808,6 +4017,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                 summary={`P${effectivePercentile}`}
                 key={cardConfig.id}
                 config={cardConfig}
+                className={`self-stretch ${!isCustomizing ? 'bento-stagger-item' : ''}`}
                 isCustomizing={isCustomizing}
                 isSelected={selectedCardId === cardConfig.id}
                 onSelect={(id) => setSelectedCardId(id)}
@@ -4227,6 +4437,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                 summary={agendaSlot ? agendaStatus + " · " + agendaSlot.startTime + " · " + agendaSlot.title : "Sem atividades hoje"}
                 key={cardConfig.id}
                 config={cardConfig}
+                className={`self-stretch ${!isCustomizing ? 'bento-stagger-item' : ''}`}
                 isCustomizing={isCustomizing}
                 isSelected={selectedCardId === cardConfig.id}
                 onSelect={(id) => setSelectedCardId(id)}
@@ -5481,6 +5692,21 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                     <span>Google Agenda Ativa</span>
                   </span>
+                )}
+                {activeCentralDrawer === 'agenda_detalhada' && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setActiveCentralDrawer(null);
+                      onNavigate('agenda');
+                    }}
+                    rightIcon={<ExternalLink className="w-3.5 h-3.5" />}
+                    className="h-8 text-xs font-semibold px-3 whitespace-nowrap"
+                    title="Abrir página completa da Agenda"
+                  >
+                    Abrir Agenda
+                  </Button>
                 )}
                 <button
                   type="button"

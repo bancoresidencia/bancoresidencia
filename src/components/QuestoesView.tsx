@@ -104,6 +104,7 @@ export const QuestoesView: React.FC = () => {
     setActiveListId,
     folders,
     createFolder,
+    ensureSessionsFolder,
     createListWithFilters,
     addQuestionToFolder,
     fontSize,
@@ -889,6 +890,30 @@ export const QuestoesView: React.FC = () => {
     toggleBookmark
   ]);
 
+  const createAutoSession = useCallback(
+    async (filters: AdvancedFilterState, questionIds: string[]) => {
+      if (!questionIds || questionIds.length === 0) return null;
+      try {
+        const sessionsFolder = await ensureSessionsFolder();
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('pt-BR');
+        const timeStr = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        const title = `Sessão · ${dateStr} ${timeStr}`;
+        return await createListWithFilters(
+          title,
+          sessionsFolder.id,
+          questionIds.length,
+          filters,
+          questionIds
+        );
+      } catch (err) {
+        console.warn('[QuestoesView] Falha ao criar sessão automática:', err);
+        return null;
+      }
+    },
+    [ensureSessionsFolder, createListWithFilters]
+  );
+
   // Transição de Alta Performance com Tela de Carregamento para Iniciar Questões
   const handleStartSequentialSolving = async (
     limit?: number,
@@ -989,10 +1014,15 @@ export const QuestoesView: React.FC = () => {
           : 'Raiz de Listas';
         setListCreatedToast({ title: createListOptions.title, location: folderLabel });
         setTimeout(() => setListCreatedToast(null), 4500);
+      } else {
+        const autoSession = await createAutoSession(activeFilters, resolvedIds);
+        if (autoSession) {
+          createdListId = autoSession.id;
+        }
       }
 
       skipNextQuestionsFetchRef.current = true;
-      if (createListOptions) {
+      if (createdListId) {
         setSessionQuestionIds(resolvedIds);
       } else if (balancedIds && balancedIds.length > 0) {
         setSessionQuestionIds(balancedIds);
@@ -1051,8 +1081,8 @@ export const QuestoesView: React.FC = () => {
   return (
     <div
       className={`max-w-7xl mx-auto animate-in fade-in duration-200 px-2.5 sm:px-6 lg:px-8 ${bancoMode === 'filtros'
-          ? 'pt-2.5 sm:pt-3 pb-44 sm:pb-32 lg:pb-[74px] lg:h-[calc(100dvh-4rem)] lg:overflow-hidden flex flex-col'
-          : 'py-3 sm:py-6 lg:py-8 space-y-3.5 sm:space-y-4'
+        ? 'pt-2.5 sm:pt-3 pb-44 sm:pb-32 lg:pb-[74px] lg:h-[calc(100dvh-4rem)] lg:overflow-hidden flex flex-col'
+        : 'py-3 sm:py-6 lg:py-8 space-y-3.5 sm:space-y-4'
         }`}
     >
       {/* Transição Elegante com Tela de Carregamento para Sessão de Questões */}
@@ -1108,11 +1138,20 @@ export const QuestoesView: React.FC = () => {
             isLoading={isLoadingSupabase}
             onCreateListFromFilter={() => setIsCreateCadernoModalOpen(true)}
             folders={folders}
-            onCreateFolder={createFolder}
+            onCreateFolder={async (name, parentId) => {
+              await createFolder(name, parentId);
+            }}
             onSelectDirectQuestion={(questionId) => {
               const idx = visibleQuestions.findIndex((q) => q.id === questionId);
               if (idx !== -1) {
                 setCurrentQuestionIndex(idx);
+              }
+              if (!activeListId && visibleQuestions.length > 0) {
+                const ids = visibleQuestions.map((q) => q.id);
+                setSessionQuestionIds(ids);
+                void createAutoSession(advancedFilters, ids).then((session) => {
+                  if (session) setActiveListId(session.id);
+                });
               }
               handleStartStudySession(advancedFilters);
               setBancoMode('resolucao');
@@ -1190,11 +1229,10 @@ export const QuestoesView: React.FC = () => {
                     type="button"
                     onClick={() => setIsMobileToolbarExpanded((prev) => !prev)}
                     aria-expanded={isMobileToolbarExpanded}
-                    className={`flex items-center gap-1.5 px-2.5 h-9 rounded-xl border text-xs font-bold transition-all cursor-pointer shrink-0 active:scale-95 touch-manipulation ${
-                      isMobileToolbarExpanded
+                    className={`flex items-center gap-1.5 px-2.5 h-9 rounded-xl border text-xs font-bold transition-all cursor-pointer shrink-0 active:scale-95 touch-manipulation ${isMobileToolbarExpanded
                         ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)] text-[var(--primary-color)]'
                         : 'bg-zinc-100 dark:bg-zinc-800/80 border-zinc-200/80 dark:border-zinc-700/60 text-zinc-700 dark:text-zinc-200'
-                    }`}
+                      }`}
                     title={isMobileToolbarExpanded ? 'Ocultar barra de ferramentas' : 'Mostrar barra de ferramentas e progresso'}
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -1297,15 +1335,14 @@ export const QuestoesView: React.FC = () => {
                   <div className="flex flex-wrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0 border-t lg:border-t-0 pt-1.5 lg:pt-0 border-zinc-100 dark:border-zinc-800 max-w-full">
                     {/* Relógios de Performance em Destaque (substitui o cronômetro do header no modo imersivo) */}
                     <div
-                      className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl border shadow-xs shrink-0 transition-colors ${
-                        !isTimerVisible
+                      className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl border shadow-xs shrink-0 transition-colors ${!isTimerVisible
                           ? 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800'
                           : timerStatus === 'running'
                             ? 'bg-emerald-500/10 border-emerald-500/35'
                             : timerStatus === 'paused'
                               ? 'bg-amber-500/10 border-amber-500/35'
                               : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800'
-                      }`}
+                        }`}
                     >
                       {isTimerVisible ? (
                         <>
@@ -1519,8 +1556,8 @@ export const QuestoesView: React.FC = () => {
                         onClick={() => handleToggleViewLayout('paginated')}
                         title="Modo Paginado (1 questão por vez)"
                         className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${viewLayout === 'paginated'
-                            ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-2xs'
-                            : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                          ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-2xs'
+                          : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                           }`}
                       >
                         <FileText className="w-3.5 h-3.5" />
@@ -1531,8 +1568,8 @@ export const QuestoesView: React.FC = () => {
                         onClick={() => handleToggleViewLayout('scroll')}
                         title="Modo Rolamento Contínuo (Scroll da lista completa)"
                         className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${viewLayout === 'scroll'
-                            ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-2xs'
-                            : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                          ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-2xs'
+                          : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                           }`}
                       >
                         <ListOrdered className="w-3.5 h-3.5" />
@@ -1932,7 +1969,9 @@ export const QuestoesView: React.FC = () => {
         onClose={() => setIsCreateCadernoModalOpen(false)}
         filters={advancedFilters}
         folders={folders}
-        onCreateFolder={createFolder}
+        onCreateFolder={async (name, parentId) => {
+          await createFolder(name, parentId);
+        }}
         onConfirmCreate={async (config) => {
           setIsCreatingListLoading(true);
           try {

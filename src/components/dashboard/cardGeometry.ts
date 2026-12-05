@@ -10,6 +10,7 @@ export const compactCardSizes: Record<string, readonly [number, number]> = {
   home_hero: [182, 106],
   home_meta_diaria: [202, 112],
   home_aproveitamento: [192, 140],
+  home_ultima_sessao: [220, 96],
   home_percentil: [184, 104],
   home_recomendacao: [188, 144],
   home_caderno_erros: [176, 112],

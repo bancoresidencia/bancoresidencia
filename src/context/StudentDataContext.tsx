@@ -56,7 +56,8 @@ interface StudentDataContextType {
   lists: QuestionList[];
   activeListId: string | null;
   setActiveListId: (id: string | null) => void;
-  createFolder: (name: string, parentId: string | null) => Promise<void>;
+  createFolder: (name: string, parentId: string | null) => Promise<Folder>;
+  ensureSessionsFolder: () => Promise<Folder>;
   renameFolder: (folderId: string, newName: string) => Promise<void>;
   deleteFolder: (folderId: string) => Promise<void>;
   createListWithFilters: (
@@ -1066,7 +1067,7 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
   // Manipulação de Pastas (UUIDv4 elimina colisão de PK global entre alunos concorrentes)
   const createFolder = useCallback(
-    async (name: string, parentId: string | null) => {
+    async (name: string, parentId: string | null): Promise<Folder> => {
       const uniqueId =
         typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
           ? `f-${crypto.randomUUID()}`
@@ -1082,9 +1083,18 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
       const next = [...folders, newFolder];
       setFolders(next);
       await saveUserFolders(next, user?.id);
+      return newFolder;
     },
     [folders, user]
   );
+
+  const ensureSessionsFolder = useCallback(async (): Promise<Folder> => {
+    const existing = folders.find(
+      (f) => !f.parentId && f.name.trim().toLowerCase() === 'sessões'
+    );
+    if (existing) return existing;
+    return createFolder('Sessões', null);
+  }, [folders, createFolder]);
 
   const renameFolder = useCallback(
     async (folderId: string, newName: string) => {
@@ -1303,6 +1313,7 @@ export const StudentDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
         activeListId,
         setActiveListId,
         createFolder,
+        ensureSessionsFolder,
         renameFolder,
         deleteFolder,
         createListWithFilters,

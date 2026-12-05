@@ -187,14 +187,14 @@ export const FigmaCardWrapper: React.FC<FigmaCardWrapperProps> = ({
           height: activeHeight ? `${activeHeight}px` : undefined,
           minHeight: activeHeight ? `${activeHeight}px` : undefined,
           maxHeight: activeHeight ? `${activeHeight}px` : undefined,
-          alignSelf: 'start',
+          alignSelf: className.includes('self-stretch') && !frame && !activeHeight ? 'stretch' : 'start',
           ...(frame ? {position:'absolute', gridArea:'auto', left: (frame.x*100)+'%', top:frame.y, width:(frame.width*100)+'%'} : {}),
           '--figma-col-span': `span ${activeSpan} / span ${activeSpan}`,
           '--figma-tablet-span': activeSpan <= 6 ? 'span 6 / span 6' : 'span 12 / span 12',
           zIndex: isSelected ? 40 : 1,
         } as React.CSSProperties
       }
-      className={`figma-card-wrapper ${activeHeight ? 'has-custom-height' : ''} self-start flex flex-col ${isResizing ? 'is-resizing select-none' : ''} ${isCompactHeight ? 'figma-compact-height' : ''} ${isUltraCompactHeight ? 'figma-ultracompact-height' : ''} ${getColSpanClass(activeSpan)} @container relative ${
+      className={`figma-card-wrapper ${activeHeight ? 'has-custom-height' : ''} ${className.includes('self-stretch') && !frame && !activeHeight ? 'self-stretch' : 'self-start'} flex flex-col ${isResizing ? 'is-resizing select-none' : ''} ${isCompactHeight ? 'figma-compact-height' : ''} ${isUltraCompactHeight ? 'figma-ultracompact-height' : ''} ${getColSpanClass(activeSpan)} @container relative ${
         isCustomizing
           ? isSelected
             ? 'ring-2 ring-[var(--primary-color)]/30 dark:ring-[var(--primary-color)]/30 rounded-2xl select-none group/figma shadow-xl'
