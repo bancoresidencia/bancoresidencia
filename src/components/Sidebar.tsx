@@ -65,7 +65,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const menuItems = [
     { id: 'home', label: 'Início', icon: LayoutDashboard, href: '/dashboard' },
-    { id: 'cronograma', label: 'Cronograma', icon: CalendarDays, href: '/cronograma' },
+    { id: 'cronograma', label: 'Checklists e Cronograma', icon: CalendarDays, href: '/cronograma' },
     { id: 'agenda', label: 'Agenda & Plantões', icon: Clock, href: '/agenda' },
     { id: 'banco', label: 'Banco de Questões', icon: FileQuestion, href: '/questoes' },
     {
@@ -118,7 +118,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             ? 'w-full flex flex-col select-none'
             : `${
                 isCollapsed ? 'w-16' : 'w-60 shadow-2xl'
-              } bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border-r border-[var(--card-border,#e2e8f0)] dark:border-[var(--card-border,#27272a)] flex flex-col shrink-0 h-screen max-h-screen fixed inset-y-0 left-0 z-40 hidden md:flex transition-[width,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] select-none overflow-hidden`
+              } bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border-r border-[var(--card-border,#e2e8f0)] dark:border-[var(--card-border,#27272a)] flex flex-col shrink-0 h-screen max-h-screen fixed inset-y-0 left-0 z-40 hidden md:flex transition-[width,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] select-none ${isCollapsed ? 'overflow-visible' : 'overflow-hidden'}`
         }
         aria-label="Navegação Principal"
       >
@@ -190,9 +190,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 color: isActive ? accentConfig.primaryContrastHex : undefined
               }}
             >
-              <div className="relative">
+              <div className="relative sidebar-icon-draw">
                 <Icon
-                  className={`w-4.5 h-4.5 shrink-0 stroke-[1.8] ${isActive
+                  className={`w-4.5 h-4.5 shrink-0 stroke-[1.8] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-6 ${isActive
                       ? ''
                       : 'text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-200'
                     }`}
@@ -201,6 +201,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-[#09090b]" />
                 )}
               </div>
+
+              {isCollapsed && !isMobileDrawer && (
+                <span
+                  role="tooltip"
+                  className="pointer-events-none absolute left-full ml-3 z-50 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-2.5 py-1.5 text-xs font-medium text-white dark:text-zinc-900 whitespace-nowrap shadow-lg opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 ease-out"
+                >
+                  {item.label}
+                </span>
+              )}
 
               {!isCollapsed && (
                 <>

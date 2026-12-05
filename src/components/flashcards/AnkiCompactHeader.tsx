@@ -73,42 +73,6 @@ export const AnkiCompactHeader: React.FC<AnkiCompactHeaderProps> = ({
           </div>
         </div>
 
-        {/* Centro: Métricas Clássicas Anki (Novo, Aprender, Revisar) */}
-        <div className="flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 flex-wrap">
-          <div
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--accent-subtle)] border border-[var(--accent-border)] text-[11px] sm:text-xs"
-            title="Cartões novos aguardando primeiro contato"
-          >
-            <span className="w-2 h-2 rounded-full bg-[var(--primary-color)] shrink-0" />
-            <span className="text-zinc-500 dark:text-zinc-400 font-medium hidden sm:inline">Novo:</span>
-            <span className="font-mono font-black text-[var(--primary-color)]">
-              {newCardsCount}
-            </span>
-          </div>
-
-          <div
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-900/40 text-[11px] sm:text-xs"
-            title="Cartões em processo de aprendizagem ativa ou relearning"
-          >
-            <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
-            <span className="text-zinc-500 dark:text-zinc-400 font-medium hidden sm:inline">Aprender:</span>
-            <span className="font-mono font-black text-rose-600 dark:text-rose-400">
-              {learningCardsCount}
-            </span>
-          </div>
-
-          <div
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-900/40 text-[11px] sm:text-xs"
-            title="Cartões consolidados agendados para revisão hoje no FSRS"
-          >
-            <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-            <span className="text-zinc-500 dark:text-zinc-400 font-medium hidden sm:inline">Revisar:</span>
-            <span className="font-mono font-black text-emerald-600 dark:text-emerald-400">
-              {dueTodayCount}
-            </span>
-          </div>
-        </div>
-
         {/* Direita: Ações Rápidas Ultra-Compactas */}
         <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
           {/* Botão de Continuar Sessão Anterior (se existir) */}

@@ -5162,7 +5162,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                 onToggleVisibility={toggleVisibility}
               >
                 {/* 3. RETOMADA DE ESTUDOS INTELIGENTE - SELETOR COM SLIDING PILL & SEM CORTE NO MOBILE */}
-                <section className="w-full min-h-0 h-full flex flex-col justify-between space-y-3">
+                <section className="w-full min-h-0 h-full flex flex-col justify-between space-y-4 bento-card bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)] rounded-2xl p-4 sm:p-5 shadow-xs">
                   <div className="flex items-center min-w-0 max-w-full">
                     <div
                       role="tablist"
@@ -5227,7 +5227,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
 
                   {/* PAINEL 1: CADERNOS DE QUESTÕES */}
                   {studyResumeTab === 'cadernos' && (
-                    <div className="bento-card bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)] rounded-2xl p-4 sm:p-5 shadow-xs space-y-4 animate-panel-swap">
+                    <div className="space-y-4 animate-panel-swap">
                       {/* Cabeçalho do Card */}
                       <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)]/80">
                         <div className="flex items-center gap-2">
@@ -5347,7 +5347,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
 
                   {/* PAINEL 2: PROVAS NA ÍNTEGRA OFICIAIS */}
                   {studyResumeTab === 'provas' && (
-                    <div className="bento-card bg-white dark:bg-[#121215] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4 animate-panel-swap">
+                    <div className="space-y-4 animate-panel-swap">
                       {/* Cabeçalho do Card */}
                       <div className="flex items-center justify-between gap-2 pb-3 border-b border-zinc-100 dark:border-zinc-800/80">
                         <div className="flex items-center gap-2">
@@ -5482,7 +5482,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
 
                   {/* PAINEL 3: SIMULADOS OFICIAIS */}
                   {studyResumeTab === 'simulados' && (
-                    <div className="bento-card bg-white dark:bg-[#121215] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4 animate-panel-swap">
+                    <div className="space-y-4 animate-panel-swap">
                       {/* Cabeçalho do Card */}
                       <div className="flex items-center justify-between gap-2 pb-3 border-b border-zinc-100 dark:border-zinc-800/80">
                         <div className="flex items-center gap-2">

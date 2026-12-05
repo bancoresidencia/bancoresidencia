@@ -146,13 +146,10 @@ export const CustomDecksSection: React.FC<CustomDecksSectionProps> = ({
   return (
     <div className="space-y-4">
       {/* Barra de Controle de Baralhos Personalizados */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-3 sm:p-4 rounded-2xl shadow-xs">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 p-3 sm:p-4 rounded-xl">
         <div className="flex items-center gap-3">
-          <div
-            className="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 shadow-2xs"
-            style={{ backgroundColor: accentConfig.primaryHex }}
-          >
-            <Layers className="w-4 h-4 stroke-[2.2]" />
+          <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 shrink-0">
+            <Layers className="w-4 h-4 stroke-[1.8]" />
           </div>
 
           <div>
@@ -211,16 +208,16 @@ export const CustomDecksSection: React.FC<CustomDecksSectionProps> = ({
           </div>
         </div>
       ) : (
-        <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl shadow-xs overflow-hidden">
+        <div className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-xl overflow-hidden">
           {/* Cabeçalho Anki */}
-          <div className="grid grid-cols-12 items-center px-3.5 sm:px-4 py-2.5 bg-zinc-50/90 dark:bg-zinc-900/80 border-b border-zinc-200 dark:border-zinc-800 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 select-none">
+          <div className="grid grid-cols-12 items-center px-3.5 sm:px-4 py-2.5 bg-zinc-50/70 dark:bg-zinc-900/50 border-b border-zinc-200/80 dark:border-zinc-800 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 select-none">
             <div className="col-span-6 sm:col-span-8 truncate">Baralho Personalizado</div>
-            <div className="col-span-2 sm:col-span-1 text-right text-[var(--primary-color)]">Novo</div>
-            <div className="col-span-2 sm:col-span-1 text-right text-rose-600 dark:text-rose-400">
+            <div className="col-span-2 sm:col-span-1 text-right">Novo</div>
+            <div className="col-span-2 sm:col-span-1 text-right">
               <span className="sm:hidden">Apr.</span>
               <span className="hidden sm:inline">Aprender</span>
             </div>
-            <div className="col-span-2 sm:col-span-1 text-right text-emerald-600 dark:text-emerald-400">
+            <div className="col-span-2 sm:col-span-1 text-right">
               <span className="sm:hidden">Rev.</span>
               <span className="hidden sm:inline">Revisar</span>
             </div>
