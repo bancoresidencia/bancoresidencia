@@ -6,7 +6,9 @@ import {
   Info,
   Lightbulb,
   ShieldAlert,
-  Bookmark
+  Bookmark,
+  Flame,
+  ListChecks
 } from 'lucide-react';
 import { cn } from '@/components/ui/cn';
 import { UniversalRecurrenceStatsCard } from '@/components/study-material/UniversalRecurrenceStatsCard';
@@ -64,6 +66,50 @@ const CALLOUT_STYLES = {
     icon: ShieldAlert
   }
 } as const;
+
+const CANONICAL_CALLOUT_OVERRIDES = {
+  issoVaiCair: {
+    container: 'border-rose-500/40 bg-rose-500/[0.08] dark:bg-rose-500/[0.11]',
+    title: 'text-rose-700 dark:text-rose-300',
+    icon: Flame
+  },
+  importante: {
+    container: 'border-[var(--accent-border)] bg-[var(--accent-subtle)]/80',
+    title: 'text-[var(--primary-color)]',
+    icon: Bookmark
+  },
+  decoreIsso: {
+    container: 'border-violet-500/35 bg-violet-500/[0.07] dark:bg-violet-500/[0.10]',
+    title: 'text-violet-700 dark:text-violet-300',
+    icon: ListChecks
+  },
+  armadilha: {
+    container: 'border-amber-500/40 bg-amber-500/[0.08] dark:bg-amber-500/[0.10]',
+    title: 'text-amber-800 dark:text-amber-300',
+    icon: AlertTriangle
+  },
+  dica: {
+    container: 'border-emerald-500/35 bg-emerald-500/[0.07] dark:bg-emerald-500/[0.09]',
+    title: 'text-emerald-800 dark:text-emerald-300',
+    icon: Lightbulb
+  }
+} as const;
+
+function resolveCalloutStyle(
+  variant: keyof typeof CALLOUT_STYLES,
+  title: string
+) {
+  const norm = title
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  if (norm.includes('isso vai cair')) return CANONICAL_CALLOUT_OVERRIDES.issoVaiCair;
+  if (norm.includes('armadilha')) return CANONICAL_CALLOUT_OVERRIDES.armadilha;
+  if (norm.includes('decore')) return CANONICAL_CALLOUT_OVERRIDES.decoreIsso;
+  if (norm.includes('dica')) return CANONICAL_CALLOUT_OVERRIDES.dica;
+  if (norm.includes('importante')) return CANONICAL_CALLOUT_OVERRIDES.importante;
+  return CALLOUT_STYLES[variant];
+}
 
 function parseJsonSafe<T>(raw: string): T | null {
   try {
@@ -206,7 +252,7 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
         }
 
         if (block.type === 'callout') {
-          const style = CALLOUT_STYLES[block.variant];
+          const style = resolveCalloutStyle(block.variant, block.title);
           const Icon = style.icon;
           return (
             <aside

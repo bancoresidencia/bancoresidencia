@@ -370,6 +370,11 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
       flashcardsService.syncRemoteUserCreatedCards(user.id).then(() => {
         if (active) setAllFlashcards(flashcardsService.getFlashcards({ userId: user.id }));
       });
+      flashcardsService.syncOfficialFlashcardsFromRemote().then((count) => {
+        if (active && count > 0) {
+          setAllFlashcards(flashcardsService.getFlashcards({ userId: user.id }));
+        }
+      });
       flashcardsService.syncRemoteCardEdits(user.id).then(() => {
         if (active) setAllFlashcards(flashcardsService.getFlashcards({ userId: user.id }));
       });

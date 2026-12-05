@@ -20,6 +20,8 @@ import {
 import { matchesDynamicFilterCriteria } from '@/utils/ankiDeckTree';
 // Carregamento dinâmico sob demanda para proteger o acervo contra raspagem estática e reduzir o bundle em ~587 KB
 let _cachedInitialFlashcards: FlashcardItem[] | null = null;
+let _remoteOfficialFlashcards: FlashcardItem[] = [];
+
 function getInitialFlashcards(): FlashcardItem[] {
   if (!_cachedInitialFlashcards) {
     try {
@@ -29,7 +31,10 @@ function getInitialFlashcards(): FlashcardItem[] {
       _cachedInitialFlashcards = [];
     }
   }
-  return _cachedInitialFlashcards || [];
+  const base = _cachedInitialFlashcards || [];
+  if (_remoteOfficialFlashcards.length === 0) return base;
+  const remoteIds = new Set(_remoteOfficialFlashcards.map((c) => c.id));
+  return [..._remoteOfficialFlashcards, ...base.filter((c) => !remoteIds.has(c.id))];
 }
 
 let _cachedInitialStudyMaterials: StudyMaterialItem[] | null = null;
@@ -604,6 +609,51 @@ if (typeof window !== 'undefined') {
 }
 
 export const flashcardsService = {
+  async syncOfficialFlashcardsFromRemote(): Promise<number> {
+    try {
+      const { createClient } = await import('@/lib/supabase/client');
+      const supabase = createClient();
+      const { data, error } = await supabase
+        .from('official_flashcards')
+        .select(
+          'id, especialidade, tema, foco, subfoco, sub_subfoco, front, back, commentary, priority'
+        )
+        .eq('status', 'published')
+        .limit(2000);
+
+      if (error || !data) return 0;
+
+      _remoteOfficialFlashcards = (
+        data as Array<{
+          id: string;
+          especialidade: string;
+          tema: string;
+          foco: string;
+          subfoco: string | null;
+          sub_subfoco: string | null;
+          front: string;
+          back: string;
+          commentary: string | null;
+          priority: 'essential' | 'standard';
+        }>
+      ).map((row) => ({
+        id: row.id,
+        specialty: row.especialidade,
+        theme: row.tema,
+        focus: row.foco,
+        subfocus: row.subfoco ?? undefined,
+        subSubfocus: row.sub_subfoco ?? undefined,
+        front: row.front,
+        back: row.back,
+        commentary: row.commentary ?? undefined,
+        priority: row.priority === 'standard' ? 'standard' : 'essential'
+      }));
+
+      return _remoteOfficialFlashcards.length;
+    } catch {
+      return 0;
+    }
+  },
   flushPendingFlashcards,
   /**
    * Carrega todos os flashcards mesclando o acervo inicial com o progresso salvo no localStorage

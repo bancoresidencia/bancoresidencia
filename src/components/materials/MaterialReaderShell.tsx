@@ -184,7 +184,19 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
     [activeMarkdown]
   );
 
-  const { activeHeadingId, readProgressPct, scrollToHeading } = useMaterialTocSpy(parsedDoc.toc);
+  const TOPIC_ZERO_ID = 'o-que-mais-cai-na-residencia';
+  const hasTopicZeroInToc = parsedDoc.toc.some((entry) =>
+    entry.title.toLowerCase().includes('o que mais cai')
+  );
+  const effectiveToc = useMemo(() => {
+    if (!detail.recurrenceStats || hasTopicZeroInToc) return parsedDoc.toc;
+    return [
+      { id: TOPIC_ZERO_ID, title: '0. O que mais cai na residência médica?', subtopics: [] },
+      ...parsedDoc.toc
+    ];
+  }, [detail.recurrenceStats, hasTopicZeroInToc, parsedDoc.toc]);
+
+  const { activeHeadingId, readProgressPct, scrollToHeading } = useMaterialTocSpy(effectiveToc);
 
   const {
     highlights,
@@ -440,11 +452,16 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
             return (
             <article ref={articleRef} className="space-y-5">
               {!hasEmbeddedRecurrence && certifiedRecurrence && (
-                <UniversalRecurrenceStatsCard
-                  analytics={certifiedRecurrence}
-                  focusTitle={focus.foco}
-                  onSelectSubfocus={handleSelectSubfocus}
-                />
+                <section id={TOPIC_ZERO_ID} className="scroll-mt-28 pt-2 space-y-3">
+                  <h2 className="font-heading text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-snug">
+                    0. O que mais cai na residência médica?
+                  </h2>
+                  <UniversalRecurrenceStatsCard
+                    analytics={certifiedRecurrence}
+                    focusTitle={focus.foco}
+                    onSelectSubfocus={handleSelectSubfocus}
+                  />
+                </section>
               )}
               {parsedDoc.sections.map((section) => {
                 const sectionInlineBlocks = extractSectionInlineBlocks(
@@ -566,11 +583,16 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
           })() : (
             <div className="space-y-5">
               {detail.recurrenceStats && (
-                <UniversalRecurrenceStatsCard
-                  analytics={detail.recurrenceStats as unknown as FocusExamAnalytics}
-                  focusTitle={focus.foco}
-                  onSelectSubfocus={handleSelectSubfocus}
-                />
+                <section id={TOPIC_ZERO_ID} className="scroll-mt-28 pt-2 space-y-3">
+                  <h2 className="font-heading text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-snug">
+                    0. O que mais cai na residência médica?
+                  </h2>
+                  <UniversalRecurrenceStatsCard
+                    analytics={detail.recurrenceStats as unknown as FocusExamAnalytics}
+                    focusTitle={focus.foco}
+                    onSelectSubfocus={handleSelectSubfocus}
+                  />
+                </section>
               )}
               <MaterialEmptyState
                 focus={focus}
@@ -596,7 +618,7 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
         <MaterialTocSidebar
           isOpen={isTocOpen}
           onClose={handleToggleToc}
-          toc={parsedDoc.toc}
+          toc={effectiveToc}
           activeHeadingId={activeHeadingId}
           readProgressPct={readProgressPct}
           onSelectHeading={scrollToHeading}

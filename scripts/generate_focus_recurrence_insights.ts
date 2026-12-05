@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { callGeminiAi, parseCleanJson } from '../src/lib/gemini';
-import { resolveCanonicalViewsForModalidades } from '../src/services/canonicalQuestionStore';
+import { CANONICAL_QUESTION_TABLES } from '../src/services/canonicalQuestionStore';
 import { sanitizePostgrestTerm } from '../src/utils/security';
 
 function loadEnvLocalIfNeeded(): void {
@@ -61,15 +61,15 @@ async function fetchSubfocoSampleQuestions(
   institutionKey?: string,
   limit = 10
 ): Promise<SampleQuestion[]> {
-  const views = resolveCanonicalViewsForModalidades();
+  const tables = CANONICAL_QUESTION_TABLES;
   const safeFoco = sanitizePostgrestTerm(foco);
   const safeSub = sanitizePostgrestTerm(subfoco);
   const collected: SampleQuestion[] = [];
 
-  for (const view of views) {
+  for (const table of tables) {
     if (collected.length >= limit) break;
     let query = supabase
-      .from(view)
+      .from(table)
       .select('id, statement, commentary, institution, year')
       .eq('foco', safeFoco)
       .eq('subfoco', safeSub)
