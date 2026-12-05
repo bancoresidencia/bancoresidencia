@@ -29,7 +29,7 @@ export const DeckEditDrawer: React.FC<DeckEditDrawerProps> = ({
     return cards.filter(
       (c) =>
         (c.front || '').toLowerCase().includes(q) ||
-        (c.tema || '').toLowerCase().includes(q)
+        (c.theme || '').toLowerCase().includes(q)
     );
   }, [cards, query]);
 
@@ -85,7 +85,7 @@ export const DeckEditDrawer: React.FC<DeckEditDrawerProps> = ({
                 {card.front || card.id}
               </span>
               <span className="text-[10px] font-sans tabular-nums text-zinc-400 shrink-0">
-                {card.tema || 'Geral'}
+                {card.theme || 'Geral'}
               </span>
             </div>
           ))}

@@ -453,7 +453,7 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleAddFilter({ type: 'status', value: 'new', label: 'Apenas Novos' })}
+                  onClick={() => handleAddFilter({ id: 'status-new', type: 'status', value: 'new', label: 'Apenas Novos' })}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 transition-colors cursor-pointer"
                   title="Adicionar filtro rápido"
                 >
