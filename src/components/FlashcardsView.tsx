@@ -1029,7 +1029,7 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
               type="button"
               onClick={() => setFlashcardTab('br')}
               className={`shrink-0 whitespace-nowrap px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer touch-manipulation inline-flex items-center gap-1.5 sm:gap-2 ${flashcardTab === 'br'
-                ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-xs'
+                ? 'bg-[var(--primary-color)] text-[var(--primary-contrast,#ffffff)] shadow-xs'
                 : 'bg-zinc-100/80 dark:bg-zinc-800/60 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                 }`}
             >

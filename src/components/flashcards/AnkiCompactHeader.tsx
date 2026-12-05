@@ -67,9 +67,6 @@ export const AnkiCompactHeader: React.FC<AnkiCompactHeaderProps> = ({
             <h1 className="font-heading text-sm sm:text-base font-black text-zinc-900 dark:text-zinc-100 tracking-tight">
               Flashcards
             </h1>
-            <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 border border-zinc-200/60 dark:border-zinc-700/60">
-              {totalCards} cards
-            </span>
           </div>
         </div>
 

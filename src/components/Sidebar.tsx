@@ -151,7 +151,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         className={`flex-1 py-3 space-y-1 w-full flex flex-col ${isMobileDrawer
             ? 'px-0 overflow-visible'
             : isCollapsed
-              ? 'items-center px-2 overflow-y-auto no-scrollbar'
+              ? 'items-center px-2 overflow-visible'
               : 'px-2.5 overflow-y-auto no-scrollbar'
           }`}
       >

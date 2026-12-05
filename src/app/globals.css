@@ -1714,7 +1714,7 @@ html.dark .canvas-grid-quadriculado {
 .group:hover .sidebar-icon-draw svg line,
 .group:hover .sidebar-icon-draw svg polyline {
   stroke-dasharray: 120;
-  animation: sidebarLineDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: sidebarLineDraw 0.9s ease-in-out forwards;
 }
 
 @keyframes deckExpandIn {
