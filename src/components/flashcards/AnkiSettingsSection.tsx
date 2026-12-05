@@ -145,24 +145,14 @@ export const AnkiSettingsSection: React.FC<AnkiSettingsSectionProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Ações rápidas */}
-      <div className="flex items-center justify-end gap-2 w-full">
-          {savedFeedback && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-bold animate-in fade-in duration-150">
-              <Check className="w-3.5 h-3.5 stroke-[1.8]" />
-              <span>{savedFeedback}</span>
-            </span>
-          )}
-          <button
-            type="button"
-            onClick={() => handleSelectBasicPreset('moderate')}
-            className="px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer inline-flex items-center gap-1.5"
-            title="Restaurar padrão recomendado (Repetições Moderadas)"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Restaurar Padrão</span>
-          </button>
-      </div>
+      {savedFeedback && (
+        <div className="flex justify-end">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-bold animate-in fade-in duration-150">
+            <Check className="w-3.5 h-3.5 stroke-[1.8]" />
+            <span>{savedFeedback}</span>
+          </span>
+        </div>
+      )}
 
       {/* SEÇÃO 1: CONFIGURAÇÕES BÁSICAS (3 OPÇÕES + PERSONALIZADO ANKI) */}
       <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-4 sm:p-5 rounded-2xl shadow-xs space-y-3.5">
@@ -216,7 +206,7 @@ export const AnkiSettingsSection: React.FC<AnkiSettingsSectionProps> = ({
 
                     <div className="flex items-center gap-1.5">
                       {preset.badge && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-700">
                           {preset.badge}
                         </span>
                       )}
@@ -225,7 +215,7 @@ export const AnkiSettingsSection: React.FC<AnkiSettingsSectionProps> = ({
                           className="w-5 h-5 rounded-full flex items-center justify-center text-white"
                           style={{ backgroundColor: accentConfig.primaryHex }}
                         >
-                          <Check className="w-3 h-3 stroke-[3]" />
+                          <Check className="w-3 h-3 stroke-[1.8]" />
                         </span>
                       )}
                     </div>
@@ -245,10 +235,8 @@ export const AnkiSettingsSection: React.FC<AnkiSettingsSectionProps> = ({
                   </p>
                 </div>
 
-                <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[10px] font-mono text-zinc-500">
-                  <span>Graduação: {preset.settings.graduatingIntervalDays}d</span>
-                  <span>Fácil: {preset.settings.easyIntervalDays}d</span>
-                  <span>{preset.settings.newCardsPerDay} novos/d</span>
+                <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                  {preset.settings.graduatingIntervalDays}d · {preset.settings.easyIntervalDays}d · {preset.settings.newCardsPerDay} novos/dia
                 </div>
               </div>
             );
@@ -684,6 +672,18 @@ export const AnkiSettingsSection: React.FC<AnkiSettingsSectionProps> = ({
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="flex items-center justify-end pt-2">
+        <button
+          type="button"
+          onClick={() => handleSelectBasicPreset('moderate')}
+          className="px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer inline-flex items-center gap-1.5"
+          title="Restaurar padrão recomendado (Repetições Moderadas)"
+        >
+          <RotateCcw className="w-3.5 h-3.5" />
+          <span>Restaurar Padrão</span>
+        </button>
       </div>
     </div>
   );

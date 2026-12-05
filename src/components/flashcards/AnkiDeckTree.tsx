@@ -416,15 +416,6 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
             <span className="text-2xl sm:text-3xl font-black font-sans tracking-tight tabular-nums text-zinc-900 dark:text-white">
               {displayedCardsCount.toLocaleString('pt-BR')}
             </span>
-            <button
-              type="button"
-              onClick={() => onStartStudy(allFlashcards, 'Estudo Geral')}
-              disabled={displayedCardsCount === 0}
-              className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[var(--primary-color)] text-[var(--primary-contrast,#ffffff)] hover:opacity-90 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1.5 active:scale-95"
-            >
-              <Play className="w-3.5 h-3.5 fill-current" />
-              <span>Iniciar</span>
-            </button>
           </div>
 
           {/* Breakdown Reativo: Novos, Aprender, Revisar */}
