@@ -6,6 +6,7 @@ export type PlatformTabKey =
   | 'caderno_erros'
   | 'flashcards'
   | 'resumos'
+  | 'mapas'
   | 'listas'
   | 'provas'
   | 'simulados'
@@ -28,6 +29,7 @@ export const PLATFORM_TABS: TabConfig[] = [
   { key: 'caderno_erros', label: 'Caderno de Erros', path: '/caderno-de-erros', description: 'Revisão ativa de questões erradas' },
   { key: 'flashcards', label: 'Flashcards', path: '/flashcards', description: 'Repetição espaçada com algoritmo FSRS' },
   { key: 'resumos', label: 'Materiais', path: '/materiais', description: 'Materiais teóricos completos e resumos por foco' },
+  { key: 'mapas', label: 'Mapas de Recorrência', path: '/mapas', description: 'Recorrência estatística em 5 níveis, mapa de calor e similaridade entre bancas' },
   { key: 'listas', label: 'Listas & Pastas', path: '/listas', description: 'Cadernos personalizados e favoritos' },
   { key: 'provas', label: 'Provas na Íntegra', path: '/provas', description: 'Exames oficiais completos' },
   { key: 'simulados', label: 'Simulados Oficiais', path: '/simulados', description: 'Simulações cronometradas com TRI' },
@@ -46,6 +48,7 @@ export const DEFAULT_TAB_STATUS: TabStatusMap = {
   caderno_erros: true,
   flashcards: true,
   resumos: true,
+  mapas: true,
   listas: true,
   provas: true,
   simulados: true,

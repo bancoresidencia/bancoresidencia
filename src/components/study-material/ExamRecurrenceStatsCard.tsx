@@ -34,7 +34,7 @@ export interface ExamRecurrenceStatsCardProps {
 export const ExamRecurrenceStatsCard: React.FC<ExamRecurrenceStatsCardProps> = ({
   data,
   totalQuestions,
-  title = 'Raio-X de Recorrência nas Provas de Residência Médica'
+  title = 'Mapa de Recorrência nas Provas de Residência Médica'
 }) => {
   const { mode, accentConfig } = useTheme();
   const isDark = mode === 'dark';

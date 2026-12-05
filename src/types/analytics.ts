@@ -8,6 +8,12 @@ export interface BancaPatternDetail {
   questionStyle?: string; // Estilo de questão (ex: Caso Clínico, Direta, etc.)
 }
 
+export interface SubSubfocoPointItem {
+  name: string;
+  questionCount: number;
+  percentage: number;
+}
+
 export interface RecurrenceSliceItem {
   id: number;
   name: string;
@@ -21,6 +27,7 @@ export interface RecurrenceSliceItem {
   takeaway: string; // Resumo cirúrgico de prova / armadilha do distrator
   focusExplanation?: string; // Explicação clínica canônica densa (Imagem 3)
   bancaPatterns?: Record<string, string | BancaPatternDetail>; // Como a banca selecionada cobra
+  subSubfocos?: SubSubfocoPointItem[]; // Pontos mais cobrados (Nível 5) no subfoco
   auditQuestionIds?: string[]; // Rastreabilidade estrita: IDs reais das questões
 }
 
@@ -28,6 +35,7 @@ export interface BancaSubfocoStat {
   subfoco: string;
   questionCount: number;
   percentageInBanca: number;
+  subSubfocos?: SubSubfocoPointItem[];
 }
 
 export interface BancaBreakdownItem {

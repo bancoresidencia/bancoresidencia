@@ -1,6 +1,7 @@
 import { INITIAL_STUDY_MATERIALS } from '@/data/studyMaterialsData';
 import { createClient } from '@/lib/supabase/server';
 import { sanitizePostgrestTerm } from '@/utils/security';
+import { getFocusRecurrenceForMaterial } from '@/services/materialRecurrenceAdapter';
 import {
   CanonicalFocusNode,
   getCanonicalTaxonomyIndex,
@@ -259,6 +260,16 @@ export async function getMaterialDetailBySlug(slug: string): Promise<MaterialDet
       const summaryMarkdown = (row.summary_markdown ?? row.markdown_content ?? '').trim() || null;
       const bookMarkdown = (row.book_markdown ?? '').trim() || null;
 
+      const fallbackRecurrence =
+        row.recurrence_stats && typeof row.recurrence_stats === 'object'
+          ? (row.recurrence_stats as Record<string, unknown>)
+          : null;
+      const certifiedRecurrence = await getFocusRecurrenceForMaterial(
+        node.slug,
+        'ALL',
+        fallbackRecurrence
+      ).catch(() => null);
+
       return {
         focus: {
           slug: node.slug,
@@ -287,10 +298,9 @@ export async function getMaterialDetailBySlug(slug: string): Promise<MaterialDet
           : [],
         inlineBlocks: parseInlineBlocks(row.inline_blocks),
         linkedQuestionIds: Array.isArray(row.linked_question_ids) ? row.linked_question_ids : [],
-        recurrenceStats:
-          row.recurrence_stats && typeof row.recurrence_stats === 'object'
-            ? (row.recurrence_stats as Record<string, unknown>)
-            : null,
+        recurrenceStats: certifiedRecurrence
+          ? (certifiedRecurrence as unknown as Record<string, unknown>)
+          : fallbackRecurrence,
         readTimeMinutes: row.read_time_minutes ?? null,
         source: 'supabase'
       };
@@ -311,6 +321,7 @@ export async function getMaterialDetailBySlug(slug: string): Promise<MaterialDet
 
   if (legacyMatch) {
     const summaryMarkdown = legacyMatch.markdownContent?.trim() || null;
+    const certifiedRecurrence = await getFocusRecurrenceForMaterial(node.slug).catch(() => null);
     return {
       focus: {
         slug: node.slug,
@@ -337,13 +348,16 @@ export async function getMaterialDetailBySlug(slug: string): Promise<MaterialDet
       keyPoints: legacyMatch.keyPoints ?? [],
       inlineBlocks: [],
       linkedQuestionIds: [],
-      recurrenceStats: null,
+      recurrenceStats: certifiedRecurrence
+        ? (certifiedRecurrence as unknown as Record<string, unknown>)
+        : null,
       readTimeMinutes: legacyMatch.readTimeMinutes ?? null,
       source: 'legacy'
     };
   }
 
   // 3. Foco oficial ainda sem material produzido (estado limpo, zero 404 falso)
+  const certifiedRecurrence = await getFocusRecurrenceForMaterial(node.slug).catch(() => null);
   return {
     focus: {
       slug: node.slug,
@@ -370,7 +384,9 @@ export async function getMaterialDetailBySlug(slug: string): Promise<MaterialDet
     keyPoints: [],
     inlineBlocks: [],
     linkedQuestionIds: [],
-    recurrenceStats: null,
+    recurrenceStats: certifiedRecurrence
+      ? (certifiedRecurrence as unknown as Record<string, unknown>)
+      : null,
     readTimeMinutes: null,
     source: 'empty'
   };

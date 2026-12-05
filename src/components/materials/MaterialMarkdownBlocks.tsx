@@ -28,6 +28,7 @@ interface MaterialMarkdownBlocksProps {
   sectionId: string;
   blocks: MaterialBlock[];
   focusTitle: string;
+  recurrenceStats?: FocusExamAnalytics | null;
   onSelectSubfocus?: (subfocoName: string, banca: string) => void;
 }
 
@@ -76,6 +77,7 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
   sectionId,
   blocks,
   focusTitle,
+  recurrenceStats,
   onSelectSubfocus
 }) => {
   return (
@@ -262,7 +264,22 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
         }
 
         if (block.type === 'widget') {
-          if (block.lang === 'exam-stats') {
+          if (
+            block.lang === 'exam-stats' ||
+            block.lang === 'hpp-exam-stats' ||
+            block.lang.startsWith('gem-stats-')
+          ) {
+            if (recurrenceStats && Array.isArray(recurrenceStats.donutSlices) && recurrenceStats.donutSlices.length > 0) {
+              return (
+                <div key={blockId} className="my-5">
+                  <UniversalRecurrenceStatsCard
+                    analytics={recurrenceStats}
+                    focusTitle={focusTitle}
+                    onSelectSubfocus={onSelectSubfocus}
+                  />
+                </div>
+              );
+            }
             const parsed = parseJsonSafe<
               Partial<FocusExamAnalytics> & {
                 slices?: RecurrenceSliceItem[];

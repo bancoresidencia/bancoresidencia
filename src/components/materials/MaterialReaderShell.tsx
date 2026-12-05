@@ -15,6 +15,8 @@ import { cn } from '@/components/ui/cn';
 import { AddFlashcardDrawer } from '@/components/flashcards/AddFlashcardDrawer';
 import { HighlightDetailPopover } from '@/components/study-material/HighlightDetailPopover';
 import { StudySelectionFloatingMenu } from '@/components/study-material/StudySelectionFloatingMenu';
+import { UniversalRecurrenceStatsCard } from '@/components/study-material/UniversalRecurrenceStatsCard';
+import type { FocusExamAnalytics } from '@/types/analytics';
 import { useMaterialChecklistSync } from '@/hooks/useMaterialChecklistSync';
 import { useMaterialHighlights } from '@/hooks/useMaterialHighlights';
 import { useMaterialTocSpy } from '@/hooks/useMaterialTocSpy';
@@ -418,6 +420,17 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
 
           {/* Corpo do Material ou Estado em Preparação */}
           {parsedDoc.sections.length > 0 ? (() => {
+            const certifiedRecurrence = (detail.recurrenceStats ??
+              null) as unknown as FocusExamAnalytics | null;
+            const hasEmbeddedRecurrence = parsedDoc.sections.some((sec) =>
+              sec.blocks.some(
+                (b) =>
+                  b.type === 'widget' &&
+                  (b.lang === 'exam-stats' ||
+                    b.lang === 'hpp-exam-stats' ||
+                    b.lang.startsWith('gem-stats-'))
+              )
+            );
             const hasCuratedInlineQuestions =
               detail.inlineBlocks.some((b) => b.type === 'questions') ||
               parsedDoc.sections.some((sec) =>
@@ -426,6 +439,13 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
 
             return (
             <article ref={articleRef} className="space-y-5">
+              {!hasEmbeddedRecurrence && certifiedRecurrence && (
+                <UniversalRecurrenceStatsCard
+                  analytics={certifiedRecurrence}
+                  focusTitle={focus.foco}
+                  onSelectSubfocus={handleSelectSubfocus}
+                />
+              )}
               {parsedDoc.sections.map((section) => {
                 const sectionInlineBlocks = extractSectionInlineBlocks(
                   section,
@@ -439,6 +459,7 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
                       mode={mode}
                       section={section}
                       focusTitle={focus.title}
+                      recurrenceStats={certifiedRecurrence}
                       onSelectSubfocus={handleSelectSubfocus}
                     />
 
@@ -543,11 +564,20 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
             </article>
             );
           })() : (
-            <MaterialEmptyState
-              focus={focus}
-              requestedMode={mode}
-              onSwitchToAvailable={(nextMode) => setMode(nextMode)}
-            />
+            <div className="space-y-5">
+              {detail.recurrenceStats && (
+                <UniversalRecurrenceStatsCard
+                  analytics={detail.recurrenceStats as unknown as FocusExamAnalytics}
+                  focusTitle={focus.foco}
+                  onSelectSubfocus={handleSelectSubfocus}
+                />
+              )}
+              <MaterialEmptyState
+                focus={focus}
+                requestedMode={mode}
+                onSwitchToAvailable={(nextMode) => setMode(nextMode)}
+              />
+            </div>
           )}
 
           {/* Rodapé com Checklist + Resolver Questões + Flashcards + Próximo Foco */}

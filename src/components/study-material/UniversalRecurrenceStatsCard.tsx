@@ -10,10 +10,19 @@ import {
 import {
   BarChart3,
   ShieldCheck,
-  Building2
+  Building2,
+  Target,
+  AlertTriangle,
+  ListChecks,
+  ChevronRight
 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
-import { FocusExamAnalytics, RecurrenceSliceItem, BancaPatternDetail } from '@/types/analytics';
+import {
+  FocusExamAnalytics,
+  RecurrenceSliceItem,
+  BancaPatternDetail,
+  SubSubfocoPointItem
+} from '@/types/analytics';
 import { renderFormattedMedicalText } from '@/utils/textSanitizer';
 
 interface UniversalRecurrenceStatsCardProps {
@@ -42,6 +51,7 @@ export function UniversalRecurrenceStatsCard({
   const [selectedBanca, setSelectedBanca] = useState<string>(initialBanca || 'Todas');
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [expandedSubfoco, setExpandedSubfoco] = useState<string | null>(null);
   const [isPieAnimationDone, setIsPieAnimationDone] = useState<boolean>(false);
 
   useEffect(() => {
@@ -51,19 +61,38 @@ export function UniversalRecurrenceStatsCard({
     return () => clearTimeout(timer);
   }, [selectedBanca]);
 
-  // 2. Bancas disponíveis para filtro — APENAS bancas com N >= 1 real em bancaBreakdown
+  // 2. Bancas disponíveis para filtro — ordenadas (Todas -> populares -> maior N)
   const availableBancas = useMemo(() => {
-    const list: string[] = ['Todas'];
+    const popularOrder = new Map<string, number>([
+      ['ENARE / ENAMED', 1],
+      ['ENARE', 2],
+      ['USP-SP', 3],
+      ['UNICAMP', 4],
+      ['SUS-SP', 5],
+      ['PSU-MG', 6],
+      ['AMP', 7],
+      ['SES-PE', 8],
+      ['IAMSPE', 9],
+      ['SCMSP', 10],
+      ['UFRJ', 11]
+    ]);
+    const entries: Array<{ key: string; total: number }> = [];
     if (analytics?.bancaBreakdown) {
       Object.entries(analytics.bancaBreakdown).forEach(([bancaKey, val]) => {
-        // Exibe apenas bancas com pelo menos 1 questão real (N >= 1)
         const totalN = (val as { totalQuestions?: number })?.totalQuestions ?? 0;
-        if (totalN >= 1 && bancaKey.length < 25) {
-          list.push(bancaKey);
+        if (totalN >= 1) {
+          entries.push({ key: bancaKey, total: totalN });
         }
       });
     }
-    return list;
+    entries.sort((a, b) => {
+      const popA = popularOrder.get(a.key.toUpperCase()) ?? 999;
+      const popB = popularOrder.get(b.key.toUpperCase()) ?? 999;
+      if (popA !== popB) return popA - popB;
+      if (b.total !== a.total) return b.total - a.total;
+      return a.key.localeCompare(b.key, 'pt-BR');
+    });
+    return ['Todas', ...entries.map((e) => e.key)];
   }, [analytics]);
 
   // 3. Fatias e totais reativos à banca selecionada
@@ -103,10 +132,20 @@ export function UniversalRecurrenceStatsCard({
         return { currentSlices: [], currentTotal: totalN, isSmallSample: true };
       }
 
-      const subfocoMap = new Map<string, { questionCount: number; percentageInBanca: number }>();
-      bancaData.topSubfocos.forEach((sub: { subfoco: string; questionCount: number; percentageInBanca: number }) => {
-        subfocoMap.set(norm(sub.subfoco), sub);
-      });
+      const subfocoMap = new Map<
+        string,
+        { questionCount: number; percentageInBanca: number; subSubfocos?: SubSubfocoPointItem[] }
+      >();
+      bancaData.topSubfocos.forEach(
+        (sub: {
+          subfoco: string;
+          questionCount: number;
+          percentageInBanca: number;
+          subSubfocos?: SubSubfocoPointItem[];
+        }) => {
+          subfocoMap.set(norm(sub.subfoco), sub);
+        }
+      );
 
       const updatedSlices: RecurrenceSliceItem[] = baseSlices.map((slice) => {
         const match = subfocoMap.get(norm(slice.name));
@@ -114,10 +153,11 @@ export function UniversalRecurrenceStatsCard({
           return {
             ...slice,
             percentage: match.percentageInBanca,
-            questionCount: match.questionCount
+            questionCount: match.questionCount,
+            subSubfocos: match.subSubfocos ?? slice.subSubfocos
           };
         }
-        return { ...slice, percentage: 0, questionCount: 0 };
+        return { ...slice, percentage: 0, questionCount: 0, subSubfocos: [] };
       });
 
       return {
@@ -136,6 +176,7 @@ export function UniversalRecurrenceStatsCard({
   useEffect(() => {
     setSelectedIndex(0);
     setHoveredIndex(null);
+    setExpandedSubfoco(null);
   }, [selectedBanca]);
 
   const activeIndex = hoveredIndex !== null ? hoveredIndex : selectedIndex;
@@ -215,7 +256,7 @@ export function UniversalRecurrenceStatsCard({
               <BarChart3 className="w-4 h-4" />
             </div>
             <h3 className="font-heading font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100">
-              Raio-X de Recorrência: {title}
+              Mapa de Recorrência: {title}
             </h3>
           </div>
         </div>
@@ -266,7 +307,7 @@ export function UniversalRecurrenceStatsCard({
               <BarChart3 className="w-4 h-4" />
             </div>
             <h3 className="font-heading font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100">
-              Raio-X de Recorrência: {title}
+              Mapa de Recorrência: {title}
             </h3>
             {analytics?.status === 'certified' && (
               <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 text-[10px] font-bold">
@@ -295,13 +336,13 @@ export function UniversalRecurrenceStatsCard({
           </p>
         </div>
 
-        {/* Seletor de Bancas Reativo na Barra Superior */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 shrink-0 scrollbar-none max-w-full">
+        {/* Seletor de Bancas/Instituições Reativo na Barra Superior */}
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0 max-w-full">
           <span className="text-[11px] font-semibold text-zinc-400 mr-0.5 flex items-center gap-1 shrink-0">
             <Building2 className="w-3.5 h-3.5" />
-            Banca:
+            Instituição:
           </span>
-          {availableBancas.map((banca) => {
+          {availableBancas.slice(0, 7).map((banca) => {
             const isCurrent = selectedBanca === banca;
             return (
               <button
@@ -321,6 +362,23 @@ export function UniversalRecurrenceStatsCard({
               </button>
             );
           })}
+          {availableBancas.length > 7 && (
+            <select
+              aria-label="Selecionar outra instituição"
+              value={availableBancas.slice(0, 7).includes(selectedBanca) ? '' : selectedBanca}
+              onChange={(e) => {
+                if (e.target.value) setSelectedBanca(e.target.value);
+              }}
+              className="px-2.5 py-1 rounded-lg text-base sm:text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 cursor-pointer"
+            >
+              <option value="">Outras ({availableBancas.length - 7})</option>
+              {availableBancas.slice(7).map((banca) => (
+                <option key={banca} value={banca}>
+                  {banca}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
       </div>
 
@@ -404,13 +462,33 @@ export function UniversalRecurrenceStatsCard({
             const isSelected = activeIndex === index;
             const isHovered = hoveredIndex === index;
             const isHighlighted = isSelected || isHovered;
+            const subSubList = item.subSubfocos ?? [];
+            const hasSubSub = subSubList.length > 0;
+            const isExpanded = expandedSubfoco === item.name;
 
             return (
               <div
                 key={item.name}
-                onClick={() => handleSelectSlice(index)}
+                onClick={() => {
+                  setSelectedIndex(index);
+                  if (hasSubSub) {
+                    setExpandedSubfoco((prev) => (prev === item.name ? null : item.name));
+                  }
+                }}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
+                role="button"
+                tabIndex={0}
+                aria-expanded={hasSubSub ? isExpanded : undefined}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedIndex(index);
+                    if (hasSubSub) {
+                      setExpandedSubfoco((prev) => (prev === item.name ? null : item.name));
+                    }
+                  }
+                }}
                 className={`p-2.5 rounded-xl transition-all cursor-pointer border ${
                   isHighlighted
                     ? 'bg-zinc-100/90 dark:bg-zinc-800/80 border-zinc-300 dark:border-zinc-700 shadow-xs scale-101'
@@ -440,9 +518,17 @@ export function UniversalRecurrenceStatsCard({
                     >
                       {item.priority}
                     </span>
-                    <span className="font-mono font-bold text-xs text-zinc-700 dark:text-zinc-300">
+                    <span className="font-mono font-bold text-xs text-zinc-700 dark:text-zinc-300 tabular-nums">
                       {item.questionCount} questões
                     </span>
+                    {hasSubSub && (
+                      <ChevronRight
+                        className={`w-4 h-4 text-zinc-400 dark:text-zinc-500 transition-transform duration-200 shrink-0 ${
+                          isExpanded ? 'rotate-90 text-[var(--primary-color)]' : ''
+                        }`}
+                        strokeWidth={1.75}
+                      />
+                    )}
                   </div>
                 </div>
 
@@ -456,6 +542,42 @@ export function UniversalRecurrenceStatsCard({
                     }}
                   />
                 </div>
+
+                {/* Acordeão expansível de Sub-subfocos (Nível 5) */}
+                {hasSubSub && isExpanded && (
+                  <div
+                    className="mt-2.5 pt-2.5 border-t border-zinc-200/70 dark:border-zinc-700/60 space-y-1.5"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+                      <span>Sub-subfocos ({subSubList.length})</span>
+                      {onSelectSubfocus && (
+                        <button
+                          type="button"
+                          onClick={() => onSelectSubfocus(item.name, selectedBanca)}
+                          className="text-[var(--primary-color)] hover:underline font-semibold cursor-pointer"
+                        >
+                          Praticar subfoco
+                        </button>
+                      )}
+                    </div>
+                    <div className="space-y-1">
+                      {subSubList.map((pt) => (
+                        <div
+                          key={pt.name}
+                          className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white/80 dark:bg-zinc-900/70 border border-zinc-200/60 dark:border-zinc-800 text-xs"
+                        >
+                          <span className="text-zinc-700 dark:text-zinc-300 truncate">
+                            {pt.name}
+                          </span>
+                          <span className="font-mono font-semibold text-zinc-600 dark:text-zinc-400 tabular-nums shrink-0">
+                            {pt.questionCount}q ({pt.percentage.toFixed(1)}%)
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}
@@ -504,12 +626,37 @@ export function UniversalRecurrenceStatsCard({
                   </div>
                 </div>
 
-                {/* Camada 1: O Que Você Deve Saber (Explicação Clínica Canônica - Estilo Imagem 3) */}
+                {/* Camada 1: O Que Você Deve Saber (Explicação Clínica Canônica) */}
                 <div className="text-xs sm:text-[13px] text-zinc-700 dark:text-zinc-300 leading-relaxed font-sans">
                   {renderFormattedMedicalText(activeSlice.focusExplanation || activeSlice.takeaway, {
                     boldColorClass: 'font-bold text-zinc-900 dark:text-zinc-100'
                   })}
                 </div>
+
+                {/* Pontos Mais Cobrados (Nível 5 — Sub-subfocos) */}
+                {activeSlice.subSubfocos && activeSlice.subSubfocos.length > 0 && (
+                  <div className="pt-2.5 space-y-1.5">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                      <ListChecks className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      <span>Pontos mais cobrados neste subfoco</span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      {activeSlice.subSubfocos.slice(0, 6).map((pt) => (
+                        <div
+                          key={pt.name}
+                          className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 text-xs"
+                        >
+                          <span className="text-zinc-700 dark:text-zinc-300 truncate">
+                            {pt.name}
+                          </span>
+                          <span className="font-mono font-semibold text-zinc-600 dark:text-zinc-400 tabular-nums shrink-0">
+                            {pt.questionCount}q ({pt.percentage.toFixed(0)}%)
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -517,7 +664,7 @@ export function UniversalRecurrenceStatsCard({
             <div className="mt-3.5 pt-3.5 border-t border-zinc-200/70 dark:border-zinc-800/80">
               <div className="flex items-center justify-between gap-2 mb-1.5">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-sm">🎯</span>
+                  <Target className="w-4 h-4 text-[var(--primary-color)] shrink-0" strokeWidth={1.75} />
                   <span className="font-heading font-bold text-xs sm:text-sm text-zinc-900 dark:text-zinc-100">
                     Como a banca {selectedBanca === 'Todas' ? 'geralmente' : selectedBanca} cobra este tópico:
                   </span>
@@ -542,8 +689,9 @@ export function UniversalRecurrenceStatsCard({
               {/* Alerta de Pegadinha da Banca (fluxo inline para zero esmagamento no mobile) */}
               {currentBancaPattern.trapAlert && (
                 <div className="mt-2.5 sm:ml-5 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-950 dark:text-amber-200 text-xs leading-relaxed shadow-2xs">
-                  <strong className="font-bold text-amber-600 dark:text-amber-400 mr-1.5">
-                    ⚠️ Armadilha clássica desta banca:
+                  <strong className="inline-flex items-center gap-1 font-bold text-amber-600 dark:text-amber-400 mr-1.5">
+                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                    Armadilha clássica desta banca:
                   </strong>
                   <span>
                     {renderFormattedMedicalText(currentBancaPattern.trapAlert, {

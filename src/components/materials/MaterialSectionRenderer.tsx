@@ -4,6 +4,7 @@ import React from 'react';
 import { StudyInkLayer } from '@/components/StudyInkLayer';
 import type { MaterialSection } from '@/utils/materialMarkdownParser';
 import type { MaterialVersionMode } from '@/types/materials';
+import type { FocusExamAnalytics } from '@/types/analytics';
 import { MaterialMarkdownBlocks } from './MaterialMarkdownBlocks';
 
 interface MaterialSectionRendererProps {
@@ -11,6 +12,7 @@ interface MaterialSectionRendererProps {
   mode: MaterialVersionMode;
   section: MaterialSection;
   focusTitle: string;
+  recurrenceStats?: FocusExamAnalytics | null;
   onSelectSubfocus?: (subfocoName: string, banca: string) => void;
 }
 
@@ -19,6 +21,7 @@ export const MaterialSectionRenderer: React.FC<MaterialSectionRendererProps> = (
   mode,
   section,
   focusTitle,
+  recurrenceStats,
   onSelectSubfocus
 }) => {
   const inkDocId = `material:${materialId}:${mode}:sec:${section.id}`;
@@ -44,6 +47,7 @@ export const MaterialSectionRenderer: React.FC<MaterialSectionRendererProps> = (
           sectionId={section.id}
           blocks={section.blocks}
           focusTitle={focusTitle}
+          recurrenceStats={recurrenceStats}
           onSelectSubfocus={onSelectSubfocus}
         />
       </div>

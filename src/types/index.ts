@@ -134,6 +134,7 @@ export type ActiveTab =
   | 'caderno_erros'
   | 'flashcards'
   | 'resumos'
+  | 'mapas'
   | 'listas'
   | 'provas'
   | 'simulados'
