@@ -1205,34 +1205,34 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
           </label>
 
           {/* 4. Prévia em Tempo Real da Composição */}
-          <div className="p-3.5 rounded-2xl bg-zinc-900 text-white dark:bg-zinc-800/90 border border-zinc-800 shadow-xs space-y-2">
+          <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 text-zinc-900 dark:text-zinc-100 border border-zinc-200/80 dark:border-zinc-800 space-y-2">
             <div className="flex items-center justify-between text-xs font-bold">
               <span className="flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                 <span>Composição Estimada do Baralho</span>
               </span>
 
-              <span className="font-mono text-sm text-emerald-400">
+              <span className="font-mono text-sm text-[var(--primary-color)]">
                 {previewCounts.total} cartões totais
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] pt-1 border-t border-zinc-800">
-              <div className="bg-zinc-800/80 dark:bg-zinc-900/60 p-2 rounded-xl">
-                <span className="text-zinc-400 block text-[10px]">Acervo BR</span>
-                <span className="font-mono font-bold text-zinc-200">{previewCounts.brCount} cards</span>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] pt-1 border-t border-zinc-200/80 dark:border-zinc-800">
+              <div className="bg-white dark:bg-zinc-900/80 border border-zinc-200/60 dark:border-zinc-800 p-2 rounded-lg">
+                <span className="text-zinc-500 dark:text-zinc-400 block text-[10px]">Acervo BR</span>
+                <span className="font-mono font-bold text-zinc-900 dark:text-zinc-100">{previewCounts.brCount} cards</span>
               </div>
-              <div className="bg-zinc-800/80 dark:bg-zinc-900/60 p-2 rounded-xl">
-                <span className="text-zinc-400 block text-[10px]">Autorais Seus</span>
-                <span className="font-mono font-bold text-zinc-200">{previewCounts.userCount} cards</span>
+              <div className="bg-white dark:bg-zinc-900/80 border border-zinc-200/60 dark:border-zinc-800 p-2 rounded-lg">
+                <span className="text-zinc-500 dark:text-zinc-400 block text-[10px]">Autorais Seus</span>
+                <span className="font-mono font-bold text-zinc-900 dark:text-zinc-100">{previewCounts.userCount} cards</span>
               </div>
-              <div className="bg-zinc-800/80 dark:bg-zinc-900/60 p-2 rounded-xl">
-                <span className="text-zinc-400 block text-[10px]">Novos</span>
+              <div className="bg-white dark:bg-zinc-900/80 border border-zinc-200/60 dark:border-zinc-800 p-2 rounded-lg">
+                <span className="text-zinc-500 dark:text-zinc-400 block text-[10px]">Novos</span>
                 <span className="font-mono font-bold text-[var(--primary-color)]">{previewCounts.novo}</span>
               </div>
-              <div className="bg-zinc-800/80 dark:bg-zinc-900/60 p-2 rounded-xl">
-                <span className="text-zinc-400 block text-[10px]">Para Revisar Hoje</span>
-                <span className="font-mono font-bold text-emerald-400">{previewCounts.revisar}</span>
+              <div className="bg-white dark:bg-zinc-900/80 border border-zinc-200/60 dark:border-zinc-800 p-2 rounded-lg">
+                <span className="text-zinc-500 dark:text-zinc-400 block text-[10px]">Para Revisar Hoje</span>
+                <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">{previewCounts.revisar}</span>
               </div>
             </div>
           </div>

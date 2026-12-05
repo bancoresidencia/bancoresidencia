@@ -4,24 +4,24 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  LayoutDashboard,
-  CalendarDays,
+  LayoutGrid,
+  ListChecks,
   FileQuestion,
-  FolderOpen,
+  Folder,
   ClipboardCheck,
   BarChart3,
   Trophy,
-  Sliders,
+  Settings,
   BookOpen,
-  PanelLeftClose,
-  PanelLeftOpen,
+  ChevronLeft,
+  ChevronRight,
   ShieldCheck,
-  AlertOctagon,
+  BookX,
   Flag,
-  Layers,
+  Copy,
   FileText,
   ShieldAlert,
-  Clock,
+  Calendar,
   Users,
   CreditCard,
   Gift,
@@ -64,25 +64,25 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
 
   const menuItems = [
-    { id: 'home', label: 'Início', icon: LayoutDashboard, href: '/dashboard' },
-    { id: 'cronograma', label: 'Checklists e Cronograma', icon: CalendarDays, href: '/cronograma' },
-    { id: 'agenda', label: 'Agenda & Plantões', icon: Clock, href: '/agenda' },
+    { id: 'home', label: 'Início', icon: LayoutGrid, href: '/dashboard' },
+    { id: 'cronograma', label: 'Checklists e Cronograma', icon: ListChecks, href: '/cronograma' },
+    { id: 'agenda', label: 'Agenda & Plantões', icon: Calendar, href: '/agenda' },
     { id: 'banco', label: 'Banco de Questões', icon: FileQuestion, href: '/questoes' },
     {
       id: 'caderno_erros',
       label: 'Caderno de Erros',
-      icon: AlertOctagon,
+      icon: BookX,
       href: '/caderno-de-erros',
       badge: pendingErrorsCount > 0 ? pendingErrorsCount : undefined
     },
-    { id: 'flashcards', label: 'Flashcards', icon: Layers, href: '/flashcards' },
+    { id: 'flashcards', label: 'Flashcards', icon: Copy, href: '/flashcards' },
     { id: 'resumos', label: 'Materiais', icon: BookOpen, href: '/materiais' },
-    { id: 'listas', label: 'Listas & Pastas', icon: FolderOpen, href: '/listas' },
+    { id: 'listas', label: 'Listas & Pastas', icon: Folder, href: '/listas' },
     { id: 'provas', label: 'Provas na Íntegra', icon: FileText, href: '/provas' },
     { id: 'simulados', label: 'Simulados Oficiais', icon: ClipboardCheck, href: '/simulados' },
     { id: 'stats', label: 'Meu Desempenho', icon: BarChart3, href: '/desempenho' },
     { id: 'ranking', label: 'Ranking Oficial', icon: Trophy, href: '/ranking' },
-    { id: 'configuracoes', label: 'Perfil & Ajustes', icon: Sliders, href: '/configuracoes' },
+    { id: 'configuracoes', label: 'Perfil & Ajustes', icon: Settings, href: '/configuracoes' },
     ...(isAdmin
       ? [
         { id: 'admin_usuarios' as ActiveTab, label: 'Usuários & Membros', icon: Users, href: '/admin/usuarios' },
@@ -192,7 +192,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <div className="relative sidebar-icon-draw">
                 <Icon
-                  className={`w-4.5 h-4.5 shrink-0 stroke-[1.8] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-6 ${isActive
+                  className={`w-5 h-5 shrink-0 stroke-[1.8] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-6 ${isActive
                       ? ''
                       : 'text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-200'
                     }`}
@@ -289,10 +289,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
             aria-label={isCollapsed ? 'Expandir barra lateral' : 'Recolher barra lateral'}
           >
             {isCollapsed ? (
-              <PanelLeftOpen className="w-4 h-4 stroke-[1.8]" />
+              <ChevronRight className="w-5 h-5 stroke-[1.8]" />
             ) : (
               <>
-                <PanelLeftClose className="w-3.5 h-3.5 shrink-0 stroke-[1.8] text-zinc-400" />
+                <ChevronLeft className="w-4 h-4 shrink-0 stroke-[1.8] text-zinc-400" />
                 <span className="truncate text-xs">Recolher barra</span>
               </>
             )}

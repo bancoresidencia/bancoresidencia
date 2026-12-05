@@ -505,7 +505,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
       {/* 2. TABELA HIERÁRQUICA COMPACTA ESTILO ANKI (4 NÍVEIS) */}
       <div className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-xl overflow-hidden transition-all">
         {/* Cabeçalho da Tabela Estilo Anki */}
-        <div className="grid grid-cols-12 items-center px-3 sm:px-4 py-2.5 bg-zinc-50/70 dark:bg-zinc-900/50 border-b border-zinc-200/80 dark:border-zinc-800 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 select-none">
+        <div className="grid grid-cols-12 items-center px-3 sm:px-4 py-2.5 bg-zinc-50/70 dark:bg-zinc-900/50 border-b border-zinc-200/80 dark:border-zinc-800 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 select-none">
           <div className="col-span-7 sm:col-span-8 flex items-center gap-2">
             <span>Baralho / Tópico Clínico</span>
           </div>

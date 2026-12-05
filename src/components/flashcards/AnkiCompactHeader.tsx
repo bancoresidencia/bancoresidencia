@@ -154,7 +154,7 @@ export const AnkiCompactHeader: React.FC<AnkiCompactHeaderProps> = ({
             }
             className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 cursor-pointer border shadow-2xs active:scale-98 shrink-0 ${
               isShuffleEnabled
-                ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 border-zinc-900 dark:border-zinc-100'
+                ? 'bg-[var(--primary-color)] text-[var(--primary-contrast,#ffffff)] border-[var(--primary-color)]'
                 : 'bg-zinc-50 dark:bg-zinc-900/60 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
             }`}
           >

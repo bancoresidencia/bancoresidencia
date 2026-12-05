@@ -147,24 +147,7 @@ export const AnkiSettingsSection: React.FC<AnkiSettingsSectionProps> = ({
     <div className="space-y-4">
       {/* Cabeçalho da Aba de Configurações */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-4 rounded-2xl shadow-xs">
-        <div className="flex items-center gap-3">
-          <div
-            className="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 shadow-2xs"
-            style={{ backgroundColor: accentConfig.primaryHex }}
-          >
-            <Settings className="w-4 h-4 stroke-[2.2]" />
-          </div>
-          <div>
-            <h2 className="font-heading font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100 leading-tight">
-              Configurações de Repetição Espaçada (FSRS-5 &amp; Anki)
-            </h2>
-            <p className="text-[11px] text-zinc-500">
-              Escolha um perfil pronto ou ajuste cada parâmetro do algoritmo no modo avançado do Anki.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center justify-end gap-2 w-full">
           {savedFeedback && (
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-bold animate-in fade-in duration-150">
               <Check className="w-3.5 h-3.5 stroke-[2.5]" />
