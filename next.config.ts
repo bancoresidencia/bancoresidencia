@@ -12,6 +12,17 @@ const motionStudioOrigin = 'http://localhost:5200';
 const nextConfig: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
+  experimental: {
+    optimizePackageImports: [
+      'lucide-react',
+      'recharts',
+      'mermaid',
+      'katex',
+      'gsap',
+      'motion',
+      '@supabase/supabase-js',
+    ],
+  },
   outputFileTracingExcludes: {
     '*': ['./data/**']
   },

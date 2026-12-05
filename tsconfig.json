@@ -40,6 +40,13 @@
     "node_modules",
     "scripts",
     "tests",
-    "scratch"
+    "scratch",
+    "data",
+    "docs",
+    "artes",
+    "live_exams",
+    "live_guidelines",
+    ".backup_taxonomia_local",
+    "graphify-out"
   ]
 }

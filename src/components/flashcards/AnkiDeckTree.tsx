@@ -387,8 +387,8 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
             type="button"
             onClick={() => setStudyDepth('study')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap ${studyDepth === 'study'
-              ? 'bg-[var(--primary-color)] text-white shadow-2xs'
-              : 'text-zinc-500 hover:text-[var(--primary-color)]'
+              ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-2xs'
+              : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'
               }`}
             title="Cartões detalhados com raciocínio clínico completo, fisiopatologia e critérios diagnósticos"
           >
@@ -400,8 +400,8 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
             type="button"
             onClick={() => setStudyDepth('review')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap ${studyDepth === 'review'
-              ? 'bg-purple-600 text-white shadow-2xs'
-              : 'text-zinc-500 hover:text-purple-600 dark:hover:text-purple-400'
+              ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-2xs'
+              : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'
               }`}
             title="Cartões diretos, clozes objetivos, condutas imediatas e pérolas de prova"
           >
@@ -412,15 +412,19 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
 
         {/* Lado Direito: Mostrador Reativo Dinâmico (Total ou Seleção + Novos/Aprender/Revisar) */}
         <div className="flex flex-col items-start sm:items-end shrink-0 select-none">
-          <div className="flex items-baseline gap-1.5">
+          <div className="flex items-center gap-3">
             <span className="text-2xl sm:text-3xl font-black font-sans tracking-tight tabular-nums text-zinc-900 dark:text-white">
               {displayedCardsCount.toLocaleString('pt-BR')}
             </span>
-            <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-              {isCustomSelectionActive
-                ? (displayedCardsCount === 1 ? 'card selecionado' : 'cards selecionados')
-                : (displayedCardsCount === 1 ? 'flashcard' : 'flashcards')}
-            </span>
+            <button
+              type="button"
+              onClick={() => onStartStudy(allFlashcards, 'Estudo Geral')}
+              disabled={displayedCardsCount === 0}
+              className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[var(--primary-color)] text-[var(--primary-contrast,#ffffff)] hover:opacity-90 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1.5 active:scale-95"
+            >
+              <Play className="w-3.5 h-3.5 fill-current" />
+              <span>Iniciar</span>
+            </button>
           </div>
 
           {/* Breakdown Reativo: Novos, Aprender, Revisar */}

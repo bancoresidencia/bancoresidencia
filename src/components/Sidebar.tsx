@@ -202,15 +202,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 )}
               </div>
 
-              {isCollapsed && !isMobileDrawer && (
-                <span
-                  role="tooltip"
-                  className="pointer-events-none absolute left-full ml-3 z-50 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-2.5 py-1.5 text-xs font-medium text-white dark:text-zinc-900 whitespace-nowrap shadow-lg opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 ease-out"
-                >
-                  {item.label}
-                </span>
-              )}
-
               {!isCollapsed && (
                 <>
                   <span

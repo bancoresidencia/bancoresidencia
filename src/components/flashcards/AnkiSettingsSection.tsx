@@ -145,9 +145,8 @@ export const AnkiSettingsSection: React.FC<AnkiSettingsSectionProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Cabeçalho da Aba de Configurações */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-4 rounded-2xl shadow-xs">
-        <div className="flex items-center justify-end gap-2 w-full">
+      {/* Ações rápidas */}
+      <div className="flex items-center justify-end gap-2 w-full">
           {savedFeedback && (
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-bold animate-in fade-in duration-150">
               <Check className="w-3.5 h-3.5 stroke-[1.8]" />
@@ -163,7 +162,6 @@ export const AnkiSettingsSection: React.FC<AnkiSettingsSectionProps> = ({
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Restaurar Padrão</span>
           </button>
-        </div>
       </div>
 
       {/* SEÇÃO 1: CONFIGURAÇÕES BÁSICAS (3 OPÇÕES + PERSONALIZADO ANKI) */}

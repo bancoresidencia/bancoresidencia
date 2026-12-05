@@ -41,6 +41,11 @@ type GoogleIdentityWindow = Window & {
       id?: GoogleAccountsIdApi;
     };
   };
+  __gsiState?: {
+    initialized: boolean;
+    rawNonce: string;
+    onCredential: ((idToken: string, nonce: string) => Promise<void>) | null;
+  };
 };
 
 interface GoogleSignInButtonProps {
@@ -57,6 +62,18 @@ const GOOGLE_AUTH_CLIENT_ID =
   '';
 
 const GIS_MAX_BUTTON_WIDTH = 400;
+
+function getGsiState() {
+  const win = window as GoogleIdentityWindow;
+  if (!win.__gsiState) {
+    win.__gsiState = {
+      initialized: false,
+      rawNonce: '',
+      onCredential: null
+    };
+  }
+  return win.__gsiState;
+}
 
 async function generateNoncePair(): Promise<{ rawNonce: string; hashedNonce: string }> {
   const randomBytes = new Uint8Array(32);
@@ -148,10 +165,12 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
     GOOGLE_AUTH_CLIENT_ID ? 'loading' : 'fallback'
   );
   const [overlayScaleX, setOverlayScaleX] = useState(1);
-  const [nonceCycle, setNonceCycle] = useState(0);
 
   useEffect(() => {
     onCredentialRef.current = onCredential;
+    if (typeof window !== 'undefined') {
+      getGsiState().onCredential = onCredential;
+    }
   }, [onCredential]);
 
   useEffect(() => {
@@ -166,30 +185,34 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
           throw new Error('Web Crypto unavailable');
         }
 
-        const [api, { rawNonce, hashedNonce }] = await Promise.all([
-          loadGoogleIdentityScript(),
-          generateNoncePair()
-        ]);
-
+        const api = await loadGoogleIdentityScript();
         if (cancelled || !gisContainerRef.current) return;
         activeApi = api;
 
-        api.initialize({
-          client_id: GOOGLE_AUTH_CLIENT_ID,
-          nonce: hashedNonce,
-          ux_mode: 'popup',
-          context,
-          auto_select: false,
-          use_fedcm_for_prompt: true,
-          callback: (response: GoogleCredentialResponse) => {
-            if (!response.credential) return;
-            void onCredentialRef.current(response.credential, rawNonce).finally(() => {
-              if (!cancelled) {
-                setNonceCycle((prev) => prev + 1);
-              }
-            });
-          }
-        });
+        const gsiState = getGsiState();
+        gsiState.onCredential = (...args) => onCredentialRef.current(...args);
+
+        if (!gsiState.initialized) {
+          const { rawNonce, hashedNonce } = await generateNoncePair();
+          if (cancelled || !gisContainerRef.current) return;
+
+          gsiState.rawNonce = rawNonce;
+          gsiState.initialized = true;
+
+          api.initialize({
+            client_id: GOOGLE_AUTH_CLIENT_ID,
+            nonce: hashedNonce,
+            ux_mode: 'popup',
+            context,
+            auto_select: false,
+            use_fedcm_for_prompt: true,
+            callback: (response: GoogleCredentialResponse) => {
+              const state = getGsiState();
+              if (!response.credential || !state.onCredential) return;
+              void state.onCredential(response.credential, state.rawNonce);
+            }
+          });
+        }
 
         const wrapperWidth = Math.floor(wrapperRef.current?.getBoundingClientRect().width || 360);
         const buttonWidth = Math.max(220, Math.min(GIS_MAX_BUTTON_WIDTH, wrapperWidth));
@@ -228,7 +251,7 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
         // Ignore cancel errors on unmount
       }
     };
-  }, [context, nonceCycle]);
+  }, [context]);
 
   const isDisabled = disabled || loading;
   const label = loading ? 'Autenticando com o Google...' : 'Continuar com o Google';

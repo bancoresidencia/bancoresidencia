@@ -930,7 +930,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       });
 
       if (error) {
-        return { success: false, message: 'Não foi possível autenticar com o Google. Tente novamente.' };
+        console.error('[Google Auth] signInWithIdToken error:', error.message, error);
+        return {
+          success: false,
+          message:
+            process.env.NODE_ENV === 'development'
+              ? `Não foi possível autenticar com o Google: ${error.message}`
+              : 'Não foi possível autenticar com o Google. Tente novamente.'
+        };
       }
 
       const sessionUser = data.session?.user;
