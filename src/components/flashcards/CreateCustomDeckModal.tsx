@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import {
@@ -500,7 +500,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <span className="font-bold text-xs text-zinc-900 dark:text-zinc-100 block">
-                  1. Cartões do Banco Residência (Acervo Oficial)
+                  1. Cartões do Hippocampus (Acervo Oficial)
                 </span>
                 <span className="text-[11px] text-zinc-500">
                   Marque o baralho inteiro ou clique no ícone de filtro para escolher individualmente.
@@ -1219,7 +1219,7 @@ export const CreateCustomDeckModal: React.FC<CreateCustomDeckModalProps> = ({
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] pt-1 border-t border-zinc-200/80 dark:border-zinc-800">
               <div className="bg-white dark:bg-zinc-900/80 border border-zinc-200/60 dark:border-zinc-800 p-2 rounded-lg">
-                <span className="text-zinc-500 dark:text-zinc-400 block text-[10px]">Acervo BR</span>
+                <span className="text-zinc-500 dark:text-zinc-400 block text-[10px]">Acervo Hippocampus</span>
                 <span className="font-mono font-bold text-zinc-900 dark:text-zinc-100">{previewCounts.brCount} cards</span>
               </div>
               <div className="bg-white dark:bg-zinc-900/80 border border-zinc-200/60 dark:border-zinc-800 p-2 rounded-lg">

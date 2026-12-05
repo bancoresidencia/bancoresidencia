@@ -26,6 +26,7 @@ interface AnkiCompactHeaderProps {
   onOpenAddCard?: () => void;
   lastSessionTitle?: string | null;
   onContinueLastSession?: () => void;
+  showEssentialFilter?: boolean;
 }
 
 export const AnkiCompactHeader: React.FC<AnkiCompactHeaderProps> = ({
@@ -43,7 +44,8 @@ export const AnkiCompactHeader: React.FC<AnkiCompactHeaderProps> = ({
   onToggleShuffle,
   onOpenAddCard: _onOpenAddCard,
   lastSessionTitle,
-  onContinueLastSession
+  onContinueLastSession,
+  showEssentialFilter = true
 }) => {
   const { accentConfig } = useTheme();
 
@@ -72,20 +74,6 @@ export const AnkiCompactHeader: React.FC<AnkiCompactHeaderProps> = ({
 
         {/* Direita: Ações Rápidas Ultra-Compactas */}
         <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
-          {/* Botão de Continuar Sessão Anterior (se existir) */}
-          {onContinueLastSession && (
-            <button
-              type="button"
-              onClick={onContinueLastSession}
-              title={lastSessionTitle ? `Continuar: ${lastSessionTitle}` : 'Continuar última sessão'}
-              className="px-2.5 py-1.5 rounded-xl text-xs font-bold text-white shadow-2xs hover:opacity-95 active:scale-98 transition-all inline-flex items-center gap-1 cursor-pointer shrink-0"
-              style={{ backgroundColor: accentConfig.primaryHex }}
-            >
-              <Play className="w-3 h-3 fill-current" />
-              <span className="hidden sm:inline">Continuar</span>
-            </button>
-          )}
-
           {/* Botão Toggle Erros (Ao lado esquerdo de Essenciais) */}
           {onToggleFilterErrorsOnly && (
             <button
@@ -114,31 +102,33 @@ export const AnkiCompactHeader: React.FC<AnkiCompactHeaderProps> = ({
             </button>
           )}
 
-          {/* Botão Toggle Só Essenciais */}
-          <button
-            type="button"
-            onClick={onToggleFilterEssentialOnly}
-            title={
-              filterEssentialOnly
-                ? 'Filtro ativado: mostrando apenas cards essenciais de alta incidência'
-                : 'Clique para filtrar apenas os cards essenciais de prova'
-            }
-            className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all border flex items-center gap-1 cursor-pointer shadow-2xs active:scale-98 shrink-0 ${
-              filterEssentialOnly
-                ? 'bg-amber-500/20 border-amber-500/50 text-amber-700 dark:text-amber-300 ring-2 ring-amber-500/20'
-                : 'bg-zinc-50 dark:bg-zinc-900/60 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-zinc-700'
-            }`}
-          >
-            <Star
-              className={`w-3.5 h-3.5 ${
-                filterEssentialOnly ? 'fill-amber-500 text-amber-500' : 'text-zinc-400'
+          {/* Botão Toggle Só Essenciais (apenas Cartões Oficiais) */}
+          {showEssentialFilter && (
+            <button
+              type="button"
+              onClick={onToggleFilterEssentialOnly}
+              title={
+                filterEssentialOnly
+                  ? 'Filtro ativado: mostrando apenas cards essenciais de alta incidência'
+                  : 'Clique para filtrar apenas os cards essenciais de prova'
+              }
+              className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all border flex items-center gap-1 cursor-pointer shadow-2xs active:scale-98 shrink-0 ${
+                filterEssentialOnly
+                  ? 'bg-amber-500/20 border-amber-500/50 text-amber-700 dark:text-amber-300 ring-2 ring-amber-500/20'
+                  : 'bg-zinc-50 dark:bg-zinc-900/60 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-zinc-700'
               }`}
-            />
-            <span className="hidden md:inline">Essenciais</span>
-            <span className="font-mono text-[10px] px-1 py-0.2 rounded bg-amber-500/20 text-amber-900 dark:text-amber-200">
-              {essentialCardsCount}
-            </span>
-          </button>
+            >
+              <Star
+                className={`w-3.5 h-3.5 ${
+                  filterEssentialOnly ? 'fill-amber-500 text-amber-500' : 'text-zinc-400'
+                }`}
+              />
+              <span className="hidden md:inline">Essenciais</span>
+              <span className="font-sans tabular-nums text-[10px] px-1 py-0.2 rounded bg-amber-500/20 text-amber-900 dark:text-amber-200">
+                {essentialCardsCount}
+              </span>
+            </button>
+          )}
 
           {/* Botão Toggle Embaralhar */}
           <button
@@ -160,6 +150,27 @@ export const AnkiCompactHeader: React.FC<AnkiCompactHeaderProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Linha Inferior: Continuar Última Sessão (dentro do mesmo card) */}
+      {onContinueLastSession && lastSessionTitle && (
+        <div className="mt-2.5 pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 min-w-0 text-xs text-zinc-600 dark:text-zinc-400">
+            <span className="font-semibold text-zinc-500 shrink-0">Última sessão:</span>
+            <span className="font-bold text-zinc-900 dark:text-zinc-100 truncate">
+              {lastSessionTitle}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={onContinueLastSession}
+            className="px-3 py-1.5 rounded-xl text-xs font-bold text-white shadow-2xs hover:opacity-95 active:scale-98 transition-all inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+            style={{ backgroundColor: accentConfig.primaryHex }}
+          >
+            <Play className="w-3 h-3 fill-current" />
+            <span>Continuar</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 };

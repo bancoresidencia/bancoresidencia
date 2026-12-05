@@ -293,8 +293,8 @@ function computeHardStepMinutes(steps: number[], stepIndex: number, _graduatingD
       // Anki hard: média entre passo atual e próximo (mantém o cartão "entre" os dois passos)
       return Math.max(1, Math.round((steps[0] + steps[1]) / 2));
     }
-    // Passo único: hard mantém o mesmo passo (sem avanço nem retrocesso)
-    return steps[0];
+    // Passo único: hard aplica 1.5x sobre o passo para diferenciar de "De novo"
+    return Math.max(steps[0] + 1, Math.round(steps[0] * 1.5));
   }
   const safeIdx = Math.min(stepIndex, steps.length - 1);
   return steps[safeIdx];

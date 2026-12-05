@@ -335,7 +335,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
   const [creationToast, setCreationToast] = useState<string | null>(null);
 
   const showCreationToast = (deckName?: string) => {
-    setCreationToast(`Salvo em Cartões Originais → ${deckName || 'Baralho Padrão'}`);
+    setCreationToast(`Salvo em Cartões Autorais → ${deckName || 'Baralho Padrão'}`);
     setTimeout(() => setCreationToast(null), 4000);
   };
 
@@ -1005,6 +1005,7 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
           onToggleFilterErrorsOnly={() => setFilterErrorsOnly((prev) => !prev)}
           essentialCardsCount={essentialCardsCount}
           filterEssentialOnly={filterEssentialOnly}
+          showEssentialFilter={flashcardTab === 'br'}
           onToggleFilterEssentialOnly={() => setFilterEssentialOnly((prev) => !prev)}
           isShuffleEnabled={isShuffleEnabled}
           onToggleShuffle={() => {
@@ -1022,7 +1023,7 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
           onContinueLastSession={lastFlashcardSession ? handleContinueLastSession : undefined}
         />
 
-        {/* Seletor de Modo: Cartões do HR vs. Cartões Originais vs. Personalizados */}
+        {/* Seletor de Modo: Cartões do HR vs. Cartões Autorais vs. Personalizados */}
         <div className="flex items-start sm:items-center justify-between border-b border-zinc-200/80 dark:border-zinc-800/80 pb-2 pt-1 gap-2 min-w-0">
           <div className="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
             <button
@@ -1047,7 +1048,7 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
                 : 'bg-zinc-100/80 dark:bg-zinc-800/60 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                 }`}
             >
-              <span>Cartões Originais</span>
+              <span>Cartões Autorais</span>
               <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-zinc-200/70 dark:bg-zinc-700/70 font-mono">
                 {userFlashcardsCount}
               </span>

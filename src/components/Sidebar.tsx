@@ -120,7 +120,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             ? 'w-full flex flex-col select-none'
             : `${
                 isCollapsed ? 'w-16' : 'w-60 shadow-2xl'
-              } bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border-r border-[var(--card-border,#e2e8f0)] dark:border-[var(--card-border,#27272a)] flex flex-col shrink-0 h-screen max-h-screen fixed inset-y-0 left-0 z-40 hidden md:flex transition-[width,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] select-none ${isCollapsed ? 'overflow-visible' : 'overflow-hidden'}`
+              } bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border-r border-[var(--card-border,#e2e8f0)] dark:border-[var(--card-border,#27272a)] flex flex-col shrink-0 h-screen max-h-screen fixed inset-y-0 left-0 z-40 hidden md:flex transition-[width,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] select-none overflow-hidden`
         }
         aria-label="Navegação Principal"
       >
@@ -150,10 +150,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* 2. Navegação Principal Flat */}
       <div
-        className={`flex-1 py-3 space-y-1 w-full flex flex-col ${isMobileDrawer
+        className={`flex-1 min-h-0 py-3 space-y-1 w-full flex flex-col ${isMobileDrawer
             ? 'px-0 overflow-visible'
             : isCollapsed
-              ? 'items-center px-2 overflow-visible'
+              ? 'items-center px-2 overflow-y-auto no-scrollbar'
               : 'px-2.5 overflow-y-auto no-scrollbar'
           }`}
       >

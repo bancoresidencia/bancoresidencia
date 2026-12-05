@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, {
   createContext,
@@ -604,7 +604,7 @@ export const StudyTimerProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
   // Sincronização em tempo real do título da aba (document.title)
   useEffect(() => {
-    const originalTitle = 'Banco Residência — Questões & Residência Médica';
+    const originalTitle = 'Hippocampus — Questões & Residência Médica';
     const activeLabel =
       selectedTaxonomy.subfoco ||
       selectedTaxonomy.foco ||
@@ -613,9 +613,9 @@ export const StudyTimerProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       'Estudo';
 
     if (status === 'running') {
-      document.title = `${formatSecondsToShort(elapsedSeconds)} - ${activeLabel} | Banco Residência`;
+      document.title = `${formatSecondsToShort(elapsedSeconds)} - ${activeLabel} | Hippocampus`;
     } else if (status === 'paused') {
-      document.title = `❙❙ ${formatSecondsToShort(elapsedSeconds)} - ${activeLabel} | Banco Residência`;
+      document.title = `❙❙ ${formatSecondsToShort(elapsedSeconds)} - ${activeLabel} | Hippocampus`;
     } else {
       document.title = originalTitle;
     }

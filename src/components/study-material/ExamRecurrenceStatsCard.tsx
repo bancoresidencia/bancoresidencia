@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import {
@@ -61,7 +61,7 @@ export const ExamRecurrenceStatsCard: React.FC<ExamRecurrenceStatsCardProps> = (
             Erro no Resumo: Dados Estatísticos Censitários Ausentes
           </h4>
           <p className="text-xs text-rose-700 dark:text-rose-300 leading-relaxed">
-            O censo estatístico de recorrência temática em provas de residência médica não foi calculado ou está corrompido para este foco. O padrão-ouro do Banco Residência proíbe dados genéricos ou fallbacks silenciosos.
+            O censo estatístico de recorrência temática em provas de residência médica não foi calculado ou está corrompido para este foco. O padrão-ouro do Hippocampus proíbe dados genéricos ou fallbacks silenciosos.
           </p>
         </div>
       </div>

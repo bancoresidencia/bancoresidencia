@@ -9,12 +9,17 @@ import {
   Table,
   Trash2,
   FileSpreadsheet,
-  RotateCw,
+  SlidersHorizontal,
   CheckCircle2,
   X,
   GripVertical,
   ChevronRight,
-  ChevronDown
+  ChevronDown,
+  Search,
+  Filter,
+  CheckSquare,
+  Square,
+  Pencil
 } from 'lucide-react';
 import {
   FlashcardItem,
@@ -33,6 +38,8 @@ import {
 import { CreateDeckModal } from './CreateDeckModal';
 import { OriginalCardsBrowser } from './OriginalCardsBrowser';
 import { CsvFlashcardImportModal } from './CsvFlashcardImportModal';
+import { AnimatedNumber } from './AnimatedNumber';
+import { DeckEditDrawer } from './DeckEditDrawer';
 import { OriginalCardsFilterBar } from './OriginalCardsFilterBar';
 
 interface OriginalCardsSectionProps {
@@ -55,6 +62,11 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
   onCardsChange,
   openBrowserNonce = 0
 }) => {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [onlyWithPending, setOnlyWithPending] = useState(false);
+  const [selectedPaths, setSelectedPaths] = useState<Set<string>>(new Set());
+  const [editingDeckNode, setEditingDeckNode] = useState<{ title: string; cards: FlashcardItem[] } | null>(null);
+
   const { accentConfig } = useTheme();
   const { user } = useAuth();
 
@@ -272,97 +284,9 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Barra de Controle de Baralhos do Estudante */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 p-3 sm:p-4 rounded-2xl shadow-xs">
-        <div className="flex items-center gap-3">
-          <div
-            className="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 shadow-2xs"
-            style={{ backgroundColor: accentConfig.primaryHex }}
-          >
-            <Layers className="w-4 h-4 stroke-[2.2]" />
-          </div>
 
-          <div>
-            <h2 className="font-heading font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100 leading-tight">
-              Meus Baralhos &amp; Cartões Originais
-            </h2>
-            <p className="text-[11px] text-zinc-500">
-              Crie baralhos personalizados, importe pacotes do Anki (.apkg, .colpkg), planilhas (.csv, .tsv) ou notas (.txt).
-            </p>
-          </div>
-        </div>
-
-        {/* Ações Rápidas */}
-        <div className="flex items-center gap-2 flex-wrap">
-          <button
-            type="button"
-            onClick={() => setIsCsvModalOpen(true)}
-            className="px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
-            title="Importar flashcards em lote a partir do Anki (.apkg, .colpkg), planilhas (.csv, .tsv) ou notas (.txt)"
-          >
-            <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-500" />
-            <span>Importar Flashcards</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setViewMode('browser')}
-            className="px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
-            title="Abrir gerenciador e painel de cartões feitos por você"
-          >
-            <Table className="w-3.5 h-3.5" />
-            <span>Painel ({userCards.length})</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setIsCreateDeckOpen(true)}
-            className="px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
-          >
-            <FolderPlus className="w-3.5 h-3.5 text-[var(--primary-color)]" />
-            <span>Novo Baralho</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onOpenAddCardForDeck('deck-padrao')}
-            className="px-3 py-1.5 rounded-xl text-xs font-bold text-white transition-all cursor-pointer shadow-xs inline-flex items-center gap-1.5 hover:opacity-95 active:scale-98"
-            style={{ backgroundColor: accentConfig.primaryHex }}
-          >
-            <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-            <span>Novo Cartão</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Barra de Filtros Dinâmicos Manipuláveis pelo Estudante */}
-      <OriginalCardsFilterBar
-        activeFilters={activeFilters}
-        onAddFilter={handleAddFilter}
-        onRemoveFilter={handleRemoveFilter}
-        onClearFilters={handleClearFilters}
-        totalCards={userCards.length}
-        filteredCount={filteredCards.length}
-        onStudyFilteredCards={() => {
-          if (onOpenCustomStudy) {
-            onOpenCustomStudy(
-              filteredCards,
-              `Cartões Originais Filtrados (${filteredCards.length} cards)`
-            );
-          } else {
-            onStartStudy(
-              filteredCards,
-              `Cartões Originais Filtrados (${filteredCards.length} cards)`
-            );
-          }
-        }}
-        onSaveAsDeck={handleSaveAsCustomDeck}
-        availableDecks={decks}
-        availableTags={availableTags}
-      />
-
-      {/* Tabela de Baralhos Estilo Anki */}
-      <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl shadow-xs overflow-hidden">
+      {/* Tabela de Baralhos */}
+      <div className="space-y-4">
         {/* Zona para mover sub-baralho de volta para a raiz principal durante o arraste */}
         {draggingPath && (
           <div
@@ -389,9 +313,162 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
           </div>
         )}
 
-        {/* Cabeçalho Anki */}
+        {(() => {
+          const q = searchQuery.trim().toLowerCase();
+          const filteredNodes = visibleDeckNodes.filter(({ node }) => {
+            if (q && !node.fullPath.toLowerCase().includes(q)) return false;
+            if (onlyWithPending && node.counts.novo + node.counts.aprender + node.counts.revisar === 0) return false;
+            return true;
+          });
+          const activeNodes =
+            selectedPaths.size > 0
+              ? visibleDeckNodes.filter(({ node }) => selectedPaths.has(node.fullPath))
+              : filteredNodes;
+          const globalCounts = activeNodes.reduce(
+            (acc, { node }) => ({
+              novo: acc.novo + node.counts.novo,
+              aprender: acc.aprender + node.counts.aprender,
+              revisar: acc.revisar + node.counts.revisar
+            }),
+            { novo: 0, aprender: 0, revisar: 0 }
+          );
+          const globalTotal = globalCounts.novo + globalCounts.aprender + globalCounts.revisar;
+          const activeCards = Array.from(
+            new Map(activeNodes.flatMap(({ node }) => node.aggregatedCards).map((c) => [c.id, c])).values()
+          );
+
+          return (
+            <div className="space-y-4 mb-4">
+              {/* Barra de Resumo + Play Global */}
+              <div className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <button
+                    type="button"
+                    onClick={() => setIsCsvModalOpen(true)}
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
+                    title="Importar flashcards em lote"
+                  >
+                    <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-500" />
+                    <span>Importar Flashcards</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('browser')}
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
+                    title="Abrir gerenciador e painel de cartões feitos por você"
+                  >
+                    <Table className="w-3.5 h-3.5" />
+                    <span>Painel ({userCards.length})</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setIsCreateDeckOpen(true)}
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
+                  >
+                    <FolderPlus className="w-3.5 h-3.5 text-[var(--primary-color)]" />
+                    <span>Novo Baralho</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenAddCardForDeck('deck-padrao')}
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-white transition-all cursor-pointer shadow-xs inline-flex items-center gap-1.5 hover:opacity-95 active:scale-98"
+                    style={{ backgroundColor: accentConfig.primaryHex }}
+                  >
+                    <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+                    <span>Novo Cartão</span>
+                  </button>
+                </div>
+                <div className="flex flex-col items-start sm:items-end shrink-0 select-none ml-auto">
+                  <div className="flex items-center gap-3">
+                    <span className="text-2xl sm:text-3xl font-black font-sans tracking-tight tabular-nums text-zinc-900 dark:text-white">
+                      <AnimatedNumber value={globalTotal} />
+                    </span>
+                    <button
+                      type="button"
+                      disabled={activeCards.length === 0}
+                      onClick={() =>
+                        onStartStudy(
+                          activeCards,
+                          selectedPaths.size > 0
+                            ? `Baralhos Selecionados (${activeCards.length} cards)`
+                            : `Cartões Originais (${activeCards.length} cards)`
+                        )
+                      }
+                      className="h-9 px-3 rounded-xl flex items-center justify-center text-white shadow-sm transition-all active:scale-95 disabled:opacity-40 cursor-pointer"
+                      style={{ backgroundColor: accentConfig.primaryHex }}
+                      title="Estudar baralhos"
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                    </button>
+                  </div>
+                  <div className="flex items-center gap-2 sm:gap-2.5 mt-0.5 text-[11px] font-medium tabular-nums">
+                    <span className={`text-[var(--primary-color)] font-semibold ${globalCounts.novo === 0 ? 'opacity-45' : ''}`}>
+                      • <AnimatedNumber value={globalCounts.novo} /> novos
+                    </span>
+                    <span className={`text-rose-600 dark:text-rose-400 font-semibold ${globalCounts.aprender === 0 ? 'opacity-45' : ''}`}>
+                      • <AnimatedNumber value={globalCounts.aprender} /> aprender
+                    </span>
+                    <span className={`text-emerald-600 dark:text-emerald-400 font-semibold ${globalCounts.revisar === 0 ? 'opacity-45' : ''}`}>
+                      • <AnimatedNumber value={globalCounts.revisar} /> revisar
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Barra de Busca e Filtro */}
+              <div className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-2.5 flex flex-wrap items-center gap-2">
+                <div className="relative flex-1 min-w-[200px]">
+                  <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Buscar baralho autoral..."
+                    className="w-full pl-9 pr-8 py-1.5 text-xs bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]/30"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setOnlyWithPending((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                    onlyWithPending
+                      ? 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border-[var(--accent-border)]'
+                      : 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50'
+                  }`}
+                >
+                  <Filter className="w-3.5 h-3.5" />
+                  <span>Só Pendências</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleAddFilter({ type: 'status', value: 'new', label: 'Apenas Novos' })}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 transition-colors cursor-pointer"
+                  title="Adicionar filtro rápido"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Adicionar Filtro</span>
+                </button>
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* Cabeçalho */}
+        <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl shadow-xs overflow-visible">
         <div className="grid grid-cols-12 items-center px-3.5 sm:px-4 py-2.5 bg-zinc-50/90 dark:bg-zinc-900/80 border-b border-zinc-200 dark:border-zinc-800 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 select-none">
-          <div className="col-span-6 sm:col-span-8 truncate">Baralho Autoral</div>
+          <div className="col-span-6 sm:col-span-9 truncate">Baralho Autoral</div>
           <div className="col-span-2 sm:col-span-1 text-right text-[var(--primary-color)]">Novo</div>
           <div className="col-span-2 sm:col-span-1 text-right text-rose-600 dark:text-rose-400">
             <span className="sm:hidden">Apr.</span>
@@ -401,12 +478,18 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
             <span className="sm:hidden">Rev.</span>
             <span className="hidden sm:inline">Revisar</span>
           </div>
-          <div className="hidden sm:block col-span-1 text-center text-zinc-400">Ações</div>
         </div>
 
         {/* Linhas Hierárquicas dos Baralhos (Suporte Pai::Filho estilo Anki) */}
         <div className="divide-y divide-zinc-100 dark:divide-zinc-800/60">
-          {visibleDeckNodes.map(({ node, hasChildren, isExpanded }) => {
+          {visibleDeckNodes
+            .filter(({ node }) => {
+              const q = searchQuery.trim().toLowerCase();
+              if (q && !node.fullPath.toLowerCase().includes(q)) return false;
+              if (onlyWithPending && node.counts.novo + node.counts.aprender + node.counts.revisar === 0) return false;
+              return true;
+            })
+            .map(({ node, hasChildren, isExpanded }) => {
             const deck = node.deck;
             const deckCards = node.aggregatedCards;
             const counts = node.counts;
@@ -447,16 +530,37 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
                     handleMoveDeck(source, node.fullPath);
                   }
                 }}
-                className={`grid grid-cols-12 items-center px-4 py-2 transition-colors select-none group ${isDropTarget
+                className={`relative grid grid-cols-12 items-center px-4 py-2 transition-colors select-none group ${isDropTarget
                     ? 'bg-[var(--accent-subtle)] ring-2 ring-inset ring-[var(--primary-color)]/30'
                     : 'hover:bg-zinc-50/80 dark:hover:bg-zinc-900/50'
                   } ${isDraggingThis ? 'opacity-50' : ''}`}
               >
                 {/* Nome do Baralho com indentação hierárquica Pai::Filho (estilo básico Cartões do HR) */}
                 <div
-                  className="col-span-6 sm:col-span-8 flex items-center gap-2 min-w-0 pr-2"
+                  className="col-span-6 sm:col-span-9 flex items-center gap-2 min-w-0 pr-2"
                   style={{ paddingLeft: `${node.depth * 20}px` }}
                 >
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedPaths((prev) => {
+                        const next = new Set(prev);
+                        if (next.has(node.fullPath)) next.delete(node.fullPath);
+                        else next.add(node.fullPath);
+                        return next;
+                      });
+                    }}
+                    className="text-zinc-400 hover:text-[var(--primary-color)] transition-colors shrink-0 cursor-pointer"
+                    title="Selecionar baralho"
+                  >
+                    {selectedPaths.has(node.fullPath) ? (
+                      <CheckSquare className="w-4 h-4 text-[var(--primary-color)]" />
+                    ) : (
+                      <Square className="w-4 h-4" />
+                    )}
+                  </button>
+
                   {!isDefault ? (
                     <span
                       className="hidden sm:inline-flex text-zinc-300 dark:text-zinc-700 group-hover:text-zinc-500 dark:group-hover:text-zinc-400 cursor-grab active:cursor-grabbing shrink-0"
@@ -531,8 +635,9 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
                   {renderCountNumber(counts.revisar, 'revisar')}
                 </div>
 
-                {/* Ações Desktop e Mobile */}
-                <div className="col-span-12 sm:col-span-1 flex items-center justify-end sm:justify-center gap-1 pt-2.5 mt-2 sm:pt-0 sm:mt-0 border-t border-zinc-100 dark:border-zinc-800/60 sm:border-0">
+                {/* Ações Desktop flutuantes fora do card na margem direita (ponte contínua com pl-2) e Mobile */}
+                <div className="col-span-12 sm:col-span-auto flex items-center justify-end sm:justify-center gap-1 pt-2.5 mt-2 sm:pt-0 sm:mt-0 border-t border-zinc-100 dark:border-zinc-800/60 sm:border-0 sm:absolute sm:left-full sm:pl-2 sm:top-1/2 sm:-translate-y-1/2 sm:z-20 sm:opacity-0 sm:pointer-events-none sm:group-hover:opacity-100 sm:group-hover:pointer-events-auto sm:focus-within:opacity-100 sm:focus-within:pointer-events-auto transition-opacity duration-150">
+                  <div className="flex items-center gap-1 sm:bg-white/95 sm:dark:bg-[#121215]/95 sm:backdrop-blur-xs sm:px-1.5 sm:py-0.5 sm:rounded-lg sm:shadow-xs sm:border sm:border-zinc-200/80 sm:dark:border-zinc-800">
                   {deckCards.length > 0 ? (
                     <>
                       <button
@@ -543,11 +648,19 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
                             `${node.fullPath} (${deckCards.length} cards)`
                           )
                         }
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:p-1 min-h-[34px] sm:min-h-0 rounded-lg text-[11px] font-bold bg-emerald-600 text-white sm:bg-transparent sm:text-zinc-400 sm:hover:text-white sm:hover:bg-emerald-600 transition-colors cursor-pointer touch-manipulation"
+                        className="sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition-colors cursor-pointer touch-manipulation"
                         title="Estudar este baralho"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
-                        <span className="sm:hidden">Estudar</span>
+                        <span>Estudar</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEditingDeckNode({ title: node.fullPath, cards: deckCards })}
+                        className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-700 transition-colors cursor-pointer touch-manipulation"
+                        title="Editar baralho / cartões"
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
                       </button>
                       {onOpenCustomStudy && (
                         <button
@@ -561,7 +674,7 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
                           className="inline-flex items-center gap-1 px-2 py-1.5 sm:p-1 min-h-[34px] sm:min-h-0 rounded-lg text-[11px] font-bold text-zinc-400 hover:text-white hover:bg-[var(--primary-hover)] transition-colors cursor-pointer touch-manipulation"
                           title="Estudo Personalizado (Sem alterar FSRS)"
                         >
-                          <RotateCw className="w-3.5 h-3.5" />
+                          <SlidersHorizontal className="w-3.5 h-3.5" />
                         </button>
                       )}
                     </>
@@ -601,12 +714,23 @@ export const OriginalCardsSection: React.FC<OriginalCardsSectionProps> = ({
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   )}
+                  </div>
                 </div>
               </div>
             );
           })}
         </div>
+        </div>
       </div>
+
+      {/* Drawer Central de Edição do Baralho */}
+      <DeckEditDrawer
+        isOpen={Boolean(editingDeckNode)}
+        title={editingDeckNode?.title ?? ''}
+        cards={editingDeckNode?.cards ?? []}
+        onClose={() => setEditingDeckNode(null)}
+        onStartStudy={onStartStudy}
+      />
 
       {/* Modal para criar novo baralho / sub-baralho */}
       <CreateDeckModal

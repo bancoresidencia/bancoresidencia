@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import {
@@ -2513,7 +2513,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
             </div>
 
             <div className="mt-4 pt-3 border-t border-zinc-200 dark:border-[#1F1F25] flex flex-wrap items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-500 gap-2">
-              <span>Taxonomia oficial integrada aos filtros do Banco Residência (6 Especialidades).</span>
+              <span>Taxonomia oficial integrada aos filtros do Hippocampus (6 Especialidades).</span>
               <div className="flex items-center gap-3 font-medium">
                 <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />

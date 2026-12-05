@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
@@ -989,8 +989,8 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
           title: `Estudo: ${topicLabel}`,
           startTime: manualStudyStart,
           endTime: manualStudyEnd,
-          description: `Sessão de estudo registrada no Banco Residência.\nAssunto: ${topicLabel}`,
-          location: 'Plataforma Banco Residência'
+          description: `Sessão de estudo registrada no Hippocampus.\nAssunto: ${topicLabel}`,
+          location: 'Plataforma Hippocampus'
         }).catch((err) => {
           console.warn('[AgendaView] Erro ao sincronizar sessão de estudo com Google:', err);
         });
@@ -1078,7 +1078,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
           startTime: t.startTime,
           endTime: t.endTime,
           description: cleanEventDescription(t.description),
-          location: t.location || 'Plataforma Banco Residência'
+          location: t.location || 'Plataforma Hippocampus'
         }));
         const res = await createEventsBatchInGoogleCalendarApi(googleAccessToken, batchInputs);
         setCalendarSyncSuccessMsg(`${res.success} bloco(s) gravado(s) diretamente no seu Google Agenda!`);
@@ -1088,7 +1088,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
           startTime: t.startTime,
           endTime: t.endTime,
           description: cleanEventDescription(t.description),
-          location: t.location || 'Plataforma Banco Residência'
+          location: t.location || 'Plataforma Hippocampus'
         }));
         const icsData = generateIcsContent(batchInputs);
         downloadIcsFile('estudos_hoje_google_agenda.ics', icsData);

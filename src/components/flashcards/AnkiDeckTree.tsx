@@ -6,6 +6,9 @@ import {
   X,
   Play,
   RotateCw,
+  SlidersHorizontal,
+  Pencil,
+  Trash2,
   ChevronRight,
   ChevronDown,
   Layers,
@@ -22,6 +25,8 @@ import { getFlashcardDepth } from '@/utils/flashcardDistributionEngine';
 import { calculateAnkiDeckCounts } from '@/utils/ankiScheduler';
 import { SpecialtyHierarchy } from '@/types';
 import { useTheme } from '@/context/ThemeContext';
+import { AnimatedNumber } from './AnimatedNumber';
+import { DeckEditDrawer } from './DeckEditDrawer';
 
 
 function normalizeText(text: string): string {
@@ -50,6 +55,7 @@ interface AnkiDeckTreeProps {
     allCardsMode?: boolean
   ) => void;
   onOpenCustomStudy?: (cards: FlashcardItem[], title: string) => void;
+  onEditDeck?: (cards: FlashcardItem[], title: string) => void;
 }
 
 export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
@@ -57,13 +63,15 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
   hierarchy,
   filterEssentialOnly,
   onStartStudy,
-  onOpenCustomStudy
+  onOpenCustomStudy,
+  onEditDeck
 }) => {
   const { accentConfig } = useTheme();
 
   // Estados de Busca e Filtros
   const [searchQuery, setSearchQuery] = useState('');
   const [onlyWithPending, setOnlyWithPending] = useState(false);
+  const [editingDeckNode, setEditingDeckNode] = useState<{ title: string; cards: FlashcardItem[] } | null>(null);
 
   // Modo de Aprendizagem: Todos | Estudo (Detalhado) | Revisão (Rápido)
   const [studyDepth, setStudyDepth] = useState<FlashcardStudyDepth>('all');
@@ -414,23 +422,33 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
         <div className="flex flex-col items-start sm:items-end shrink-0 select-none">
           <div className="flex items-center gap-3">
             <span className="text-2xl sm:text-3xl font-black font-sans tracking-tight tabular-nums text-zinc-900 dark:text-white">
-              {displayedCardsCount.toLocaleString('pt-BR')}
+              <AnimatedNumber value={displayedCardsCount} />
             </span>
+            <button
+              type="button"
+              onClick={() => onStartStudy(allFlashcards, 'Estudo Geral')}
+              disabled={displayedCardsCount === 0}
+              title="Iniciar estudo"
+              aria-label="Iniciar estudo"
+              className="h-9 px-3 rounded-xl bg-[var(--primary-color)] text-[var(--primary-contrast,#ffffff)] hover:opacity-90 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center active:scale-95"
+            >
+              <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+            </button>
           </div>
 
           {/* Breakdown Reativo: Novos, Aprender, Revisar */}
-          <div className="flex items-center gap-2 sm:gap-2.5 mt-0.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
-            <span className="inline-flex items-center gap-1 text-[var(--primary-color)] font-semibold">
+          <div className="flex items-center gap-2 sm:gap-2.5 mt-0.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400 tabular-nums">
+            <span className={`inline-flex items-center gap-1 text-[var(--primary-color)] font-semibold ${activeBreakdown.novo === 0 ? 'opacity-45' : ''}`}>
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary-color)]" />
-              {activeBreakdown.novo} novos
+              <AnimatedNumber value={activeBreakdown.novo} /> novos
             </span>
-            <span className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 font-semibold">
+            <span className={`inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 font-semibold ${activeBreakdown.aprender === 0 ? 'opacity-45' : ''}`}>
               <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-              {activeBreakdown.aprender} aprender
+              <AnimatedNumber value={activeBreakdown.aprender} /> aprender
             </span>
-            <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold">
+            <span className={`inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold ${activeBreakdown.revisar === 0 ? 'opacity-45' : ''}`}>
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              {activeBreakdown.revisar} revisar
+              <AnimatedNumber value={activeBreakdown.revisar} /> revisar
             </span>
           </div>
         </div>
@@ -498,10 +516,10 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
       </div>
 
       {/* 2. TABELA HIERÁRQUICA COMPACTA ESTILO ANKI (4 NÍVEIS) */}
-      <div className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-xl overflow-hidden transition-all">
-        {/* Cabeçalho da Tabela Estilo Anki */}
+      <div className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-xl overflow-visible transition-all">
+        {/* Cabeçalho da Tabela */}
         <div className="grid grid-cols-12 items-center px-3 sm:px-4 py-2.5 bg-zinc-50/70 dark:bg-zinc-900/50 border-b border-zinc-200/80 dark:border-zinc-800 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 select-none">
-          <div className="col-span-7 sm:col-span-8 flex items-center gap-2">
+          <div className="col-span-7 sm:col-span-9 flex items-center gap-2">
             <span>Baralho / Tópico Clínico</span>
           </div>
           <div className="col-span-1 text-right">
@@ -515,13 +533,10 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
             <span className="sm:hidden">Rev.</span>
             <span className="hidden sm:inline">Revisar</span>
           </div>
-          <div className="hidden sm:block col-span-1 text-center text-zinc-400">
-            Ações
-          </div>
         </div>
 
         {/* Linhas Hierárquicas dos Baralhos */}
-        <div className="divide-y divide-zinc-100 dark:divide-zinc-900/60 max-h-[68vh] overflow-y-auto custom-scrollbar">
+        <div className="divide-y divide-zinc-100 dark:divide-zinc-900/60">
           {hierarchy.map((spec) => {
             const specKey = `spec:${spec.especialidade}`;
             const isSpecExpanded = normalizedQuery
@@ -546,13 +561,13 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
               <React.Fragment key={spec.especialidade}>
                 {/* LINHA NÍVEL 1: ESPECIALIDADE */}
                 <div
-                  className={`grid grid-cols-12 items-center px-4 py-2 transition-colors group select-none ${isSpecSelected
+                  className={`relative grid grid-cols-12 items-center px-4 py-2 transition-colors group select-none ${isSpecSelected
                     ? 'bg-[var(--accent-subtle)]'
                     : 'hover:bg-zinc-50/80 dark:hover:bg-zinc-900/50'
                     }`}
                 >
                   {/* Nome da Especialidade com Toggle e Checkbox */}
-                  <div className="col-span-7 sm:col-span-8 flex items-center gap-2 min-w-0 pr-2">
+                  <div className="col-span-7 sm:col-span-9 flex items-center gap-2 min-w-0 pr-2">
                     {/* Checkbox de Multi-Seleção */}
                     <button
                       type="button"
@@ -620,23 +635,17 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                     {renderCountNumber(specCounts.revisar, 'revisar')}
                   </div>
 
-                  {/* Ações Rápidas da Linha */}
-                  <div className="hidden sm:flex col-span-1 items-center justify-center gap-1.5">
+                  {/* Ações Rápidas da Linha (ponte contínua de hover fora do card na margem direita) */}
+                  <div
+                    className={`hidden sm:flex items-center justify-center absolute left-full pl-2 top-1/2 -translate-y-1/2 z-20 transition-opacity duration-150 ${
+                      isSpecSelected
+                        ? 'opacity-100 pointer-events-auto'
+                        : 'opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto'
+                    }`}
+                  >
+                    <div className="flex items-center justify-center gap-1 bg-white/95 dark:bg-[#121215]/95 backdrop-blur-xs px-1.5 py-0.5 rounded-lg shadow-xs border border-zinc-200/80 dark:border-zinc-800">
                     {specCards.length > 0 && (
                       <>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleStartNodeStudy(
-                              specCards,
-                              `${spec.especialidade} (${specCards.length} cards)`
-                            )
-                          }
-                          className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-emerald-600 transition-colors cursor-pointer shadow-2xs"
-                          title={`Estudar ${specCards.length} cards de ${spec.especialidade}`}
-                        >
-                          <Play className="w-3.5 h-3.5 fill-current" />
-                        </button>
                         <button
                           type="button"
                           onClick={() => {
@@ -656,10 +665,33 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                           className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-[var(--primary-hover)] transition-colors cursor-pointer shadow-2xs"
                           title="Estudo Personalizado (Sem alterar FSRS por padrão)"
                         >
-                          <RotateCw className="w-3.5 h-3.5" />
+                          <SlidersHorizontal className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (onEditDeck) {
+                              onEditDeck(specCards, spec.especialidade);
+                            } else {
+                              setEditingDeckNode({ title: spec.especialidade, cards: specCards });
+                            }
+                          }}
+                          className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-700 transition-colors cursor-pointer shadow-2xs"
+                          title="Editar baralho / cartões"
+                        >
+                          <Pencil className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEditingDeckNode({ title: spec.especialidade, cards: specCards })}
+                          className="p-1 rounded-lg text-zinc-400 hover:text-rose-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shadow-2xs"
+                          title="Gerenciar / excluir cartões"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </>
                     )}
+                    </div>
                   </div>
                 </div>
 
@@ -699,7 +731,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                             }`}
                         >
                           {/* Nome do Tema com Indentação */}
-                          <div className="col-span-7 sm:col-span-8 flex items-center gap-2 min-w-0 pr-2">
+                          <div className="col-span-7 sm:col-span-9 flex items-center gap-2 min-w-0 pr-2">
                             <button
                               type="button"
                               onClick={(e) => {
@@ -846,7 +878,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                                     : 'hover:bg-zinc-50 dark:hover:bg-zinc-900/30'
                                     }`}
                                 >
-                                  <div className="col-span-7 sm:col-span-8 flex items-center gap-2 min-w-0 pr-2">
+                                  <div className="col-span-7 sm:col-span-9 flex items-center gap-2 min-w-0 pr-2">
                                     <button
                                       type="button"
                                       onClick={(e) => {
@@ -1000,7 +1032,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                                             : 'hover:bg-zinc-50 dark:hover:bg-zinc-900/20'
                                             }`}
                                         >
-                                          <div className="col-span-7 sm:col-span-8 flex items-center gap-2 min-w-0 pr-2">
+                                          <div className="col-span-7 sm:col-span-9 flex items-center gap-2 min-w-0 pr-2">
                                             <button
                                               type="button"
                                               onClick={(e) => {
@@ -1119,7 +1151,7 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                                                   : 'hover:bg-zinc-50 dark:hover:bg-zinc-900/20'
                                                   }`}
                                               >
-                                                <div className="col-span-7 sm:col-span-8 flex items-center gap-2 min-w-0 pr-2">
+                                                <div className="col-span-7 sm:col-span-9 flex items-center gap-2 min-w-0 pr-2">
                                                   <button
                                                     type="button"
                                                     onClick={(e) => {
@@ -1203,6 +1235,15 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
           })}
         </div>
       </div>
+
+      {/* Drawer Central de Edição do Baralho */}
+      <DeckEditDrawer
+        isOpen={Boolean(editingDeckNode)}
+        title={editingDeckNode?.title ?? ''}
+        cards={editingDeckNode?.cards ?? []}
+        onClose={() => setEditingDeckNode(null)}
+        onStartStudy={handleStartNodeStudy}
+      />
     </div>
   );
 };

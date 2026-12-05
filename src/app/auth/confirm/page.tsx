@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Logo } from '@/components/Logo';
 import { isSignupTokenHash } from '@/utils/emailConfirmation';
@@ -6,7 +6,7 @@ import { confirmSignup } from './actions';
 import { ConfirmEmailButton } from './ConfirmEmailButton';
 
 export const metadata: Metadata = {
-  title: 'Confirmar e-mail | Banco Residência',
+  title: 'Confirmar e-mail | Hippocampus',
   robots: { index: false, follow: false }
 };
 
@@ -29,7 +29,7 @@ export default async function ConfirmEmailPage({
         </h1>
         {hasValidHash ? (
           <form action={confirmSignup} className="space-y-4">
-            <p className="text-sm text-zinc-600 dark:text-zinc-300">Confirme seu endereço para acessar o Banco Residência.</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300">Confirme seu endereço para acessar o Hippocampus.</p>
             <input type="hidden" name="token_hash" value={tokenHash} />
             <ConfirmEmailButton className={primaryAction} />
           </form>

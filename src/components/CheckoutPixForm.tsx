@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useState } from 'react';
 import { Check, Clock, Copy, Loader2, QrCode } from 'lucide-react';
 interface Props {
@@ -83,7 +83,7 @@ export function CheckoutPixForm({ pixData, isSubmitting, generate }: Props) {
                 <div className="inline-block p-3 bg-white rounded-2xl shadow-md border border-zinc-200">
                   <img
                     src={`data:image/png;base64,${pixData.qrCodeBase64}`}
-                    alt="QR Code PIX Banco Residência"
+                    alt="QR Code PIX Hippocampus"
                     className="w-48 h-48 mx-auto"
                   />
                 </div>

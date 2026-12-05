@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
 import {
@@ -389,7 +389,7 @@ export const LandingInstitutionsAndMapSection: React.FC<LandingInstitutionsAndMa
               className="bg-clip-text text-transparent animate-hippo-text-sweep opacity-95"
               style={highlightTextStyle}
             >
-              Banco Residência
+              Hippocampus
             </span>
           </h2>
         </div>

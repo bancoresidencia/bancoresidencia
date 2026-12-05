@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import {
@@ -2393,7 +2393,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
           startTime: t.startTime,
           endTime: t.endTime,
           description: cleanEventDescription(t.description),
-          location: t.location || 'Plataforma Banco Residência'
+          location: t.location || 'Plataforma Hippocampus'
         }));
 
         const res = await createEventsBatchInGoogleCalendarApi(googleAccessToken, batchInputs);
@@ -2405,7 +2405,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
           startTime: t.startTime,
           endTime: t.endTime,
           description: cleanEventDescription(t.description),
-          location: t.location || 'Plataforma Banco Residência'
+          location: t.location || 'Plataforma Hippocampus'
         }));
 
         const icsData = generateIcsContent(batchInputs);
