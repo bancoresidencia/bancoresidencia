@@ -798,47 +798,6 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                           <div className="col-span-2 sm:col-span-1 text-right text-xs">
                             {renderCountNumber(temaCounts.revisar, 'revisar')}
                           </div>
-
-                          <div className="hidden sm:flex col-span-1 items-center justify-center gap-1.5">
-                            {temaCards.length > 0 && (
-                              <>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    handleStartNodeStudy(
-                                      temaCards,
-                                      `${tem.tema} (${temaCards.length} cards)`
-                                    )
-                                  }
-                                  className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-emerald-600 transition-colors cursor-pointer"
-                                  title={`Estudar ${temaCards.length} cards de ${tem.tema}`}
-                                >
-                                  <Play className="w-3 h-3 fill-current" />
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    const cards = filterEssentialOnly
-                                      ? temaCards.filter((c) => c.priority === 'essential')
-                                      : temaCards;
-                                    if (onOpenCustomStudy) {
-                                      onOpenCustomStudy(cards, `Estudo Personalizado: ${tem.tema}`);
-                                    } else {
-                                      handleStartNodeStudy(
-                                        temaCards,
-                                        `Revisão Total: ${tem.tema}`,
-                                        true
-                                      );
-                                    }
-                                  }}
-                                  className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-[var(--primary-hover)] transition-colors cursor-pointer"
-                                  title="Estudo Personalizado (Sem alterar FSRS por padrão)"
-                                >
-                                  <RotateCw className="w-3 h-3" />
-                                </button>
-                              </>
-                            )}
-                          </div>
                         </div>
 
                         {/* LINHA NÍVEL 3: FOCOS CLÍNICOS */}
@@ -956,46 +915,6 @@ export const AnkiDeckTree: React.FC<AnkiDeckTreeProps> = ({
                                     {renderCountNumber(focoCounts.revisar, 'revisar')}
                                   </div>
 
-                                  <div className="hidden sm:flex col-span-1 items-center justify-center gap-1.5">
-                                    {focoCards.length > 0 && (
-                                      <>
-                                        <button
-                                          type="button"
-                                          onClick={() =>
-                                            handleStartNodeStudy(
-                                              focoCards,
-                                              `${foc.foco} (${focoCards.length} cards)`
-                                            )
-                                          }
-                                          className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-emerald-600 transition-colors cursor-pointer"
-                                          title={`Estudar ${focoCards.length} cards deste foco`}
-                                        >
-                                          <Play className="w-3 h-3 fill-current" />
-                                        </button>
-                                        <button
-                                          type="button"
-                                          onClick={() => {
-                                            const cards = filterEssentialOnly
-                                              ? focoCards.filter((c) => c.priority === 'essential')
-                                              : focoCards;
-                                            if (onOpenCustomStudy) {
-                                              onOpenCustomStudy(cards, `Estudo Personalizado: ${foc.foco}`);
-                                            } else {
-                                              handleStartNodeStudy(
-                                                focoCards,
-                                                `Revisão Total: ${foc.foco}`,
-                                                true
-                                              );
-                                            }
-                                          }}
-                                          className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-[var(--primary-hover)] transition-colors cursor-pointer"
-                                          title="Estudo Personalizado (Sem alterar FSRS por padrão)"
-                                        >
-                                          <RotateCw className="w-3 h-3" />
-                                        </button>
-                                      </>
-                                    )}
-                                  </div>
                                 </div>
 
                                 {/* LINHA NÍVEL 4: SUBFOCOS & NÍVEL 5: SUB-SUBFOCOS */}

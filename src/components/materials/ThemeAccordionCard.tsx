@@ -14,7 +14,7 @@ interface ThemeAccordionCardProps {
   isScheduleConfirmed: (focusKey: string) => boolean;
   onToggleMaterial: (focus: MaterialCatalogFocus) => void;
   onToggleSchedule: (focus: MaterialCatalogFocus) => void;
-  barClass: string;
+  barClass?: string;
   highlightedFocusKey?: string | null;
 }
 
@@ -26,7 +26,7 @@ export const ThemeAccordionCard: React.FC<ThemeAccordionCardProps> = ({
   isScheduleConfirmed,
   onToggleMaterial,
   onToggleSchedule,
-  barClass,
+  barClass = 'bg-zinc-300 dark:bg-zinc-700',
   highlightedFocusKey
 }) => {
   const totalCount = theme.focos.length;

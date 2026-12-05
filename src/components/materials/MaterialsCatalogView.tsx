@@ -2,11 +2,21 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, CalendarCheck2, Play, Search, X } from 'lucide-react';
+import { ArrowLeft, BookOpen, CalendarCheck2, ChevronRight, Play, Search, X } from 'lucide-react';
 import { EmptyState, PageHeader } from '@/components/ui';
 import { cn } from '@/components/ui/cn';
 import { useMaterialChecklistSync } from '@/hooks/useMaterialChecklistSync';
 import { SpecialtyAccordionCard } from './SpecialtyAccordionCard';
+import { ThemeAccordionCard } from './ThemeAccordionCard';
+import {
+  BinderCarouselView,
+  BookshelfView,
+  Folders3DView,
+  HybridFolderDeskView,
+  StudyDeskView,
+  type MaterialsViewMode,
+  type SpecialtyStats
+} from './MaterialsLayoutVariants';
 import type {
   MaterialCatalogFocus,
   MaterialCatalogResponse,
@@ -88,6 +98,19 @@ export const MaterialsCatalogView: React.FC<MaterialsCatalogViewProps> = ({
   const [expandedThemes, setExpandedThemes] = useState<Set<string>>(
     () => initialExpandedState.themeSet
   );
+  const [activeSpecialtySlug, setActiveSpecialtySlug] = useState<string | null>(() => {
+    if (initialExpandedState.specSet.size === 1) {
+      return Array.from(initialExpandedState.specSet)[0];
+    }
+    return null;
+  });
+  const [viewMode, setViewMode] = useState<MaterialsViewMode>('hybrid');
+
+  const handleClearSearch = () => {
+    setSearchQuery('');
+    setExpandedSpecialties(new Set());
+    setExpandedThemes(new Set());
+  };
 
   const showToast = (message: string) => {
     setFeedbackToast(message);
@@ -286,7 +309,7 @@ export const MaterialsCatalogView: React.FC<MaterialsCatalogViewProps> = ({
           {searchQuery && (
             <button
               type="button"
-              onClick={() => setSearchQuery('')}
+              onClick={handleClearSearch}
               aria-label="Limpar busca"
               className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
             >
@@ -331,7 +354,42 @@ export const MaterialsCatalogView: React.FC<MaterialsCatalogViewProps> = ({
         </div>
       </div>
 
-      {/* Lista de Especialidades */}
+      {/* Seletor de layout para comparação */}
+      {!searchQuery.trim() && (
+        <div className="flex items-center justify-end gap-1.5 flex-wrap">
+          <span className="text-[11px] text-zinc-400 mr-1">Visualização:</span>
+          {(
+            [
+              { id: 'hybrid', label: 'Híbrido' },
+              { id: 'folders', label: 'Pastas 3D' },
+              { id: 'bookshelf', label: 'Estante' },
+              { id: 'desk', label: 'Mesa' },
+              { id: 'binder', label: 'Fichário' }
+            ] as const
+          ).map((mode) => (
+            <button
+              key={mode.id}
+              type="button"
+              onClick={() => {
+                setViewMode(mode.id);
+                if (mode.id === 'hybrid' || mode.id === 'folders' || mode.id === 'bookshelf') {
+                  setActiveSpecialtySlug(null);
+                }
+              }}
+              className={cn(
+                'rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer',
+                viewMode === mode.id
+                  ? 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]'
+                  : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 border border-transparent'
+              )}
+            >
+              {mode.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Lista de Especialidades / Modos de Visualização */}
       {filteredSpecialties.length === 0 ? (
         <EmptyState
           icon={<BookOpen className="h-6 w-6" strokeWidth={1.75} />}
@@ -341,7 +399,7 @@ export const MaterialsCatalogView: React.FC<MaterialsCatalogViewProps> = ({
             <button
               type="button"
               onClick={() => {
-                setSearchQuery('');
+                handleClearSearch();
                 setFilterMode('all');
               }}
               className="rounded-xl bg-[var(--primary-color)] px-4 py-2 text-xs sm:text-sm font-medium text-[var(--primary-contrast,#ffffff)] cursor-pointer"
@@ -350,7 +408,7 @@ export const MaterialsCatalogView: React.FC<MaterialsCatalogViewProps> = ({
             </button>
           }
         />
-      ) : (
+      ) : searchQuery.trim() ? (
         <div className="space-y-3">
           {filteredSpecialties.map((spec) => (
             <SpecialtyAccordionCard
@@ -368,6 +426,126 @@ export const MaterialsCatalogView: React.FC<MaterialsCatalogViewProps> = ({
             />
           ))}
         </div>
+      ) : (
+        (() => {
+          const statsItems: SpecialtyStats[] = filteredSpecialties.map((spec) => {
+            let completedCount = 0;
+            let availableCount = 0;
+            for (const theme of spec.temas) {
+              for (const f of theme.focos) {
+                if (isMaterialCompleted(f.focusKey)) completedCount += 1;
+                if (f.hasSummary || f.hasBook) availableCount += 1;
+              }
+            }
+            const pct = spec.totalFocos > 0 ? Math.round((completedCount / spec.totalFocos) * 100) : 0;
+            return { specialty: spec, completedCount, availableCount, pct };
+          });
+
+          if (viewMode === 'hybrid') {
+            return (
+              <HybridFolderDeskView
+                items={statsItems}
+                activeSlug={activeSpecialtySlug}
+                onSelect={setActiveSpecialtySlug}
+                lastReadFocus={lastReadFocus}
+                onClose={() => {
+                  setActiveSpecialtySlug(null);
+                  setExpandedThemes(new Set());
+                }}
+                expandedThemes={effectiveExpandedThemes}
+                onToggleTheme={handleToggleTheme}
+                isMaterialCompleted={isMaterialCompleted}
+                isScheduleConfirmed={isScheduleConfirmed}
+                onToggleMaterial={handleToggleMaterial}
+                onToggleSchedule={handleToggleSchedule}
+                highlightedFocusKey={initialExpandedState.targetFocusKey}
+              />
+            );
+          }
+
+          if (viewMode === 'desk') {
+            return (
+              <StudyDeskView
+                items={statsItems}
+                activeSlug={activeSpecialtySlug}
+                onSelect={setActiveSpecialtySlug}
+                expandedThemes={effectiveExpandedThemes}
+                onToggleTheme={handleToggleTheme}
+                isMaterialCompleted={isMaterialCompleted}
+                isScheduleConfirmed={isScheduleConfirmed}
+                onToggleMaterial={handleToggleMaterial}
+                onToggleSchedule={handleToggleSchedule}
+                highlightedFocusKey={initialExpandedState.targetFocusKey}
+              />
+            );
+          }
+
+          if (viewMode === 'binder') {
+            return (
+              <BinderCarouselView
+                items={statsItems}
+                activeSlug={activeSpecialtySlug}
+                onSelect={setActiveSpecialtySlug}
+                expandedThemes={effectiveExpandedThemes}
+                onToggleTheme={handleToggleTheme}
+                isMaterialCompleted={isMaterialCompleted}
+                isScheduleConfirmed={isScheduleConfirmed}
+                onToggleMaterial={handleToggleMaterial}
+                onToggleSchedule={handleToggleSchedule}
+                highlightedFocusKey={initialExpandedState.targetFocusKey}
+              />
+            );
+          }
+
+          if (activeSpecialtySlug) {
+            const activeSpec = filteredSpecialties.find((s) => s.slug === activeSpecialtySlug);
+            if (activeSpec) {
+              return (
+                <div className="space-y-4 animate-in fade-in slide-in-from-bottom-1 duration-200">
+                  <div className="flex items-center gap-2 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveSpecialtySlug(null);
+                        setExpandedThemes(new Set());
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors cursor-pointer"
+                    >
+                      <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      <span>Voltar</span>
+                    </button>
+                    <ChevronRight className="h-3.5 w-3.5 text-zinc-400" />
+                    <span className="font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                      {activeSpec.especialidade}
+                    </span>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {activeSpec.temas.map((theme) => (
+                      <ThemeAccordionCard
+                        key={theme.slug}
+                        theme={theme}
+                        isExpanded={effectiveExpandedThemes.has(theme.slug)}
+                        onToggleExpand={() => handleToggleTheme(theme.slug)}
+                        isMaterialCompleted={isMaterialCompleted}
+                        isScheduleConfirmed={isScheduleConfirmed}
+                        onToggleMaterial={handleToggleMaterial}
+                        onToggleSchedule={handleToggleSchedule}
+                        highlightedFocusKey={initialExpandedState.targetFocusKey}
+                      />
+                    ))}
+                  </div>
+                </div>
+              );
+            }
+          }
+
+          if (viewMode === 'bookshelf') {
+            return <BookshelfView items={statsItems} onSelect={setActiveSpecialtySlug} />;
+          }
+
+          return <Folders3DView items={statsItems} onSelect={setActiveSpecialtySlug} />;
+        })()
       )}
 
       {/* Toast discreto de confirmação */}
