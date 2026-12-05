@@ -22,6 +22,7 @@ import {
   consolidateFocusSummaryMarkdown,
   extractGuidelineContextText,
   resolveChapterInlineQuestionBlock,
+  sanitizeClinicalMarkdown,
   slugifyChapterSection,
   validateGeneratedFlashcards,
   type ProducedOfficialFlashcard,
@@ -91,6 +92,7 @@ async function produceSubmaterialChapter(
   dossier: FocusProductionDossier,
   chapter: DossierSubfocoChapter,
   guidelineContext: string,
+  previousChaptersDigest: string,
   fetchImages: boolean
 ): Promise<ProducedSubmaterial> {
   const subSubSummary = chapter.subSubfocos
@@ -114,16 +116,19 @@ Subfoco deste capítulo: "${chapter.label}" (${chapter.questionCount} questões 
 
 REGRAS ESTRITAS:
 1. BASE TEÓRICA: Use EXCLUSIVAMENTE as diretrizes abaixo. Nunca invente doses, critérios ou recomendações fora das diretrizes.
-2. MAPA DE CALOR: Dê maior profundidade aos Sub-subfocos com maior calor e questões abaixo.
-3. LINGUAGEM: Fluida, médica, clara e objetiva (à altura da Residência Médica). Sem rebuscamento nem prolixidade.
-4. FÓRMULAS: Se houver fórmula matemática/clínica, use delimitadores KaTeX válidos ($...$ inline ou $$...$$ isolado).
+2. ZERO REPETIÇÃO: Consulte o resumo dos capítulos anteriores abaixo. NÃO repita explicações completas já dadas; faça apenas remissão breve ("conforme visto no Capítulo X") e aprofunde exclusivamente o tema deste capítulo.
+3. MAPA DE CALOR: Dê maior profundidade aos Sub-subfocos com maior calor e questões abaixo.
+4. LINGUAGEM & SINTAXE LIMPA: Fluida, médica e objetiva. Para comparações/unidades simples use Unicode puro (≥ 38,0 °C, > 18 h, ≤ 48 h, →, ×) — PROIBIDO usar $...$ para números/comparações simples. Use KaTeX ($...$) APENAS em fórmulas reais. PROIBIDO usar blocos de código \`\`\` exceto JSON 100% válido em \`\`\`clinical-scheme\`\`\`.
 5. DESTAQUES OBRIGATÓRIOS (use apenas os aplicáveis, sem emojis literais):
    - > [!IMPORTANT] Isso vai cair!
    - > [!NOTE] Importante!
    - > [!TIP] Decore isso
    - > [!WARNING] Armadilha na prova
    - > [!TIP] Dica
-6. VISUAIS: Inclua tabela comparativa Markdown quando houver múltiplos esquemas/critérios, e bloco \`\`\`clinical-scheme\`\`\` JSON (type: "timeline" | "matrix" | "bipolar") para fluxos simples, ou marcador [IMAGE_NEED: termo médico em inglês] quando uma imagem médica ilustrar bem o ponto.
+6. VISUAIS OBRIGATÓRIOS: Inclua tabela comparativa Markdown, bloco \`\`\`clinical-scheme\`\`\` JSON válido para fluxos de decisão, e marcador [IMAGE_NEED: termo médico em inglês] para imagens clínicas/anatômicas pertinentes.
+
+RESUMO DOS CAPÍTULOS ANTERIORES (NÃO REPETIR CONTEÚDO):
+${previousChaptersDigest || 'Este é o primeiro capítulo do resumo.'}
 
 SUB-SUBFOCOS (PONTOS DO CAPÍTULO):
 ${subSubSummary || '- Cobrir integralmente o subfoco conforme a diretriz.'}
@@ -141,7 +146,8 @@ Retorne APENAS o Markdown do capítulo (sem cercas \`\`\`markdown), iniciando co
     responseMimeType: 'text/plain'
   });
 
-  const cleanedMarkdown = resolveMedicalImageMarkers(rawMarkdown.trim(), fetchImages);
+  const withImages = resolveMedicalImageMarkers(rawMarkdown.trim(), fetchImages);
+  const cleanedMarkdown = sanitizeClinicalMarkdown(withImages);
   const headingText = `${chapter.chapterOrder}. ${chapter.label}`;
   const sectionId = slugifyHeading(headingText, chapter.chapterOrder) ||
     slugifyChapterSection(chapter.chapterOrder, chapter.label);
@@ -201,7 +207,7 @@ async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const slugIdx = args.indexOf('--focus-slug');
   const focusSlug = slugIdx >= 0 ? args[slugIdx + 1] : '';
-  const fetchImages = args.includes('--fetch-images');
+  const fetchImages = !args.includes('--no-fetch-images');
   const saveDraft = args.includes('--save-draft');
 
   if (!focusSlug) {
@@ -227,11 +233,26 @@ async function main(): Promise<void> {
 
   const submaterials: ProducedSubmaterial[] = [];
   const allFlashcards: ProducedOfficialFlashcard[] = [];
+  const digestLines: string[] = [];
 
   for (const chapter of dossier.chapters) {
     console.log(`[produce] Capítulo ${chapter.chapterOrder}/${dossier.chapters.length}: ${chapter.label}...`);
-    const sub = await produceSubmaterialChapter(dossier, chapter, guidelineContext, fetchImages);
+    const sub = await produceSubmaterialChapter(
+      dossier,
+      chapter,
+      guidelineContext,
+      digestLines.join('\n'),
+      fetchImages
+    );
     submaterials.push(sub);
+    const headings = sub.markdownContent
+      .split(/\r?\n/)
+      .filter((l) => /^###\s+/.test(l))
+      .map((l) => l.replace(/^###\s+/, '').trim())
+      .slice(0, 6);
+    digestLines.push(
+      `- Capítulo ${chapter.chapterOrder} (${chapter.label}): abordou ${headings.join(', ') || chapter.label}.`
+    );
 
     const cards = await produceChapterFlashcards(dossier, chapter, sub.markdownContent);
     allFlashcards.push(...cards);

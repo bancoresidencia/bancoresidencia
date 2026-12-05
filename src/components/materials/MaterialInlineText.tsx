@@ -3,6 +3,7 @@
 import React from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
+import { simplifySimpleLatexToUnicode } from '@/utils/materialProductionHelpers';
 
 interface MaterialInlineTextProps {
   text: string;
@@ -32,6 +33,18 @@ function renderKatexHtml(expression: string, displayMode: boolean): string {
 }
 
 export const MaterialMathBlock: React.FC<{ expression: string }> = ({ expression }) => {
+  const simplified = !expression.includes('=')
+    ? simplifySimpleLatexToUnicode(expression)
+    : null;
+  if (simplified) {
+    return (
+      <div className="my-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-zinc-900/70 px-4 py-3 text-center">
+        <span className="font-semibold text-base tracking-tight text-zinc-900 dark:text-zinc-100 tabular-nums">
+          {simplified}
+        </span>
+      </div>
+    );
+  }
   const html = renderKatexHtml(expression, true);
   return (
     <div
@@ -41,9 +54,9 @@ export const MaterialMathBlock: React.FC<{ expression: string }> = ({ expression
   );
 };
 
-// Tokeniza $$...$$, $...$, \(...\), **...**, *...* e `...` com suporte recursivo
+// Tokeniza $$...$$, $...$, \(...\), ***...***, **...** (suportando *itálico* interno), *...* e `...`
 const INLINE_TOKEN_REGEX =
-  /(\$\$[^$\n]+\$\$|\$[^$\n]+\$|\\\([^)]+\\\)|\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`\n]+`)/g;
+  /(\$\$[^$\n]+\$\$|\$[^$\n]+\$|\\\([^)]+\\\)|\*\*\*[^*\n]+\*\*\*|\*\*(?:[^*\n]|\*(?!\*))+\*\*|\*[^*\n]+\*|`[^`\n]+`)/g;
 
 export const MaterialInlineText: React.FC<MaterialInlineTextProps> = ({ text, depth = 0 }) => {
   if (!text) return null;
@@ -57,7 +70,12 @@ export const MaterialInlineText: React.FC<MaterialInlineTextProps> = ({ text, de
         if (!part) return null;
 
         if (part.startsWith('$$') && part.endsWith('$$') && part.length > 4) {
-          const html = renderKatexHtml(part.slice(2, -2).trim(), false);
+          const inner = part.slice(2, -2).trim();
+          const simplified = simplifySimpleLatexToUnicode(inner);
+          if (simplified) {
+            return <React.Fragment key={idx}>{simplified}</React.Fragment>;
+          }
+          const html = renderKatexHtml(inner, false);
           return (
             <span
               key={idx}
@@ -73,6 +91,10 @@ export const MaterialInlineText: React.FC<MaterialInlineTextProps> = ({ text, de
           if (/^\d+(?:[.,]\d+)?$/.test(inner)) {
             return <React.Fragment key={idx}>{part}</React.Fragment>;
           }
+          const simplified = simplifySimpleLatexToUnicode(inner);
+          if (simplified) {
+            return <React.Fragment key={idx}>{simplified}</React.Fragment>;
+          }
           const html = renderKatexHtml(inner, false);
           return (
             <span
@@ -84,13 +106,26 @@ export const MaterialInlineText: React.FC<MaterialInlineTextProps> = ({ text, de
         }
 
         if (part.startsWith('\\(') && part.endsWith('\\)') && part.length > 4) {
-          const html = renderKatexHtml(part.slice(2, -2).trim(), false);
+          const inner = part.slice(2, -2).trim();
+          const simplified = simplifySimpleLatexToUnicode(inner);
+          if (simplified) {
+            return <React.Fragment key={idx}>{simplified}</React.Fragment>;
+          }
+          const html = renderKatexHtml(inner, false);
           return (
             <span
               key={idx}
               className="inline-block align-baseline"
               dangerouslySetInnerHTML={{ __html: html }}
             />
+          );
+        }
+
+        if (part.startsWith('***') && part.endsWith('***') && part.length > 6) {
+          return (
+            <strong key={idx} className="font-semibold italic text-zinc-900 dark:text-zinc-50">
+              <MaterialInlineText text={part.slice(3, -3)} depth={depth + 1} />
+            </strong>
           );
         }
 

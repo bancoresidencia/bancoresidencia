@@ -34,6 +34,37 @@ const UNRESOLVED_MARKER_RX = /\[(?:IMAGE_NEED|FLOWCHART_IMAGE_NEED):[^\]]*\]/i;
 const IMAGE_MD_RX = /!\[[^\]]*\]\(([^)]+)\)/g;
 const CALLOUT_RX = /^>\s*\[!(IMPORTANT|NOTE|TIP|WARNING|CAUTION)\]/gim;
 const EMOJI_RX = /[\p{Extended_Pictographic}\uFE0F]/u;
+const CODE_FENCE_RX = /```([a-zA-Z0-9_-]*)\r?\n([\s\S]*?)```/g;
+const ALLOWED_WIDGET_LANGS = new Set([
+  'clinical-scheme',
+  'visual-scheme',
+  'clinical-score',
+  'diff-diagnosis',
+  'exam-stats'
+]);
+const FLASHCARD_HINT_RX = /(\(\s*dica\s*:|\bdica\s*:)/i;
+
+function hasUnbalancedInlineDelimiters(text: string): { badLatex: boolean; badBold: boolean } {
+  const withoutCodeFences = text.replace(CODE_FENCE_RX, '');
+  const lines = withoutCodeFences.split(/\r?\n/);
+  let badLatex = false;
+  let badBold = false;
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed === '$$') continue;
+    const withoutDisplay = trimmed.replace(/\$\$[^$]+\$\$/g, '');
+    const dollarMatches = withoutDisplay.match(/(?<!\\)\$/g) ?? [];
+    if (dollarMatches.length % 2 !== 0) {
+      badLatex = true;
+    }
+    const boldMatches = trimmed.match(/\*\*/g) ?? [];
+    if (boldMatches.length % 2 !== 0) {
+      badBold = true;
+    }
+  }
+  return { badLatex, badBold };
+}
 
 export function auditProducedMaterialPackage(
   dossier: FocusProductionDossier,
@@ -74,7 +105,7 @@ export function auditProducedMaterialPackage(
     }
   }
 
-  // 2. Emojis em headings
+  // 2. Emojis em headings, blocos de código inválidos, LaTeX/negrito quebrado e presença visual
   const headingLines = pkg.summaryMarkdown
     .split(/\r?\n/)
     .filter((l) => /^#{1,4}\s+/.test(l.trim()));
@@ -84,19 +115,61 @@ export function auditProducedMaterialPackage(
     }
   }
 
+  let validVisualWidgets = 0;
+  for (const fenceMatch of pkg.summaryMarkdown.matchAll(CODE_FENCE_RX)) {
+    const lang = (fenceMatch[1] || '').trim().toLowerCase();
+    const body = (fenceMatch[2] || '').trim();
+    if (!ALLOWED_WIDGET_LANGS.has(lang)) {
+      errors.push(`Bloco de código não permitido no resumo: \`\`\`${lang || '(vazio)'}`);
+      continue;
+    }
+    try {
+      JSON.parse(body);
+      validVisualWidgets += 1;
+    } catch {
+      errors.push(`Bloco \`\`\`${lang}\`\`\` contém JSON inválido.`);
+    }
+  }
+
+  const totalImages = Array.from(pkg.summaryMarkdown.matchAll(IMAGE_MD_RX)).length;
+  if (totalImages === 0 && validVisualWidgets === 0) {
+    errors.push('Material sem nenhum recurso visual (nenhuma imagem WebP nem fluxograma/esquema válido).');
+  }
+
+  const mdDelims = hasUnbalancedInlineDelimiters(pkg.summaryMarkdown);
+  if (mdDelims.badLatex) {
+    errors.push('Delimitador LaTeX ($) desbalanceado ou quebrado no corpo do resumo.');
+  }
+  if (mdDelims.badBold) {
+    errors.push('Delimitador de negrito (**) desbalanceado no corpo do resumo.');
+  }
+
   // 3. Destaques (callouts)
   const callouts = pkg.summaryMarkdown.match(CALLOUT_RX) ?? [];
   if (callouts.length === 0) {
     warnings.push('Nenhum destaque pedagógico (Isso vai cair!, Importante!, Decore isso, Armadilha, Dica) encontrado.');
   }
 
-  // 4. Flashcards (Essenciais vs Não Essenciais)
+  // 4. Flashcards (Essenciais vs Não Essenciais, zero dicas, classificação válida, zero bugs)
+  const validSubfocos = new Set(dossier.chapters.map((c) => c.label.trim().toLowerCase()));
   const essentialCount = pkg.flashcards.filter((f) => f.priority === 'essential').length;
   const standardCount = pkg.flashcards.filter((f) => f.priority === 'standard').length;
   if (pkg.flashcards.length === 0) {
     errors.push('Nenhum flashcard gerado para o foco.');
   } else if (essentialCount === 0) {
     errors.push('Nenhum flashcard classificado como Essencial (essential).');
+  }
+  for (const [idx, fc] of pkg.flashcards.entries()) {
+    if (FLASHCARD_HINT_RX.test(fc.front)) {
+      errors.push(`Flashcard #${idx + 1} contém dica proibida na frente.`);
+    }
+    const fcDelims = hasUnbalancedInlineDelimiters(`${fc.front}\n${fc.back}`);
+    if (fcDelims.badLatex || fcDelims.badBold) {
+      errors.push(`Flashcard #${idx + 1} contém erro de LaTeX ($) ou negrito (**).`);
+    }
+    if (!validSubfocos.has(fc.subfoco.trim().toLowerCase())) {
+      errors.push(`Flashcard #${idx + 1} possui subfoco fora da taxonomia do foco: "${fc.subfoco}".`);
+    }
   }
   if (pkg.flashcards.length >= 4 && standardCount === 0) {
     warnings.push('Todos os flashcards estão como Essencial; considere revisar detalhes complementares como Não Essencial (standard).');

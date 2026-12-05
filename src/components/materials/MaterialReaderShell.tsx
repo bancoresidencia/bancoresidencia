@@ -77,6 +77,8 @@ function extractSectionInlineBlocks(
 }
 
 const TOC_OPEN_STORAGE_KEY = 'bancoresidencia_material_toc_open';
+const FONT_SIZE_STORAGE_KEY = 'bancoresidencia_materials_font_size_v1';
+const FONT_SIZE_STEPS = [15, 16, 18, 20] as const;
 
 interface MaterialReaderShellProps {
   detail: MaterialDetailPayload;
@@ -98,6 +100,29 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
 
   const [mode, setMode] = useState<MaterialVersionMode>(initialMode);
   const [isTocOpen, setIsTocOpen] = useState<boolean>(false);
+  const [fontSizeIdx, setFontSizeIdx] = useState<number>(() => {
+    if (typeof window === 'undefined') return 1;
+    try {
+      const saved = Number.parseInt(localStorage.getItem(FONT_SIZE_STORAGE_KEY) || '1', 10);
+      if (saved >= 0 && saved < FONT_SIZE_STEPS.length) return saved;
+    } catch {
+      // ignore
+    }
+    return 1;
+  });
+  const activeFontSizePx = FONT_SIZE_STEPS[fontSizeIdx] ?? 16;
+
+  const handleChangeFontSize = useCallback((delta: -1 | 1) => {
+    setFontSizeIdx((prev) => {
+      const next = Math.min(FONT_SIZE_STEPS.length - 1, Math.max(0, prev + delta));
+      try {
+        localStorage.setItem(FONT_SIZE_STORAGE_KEY, String(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
   const [activeKeyPointIdx, setActiveKeyPointIdx] = useState<number>(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [tocTopOffset, setTocTopOffset] = useState<number>(156);
@@ -348,15 +373,44 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
           </button>
         }
           rightExtraSlot={
-            <button
-              type="button"
-              onClick={() => openFlashcardCreator()}
-              title="Criar flashcard vinculado a este foco durante a leitura"
-              className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] px-2.5 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] transition-colors cursor-pointer shrink-0"
-            >
-              <Plus className="h-3.5 w-3.5" strokeWidth={2} />
-              <span className="hidden sm:inline">Flashcard</span>
-            </button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <div
+                className="inline-flex items-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] p-0.5"
+                role="group"
+                aria-label="Tamanho do texto"
+              >
+                <button
+                  type="button"
+                  onClick={() => handleChangeFontSize(-1)}
+                  disabled={fontSizeIdx === 0}
+                  title="Diminuir tamanho do texto"
+                  className="px-2 py-1 rounded-lg text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 cursor-pointer transition-colors"
+                >
+                  A-
+                </button>
+                <span className="px-1 text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                  {activeFontSizePx}px
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleChangeFontSize(1)}
+                  disabled={fontSizeIdx === FONT_SIZE_STEPS.length - 1}
+                  title="Aumentar tamanho do texto"
+                  className="px-2 py-1 rounded-lg text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 cursor-pointer transition-colors"
+                >
+                  A+
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => openFlashcardCreator()}
+                title="Criar flashcard vinculado a este foco durante a leitura"
+                className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] px-2.5 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] transition-colors cursor-pointer shrink-0"
+              >
+                <Plus className="h-3.5 w-3.5" strokeWidth={2} />
+                <span className="hidden sm:inline">Flashcard</span>
+              </button>
+            </div>
           }
         />
       </div>
@@ -374,7 +428,7 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
         <div
           className={cn(
             'w-full min-w-0 mx-auto transition-all duration-200',
-            isTocOpen ? 'max-w-[1040px]' : 'max-w-[1160px]'
+            isTocOpen ? 'max-w-[880px]' : 'max-w-[940px]'
           )}
         >
           {/* Cabeçalho Editorial do Foco */}
@@ -450,7 +504,11 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
               );
 
             return (
-            <article ref={articleRef} className="space-y-5">
+            <article
+              ref={articleRef}
+              style={{ fontSize: `${activeFontSizePx}px` }}
+              className="space-y-5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] p-5 sm:p-8"
+            >
               {!hasEmbeddedRecurrence && certifiedRecurrence && (
                 <section id={TOPIC_ZERO_ID} className="scroll-mt-28 pt-2 space-y-3">
                   <h2 className="font-heading text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-snug">

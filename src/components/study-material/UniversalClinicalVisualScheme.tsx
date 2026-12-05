@@ -88,6 +88,8 @@ export interface VisualSchemeData {
   footerAlert?: { title?: string; text?: string };
   quadrants?: VisualSchemeQuadrant[];
   events?: VisualSchemeEvent[];
+  rows?: Array<{ label?: string; value?: string; title?: string; desc?: string; description?: string }>;
+  items?: string[];
   description?: string;
   text?: string;
   desc?: string;
@@ -552,7 +554,7 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
                 className="flex items-start gap-4 p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30"
               >
                 <div
-                  className="w-10 h-10 rounded-2xl flex items-center justify-center text-white text-xs font-black shrink-0 shadow-xs"
+                  className="min-w-[2.5rem] min-h-[2.5rem] max-w-[140px] px-3 py-1.5 rounded-xl flex items-center justify-center text-center text-white text-xs font-bold shrink-0 shadow-xs leading-tight"
                   style={{ backgroundColor: accentConfig.primaryHex }}
                 >
                   {ev.time || `${idx + 1}º`}
@@ -584,13 +586,49 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
           </div>
         )}
 
+        {/* MODELO 7: MATRIZ DE CRITÉRIOS / CHAVE-VALOR (MATRIX) */}
+        {schemeType === 'matrix' && (
+          <div className="divide-y divide-zinc-200/80 dark:divide-zinc-800 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden bg-zinc-50/40 dark:bg-zinc-900/30">
+            {(rawData.rows || []).map((row, idx) => (
+              <div
+                key={idx}
+                className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 px-4 py-3 text-xs sm:text-[13px]"
+              >
+                {(row.label || row.title) && (
+                  <span className="font-bold text-zinc-900 dark:text-zinc-100 sm:w-56 shrink-0">
+                    {row.label || row.title}
+                  </span>
+                )}
+                <span className="text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                  {row.value || row.desc || row.description}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* FALLBACK DEFENSIVO (CASO TIPO DESCONHECIDO MAS HAJA DADOS ESTRUTURADOS) */}
-        {!['bipolar', 'pipeline', 'step-up', 'scenarios', 'matrix-4q', 'timeline'].includes(schemeType) && (
+        {!['bipolar', 'pipeline', 'step-up', 'scenarios', 'matrix-4q', 'timeline', 'matrix'].includes(schemeType) && (
           <div className="p-4 rounded-2xl bg-zinc-100/50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400">
-            {rawData.description || rawData.text || rawData.desc || (
-              <pre className="text-[11px] overflow-x-auto whitespace-pre-wrap font-mono">
-                {JSON.stringify(rawData, null, 2)}
-              </pre>
+            {rawData.rows && Array.isArray(rawData.rows) ? (
+              <div className="space-y-2">
+                {rawData.rows.map((row, idx) => (
+                  <div key={idx} className="flex flex-col sm:flex-row gap-1 sm:gap-3">
+                    {(row.label || row.title) && (
+                      <strong className="text-zinc-900 dark:text-zinc-100 sm:w-52 shrink-0">
+                        {row.label || row.title}:
+                      </strong>
+                    )}
+                    <span>{row.value || row.desc || row.description}</span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              rawData.description || rawData.text || rawData.desc || (
+                <pre className="text-[11px] overflow-x-auto whitespace-pre-wrap font-mono">
+                  {JSON.stringify(rawData, null, 2)}
+                </pre>
+              )
             )}
           </div>
         )}

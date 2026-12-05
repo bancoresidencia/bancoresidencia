@@ -170,7 +170,7 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
             <p
               key={blockId}
               data-ink-block={blockId}
-              className="max-w-[70ch] text-[15px] sm:text-base leading-[1.78] text-zinc-700 dark:text-zinc-300 break-words"
+              className="w-full text-justify hyphens-auto font-[450] leading-[1.82] text-zinc-800 dark:text-zinc-200 break-words"
             >
               <MaterialInlineText text={block.text} />
             </p>
@@ -182,7 +182,7 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
             <ul
               key={blockId}
               data-ink-block={blockId}
-              className="max-w-[70ch] space-y-2 pl-5 list-disc marker:text-[var(--primary-color)] text-[15px] sm:text-base leading-[1.75] text-zinc-700 dark:text-zinc-300"
+              className="w-full space-y-2 pl-5 list-disc marker:text-[var(--primary-color)] font-[450] leading-[1.78] text-zinc-800 dark:text-zinc-200"
             >
               {block.items.map((item, itemIdx) => (
                 <li key={itemIdx} className="pl-1 break-words">
@@ -198,7 +198,7 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
             <ol
               key={blockId}
               data-ink-block={blockId}
-              className="max-w-[70ch] space-y-2.5 pl-5 list-decimal marker:font-semibold marker:text-[var(--primary-color)] text-[15px] sm:text-base leading-[1.75] text-zinc-700 dark:text-zinc-300"
+              className="w-full space-y-2.5 pl-5 list-decimal marker:font-semibold marker:text-[var(--primary-color)] font-[450] leading-[1.78] text-zinc-800 dark:text-zinc-200"
             >
               {block.items.map((item, itemIdx) => (
                 <li key={itemIdx} className="pl-1 break-words">
@@ -267,7 +267,7 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
                 <Icon className="h-4 w-4 shrink-0" strokeWidth={1.9} />
                 <span>{block.title}</span>
               </div>
-              <div className="space-y-1.5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-200">
+              <div className="space-y-1.5 text-[0.95em] font-[450] leading-[1.75] text-zinc-800 dark:text-zinc-200">
                 {block.lines.map((line, lIdx) => (
                   <p key={lIdx}>
                     <MaterialInlineText text={line} />

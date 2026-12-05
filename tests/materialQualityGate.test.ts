@@ -38,6 +38,7 @@ const validPkg: ProducedMaterialPackage = {
   summaryMarkdown:
     '## 1. Definição e Epidemiologia\n\n' +
     'Texto clínico completo e objetivo fundamentado na diretriz vigente.\n\n'.repeat(6) +
+    '![Fluxograma](/images/medical/fluxo.webp)\n\n' +
     '> [!IMPORTANT] Isso vai cair!\nCritério diagnóstico clássico.',
   inlineBlocks: [{ id: 'iq-1', sectionId: 'sec-1', type: 'questions', questionIds: ['q1'] }],
   linkedQuestionIds: ['q1'],

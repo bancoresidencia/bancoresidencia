@@ -31,6 +31,90 @@ export interface ProducedOfficialFlashcard {
   sourceQuestionIds: string[];
 }
 
+const ALLOWED_WIDGET_LANGS = new Set([
+  'clinical-scheme',
+  'visual-scheme',
+  'clinical-score',
+  'diff-diagnosis',
+  'exam-stats'
+]);
+
+/**
+ * Converte expressões simples em LaTeX (> 38,0^\circ\text{C}, \ge 18, etc.)
+ * para Unicode limpo. Retorna null quando a expressão exige KaTeX (frações, raízes, etc.).
+ */
+export function simplifySimpleLatexToUnicode(inner: string): string | null {
+  const trimmed = inner.trim();
+  if (!trimmed || trimmed.length > 80) return null;
+  if (/\\frac|\\sqrt|\\sum|\\int|\\log|_\{|\\begin/.test(trimmed)) {
+    return null;
+  }
+  const unicode = trimmed
+    .replace(/\\ge(?:q)?\b/g, '≥')
+    .replace(/\\le(?:q)?\b/g, '≤')
+    .replace(/\\neq\b/g, '≠')
+    .replace(/\\approx\b/g, '≈')
+    .replace(/\\pm\b/g, '±')
+    .replace(/\\times\b/g, '×')
+    .replace(/\\cdot\b/g, '·')
+    .replace(/\\rightarrow|\\to\b/g, '→')
+    .replace(/\^(?:\{\\circ\}|\\circ)\s*(?:\\text\{C\}|\\mathrm\{C\}|C)/g, ' °C')
+    .replace(/\^(?:\{\\circ\}|\\circ)/g, '°')
+    .replace(/\\degree\s*(?:\\text\{C\}|\\mathrm\{C\}|C)?/g, (m) => (m.includes('C') ? ' °C' : '°'))
+    .replace(/\\text\{([^}]+)\}/g, '$1')
+    .replace(/\\mathrm\{([^}]+)\}/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (/\\[a-zA-Z]+/.test(unicode)) return null;
+  return unicode;
+}
+
+/**
+ * Converte expressões simples em LaTeX ($> 38,0^\circ\text{C}$, $\ge 18$, etc.)
+ * para Unicode limpo e remove blocos de código inválidos ou com JSON quebrado.
+ */
+export function sanitizeClinicalMarkdown(markdown: string): string {
+  if (!markdown) return '';
+
+  // 1a. Converte $$...$$ de comparações simples (ex: $$T \ge 38,0^\circ\text{C}$$) para Unicode limpo
+  let cleaned = markdown.replace(/\$\$([^$\n]{1,80})\$\$/g, (full, inner: string) => {
+    if (inner.includes('=')) return full;
+    return simplifySimpleLatexToUnicode(inner) ?? full;
+  });
+
+  // 1b. Converte $...$ inline de comparações simples para Unicode limpo
+  cleaned = cleaned.replace(/\$([^$\n]{1,80})\$/g, (full, inner: string) => {
+    return simplifySimpleLatexToUnicode(inner) ?? full;
+  });
+
+  // 2. Valida blocos de código (```lang ... ```): remove blocos não homologados ou JSON inválido
+  cleaned = cleaned.replace(/```([a-zA-Z0-9_-]*)\r?\n([\s\S]*?)```/g, (full, rawLang: string, body: string) => {
+    const lang = rawLang.trim().toLowerCase();
+    if (!ALLOWED_WIDGET_LANGS.has(lang)) {
+      return '';
+    }
+    try {
+      JSON.parse(body.trim());
+      return full;
+    } catch {
+      return '';
+    }
+  });
+
+  // 3. Normaliza quebras excessivas
+  return cleaned.replace(/\n{3,}/g, '\n\n').trim();
+}
+
+export function sanitizeFlashcardText(text: string): string {
+  if (!text) return '';
+  return sanitizeClinicalMarkdown(text)
+    .replace(/\(\s*dica\s*:[^)]*\)/gi, '')
+    .replace(/\bDica\s*:[^\n]*/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 export function mapPriorityTierToIncidence(tier: string): MaterialIncidenceTier {
   if (tier === 'critica') return 'critical';
   if (tier === 'alta') return 'high';
@@ -138,8 +222,8 @@ export function validateGeneratedFlashcards(
   for (const item of rawCards) {
     if (!item || typeof item !== 'object') continue;
     const rec = item as Record<string, unknown>;
-    const front = typeof rec.front === 'string' ? rec.front.trim() : '';
-    const back = typeof rec.back === 'string' ? rec.back.trim() : '';
+    const front = sanitizeFlashcardText(typeof rec.front === 'string' ? rec.front : '');
+    const back = sanitizeFlashcardText(typeof rec.back === 'string' ? rec.back : '');
     if (front.length < 10 || back.length < 5) continue;
 
     const rawPriority = String(rec.priority || '').trim().toLowerCase();

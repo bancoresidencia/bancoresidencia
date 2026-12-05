@@ -4,6 +4,8 @@ import {
   consolidateFocusSummaryMarkdown,
   extractGuidelineContextText,
   resolveChapterInlineQuestionBlock,
+  sanitizeClinicalMarkdown,
+  sanitizeFlashcardText,
   validateGeneratedFlashcards
 } from '../src/utils/materialProductionHelpers';
 
@@ -110,5 +112,13 @@ assert.equal(cards[0].priority, 'essential');
 assert.equal(cards[0].nodeKey, 'l5::obs--puerp--infec--risco--cesarea');
 assert.equal(cards[1].priority, 'standard');
 assert.equal(cards[1].nodeKey, mockChapter.nodeKey);
+
+// 5. Sanitizador de LaTeX simples, blocos de código inválidos e dicas em flashcards
+const sanitizedMd = sanitizeClinicalMarkdown(
+  'Febre $T \\ge 38,0^\\circ\\text{C}$ e risco $> 18$ h.\n```python\nprint(1)\n```'
+);
+assert.equal(sanitizedMd, 'Febre T ≥ 38,0 °C e risco > 18 h.');
+const sanitizedFc = sanitizeFlashcardText('Qual o fármaco? (Dica: começa com C)');
+assert.equal(sanitizedFc, 'Qual o fármaco?');
 
 console.log('✓ materialProductionHelpers.test.ts: todas as asserções passaram.');
