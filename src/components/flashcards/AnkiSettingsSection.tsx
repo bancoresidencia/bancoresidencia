@@ -150,7 +150,7 @@ export const AnkiSettingsSection: React.FC<AnkiSettingsSectionProps> = ({
         <div className="flex items-center justify-end gap-2 w-full">
           {savedFeedback && (
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-bold animate-in fade-in duration-150">
-              <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+              <Check className="w-3.5 h-3.5 stroke-[1.8]" />
               <span>{savedFeedback}</span>
             </span>
           )}
