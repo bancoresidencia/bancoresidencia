@@ -1,0 +1,823 @@
+{
+  "focusSlug": "medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude",
+  "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+  "bookMarkdown": "## 1. Modelo Beveridgeano de Seguridade\n\n### Financiamento Tributário e Universalidade Beveridgeana\n\nInspirado no economista britânico **William Beveridge** (*Relatório Beveridge*, 1942) e inaugurado com a criação do **National Health Service (NHS)** no Reino Unido em **1948** (sob liderança de Aneurin Bevan), o **modelo de Seguridade Social (beveridgeano)** rompeu com o seguro trabalhista ao vincular o direito à saúde à condição de **cidadania**.\n\n- **Pilares Fundamentais:**\n  - **a) Financiamento Fiscal:** Custeado majoritariamente por **impostos gerais** (tributos sobre renda, patrimônio e consumo arrecadados pelo Estado), e não por contribuições exclusivas sobre a folha de salários.\n  - **b) Acesso Universal e Gratuito:** Cobre **100% da população residente**, sem necessidade de vínculo empregatício prévio e sem cobrança direta no ponto de atendimento (ou com copagamentos mínimos apenas em itens específicos, como medicamentos ambulatoriais).\n  - **c) Provisão Predominantemente Estatal:** Rede de serviços e hospitais públicos planejada territorialmente pelo Estado (exemplos clássicos: **Reino Unido, Espanha, Itália, Portugal, países nórdicos e Brasil/SUS**).\n\n### Serviço Britânico (NHS) e Gatekeeping\n\nO **NHS** do Reino Unido é a referência internacional mais cobrada em provas de sistemas comparados por sua eficiência alocativa e equidade:\n\n- **Função de Filtro (*Gatekeeping*):** Todo cidadão cadastra-se em uma clínica de Atenção Primária conduzida por um **GP (*General Practitioner*)**. O paciente não acessa diretamente especialistas focais ou hospitais em consultas eletivas sem encaminhamento do GP.\n- **Benefícios do *Gatekeeping*:** Reduz custos desnecessários, evita iatrogenia (prevenção quaternária), fortalece a longitudinalidade e garante coordenação do cuidado.\n- **Principal Desafio:** Formação de **filas de espera** para procedimentos eletivos e especialidades, tema recorrente de reformas gerenciais no Reino Unido.\n\n### Influência Beveridgeana na Arquitetura do SUS\n\nA Constituição Federal de 1988 inseriu o Brasil na tradição **beveridgeana** ao definir a saúde como direito de todos e dever do Estado dentro da Seguridade Social (art. 196).\n\n> [!IMPORTANT] Isso vai cair! SUS como Modelo Híbrido na Prática:\n> Embora o desenho jurídico-constitucional do **SUS** seja **beveridgeano** (universal, integral, gratuito, financiado por impostos e contribuições sociais da Seguridade), **Menicucci (2014)** destaca que a preservação do setor privado suplementar e o subfinanciamento público criam na prática um sistema **segmentado/híbrido**: cerca de 75% dos brasileiros dependem exclusivamente do SUS, enquanto ~25% utilizam planos privados subsidiados indiretamente por renúncia fiscal.\n\n---\n\n## 2. Modelo Bismarckiano de Seguro Social\n\n### Contribuição Compulsória Patronal e Laboral\n\nCriado pelo chanceler **Otto von Bismarck** na **Alemanha em 1883** (Lei do Seguro-Doença), o **modelo de Seguro Social (bismarckiano)** foi o primeiro sistema nacional estruturado de proteção social em saúde no mundo moderno.\n\n- **Lógica Contributiva:** O direito à assistência decorre do **contrato de trabalho** e da contribuição compulsória proporcional à renda salarial.\n- **Fonte de Financiamento:** Contribuições obrigatórias compartilhadas entre **empregadores (patronais)** e **trabalhadores (laborais)** incidentes sobre a folha de salários, frequentemente complementadas por subsídios estatais para desempregados ou grupos vulneráveis.\n- **Exemplos Clássicos:** **Alemanha, França, Japão, Bélgica, Áustria e Suíça** (com variações regulatórias).\n\n### Caixas de Doença e Pluralismo Regulado\n\nDiferentemente do monopólio estatal de provisão típico do modelo beveridgeano puro ou Semashko, o modelo bismarckiano opera com **pluralismo regulado**:\n\n- **Caixas de Doença (*Krankenkassen* / Fundos de Seguro):** Entidades autônomas, paritárias e **sem fins lucrativos** que arrecadam as contribuições e contratam médicos e hospitais (públicos, filantrópicos ou privados) para atender seus segurados.\n- **Liberdade de Escolha:** Em países como Alemanha e França, os segurados escolhem entre diferentes caixas de doença e têm ampla liberdade de escolha de médicos e especialistas, o que eleva a satisfação do usuário, mas gera **custos administrativos mais altos** e menor controle de porta de entrada (*gatekeeping* mais fraco) do que no NHS.\n- **Paralelo Brasileiro:** Antes da Constituição de 1988, o sistema previdenciário brasileiro (**CAPs, IAPs, INPS e INAMPS**) seguia a tradição **bismarckiana** (acesso restrito ao trabalhador formal contribuinte), rompida apenas com a universalização beveridgeana do SUS.\n\n---\n\n## 3. Modelo Liberal Residual de Mercado\n\n### Seguros Privados e Saúde como Mercadoria\n\nO **modelo liberal ou residual de mercado** tem nos **Estados Unidos** seu exemplo paradigmático. Nele, a provisão e o financiamento da saúde são organizados primordialmente pelas leis de mercado, cabendo ao indivíduo ou ao empregador contratar proteção no setor privado.\n\n- **Características Estruturais:**\n  - **a) Saúde como Mercadoria:** Não há garantia constitucional de acesso universal gratuito; a cobertura depende da capacidade de pagamento ou de benefícios trabalhistas negociados.\n  - **b) Seguros Privados e *Managed Care*:** Predomínio de seguradoras privadas (com fins lucrativos ou não) e organizações de atenção gerenciada (HMOs, PPOs), com copagamentos, franquias (*deductibles*) e redes restritas.\n  - **c) Ineficiência Macroeconômica:** Os EUA apresentam o **maior gasto per capita e percentual do PIB em saúde do mundo (~17% do PIB)**, porém mantêm dezenas de milhões de cidadãos sem seguro ou subsegurados e indicadores populacionais (como expectativa de vida e mortalidade infantil) inferiores aos de países com sistemas universais.\n\n### Programas Públicos Focalizados: Medicare e Medicaid\n\nMesmo em um modelo residual, o Estado intervém de forma **focalizada** para cobrir grupos que o mercado privado exclui ou não consegue segurar de modo lucrativo (criados em **1965**):\n\n- **Medicare:** Programa **federal** de seguro social voltado a pessoas com **≥ 65 anos** (que contribuíram ao longo da vida laboral), portadores de determinadas deficiências permanentes e pacientes com doença renal crônica terminal.\n- **Medicaid:** Programa **assistencial** cofinanciado pelos governos **federal e estaduais**, destinado a famílias e indivíduos de **baixa renda** (critérios variam por estado).\n- **Affordable Care Act (ACA / \"Obamacare\", 2010):** Ampliou a cobertura regulando seguradoras (proibição de recusa por doenças pré-existentes), expandindo o Medicaid em parte dos estados e criando subsídios para compra de planos privados — sem, contudo, instituir um sistema público universal.\n\n> [!WARNING] Armadilha Clássica (Medicare vs. Medicaid):\n> - **Medicare = Idosos (≥ 65 anos)** — lembre de *\"care\"* (cuidado ao idoso), programa **federal**.\n> - **Medicaid = Baixa renda** — lembre de *\"aid\"* (ajuda assistencial), programa **federal + estadual**.\n\n---\n\n## 4. Tipologias Internacionais e Cobertura Universal\n\n### Tipologias Internacionais Comparadas (Incluindo Modelo Semashko)\n\nAlém da tríade clássica **Beveridge – Bismarck – Liberal**, a literatura internacional em saúde pública inclui o **Modelo Semashko** (formulado na União Soviética por Nikolai Semashko nos anos 1920):\n\n- **Modelo Semashko (Socialista Estatal):** Financiamento integral pelo orçamento estatal, propriedade exclusivamente pública de hospitais e policlínicas, profissionais assalariados pelo Estado, ausência de mercado privado e foco em atenção primária territorializada e prevenção (exemplo contemporâneo remanescente com adaptações: **Cuba**).\n\n### Sistema Universal de Saúde vs. Cobertura Universal de Saúde (UHC)\n\nUm dos temas mais cobrados em provas recentes de Medicina Preventiva (UFRJ, USP-SP, Fiocruz, ENARE) é a distinção conceitual e política entre **Sistema Universal de Saúde** e **Cobertura Universal de Saúde (*Universal Health Coverage — UHC*)**:\n\n```diff-diagnosis\n{\n  \"title\": \"Sistema Universal de Saúde vs. Cobertura Universal (UHC)\",\n  \"subtitle\": \"Diferenças estruturais entre o paradigma do SUS/NHS e a proposta da UHC (OMS/Banco Mundial)\",\n  \"entities\": [\n    {\n      \"name\": \"Sistema Universal de Saúde\",\n      \"badge\": \"SUS / NHS (Direito de Cidadania)\",\n      \"fields\": [\n        { \"label\": \"Financiamento\", \"value\": \"Impostos gerais progressivos; fundo único público\" },\n        { \"label\": \"Abrangência\", \"value\": \"Integralidade ampla (promoção, prevenção, cura, reabilitação) para todos\" },\n        { \"label\": \"Papel do Setor Privado\", \"value\": \"Complementar ou residual; provisão pública predominante\" },\n        { \"label\": \"Equidade\", \"value\": \"Mesmo pacote integral para toda a população\" }\n      ],\n      \"keyConduct\": \"Concebe a saúde como direito humano inalienável e bem público fora da lógica de mercado.\"\n    },\n    {\n      \"name\": \"Cobertura Universal de Saúde (UHC)\",\n      \"badge\": \"Asseguramento Financeiro (OMS/BM)\",\n      \"fields\": [\n        { \"label\": \"Financiamento\", \"value\": \"Misto (impostos + prêmios de seguro + copagamentos)\" },\n        { \"label\": \"Abrangência\", \"value\": \"Pacote básico/cesta definida de serviços essenciais (custo-efetividade)\" },\n        { \"label\": \"Papel do Setor Privado\", \"value\": \"Forte compra estratégica de seguradoras e prestadores privados\" },\n        { \"label\": \"Equidade\", \"value\": \"Risco de segmentação (pacote mínimo para pobres vs. planos amplos para ricos)\" }\n      ],\n      \"keyConduct\": \"Foca em proteção contra gastos catastróficos mediante seguros, sem exigir sistema único estatal.\"\n    }\n  ]\n}\n```\n\n---\n\n## Referências\n\n- **Ministério da Saúde / WHO** (Referência Canônica) — *Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)* (diretriz principal)\n- **Menicucci TMG** (2014) — *História da reforma sanitária brasileira e do Sistema Único de Saúde: mudanças, continuidades e a agenda atual* (História, Ciências, Saúde – Manguinhos / Fiocruz)\n- **Giovanella L, Mendoza-Ruiz A, Pilar ACA et al.** (2018) — *Sistema universal de saúde e cobertura universal: desvendando pressupostos e estratégias* (Ciência & Saúde Coletiva / ABRASCO)\n- **World Health Organization (WHO)** — *Health Systems Typologies & Universal Health Coverage (UHC) Reports*",
+  "summaryMarkdown": "## 1. Modelo Beveridgeano de Seguridade\n\n### Financiamento Tributário e Universalidade Beveridgeana\n\nInspirado no economista britânico **William Beveridge** (*Relatório Beveridge*, 1942) e inaugurado com a criação do **National Health Service (NHS)** no Reino Unido em **1948** (sob liderança de Aneurin Bevan), o **modelo de Seguridade Social (beveridgeano)** rompeu com o seguro trabalhista ao vincular o direito à saúde à condição de **cidadania**.\n\n- **Pilares Fundamentais:**\n  - **a) Financiamento Fiscal:** Custeado majoritariamente por **impostos gerais** (tributos sobre renda, patrimônio e consumo arrecadados pelo Estado), e não por contribuições exclusivas sobre a folha de salários.\n  - **b) Acesso Universal e Gratuito:** Cobre **100% da população residente**, sem necessidade de vínculo empregatício prévio e sem cobrança direta no ponto de atendimento (ou com copagamentos mínimos apenas em itens específicos, como medicamentos ambulatoriais).\n  - **c) Provisão Predominantemente Estatal:** Rede de serviços e hospitais públicos planejada territorialmente pelo Estado (exemplos clássicos: **Reino Unido, Espanha, Itália, Portugal, países nórdicos e Brasil/SUS**).\n\n### Serviço Britânico (NHS) e Gatekeeping\n\nO **NHS** do Reino Unido é a referência internacional mais cobrada em provas de sistemas comparados por sua eficiência alocativa e equidade:\n\n- **Função de Filtro (*Gatekeeping*):** Todo cidadão cadastra-se em uma clínica de Atenção Primária conduzida por um **GP (*General Practitioner*)**. O paciente não acessa diretamente especialistas focais ou hospitais em consultas eletivas sem encaminhamento do GP.\n- **Benefícios do *Gatekeeping*:** Reduz custos desnecessários, evita iatrogenia (prevenção quaternária), fortalece a longitudinalidade e garante coordenação do cuidado.\n- **Principal Desafio:** Formação de **filas de espera** para procedimentos eletivos e especialidades, tema recorrente de reformas gerenciais no Reino Unido.\n\n### Influência Beveridgeana na Arquitetura do SUS\n\nA Constituição Federal de 1988 inseriu o Brasil na tradição **beveridgeana** ao definir a saúde como direito de todos e dever do Estado dentro da Seguridade Social (art. 196).\n\n> [!IMPORTANT] Isso vai cair! SUS como Modelo Híbrido na Prática:\n> Embora o desenho jurídico-constitucional do **SUS** seja **beveridgeano** (universal, integral, gratuito, financiado por impostos e contribuições sociais da Seguridade), **Menicucci (2014)** destaca que a preservação do setor privado suplementar e o subfinanciamento público criam na prática um sistema **segmentado/híbrido**: cerca de 75% dos brasileiros dependem exclusivamente do SUS, enquanto ~25% utilizam planos privados subsidiados indiretamente por renúncia fiscal.\n\n---\n\n## 2. Modelo Bismarckiano de Seguro Social\n\n### Contribuição Compulsória Patronal e Laboral\n\nCriado pelo chanceler **Otto von Bismarck** na **Alemanha em 1883** (Lei do Seguro-Doença), o **modelo de Seguro Social (bismarckiano)** foi o primeiro sistema nacional estruturado de proteção social em saúde no mundo moderno.\n\n- **Lógica Contributiva:** O direito à assistência decorre do **contrato de trabalho** e da contribuição compulsória proporcional à renda salarial.\n- **Fonte de Financiamento:** Contribuições obrigatórias compartilhadas entre **empregadores (patronais)** e **trabalhadores (laborais)** incidentes sobre a folha de salários, frequentemente complementadas por subsídios estatais para desempregados ou grupos vulneráveis.\n- **Exemplos Clássicos:** **Alemanha, França, Japão, Bélgica, Áustria e Suíça** (com variações regulatórias).\n\n### Caixas de Doença e Pluralismo Regulado\n\nDiferentemente do monopólio estatal de provisão típico do modelo beveridgeano puro ou Semashko, o modelo bismarckiano opera com **pluralismo regulado**:\n\n- **Caixas de Doença (*Krankenkassen* / Fundos de Seguro):** Entidades autônomas, paritárias e **sem fins lucrativos** que arrecadam as contribuições e contratam médicos e hospitais (públicos, filantrópicos ou privados) para atender seus segurados.\n- **Liberdade de Escolha:** Em países como Alemanha e França, os segurados escolhem entre diferentes caixas de doença e têm ampla liberdade de escolha de médicos e especialistas, o que eleva a satisfação do usuário, mas gera **custos administrativos mais altos** e menor controle de porta de entrada (*gatekeeping* mais fraco) do que no NHS.\n- **Paralelo Brasileiro:** Antes da Constituição de 1988, o sistema previdenciário brasileiro (**CAPs, IAPs, INPS e INAMPS**) seguia a tradição **bismarckiana** (acesso restrito ao trabalhador formal contribuinte), rompida apenas com a universalização beveridgeana do SUS.\n\n---\n\n## 3. Modelo Liberal Residual de Mercado\n\n### Seguros Privados e Saúde como Mercadoria\n\nO **modelo liberal ou residual de mercado** tem nos **Estados Unidos** seu exemplo paradigmático. Nele, a provisão e o financiamento da saúde são organizados primordialmente pelas leis de mercado, cabendo ao indivíduo ou ao empregador contratar proteção no setor privado.\n\n- **Características Estruturais:**\n  - **a) Saúde como Mercadoria:** Não há garantia constitucional de acesso universal gratuito; a cobertura depende da capacidade de pagamento ou de benefícios trabalhistas negociados.\n  - **b) Seguros Privados e *Managed Care*:** Predomínio de seguradoras privadas (com fins lucrativos ou não) e organizações de atenção gerenciada (HMOs, PPOs), com copagamentos, franquias (*deductibles*) e redes restritas.\n  - **c) Ineficiência Macroeconômica:** Os EUA apresentam o **maior gasto per capita e percentual do PIB em saúde do mundo (~17% do PIB)**, porém mantêm dezenas de milhões de cidadãos sem seguro ou subsegurados e indicadores populacionais (como expectativa de vida e mortalidade infantil) inferiores aos de países com sistemas universais.\n\n### Programas Públicos Focalizados: Medicare e Medicaid\n\nMesmo em um modelo residual, o Estado intervém de forma **focalizada** para cobrir grupos que o mercado privado exclui ou não consegue segurar de modo lucrativo (criados em **1965**):\n\n- **Medicare:** Programa **federal** de seguro social voltado a pessoas com **≥ 65 anos** (que contribuíram ao longo da vida laboral), portadores de determinadas deficiências permanentes e pacientes com doença renal crônica terminal.\n- **Medicaid:** Programa **assistencial** cofinanciado pelos governos **federal e estaduais**, destinado a famílias e indivíduos de **baixa renda** (critérios variam por estado).\n- **Affordable Care Act (ACA / \"Obamacare\", 2010):** Ampliou a cobertura regulando seguradoras (proibição de recusa por doenças pré-existentes), expandindo o Medicaid em parte dos estados e criando subsídios para compra de planos privados — sem, contudo, instituir um sistema público universal.\n\n> [!WARNING] Armadilha Clássica (Medicare vs. Medicaid):\n> - **Medicare = Idosos (≥ 65 anos)** — lembre de *\"care\"* (cuidado ao idoso), programa **federal**.\n> - **Medicaid = Baixa renda** — lembre de *\"aid\"* (ajuda assistencial), programa **federal + estadual**.\n\n---\n\n## 4. Tipologias Internacionais e Cobertura Universal\n\n### Tipologias Internacionais Comparadas (Incluindo Modelo Semashko)\n\nAlém da tríade clássica **Beveridge – Bismarck – Liberal**, a literatura internacional em saúde pública inclui o **Modelo Semashko** (formulado na União Soviética por Nikolai Semashko nos anos 1920):\n\n- **Modelo Semashko (Socialista Estatal):** Financiamento integral pelo orçamento estatal, propriedade exclusivamente pública de hospitais e policlínicas, profissionais assalariados pelo Estado, ausência de mercado privado e foco em atenção primária territorializada e prevenção (exemplo contemporâneo remanescente com adaptações: **Cuba**).\n\n### Sistema Universal de Saúde vs. Cobertura Universal de Saúde (UHC)\n\nUm dos temas mais cobrados em provas recentes de Medicina Preventiva (UFRJ, USP-SP, Fiocruz, ENARE) é a distinção conceitual e política entre **Sistema Universal de Saúde** e **Cobertura Universal de Saúde (*Universal Health Coverage — UHC*)**:\n\n```diff-diagnosis\n{\n  \"title\": \"Sistema Universal de Saúde vs. Cobertura Universal (UHC)\",\n  \"subtitle\": \"Diferenças estruturais entre o paradigma do SUS/NHS e a proposta da UHC (OMS/Banco Mundial)\",\n  \"entities\": [\n    {\n      \"name\": \"Sistema Universal de Saúde\",\n      \"badge\": \"SUS / NHS (Direito de Cidadania)\",\n      \"fields\": [\n        { \"label\": \"Financiamento\", \"value\": \"Impostos gerais progressivos; fundo único público\" },\n        { \"label\": \"Abrangência\", \"value\": \"Integralidade ampla (promoção, prevenção, cura, reabilitação) para todos\" },\n        { \"label\": \"Papel do Setor Privado\", \"value\": \"Complementar ou residual; provisão pública predominante\" },\n        { \"label\": \"Equidade\", \"value\": \"Mesmo pacote integral para toda a população\" }\n      ],\n      \"keyConduct\": \"Concebe a saúde como direito humano inalienável e bem público fora da lógica de mercado.\"\n    },\n    {\n      \"name\": \"Cobertura Universal de Saúde (UHC)\",\n      \"badge\": \"Asseguramento Financeiro (OMS/BM)\",\n      \"fields\": [\n        { \"label\": \"Financiamento\", \"value\": \"Misto (impostos + prêmios de seguro + copagamentos)\" },\n        { \"label\": \"Abrangência\", \"value\": \"Pacote básico/cesta definida de serviços essenciais (custo-efetividade)\" },\n        { \"label\": \"Papel do Setor Privado\", \"value\": \"Forte compra estratégica de seguradoras e prestadores privados\" },\n        { \"label\": \"Equidade\", \"value\": \"Risco de segmentação (pacote mínimo para pobres vs. planos amplos para ricos)\" }\n      ],\n      \"keyConduct\": \"Foca em proteção contra gastos catastróficos mediante seguros, sem exigir sistema único estatal.\"\n    }\n  ]\n}\n```\n\n---\n\n## Referências\n\n- **Ministério da Saúde / WHO** (Referência Canônica) — *Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)* (diretriz principal)\n- **Menicucci TMG** (2014) — *História da reforma sanitária brasileira e do Sistema Único de Saúde: mudanças, continuidades e a agenda atual* (História, Ciências, Saúde – Manguinhos / Fiocruz)\n- **Giovanella L, Mendoza-Ruiz A, Pilar ACA et al.** (2018) — *Sistema universal de saúde e cobertura universal: desvendando pressupostos e estratégias* (Ciência & Saúde Coletiva / ABRASCO)\n- **World Health Organization (WHO)** — *Health Systems Typologies & Universal Health Coverage (UHC) Reports*",
+  "compactSummaryMarkdown": "## 1. Modelo Beveridgeano de Seguridade Social\n\n- **Origem e Paradigma:** Baseado no *Relatório Beveridge* (1942) e materializado no **NHS britânico (1948)**; saúde como **direito de cidadania**.\n- **Financiamento e Acesso:** Custeado por **impostos gerais** (orçamento público), com cobertura **universal** e gratuidade no ponto de cuidado (ex.: Reino Unido, Espanha, Itália, Portugal, Brasil/SUS).\n- **NHS e Gatekeeping:** O **General Practitioner (GP)** exerce o papel de *gatekeeper* (porta de entrada e coordenação do cuidado), otimizando recursos e evitando fragmentação especializada.\n- **Influência no SUS:** O SUS incorporou a matriz beveridgeana (art. 196 CF/88), mas mantém na prática um sistema **híbrido/segmentado** devido ao peso da saúde suplementar privada.\n\n---\n\n## 2. Modelo Bismarckiano de Seguro Social\n\n- **Origem:** Instituído por **Otto von Bismarck (Alemanha, 1883)**; foco na proteção do trabalhador formal e estabilidade social.\n- **Financiamento:** **Contribuições compulsórias sobre a folha de salários** (patrões e empregados), vinculando o acesso à condição contributiva/laboral.\n- **Gestão e Exemplos:** Administrado por **Caixas de Doença (*Krankenkassen*)** autônomas sem fins lucrativos sob regulação estatal, com pluralidade de prestadores (Alemanha, França, Japão; e no Brasil antes do SUS, via CAPs/IAPs/INPS).\n\n---\n\n## 3. Modelo Liberal Residual de Mercado\n\n- **Lógica de Mercado:** Saúde concebida como **mercadoria / bem de consumo**; predomínio de **seguros privados** (frequentemente ligados ao empregador) e gasto direto (*out-of-pocket*).\n- **Caso Paradigmático (EUA):** Altíssimo gasto em saúde (~17% do PIB) com baixa eficiência distributiva e barreiras de acesso.\n- **Intervenção Estatal Focalizada:** O governo restringe-se a programas residuais: **Medicare** (idosos ≥ 65 anos, DRC terminal e incapacidades específicas) e **Medicaid** (baixa renda).\n\n---\n\n## 4. Tipologias Internacionais e Cobertura Universal\n\n| Dimensão | Beveridge (Seguridade) | Bismarck (Seguro Social) | Liberal / Residual | Semashko (Estatal) |\n| :--- | :--- | :--- | :--- | :--- |\n| **Financiamento** | **Impostos gerais** | **Folha salarial** (patrão + empregado) | **Seguros privados** / *out-of-pocket* | Orçamento estatal exclusivo |\n| **Critério de Acesso** | **Cidadania (Universal)** | Contribuição / vínculo laboral | Capacidade de pagamento (+ focalizados) | Cidadania (100% estatal) |\n| **Provisão Dominante** | Pública predominante | Plural (pública + privada contratada) | Privada lucrativa | 100% pública estatal |\n| **Exemplos** | Reino Unido (NHS), Brasil (SUS) | Alemanha, França, Japão | Estados Unidos | Cuba, ex-URSS |\n\n- **Sistema Universal vs. Cobertura Universal (UHC):** Enquanto **Sistemas Universais** asseguram direito integral igualitário com provisão pública robusta, a agenda de **Cobertura Universal (UHC)** foca em asseguramento financeiro e pacotes de serviços com forte compra do setor privado, podendo legitimar segmentação.",
+  "keyPoints": [
+    "**Modelo Beveridgeano (Seguridade Social, Reino Unido — NHS 1948):** Financiado por **impostos gerais**, com acesso **universal e gratuito** baseado na cidadania e rede predominantemente estatal.",
+    "**Gatekeeping no NHS Britânico:** O médico generalista da Atenção Primária (**GP — General Practitioner**) atua como porta de entrada obrigatória e coordenador do cuidado, filtrando encaminhamentos.",
+    "**Influência Beveridgeana no SUS:** A arquitetura constitucional do **SUS** (universalidade, integralidade, gratuidade, financiamento fiscal) deriva do modelo **beveridgeano**, embora coexista na prática com o mercado suplementar privado.",
+    "**Modelo Bismarckiano (Seguro Social, Alemanha — 1883):** Financiado por **contribuições compulsórias sobre a folha de salários** (empregadores e empregados), gerido por **Caixas de Doença (*Krankenkassen*)** sob regulação estatal (Alemanha, França, Japão — e o Brasil pré-1988 nos IAPs/INPS).",
+    "**Modelo Liberal Residual de Mercado (EUA):** Saúde tratada como **mercadoria**; predominam seguros privados e pagamento direto, gerando o maior gasto per capita mundial com desigualdade de acesso e milhões de não segurados.",
+    "**Programas Focalizados nos EUA:** O Estado atua de forma residual por meio do **Medicare** (idosos ≥ 65 anos e incapacidades específicas) e do **Medicaid** (população de baixa renda).",
+    "**Modelo Semashko (Estatal Centralizado):** Financiamento público exclusivo, provisão 100% estatal e ausência de setor privado (ex.: antiga URSS e Cuba).",
+    "**Armadilha de Prova — Sistema Universal vs. Cobertura Universal (UHC):** O **Sistema Universal** garante direito integral gratuito financiado por impostos e rede pública forte; a **Cobertura Universal (UHC)** prioriza o asseguramento financeiro/pacote básico contratando prestadores públicos ou privados."
+  ],
+  "inlineBlocks": [
+    {
+      "id": "qblock-sec-1-modelo-beveridgeano-de-seguridade",
+      "type": "questions",
+      "sectionId": "sec-1-modelo-beveridgeano-de-seguridade",
+      "title": "Pratique: Modelo Beveridgeano de Seguridade",
+      "description": "Resolva 10 questões de residência sobre Modelo Beveridgeano de Seguridade.",
+      "questionIds": [
+        "01c7f875-638d-4b68-80ce-609ce1c27eed",
+        "06581d20-f73b-4449-bb4b-3fa0303d8618",
+        "0686dd02-156e-4c7e-a20b-35c365c45187",
+        "06e40b9a-2e38-4ed1-b355-ea29abef0d97",
+        "0b32e5a5-655a-4817-a5dc-54453f810c7e",
+        "0b4646a3-bc3a-4aa5-a986-3fdcc40cf4e0",
+        "1646786e-bdca-423d-950a-5562d92f0dab",
+        "1e12d598-abbd-4abe-98cd-eea6fcd66230",
+        "20c07c98-76fc-4b5a-b74f-7adc3fa089cc",
+        "21547fd5-4bfd-4081-8c6e-fe0933c3bb9b"
+      ]
+    },
+    {
+      "id": "qblock-sec-2-modelo-bismarckiano-de-seguro-social",
+      "type": "questions",
+      "sectionId": "sec-2-modelo-bismarckiano-de-seguro-social",
+      "title": "Pratique: Modelo Bismarckiano de Seguro Social",
+      "description": "Resolva 8 questões de residência sobre Modelo Bismarckiano de Seguro Social.",
+      "questionIds": [
+        "5f79e5a5-673d-4fb2-a67e-e0819e479d74",
+        "7e19573d-bfd3-4fd3-8915-37577cd31d0b",
+        "94403f99-190b-5e81-8cde-a3a35e0b3b6d",
+        "99528f71-b8f8-4432-8cac-d09ad8bf5e23",
+        "a2173855-9d58-46f4-8ae6-dd4d98271045",
+        "b585625f-7537-4559-ac15-08248cc56380",
+        "e9fd460e-af68-5734-a22f-edb507dae7e6",
+        "f119a7c0-1f27-4d9c-80e9-d9a02ab3627a"
+      ]
+    },
+    {
+      "id": "qblock-sec-3-modelo-liberal-residual-de-mercado",
+      "type": "questions",
+      "sectionId": "sec-3-modelo-liberal-residual-de-mercado",
+      "title": "Pratique: Modelo Liberal Residual de Mercado",
+      "description": "Resolva 10 questões de residência sobre Modelo Liberal Residual de Mercado.",
+      "questionIds": [
+        "0001f70b-2030-47fd-8d58-1afd5183beb8",
+        "0c523cdd-fe83-5b75-9dde-cac15f9f7c39",
+        "2564b005-6ac8-40f5-aaa1-c60132535954",
+        "2787d6eb-92ff-5ab0-9084-5b0561287d27",
+        "2e3a1a05-da29-50b1-beca-f99feaa74923",
+        "3e1fac41-1a3f-5dae-b749-1e04c784ee73",
+        "47e16651-635e-4d0a-bfe8-bdcbff855dbc",
+        "53ba77c2-5902-5b97-9467-267e65fe6128",
+        "657b861a-c53b-4601-bbcb-19d3fa9687ee",
+        "74cf0365-bfc0-4d05-b5e5-4ba745128180"
+      ]
+    },
+    {
+      "id": "qblock-sec-4-tipologias-internacionais-e-cobertura-universal",
+      "type": "questions",
+      "sectionId": "sec-4-tipologias-internacionais-e-cobertura-universal",
+      "title": "Pratique: Tipologias Internacionais e Cobertura Universal",
+      "description": "Resolva 10 questões de residência sobre Tipologias Internacionais e Cobertura Universal.",
+      "questionIds": [
+        "1aaf1eab-ff20-4a94-b6ad-e526ef4ff0c9",
+        "40a6c8b1-b4bd-4c19-a3e4-74915bfde370",
+        "5361f25c-5e6d-540f-8be1-4fea3529696c",
+        "6207b160-c7ef-49d6-90f2-e0129abcec43",
+        "b1f372f7-fde2-50eb-a573-ae254582b520",
+        "b632472f-9097-568b-8ed5-8794df4ca5f2",
+        "bdc77a45-e9b7-567d-856b-410ffbfd72bd",
+        "d89314e8-e9d9-5853-bbbb-359c5bf5af06",
+        "de005f93-1888-4534-862e-0a236c148d39",
+        "ed8cc998-bf86-4e50-a6a9-9d81702450fc"
+      ]
+    }
+  ],
+  "linkedQuestionIds": [
+    "01c7f875-638d-4b68-80ce-609ce1c27eed",
+    "06581d20-f73b-4449-bb4b-3fa0303d8618",
+    "0686dd02-156e-4c7e-a20b-35c365c45187",
+    "06e40b9a-2e38-4ed1-b355-ea29abef0d97",
+    "0b32e5a5-655a-4817-a5dc-54453f810c7e",
+    "0b4646a3-bc3a-4aa5-a986-3fdcc40cf4e0",
+    "1646786e-bdca-423d-950a-5562d92f0dab",
+    "1e12d598-abbd-4abe-98cd-eea6fcd66230",
+    "20c07c98-76fc-4b5a-b74f-7adc3fa089cc",
+    "21547fd5-4bfd-4081-8c6e-fe0933c3bb9b",
+    "5f79e5a5-673d-4fb2-a67e-e0819e479d74",
+    "7e19573d-bfd3-4fd3-8915-37577cd31d0b",
+    "94403f99-190b-5e81-8cde-a3a35e0b3b6d",
+    "99528f71-b8f8-4432-8cac-d09ad8bf5e23",
+    "a2173855-9d58-46f4-8ae6-dd4d98271045",
+    "b585625f-7537-4559-ac15-08248cc56380",
+    "e9fd460e-af68-5734-a22f-edb507dae7e6",
+    "f119a7c0-1f27-4d9c-80e9-d9a02ab3627a",
+    "0001f70b-2030-47fd-8d58-1afd5183beb8",
+    "0c523cdd-fe83-5b75-9dde-cac15f9f7c39",
+    "2564b005-6ac8-40f5-aaa1-c60132535954",
+    "2787d6eb-92ff-5ab0-9084-5b0561287d27",
+    "2e3a1a05-da29-50b1-beca-f99feaa74923",
+    "3e1fac41-1a3f-5dae-b749-1e04c784ee73",
+    "47e16651-635e-4d0a-bfe8-bdcbff855dbc",
+    "53ba77c2-5902-5b97-9467-267e65fe6128",
+    "657b861a-c53b-4601-bbcb-19d3fa9687ee",
+    "74cf0365-bfc0-4d05-b5e5-4ba745128180",
+    "1aaf1eab-ff20-4a94-b6ad-e526ef4ff0c9",
+    "40a6c8b1-b4bd-4c19-a3e4-74915bfde370",
+    "5361f25c-5e6d-540f-8be1-4fea3529696c",
+    "6207b160-c7ef-49d6-90f2-e0129abcec43",
+    "b1f372f7-fde2-50eb-a573-ae254582b520",
+    "b632472f-9097-568b-8ed5-8794df4ca5f2",
+    "bdc77a45-e9b7-567d-856b-410ffbfd72bd",
+    "d89314e8-e9d9-5853-bbbb-359c5bf5af06",
+    "de005f93-1888-4534-862e-0a236c148d39",
+    "ed8cc998-bf86-4e50-a6a9-9d81702450fc"
+  ],
+  "submaterials": [
+    {
+      "nodeKey": "l4::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-beveridgeano-de-seguridade",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "chapterOrder": 1,
+      "title": "Modelo Beveridgeano de Seguridade",
+      "subtitle": "68 questões mapeadas · Influência Beveridgeana na Arquitetura SUS · Financiamento Tributário e Universalidade Beveridgeana · Serviço Britânico NHS e Gatekeeping",
+      "incidenceTier": "low",
+      "priorityScore": 8.15,
+      "questionCount": 68,
+      "estimatedMinutes": 8,
+      "summarySnippet": "Arquitetura do modelo beveridgeano (Relatório Beveridge 1942 / NHS 1948): financiamento por impostos gerais, universalidade cidadã, gatekeeping pelo GP e sua influência direta no SUS.",
+      "keyPoints": [
+        "O **modelo beveridgeano** financia-se por **impostos gerais** e garante acesso **universal e gratuito** como direito de cidadania.",
+        "No **NHS britânico**, o **General Practitioner (GP)** funciona como **gatekeeper** (porta de entrada e filtro para especialidades focais).",
+        "O **SUS brasileiro** adota a matriz constitucional beveridgeana, embora conviva na prática com segmentação suplementar privada."
+      ],
+      "markdownContent": "### Financiamento Tributário e Universalidade Beveridgeana\n\nInspirado no economista britânico **William Beveridge** (*Relatório Beveridge*, 1942) e inaugurado com a criação do **National Health Service (NHS)** no Reino Unido em **1948** (sob liderança de Aneurin Bevan), o **modelo de Seguridade Social (beveridgeano)** rompeu com o seguro trabalhista ao vincular o direito à saúde à condição de **cidadania**.\n\n- **Pilares Fundamentais:**\n  - **a) Financiamento Fiscal:** Custeado majoritariamente por **impostos gerais** (tributos sobre renda, patrimônio e consumo arrecadados pelo Estado), e não por contribuições exclusivas sobre a folha de salários.\n  - **b) Acesso Universal e Gratuito:** Cobre **100% da população residente**, sem necessidade de vínculo empregatício prévio e sem cobrança direta no ponto de atendimento (ou com copagamentos mínimos apenas em itens específicos, como medicamentos ambulatoriais).\n  - **c) Provisão Predominantemente Estatal:** Rede de serviços e hospitais públicos planejada territorialmente pelo Estado (exemplos clássicos: **Reino Unido, Espanha, Itália, Portugal, países nórdicos e Brasil/SUS**).\n\n### Serviço Britânico (NHS) e Gatekeeping\n\nO **NHS** do Reino Unido é a referência internacional mais cobrada em provas de sistemas comparados por sua eficiência alocativa e equidade:\n\n- **Função de Filtro (*Gatekeeping*):** Todo cidadão cadastra-se em uma clínica de Atenção Primária conduzida por um **GP (*General Practitioner*)**. O paciente não acessa diretamente especialistas focais ou hospitais em consultas eletivas sem encaminhamento do GP.\n- **Benefícios do *Gatekeeping*:** Reduz custos desnecessários, evita iatrogenia (prevenção quaternária), fortalece a longitudinalidade e garante coordenação do cuidado.\n- **Principal Desafio:** Formação de **filas de espera** para procedimentos eletivos e especialidades, tema recorrente de reformas gerenciais no Reino Unido.\n\n### Influência Beveridgeana na Arquitetura do SUS\n\nA Constituição Federal de 1988 inseriu o Brasil na tradição **beveridgeana** ao definir a saúde como direito de todos e dever do Estado dentro da Seguridade Social (art. 196).\n\n> [!IMPORTANT] Isso vai cair! SUS como Modelo Híbrido na Prática:\n> Embora o desenho jurídico-constitucional do **SUS** seja **beveridgeano** (universal, integral, gratuito, financiado por impostos e contribuições sociais da Seguridade), **Menicucci (2014)** destaca que a preservação do setor privado suplementar e o subfinanciamento público criam na prática um sistema **segmentado/híbrido**: cerca de 75% dos brasileiros dependem exclusivamente do SUS, enquanto ~25% utilizam planos privados subsidiados indiretamente por renúncia fiscal.",
+      "inlineBlock": {
+        "id": "qblock-sec-1-modelo-beveridgeano-de-seguridade",
+        "type": "questions",
+        "sectionId": "sec-1-modelo-beveridgeano-de-seguridade",
+        "title": "Pratique: Modelo Beveridgeano de Seguridade",
+        "description": "Resolva 10 questões de residência sobre Modelo Beveridgeano de Seguridade.",
+        "questionIds": [
+          "01c7f875-638d-4b68-80ce-609ce1c27eed",
+          "06581d20-f73b-4449-bb4b-3fa0303d8618",
+          "0686dd02-156e-4c7e-a20b-35c365c45187",
+          "06e40b9a-2e38-4ed1-b355-ea29abef0d97",
+          "0b32e5a5-655a-4817-a5dc-54453f810c7e",
+          "0b4646a3-bc3a-4aa5-a986-3fdcc40cf4e0",
+          "1646786e-bdca-423d-950a-5562d92f0dab",
+          "1e12d598-abbd-4abe-98cd-eea6fcd66230",
+          "20c07c98-76fc-4b5a-b74f-7adc3fa089cc",
+          "21547fd5-4bfd-4081-8c6e-fe0933c3bb9b"
+        ]
+      }
+    },
+    {
+      "nodeKey": "l4::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-bismarckiano-de-seguro-social",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "chapterOrder": 2,
+      "title": "Modelo Bismarckiano de Seguro Social",
+      "subtitle": "8 questões mapeadas · Contribuição Compulsória Patronal e Laboral · Caixas de Doença e Pluralismo Regulado",
+      "incidenceTier": "low",
+      "priorityScore": 0.84,
+      "questionCount": 8,
+      "estimatedMinutes": 7,
+      "summarySnippet": "Modelo bismarckiano de Seguro Social (Alemanha, 1883): contribuições compulsórias de patrões e empregados sobre a folha salarial, gestão por Caixas de Doença e pluralismo regulado.",
+      "keyPoints": [
+        "O **modelo bismarckiano** (Alemanha, **1883**) baseia-se na lógica de **seguro social** financiado por contribuições sobre a folha salarial.",
+        "A gestão ocorre por **Caixas de Doença (*Krankenkassen*)** autônomas sem fins lucrativos, com forte regulação estatal e pluralidade de prestadores.",
+        "No Brasil, a era das **CAPs, IAPs e INPS/INAMPS (1923–1988)** seguiu a matriz **bismarckiana** corporativa antes da transição beveridgeana do SUS."
+      ],
+      "markdownContent": "### Contribuição Compulsória Patronal e Laboral\n\nCriado pelo chanceler **Otto von Bismarck** na **Alemanha em 1883** (Lei do Seguro-Doença), o **modelo de Seguro Social (bismarckiano)** foi o primeiro sistema nacional estruturado de proteção social em saúde no mundo moderno.\n\n- **Lógica Contributiva:** O direito à assistência decorre do **contrato de trabalho** e da contribuição compulsória proporcional à renda salarial.\n- **Fonte de Financiamento:** Contribuições obrigatórias compartilhadas entre **empregadores (patronais)** e **trabalhadores (laborais)** incidentes sobre a folha de salários, frequentemente complementadas por subsídios estatais para desempregados ou grupos vulneráveis.\n- **Exemplos Clássicos:** **Alemanha, França, Japão, Bélgica, Áustria e Suíça** (com variações regulatórias).\n\n### Caixas de Doença e Pluralismo Regulado\n\nDiferentemente do monopólio estatal de provisão típico do modelo beveridgeano puro ou Semashko, o modelo bismarckiano opera com **pluralismo regulado**:\n\n- **Caixas de Doença (*Krankenkassen* / Fundos de Seguro):** Entidades autônomas, paritárias e **sem fins lucrativos** que arrecadam as contribuições e contratam médicos e hospitais (públicos, filantrópicos ou privados) para atender seus segurados.\n- **Liberdade de Escolha:** Em países como Alemanha e França, os segurados escolhem entre diferentes caixas de doença e têm ampla liberdade de escolha de médicos e especialistas, o que eleva a satisfação do usuário, mas gera **custos administrativos mais altos** e menor controle de porta de entrada (*gatekeeping* mais fraco) do que no NHS.\n- **Paralelo Brasileiro:** Antes da Constituição de 1988, o sistema previdenciário brasileiro (**CAPs, IAPs, INPS e INAMPS**) seguia a tradição **bismarckiana** (acesso restrito ao trabalhador formal contribuinte), rompida apenas com a universalização beveridgeana do SUS.",
+      "inlineBlock": {
+        "id": "qblock-sec-2-modelo-bismarckiano-de-seguro-social",
+        "type": "questions",
+        "sectionId": "sec-2-modelo-bismarckiano-de-seguro-social",
+        "title": "Pratique: Modelo Bismarckiano de Seguro Social",
+        "description": "Resolva 8 questões de residência sobre Modelo Bismarckiano de Seguro Social.",
+        "questionIds": [
+          "5f79e5a5-673d-4fb2-a67e-e0819e479d74",
+          "7e19573d-bfd3-4fd3-8915-37577cd31d0b",
+          "94403f99-190b-5e81-8cde-a3a35e0b3b6d",
+          "99528f71-b8f8-4432-8cac-d09ad8bf5e23",
+          "a2173855-9d58-46f4-8ae6-dd4d98271045",
+          "b585625f-7537-4559-ac15-08248cc56380",
+          "e9fd460e-af68-5734-a22f-edb507dae7e6",
+          "f119a7c0-1f27-4d9c-80e9-d9a02ab3627a"
+        ]
+      }
+    },
+    {
+      "nodeKey": "l4::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-liberal-residual-de-mercado",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "chapterOrder": 3,
+      "title": "Modelo Liberal Residual de Mercado",
+      "subtitle": "20 questões mapeadas · Seguros Privados e Saúde Mercadoria · Programas Públicos Focalizados Medicare Medicaid",
+      "incidenceTier": "low",
+      "priorityScore": 1.81,
+      "questionCount": 20,
+      "estimatedMinutes": 7,
+      "summarySnippet": "Modelo liberal residual de mercado (Estados Unidos): saúde como mercadoria, predomínio de seguros privados lucrativos e programas públicos focalizados (Medicare e Medicaid).",
+      "keyPoints": [
+        "No **modelo liberal residual** (EUA), a saúde é tratada primordialmente como **bem de consumo/mercadoria**, não como direito social universal.",
+        "O financiamento é dominado por **seguros privados** (empresariais ou individuais) e pagamento direto do bolso (*out-of-pocket*).",
+        "A atuação estatal limita-se a programas **focalizados**: **Medicare** (idosos ≥ 65 anos e incapacidades específicas) e **Medicaid** (baixa renda)."
+      ],
+      "markdownContent": "### Seguros Privados e Saúde como Mercadoria\n\nO **modelo liberal ou residual de mercado** tem nos **Estados Unidos** seu exemplo paradigmático. Nele, a provisão e o financiamento da saúde são organizados primordialmente pelas leis de mercado, cabendo ao indivíduo ou ao empregador contratar proteção no setor privado.\n\n- **Características Estruturais:**\n  - **a) Saúde como Mercadoria:** Não há garantia constitucional de acesso universal gratuito; a cobertura depende da capacidade de pagamento ou de benefícios trabalhistas negociados.\n  - **b) Seguros Privados e *Managed Care*:** Predomínio de seguradoras privadas (com fins lucrativos ou não) e organizações de atenção gerenciada (HMOs, PPOs), com copagamentos, franquias (*deductibles*) e redes restritas.\n  - **c) Ineficiência Macroeconômica:** Os EUA apresentam o **maior gasto per capita e percentual do PIB em saúde do mundo (~17% do PIB)**, porém mantêm dezenas de milhões de cidadãos sem seguro ou subsegurados e indicadores populacionais (como expectativa de vida e mortalidade infantil) inferiores aos de países com sistemas universais.\n\n### Programas Públicos Focalizados: Medicare e Medicaid\n\nMesmo em um modelo residual, o Estado intervém de forma **focalizada** para cobrir grupos que o mercado privado exclui ou não consegue segurar de modo lucrativo (criados em **1965**):\n\n- **Medicare:** Programa **federal** de seguro social voltado a pessoas com **≥ 65 anos** (que contribuíram ao longo da vida laboral), portadores de determinadas deficiências permanentes e pacientes com doença renal crônica terminal.\n- **Medicaid:** Programa **assistencial** cofinanciado pelos governos **federal e estaduais**, destinado a famílias e indivíduos de **baixa renda** (critérios variam por estado).\n- **Affordable Care Act (ACA / \"Obamacare\", 2010):** Ampliou a cobertura regulando seguradoras (proibição de recusa por doenças pré-existentes), expandindo o Medicaid em parte dos estados e criando subsídios para compra de planos privados — sem, contudo, instituir um sistema público universal.\n\n> [!WARNING] Armadilha Clássica (Medicare vs. Medicaid):\n> - **Medicare = Idosos (≥ 65 anos)** — lembre de *\"care\"* (cuidado ao idoso), programa **federal**.\n> - **Medicaid = Baixa renda** — lembre de *\"aid\"* (ajuda assistencial), programa **federal + estadual**.",
+      "inlineBlock": {
+        "id": "qblock-sec-3-modelo-liberal-residual-de-mercado",
+        "type": "questions",
+        "sectionId": "sec-3-modelo-liberal-residual-de-mercado",
+        "title": "Pratique: Modelo Liberal Residual de Mercado",
+        "description": "Resolva 10 questões de residência sobre Modelo Liberal Residual de Mercado.",
+        "questionIds": [
+          "0001f70b-2030-47fd-8d58-1afd5183beb8",
+          "0c523cdd-fe83-5b75-9dde-cac15f9f7c39",
+          "2564b005-6ac8-40f5-aaa1-c60132535954",
+          "2787d6eb-92ff-5ab0-9084-5b0561287d27",
+          "2e3a1a05-da29-50b1-beca-f99feaa74923",
+          "3e1fac41-1a3f-5dae-b749-1e04c784ee73",
+          "47e16651-635e-4d0a-bfe8-bdcbff855dbc",
+          "53ba77c2-5902-5b97-9467-267e65fe6128",
+          "657b861a-c53b-4601-bbcb-19d3fa9687ee",
+          "74cf0365-bfc0-4d05-b5e5-4ba745128180"
+        ]
+      }
+    },
+    {
+      "nodeKey": "l4::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--tipologias-internacionais-e-cobertura-universal",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "chapterOrder": 4,
+      "title": "Tipologias Internacionais e Cobertura Universal",
+      "subtitle": "14 questões mapeadas · Sistema Universal e Cobertura Universal",
+      "incidenceTier": "low",
+      "priorityScore": 1.26,
+      "questionCount": 14,
+      "estimatedMinutes": 7,
+      "summarySnippet": "Tipologias internacionais completas (incluindo Semashko) e o debate contemporâneo crucial de provas entre Sistema Universal de Saúde (SUS/NHS) e Cobertura Universal de Saúde (UHC).",
+      "keyPoints": [
+        "O **modelo Semashko** (antiga URSS, Cuba) caracteriza-se por financiamento 100% estatal, rede pública monopolista e ausência de setor privado.",
+        "**Sistema Universal de Saúde** (SUS, NHS) garante acesso integral e gratuito como direito de cidadania com forte provisão estatal.",
+        "**Cobertura Universal de Saúde (UHC — OMS)** prioriza o **asseguramento financeiro** e pacotes básicos que podem ser prestados por seguradoras e prestadores privados, gerando risco de segmentação."
+      ],
+      "markdownContent": "### Tipologias Internacionais Comparadas (Incluindo Modelo Semashko)\n\nAlém da tríade clássica **Beveridge – Bismarck – Liberal**, a literatura internacional em saúde pública inclui o **Modelo Semashko** (formulado na União Soviética por Nikolai Semashko nos anos 1920):\n\n- **Modelo Semashko (Socialista Estatal):** Financiamento integral pelo orçamento estatal, propriedade exclusivamente pública de hospitais e policlínicas, profissionais assalariados pelo Estado, ausência de mercado privado e foco em atenção primária territorializada e prevenção (exemplo contemporâneo remanescente com adaptações: **Cuba**).\n\n### Sistema Universal de Saúde vs. Cobertura Universal de Saúde (UHC)\n\nUm dos temas mais cobrados em provas recentes de Medicina Preventiva (UFRJ, USP-SP, Fiocruz, ENARE) é a distinção conceitual e política entre **Sistema Universal de Saúde** e **Cobertura Universal de Saúde (*Universal Health Coverage — UHC*)**:\n\n```diff-diagnosis\n{\n  \"title\": \"Sistema Universal de Saúde vs. Cobertura Universal (UHC)\",\n  \"subtitle\": \"Diferenças estruturais entre o paradigma do SUS/NHS e a proposta da UHC (OMS/Banco Mundial)\",\n  \"entities\": [\n    {\n      \"name\": \"Sistema Universal de Saúde\",\n      \"badge\": \"SUS / NHS (Direito de Cidadania)\",\n      \"fields\": [\n        { \"label\": \"Financiamento\", \"value\": \"Impostos gerais progressivos; fundo único público\" },\n        { \"label\": \"Abrangência\", \"value\": \"Integralidade ampla (promoção, prevenção, cura, reabilitação) para todos\" },\n        { \"label\": \"Papel do Setor Privado\", \"value\": \"Complementar ou residual; provisão pública predominante\" },\n        { \"label\": \"Equidade\", \"value\": \"Mesmo pacote integral para toda a população\" }\n      ],\n      \"keyConduct\": \"Concebe a saúde como direito humano inalienável e bem público fora da lógica de mercado.\"\n    },\n    {\n      \"name\": \"Cobertura Universal de Saúde (UHC)\",\n      \"badge\": \"Asseguramento Financeiro (OMS/BM)\",\n      \"fields\": [\n        { \"label\": \"Financiamento\", \"value\": \"Misto (impostos + prêmios de seguro + copagamentos)\" },\n        { \"label\": \"Abrangência\", \"value\": \"Pacote básico/cesta definida de serviços essenciais (custo-efetividade)\" },\n        { \"label\": \"Papel do Setor Privado\", \"value\": \"Forte compra estratégica de seguradoras e prestadores privados\" },\n        { \"label\": \"Equidade\", \"value\": \"Risco de segmentação (pacote mínimo para pobres vs. planos amplos para ricos)\" }\n      ],\n      \"keyConduct\": \"Foca em proteção contra gastos catastróficos mediante seguros, sem exigir sistema único estatal.\"\n    }\n  ]\n}\n```",
+      "inlineBlock": {
+        "id": "qblock-sec-4-tipologias-internacionais-e-cobertura-universal",
+        "type": "questions",
+        "sectionId": "sec-4-tipologias-internacionais-e-cobertura-universal",
+        "title": "Pratique: Tipologias Internacionais e Cobertura Universal",
+        "description": "Resolva 10 questões de residência sobre Tipologias Internacionais e Cobertura Universal.",
+        "questionIds": [
+          "1aaf1eab-ff20-4a94-b6ad-e526ef4ff0c9",
+          "40a6c8b1-b4bd-4c19-a3e4-74915bfde370",
+          "5361f25c-5e6d-540f-8be1-4fea3529696c",
+          "6207b160-c7ef-49d6-90f2-e0129abcec43",
+          "b1f372f7-fde2-50eb-a573-ae254582b520",
+          "b632472f-9097-568b-8ed5-8794df4ca5f2",
+          "bdc77a45-e9b7-567d-856b-410ffbfd72bd",
+          "d89314e8-e9d9-5853-bbbb-359c5bf5af06",
+          "de005f93-1888-4534-862e-0a236c148d39",
+          "ed8cc998-bf86-4e50-a6a9-9d81702450fc"
+        ]
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-beveridgeano-de-seguridade--financiamento-tributario-e-universalidade-beveridgeana",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Beveridgeano de Seguridade",
+      "subSubfoco": "Financiamento Tributário e Universalidade Beveridgeana",
+      "front": "Como é financiado o modelo beveridgeano de seguridade social (ex.: NHS britânico) e qual é o critério de acesso?",
+      "back": "Financiado por **impostos gerais** (tributos fiscais), com acesso **universal e gratuito** baseado na condição de **cidadania**.",
+      "commentary": "Proposto por William Beveridge em 1942 e implantado no Reino Unido em 1948, rompeu com a lógica contributiva trabalhista.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "01c7f875-638d-4b68-80ce-609ce1c27eed",
+        "06581d20-f73b-4449-bb4b-3fa0303d8618",
+        "0686dd02-156e-4c7e-a20b-35c365c45187",
+        "06e40b9a-2e38-4ed1-b355-ea29abef0d97"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-beveridgeano-de-seguridade--servico-britanico-nhs-e-gatekeeping",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Beveridgeano de Seguridade",
+      "subSubfoco": "Serviço Britânico NHS e Gatekeeping",
+      "front": "Em {{c1::1948}}, foi fundado no Reino Unido o National Health Service (NHS), marco histórico do modelo beveridgeano universal.",
+      "back": "**1948**",
+      "commentary": "O NHS serviu de referência internacional para sistemas universais da Europa Ocidental e para a formulação do SUS em 1988.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "01c7f875-638d-4b68-80ce-609ce1c27eed",
+        "06581d20-f73b-4449-bb4b-3fa0303d8618",
+        "0686dd02-156e-4c7e-a20b-35c365c45187",
+        "06e40b9a-2e38-4ed1-b355-ea29abef0d97"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-beveridgeano-de-seguridade--servico-britanico-nhs-e-gatekeeping",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Beveridgeano de Seguridade",
+      "subSubfoco": "Serviço Britânico NHS e Gatekeeping",
+      "front": "O que significa a função de \"gatekeeping\" exercida pelo General Practitioner (GP) no NHS britânico?",
+      "back": "Atuação do médico generalista da Atenção Primária como **porta de entrada obrigatória**, filtrando encaminhamentos a especialistas focais e coordenando o cuidado.",
+      "commentary": "O gatekeeping aumenta a eficiência do sistema, evita iatrogenia por excesso de especialistas e reduz custos desnecessários.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "01c7f875-638d-4b68-80ce-609ce1c27eed",
+        "06581d20-f73b-4449-bb4b-3fa0303d8618",
+        "0686dd02-156e-4c7e-a20b-35c365c45187",
+        "06e40b9a-2e38-4ed1-b355-ea29abef0d97"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-beveridgeano-de-seguridade--influencia-beveridgeana-na-arquitetura-sus",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Beveridgeano de Seguridade",
+      "subSubfoco": "Influência Beveridgeana na Arquitetura SUS",
+      "front": "Por que se afirma que o SUS tem matriz constitucional beveridgeana, mas opera como sistema híbrido/segmentado na prática?",
+      "back": "Porque juridicamente garante **acesso universal financiado por tributos**, mas coexiste na prática com um robusto **setor privado suplementar** (cerca de 25% da população) incentivado por renúncia fiscal.",
+      "commentary": "Menicucci (2014) aponta essa dualidade pública-privada como uma das principais contradições persistentes pós-Constituinte.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "01c7f875-638d-4b68-80ce-609ce1c27eed",
+        "06581d20-f73b-4449-bb4b-3fa0303d8618",
+        "0686dd02-156e-4c7e-a20b-35c365c45187",
+        "06e40b9a-2e38-4ed1-b355-ea29abef0d97"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-beveridgeano-de-seguridade--financiamento-tributario-e-universalidade-beveridgeana",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Beveridgeano de Seguridade",
+      "subSubfoco": "Financiamento Tributário e Universalidade Beveridgeana",
+      "front": "Quais países europeus seguem tradicionalmente o modelo beveridgeano de sistema nacional de saúde?",
+      "back": "**Reino Unido, Espanha, Itália, Portugal e países nórdicos** (Suécia, Noruega, Dinamarca), além do **Brasil (SUS)**.",
+      "commentary": "Todos combinam financiamento majoritariamente tributário com cobertura universal de base territorial/cidadã.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "01c7f875-638d-4b68-80ce-609ce1c27eed",
+        "06581d20-f73b-4449-bb4b-3fa0303d8618",
+        "0686dd02-156e-4c7e-a20b-35c365c45187",
+        "06e40b9a-2e38-4ed1-b355-ea29abef0d97"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-beveridgeano-de-seguridade--servico-britanico-nhs-e-gatekeeping",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Beveridgeano de Seguridade",
+      "subSubfoco": "Serviço Britânico NHS e Gatekeeping",
+      "front": "Qual é uma das principais limitações operacionais frequentemente apontadas no NHS britânico?",
+      "back": "**Filas de espera** prolongadas para consultas com especialistas focais e cirurgias eletivas.",
+      "commentary": "Apesar das filas eletivas, o NHS entrega elevada equidade e menor gasto total do PIB em comparação ao modelo liberal norte-americano.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "01c7f875-638d-4b68-80ce-609ce1c27eed",
+        "06581d20-f73b-4449-bb4b-3fa0303d8618",
+        "0686dd02-156e-4c7e-a20b-35c365c45187",
+        "06e40b9a-2e38-4ed1-b355-ea29abef0d97"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-beveridgeano-de-seguridade--influencia-beveridgeana-na-arquitetura-sus",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Beveridgeano de Seguridade",
+      "subSubfoco": "Influência Beveridgeana na Arquitetura SUS",
+      "front": "Qual documento britânico de {{c1::1942}} lançou as bases do Estado de Bem-Estar Social e do modelo universal de saúde conhecido como beveridgeano?",
+      "back": "**Relatório Beveridge** (*Social Insurance and Allied Services*, **1942**).",
+      "commentary": "William Beveridge propôs combater os \"cinco grandes males\": carência, doença, ignorância, miséria e ociosidade.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "01c7f875-638d-4b68-80ce-609ce1c27eed",
+        "06581d20-f73b-4449-bb4b-3fa0303d8618",
+        "0686dd02-156e-4c7e-a20b-35c365c45187",
+        "06e40b9a-2e38-4ed1-b355-ea29abef0d97"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-beveridgeano-de-seguridade--influencia-beveridgeana-na-arquitetura-sus",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Beveridgeano de Seguridade",
+      "subSubfoco": "Influência Beveridgeana na Arquitetura SUS",
+      "front": "No Brasil, qual artigo da Constituição de 1988 consagrou o princípio beveridgeano de universalidade e dever estatal?",
+      "back": "O **art. 196** (\"A saúde é direito de todos e dever do Estado... acesso universal e igualitário\").",
+      "commentary": "Esse dispositivo substituiu o seguro social restrito (bismarckiano) vigente desde 1923 pela seguridade universal.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "01c7f875-638d-4b68-80ce-609ce1c27eed",
+        "06581d20-f73b-4449-bb4b-3fa0303d8618",
+        "0686dd02-156e-4c7e-a20b-35c365c45187",
+        "06e40b9a-2e38-4ed1-b355-ea29abef0d97"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-bismarckiano-de-seguro-social--contribuicao-compulsoria-patronal-e-laboral",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Bismarckiano de Seguro Social",
+      "subSubfoco": "Contribuição Compulsória Patronal e Laboral",
+      "front": "Em {{c1::1883}}, Otto von Bismarck instituiu na Alemanha a Lei do Seguro-Doença, inaugurando o modelo de seguro social baseado em contribuições sobre a folha salarial.",
+      "back": "**1883**",
+      "commentary": "Foi o primeiro sistema nacional de proteção social em saúde, vinculando a cobertura ao contrato formal de trabalho.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "5f79e5a5-673d-4fb2-a67e-e0819e479d74",
+        "7e19573d-bfd3-4fd3-8915-37577cd31d0b",
+        "94403f99-190b-5e81-8cde-a3a35e0b3b6d",
+        "99528f71-b8f8-4432-8cac-d09ad8bf5e23"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-bismarckiano-de-seguro-social--contribuicao-compulsoria-patronal-e-laboral",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Bismarckiano de Seguro Social",
+      "subSubfoco": "Contribuição Compulsória Patronal e Laboral",
+      "front": "Qual é a fonte de financiamento e o critério de acesso no modelo bismarckiano?",
+      "back": "Financiado por **contribuições compulsórias sobre a folha de salários** (empregadores e empregados), com acesso vinculado à condição de **segurado/contribuinte**.",
+      "commentary": "Diferentemente do modelo beveridgeano (impostos gerais e cidadania), o modelo bismarckiano baseia-se na relação trabalhista.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "5f79e5a5-673d-4fb2-a67e-e0819e479d74",
+        "7e19573d-bfd3-4fd3-8915-37577cd31d0b",
+        "94403f99-190b-5e81-8cde-a3a35e0b3b6d",
+        "99528f71-b8f8-4432-8cac-d09ad8bf5e23"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-bismarckiano-de-seguro-social--caixas-de-doenca-e-pluralismo-regulado",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Bismarckiano de Seguro Social",
+      "subSubfoco": "Caixas de Doença e Pluralismo Regulado",
+      "front": "Como são denominadas na Alemanha as entidades autônomas sem fins lucrativos que gerenciam os recursos no modelo bismarckiano?",
+      "back": "**Caixas de Doença** (*Krankenkassen*), que operam sob forte regulação estatal e contratam prestadores públicos ou privados.",
+      "commentary": "O pluralismo de caixas e prestadores garante ampla escolha aos segurados, porém gera custos administrativos maiores.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "5f79e5a5-673d-4fb2-a67e-e0819e479d74",
+        "7e19573d-bfd3-4fd3-8915-37577cd31d0b",
+        "94403f99-190b-5e81-8cde-a3a35e0b3b6d",
+        "99528f71-b8f8-4432-8cac-d09ad8bf5e23"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-bismarckiano-de-seguro-social--contribuicao-compulsoria-patronal-e-laboral",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Bismarckiano de Seguro Social",
+      "subSubfoco": "Contribuição Compulsória Patronal e Laboral",
+      "front": "Quais países exemplificam contemporaneamente o modelo bismarckiano de seguro social em saúde?",
+      "back": "**Alemanha, França, Japão, Bélgica e Áustria**.",
+      "commentary": "Embora muitos tenham ampliado a cobertura próxima a 100% por subsídios estatais a desempregados, sua estrutura mantém caixas de seguro ligadas ao trabalho.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "5f79e5a5-673d-4fb2-a67e-e0819e479d74",
+        "7e19573d-bfd3-4fd3-8915-37577cd31d0b",
+        "94403f99-190b-5e81-8cde-a3a35e0b3b6d",
+        "99528f71-b8f8-4432-8cac-d09ad8bf5e23"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-bismarckiano-de-seguro-social--contribuicao-compulsoria-patronal-e-laboral",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Bismarckiano de Seguro Social",
+      "subSubfoco": "Contribuição Compulsória Patronal e Laboral",
+      "front": "Qual fase histórica do sistema de saúde brasileiro seguiu diretamente a lógica do modelo bismarckiano?",
+      "back": "O período previdenciário pré-SUS (**CAPs em 1923, IAPs nos anos 1930, INPS em 1966 e INAMPS em 1977**).",
+      "commentary": "Em toda essa fase, a assistência médica era restrita aos trabalhadores formais contribuintes (cidadania regulada).",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "5f79e5a5-673d-4fb2-a67e-e0819e479d74",
+        "7e19573d-bfd3-4fd3-8915-37577cd31d0b",
+        "94403f99-190b-5e81-8cde-a3a35e0b3b6d",
+        "99528f71-b8f8-4432-8cac-d09ad8bf5e23"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-bismarckiano-de-seguro-social--caixas-de-doenca-e-pluralismo-regulado",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Bismarckiano de Seguro Social",
+      "subSubfoco": "Caixas de Doença e Pluralismo Regulado",
+      "front": "Comparado ao modelo beveridgeano (NHS), como costuma ser o papel do gatekeeping no modelo bismarckiano clássico (ex.: Alemanha/França)?",
+      "back": "Mais **fraco ou flexível**, permitindo maior acesso direto dos segurados a especialistas em consultórios privados contratados.",
+      "commentary": "Nos últimos anos, França e Alemanha criaram incentivos financeiros (médico referente / *Hausarzt*) para fortalecer a coordenação pela APS.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "5f79e5a5-673d-4fb2-a67e-e0819e479d74",
+        "7e19573d-bfd3-4fd3-8915-37577cd31d0b",
+        "94403f99-190b-5e81-8cde-a3a35e0b3b6d",
+        "99528f71-b8f8-4432-8cac-d09ad8bf5e23"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-liberal-residual-de-mercado--seguros-privados-e-saude-mercadoria",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Liberal Residual de Mercado",
+      "subSubfoco": "Seguros Privados e Saúde Mercadoria",
+      "front": "Como a saúde é concebida e financiada no modelo liberal residual de mercado (ex.: Estados Unidos)?",
+      "back": "Concebida como **mercadoria / bem de consumo**, financiada predominantemente por **seguros privados** e pagamento direto (*out-of-pocket*), com atuação estatal apenas residual.",
+      "commentary": "Esse modelo produz os maiores gastos per capita do planeta (~17% do PIB nos EUA) com persistência de milhões de pessoas sem cobertura.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0001f70b-2030-47fd-8d58-1afd5183beb8",
+        "0c523cdd-fe83-5b75-9dde-cac15f9f7c39",
+        "2564b005-6ac8-40f5-aaa1-c60132535954",
+        "2787d6eb-92ff-5ab0-9084-5b0561287d27"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-liberal-residual-de-mercado--programas-publicos-focalizados-medicare-medicaid",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Liberal Residual de Mercado",
+      "subSubfoco": "Programas Públicos Focalizados Medicare Medicaid",
+      "front": "Nos Estados Unidos, qual programa público federal atende idosos com {{c1::≥ 65 anos}} e portadores de incapacidades específicas ou doença renal terminal?",
+      "back": "**Medicare**",
+      "commentary": "Criado em 1965, o Medicare funciona como seguro social federal financiado por contribuição prévia sobre folha salarial e recursos federais.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0001f70b-2030-47fd-8d58-1afd5183beb8",
+        "0c523cdd-fe83-5b75-9dde-cac15f9f7c39",
+        "2564b005-6ac8-40f5-aaa1-c60132535954",
+        "2787d6eb-92ff-5ab0-9084-5b0561287d27"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-liberal-residual-de-mercado--programas-publicos-focalizados-medicare-medicaid",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Liberal Residual de Mercado",
+      "subSubfoco": "Programas Públicos Focalizados Medicare Medicaid",
+      "front": "Nos Estados Unidos, qual programa assistencial cofinanciado pelos governos federal e estaduais destina-se à população de baixa renda?",
+      "back": "**Medicaid**",
+      "commentary": "Diferentemente do Medicare (idosos, federal), o Medicaid tem caráter assistencial focalizado na pobreza e critérios que variam por estado.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0001f70b-2030-47fd-8d58-1afd5183beb8",
+        "0c523cdd-fe83-5b75-9dde-cac15f9f7c39",
+        "2564b005-6ac8-40f5-aaa1-c60132535954",
+        "2787d6eb-92ff-5ab0-9084-5b0561287d27"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-liberal-residual-de-mercado--seguros-privados-e-saude-mercadoria",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Liberal Residual de Mercado",
+      "subSubfoco": "Seguros Privados e Saúde Mercadoria",
+      "front": "Qual foi o principal objetivo do Affordable Care Act (ACA / \"Obamacare\", 2010) dentro do modelo liberal norte-americano?",
+      "back": "Reduzir o número de não segurados via **expansão do Medicaid**, subsídios para planos privados e proibição de recusa por **doenças pré-existentes**.",
+      "commentary": "O ACA regulou o mercado de seguros privados sem substituí-lo por um sistema único público universal.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0001f70b-2030-47fd-8d58-1afd5183beb8",
+        "0c523cdd-fe83-5b75-9dde-cac15f9f7c39",
+        "2564b005-6ac8-40f5-aaa1-c60132535954",
+        "2787d6eb-92ff-5ab0-9084-5b0561287d27"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-liberal-residual-de-mercado--seguros-privados-e-saude-mercadoria",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Liberal Residual de Mercado",
+      "subSubfoco": "Seguros Privados e Saúde Mercadoria",
+      "front": "Por que o modelo liberal de mercado tende a gerar seleção adversa e seleção de risco (\"descreme\") pelas seguradoras?",
+      "back": "Porque seguradoras lucrativas buscam atrair **jovens e saudáveis** e excluir ou cobrar mais caro de **idosos e doentes crônicos**, empurrando os casos graves para o Estado.",
+      "commentary": "Essa falha de mercado explica por que os EUA precisaram criar o Medicare (idosos) e o Medicaid (pobres) em 1965.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0001f70b-2030-47fd-8d58-1afd5183beb8",
+        "0c523cdd-fe83-5b75-9dde-cac15f9f7c39",
+        "2564b005-6ac8-40f5-aaa1-c60132535954",
+        "2787d6eb-92ff-5ab0-9084-5b0561287d27"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--modelo-liberal-residual-de-mercado--seguros-privados-e-saude-mercadoria",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Modelo Liberal Residual de Mercado",
+      "subSubfoco": "Seguros Privados e Saúde Mercadoria",
+      "front": "Qual é aproximadamente a proporção do PIB gasta em saúde nos EUA sob o modelo liberal de mercado?",
+      "back": "Cerca de **{{c1::17%}} do PIB** (o maior percentual e gasto per capita entre os países desenvolvidos).",
+      "commentary": "Apesar de gastar quase o dobro da média da OCDE, os EUA apresentam expectativa de vida menor que países beveridgeanos e bismarckianos.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0001f70b-2030-47fd-8d58-1afd5183beb8",
+        "0c523cdd-fe83-5b75-9dde-cac15f9f7c39",
+        "2564b005-6ac8-40f5-aaa1-c60132535954",
+        "2787d6eb-92ff-5ab0-9084-5b0561287d27"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--tipologias-internacionais-e-cobertura-universal--sistema-universal-e-cobertura-universal",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Tipologias Internacionais e Cobertura Universal",
+      "subSubfoco": "Sistema Universal e Cobertura Universal",
+      "front": "Qual é a diferença essencial entre Sistema Universal de Saúde e Cobertura Universal de Saúde (UHC)?",
+      "back": "O **Sistema Universal** garante acesso integral gratuito financiado por impostos e forte rede pública; a **Cobertura Universal (UHC)** foca no **asseguramento financeiro** e pacote básico com forte compra do setor privado.",
+      "commentary": "Provas brasileiras (UFRJ, USP, Fiocruz) cobram a crítica da Saúde Coletiva de que a UHC pode consolidar segmentação (cesta mínima para pobres vs. mercado para ricos).",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "1aaf1eab-ff20-4a94-b6ad-e526ef4ff0c9",
+        "40a6c8b1-b4bd-4c19-a3e4-74915bfde370",
+        "5361f25c-5e6d-540f-8be1-4fea3529696c",
+        "6207b160-c7ef-49d6-90f2-e0129abcec43"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--tipologias-internacionais-e-cobertura-universal--sistema-universal-e-cobertura-universal",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Tipologias Internacionais e Cobertura Universal",
+      "subSubfoco": "Sistema Universal e Cobertura Universal",
+      "front": "Quais são as características do Modelo Semashko de organização de sistemas de saúde?",
+      "back": "Financiamento **100% estatal**, rede pública **monopolista**, profissionais assalariados pelo Estado, ausência de setor privado e ênfase territorializada em prevenção.",
+      "commentary": "Formulado na URSS nos anos 1920 por Nikolai Semashko, influenciou sistemas socialistas como o de Cuba.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "1aaf1eab-ff20-4a94-b6ad-e526ef4ff0c9",
+        "40a6c8b1-b4bd-4c19-a3e4-74915bfde370",
+        "5361f25c-5e6d-540f-8be1-4fea3529696c",
+        "6207b160-c7ef-49d6-90f2-e0129abcec43"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--tipologias-internacionais-e-cobertura-universal--sistema-universal-e-cobertura-universal",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Tipologias Internacionais e Cobertura Universal",
+      "subSubfoco": "Sistema Universal e Cobertura Universal",
+      "front": "Na tipologia de sistemas comparados, qual modelo utiliza predominantemente o termo \"proteção contra risco financeiro catastrófico\" por meio de seguros e pacotes básicos?",
+      "back": "A estratégia de **Cobertura Universal de Saúde (UHC — *Universal Health Coverage*)**, difundida pela OMS e Banco Mundial.",
+      "commentary": "Enquanto o SUS parte da saúde como direito humano integral, a UHC enfatiza mecanismos de pré-pagamento e compra de pacotes.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "1aaf1eab-ff20-4a94-b6ad-e526ef4ff0c9",
+        "40a6c8b1-b4bd-4c19-a3e4-74915bfde370",
+        "5361f25c-5e6d-540f-8be1-4fea3529696c",
+        "6207b160-c7ef-49d6-90f2-e0129abcec43"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--tipologias-internacionais-e-cobertura-universal--sistema-universal-e-cobertura-universal",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Tipologias Internacionais e Cobertura Universal",
+      "subSubfoco": "Sistema Universal e Cobertura Universal",
+      "front": "Em comparação internacional, qual país latino-americano mantém um sistema público 100% estatal inspirado na tradição Semashko com forte medicina familiar?",
+      "back": "**Cuba**, com cobertura universal gratuita baseada em policlínicas e médicos de família territorializados.",
+      "commentary": "Diferentemente do Brasil (onde a iniciativa privada é livre e complementar), Cuba não opera mercado privado suplementar.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "1aaf1eab-ff20-4a94-b6ad-e526ef4ff0c9",
+        "40a6c8b1-b4bd-4c19-a3e4-74915bfde370",
+        "5361f25c-5e6d-540f-8be1-4fea3529696c",
+        "6207b160-c7ef-49d6-90f2-e0129abcec43"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--tipologias-internacionais-e-cobertura-universal--sistema-universal-e-cobertura-universal",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Tipologias Internacionais e Cobertura Universal",
+      "subSubfoco": "Sistema Universal e Cobertura Universal",
+      "front": "Qual indicador econômico mede o peso do pagamento direto do paciente no ato do atendimento dentro de um sistema de saúde?",
+      "back": "Gasto **out-of-pocket** (desembolso direto das famílias).",
+      "commentary": "Sistemas universais beveridgeanos robustos reduzem o gasto out-of-pocket, enquanto sistemas segmentados ou liberais elevam o risco de empobrecimento por doença.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "1aaf1eab-ff20-4a94-b6ad-e526ef4ff0c9",
+        "40a6c8b1-b4bd-4c19-a3e4-74915bfde370",
+        "5361f25c-5e6d-540f-8be1-4fea3529696c",
+        "6207b160-c7ef-49d6-90f2-e0129abcec43"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--tipologias-internacionais-e-cobertura-universal--sistema-universal-e-cobertura-universal",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Tipologias Internacionais e Cobertura Universal",
+      "subSubfoco": "Sistema Universal e Cobertura Universal",
+      "front": "No Brasil, apesar da universalidade do SUS, qual parcela aproximada dos gastos totais em saúde no país ainda é privada (planos + out-of-pocket)?",
+      "back": "Mais da **metade dos gastos totais** (~55% a 60% são privados, ficando o setor público com cerca de 40% a 45% do gasto total).",
+      "commentary": "Esse paradoxo — único sistema universal de grande porte em que o gasto privado supera o público — explica o subfinanciamento crônico do SUS.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "1aaf1eab-ff20-4a94-b6ad-e526ef4ff0c9",
+        "40a6c8b1-b4bd-4c19-a3e4-74915bfde370",
+        "5361f25c-5e6d-540f-8be1-4fea3529696c",
+        "6207b160-c7ef-49d6-90f2-e0129abcec43"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--sistemas-comparados-de-saude--tipologias-internacionais-e-cobertura-universal--sistema-universal-e-cobertura-universal",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__sistemas_comparados_de_saude",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "Sistemas Comparados de Saúde",
+      "subfoco": "Tipologias Internacionais e Cobertura Universal",
+      "subSubfoco": "Sistema Universal e Cobertura Universal",
+      "front": "Em sistemas comparados, o que caracteriza a \"segmentação\" de um sistema de saúde?",
+      "back": "Coexistência de **subsistemas distintos para grupos sociais diferentes** (ex.: seguro contributivo para formais, assistência mínima para pobres e planos privados para alta renda).",
+      "commentary": "A segmentação reproduz desigualdades no acesso, na qualidade e nos desfechos clínicos, sendo comum em países da América Latina.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "1aaf1eab-ff20-4a94-b6ad-e526ef4ff0c9",
+        "40a6c8b1-b4bd-4c19-a3e4-74915bfde370",
+        "5361f25c-5e6d-540f-8be1-4fea3529696c",
+        "6207b160-c7ef-49d6-90f2-e0129abcec43"
+      ]
+    }
+  ]
+}

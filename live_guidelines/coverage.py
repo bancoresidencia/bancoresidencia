@@ -1,4 +1,4 @@
-"""Stage 1 Seeder & 95/95 Taxonomy v3 Coverage Auditor for `live_guidelines`."""
+"""Seed theme anchors and audit specific focus coverage in Taxonomy v3."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .catalog_registry import MASTER_GUIDELINES_REGISTRY
-from .config import LEGACY_CATALOG_PATH, TAXONOMY_PATH
+from .config import DATA_DIR, LEGACY_CATALOG_PATH, TAXONOMY_PATH
 from .db import get_conn, utc_now_iso
 
 
@@ -33,12 +33,14 @@ def load_taxonomy_v3(tax_path: Path | None = None) -> dict[tuple[str, str], list
     return mapping
 
 
+FOCUS_MAP_PATH = DATA_DIR / "knowledge" / "diretrizes_oficiais" / "mapa_diretrizes_por_foco.json"
+
+
 def audit_registry_coverage(tax_path: Path | None = None) -> dict[str, Any]:
-    """Verify that 100% of Taxonomy v3 themes & focuses have at least one official guideline mapped."""
+    """Report theme anchors and coverage backed by specific local documents."""
     tax_map = load_taxonomy_v3(tax_path)
     invalid_entries: list[dict[str, Any]] = []
     covered_themes: set[tuple[str, str]] = set()
-    covered_focus_count = 0
 
     for g in MASTER_GUIDELINES_REGISTRY:
         key = (g["especialidade"], g["tema"])
@@ -52,10 +54,20 @@ def audit_registry_coverage(tax_path: Path | None = None) -> dict[str, Any]:
         for (esp, tema), focos in tax_map.items()
         if (esp, tema) not in covered_themes
     ]
-    for k in covered_themes:
-        covered_focus_count += len(tax_map[k])
+    canonical = {(esp, tema, foco) for (esp, tema), focos in tax_map.items() for foco in focos}
+    with_sources = set()
+    with_local_files = set()
+    if FOCUS_MAP_PATH.is_file():
+        for row in json.loads(FOCUS_MAP_PATH.read_text(encoding="utf-8")):
+            key = (row["especialidade"], row["tema"], row["foco"])
+            if key not in canonical or not row["fontes"]:
+                continue
+            with_sources.add(key)
+            if any(source.get("arquivo") and (FOCUS_MAP_PATH.parent / source["arquivo"]).is_file()
+                   for source in row["fontes"]):
+                with_local_files.add(key)
 
-    total_focos = sum(len(v) for v in tax_map.values())
+    total_focos = len(canonical)
     return {
         "total_registry_guidelines": len(MASTER_GUIDELINES_REGISTRY),
         "taxonomy_total_themes": len(tax_map),
@@ -64,8 +76,11 @@ def audit_registry_coverage(tax_path: Path | None = None) -> dict[str, Any]:
         "missing_themes": missing_themes,
         "invalid_taxonomy_entries": invalid_entries,
         "taxonomy_total_focos": total_focos,
-        "anchored_focos": covered_focus_count,
-        "coverage_percent": round((len(covered_themes) / max(len(tax_map), 1)) * 100.0, 2),
+        "anchored_focos": len(with_sources),
+        "focos_with_local_files": len(with_local_files),
+        "missing_focos_count": total_focos - len(with_sources),
+        "coverage_percent": round(len(with_sources) / max(total_focos, 1) * 100, 2),
+        "theme_coverage_percent": round(len(covered_themes) / max(len(tax_map), 1) * 100, 2),
     }
 
 
@@ -75,7 +90,6 @@ def seed_stage1_staging_db(
     legacy_path: Path | None = None,
 ) -> dict[str, Any]:
     """Seed `official_guidelines_catalog`, `guideline_taxonomy_coverage` (95/95), and `legacy_corpus_audit` (341 books)."""
-    tax_map = load_taxonomy_v3(tax_path)
     coverage_report = audit_registry_coverage(tax_path)
     if coverage_report["invalid_taxonomy_entries"]:
         raise ValueError(f"Entradas fora da Taxonomia v3: {coverage_report['invalid_taxonomy_entries']}")
@@ -83,7 +97,7 @@ def seed_stage1_staging_db(
     conn = get_conn(staging_path)
     now = utc_now_iso()
 
-    # 1. Upsert all canonical official guidelines and their 1:N coverage over themes & focuses
+    # 1. Upsert guidelines and theme anchors for the acquisition queue.
     seeded_guidelines = 0
     coverage_rows = 0
     for g in MASTER_GUIDELINES_REGISTRY:
@@ -91,7 +105,6 @@ def seed_stage1_staging_db(
         slug = f"{g['id'].lower()}-{_slugify(g['title'])}"
         orig_lang = "en" if g["lang"].startswith("en") else "pt-BR"
         req_ptbr = 1 if orig_lang != "pt-BR" else 0
-        focos = tax_map.get((g["especialidade"], g["tema"]), [])
 
         conn.execute(
             """
@@ -114,7 +127,6 @@ def seed_stage1_staging_db(
                 especialidade = excluded.especialidade,
                 tema = excluded.tema,
                 covered_temas_json = excluded.covered_temas_json,
-                covered_focos_json = excluded.covered_focos_json,
                 updated_at = excluded.updated_at
             """,
             (
@@ -133,14 +145,14 @@ def seed_stage1_staging_db(
                 g["especialidade"],
                 g["tema"],
                 json.dumps([g["tema"]], ensure_ascii=False),
-                json.dumps(focos, ensure_ascii=False),
+                "[]",
                 now,
                 now,
             ),
         )
         seeded_guidelines += 1
 
-        # Theme-level primary anchor + all focuses inside that theme
+        # Theme anchors are used by the acquisition queue.
         conn.execute(
             """
             INSERT OR IGNORE INTO guideline_taxonomy_coverage (
@@ -150,17 +162,6 @@ def seed_stage1_staging_db(
             (gid, g["especialidade"], g["tema"], now),
         )
         coverage_rows += 1
-        for foco in focos:
-            conn.execute(
-                """
-                INSERT OR IGNORE INTO guideline_taxonomy_coverage (
-                    guideline_id, especialidade, tema, foco, coverage_role, created_at
-                ) VALUES (?, ?, ?, ?, 'primary', ?)
-                """,
-                (gid, g["especialidade"], g["tema"], foco, now),
-            )
-            coverage_rows += 1
-
     # 2. Classify all 341 legacy books from medical-knowledge as `acervo_base_legado`
     leg_file = legacy_path or LEGACY_CATALOG_PATH
     legacy_seeded = 0

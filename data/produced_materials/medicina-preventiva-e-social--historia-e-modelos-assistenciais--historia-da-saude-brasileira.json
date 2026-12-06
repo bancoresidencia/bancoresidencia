@@ -1,0 +1,933 @@
+{
+  "focusSlug": "medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira",
+  "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+  "bookMarkdown": "## 1. Período Colonial ao Campanhismo\n\n### Práticas Sanitárias Coloniais e Imperiais\n\nDurante o período colonial e imperial brasileiro, não havia um sistema público universal nem políticas estruturadas de assistência à saúde. A atuação estatal restringia-se a ações pontuais de polícia sanitária portuária e controle de epidemias urbanas, enquanto o cuidado aos doentes pobres ficava a cargo da caridade religiosa.\n\n- **Santas Casas de Misericórdia:** Representaram os **primeiros hospitais do Brasil Colônia** (a partir do século XVI, como em Santos e Salvador), funcionando sob lógica filantrópica e assistencialista para indigentes e viajantes, enquanto as elites eram atendidas em domicílio por médicos particulares.\n- **Vinda da Família Real (1808):** Marcou a criação da Fisicatura-mor, do Protomedicato e das primeiras escolas médico-cirúrgicas brasileiras (Bahia e Rio de Janeiro), iniciando a institucionalização do ensino médico nacional.\n- **Junta Central de Higiene Pública (1850):** Criada no Segundo Reinado em resposta às epidemias de febre amarela e cólera, com foco no controle de portos, cemitérios, matadouros e quarentenas.\n- **Teoria Miasmática:** Dominante durante o século XIX, atribuía doenças como a febre amarela a emanações pútridas (\"miasmas\") oriundas de matéria orgânica em decomposição, pântanos e habitações insalubres, motivando medidas de drenagem urbana e ventilação.\n\n> [!TIP] Ponto de Prova (Colônia e Império):\n> Sempre que a questão perguntar quais foram os **primeiros hospitais do Brasil Colônia**, a resposta clássica são as **Santas Casas de Misericórdia**, mantidas por irmandades religiosas e doações filantrópicas.\n\n### Oswaldo Cruz e o Sanitarismo Campanhista (1903–1920)\n\nNa Primeira República (República Velha), a economia brasileira dependia da exportação de café. As epidemias recorrentes no Rio de Janeiro e em Santos afastavam navios mercantes e imigrantes europeus, transformando o saneamento em prioridade econômica do Estado oligárquico.\n\n- **Modelo Campanhista:** Implementado por **Oswaldo Cruz** ao assumir a Diretoria Geral de Saúde Pública (**DGSP**, 1903) no governo Rodrigues Alves, inspirado nas campanhas militares e na bacteriologia pasteuriana.\n- **Tripé Epidêmico Combatido:**\n  - **a) Febre amarela urbana:** Combate direto ao vetor (*Aedes aegypti*) pelas brigadas \"mata-mosquitos\", com inspeção compulsória de domicílios e isolamento de doentes.\n  - **b) Peste bubônica:** Desratização compulsória, compra de ratos pela prefeitura e produção de soro/vacina no Instituto Soroterápico Federal (atual Fiocruz).\n  - **c) Varíola:** Campanha pela imunização em massa, culminando na Lei da Vacinação Obrigatória de 1904.\n- **Características Estruturais do Campanhismo:** Ação **vertical**, **centralizada**, **autoritária**, focada em doenças transmissíveis específicas e baseada no poder de polícia sanitária, sem participação social ou abordagem dos determinantes sociais.\n\n### Revolta da Vacina (1904) e Reforma Carlos Chagas (1920)\n\nA combinação entre a aprovação da **Lei da Vacinação Obrigatória (1904)** e a reforma urbana autoritária do prefeito Pereira Passos (o \"Bota-Abaixo\" de cortiços no centro do Rio de Janeiro) gerou intensa insatisfação popular, eclodindo na **Revolta da Vacina (novembro de 1904)**. Apesar da repressão ao movimento, o governo recuou temporariamente na obrigatoriedade imediata, retomando a vacinação de forma gradual após novo surto de varíola em 1908.\n\nEm **1920**, a **Reforma Carlos Chagas** reestruturou a saúde pública federal ao criar o **Departamento Nacional de Saúde Pública (DNSP)**:\n\n- **Interiorização Sanitária:** Superou a restrição às capitais litorâneas e portos, incorporando o combate às endemias rurais (malária, ancilostomíase, doença de Chagas) sob influência do movimento sanitarista da década de 1910.\n- **Ampliação do Escopo:** Introduziu ações de **educação e propaganda sanitária**, higiene industrial, assistência materno-infantil e controle de tuberculose e hanseníase, mantendo porém a centralização vertical.\n\n```clinical-scheme\n{\n  \"type\": \"timeline\",\n  \"title\": \"Evolução da Saúde Pública Pré-Vargas (1543–1920)\",\n  \"subtitle\": \"Transição da filantropia colonial para a polícia sanitária republicana\",\n  \"steps\": [\n    {\n      \"badge\": \"Colônia\",\n      \"title\": \"Santas Casas de Misericórdia\",\n      \"desc\": \"Primeiros hospitais no Brasil; cuidado caritativo e religioso voltado a pobres e viajantes.\"\n    },\n    {\n      \"badge\": \"1808–1850\",\n      \"title\": \"Ensino Médico e Higiene Imperial\",\n      \"desc\": \"Escolas médicas (BA/RJ) em 1808 e Junta Central de Higiene Pública em 1850 sob paradigma miasmático.\"\n    },\n    {\n      \"badge\": \"1903–1904\",\n      \"title\": \"Campanhismo e Revolta da Vacina\",\n      \"desc\": \"Oswaldo Cruz na DGSP: combate vertical a febre amarela, peste e varíola; reação popular em 1904.\"\n    },\n    {\n      \"badge\": \"1920\",\n      \"title\": \"Reforma Carlos Chagas (DNSP)\",\n      \"desc\": \"Criação do DNSP, entrada no saneamento rural e introdução da educação sanitária.\"\n    }\n  ]\n}\n```\n\n---\n\n## 2. Era Vargas e Previdência Inicial\n\n### Lei Eloy Chaves e as Caixas de Aposentadoria e Pensões (1923)\n\nCom a urbanização e a industrialização incipiente no início do século XX, as greves operárias pressionaram o Estado por proteção trabalhista. O marco inicial da previdência social brasileira foi o **Decreto Legislativo nº 4.682, de 24 de janeiro de 1923**, conhecido como **Lei Eloy Chaves**.\n\n- **Estrutura por Empresa:** Instituiu as **Caixas de Aposentadoria e Pensões (CAPs)** vinculadas a cada empresa ferroviária privada (e posteriormente estendidas a portuários, marítimos e serviços públicos).\n- **Natureza e Gestão:** Eram entidades **privadas**, geridas por conselhos paritários de empregados e empregadores da própria empresa, sem participação direta do Estado na administração cotidiana.\n- **Financiamento:** Baseado em contribuições dos **trabalhadores**, das **empresas** e em taxas sobre os serviços prestados ao público (sem aporte direto do Tesouro Nacional como regra inicial).\n- **Benefícios:** Aposentadoria, pensão por morte, auxílio-funeral e **assistência médica, hospitalar e farmacêutica** exclusiva aos segurados e seus dependentes.\n\n### Era Vargas e os Institutos de Aposentadoria e Pensões (IAPs)\n\nA partir de 1930, o governo de Getúlio Vargas promoveu intensa centralização estatal e incorporou os sindicatos urbanos sob tutela do Estado, substituindo gradualmente as CAPs pelos **Institutos de Aposentadoria e Pensões (IAPs)** (como o IAPM em 1933, IAPC em 1934, IAPI em 1936 e IAPETC em 1938).\n\n- **Organização por Categoria Profissional:** Diferentemente das CAPs (por empresa), os IAPs reuniam trabalhadores de **toda uma categoria profissional em âmbito nacional** (marítimos, comerciários, industriários, bancários).\n- **Gestão Estatal:** Os presidentes dos IAPs eram nomeados pelo Presidente da República, vinculando-os ao **Ministério do Trabalho, Indústria e Comércio (MTIC)**.\n- **Financiamento Tripartite:** Custeadas por contribuições obrigatórias de **empregados**, **empregadores** e da **União** (embora o aporte federal frequentemente sofresse atrasos).\n- **Lógica de Capitalização e \"Cidadania Regulada\":** Como analisado pela ciência política brasileira, instituiu-se a **cidadania regulada**: os direitos sociais — inclusive o acesso à assistência médica previdenciária — não decorriam da condição de cidadão, mas da inserção formal no mercado de trabalho urbano (carteira assinada).\n\n### Dualidade entre Saúde Pública e Medicina Previdenciária\n\nEntre as décadas de 1930 e 1960 consolidou-se uma **dicotomia institucional profunda** que fragmentou a saúde brasileira por mais de meio século:\n\n| Dimensão | Ramo da Saúde Pública | Ramo da Medicina Previdenciária |\n| :--- | :--- | :--- |\n| **Ministério Responsável** | **MES (1930)** e, a partir de **1953**, **Ministério da Saúde (MS)** | **MTIC** (depois Ministério do Trabalho e Previdência Social) |\n| **Órgãos / Programas** | DNSP, SESP (1942), DNERu (1956), campanhas sanitárias | **CAPs (1923)** e **IAPs (1933–1966)** |\n| **Público-Alvo** | População rural, trabalhadores informais, desempregados (\"indigentes\") | Trabalhadores urbanos formais contribuintes e dependentes |\n| **Foco Assistencial** | Ações **coletivas e preventivas** (vacinação, controle de endemias, saneamento) | Assistência **médica individual e curativa** (consultas, internações) |\n\n> [!WARNING] Pegadinha Clássica de Prova (CAPs vs. IAPs):\n> Bancas adoram trocar os critérios:\n> - **a) CAPs (1923):** Por **empresa**, gestão **privada** (patrões + empregados).\n> - **b) IAPs (anos 1930):** Por **categoria profissional**, gestão **estatal**, financiamento **tripartite**.\n> - **c) Desdobramento de 1953:** Criação do **Ministério da Saúde** separado da Educação (MES → MS), mas ainda sem incorporar a assistência médico-hospitalar previdenciária.\n\n---\n\n## 3. Regime Militar e Modelo Privatista\n\n### Unificação Previdenciária Estatal no INPS (1966)\n\nApós o golpe militar de 1964, o Estado autoritário promoveu a centralização administrativa e o esvaziamento da participação sindical. Pelo **Decreto-Lei nº 72, de 21 de novembro de 1966** (efetivado em 1967), os seis grandes IAPs foram fundidos em uma única autarquia federal: o **Instituto Nacional de Previdência Social (INPS)**.\n\n- **Perda de Controle dos Trabalhadores:** A unificação extinguiu a gestão colegiada por categorias, concentrando o poder decisório e a massa de recursos financeiros na burocracia estatal tecnocrática.\n- **Expansão Desigual:** Embora tenha ampliado formalmente a cobertura previdenciária urbana — e, em **1971**, criado o **PRORURAL/FUNRURAL** para trabalhadores rurais (com pacote restrito de benefícios) e incluído empregadas domésticas (1972) —, a capacidade própria de atendimento público não cresceu na mesma proporção.\n\n### Criação do INAMPS (1977) e Privatização Hospitalar\n\nComo analisa **Menicucci (2014)** e destaca o **Relatório Final da 8ª CNS (1986)**, o crescimento vertiginoso da demanda urbana no INPS foi atendido por uma opção política deliberada de **capitalização e privatização da assistência médica**:\n\n- **SINPAS e INAMPS (1977):** A Lei nº 6.439 criou o Sistema Nacional de Previdência e Assistência Social (**SINPAS**), desmembrando as funções do antigo INPS e instituindo o **INAMPS (Instituto Nacional de Assistência Médica da Previdência Social)** para gerir exclusivamente a atenção médica aos segurados.\n- **Modelo Médico-Assistencial Privatista:** Em vez de expandir hospitais e ambulatórios públicos, o INAMPS utilizou os recursos da previdência para **comprar serviços da rede privada contratada/conveniada**.\n- **Mecanismos de Mercantilização:**\n  - **a) Pagamento por Unidade de Serviço (US):** Remunerava prestadores privados por procedimento/ato médico isolado, estimulando a hiperprodução de internações, cesarianas, exames de alto custo e fraudes (\"indústria da internação\").\n  - **b) Subsídio ao Capital Privado:** Fundos públicos como o **FAS/Caixa Econômica Federal** e o **FINSOCIAL/BNDES** financiaram a juros subsidiados a construção, reforma e compra de equipamentos de hospitais privados lucrativos (algo explicitamente denunciado e combatido na 8ª CNS).\n  - **c) Empresas Médicas e Medicina de Grupo:** A Lei nº 6.229/1975 e os convênios-empresa (co-financiados via renúncia fiscal e redução de contribuição previdenciária) impulsionaram as cooperativas médicas (Unimeds) e operadoras privadas para trabalhadores industriais e de grandes empresas.\n\n### Crise Financeira da Medicina Previdenciária\n\nNo início da década de 1980, a recessão econômica e o aumento do desemprego reduziram drasticamente a receita previdenciária incidente sobre a folha de salários, enquanto os gastos do INAMPS com o setor privado continuavam em escalada exponencial. O esgotamento desse modelo **hospitalocêntrico, curativista, excludente, centralizador e corruptor** abriu espaço para medidas racionalizadoras — como o **Plano CONASP (1982)** e a criação da **AIH (Autorização de Internação Hospitalar)** em substituição parcial à US — e fortaleceu a agenda da Reforma Sanitária.\n\n```classification-explorer\n{\n  \"title\": \"Instituições Previdenciárias e Assistenciais (1923–1987)\",\n  \"subtitle\": \"Compare a evolução organizacional, o financiamento e o acesso à saúde antes do SUS\",\n  \"groups\": [\n    {\n      \"id\": \"caps-iaps\",\n      \"label\": \"Fase Corporativa (CAPs e IAPs)\",\n      \"badge\": \"1923–1966\",\n      \"summary\": \"Acesso segmentado por inserção formal no mercado de trabalho (cidadania regulada).\",\n      \"items\": [\n        {\n          \"code\": \"CAPs (1923)\",\n          \"title\": \"Caixas de Aposentadoria e Pensões — Lei Eloy Chaves\",\n          \"description\": \"Organizadas por empresa (ferroviários primeiro), gestão privada colegiada, financiamento bipartite + tarifas.\",\n          \"conduct\": \"Assistência médica restrita aos empregados da empresa segurada e dependentes.\"\n        },\n        {\n          \"code\": \"IAPs (1930s)\",\n          \"title\": \"Institutos de Aposentadoria e Pensões — Era Vargas\",\n          \"description\": \"Organizados por categoria profissional em nível nacional, gestão estatal (MTIC) e financiamento tripartite.\",\n          \"conduct\": \"Aprofundou a dualidade entre saúde pública (MES/MS) e medicina previdenciária (IAPs).\"\n        }\n      ]\n    },\n    {\n      \"id\": \"inps-inamps\",\n      \"label\": \"Fase Autoritária e Privatista (INPS e INAMPS)\",\n      \"badge\": \"1966–1987\",\n      \"summary\": \"Centralização estatal dos recursos previdenciários com terceirização massiva para o setor privado.\",\n      \"items\": [\n        {\n          \"code\": \"INPS (1966)\",\n          \"title\": \"Instituto Nacional de Previdência Social\",\n          \"description\": \"Unificou os 6 IAPs (DL 72/1966), excluiu os trabalhadores da gestão e centralizou fundos no governo federal.\",\n          \"conduct\": \"Expandiu cobertura formal (FUNRURAL em 1971) usando compra de serviços privados.\"\n        },\n        {\n          \"code\": \"INAMPS (1977)\",\n          \"title\": \"Instituto Nacional de Assistência Médica da Previdência Social\",\n          \"description\": \"Criado no SINPAS; consolidou o modelo hospitalocêntrico pago por Unidade de Serviço (US) e subsídios FAS/CEF.\",\n          \"conduct\": \"Entrou em crise fiscal nos anos 1980, levando ao CONASP (1982), AIS (1983) e SUDS (1987).\"\n        }\n      ]\n    }\n  ]\n}\n```\n\n---\n\n## 4. Estratégias de Transição Pré-SUS\n\n### Interiorização Sanitária pelo Programa PIASS (1976)\n\nAinda durante o regime militar, diante das desigualdades regionais e da baixa cobertura nas áreas rurais, o governo lançou em **1976** o **PIASS (Programa de Interiorização das Ações de Saúde e Saneamento)**, inicialmente voltado ao Nordeste.\n\n- **Importância Histórica:** Introduziu na agenda oficial a **atenção primária simplificada** por meio de pequenas unidades básicas de saúde, utilização de pessoal auxiliar da própria comunidade e articulação intersetorial com saneamento básico, servindo de laboratório para experiências descentralizadas que influenciaram o ideário pré-SUS.\n\n### Convênios das Ações Integradas de Saúde — AIS (1983/1984)\n\nNo contexto da crise do INAMPS e das recomendações do **Plano CONASP (1982)**, surgiram as **Ações Integradas de Saúde (AIS)** em **1983/1984**, mediante convênios trilaterais firmados entre **Ministério da Previdência (INAMPS)**, **Ministério da Saúde (MS)** e **Ministério da Educação (MEC)** com as Secretarias Estaduais e Municipais de Saúde.\n\n- **Eixos Estruturantes das AIS:**\n  - **a) Integração de Redes:** Utilização e repasse de recursos do INAMPS para financiar a rede pública básica estadual e municipal, superando progressivamente a restrição exclusiva aos contribuintes previdenciários.\n  - **b) Superação da Dicotomia Preventivo-Curativa:** Incentivo à atenção integral e à hierarquização dos serviços com porta de entrada básica.\n  - **c) Instâncias Colegiadas de Gestão:** Criação das Comissões Interinstitucionais de Saúde em níveis estadual (**CIS**), regional (**CRIS**), local (**CLIS**) e municipal (**CIMS**), embriões do controle social e da gestão pactuada que seriam debatidos na **8ª CNS (1986)**.\n\n> [!NOTE] Posição da 8ª CNS sobre as AIS (1986):\n> O item 23 do Tema 2 do Relatório Final da 8ª CNS determinou que as **AIS deveriam ser reformuladas de imediato** para ampliar o controle da sociedade organizada nas instâncias **CIS, CRIS, CLIS e CIMS**, mas alertou expressamente que a existência das AIS **jamais deveria ser usada como justificativa para protelar a implantação do SUS**.\n\n### Estadualização e Transição pelo SUDS (1987)\n\nCom a redemocratização (Nova República) e sob liderança de sanitaristas no Ministério da Previdência e no INAMPS, o **Decreto nº 94.657, de 20 de julho de 1987**, instituiu o **Sistema Unificado e Descentralizado de Saúde (SUDS)**.\n\n- **Mecanismo Central (Estadualização):** O SUDS promoveu a transferência gradual de unidades assistenciais, pessoal e recursos financeiros do **INAMPS federal** para as **Secretarias Estaduais de Saúde** (e, por meio destas, aos municípios), esvaziando a máquina centralizada previdenciária.\n- **Princípios Adotados:** Universalização do atendimento (fim da exigência de carteira assinada ou vínculo previdenciário nos serviços públicos), equidade, integralidade, regionalização, hierarquização e descentralização.\n- **Ponte para o SUS:** Funcionou como etapa preparatória imediata entre 1987 e a promulgação da Constituição de **1988** (seguida pela regulamentação das Leis **8.080/90** e **8.142/90** e pela extinção formal do INAMPS pela **Lei nº 8.689/1993**).\n\n---\n\n## Referências\n\n- **Ministério da Saúde / WHO** (Referência Canônica) — *Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)* (diretriz principal)\n- **Menicucci TMG** (2014) — *História da reforma sanitária brasileira e do Sistema Único de Saúde: mudanças, continuidades e a agenda atual* (História, Ciências, Saúde – Manguinhos / Fiocruz)\n- **Ministério da Saúde** (1986) — *Relatório Final da 8ª Conferência Nacional de Saúde* (Diagnóstico histórico do modelo excludente, centralizador e privatista)",
+  "summaryMarkdown": "## 1. Período Colonial ao Campanhismo\n\n### Práticas Sanitárias Coloniais e Imperiais\n\nDurante o período colonial e imperial brasileiro, não havia um sistema público universal nem políticas estruturadas de assistência à saúde. A atuação estatal restringia-se a ações pontuais de polícia sanitária portuária e controle de epidemias urbanas, enquanto o cuidado aos doentes pobres ficava a cargo da caridade religiosa.\n\n- **Santas Casas de Misericórdia:** Representaram os **primeiros hospitais do Brasil Colônia** (a partir do século XVI, como em Santos e Salvador), funcionando sob lógica filantrópica e assistencialista para indigentes e viajantes, enquanto as elites eram atendidas em domicílio por médicos particulares.\n- **Vinda da Família Real (1808):** Marcou a criação da Fisicatura-mor, do Protomedicato e das primeiras escolas médico-cirúrgicas brasileiras (Bahia e Rio de Janeiro), iniciando a institucionalização do ensino médico nacional.\n- **Junta Central de Higiene Pública (1850):** Criada no Segundo Reinado em resposta às epidemias de febre amarela e cólera, com foco no controle de portos, cemitérios, matadouros e quarentenas.\n- **Teoria Miasmática:** Dominante durante o século XIX, atribuía doenças como a febre amarela a emanações pútridas (\"miasmas\") oriundas de matéria orgânica em decomposição, pântanos e habitações insalubres, motivando medidas de drenagem urbana e ventilação.\n\n> [!TIP] Ponto de Prova (Colônia e Império):\n> Sempre que a questão perguntar quais foram os **primeiros hospitais do Brasil Colônia**, a resposta clássica são as **Santas Casas de Misericórdia**, mantidas por irmandades religiosas e doações filantrópicas.\n\n### Oswaldo Cruz e o Sanitarismo Campanhista (1903–1920)\n\nNa Primeira República (República Velha), a economia brasileira dependia da exportação de café. As epidemias recorrentes no Rio de Janeiro e em Santos afastavam navios mercantes e imigrantes europeus, transformando o saneamento em prioridade econômica do Estado oligárquico.\n\n- **Modelo Campanhista:** Implementado por **Oswaldo Cruz** ao assumir a Diretoria Geral de Saúde Pública (**DGSP**, 1903) no governo Rodrigues Alves, inspirado nas campanhas militares e na bacteriologia pasteuriana.\n- **Tripé Epidêmico Combatido:**\n  - **a) Febre amarela urbana:** Combate direto ao vetor (*Aedes aegypti*) pelas brigadas \"mata-mosquitos\", com inspeção compulsória de domicílios e isolamento de doentes.\n  - **b) Peste bubônica:** Desratização compulsória, compra de ratos pela prefeitura e produção de soro/vacina no Instituto Soroterápico Federal (atual Fiocruz).\n  - **c) Varíola:** Campanha pela imunização em massa, culminando na Lei da Vacinação Obrigatória de 1904.\n- **Características Estruturais do Campanhismo:** Ação **vertical**, **centralizada**, **autoritária**, focada em doenças transmissíveis específicas e baseada no poder de polícia sanitária, sem participação social ou abordagem dos determinantes sociais.\n\n### Revolta da Vacina (1904) e Reforma Carlos Chagas (1920)\n\nA combinação entre a aprovação da **Lei da Vacinação Obrigatória (1904)** e a reforma urbana autoritária do prefeito Pereira Passos (o \"Bota-Abaixo\" de cortiços no centro do Rio de Janeiro) gerou intensa insatisfação popular, eclodindo na **Revolta da Vacina (novembro de 1904)**. Apesar da repressão ao movimento, o governo recuou temporariamente na obrigatoriedade imediata, retomando a vacinação de forma gradual após novo surto de varíola em 1908.\n\nEm **1920**, a **Reforma Carlos Chagas** reestruturou a saúde pública federal ao criar o **Departamento Nacional de Saúde Pública (DNSP)**:\n\n- **Interiorização Sanitária:** Superou a restrição às capitais litorâneas e portos, incorporando o combate às endemias rurais (malária, ancilostomíase, doença de Chagas) sob influência do movimento sanitarista da década de 1910.\n- **Ampliação do Escopo:** Introduziu ações de **educação e propaganda sanitária**, higiene industrial, assistência materno-infantil e controle de tuberculose e hanseníase, mantendo porém a centralização vertical.\n\n```clinical-scheme\n{\n  \"type\": \"timeline\",\n  \"title\": \"Evolução da Saúde Pública Pré-Vargas (1543–1920)\",\n  \"subtitle\": \"Transição da filantropia colonial para a polícia sanitária republicana\",\n  \"steps\": [\n    {\n      \"badge\": \"Colônia\",\n      \"title\": \"Santas Casas de Misericórdia\",\n      \"desc\": \"Primeiros hospitais no Brasil; cuidado caritativo e religioso voltado a pobres e viajantes.\"\n    },\n    {\n      \"badge\": \"1808–1850\",\n      \"title\": \"Ensino Médico e Higiene Imperial\",\n      \"desc\": \"Escolas médicas (BA/RJ) em 1808 e Junta Central de Higiene Pública em 1850 sob paradigma miasmático.\"\n    },\n    {\n      \"badge\": \"1903–1904\",\n      \"title\": \"Campanhismo e Revolta da Vacina\",\n      \"desc\": \"Oswaldo Cruz na DGSP: combate vertical a febre amarela, peste e varíola; reação popular em 1904.\"\n    },\n    {\n      \"badge\": \"1920\",\n      \"title\": \"Reforma Carlos Chagas (DNSP)\",\n      \"desc\": \"Criação do DNSP, entrada no saneamento rural e introdução da educação sanitária.\"\n    }\n  ]\n}\n```\n\n---\n\n## 2. Era Vargas e Previdência Inicial\n\n### Lei Eloy Chaves e as Caixas de Aposentadoria e Pensões (1923)\n\nCom a urbanização e a industrialização incipiente no início do século XX, as greves operárias pressionaram o Estado por proteção trabalhista. O marco inicial da previdência social brasileira foi o **Decreto Legislativo nº 4.682, de 24 de janeiro de 1923**, conhecido como **Lei Eloy Chaves**.\n\n- **Estrutura por Empresa:** Instituiu as **Caixas de Aposentadoria e Pensões (CAPs)** vinculadas a cada empresa ferroviária privada (e posteriormente estendidas a portuários, marítimos e serviços públicos).\n- **Natureza e Gestão:** Eram entidades **privadas**, geridas por conselhos paritários de empregados e empregadores da própria empresa, sem participação direta do Estado na administração cotidiana.\n- **Financiamento:** Baseado em contribuições dos **trabalhadores**, das **empresas** e em taxas sobre os serviços prestados ao público (sem aporte direto do Tesouro Nacional como regra inicial).\n- **Benefícios:** Aposentadoria, pensão por morte, auxílio-funeral e **assistência médica, hospitalar e farmacêutica** exclusiva aos segurados e seus dependentes.\n\n### Era Vargas e os Institutos de Aposentadoria e Pensões (IAPs)\n\nA partir de 1930, o governo de Getúlio Vargas promoveu intensa centralização estatal e incorporou os sindicatos urbanos sob tutela do Estado, substituindo gradualmente as CAPs pelos **Institutos de Aposentadoria e Pensões (IAPs)** (como o IAPM em 1933, IAPC em 1934, IAPI em 1936 e IAPETC em 1938).\n\n- **Organização por Categoria Profissional:** Diferentemente das CAPs (por empresa), os IAPs reuniam trabalhadores de **toda uma categoria profissional em âmbito nacional** (marítimos, comerciários, industriários, bancários).\n- **Gestão Estatal:** Os presidentes dos IAPs eram nomeados pelo Presidente da República, vinculando-os ao **Ministério do Trabalho, Indústria e Comércio (MTIC)**.\n- **Financiamento Tripartite:** Custeadas por contribuições obrigatórias de **empregados**, **empregadores** e da **União** (embora o aporte federal frequentemente sofresse atrasos).\n- **Lógica de Capitalização e \"Cidadania Regulada\":** Como analisado pela ciência política brasileira, instituiu-se a **cidadania regulada**: os direitos sociais — inclusive o acesso à assistência médica previdenciária — não decorriam da condição de cidadão, mas da inserção formal no mercado de trabalho urbano (carteira assinada).\n\n### Dualidade entre Saúde Pública e Medicina Previdenciária\n\nEntre as décadas de 1930 e 1960 consolidou-se uma **dicotomia institucional profunda** que fragmentou a saúde brasileira por mais de meio século:\n\n| Dimensão | Ramo da Saúde Pública | Ramo da Medicina Previdenciária |\n| :--- | :--- | :--- |\n| **Ministério Responsável** | **MES (1930)** e, a partir de **1953**, **Ministério da Saúde (MS)** | **MTIC** (depois Ministério do Trabalho e Previdência Social) |\n| **Órgãos / Programas** | DNSP, SESP (1942), DNERu (1956), campanhas sanitárias | **CAPs (1923)** e **IAPs (1933–1966)** |\n| **Público-Alvo** | População rural, trabalhadores informais, desempregados (\"indigentes\") | Trabalhadores urbanos formais contribuintes e dependentes |\n| **Foco Assistencial** | Ações **coletivas e preventivas** (vacinação, controle de endemias, saneamento) | Assistência **médica individual e curativa** (consultas, internações) |\n\n> [!WARNING] Pegadinha Clássica de Prova (CAPs vs. IAPs):\n> Bancas adoram trocar os critérios:\n> - **a) CAPs (1923):** Por **empresa**, gestão **privada** (patrões + empregados).\n> - **b) IAPs (anos 1930):** Por **categoria profissional**, gestão **estatal**, financiamento **tripartite**.\n> - **c) Desdobramento de 1953:** Criação do **Ministério da Saúde** separado da Educação (MES → MS), mas ainda sem incorporar a assistência médico-hospitalar previdenciária.\n\n---\n\n## 3. Regime Militar e Modelo Privatista\n\n### Unificação Previdenciária Estatal no INPS (1966)\n\nApós o golpe militar de 1964, o Estado autoritário promoveu a centralização administrativa e o esvaziamento da participação sindical. Pelo **Decreto-Lei nº 72, de 21 de novembro de 1966** (efetivado em 1967), os seis grandes IAPs foram fundidos em uma única autarquia federal: o **Instituto Nacional de Previdência Social (INPS)**.\n\n- **Perda de Controle dos Trabalhadores:** A unificação extinguiu a gestão colegiada por categorias, concentrando o poder decisório e a massa de recursos financeiros na burocracia estatal tecnocrática.\n- **Expansão Desigual:** Embora tenha ampliado formalmente a cobertura previdenciária urbana — e, em **1971**, criado o **PRORURAL/FUNRURAL** para trabalhadores rurais (com pacote restrito de benefícios) e incluído empregadas domésticas (1972) —, a capacidade própria de atendimento público não cresceu na mesma proporção.\n\n### Criação do INAMPS (1977) e Privatização Hospitalar\n\nComo analisa **Menicucci (2014)** e destaca o **Relatório Final da 8ª CNS (1986)**, o crescimento vertiginoso da demanda urbana no INPS foi atendido por uma opção política deliberada de **capitalização e privatização da assistência médica**:\n\n- **SINPAS e INAMPS (1977):** A Lei nº 6.439 criou o Sistema Nacional de Previdência e Assistência Social (**SINPAS**), desmembrando as funções do antigo INPS e instituindo o **INAMPS (Instituto Nacional de Assistência Médica da Previdência Social)** para gerir exclusivamente a atenção médica aos segurados.\n- **Modelo Médico-Assistencial Privatista:** Em vez de expandir hospitais e ambulatórios públicos, o INAMPS utilizou os recursos da previdência para **comprar serviços da rede privada contratada/conveniada**.\n- **Mecanismos de Mercantilização:**\n  - **a) Pagamento por Unidade de Serviço (US):** Remunerava prestadores privados por procedimento/ato médico isolado, estimulando a hiperprodução de internações, cesarianas, exames de alto custo e fraudes (\"indústria da internação\").\n  - **b) Subsídio ao Capital Privado:** Fundos públicos como o **FAS/Caixa Econômica Federal** e o **FINSOCIAL/BNDES** financiaram a juros subsidiados a construção, reforma e compra de equipamentos de hospitais privados lucrativos (algo explicitamente denunciado e combatido na 8ª CNS).\n  - **c) Empresas Médicas e Medicina de Grupo:** A Lei nº 6.229/1975 e os convênios-empresa (co-financiados via renúncia fiscal e redução de contribuição previdenciária) impulsionaram as cooperativas médicas (Unimeds) e operadoras privadas para trabalhadores industriais e de grandes empresas.\n\n### Crise Financeira da Medicina Previdenciária\n\nNo início da década de 1980, a recessão econômica e o aumento do desemprego reduziram drasticamente a receita previdenciária incidente sobre a folha de salários, enquanto os gastos do INAMPS com o setor privado continuavam em escalada exponencial. O esgotamento desse modelo **hospitalocêntrico, curativista, excludente, centralizador e corruptor** abriu espaço para medidas racionalizadoras — como o **Plano CONASP (1982)** e a criação da **AIH (Autorização de Internação Hospitalar)** em substituição parcial à US — e fortaleceu a agenda da Reforma Sanitária.\n\n```classification-explorer\n{\n  \"title\": \"Instituições Previdenciárias e Assistenciais (1923–1987)\",\n  \"subtitle\": \"Compare a evolução organizacional, o financiamento e o acesso à saúde antes do SUS\",\n  \"groups\": [\n    {\n      \"id\": \"caps-iaps\",\n      \"label\": \"Fase Corporativa (CAPs e IAPs)\",\n      \"badge\": \"1923–1966\",\n      \"summary\": \"Acesso segmentado por inserção formal no mercado de trabalho (cidadania regulada).\",\n      \"items\": [\n        {\n          \"code\": \"CAPs (1923)\",\n          \"title\": \"Caixas de Aposentadoria e Pensões — Lei Eloy Chaves\",\n          \"description\": \"Organizadas por empresa (ferroviários primeiro), gestão privada colegiada, financiamento bipartite + tarifas.\",\n          \"conduct\": \"Assistência médica restrita aos empregados da empresa segurada e dependentes.\"\n        },\n        {\n          \"code\": \"IAPs (1930s)\",\n          \"title\": \"Institutos de Aposentadoria e Pensões — Era Vargas\",\n          \"description\": \"Organizados por categoria profissional em nível nacional, gestão estatal (MTIC) e financiamento tripartite.\",\n          \"conduct\": \"Aprofundou a dualidade entre saúde pública (MES/MS) e medicina previdenciária (IAPs).\"\n        }\n      ]\n    },\n    {\n      \"id\": \"inps-inamps\",\n      \"label\": \"Fase Autoritária e Privatista (INPS e INAMPS)\",\n      \"badge\": \"1966–1987\",\n      \"summary\": \"Centralização estatal dos recursos previdenciários com terceirização massiva para o setor privado.\",\n      \"items\": [\n        {\n          \"code\": \"INPS (1966)\",\n          \"title\": \"Instituto Nacional de Previdência Social\",\n          \"description\": \"Unificou os 6 IAPs (DL 72/1966), excluiu os trabalhadores da gestão e centralizou fundos no governo federal.\",\n          \"conduct\": \"Expandiu cobertura formal (FUNRURAL em 1971) usando compra de serviços privados.\"\n        },\n        {\n          \"code\": \"INAMPS (1977)\",\n          \"title\": \"Instituto Nacional de Assistência Médica da Previdência Social\",\n          \"description\": \"Criado no SINPAS; consolidou o modelo hospitalocêntrico pago por Unidade de Serviço (US) e subsídios FAS/CEF.\",\n          \"conduct\": \"Entrou em crise fiscal nos anos 1980, levando ao CONASP (1982), AIS (1983) e SUDS (1987).\"\n        }\n      ]\n    }\n  ]\n}\n```\n\n---\n\n## 4. Estratégias de Transição Pré-SUS\n\n### Interiorização Sanitária pelo Programa PIASS (1976)\n\nAinda durante o regime militar, diante das desigualdades regionais e da baixa cobertura nas áreas rurais, o governo lançou em **1976** o **PIASS (Programa de Interiorização das Ações de Saúde e Saneamento)**, inicialmente voltado ao Nordeste.\n\n- **Importância Histórica:** Introduziu na agenda oficial a **atenção primária simplificada** por meio de pequenas unidades básicas de saúde, utilização de pessoal auxiliar da própria comunidade e articulação intersetorial com saneamento básico, servindo de laboratório para experiências descentralizadas que influenciaram o ideário pré-SUS.\n\n### Convênios das Ações Integradas de Saúde — AIS (1983/1984)\n\nNo contexto da crise do INAMPS e das recomendações do **Plano CONASP (1982)**, surgiram as **Ações Integradas de Saúde (AIS)** em **1983/1984**, mediante convênios trilaterais firmados entre **Ministério da Previdência (INAMPS)**, **Ministério da Saúde (MS)** e **Ministério da Educação (MEC)** com as Secretarias Estaduais e Municipais de Saúde.\n\n- **Eixos Estruturantes das AIS:**\n  - **a) Integração de Redes:** Utilização e repasse de recursos do INAMPS para financiar a rede pública básica estadual e municipal, superando progressivamente a restrição exclusiva aos contribuintes previdenciários.\n  - **b) Superação da Dicotomia Preventivo-Curativa:** Incentivo à atenção integral e à hierarquização dos serviços com porta de entrada básica.\n  - **c) Instâncias Colegiadas de Gestão:** Criação das Comissões Interinstitucionais de Saúde em níveis estadual (**CIS**), regional (**CRIS**), local (**CLIS**) e municipal (**CIMS**), embriões do controle social e da gestão pactuada que seriam debatidos na **8ª CNS (1986)**.\n\n> [!NOTE] Posição da 8ª CNS sobre as AIS (1986):\n> O item 23 do Tema 2 do Relatório Final da 8ª CNS determinou que as **AIS deveriam ser reformuladas de imediato** para ampliar o controle da sociedade organizada nas instâncias **CIS, CRIS, CLIS e CIMS**, mas alertou expressamente que a existência das AIS **jamais deveria ser usada como justificativa para protelar a implantação do SUS**.\n\n### Estadualização e Transição pelo SUDS (1987)\n\nCom a redemocratização (Nova República) e sob liderança de sanitaristas no Ministério da Previdência e no INAMPS, o **Decreto nº 94.657, de 20 de julho de 1987**, instituiu o **Sistema Unificado e Descentralizado de Saúde (SUDS)**.\n\n- **Mecanismo Central (Estadualização):** O SUDS promoveu a transferência gradual de unidades assistenciais, pessoal e recursos financeiros do **INAMPS federal** para as **Secretarias Estaduais de Saúde** (e, por meio destas, aos municípios), esvaziando a máquina centralizada previdenciária.\n- **Princípios Adotados:** Universalização do atendimento (fim da exigência de carteira assinada ou vínculo previdenciário nos serviços públicos), equidade, integralidade, regionalização, hierarquização e descentralização.\n- **Ponte para o SUS:** Funcionou como etapa preparatória imediata entre 1987 e a promulgação da Constituição de **1988** (seguida pela regulamentação das Leis **8.080/90** e **8.142/90** e pela extinção formal do INAMPS pela **Lei nº 8.689/1993**).\n\n---\n\n## Referências\n\n- **Ministério da Saúde / WHO** (Referência Canônica) — *Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)* (diretriz principal)\n- **Menicucci TMG** (2014) — *História da reforma sanitária brasileira e do Sistema Único de Saúde: mudanças, continuidades e a agenda atual* (História, Ciências, Saúde – Manguinhos / Fiocruz)\n- **Ministério da Saúde** (1986) — *Relatório Final da 8ª Conferência Nacional de Saúde* (Diagnóstico histórico do modelo excludente, centralizador e privatista)",
+  "compactSummaryMarkdown": "## 1. Período Colonial ao Sanitarismo Campanhista\n\n- **Brasil Colônia e Império:** Assistência hospitalar iniciada pelas **Santas Casas de Misericórdia** (filantropia religiosa); ausência de política pública estruturada até a vinda da Família Real (**1808** — criação das escolas médicas da Bahia e do RJ) e criação da **Junta Central de Higiene Pública (1850)** após surtos de febre amarela.\n- **Teoria Miasmática vs. Bacteriologia:** Predomínio da teoria miasmática no século XIX (emanações pútridas), superada na transição para a República pela bacteriologia e pelo combate a vetores.\n- **Oswaldo Cruz e Campanhismo (1903):** Diretor-Geral de Saúde Pública no governo Rodrigues Alves; combateu **febre amarela**, **peste bubônica** e **varíola** com ações verticais, coercitivas e polícia sanitária para proteger portos e exportação de café.\n- **Revolta da Vacina (1904) e Reforma Chagas (1920):** A Lei da Vacina Obrigatória somada ao \"Bota-Abaixo\" urbano gerou levante popular em 1904; em **1920**, Carlos Chagas criou o **DNSP**, ampliando o foco para endemias rurais e propaganda sanitária.\n\n---\n\n## 2. Era Vargas e Previdência Inicial (1923–1964)\n\n- **Lei Eloy Chaves (1923):** Decreto nº 4.682 instituiu as **CAPs (Caixas de Aposentadoria e Pensões)**, estruturadas **por empresa**, com financiamento de empregados e empregadores (e aporte indireto de tarifas) e cobertura restrita aos segurados formais.\n- **IAPs (década de 1930):** Getúlio Vargas substituiu as CAPs por **Institutos de Aposentadoria e Pensões** organizados **por categoria profissional** (IAPM, IAPC, IAPI, IAPETC), sob tutela estatal e financiamento **tripartite**.\n- **Cidadania Regulada e Dualidade:** Apenas trabalhadores com carteira assinada tinham direito à medicina previdenciária (**MTIC/IAPs**), enquanto a população rural e informal dependia de campanhas do **MES (1930)** / **Ministério da Saúde (1953)** e da filantropia.\n\n| Critério | CAPs (1923 — Lei Eloy Chaves) | IAPs (Anos 1930 — Era Vargas) |\n| :--- | :--- | :--- |\n| **Organização** | **Por empresa** (ex: ferroviárias) | **Por categoria profissional** (nacional) |\n| **Gestão** | Colegiada privada (empregados e patrões) | **Estatal** (intervenção do governo federal) |\n| **Financiamento** | Bipartite + tarifas públicas | **Tripartite** (União, patrões, empregados) |\n\n---\n\n## 3. Regime Militar e Modelo Médico-Assistencial Privatista (1964–1985)\n\n- **Unificação no INPS (1966):** O Decreto-Lei nº 72 fundiu os 6 IAPs no **INPS**, centralizando recursos e excluindo a representação sindical dos trabalhadores da gestão.\n- **SINPAS e INAMPS (1977):** Criação do **INAMPS** para gerir exclusivamente a assistência médica previdenciária; explosão da compra de leitos e serviços privados pagos por **unidade de serviço (US)** e financiados com fundos públicos (FAS/CEF).\n- **Crise do Modelo Privatista:** Nos anos 1980, a recessão reduziu a arrecadação sobre folha salarial enquanto fraudes e custos hospitalares dispararam, gerando o **Plano CONASP (1982)** e a crise que motivou a Reforma Sanitária.\n\n---\n\n## 4. Estratégias de Transição Pré-SUS (1976–1988)\n\n- **PIASS (1976):** Programa de Interiorização das Ações de Saúde e Saneamento no Nordeste, levando atenção básica simplificada ao interior.\n- **AIS (1983/1984):** Ações Integradas de Saúde (convênios entre INAMPS, MS, MEC, estados e municípios), iniciando a integração preventivo-curativa e comissões interinstitucionais (**CIS, CRIS, CLIS, CIMS**).\n- **SUDS (1987):** Sistema Unificado e Descentralizado de Saúde; transferiu infraestrutura e recursos do INAMPS aos **estados** (estadualização), servindo de ponte imediata para o SUS na Constituição de **1988**.",
+  "keyPoints": [
+    "**Período Colonial e Imperial:** As primeiras instituições hospitalares foram as **Santas Casas de Misericórdia** (caráter filantrópico e religioso); em **1808** surgiu a Fisicatura-mor e as primeiras escolas médicas (Bahia e Rio de Janeiro), e em **1850** a Junta Central de Higiene Pública.",
+    "**Sanitarismo Campanhista (Oswaldo Cruz, 1903):** Modelo **vertical, centralizador, autoritário e militarizado** (\"brigadas mata-mosquitos\"), voltado ao saneamento de portos e capitais para viabilizar o modelo agroexportador cafeeiro.",
+    "**Revolta da Vacina (1904) e Reforma Carlos Chagas (1920):** A obrigatoriedade da vacina antivariólica somada às demolições urbanas desencadeou a revolta popular; em **1920**, Carlos Chagas criou o **DNSP**, interiorizando ações e incluindo educação sanitária.",
+    "**Lei Eloy Chaves (1923):** Marco inicial da Previdência Social no Brasil; criou as **CAPs (Caixas de Aposentadoria e Pensões)** organizadas **por empresa** (ferroviários primeiro), com gestão bipartite e assistência restrita aos contribuintes.",
+    "**Era Vargas — IAPs (década de 1930):** Substituíram gradualmente as CAPs, organizando-se **por categoria profissional** em âmbito nacional, com gestão estatal e financiamento **tripartite** (União, empregadores e empregados), consolidando a **cidadania regulada**.",
+    "**Dualidade Assistencial:** O **MES/MS** (Saúde Pública) atuava sobre coletividades, campanhas e indigentes sem vínculo formal, enquanto o **MTIC/IAPs** (Medicina Previdenciária) financiava assistência médica curativa individual aos trabalhadores formais.",
+    "**Regime Militar — INPS (1966) e INAMPS (1977):** O INPS unificou os 6 IAPs excluindo os trabalhadores da gestão; o INAMPS consolidou o **modelo médico-assistencial privatista**, hospitalocêntrico e remunerado por **unidade de serviço (US)**.",
+    "**Transição Pré-SUS (PIASS → AIS → SUDS):** O **PIASS (1976)** iniciou a interiorização; as **AIS (1983)** integraram MPAS/MS/Estados/Municípios com conselhos colegiados (CIS/CIMS); o **SUDS (1987)** estadualizou a rede do INAMPS preparando o SUS de 1988."
+  ],
+  "inlineBlocks": [
+    {
+      "id": "qblock-sec-1-periodo-colonial-ao-campanhismo",
+      "type": "questions",
+      "sectionId": "sec-1-periodo-colonial-ao-campanhismo",
+      "title": "Pratique: Período Colonial ao Campanhismo",
+      "description": "Resolva 10 questões de residência sobre Período Colonial ao Campanhismo.",
+      "questionIds": [
+        "0c411983-12c8-4d12-9733-8d57cc5d7183",
+        "0cc43036-0063-532b-ade2-2e59b5078657",
+        "126d1a1b-383e-4911-8bf1-ede725e79c75",
+        "13290438-9c40-4ee5-a40e-6982a8f115b7",
+        "1378746e-95ea-43ff-af18-7d42e58c8e29",
+        "14e248a8-fd98-4466-830c-003b90fe4763",
+        "181c5903-061a-5026-bc14-71e697fba9d7",
+        "1a4c8e9d-b7a9-46f0-8253-e21bc245d1ca",
+        "1bcb5e06-1019-4573-a54f-f4900217ef36",
+        "1c132dae-7f86-4d3f-a2b2-06f76244f449"
+      ]
+    },
+    {
+      "id": "qblock-sec-2-era-vargas-e-previdencia-inicial",
+      "type": "questions",
+      "sectionId": "sec-2-era-vargas-e-previdencia-inicial",
+      "title": "Pratique: Era Vargas e Previdência Inicial",
+      "description": "Resolva 10 questões de residência sobre Era Vargas e Previdência Inicial.",
+      "questionIds": [
+        "0112810f-3733-4ff6-8745-3e3c2b722273",
+        "01bdf14b-b4cf-4cb8-913a-9681e3f7c24e",
+        "029d65b2-6711-5731-8231-213169cf5828",
+        "054ee808-0635-418b-9c97-c18432101d51",
+        "082924c8-4315-474f-83be-6e477ab443a8",
+        "09cdbd63-da6b-4928-866e-266e739f77e9",
+        "0fb1c523-9031-483f-b39d-b72d6e159878",
+        "0ff6193e-3bcf-5793-bf06-713282c70171",
+        "1321c25b-ef40-4bd7-a636-52848f13c37f",
+        "138aaed2-eaca-4c67-b83d-d7b6404d73f8"
+      ]
+    },
+    {
+      "id": "qblock-sec-3-regime-militar-e-modelo-privatista",
+      "type": "questions",
+      "sectionId": "sec-3-regime-militar-e-modelo-privatista",
+      "title": "Pratique: Regime Militar e Modelo Privatista",
+      "description": "Resolva 10 questões de residência sobre Regime Militar e Modelo Privatista.",
+      "questionIds": [
+        "1dbb750d-3177-5a33-baf8-f9bae558f38a",
+        "2a02d65d-aaea-4a59-97b3-ed30aedfbf42",
+        "536b4450-711f-54a5-8792-76e9af24a0a2",
+        "5812bab5-bec1-44c8-81fb-c21fb8dd1163",
+        "80b0ca90-edaf-44db-bfc6-0cb655f01064",
+        "90e0b696-f825-581f-9603-188f66c138c4",
+        "98cdc46c-3808-403a-a1b6-080426f65ad9",
+        "a2286694-90ed-5266-9922-7dbc8b676a87",
+        "b4409d79-dcbf-4947-8f05-121f27e63326",
+        "bd78d0f4-b748-4882-a4f8-58de2bc88746"
+      ]
+    },
+    {
+      "id": "qblock-sec-4-estrategias-de-transicao-pre-sus",
+      "type": "questions",
+      "sectionId": "sec-4-estrategias-de-transicao-pre-sus",
+      "title": "Pratique: Estratégias de Transição Pré-SUS",
+      "description": "Resolva 10 questões de residência sobre Estratégias de Transição Pré-SUS.",
+      "questionIds": [
+        "0446e44d-c9e9-566c-b5d2-224c5a2194c8",
+        "1b66ffdc-5890-56bb-ba3a-cf948787a888",
+        "235756b4-dc37-4789-95e8-69644b39c663",
+        "24c98913-03e8-47c7-9a5e-445812b9e2ff",
+        "2a5eba13-c5ca-513e-9828-a458ee01ad9f",
+        "37ef9f7b-31d2-4b93-ac55-185b0189396c",
+        "68a5efea-2ebe-4f93-9222-65468e363421",
+        "79346b6c-e72f-4ec9-8b3b-cbc0b3b54c64",
+        "8ecfd8e9-483d-46cb-acf2-f679c1584991",
+        "b42a7910-cb6f-507d-9d53-b6364f5d903e"
+      ]
+    }
+  ],
+  "linkedQuestionIds": [
+    "0c411983-12c8-4d12-9733-8d57cc5d7183",
+    "0cc43036-0063-532b-ade2-2e59b5078657",
+    "126d1a1b-383e-4911-8bf1-ede725e79c75",
+    "13290438-9c40-4ee5-a40e-6982a8f115b7",
+    "1378746e-95ea-43ff-af18-7d42e58c8e29",
+    "14e248a8-fd98-4466-830c-003b90fe4763",
+    "181c5903-061a-5026-bc14-71e697fba9d7",
+    "1a4c8e9d-b7a9-46f0-8253-e21bc245d1ca",
+    "1bcb5e06-1019-4573-a54f-f4900217ef36",
+    "1c132dae-7f86-4d3f-a2b2-06f76244f449",
+    "0112810f-3733-4ff6-8745-3e3c2b722273",
+    "01bdf14b-b4cf-4cb8-913a-9681e3f7c24e",
+    "029d65b2-6711-5731-8231-213169cf5828",
+    "054ee808-0635-418b-9c97-c18432101d51",
+    "082924c8-4315-474f-83be-6e477ab443a8",
+    "09cdbd63-da6b-4928-866e-266e739f77e9",
+    "0fb1c523-9031-483f-b39d-b72d6e159878",
+    "0ff6193e-3bcf-5793-bf06-713282c70171",
+    "1321c25b-ef40-4bd7-a636-52848f13c37f",
+    "138aaed2-eaca-4c67-b83d-d7b6404d73f8",
+    "1dbb750d-3177-5a33-baf8-f9bae558f38a",
+    "2a02d65d-aaea-4a59-97b3-ed30aedfbf42",
+    "536b4450-711f-54a5-8792-76e9af24a0a2",
+    "5812bab5-bec1-44c8-81fb-c21fb8dd1163",
+    "80b0ca90-edaf-44db-bfc6-0cb655f01064",
+    "90e0b696-f825-581f-9603-188f66c138c4",
+    "98cdc46c-3808-403a-a1b6-080426f65ad9",
+    "a2286694-90ed-5266-9922-7dbc8b676a87",
+    "b4409d79-dcbf-4947-8f05-121f27e63326",
+    "bd78d0f4-b748-4882-a4f8-58de2bc88746",
+    "0446e44d-c9e9-566c-b5d2-224c5a2194c8",
+    "1b66ffdc-5890-56bb-ba3a-cf948787a888",
+    "235756b4-dc37-4789-95e8-69644b39c663",
+    "24c98913-03e8-47c7-9a5e-445812b9e2ff",
+    "2a5eba13-c5ca-513e-9828-a458ee01ad9f",
+    "37ef9f7b-31d2-4b93-ac55-185b0189396c",
+    "68a5efea-2ebe-4f93-9222-65468e363421",
+    "79346b6c-e72f-4ec9-8b3b-cbc0b3b54c64",
+    "8ecfd8e9-483d-46cb-acf2-f679c1584991",
+    "b42a7910-cb6f-507d-9d53-b6364f5d903e"
+  ],
+  "submaterials": [
+    {
+      "nodeKey": "l4::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--periodo-colonial-ao-campanhismo",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "chapterOrder": 1,
+      "title": "Período Colonial ao Campanhismo",
+      "subtitle": "45 questões mapeadas · Oswaldo Cruz e Sanitarismo Campanhista · Práticas Sanitárias Coloniais e Imperiais · Revolta da Vacina e Reforma Chagas",
+      "incidenceTier": "low",
+      "priorityScore": 4.96,
+      "questionCount": 45,
+      "estimatedMinutes": 8,
+      "summarySnippet": "Da assistência filantrópica colonial nas Santas Casas ao sanitarismo campanhista de Oswaldo Cruz, Revolta da Vacina (1904) e Reforma Carlos Chagas (1920).",
+      "keyPoints": [
+        "As **Santas Casas de Misericórdia** constituíram os primeiros hospitais do Brasil Colônia, baseados na caridade religiosa.",
+        "A **teoria miasmática** orientou as primeiras intervenções de higiene pública no século XIX antes da consolidação da bacteriologia.",
+        "O **sanitarismo campanhista** (Oswaldo Cruz, 1903) caracterizou-se por ações verticais, centralizadas e coercitivas voltadas às cidades portuárias e agroexportadoras.",
+        "A **Revolta da Vacina (1904)** resultou da reação popular à vacinação antivariólica obrigatória associada às reformas urbanas excludentes.",
+        "A **Reforma Carlos Chagas (1920)** criou o **DNSP**, ampliando a atuação estatal para o saneamento rural e a educação sanitária."
+      ],
+      "markdownContent": "### Práticas Sanitárias Coloniais e Imperiais\n\nDurante o período colonial e imperial brasileiro, não havia um sistema público universal nem políticas estruturadas de assistência à saúde. A atuação estatal restringia-se a ações pontuais de polícia sanitária portuária e controle de epidemias urbanas, enquanto o cuidado aos doentes pobres ficava a cargo da caridade religiosa.\n\n- **Santas Casas de Misericórdia:** Representaram os **primeiros hospitais do Brasil Colônia** (a partir do século XVI, como em Santos e Salvador), funcionando sob lógica filantrópica e assistencialista para indigentes e viajantes, enquanto as elites eram atendidas em domicílio por médicos particulares.\n- **Vinda da Família Real (1808):** Marcou a criação da Fisicatura-mor, do Protomedicato e das primeiras escolas médico-cirúrgicas brasileiras (Bahia e Rio de Janeiro), iniciando a institucionalização do ensino médico nacional.\n- **Junta Central de Higiene Pública (1850):** Criada no Segundo Reinado em resposta às epidemias de febre amarela e cólera, com foco no controle de portos, cemitérios, matadouros e quarentenas.\n- **Teoria Miasmática:** Dominante durante o século XIX, atribuía doenças como a febre amarela a emanações pútridas (\"miasmas\") oriundas de matéria orgânica em decomposição, pântanos e habitações insalubres, motivando medidas de drenagem urbana e ventilação.\n\n> [!TIP] Ponto de Prova (Colônia e Império):\n> Sempre que a questão perguntar quais foram os **primeiros hospitais do Brasil Colônia**, a resposta clássica são as **Santas Casas de Misericórdia**, mantidas por irmandades religiosas e doações filantrópicas.\n\n### Oswaldo Cruz e o Sanitarismo Campanhista (1903–1920)\n\nNa Primeira República (República Velha), a economia brasileira dependia da exportação de café. As epidemias recorrentes no Rio de Janeiro e em Santos afastavam navios mercantes e imigrantes europeus, transformando o saneamento em prioridade econômica do Estado oligárquico.\n\n- **Modelo Campanhista:** Implementado por **Oswaldo Cruz** ao assumir a Diretoria Geral de Saúde Pública (**DGSP**, 1903) no governo Rodrigues Alves, inspirado nas campanhas militares e na bacteriologia pasteuriana.\n- **Tripé Epidêmico Combatido:**\n  - **a) Febre amarela urbana:** Combate direto ao vetor (*Aedes aegypti*) pelas brigadas \"mata-mosquitos\", com inspeção compulsória de domicílios e isolamento de doentes.\n  - **b) Peste bubônica:** Desratização compulsória, compra de ratos pela prefeitura e produção de soro/vacina no Instituto Soroterápico Federal (atual Fiocruz).\n  - **c) Varíola:** Campanha pela imunização em massa, culminando na Lei da Vacinação Obrigatória de 1904.\n- **Características Estruturais do Campanhismo:** Ação **vertical**, **centralizada**, **autoritária**, focada em doenças transmissíveis específicas e baseada no poder de polícia sanitária, sem participação social ou abordagem dos determinantes sociais.\n\n### Revolta da Vacina (1904) e Reforma Carlos Chagas (1920)\n\nA combinação entre a aprovação da **Lei da Vacinação Obrigatória (1904)** e a reforma urbana autoritária do prefeito Pereira Passos (o \"Bota-Abaixo\" de cortiços no centro do Rio de Janeiro) gerou intensa insatisfação popular, eclodindo na **Revolta da Vacina (novembro de 1904)**. Apesar da repressão ao movimento, o governo recuou temporariamente na obrigatoriedade imediata, retomando a vacinação de forma gradual após novo surto de varíola em 1908.\n\nEm **1920**, a **Reforma Carlos Chagas** reestruturou a saúde pública federal ao criar o **Departamento Nacional de Saúde Pública (DNSP)**:\n\n- **Interiorização Sanitária:** Superou a restrição às capitais litorâneas e portos, incorporando o combate às endemias rurais (malária, ancilostomíase, doença de Chagas) sob influência do movimento sanitarista da década de 1910.\n- **Ampliação do Escopo:** Introduziu ações de **educação e propaganda sanitária**, higiene industrial, assistência materno-infantil e controle de tuberculose e hanseníase, mantendo porém a centralização vertical.\n\n```clinical-scheme\n{\n  \"type\": \"timeline\",\n  \"title\": \"Evolução da Saúde Pública Pré-Vargas (1543–1920)\",\n  \"subtitle\": \"Transição da filantropia colonial para a polícia sanitária republicana\",\n  \"steps\": [\n    {\n      \"badge\": \"Colônia\",\n      \"title\": \"Santas Casas de Misericórdia\",\n      \"desc\": \"Primeiros hospitais no Brasil; cuidado caritativo e religioso voltado a pobres e viajantes.\"\n    },\n    {\n      \"badge\": \"1808–1850\",\n      \"title\": \"Ensino Médico e Higiene Imperial\",\n      \"desc\": \"Escolas médicas (BA/RJ) em 1808 e Junta Central de Higiene Pública em 1850 sob paradigma miasmático.\"\n    },\n    {\n      \"badge\": \"1903–1904\",\n      \"title\": \"Campanhismo e Revolta da Vacina\",\n      \"desc\": \"Oswaldo Cruz na DGSP: combate vertical a febre amarela, peste e varíola; reação popular em 1904.\"\n    },\n    {\n      \"badge\": \"1920\",\n      \"title\": \"Reforma Carlos Chagas (DNSP)\",\n      \"desc\": \"Criação do DNSP, entrada no saneamento rural e introdução da educação sanitária.\"\n    }\n  ]\n}\n```",
+      "inlineBlock": {
+        "id": "qblock-sec-1-periodo-colonial-ao-campanhismo",
+        "type": "questions",
+        "sectionId": "sec-1-periodo-colonial-ao-campanhismo",
+        "title": "Pratique: Período Colonial ao Campanhismo",
+        "description": "Resolva 10 questões de residência sobre Período Colonial ao Campanhismo.",
+        "questionIds": [
+          "0c411983-12c8-4d12-9733-8d57cc5d7183",
+          "0cc43036-0063-532b-ade2-2e59b5078657",
+          "126d1a1b-383e-4911-8bf1-ede725e79c75",
+          "13290438-9c40-4ee5-a40e-6982a8f115b7",
+          "1378746e-95ea-43ff-af18-7d42e58c8e29",
+          "14e248a8-fd98-4466-830c-003b90fe4763",
+          "181c5903-061a-5026-bc14-71e697fba9d7",
+          "1a4c8e9d-b7a9-46f0-8253-e21bc245d1ca",
+          "1bcb5e06-1019-4573-a54f-f4900217ef36",
+          "1c132dae-7f86-4d3f-a2b2-06f76244f449"
+        ]
+      }
+    },
+    {
+      "nodeKey": "l4::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--era-vargas-e-previdencia-inicial",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "chapterOrder": 2,
+      "title": "Era Vargas e Previdência Inicial",
+      "subtitle": "64 questões mapeadas · Dualidade Saúde Pública e Previdenciária · Lei Eloy Chaves e Caixas Previdenciárias · Institutos de Aposentadorias por Categoria",
+      "incidenceTier": "low",
+      "priorityScore": 6.39,
+      "questionCount": 64,
+      "estimatedMinutes": 9,
+      "summarySnippet": "Lei Eloy Chaves (CAPs, 1923), estatização por categoria nos IAPs (Era Vargas), cidadania regulada e a dicotomia estrutural entre Saúde Pública e Medicina Previdenciária.",
+      "keyPoints": [
+        "A **Lei Eloy Chaves (1923)** criou as **CAPs** por empresa (ferroviários inicialmente), sendo o marco legal da Previdência Social no Brasil.",
+        "Os **IAPs** (década de 1930) substituíram as CAPs, organizando-se **por categoria profissional**, sob gestão estatal e financiamento **tripartite**.",
+        "A Era Vargas consolidou a **cidadania regulada**: acesso à assistência médica previdenciária restrito aos trabalhadores com vínculo formal.",
+        "A **dualidade institucional** dividia o cuidado entre o **MES/MS** (saúde pública coletiva e indigentes) e o **MTIC/IAPs** (assistência médica individual previdenciária)."
+      ],
+      "markdownContent": "### Lei Eloy Chaves e as Caixas de Aposentadoria e Pensões (1923)\n\nCom a urbanização e a industrialização incipiente no início do século XX, as greves operárias pressionaram o Estado por proteção trabalhista. O marco inicial da previdência social brasileira foi o **Decreto Legislativo nº 4.682, de 24 de janeiro de 1923**, conhecido como **Lei Eloy Chaves**.\n\n- **Estrutura por Empresa:** Instituiu as **Caixas de Aposentadoria e Pensões (CAPs)** vinculadas a cada empresa ferroviária privada (e posteriormente estendidas a portuários, marítimos e serviços públicos).\n- **Natureza e Gestão:** Eram entidades **privadas**, geridas por conselhos paritários de empregados e empregadores da própria empresa, sem participação direta do Estado na administração cotidiana.\n- **Financiamento:** Baseado em contribuições dos **trabalhadores**, das **empresas** e em taxas sobre os serviços prestados ao público (sem aporte direto do Tesouro Nacional como regra inicial).\n- **Benefícios:** Aposentadoria, pensão por morte, auxílio-funeral e **assistência médica, hospitalar e farmacêutica** exclusiva aos segurados e seus dependentes.\n\n### Era Vargas e os Institutos de Aposentadoria e Pensões (IAPs)\n\nA partir de 1930, o governo de Getúlio Vargas promoveu intensa centralização estatal e incorporou os sindicatos urbanos sob tutela do Estado, substituindo gradualmente as CAPs pelos **Institutos de Aposentadoria e Pensões (IAPs)** (como o IAPM em 1933, IAPC em 1934, IAPI em 1936 e IAPETC em 1938).\n\n- **Organização por Categoria Profissional:** Diferentemente das CAPs (por empresa), os IAPs reuniam trabalhadores de **toda uma categoria profissional em âmbito nacional** (marítimos, comerciários, industriários, bancários).\n- **Gestão Estatal:** Os presidentes dos IAPs eram nomeados pelo Presidente da República, vinculando-os ao **Ministério do Trabalho, Indústria e Comércio (MTIC)**.\n- **Financiamento Tripartite:** Custeadas por contribuições obrigatórias de **empregados**, **empregadores** e da **União** (embora o aporte federal frequentemente sofresse atrasos).\n- **Lógica de Capitalização e \"Cidadania Regulada\":** Como analisado pela ciência política brasileira, instituiu-se a **cidadania regulada**: os direitos sociais — inclusive o acesso à assistência médica previdenciária — não decorriam da condição de cidadão, mas da inserção formal no mercado de trabalho urbano (carteira assinada).\n\n### Dualidade entre Saúde Pública e Medicina Previdenciária\n\nEntre as décadas de 1930 e 1960 consolidou-se uma **dicotomia institucional profunda** que fragmentou a saúde brasileira por mais de meio século:\n\n| Dimensão | Ramo da Saúde Pública | Ramo da Medicina Previdenciária |\n| :--- | :--- | :--- |\n| **Ministério Responsável** | **MES (1930)** e, a partir de **1953**, **Ministério da Saúde (MS)** | **MTIC** (depois Ministério do Trabalho e Previdência Social) |\n| **Órgãos / Programas** | DNSP, SESP (1942), DNERu (1956), campanhas sanitárias | **CAPs (1923)** e **IAPs (1933–1966)** |\n| **Público-Alvo** | População rural, trabalhadores informais, desempregados (\"indigentes\") | Trabalhadores urbanos formais contribuintes e dependentes |\n| **Foco Assistencial** | Ações **coletivas e preventivas** (vacinação, controle de endemias, saneamento) | Assistência **médica individual e curativa** (consultas, internações) |\n\n> [!WARNING] Pegadinha Clássica de Prova (CAPs vs. IAPs):\n> Bancas adoram trocar os critérios:\n> - **a) CAPs (1923):** Por **empresa**, gestão **privada** (patrões + empregados).\n> - **b) IAPs (anos 1930):** Por **categoria profissional**, gestão **estatal**, financiamento **tripartite**.\n> - **c) Desdobramento de 1953:** Criação do **Ministério da Saúde** separado da Educação (MES → MS), mas ainda sem incorporar a assistência médico-hospitalar previdenciária.",
+      "inlineBlock": {
+        "id": "qblock-sec-2-era-vargas-e-previdencia-inicial",
+        "type": "questions",
+        "sectionId": "sec-2-era-vargas-e-previdencia-inicial",
+        "title": "Pratique: Era Vargas e Previdência Inicial",
+        "description": "Resolva 10 questões de residência sobre Era Vargas e Previdência Inicial.",
+        "questionIds": [
+          "0112810f-3733-4ff6-8745-3e3c2b722273",
+          "01bdf14b-b4cf-4cb8-913a-9681e3f7c24e",
+          "029d65b2-6711-5731-8231-213169cf5828",
+          "054ee808-0635-418b-9c97-c18432101d51",
+          "082924c8-4315-474f-83be-6e477ab443a8",
+          "09cdbd63-da6b-4928-866e-266e739f77e9",
+          "0fb1c523-9031-483f-b39d-b72d6e159878",
+          "0ff6193e-3bcf-5793-bf06-713282c70171",
+          "1321c25b-ef40-4bd7-a636-52848f13c37f",
+          "138aaed2-eaca-4c67-b83d-d7b6404d73f8"
+        ]
+      }
+    },
+    {
+      "nodeKey": "l4::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--regime-militar-e-modelo-privatista",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "chapterOrder": 3,
+      "title": "Regime Militar e Modelo Privatista",
+      "subtitle": "17 questões mapeadas · Criação do INAMPS e Privatização Hospitalar · Unificação Previdenciária Estatal no INPS · Crise Financeira da Medicina Previdenciária",
+      "incidenceTier": "low",
+      "priorityScore": 1.55,
+      "questionCount": 17,
+      "estimatedMinutes": 7,
+      "summarySnippet": "Unificação dos IAPs no INPS (1966), criação do INAMPS (1977), consolidação do complexo médico-industrial e do modelo médico-assistencial privatista até a crise dos anos 1980.",
+      "keyPoints": [
+        "Em **1966 (Decreto-Lei nº 72)**, o regime militar fundiu os 6 IAPs no **INPS**, centralizando recursos e alijando os trabalhadores da gestão.",
+        "Em **1977**, a criação do **SINPAS** originou o **INAMPS**, autarquia dedicada exclusivamente à assistência médica previdenciária.",
+        "O regime militar priorizou a **compra de serviços privados** (pagamento por **unidade de serviço — US**) e financiou a rede hospitalar privada com recursos públicos (FAS/CEF).",
+        "A crise econômica do início dos anos 1980 expôs a insustentabilidade financeira, as fraudes do pagamento por produção e a exclusão de milhões de brasileiros."
+      ],
+      "markdownContent": "### Unificação Previdenciária Estatal no INPS (1966)\n\nApós o golpe militar de 1964, o Estado autoritário promoveu a centralização administrativa e o esvaziamento da participação sindical. Pelo **Decreto-Lei nº 72, de 21 de novembro de 1966** (efetivado em 1967), os seis grandes IAPs foram fundidos em uma única autarquia federal: o **Instituto Nacional de Previdência Social (INPS)**.\n\n- **Perda de Controle dos Trabalhadores:** A unificação extinguiu a gestão colegiada por categorias, concentrando o poder decisório e a massa de recursos financeiros na burocracia estatal tecnocrática.\n- **Expansão Desigual:** Embora tenha ampliado formalmente a cobertura previdenciária urbana — e, em **1971**, criado o **PRORURAL/FUNRURAL** para trabalhadores rurais (com pacote restrito de benefícios) e incluído empregadas domésticas (1972) —, a capacidade própria de atendimento público não cresceu na mesma proporção.\n\n### Criação do INAMPS (1977) e Privatização Hospitalar\n\nComo analisa **Menicucci (2014)** e destaca o **Relatório Final da 8ª CNS (1986)**, o crescimento vertiginoso da demanda urbana no INPS foi atendido por uma opção política deliberada de **capitalização e privatização da assistência médica**:\n\n- **SINPAS e INAMPS (1977):** A Lei nº 6.439 criou o Sistema Nacional de Previdência e Assistência Social (**SINPAS**), desmembrando as funções do antigo INPS e instituindo o **INAMPS (Instituto Nacional de Assistência Médica da Previdência Social)** para gerir exclusivamente a atenção médica aos segurados.\n- **Modelo Médico-Assistencial Privatista:** Em vez de expandir hospitais e ambulatórios públicos, o INAMPS utilizou os recursos da previdência para **comprar serviços da rede privada contratada/conveniada**.\n- **Mecanismos de Mercantilização:**\n  - **a) Pagamento por Unidade de Serviço (US):** Remunerava prestadores privados por procedimento/ato médico isolado, estimulando a hiperprodução de internações, cesarianas, exames de alto custo e fraudes (\"indústria da internação\").\n  - **b) Subsídio ao Capital Privado:** Fundos públicos como o **FAS/Caixa Econômica Federal** e o **FINSOCIAL/BNDES** financiaram a juros subsidiados a construção, reforma e compra de equipamentos de hospitais privados lucrativos (algo explicitamente denunciado e combatido na 8ª CNS).\n  - **c) Empresas Médicas e Medicina de Grupo:** A Lei nº 6.229/1975 e os convênios-empresa (co-financiados via renúncia fiscal e redução de contribuição previdenciária) impulsionaram as cooperativas médicas (Unimeds) e operadoras privadas para trabalhadores industriais e de grandes empresas.\n\n### Crise Financeira da Medicina Previdenciária\n\nNo início da década de 1980, a recessão econômica e o aumento do desemprego reduziram drasticamente a receita previdenciária incidente sobre a folha de salários, enquanto os gastos do INAMPS com o setor privado continuavam em escalada exponencial. O esgotamento desse modelo **hospitalocêntrico, curativista, excludente, centralizador e corruptor** abriu espaço para medidas racionalizadoras — como o **Plano CONASP (1982)** e a criação da **AIH (Autorização de Internação Hospitalar)** em substituição parcial à US — e fortaleceu a agenda da Reforma Sanitária.\n\n```classification-explorer\n{\n  \"title\": \"Instituições Previdenciárias e Assistenciais (1923–1987)\",\n  \"subtitle\": \"Compare a evolução organizacional, o financiamento e o acesso à saúde antes do SUS\",\n  \"groups\": [\n    {\n      \"id\": \"caps-iaps\",\n      \"label\": \"Fase Corporativa (CAPs e IAPs)\",\n      \"badge\": \"1923–1966\",\n      \"summary\": \"Acesso segmentado por inserção formal no mercado de trabalho (cidadania regulada).\",\n      \"items\": [\n        {\n          \"code\": \"CAPs (1923)\",\n          \"title\": \"Caixas de Aposentadoria e Pensões — Lei Eloy Chaves\",\n          \"description\": \"Organizadas por empresa (ferroviários primeiro), gestão privada colegiada, financiamento bipartite + tarifas.\",\n          \"conduct\": \"Assistência médica restrita aos empregados da empresa segurada e dependentes.\"\n        },\n        {\n          \"code\": \"IAPs (1930s)\",\n          \"title\": \"Institutos de Aposentadoria e Pensões — Era Vargas\",\n          \"description\": \"Organizados por categoria profissional em nível nacional, gestão estatal (MTIC) e financiamento tripartite.\",\n          \"conduct\": \"Aprofundou a dualidade entre saúde pública (MES/MS) e medicina previdenciária (IAPs).\"\n        }\n      ]\n    },\n    {\n      \"id\": \"inps-inamps\",\n      \"label\": \"Fase Autoritária e Privatista (INPS e INAMPS)\",\n      \"badge\": \"1966–1987\",\n      \"summary\": \"Centralização estatal dos recursos previdenciários com terceirização massiva para o setor privado.\",\n      \"items\": [\n        {\n          \"code\": \"INPS (1966)\",\n          \"title\": \"Instituto Nacional de Previdência Social\",\n          \"description\": \"Unificou os 6 IAPs (DL 72/1966), excluiu os trabalhadores da gestão e centralizou fundos no governo federal.\",\n          \"conduct\": \"Expandiu cobertura formal (FUNRURAL em 1971) usando compra de serviços privados.\"\n        },\n        {\n          \"code\": \"INAMPS (1977)\",\n          \"title\": \"Instituto Nacional de Assistência Médica da Previdência Social\",\n          \"description\": \"Criado no SINPAS; consolidou o modelo hospitalocêntrico pago por Unidade de Serviço (US) e subsídios FAS/CEF.\",\n          \"conduct\": \"Entrou em crise fiscal nos anos 1980, levando ao CONASP (1982), AIS (1983) e SUDS (1987).\"\n        }\n      ]\n    }\n  ]\n}\n```",
+      "inlineBlock": {
+        "id": "qblock-sec-3-regime-militar-e-modelo-privatista",
+        "type": "questions",
+        "sectionId": "sec-3-regime-militar-e-modelo-privatista",
+        "title": "Pratique: Regime Militar e Modelo Privatista",
+        "description": "Resolva 10 questões de residência sobre Regime Militar e Modelo Privatista.",
+        "questionIds": [
+          "1dbb750d-3177-5a33-baf8-f9bae558f38a",
+          "2a02d65d-aaea-4a59-97b3-ed30aedfbf42",
+          "536b4450-711f-54a5-8792-76e9af24a0a2",
+          "5812bab5-bec1-44c8-81fb-c21fb8dd1163",
+          "80b0ca90-edaf-44db-bfc6-0cb655f01064",
+          "90e0b696-f825-581f-9603-188f66c138c4",
+          "98cdc46c-3808-403a-a1b6-080426f65ad9",
+          "a2286694-90ed-5266-9922-7dbc8b676a87",
+          "b4409d79-dcbf-4947-8f05-121f27e63326",
+          "bd78d0f4-b748-4882-a4f8-58de2bc88746"
+        ]
+      }
+    },
+    {
+      "nodeKey": "l4::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--estrategias-de-transicao-pre-sus",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "chapterOrder": 4,
+      "title": "Estratégias de Transição Pré-SUS",
+      "subtitle": "12 questões mapeadas · Convênios das Ações Integradas AIS · Interiorização Sanitária pelo Programa PIASS · Estadualização e Transição pelo SUDS",
+      "incidenceTier": "low",
+      "priorityScore": 0.96,
+      "questionCount": 12,
+      "estimatedMinutes": 6,
+      "summarySnippet": "Da interiorização pelo PIASS (1976) aos convênios das Ações Integradas de Saúde — AIS (1983) e à estadualização pelo SUDS (1987) como ponte institucional para o SUS.",
+      "keyPoints": [
+        "O **PIASS (1976)** representou a primeira tentativa de interiorizar cuidados básicos de saúde e saneamento no Nordeste rural.",
+        "As **AIS (1983/1984)** integraram INAMPS, MS, MEC, estados e municípios, rompendo parcialmente a dicotomia preventivo-curativa e criando instâncias colegiadas (CIS/CLIS/CIMS).",
+        "O **SUDS (1987)** transferiu unidades e recursos do INAMPS aos **estados**, funcionando como transição imediata antes da promulgação da Constituição de 1988."
+      ],
+      "markdownContent": "### Interiorização Sanitária pelo Programa PIASS (1976)\n\nAinda durante o regime militar, diante das desigualdades regionais e da baixa cobertura nas áreas rurais, o governo lançou em **1976** o **PIASS (Programa de Interiorização das Ações de Saúde e Saneamento)**, inicialmente voltado ao Nordeste.\n\n- **Importância Histórica:** Introduziu na agenda oficial a **atenção primária simplificada** por meio de pequenas unidades básicas de saúde, utilização de pessoal auxiliar da própria comunidade e articulação intersetorial com saneamento básico, servindo de laboratório para experiências descentralizadas que influenciaram o ideário pré-SUS.\n\n### Convênios das Ações Integradas de Saúde — AIS (1983/1984)\n\nNo contexto da crise do INAMPS e das recomendações do **Plano CONASP (1982)**, surgiram as **Ações Integradas de Saúde (AIS)** em **1983/1984**, mediante convênios trilaterais firmados entre **Ministério da Previdência (INAMPS)**, **Ministério da Saúde (MS)** e **Ministério da Educação (MEC)** com as Secretarias Estaduais e Municipais de Saúde.\n\n- **Eixos Estruturantes das AIS:**\n  - **a) Integração de Redes:** Utilização e repasse de recursos do INAMPS para financiar a rede pública básica estadual e municipal, superando progressivamente a restrição exclusiva aos contribuintes previdenciários.\n  - **b) Superação da Dicotomia Preventivo-Curativa:** Incentivo à atenção integral e à hierarquização dos serviços com porta de entrada básica.\n  - **c) Instâncias Colegiadas de Gestão:** Criação das Comissões Interinstitucionais de Saúde em níveis estadual (**CIS**), regional (**CRIS**), local (**CLIS**) e municipal (**CIMS**), embriões do controle social e da gestão pactuada que seriam debatidos na **8ª CNS (1986)**.\n\n> [!NOTE] Posição da 8ª CNS sobre as AIS (1986):\n> O item 23 do Tema 2 do Relatório Final da 8ª CNS determinou que as **AIS deveriam ser reformuladas de imediato** para ampliar o controle da sociedade organizada nas instâncias **CIS, CRIS, CLIS e CIMS**, mas alertou expressamente que a existência das AIS **jamais deveria ser usada como justificativa para protelar a implantação do SUS**.\n\n### Estadualização e Transição pelo SUDS (1987)\n\nCom a redemocratização (Nova República) e sob liderança de sanitaristas no Ministério da Previdência e no INAMPS, o **Decreto nº 94.657, de 20 de julho de 1987**, instituiu o **Sistema Unificado e Descentralizado de Saúde (SUDS)**.\n\n- **Mecanismo Central (Estadualização):** O SUDS promoveu a transferência gradual de unidades assistenciais, pessoal e recursos financeiros do **INAMPS federal** para as **Secretarias Estaduais de Saúde** (e, por meio destas, aos municípios), esvaziando a máquina centralizada previdenciária.\n- **Princípios Adotados:** Universalização do atendimento (fim da exigência de carteira assinada ou vínculo previdenciário nos serviços públicos), equidade, integralidade, regionalização, hierarquização e descentralização.\n- **Ponte para o SUS:** Funcionou como etapa preparatória imediata entre 1987 e a promulgação da Constituição de **1988** (seguida pela regulamentação das Leis **8.080/90** e **8.142/90** e pela extinção formal do INAMPS pela **Lei nº 8.689/1993**).",
+      "inlineBlock": {
+        "id": "qblock-sec-4-estrategias-de-transicao-pre-sus",
+        "type": "questions",
+        "sectionId": "sec-4-estrategias-de-transicao-pre-sus",
+        "title": "Pratique: Estratégias de Transição Pré-SUS",
+        "description": "Resolva 10 questões de residência sobre Estratégias de Transição Pré-SUS.",
+        "questionIds": [
+          "0446e44d-c9e9-566c-b5d2-224c5a2194c8",
+          "1b66ffdc-5890-56bb-ba3a-cf948787a888",
+          "235756b4-dc37-4789-95e8-69644b39c663",
+          "24c98913-03e8-47c7-9a5e-445812b9e2ff",
+          "2a5eba13-c5ca-513e-9828-a458ee01ad9f",
+          "37ef9f7b-31d2-4b93-ac55-185b0189396c",
+          "68a5efea-2ebe-4f93-9222-65468e363421",
+          "79346b6c-e72f-4ec9-8b3b-cbc0b3b54c64",
+          "8ecfd8e9-483d-46cb-acf2-f679c1584991",
+          "b42a7910-cb6f-507d-9d53-b6364f5d903e"
+        ]
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--periodo-colonial-ao-campanhismo--praticas-sanitarias-coloniais-e-imperiais",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Período Colonial ao Campanhismo",
+      "subSubfoco": "Práticas Sanitárias Coloniais e Imperiais",
+      "front": "Quais foram os primeiros hospitais criados durante o Brasil Colônia?",
+      "back": "As **Santas Casas de Misericórdia**, instituições de caráter filantrópico e religioso voltadas à assistência caritativa de pobres e viajantes.",
+      "commentary": "Durante o Brasil Colônia não havia sistema público de saúde; a assistência hospitalar concentrava-se nas Santas Casas enquanto as elites eram atendidas em domicílio.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0c411983-12c8-4d12-9733-8d57cc5d7183",
+        "0cc43036-0063-532b-ade2-2e59b5078657",
+        "126d1a1b-383e-4911-8bf1-ede725e79c75",
+        "13290438-9c40-4ee5-a40e-6982a8f115b7"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--periodo-colonial-ao-campanhismo--praticas-sanitarias-coloniais-e-imperiais",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Período Colonial ao Campanhismo",
+      "subSubfoco": "Práticas Sanitárias Coloniais e Imperiais",
+      "front": "Qual teoria epidemiológica explicava a febre amarela no Brasil Imperial (século XIX) como fruto de emanações pútridas de matéria orgânica?",
+      "back": "A **teoria miasmática**, que motivou medidas de drenagem de pântanos, remoção de lixo e controle ambiental antes da teoria microbiana.",
+      "commentary": "A teoria miasmática antecedeu a bacteriologia e orientou ações da Junta Central de Higiene Pública (1850) sobre portos e habitações insalubres.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0c411983-12c8-4d12-9733-8d57cc5d7183",
+        "0cc43036-0063-532b-ade2-2e59b5078657",
+        "126d1a1b-383e-4911-8bf1-ede725e79c75",
+        "13290438-9c40-4ee5-a40e-6982a8f115b7"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--periodo-colonial-ao-campanhismo--praticas-sanitarias-coloniais-e-imperiais",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Período Colonial ao Campanhismo",
+      "subSubfoco": "Práticas Sanitárias Coloniais e Imperiais",
+      "front": "Em {{c1::1808}}, com a vinda da Família Real Portuguesa, foram criadas as primeiras escolas médicas brasileiras nos estados da Bahia e do Rio de Janeiro.",
+      "back": "**1808**",
+      "commentary": "A chegada da Corte em 1808 inaugurou a institucionalização do ensino médico nacional (Cirurgia na Bahia e no Rio de Janeiro) e a Fisicatura-mor.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0c411983-12c8-4d12-9733-8d57cc5d7183",
+        "0cc43036-0063-532b-ade2-2e59b5078657",
+        "126d1a1b-383e-4911-8bf1-ede725e79c75",
+        "13290438-9c40-4ee5-a40e-6982a8f115b7"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--periodo-colonial-ao-campanhismo--oswaldo-cruz-e-sanitarismo-campanhista",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Período Colonial ao Campanhismo",
+      "subSubfoco": "Oswaldo Cruz e Sanitarismo Campanhista",
+      "front": "Quais eram as principais características do modelo sanitarista campanhista implementado por Oswaldo Cruz a partir de 1903?",
+      "back": "Modelo **vertical, centralizado, autoritário e militarizado** (\"brigadas mata-mosquitos\"), focado no combate a doenças epidêmicas em portos e capitais para proteger a economia agroexportadora.",
+      "commentary": "Na República Velha, o controle da febre amarela, peste bubônica e varíola era vital para evitar boicotes a navios e imigrantes nos portos do Rio e Santos.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0c411983-12c8-4d12-9733-8d57cc5d7183",
+        "0cc43036-0063-532b-ade2-2e59b5078657",
+        "126d1a1b-383e-4911-8bf1-ede725e79c75",
+        "13290438-9c40-4ee5-a40e-6982a8f115b7"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--periodo-colonial-ao-campanhismo--oswaldo-cruz-e-sanitarismo-campanhista",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Período Colonial ao Campanhismo",
+      "subSubfoco": "Oswaldo Cruz e Sanitarismo Campanhista",
+      "front": "Qual foi o tripé de doenças epidêmicas combatido diretamente por Oswaldo Cruz na DGSP (1903)?",
+      "back": "**Febre amarela**, **peste bubônica** e **varíola**.",
+      "commentary": "Cada doença teve estratégia específica: brigadas mata-mosquitos (febre amarela), desratização e soro de Manguinhos (peste) e vacinação antivariólica (varíola).",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0c411983-12c8-4d12-9733-8d57cc5d7183",
+        "0cc43036-0063-532b-ade2-2e59b5078657",
+        "126d1a1b-383e-4911-8bf1-ede725e79c75",
+        "13290438-9c40-4ee5-a40e-6982a8f115b7"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--periodo-colonial-ao-campanhismo--revolta-da-vacina-e-reforma-chagas",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Período Colonial ao Campanhismo",
+      "subSubfoco": "Revolta da Vacina e Reforma Chagas",
+      "front": "Em {{c1::1904}}, a aprovação da Lei da Vacinação Obrigatória contra a varíola somada às demolições urbanas (\"Bota-Abaixo\") desencadeou a Revolta da Vacina no Rio de Janeiro.",
+      "back": "**1904**",
+      "commentary": "A Revolta da Vacina expressou a resistência popular ao autoritarismo sanitário e à exclusão habitacional das reformas de Pereira Passos.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0c411983-12c8-4d12-9733-8d57cc5d7183",
+        "0cc43036-0063-532b-ade2-2e59b5078657",
+        "126d1a1b-383e-4911-8bf1-ede725e79c75",
+        "13290438-9c40-4ee5-a40e-6982a8f115b7"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--periodo-colonial-ao-campanhismo--revolta-da-vacina-e-reforma-chagas",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Período Colonial ao Campanhismo",
+      "subSubfoco": "Revolta da Vacina e Reforma Chagas",
+      "front": "Qual órgão federal foi criado pela Reforma Carlos Chagas em 1920 e qual mudança ela trouxe ao campanhismo?",
+      "back": "Criou o **DNSP (Departamento Nacional de Saúde Pública)**, ampliando a ação sanitária para o **interior rural** e incorporando **educação e propaganda sanitária**.",
+      "commentary": "Apesar de manter a estrutura verticalizada, a Reforma Carlos Chagas superou a restrição às capitais portuárias ao incluir endemias rurais e saúde materno-infantil.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0c411983-12c8-4d12-9733-8d57cc5d7183",
+        "0cc43036-0063-532b-ade2-2e59b5078657",
+        "126d1a1b-383e-4911-8bf1-ede725e79c75",
+        "13290438-9c40-4ee5-a40e-6982a8f115b7"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--periodo-colonial-ao-campanhismo--praticas-sanitarias-coloniais-e-imperiais",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Período Colonial ao Campanhismo",
+      "subSubfoco": "Práticas Sanitárias Coloniais e Imperiais",
+      "front": "Em {{c1::1850}}, diante de surtos de febre amarela e cólera no Império, foi criada a Junta Central de Higiene Pública.",
+      "back": "**1850**",
+      "commentary": "A Junta Central de Higiene Pública marcou a primeira tentativa de centralização das ações de vigilância portuária e higiene urbana no Império.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0c411983-12c8-4d12-9733-8d57cc5d7183",
+        "0cc43036-0063-532b-ade2-2e59b5078657",
+        "126d1a1b-383e-4911-8bf1-ede725e79c75",
+        "13290438-9c40-4ee5-a40e-6982a8f115b7"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--era-vargas-e-previdencia-inicial--lei-eloy-chaves-e-caixas-previdenciarias",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Era Vargas e Previdência Inicial",
+      "subSubfoco": "Lei Eloy Chaves e Caixas Previdenciárias",
+      "front": "Em {{c1::1923}}, a Lei Eloy Chaves (Decreto Legislativo nº 4.682) instituiu as Caixas de Aposentadoria e Pensões (CAPs), marco inicial da Previdência Social brasileira.",
+      "back": "**1923**",
+      "commentary": "As CAPs foram criadas inicialmente para trabalhadores de empresas ferroviárias, oferecendo aposentadoria, pensão e assistência médica aos segurados.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0112810f-3733-4ff6-8745-3e3c2b722273",
+        "01bdf14b-b4cf-4cb8-913a-9681e3f7c24e",
+        "029d65b2-6711-5731-8231-213169cf5828",
+        "054ee808-0635-418b-9c97-c18432101d51"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--era-vargas-e-previdencia-inicial--lei-eloy-chaves-e-caixas-previdenciarias",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Era Vargas e Previdência Inicial",
+      "subSubfoco": "Lei Eloy Chaves e Caixas Previdenciárias",
+      "front": "Como eram organizadas e geridas as CAPs criadas pela Lei Eloy Chaves (1923)?",
+      "back": "Organizadas **por empresa**, com **gestão privada/colegiada** (empregados e empregadores) e financiamento sem participação administrativa direta do Estado.",
+      "commentary": "Bancas frequentemente contrastam as CAPs (por empresa, gestão privada) com os IAPs da Era Vargas (por categoria profissional, gestão estatal).",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0112810f-3733-4ff6-8745-3e3c2b722273",
+        "01bdf14b-b4cf-4cb8-913a-9681e3f7c24e",
+        "029d65b2-6711-5731-8231-213169cf5828",
+        "054ee808-0635-418b-9c97-c18432101d51"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--era-vargas-e-previdencia-inicial--institutos-de-aposentadorias-por-categoria",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Era Vargas e Previdência Inicial",
+      "subSubfoco": "Institutos de Aposentadorias por Categoria",
+      "front": "Na Era Vargas (década de 1930), como se diferenciavam os IAPs em relação às antigas CAPs quanto à organização, gestão e financiamento?",
+      "back": "Os **IAPs** organizavam-se **por categoria profissional** em nível nacional, tinham **gestão estatal** (vinculada ao MTIC) e financiamento **tripartite** (União, patrões e empregados).",
+      "commentary": "Exemplos clássicos de IAPs incluem IAPM (marítimos, 1933), IAPC (comerciários), IAPI (industriários) e IAPETC.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0112810f-3733-4ff6-8745-3e3c2b722273",
+        "01bdf14b-b4cf-4cb8-913a-9681e3f7c24e",
+        "029d65b2-6711-5731-8231-213169cf5828",
+        "054ee808-0635-418b-9c97-c18432101d51"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--era-vargas-e-previdencia-inicial--institutos-de-aposentadorias-por-categoria",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Era Vargas e Previdência Inicial",
+      "subSubfoco": "Institutos de Aposentadorias por Categoria",
+      "front": "O que significa o conceito de \"cidadania regulada\" aplicado à assistência à saúde na Era Vargas?",
+      "back": "Significa que o direito à assistência médica previdenciária não era universal, mas condicionado ao **vínculo formal de trabalho** (carteira assinada e contribuição aos IAPs).",
+      "commentary": "Termo cunhado por Wanderley Guilherme dos Santos: quem não tinha emprego urbano regulamentado ficava excluído da rede previdenciária.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0112810f-3733-4ff6-8745-3e3c2b722273",
+        "01bdf14b-b4cf-4cb8-913a-9681e3f7c24e",
+        "029d65b2-6711-5731-8231-213169cf5828",
+        "054ee808-0635-418b-9c97-c18432101d51"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--era-vargas-e-previdencia-inicial--dualidade-saude-publica-e-previdenciaria",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Era Vargas e Previdência Inicial",
+      "subSubfoco": "Dualidade Saúde Pública e Previdenciária",
+      "front": "Como se dividia a dualidade institucional da saúde no Brasil entre os anos 1930 e 1960?",
+      "back": "O **MES/Ministério da Saúde** cuidava da **saúde pública coletiva e preventiva** (campanhas, endemias rurais e pobres sem carteira), enquanto o **MTIC/IAPs** cuidava da **assistência médica individual e curativa** dos trabalhadores formais.",
+      "commentary": "Essa separação histórica entre saúde pública (preventiva/coletiva) e medicina previdenciária (curativa/individual) só foi superada formalmente com a criação do SUS.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0112810f-3733-4ff6-8745-3e3c2b722273",
+        "01bdf14b-b4cf-4cb8-913a-9681e3f7c24e",
+        "029d65b2-6711-5731-8231-213169cf5828",
+        "054ee808-0635-418b-9c97-c18432101d51"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--era-vargas-e-previdencia-inicial--dualidade-saude-publica-e-previdenciaria",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Era Vargas e Previdência Inicial",
+      "subSubfoco": "Dualidade Saúde Pública e Previdenciária",
+      "front": "Em {{c1::1953}}, o Ministério da Saúde (MS) foi desmembrado do antigo Ministério da Educação e Saúde Pública (MES).",
+      "back": "**1953**",
+      "commentary": "Apesar da criação do MS em 1953, a maior parte dos recursos para assistência médico-hospitalar permaneceu no Ministério do Trabalho e nos IAPs.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0112810f-3733-4ff6-8745-3e3c2b722273",
+        "01bdf14b-b4cf-4cb8-913a-9681e3f7c24e",
+        "029d65b2-6711-5731-8231-213169cf5828",
+        "054ee808-0635-418b-9c97-c18432101d51"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--era-vargas-e-previdencia-inicial--dualidade-saude-publica-e-previdenciaria",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Era Vargas e Previdência Inicial",
+      "subSubfoco": "Dualidade Saúde Pública e Previdenciária",
+      "front": "Qual serviço criado em 1942 em parceria Brasil–EUA desenvolveu unidades integradas e saneamento no Norte e Nordeste durante o Estado Novo?",
+      "back": "O **SESP (Serviço Especial de Saúde Pública)**, posteriormente transformado em FSESP.",
+      "commentary": "O SESP nasceu durante a 2ª Guerra Mundial (acordo de Washington) para proteger regiões estratégicas (borracha e minérios), introduzindo modelo horizontalizado de postos de saúde.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0112810f-3733-4ff6-8745-3e3c2b722273",
+        "01bdf14b-b4cf-4cb8-913a-9681e3f7c24e",
+        "029d65b2-6711-5731-8231-213169cf5828",
+        "054ee808-0635-418b-9c97-c18432101d51"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--era-vargas-e-previdencia-inicial--institutos-de-aposentadorias-por-categoria",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Era Vargas e Previdência Inicial",
+      "subSubfoco": "Institutos de Aposentadorias por Categoria",
+      "front": "Qual foi o primeiro Instituto de Aposentadoria e Pensões criado na Era Vargas, em 1933?",
+      "back": "O **IAPM** (Instituto de Aposentadoria e Pensões dos Marítimos).",
+      "commentary": "O IAPM inaugurou o modelo nacional por categoria profissional em 1933, seguido por comerciários (IAPC), bancários (IAPB) e industriários (IAPI).",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0112810f-3733-4ff6-8745-3e3c2b722273",
+        "01bdf14b-b4cf-4cb8-913a-9681e3f7c24e",
+        "029d65b2-6711-5731-8231-213169cf5828",
+        "054ee808-0635-418b-9c97-c18432101d51"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--era-vargas-e-previdencia-inicial--dualidade-saude-publica-e-previdenciaria",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Era Vargas e Previdência Inicial",
+      "subSubfoco": "Dualidade Saúde Pública e Previdenciária",
+      "front": "Quais grupos populacionais dependiam exclusivamente das ações do Ministério da Saúde e da filantropia antes do SUS?",
+      "back": "Trabalhadores rurais, informais, desempregados e chamados **\"indigentes\"** sem vínculo formal com CAPs ou IAPs.",
+      "commentary": "Somente com o FUNRURAL (1971) o trabalhador rural obteve cobertura previdenciária limitada, mantendo-se a exclusão estrutural até 1988.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0112810f-3733-4ff6-8745-3e3c2b722273",
+        "01bdf14b-b4cf-4cb8-913a-9681e3f7c24e",
+        "029d65b2-6711-5731-8231-213169cf5828",
+        "054ee808-0635-418b-9c97-c18432101d51"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--regime-militar-e-modelo-privatista--unificacao-previdenciaria-estatal-no-inps",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Regime Militar e Modelo Privatista",
+      "subSubfoco": "Unificação Previdenciária Estatal no INPS",
+      "front": "Em {{c1::1966}}, o Decreto-Lei nº 72 unificou os seis IAPs existentes em uma única autarquia federal denominada INPS.",
+      "back": "**1966**",
+      "commentary": "A criação do INPS pelo regime militar centralizou os recursos previdenciários e eliminou a representação dos trabalhadores nos conselhos gestores.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "1dbb750d-3177-5a33-baf8-f9bae558f38a",
+        "2a02d65d-aaea-4a59-97b3-ed30aedfbf42",
+        "536b4450-711f-54a5-8792-76e9af24a0a2",
+        "5812bab5-bec1-44c8-81fb-c21fb8dd1163"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--regime-militar-e-modelo-privatista--criacao-do-inamps-e-privatizacao-hospitalar",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Regime Militar e Modelo Privatista",
+      "subSubfoco": "Criação do INAMPS e Privatização Hospitalar",
+      "front": "Em {{c1::1977}}, a criação do SINPAS desmembrou as funções do INPS e instituiu o INAMPS para gerir exclusivamente a assistência médica previdenciária.",
+      "back": "**1977**",
+      "commentary": "O INAMPS consolidou a separação institucional entre benefícios pecuniários (INPS) e assistência médica (INAMPS), priorizando a rede privada contratada.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "1dbb750d-3177-5a33-baf8-f9bae558f38a",
+        "2a02d65d-aaea-4a59-97b3-ed30aedfbf42",
+        "536b4450-711f-54a5-8792-76e9af24a0a2",
+        "5812bab5-bec1-44c8-81fb-c21fb8dd1163"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--regime-militar-e-modelo-privatista--criacao-do-inamps-e-privatizacao-hospitalar",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Regime Militar e Modelo Privatista",
+      "subSubfoco": "Criação do INAMPS e Privatização Hospitalar",
+      "front": "Qual era a lógica de remuneração e expansão hospitalar do modelo médico-assistencial privatista no INPS/INAMPS?",
+      "back": "Compra de serviços privados com pagamento por **unidade de serviço (US)** por procedimento isolado e subsídio público (FAS/CEF) para construção de hospitais privados.",
+      "commentary": "O pagamento por US gerou distorções graves, como estímulo a internações desnecessárias, cesarianas e fraudes, denunciadas na 8ª CNS.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "1dbb750d-3177-5a33-baf8-f9bae558f38a",
+        "2a02d65d-aaea-4a59-97b3-ed30aedfbf42",
+        "536b4450-711f-54a5-8792-76e9af24a0a2",
+        "5812bab5-bec1-44c8-81fb-c21fb8dd1163"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--regime-militar-e-modelo-privatista--unificacao-previdenciaria-estatal-no-inps",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Regime Militar e Modelo Privatista",
+      "subSubfoco": "Unificação Previdenciária Estatal no INPS",
+      "front": "Qual programa criado em 1971 estendeu pela primeira vez cobertura previdenciária e assistencial limitada aos trabalhadores rurais?",
+      "back": "O **PRORURAL / FUNRURAL** (Fundo de Assistência ao Trabalhador Rural).",
+      "commentary": "Embora tenha incorporado trabalhadores rurais, seus benefícios tinham valor e alcance inferiores aos dos segurados urbanos do INPS.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "1dbb750d-3177-5a33-baf8-f9bae558f38a",
+        "2a02d65d-aaea-4a59-97b3-ed30aedfbf42",
+        "536b4450-711f-54a5-8792-76e9af24a0a2",
+        "5812bab5-bec1-44c8-81fb-c21fb8dd1163"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--regime-militar-e-modelo-privatista--crise-financeira-da-medicina-previdenciaria",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Regime Militar e Modelo Privatista",
+      "subSubfoco": "Crise Financeira da Medicina Previdenciária",
+      "front": "Por que o modelo médico-assistencial previdenciário entrou em grave crise financeira no início da década de 1980?",
+      "back": "Pela **recessão econômica e desemprego** (queda da arrecadação sobre folha salarial) combinados à **explosão de custos hospitalares e fraudes** no pagamento por produção (US).",
+      "commentary": "A crise forçou medidas de contenção de gastos como o Plano CONASP (1982) e a implantação da AIH (Autorização de Internação Hospitalar).",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "1dbb750d-3177-5a33-baf8-f9bae558f38a",
+        "2a02d65d-aaea-4a59-97b3-ed30aedfbf42",
+        "536b4450-711f-54a5-8792-76e9af24a0a2",
+        "5812bab5-bec1-44c8-81fb-c21fb8dd1163"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--regime-militar-e-modelo-privatista--criacao-do-inamps-e-privatizacao-hospitalar",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Regime Militar e Modelo Privatista",
+      "subSubfoco": "Criação do INAMPS e Privatização Hospitalar",
+      "front": "Segundo Menicucci (2014), qual segmento privado cresceu paralelamente ao credenciamento hospitalar no regime militar via convênios-empresa?",
+      "back": "A **medicina de grupo** (operadoras privadas e cooperativas médicas), estimulada por subsídios e deduções fiscais.",
+      "commentary": "O crescimento das operadoras privadas criou interesses empresariais organizados que atuaram fortemente na Constituinte de 1988.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "1dbb750d-3177-5a33-baf8-f9bae558f38a",
+        "2a02d65d-aaea-4a59-97b3-ed30aedfbf42",
+        "536b4450-711f-54a5-8792-76e9af24a0a2",
+        "5812bab5-bec1-44c8-81fb-c21fb8dd1163"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--regime-militar-e-modelo-privatista--criacao-do-inamps-e-privatizacao-hospitalar",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Regime Militar e Modelo Privatista",
+      "subSubfoco": "Criação do INAMPS e Privatização Hospitalar",
+      "front": "Qual medida do Plano CONASP (1982) substituiu parcialmente o pagamento fragmentado por Unidade de Serviço (US) nas internações do INAMPS?",
+      "back": "A **AIH (Autorização de Internação Hospitalar)**, com pagamento prospectivo por procedimento/diagnóstico global.",
+      "commentary": "A AIH buscou conter fraudes e o superfaturamento de diárias e atos isolados no sistema hospitalar conveniado.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "1dbb750d-3177-5a33-baf8-f9bae558f38a",
+        "2a02d65d-aaea-4a59-97b3-ed30aedfbf42",
+        "536b4450-711f-54a5-8792-76e9af24a0a2",
+        "5812bab5-bec1-44c8-81fb-c21fb8dd1163"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--regime-militar-e-modelo-privatista--criacao-do-inamps-e-privatizacao-hospitalar",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Regime Militar e Modelo Privatista",
+      "subSubfoco": "Criação do INAMPS e Privatização Hospitalar",
+      "front": "Em {{c1::1993}}, pela Lei nº 8.689, o INAMPS foi formalmente extinto após a criação e regulamentação do SUS.",
+      "back": "**1993**",
+      "commentary": "Embora o SUS tenha sido criado na CF/88 e regulamentado em 1990, o INAMPS só foi extinto legalmente em 1993, com transferência patrimonial para o MS e entes subnacionais.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "1dbb750d-3177-5a33-baf8-f9bae558f38a",
+        "2a02d65d-aaea-4a59-97b3-ed30aedfbf42",
+        "536b4450-711f-54a5-8792-76e9af24a0a2",
+        "5812bab5-bec1-44c8-81fb-c21fb8dd1163"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--estrategias-de-transicao-pre-sus--interiorizacao-sanitaria-pelo-programa-piass",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Estratégias de Transição Pré-SUS",
+      "subSubfoco": "Interiorização Sanitária pelo Programa PIASS",
+      "front": "Em {{c1::1976}}, foi lançado o PIASS (Programa de Interiorização das Ações de Saúde e Saneamento), voltado inicialmente ao Nordeste rural.",
+      "back": "**1976**",
+      "commentary": "O PIASS foi pioneiro na expansão de cuidados primários simplificados, postos de saúde rurais e incorporação de agentes locais antes do SUS.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0446e44d-c9e9-566c-b5d2-224c5a2194c8",
+        "1b66ffdc-5890-56bb-ba3a-cf948787a888",
+        "235756b4-dc37-4789-95e8-69644b39c663",
+        "24c98913-03e8-47c7-9a5e-445812b9e2ff"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--estrategias-de-transicao-pre-sus--convenios-das-acoes-integradas-ais",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Estratégias de Transição Pré-SUS",
+      "subSubfoco": "Convênios das Ações Integradas AIS",
+      "front": "O que foram as Ações Integradas de Saúde (AIS), iniciadas em 1983/1984?",
+      "back": "Convênios entre **INAMPS, MS, MEC, estados e municípios** para repassar recursos previdenciários à rede pública básica, integrando prevenção e cura e criando comissões colegiadas (**CIS/CRIS/CLIS/CIMS**).",
+      "commentary": "As AIS romperam a exclusividade da compra do setor privado pelo INAMPS e ensaiaram a descentralização e a participação social.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0446e44d-c9e9-566c-b5d2-224c5a2194c8",
+        "1b66ffdc-5890-56bb-ba3a-cf948787a888",
+        "235756b4-dc37-4789-95e8-69644b39c663",
+        "24c98913-03e8-47c7-9a5e-445812b9e2ff"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--estrategias-de-transicao-pre-sus--convenios-das-acoes-integradas-ais",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Estratégias de Transição Pré-SUS",
+      "subSubfoco": "Convênios das Ações Integradas AIS",
+      "front": "Qual foi o posicionamento do Relatório Final da 8ª CNS (1986) sobre as Ações Integradas de Saúde (AIS)?",
+      "back": "Defendeu sua **reformulação imediata** para garantir efetivo controle social nas instâncias CIS/CRIS/CLIS/CIMS, **sem jamais usá-las como pretexto para protelar o SUS**.",
+      "commentary": "Esse ponto consta explicitamente no item 23 do Tema 2 do Relatório Final da 8ª CNS.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0446e44d-c9e9-566c-b5d2-224c5a2194c8",
+        "1b66ffdc-5890-56bb-ba3a-cf948787a888",
+        "235756b4-dc37-4789-95e8-69644b39c663",
+        "24c98913-03e8-47c7-9a5e-445812b9e2ff"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--estrategias-de-transicao-pre-sus--estadualizacao-e-transicao-pelo-suds",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Estratégias de Transição Pré-SUS",
+      "subSubfoco": "Estadualização e Transição pelo SUDS",
+      "front": "Em {{c1::1987}}, o Decreto nº 94.657 instituiu o SUDS (Sistema Unificado e Descentralizado de Saúde), promovendo a estadualização das unidades do INAMPS.",
+      "back": "**1987**",
+      "commentary": "O SUDS transferiu a gestão assistencial e financeira do INAMPS federal para as Secretarias Estaduais de Saúde, preparando a transição imediata para o SUS.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0446e44d-c9e9-566c-b5d2-224c5a2194c8",
+        "1b66ffdc-5890-56bb-ba3a-cf948787a888",
+        "235756b4-dc37-4789-95e8-69644b39c663",
+        "24c98913-03e8-47c7-9a5e-445812b9e2ff"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--estrategias-de-transicao-pre-sus--estadualizacao-e-transicao-pelo-suds",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Estratégias de Transição Pré-SUS",
+      "subSubfoco": "Estadualização e Transição pelo SUDS",
+      "front": "Qual a principal diferença de ênfase federativa entre o SUDS (1987) e o SUS regulamentado em 1990?",
+      "back": "O **SUDS** focou na **estadualização** (transferência do INAMPS para os Estados), enquanto o **SUS** consagrou a **descentralização com ênfase na municipalização**.",
+      "commentary": "Mesmo com ênfase estadual, o SUDS já adotava princípios pré-constitucionais de universalização e fim da exigência de vínculo previdenciário.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0446e44d-c9e9-566c-b5d2-224c5a2194c8",
+        "1b66ffdc-5890-56bb-ba3a-cf948787a888",
+        "235756b4-dc37-4789-95e8-69644b39c663",
+        "24c98913-03e8-47c7-9a5e-445812b9e2ff"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--estrategias-de-transicao-pre-sus--convenios-das-acoes-integradas-ais",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Estratégias de Transição Pré-SUS",
+      "subSubfoco": "Convênios das Ações Integradas AIS",
+      "front": "Quais siglas designavam as instâncias colegiadas interinstitucionais criadas nas AIS (1983/1984)?",
+      "back": "**CIS** (estadual), **CRIS** (regional), **CLIS** (local) e **CIMS** (municipal).",
+      "commentary": "Essas comissões serviram de embrião para os futuros Conselhos e Comissões Intergestores do SUS.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0446e44d-c9e9-566c-b5d2-224c5a2194c8",
+        "1b66ffdc-5890-56bb-ba3a-cf948787a888",
+        "235756b4-dc37-4789-95e8-69644b39c663",
+        "24c98913-03e8-47c7-9a5e-445812b9e2ff"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-da-saude-brasileira--estrategias-de-transicao-pre-sus--estadualizacao-e-transicao-pelo-suds",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_da_saude_brasileira",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História da Saúde Brasileira",
+      "subfoco": "Estratégias de Transição Pré-SUS",
+      "subSubfoco": "Estadualização e Transição pelo SUDS",
+      "front": "Qual sequência cronológica correta resume os programas e sistemas de transição pré-SUS no Brasil?",
+      "back": "**PIASS (1976) → Plano CONASP (1982) → AIS (1983/1984) → SUDS (1987) → SUS (CF/1988)**.",
+      "commentary": "Memorizar essa linha do tempo evita confusões clássicas em questões de múltipla escolha sobre a evolução institucional.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0446e44d-c9e9-566c-b5d2-224c5a2194c8",
+        "1b66ffdc-5890-56bb-ba3a-cf948787a888",
+        "235756b4-dc37-4789-95e8-69644b39c663",
+        "24c98913-03e8-47c7-9a5e-445812b9e2ff"
+      ]
+    }
+  ]
+}

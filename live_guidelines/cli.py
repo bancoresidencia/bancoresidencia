@@ -49,12 +49,10 @@ def get_status(staging_path: Path | None = None) -> dict[str, Any]:
     distinct_themes = conn.execute(
         "SELECT COUNT(DISTINCT especialidade || '|' || tema) FROM guideline_taxonomy_coverage"
     ).fetchone()[0]
-    distinct_focos = conn.execute(
-        "SELECT COUNT(DISTINCT especialidade || '|' || tema || '|' || foco) FROM guideline_taxonomy_coverage WHERE foco != ''"
-    ).fetchone()[0]
     conn.close()
 
     sched = query_schedule()
+    focus_coverage = audit_registry_coverage()
     return {
         "guidelines_by_priority": by_priority,
         "guidelines_by_status": by_status,
@@ -62,7 +60,8 @@ def get_status(staging_path: Path | None = None) -> dict[str, Any]:
         "guidelines_with_official_url": with_official_doc,
         "radar_notices_by_portal": radar_by_portal,
         "taxonomy_themes_covered": distinct_themes,
-        "taxonomy_focos_anchored": distinct_focos,
+        "taxonomy_focos_anchored": focus_coverage["anchored_focos"],
+        "taxonomy_focos_with_local_files": focus_coverage["focos_with_local_files"],
         "legacy_books_classified": legacy_cnt,
         "cascade_queue_parked": cascade_parked,
         "schedule_15d": {"installed": sched["installed"], "task_name": sched["task_name"]},
@@ -79,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("init", help="Inicializar banco local e semear cobertura 95/95 da Taxonomia v3 + acervo legado")
-    sub.add_parser("audit-coverage", help="Auditar cobertura de 100%% dos 95 temas e 786 focos da Taxonomia v3")
+    sub.add_parser("audit-coverage", help="Auditar âncoras por tema e fontes específicas por foco da Taxonomia v3")
 
     p_rad = sub.add_parser("radar", help="Varrer os 4 portais de notícias médicas (apenas gatilho -> links oficiais)")
     p_rad.add_argument("--since", default="2025-01-01", help="Data inicial (YYYY-MM-DD)")

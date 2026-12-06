@@ -412,11 +412,11 @@ async function produceChapterFlashcards(
 Baseie-se integralmente no capítulo abaixo e no mapa de calor de "${dossier.foco} > ${chapter.label}".
 
 REGRAS DE FORMATO DOS FLASHCARDS:
-1. **Pergunta Direta ou Cloze (`{{c1::...}}`):**
+1. **Pergunta Direta ou Cloze (\`{{c1::...}}\`):**
    - Use **pergunta clínica direta** para raciocínio, condutas, diferenciais e indicações/contraindicações (proibido incluir dicas entre parênteses entregando a resposta).
    - Quando houver **valores numéricos, pontos de corte, metas, doses, prazos ou escores** essenciais para decorar a partir do material, crie cartões no formato **Cloze**: coloque \`{{c1::valor exato}}\` na frase da \`front\` e o valor exato no \`back\` (ex.: front = "Na DBHA 2025, a meta pressórica geral no consultório é {{c1::< 130/80 mmHg}}.", back = "< 130/80 mmHg").
-2. **Verso (`back`):** resposta cirúrgica e direta, usando **negrito** apenas nos termos-chave (nunca no texto todo) e Unicode limpo (≥, ≤, °C, →).
-3. **Explicação Clínica (`commentary` — OBRIGATÓRIO em todos os cards):** 1 a 2 frases breves contextualizando o raciocínio clínico, fisiopatologia, exceção ou armadilha de prova ancorada na diretriz.
+2. **Verso (\`back\`):** resposta cirúrgica e direta, usando **negrito** apenas nos termos-chave (nunca no texto todo) e Unicode limpo (≥, ≤, °C, →).
+3. **Explicação Clínica (\`commentary\` — OBRIGATÓRIO em todos os cards):** 1 a 2 frases breves contextualizando o raciocínio clínico, fisiopatologia, exceção ou armadilha de prova ancorada na diretriz.
 
 Classifique CADA flashcard em:
 - "essential": Essencial (alta incidência no mapa de calor, conduta de primeira linha, critérios de "Isso vai cair!" ou "Armadilha na prova")
@@ -848,6 +848,47 @@ async function main(): Promise<void> {
             : null,
           status: targetStatus
         };
+
+  if (targetStatus === 'published') {
+    const activeNodeKeys = dossier.chapters
+      .filter((c) => c.questionCount > 0)
+      .map((c) => c.nodeKey);
+    if (activeNodeKeys.length > 0) {
+      const { data: insightRows, error: insErr } = await supabase
+        .from('focus_recurrence_insights')
+        .select('node_key, focus_explanation, how_it_charges, trap_alert')
+        .in('node_key', activeNodeKeys)
+        .eq('institution_key', '__ALL__');
+      if (insErr) {
+        throw new Error(`Erro ao validar focus_recurrence_insights antes da publicação: ${insErr.message}`);
+      }
+      const byNode = new Map(
+        (insightRows ?? []).map((r: { node_key: string; focus_explanation?: string; how_it_charges?: string; trap_alert?: string }) => [
+          r.node_key,
+          r,
+        ])
+      );
+      const missingOrWeak: string[] = [];
+      for (const ch of dossier.chapters.filter((c) => c.questionCount > 0)) {
+        const row = byNode.get(ch.nodeKey);
+        if (
+          !row ||
+          !row.focus_explanation ||
+          row.focus_explanation.trim().length < 40 ||
+          !row.focus_explanation.includes('**') ||
+          !row.how_it_charges ||
+          row.how_it_charges.trim().length < 20
+        ) {
+          missingOrWeak.push(ch.label);
+        }
+      }
+      if (missingOrWeak.length > 0) {
+        throw new Error(
+          `[GATE BLOQUEADO] Não é permitido publicar "${dossier.foco}" sem insights de recorrência completos (com **negrito** e lastro nas questões reais) em focus_recurrence_insights para os subfocos: ${missingOrWeak.join(', ')}. Execute/gere focus_recurrence_insights antes de publicar.`
+        );
+      }
+    }
+  }
 
   const { error: matErr } = await supabase
     .from('study_materials')

@@ -1,0 +1,911 @@
+{
+  "focusSlug": "medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao",
+  "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+  "bookMarkdown": "## 1. Prevenção Terciária Quaternária e Quinquenária\n\n### Prevenção Quaternária e Controle Iatrogênico (Marc Jamoulle)\n\nFormulada pelo médico de família belga **Marc Jamoulle** (1986/1995) e incorporada pela WONCA e pelo **Caderno de Atenção Primária nº 29 do Ministério da Saúde**, a **Prevenção Quaternária (P4)** é hoje o conceito preventivo de maior incidência nas provas de Residência Médica (ENARE, USP, Sírio-Libanês, UNESP, SUS-SP).\n\n- **Definição Canônica:** Ação realizada para **identificar um paciente ou população em risco de supermedicalização** (*overmedicalization*), protegê-lo de uma intervenção médica invasiva/desnecessária e sugerir procedimentos científica e eticamente aceitáveis (*primum non nocere*).\n- **Pilares Práticos na Atenção Primária à Saúde (APS):**\n  - **a) Combate ao Sobrediagnóstico (*Overdiagnosis*):** Detecção de alterações assintomáticas que jamais causariam sintomas ou morte durante a vida do paciente (ex.: microcarcinomas indolentes de tireoide ou próstata em rastreamentos oportunísticos fora de diretriz).\n  - **b) Combate ao Sobretratamento (*Overtreatment*) e Efeito Cascata:** Solicitar exames sem indicação (ex.: check-ups indiscriminados de imagem ou painel laboratorial amplo em assintomáticos) eleva **falsos-positivos**, disparando biópsias, cirurgias e ansiedade evitáveis.\n  - **c) Uso da Consulta como Ferramenta Terapêutica e Decisão Compartilhada:** Explicar os limites do rastreamento, evitar \"prescrição em cascata\" (prescrever novo fármaco para tratar efeito adverso de outro fármaco em idosos polimedicados) e aplicar os princípios do movimento *Choosing Wisely*.\n\n> [!IMPORTANT] Isso vai cair! Matriz 2×2 de Marc Jamoulle:\n> Jamoulle estruturou os níveis preventivos cruzando a percepção do **paciente** (sente-se bem vs. sente-se doente) com a percepção do **médico** (ausência de doença vs. presença de doença):\n> - **a) Primária:** Paciente sem doença + sente-se bem (prevenir adoecimento).\n> - **b) Secundária:** Paciente com doença + sente-se bem (detecção precoce/rastreamento).\n> - **c) Terciária:** Paciente com doença + sente-se doente (reduzir sequelas/reabilitar).\n> - **d) Quaternária:** Paciente **sem doença (ou com dúvida diagnóstica)** + **sente-se doente / demanda excessiva** → risco de iatrogenia e supermedicalização!\n\n### Reabilitação Funcional e Reinserção Social (Prevenção Terciária)\n\nA **Prevenção Terciária** atua na fase tardia da história natural da doença, quando o agravo já deixou **sequelas anatômicas, funcionais ou psicossociais**:\n\n- **Objetivo:** Maximizar a capacidade funcional remanescente, evitar agravamento de incapacidades e promover a reintegração familiar, laboral e comunitária.\n- **Exemplos Clássicos:** Fisioterapia motora após acidente vascular cerebral (AVC), reabilitação cardiovascular após infarto agudo do miocárdio, adaptação de próteses/órteses pós-amputação, terapia ocupacional e reabilitação psicossocial nos CAPS.\n\n### Prevenção Quinquenária e Saúde Profissional\n\nProposta inicialmente por **Thomas Kuehlein** e difundida no Brasil e em Portugal (Santos, 2014), a **Prevenção Quinquenária (P5)** reconhece que o cuidado seguro depende diretamente da higidez física e mental de quem cuida:\n\n- **Definição:** Prevenir o dano ao paciente atuando sobre o **profissional de saúde**, especialmente prevenindo e tratando a **síndrome de Burnout** (exaustão emocional, despersonalização e baixa realização profissional), sobrecarga assistencial e fadiga decisória.\n- **Aplicação em Prova:** Situações de médicos ou equipes da ESF submetidos a metas abusivas, excesso de carga horária, violência ocupacional ou adoecimento psíquico que levam a erros diagnósticos/prescritivos e desumanização do cuidado demandam **Prevenção Quinquenária**.\n\n```classification-explorer\n{\n  \"title\": \"Níveis de Prevenção: Da Primordial à Quinquenária\",\n  \"subtitle\": \"Explore o momento de atuação, o objetivo epidemiológico e os exemplos clássicos de prova\",\n  \"groups\": [\n    {\n      \"id\": \"p0-p1-p2\",\n      \"label\": \"Primordial, Primária e Secundária\",\n      \"badge\": \"Antes da Sequela\",\n      \"summary\": \"Atuam desde os determinantes estruturais até o diagnóstico precoce na fase subclínica.\",\n      \"items\": [\n        {\n          \"code\": \"Primordial\",\n          \"title\": \"Prevenção Primordial (Strasser)\",\n          \"description\": \"Evita a instalação de padrões sociais/ambientais que geram fatores de risco.\",\n          \"conduct\": \"Ex.: leis antifumo, tributação de ultraprocessados, ciclovias urbanas.\"\n        },\n        {\n          \"code\": \"Primária\",\n          \"title\": \"Prevenção Primária (Pré-Patogênico)\",\n          \"description\": \"Reduz a incidência mediante Promoção da Saúde e Proteção Específica.\",\n          \"conduct\": \"Ex.: vacinação, preservativos, PrEP, saneamento básico, ácido fólico.\"\n        },\n        {\n          \"code\": \"Secundária\",\n          \"title\": \"Prevenção Secundária (Patogênico)\",\n          \"description\": \"Reduz prevalência/letalidade via Diagnóstico Precoce (rastreamento) e Limitação da Incapacidade.\",\n          \"conduct\": \"Ex.: mamografia, Papanicolau/DNA-HPV, tratamento imediato de sífilis/TB.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"p3-p4-p5\",\n      \"label\": \"Terciária, Quaternária e Quinquenária\",\n      \"badge\": \"Reabilitação, Iatrogenia e Equipe\",\n      \"summary\": \"Focam em sequelas instaladas, proteção contra excessos médicos e saúde do cuidador.\",\n      \"items\": [\n        {\n          \"code\": \"Terciária\",\n          \"title\": \"Prevenção Terciária (Reabilitação)\",\n          \"description\": \"Reduz incapacidade residual e promove reinserção social em sequelas já estabelecidas.\",\n          \"conduct\": \"Ex.: fisioterapia pós-AVC, reabilitação cardíaca, órteses e próteses.\"\n        },\n        {\n          \"code\": \"Quaternária\",\n          \"title\": \"Prevenção Quaternária (Marc Jamoulle)\",\n          \"description\": \"Protege contra sobrediagnóstico, sobretratamento e iatrogenia por excesso médico.\",\n          \"conduct\": \"Ex.: evitar PSA/exames de corpo inteiro sem indicação; desprescrição.\"\n        },\n        {\n          \"code\": \"Quinquenária\",\n          \"title\": \"Prevenção Quinquenária\",\n          \"description\": \"Protege o paciente cuidando da saúde física e mental do profissional de saúde.\",\n          \"conduct\": \"Ex.: prevenção de Burnout, dimensionamento adequado de equipe e carga horária.\"\n        }\n      ]\n    }\n  ]\n}\n```\n\n---\n\n## 2. Paradigma de Leavell e Clark\n\n### Tríade Ecológica no Período Pré-Patogênico\n\nFormulado pelos sanitaristas norte-americanos **Hugh Rodman Leavell e E. Gurney Clark** (1965/1976), o paradigma da **História Natural das Doenças (HND)** descreve o curso completo de um agravo sem intervenção médica, dividindo-o em dois grandes períodos sequenciais:\n\n- **Período Pré-Patogênico (ou de Pré-Patogênese):** Ocorre no ambiente coletivo **antes do adoecimento individual**. É governado pela interação dinâmica dos três elementos da **Tríade Ecológica**:\n  - **a) Agente:** Fatores biológicos (vírus, bactérias), físicos (radiação, trauma), químicos (agrotóxicos) ou nutricionais.\n  - **b) Hospedeiro:** Características genéticas, idade, sexo, estado imunitário, hábitos e vulnerabilidades do indivíduo.\n  - **c) Meio Ambiente:** Fatores físicos (clima, saneamento), biológicos (vetores) e socioeconômicos (renda, moradia, trabalho).\n- **Nível Preventivo Correspondente:** Toda intervenção aplicada nesse período constitui **Prevenção Primária** (Promoção da Saúde e Proteção Específica).\n\n### Período Patogênico e Horizonte Clínico\n\nQuando a interação da tríade ecológica rompe o equilíbrio e provoca o **estímulo mórbido** no organismo, inicia-se o **Período Patogênico**, subdividido em etapas evolutivas:\n\n- **1. Interação Estímulo–Hospedeiro e Patogênese Precoce (Fase Subclínica):** O processo patológico já está instalado em nível celular, bioquímico ou tecidual, porém ainda é **assintomático**, situando-se **abaixo do horizonte clínico** (janela ideal para rastreamento / prevenção secundária).\n- **2. Horizonte Clínico:** Linha conceitual que separa a doença assintomática da manifestação dos **primeiros sinais e sintomas** perceptíveis pelo paciente ou pelo exame físico.\n- **3. Doença Avançada e Desfechos:** Após cruzar o horizonte clínico, o processo evolui para **cura**, **cronicidade**, **incapacidade/sequela** ou **óbito**.\n\n```clinical-scheme\n{\n  \"type\": \"timeline\",\n  \"title\": \"Linha do Tempo da História Natural das Doenças (Leavell & Clark)\",\n  \"subtitle\": \"Correlação entre períodos evolutivos, horizonte clínico e níveis preventivos\",\n  \"steps\": [\n    {\n      \"badge\": \"Pré-Patogênico\",\n      \"title\": \"Tríade Ecológica (Agente + Hospedeiro + Meio)\",\n      \"desc\": \"Indivíduo ainda sadio; atuação da Prevenção Primária (Promoção da Saúde e Proteção Específica).\"\n    },\n    {\n      \"badge\": \"Patogênico Subclínico\",\n      \"title\": \"Abaixo do Horizonte Clínico\",\n      \"desc\": \"Alterações teciduais assintomáticas; alvo do Diagnóstico Precoce / Rastreamento (Prevenção Secundária).\"\n    },\n    {\n      \"badge\": \"Horizonte Clínico\",\n      \"title\": \"Início dos Sinais e Sintomas\",\n      \"desc\": \"Transição para doença clínica manifesta; atuação da Limitação da Incapacidade (4º nível — Prevenção Secundária).\"\n    },\n    {\n      \"badge\": \"Desfecho / Sequela\",\n      \"title\": \"Cura, Cronicidade, Invalidez ou Óbito\",\n      \"desc\": \"Se houver sequela ou incapacidade residual, aplica-se a Prevenção Terciária (Reabilitação).\"\n    }\n  ]\n}\n```\n\n---\n\n## 3. Níveis Primário e Secundário Preventivos\n\n### Promoção Geral e Proteção Específica (Prevenção Primária)\n\nA **Prevenção Primária** visa impedir o surgimento da doença, **reduzindo a sua incidência**, e divide-se em dois níveis operacionais:\n\n- **1º Nível — Promoção da Saúde:** Ações amplas voltadas à melhoria das condições gerais de vida e bem-estar, **sem foco em uma doença isolada**. Baseia-se nos 5 campos da **Carta de Ottawa (1986)**: políticas públicas saudáveis, ambientes favoráveis, ação comunitária, habilidades pessoais (educação em saúde, alimentação saudável, prática regular de atividade física) e reorientação dos serviços de saúde.\n- **2º Nível — Proteção Específica:** Intervenções direcionadas a **prevenir agravos determinados** antes da infecção ou lesão. Exemplos clássicos: **imunizações (vacinação)**, fluoretação da água (cárie), uso de preservativo (ISTs), profilaxia pré-exposição (**PrEP** para HIV), suplementação periconcepcional de **ácido fólico** (defeitos de tubo neural), uso de capacete/cinto de segurança e Equipamentos de Proteção Individual (EPIs).\n\n### Diagnóstico Precoce, Rastreamento e Vieses (Caderno 29 MS & USPSTF 2025)\n\nO **3º nível de Leavell & Clark** (**Prevenção Secundária**) consiste no **Diagnóstico Precoce e Tratamento Prontamente Instituído**, visando detectar a doença na fase assintomática (abaixo do horizonte clínico) para reduzir letalidade, complicações e transmissão.\n\n- **Critérios de Wilson e Jungner (1968 — Caderno de Atenção Primária nº 29/MS):** Para instituir um rastreamento populacional (*screening*), exige-se:\n  - **a)** O problema de saúde deve ser relevante (alta morbimortalidade/prevalência).\n  - **b)** A história natural deve ser conhecida, com **fase latente ou pré-clínica detectável**.\n  - **c)** Deve existir teste diagnóstico sensível, seguro, aceitável pela população e com custo-efetividade favorável.\n  - **d)** Deve haver **tratamento eficaz e acessível** cujo início precoce melhore o prognóstico em relação ao diagnóstico sintomático.\n- **Vieses Clássicos em Estudos de Rastreamento (Caderno 29):**\n  - **a) Viés de Tempo de Antecipação (*Lead-Time Bias*):** O rastreamento antecipa a data do diagnóstico, dando a falsa impressão de maior sobrevida, mesmo que o momento do óbito não mude.\n  - **b) Viés de Duração (*Length Bias*):** Testes periódicos tendem a capturar tumores de **crescimento lento/indolente** (melhor prognóstico), deixando escapar tumores agressivos de intervalo rápido.\n\n#### Quadro Comparativo de Rastreamentos: Ministério da Saúde (Caderno 29/INCA) vs. USPSTF (Jan 2025)\n\n| Condição / Câncer | Ministério da Saúde / INCA (Brasil) | USPSTF Graus A e B (Atualização Jan 2025) |\n| :--- | :--- | :--- |\n| **Câncer de Mama** | Mamografia **bienal** dos **50 aos 69 anos** | Mamografia **bienal** dos **40 aos 74 anos (Grau B — 2024)** |\n| **Câncer do Colo do Útero** | **25 a 64 anos** (citologia trienal após 2 anuais negativas; transição para teste molecular DNA-HPV) | **21 a 65 anos (Grau A)**: citologia a cada 3 anos (21–29a); citologia 3/3a, hrHPV 5/5a ou co-teste 5/5a (30–65a) |\n| **Câncer Colorretal** | **50 a 75 anos** (PSOF anual/bienal, retossigmoidoscopia ou colonoscopia) | **45 a 75 anos**: **Grau A** (50–75a) e **Grau B** (45–49a) — PSOF/FIT, colonoscopia 10/10a, etc. |\n| **Câncer de Pulmão** | Sem rastreamento populacional universal no SUS | TC de tórax de baixa dose **anual** dos **50 aos 80 anos** em tabagistas/ex-tabagistas (**≥ 20 maços-ano**, ativos ou parou há < 15a — **Grau B**) |\n| **Aneurisma de Aorta Abdominal (AAA)** | Avaliação seletiva em grupos de risco | **USG abdominal único** em homens de **65 a 75 anos que já fumaram** (**Grau B**) |\n| **Pré-eclâmpsia (Gestantes)** | AAS baixa dose para alto risco | **AAS em baixa dose (81 mg/dia)** após **12 semanas** em gestantes de alto risco (**Grau B**) |\n| **HIV / Sífilis / Hep B e C** | Testagem na rotina, gestação e populações-chave | **HIV (15–65a, Grau A)**; **Hepatite C (18–79a, Grau B)**; **Sífilis e Hep B** em gestantes/alto risco (**Grau A/B**) |\n\n### Limitação da Incapacidade na Doença Sintomática (4º Nível)\n\n> [!WARNING] Armadilha Clássica de Prova (4º Nível de Leavell & Clark):\n> Na classificação original de **Leavell & Clark**, a **Limitação da Incapacidade (4º nível)** — conjunto de medidas clínicas para evitar complicações, progressão e sequelas quando a doença **já cruzou o horizonte clínico e tornou-se sintomática** (ex.: antibioticoterapia imediata na pneumonia, controle glicêmico intensivo no DM2 sintomático para evitar nefropatia, trombólise venosa no AVC isquêmico agudo) — pertence à **PREVENÇÃO SECUNDÁRIA**, e **não** à Terciária! A Prevenção Terciária inicia-se apenas no **5º nível (Reabilitação)**.\n\n---\n\n## 4. Estratégias Preventivas de Geoffrey Rose\n\n### Abordagem Clínica de Alto Risco vs. Estratégia Populacional (Geoffrey Rose)\n\nEm seu artigo seminal *Sick Individuals and Sick Populations* (1985), o epidemiologista britânico **Geoffrey Rose** demonstrou que existem duas formas complementares de prevenção cardiovascular e de agravos crônicos/infecciosos:\n\n1. **Abordagem Clínica de Alto Risco Individual:**\n   - **a) Mecanismo:** Rastreia a população para identificar e tratar apenas os indivíduos situados na **cauda extrema de risco** (ex.: pacientes com PA ≥ 160/100 mmHg, LDL muito elevado ou escore de risco cardiovascular alto).\n   - **b) Vantagens:** Intervenção proporcional ao risco, alta motivação do médico e do paciente e relação risco–benefício individual favorável.\n   - **c) Limitações:** Exige triagem contínua de toda a população (custo alto), atua de forma paliativa sem modificar as causas ambientais e apresenta **baixo impacto na redução total de eventos na população**, pois a maior parte absoluta dos infartos e AVCs ocorre na grande massa de pessoas com **risco baixo ou moderado**.\n2. **Estratégia Populacional:**\n   - **a) Mecanismo:** Intervém sobre os determinantes ambientais, culturais ou regulatórios para **deslocar toda a curva de distribuição** do fator de risco para valores mais baixos (ex.: legislação reduzindo o teor de sódio em alimentos industrializados, taxação de cigarros, vacinação coletiva, distanciamento social em epidemias).\n   - **b) Vantagens:** Elevado impacto na redução da carga global de doença sem depender de adesão individual contínua ou rastreamento prévio.\n\n### O Paradoxo Preventivo de Geoffrey Rose\n\n> [!TIP] Conceito-Chave de Prova (Paradoxo Preventivo):\n> **Paradoxo Preventivo:** *\"Uma medida preventiva que traz grandes benefícios para a população como um todo frequentemente oferece pouco benefício para cada indivíduo participante.\"*\n> **Exemplo Clássico:** Se toda a população reduzir em 2 mmHg sua pressão arterial média pela redução de sal nos alimentos, milhares de mortes por AVC/IAM serão evitadas no país, mas a probabilidade individual de um cidadão comum se beneficiar diretamente daquela pequena queda pressórica é baixa (o mesmo vale para uso de cinto de segurança ou vacinação de baixo risco individual).\n\n```diff-diagnosis\n{\n  \"title\": \"Estratégias Preventivas de Geoffrey Rose\",\n  \"subtitle\": \"Comparação entre Abordagem de Alto Risco Individual e Estratégia Populacional\",\n  \"entities\": [\n    {\n      \"name\": \"Abordagem de Alto Risco\",\n      \"badge\": \"Foco na Cauda da Curva\",\n      \"fields\": [\n        { \"label\": \"Alvo\", \"value\": \"Indivíduos suscetíveis acima de um ponto de corte clínico\" },\n        { \"label\": \"Impacto Coletivo\", \"value\": \"Limitado (não atinge a massa de risco moderado)\" },\n        { \"label\": \"Motivação e Adesão\", \"value\": \"Alta (paciente percebe benefício direto e imediato)\" },\n        { \"label\": \"Exemplo\", \"value\": \"Estatina e anti-hipertensivo para risco cardiovascular elevado\" }\n      ],\n      \"keyConduct\": \"Depende de rastreamento contínuo e tem excelente relação risco-benefício individual.\"\n    },\n    {\n      \"name\": \"Estratégia Populacional\",\n      \"badge\": \"Deslocamento de Toda a Curva\",\n      \"fields\": [\n        { \"label\": \"Alvo\", \"value\": \"Toda a população, independentemente do risco individual\" },\n        { \"label\": \"Impacto Coletivo\", \"value\": \"Radical (atua nas causas das taxas de incidência)\" },\n        { \"label\": \"Motivação e Adesão\", \"value\": \"Baixa percepção individual de ganho (Paradoxo Preventivo)\" },\n        { \"label\": \"Exemplo\", \"value\": \"Redução industrial de sódio, proibição de gordura trans, leis antifumo\" }\n      ],\n      \"keyConduct\": \"Exige ações intersetoriais e regulatórias; atenção a intervenções farmacológicas em massa pelo risco iatrogênico.\"\n    }\n  ]\n}\n```\n\n---\n\n## Referências\n\n- **Ministério da Saúde / WHO** (Referência Canônica) — *Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)* (diretriz principal)\n- **Ministério da Saúde** (Referência Canônica) — *Caderno de Atenção Primária nº 29 — Rastreamento (MS)* (diretriz complementar)\n- **Leavell HR, Clark EG** (1976) — *Medicina Preventiva* (McGraw-Hill — Paradigma da História Natural das Doenças)\n- **Jamoulle M** (1986/2015) — *Quaternary Prevention: First, Do Not Harm* (WONCA / Rev Bras Med Fam Comunidade)\n- **Kuehlein T; Santos JA** (2014) — *Prevenção Quinquenária: prevenir o dano ao paciente atuando sobre o profissional de saúde*\n- **Rose G** (1985/2008) — *Sick Individuals and Sick Populations* (International Journal of Epidemiology — Paradoxo Preventivo)",
+  "summaryMarkdown": "## 1. Prevenção Terciária Quaternária e Quinquenária\n\n### Prevenção Quaternária e Controle Iatrogênico (Marc Jamoulle)\n\nFormulada pelo médico de família belga **Marc Jamoulle** (1986/1995) e incorporada pela WONCA e pelo **Caderno de Atenção Primária nº 29 do Ministério da Saúde**, a **Prevenção Quaternária (P4)** é hoje o conceito preventivo de maior incidência nas provas de Residência Médica (ENARE, USP, Sírio-Libanês, UNESP, SUS-SP).\n\n- **Definição Canônica:** Ação realizada para **identificar um paciente ou população em risco de supermedicalização** (*overmedicalization*), protegê-lo de uma intervenção médica invasiva/desnecessária e sugerir procedimentos científica e eticamente aceitáveis (*primum non nocere*).\n- **Pilares Práticos na Atenção Primária à Saúde (APS):**\n  - **a) Combate ao Sobrediagnóstico (*Overdiagnosis*):** Detecção de alterações assintomáticas que jamais causariam sintomas ou morte durante a vida do paciente (ex.: microcarcinomas indolentes de tireoide ou próstata em rastreamentos oportunísticos fora de diretriz).\n  - **b) Combate ao Sobretratamento (*Overtreatment*) e Efeito Cascata:** Solicitar exames sem indicação (ex.: check-ups indiscriminados de imagem ou painel laboratorial amplo em assintomáticos) eleva **falsos-positivos**, disparando biópsias, cirurgias e ansiedade evitáveis.\n  - **c) Uso da Consulta como Ferramenta Terapêutica e Decisão Compartilhada:** Explicar os limites do rastreamento, evitar \"prescrição em cascata\" (prescrever novo fármaco para tratar efeito adverso de outro fármaco em idosos polimedicados) e aplicar os princípios do movimento *Choosing Wisely*.\n\n> [!IMPORTANT] Isso vai cair! Matriz 2×2 de Marc Jamoulle:\n> Jamoulle estruturou os níveis preventivos cruzando a percepção do **paciente** (sente-se bem vs. sente-se doente) com a percepção do **médico** (ausência de doença vs. presença de doença):\n> - **a) Primária:** Paciente sem doença + sente-se bem (prevenir adoecimento).\n> - **b) Secundária:** Paciente com doença + sente-se bem (detecção precoce/rastreamento).\n> - **c) Terciária:** Paciente com doença + sente-se doente (reduzir sequelas/reabilitar).\n> - **d) Quaternária:** Paciente **sem doença (ou com dúvida diagnóstica)** + **sente-se doente / demanda excessiva** → risco de iatrogenia e supermedicalização!\n\n### Reabilitação Funcional e Reinserção Social (Prevenção Terciária)\n\nA **Prevenção Terciária** atua na fase tardia da história natural da doença, quando o agravo já deixou **sequelas anatômicas, funcionais ou psicossociais**:\n\n- **Objetivo:** Maximizar a capacidade funcional remanescente, evitar agravamento de incapacidades e promover a reintegração familiar, laboral e comunitária.\n- **Exemplos Clássicos:** Fisioterapia motora após acidente vascular cerebral (AVC), reabilitação cardiovascular após infarto agudo do miocárdio, adaptação de próteses/órteses pós-amputação, terapia ocupacional e reabilitação psicossocial nos CAPS.\n\n### Prevenção Quinquenária e Saúde Profissional\n\nProposta inicialmente por **Thomas Kuehlein** e difundida no Brasil e em Portugal (Santos, 2014), a **Prevenção Quinquenária (P5)** reconhece que o cuidado seguro depende diretamente da higidez física e mental de quem cuida:\n\n- **Definição:** Prevenir o dano ao paciente atuando sobre o **profissional de saúde**, especialmente prevenindo e tratando a **síndrome de Burnout** (exaustão emocional, despersonalização e baixa realização profissional), sobrecarga assistencial e fadiga decisória.\n- **Aplicação em Prova:** Situações de médicos ou equipes da ESF submetidos a metas abusivas, excesso de carga horária, violência ocupacional ou adoecimento psíquico que levam a erros diagnósticos/prescritivos e desumanização do cuidado demandam **Prevenção Quinquenária**.\n\n```classification-explorer\n{\n  \"title\": \"Níveis de Prevenção: Da Primordial à Quinquenária\",\n  \"subtitle\": \"Explore o momento de atuação, o objetivo epidemiológico e os exemplos clássicos de prova\",\n  \"groups\": [\n    {\n      \"id\": \"p0-p1-p2\",\n      \"label\": \"Primordial, Primária e Secundária\",\n      \"badge\": \"Antes da Sequela\",\n      \"summary\": \"Atuam desde os determinantes estruturais até o diagnóstico precoce na fase subclínica.\",\n      \"items\": [\n        {\n          \"code\": \"Primordial\",\n          \"title\": \"Prevenção Primordial (Strasser)\",\n          \"description\": \"Evita a instalação de padrões sociais/ambientais que geram fatores de risco.\",\n          \"conduct\": \"Ex.: leis antifumo, tributação de ultraprocessados, ciclovias urbanas.\"\n        },\n        {\n          \"code\": \"Primária\",\n          \"title\": \"Prevenção Primária (Pré-Patogênico)\",\n          \"description\": \"Reduz a incidência mediante Promoção da Saúde e Proteção Específica.\",\n          \"conduct\": \"Ex.: vacinação, preservativos, PrEP, saneamento básico, ácido fólico.\"\n        },\n        {\n          \"code\": \"Secundária\",\n          \"title\": \"Prevenção Secundária (Patogênico)\",\n          \"description\": \"Reduz prevalência/letalidade via Diagnóstico Precoce (rastreamento) e Limitação da Incapacidade.\",\n          \"conduct\": \"Ex.: mamografia, Papanicolau/DNA-HPV, tratamento imediato de sífilis/TB.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"p3-p4-p5\",\n      \"label\": \"Terciária, Quaternária e Quinquenária\",\n      \"badge\": \"Reabilitação, Iatrogenia e Equipe\",\n      \"summary\": \"Focam em sequelas instaladas, proteção contra excessos médicos e saúde do cuidador.\",\n      \"items\": [\n        {\n          \"code\": \"Terciária\",\n          \"title\": \"Prevenção Terciária (Reabilitação)\",\n          \"description\": \"Reduz incapacidade residual e promove reinserção social em sequelas já estabelecidas.\",\n          \"conduct\": \"Ex.: fisioterapia pós-AVC, reabilitação cardíaca, órteses e próteses.\"\n        },\n        {\n          \"code\": \"Quaternária\",\n          \"title\": \"Prevenção Quaternária (Marc Jamoulle)\",\n          \"description\": \"Protege contra sobrediagnóstico, sobretratamento e iatrogenia por excesso médico.\",\n          \"conduct\": \"Ex.: evitar PSA/exames de corpo inteiro sem indicação; desprescrição.\"\n        },\n        {\n          \"code\": \"Quinquenária\",\n          \"title\": \"Prevenção Quinquenária\",\n          \"description\": \"Protege o paciente cuidando da saúde física e mental do profissional de saúde.\",\n          \"conduct\": \"Ex.: prevenção de Burnout, dimensionamento adequado de equipe e carga horária.\"\n        }\n      ]\n    }\n  ]\n}\n```\n\n---\n\n## 2. Paradigma de Leavell e Clark\n\n### Tríade Ecológica no Período Pré-Patogênico\n\nFormulado pelos sanitaristas norte-americanos **Hugh Rodman Leavell e E. Gurney Clark** (1965/1976), o paradigma da **História Natural das Doenças (HND)** descreve o curso completo de um agravo sem intervenção médica, dividindo-o em dois grandes períodos sequenciais:\n\n- **Período Pré-Patogênico (ou de Pré-Patogênese):** Ocorre no ambiente coletivo **antes do adoecimento individual**. É governado pela interação dinâmica dos três elementos da **Tríade Ecológica**:\n  - **a) Agente:** Fatores biológicos (vírus, bactérias), físicos (radiação, trauma), químicos (agrotóxicos) ou nutricionais.\n  - **b) Hospedeiro:** Características genéticas, idade, sexo, estado imunitário, hábitos e vulnerabilidades do indivíduo.\n  - **c) Meio Ambiente:** Fatores físicos (clima, saneamento), biológicos (vetores) e socioeconômicos (renda, moradia, trabalho).\n- **Nível Preventivo Correspondente:** Toda intervenção aplicada nesse período constitui **Prevenção Primária** (Promoção da Saúde e Proteção Específica).\n\n### Período Patogênico e Horizonte Clínico\n\nQuando a interação da tríade ecológica rompe o equilíbrio e provoca o **estímulo mórbido** no organismo, inicia-se o **Período Patogênico**, subdividido em etapas evolutivas:\n\n- **1. Interação Estímulo–Hospedeiro e Patogênese Precoce (Fase Subclínica):** O processo patológico já está instalado em nível celular, bioquímico ou tecidual, porém ainda é **assintomático**, situando-se **abaixo do horizonte clínico** (janela ideal para rastreamento / prevenção secundária).\n- **2. Horizonte Clínico:** Linha conceitual que separa a doença assintomática da manifestação dos **primeiros sinais e sintomas** perceptíveis pelo paciente ou pelo exame físico.\n- **3. Doença Avançada e Desfechos:** Após cruzar o horizonte clínico, o processo evolui para **cura**, **cronicidade**, **incapacidade/sequela** ou **óbito**.\n\n```clinical-scheme\n{\n  \"type\": \"timeline\",\n  \"title\": \"Linha do Tempo da História Natural das Doenças (Leavell & Clark)\",\n  \"subtitle\": \"Correlação entre períodos evolutivos, horizonte clínico e níveis preventivos\",\n  \"steps\": [\n    {\n      \"badge\": \"Pré-Patogênico\",\n      \"title\": \"Tríade Ecológica (Agente + Hospedeiro + Meio)\",\n      \"desc\": \"Indivíduo ainda sadio; atuação da Prevenção Primária (Promoção da Saúde e Proteção Específica).\"\n    },\n    {\n      \"badge\": \"Patogênico Subclínico\",\n      \"title\": \"Abaixo do Horizonte Clínico\",\n      \"desc\": \"Alterações teciduais assintomáticas; alvo do Diagnóstico Precoce / Rastreamento (Prevenção Secundária).\"\n    },\n    {\n      \"badge\": \"Horizonte Clínico\",\n      \"title\": \"Início dos Sinais e Sintomas\",\n      \"desc\": \"Transição para doença clínica manifesta; atuação da Limitação da Incapacidade (4º nível — Prevenção Secundária).\"\n    },\n    {\n      \"badge\": \"Desfecho / Sequela\",\n      \"title\": \"Cura, Cronicidade, Invalidez ou Óbito\",\n      \"desc\": \"Se houver sequela ou incapacidade residual, aplica-se a Prevenção Terciária (Reabilitação).\"\n    }\n  ]\n}\n```\n\n---\n\n## 3. Níveis Primário e Secundário Preventivos\n\n### Promoção Geral e Proteção Específica (Prevenção Primária)\n\nA **Prevenção Primária** visa impedir o surgimento da doença, **reduzindo a sua incidência**, e divide-se em dois níveis operacionais:\n\n- **1º Nível — Promoção da Saúde:** Ações amplas voltadas à melhoria das condições gerais de vida e bem-estar, **sem foco em uma doença isolada**. Baseia-se nos 5 campos da **Carta de Ottawa (1986)**: políticas públicas saudáveis, ambientes favoráveis, ação comunitária, habilidades pessoais (educação em saúde, alimentação saudável, prática regular de atividade física) e reorientação dos serviços de saúde.\n- **2º Nível — Proteção Específica:** Intervenções direcionadas a **prevenir agravos determinados** antes da infecção ou lesão. Exemplos clássicos: **imunizações (vacinação)**, fluoretação da água (cárie), uso de preservativo (ISTs), profilaxia pré-exposição (**PrEP** para HIV), suplementação periconcepcional de **ácido fólico** (defeitos de tubo neural), uso de capacete/cinto de segurança e Equipamentos de Proteção Individual (EPIs).\n\n### Diagnóstico Precoce, Rastreamento e Vieses (Caderno 29 MS & USPSTF 2025)\n\nO **3º nível de Leavell & Clark** (**Prevenção Secundária**) consiste no **Diagnóstico Precoce e Tratamento Prontamente Instituído**, visando detectar a doença na fase assintomática (abaixo do horizonte clínico) para reduzir letalidade, complicações e transmissão.\n\n- **Critérios de Wilson e Jungner (1968 — Caderno de Atenção Primária nº 29/MS):** Para instituir um rastreamento populacional (*screening*), exige-se:\n  - **a)** O problema de saúde deve ser relevante (alta morbimortalidade/prevalência).\n  - **b)** A história natural deve ser conhecida, com **fase latente ou pré-clínica detectável**.\n  - **c)** Deve existir teste diagnóstico sensível, seguro, aceitável pela população e com custo-efetividade favorável.\n  - **d)** Deve haver **tratamento eficaz e acessível** cujo início precoce melhore o prognóstico em relação ao diagnóstico sintomático.\n- **Vieses Clássicos em Estudos de Rastreamento (Caderno 29):**\n  - **a) Viés de Tempo de Antecipação (*Lead-Time Bias*):** O rastreamento antecipa a data do diagnóstico, dando a falsa impressão de maior sobrevida, mesmo que o momento do óbito não mude.\n  - **b) Viés de Duração (*Length Bias*):** Testes periódicos tendem a capturar tumores de **crescimento lento/indolente** (melhor prognóstico), deixando escapar tumores agressivos de intervalo rápido.\n\n#### Quadro Comparativo de Rastreamentos: Ministério da Saúde (Caderno 29/INCA) vs. USPSTF (Jan 2025)\n\n| Condição / Câncer | Ministério da Saúde / INCA (Brasil) | USPSTF Graus A e B (Atualização Jan 2025) |\n| :--- | :--- | :--- |\n| **Câncer de Mama** | Mamografia **bienal** dos **50 aos 69 anos** | Mamografia **bienal** dos **40 aos 74 anos (Grau B — 2024)** |\n| **Câncer do Colo do Útero** | **25 a 64 anos** (citologia trienal após 2 anuais negativas; transição para teste molecular DNA-HPV) | **21 a 65 anos (Grau A)**: citologia a cada 3 anos (21–29a); citologia 3/3a, hrHPV 5/5a ou co-teste 5/5a (30–65a) |\n| **Câncer Colorretal** | **50 a 75 anos** (PSOF anual/bienal, retossigmoidoscopia ou colonoscopia) | **45 a 75 anos**: **Grau A** (50–75a) e **Grau B** (45–49a) — PSOF/FIT, colonoscopia 10/10a, etc. |\n| **Câncer de Pulmão** | Sem rastreamento populacional universal no SUS | TC de tórax de baixa dose **anual** dos **50 aos 80 anos** em tabagistas/ex-tabagistas (**≥ 20 maços-ano**, ativos ou parou há < 15a — **Grau B**) |\n| **Aneurisma de Aorta Abdominal (AAA)** | Avaliação seletiva em grupos de risco | **USG abdominal único** em homens de **65 a 75 anos que já fumaram** (**Grau B**) |\n| **Pré-eclâmpsia (Gestantes)** | AAS baixa dose para alto risco | **AAS em baixa dose (81 mg/dia)** após **12 semanas** em gestantes de alto risco (**Grau B**) |\n| **HIV / Sífilis / Hep B e C** | Testagem na rotina, gestação e populações-chave | **HIV (15–65a, Grau A)**; **Hepatite C (18–79a, Grau B)**; **Sífilis e Hep B** em gestantes/alto risco (**Grau A/B**) |\n\n### Limitação da Incapacidade na Doença Sintomática (4º Nível)\n\n> [!WARNING] Armadilha Clássica de Prova (4º Nível de Leavell & Clark):\n> Na classificação original de **Leavell & Clark**, a **Limitação da Incapacidade (4º nível)** — conjunto de medidas clínicas para evitar complicações, progressão e sequelas quando a doença **já cruzou o horizonte clínico e tornou-se sintomática** (ex.: antibioticoterapia imediata na pneumonia, controle glicêmico intensivo no DM2 sintomático para evitar nefropatia, trombólise venosa no AVC isquêmico agudo) — pertence à **PREVENÇÃO SECUNDÁRIA**, e **não** à Terciária! A Prevenção Terciária inicia-se apenas no **5º nível (Reabilitação)**.\n\n---\n\n## 4. Estratégias Preventivas de Geoffrey Rose\n\n### Abordagem Clínica de Alto Risco vs. Estratégia Populacional (Geoffrey Rose)\n\nEm seu artigo seminal *Sick Individuals and Sick Populations* (1985), o epidemiologista britânico **Geoffrey Rose** demonstrou que existem duas formas complementares de prevenção cardiovascular e de agravos crônicos/infecciosos:\n\n1. **Abordagem Clínica de Alto Risco Individual:**\n   - **a) Mecanismo:** Rastreia a população para identificar e tratar apenas os indivíduos situados na **cauda extrema de risco** (ex.: pacientes com PA ≥ 160/100 mmHg, LDL muito elevado ou escore de risco cardiovascular alto).\n   - **b) Vantagens:** Intervenção proporcional ao risco, alta motivação do médico e do paciente e relação risco–benefício individual favorável.\n   - **c) Limitações:** Exige triagem contínua de toda a população (custo alto), atua de forma paliativa sem modificar as causas ambientais e apresenta **baixo impacto na redução total de eventos na população**, pois a maior parte absoluta dos infartos e AVCs ocorre na grande massa de pessoas com **risco baixo ou moderado**.\n2. **Estratégia Populacional:**\n   - **a) Mecanismo:** Intervém sobre os determinantes ambientais, culturais ou regulatórios para **deslocar toda a curva de distribuição** do fator de risco para valores mais baixos (ex.: legislação reduzindo o teor de sódio em alimentos industrializados, taxação de cigarros, vacinação coletiva, distanciamento social em epidemias).\n   - **b) Vantagens:** Elevado impacto na redução da carga global de doença sem depender de adesão individual contínua ou rastreamento prévio.\n\n### O Paradoxo Preventivo de Geoffrey Rose\n\n> [!TIP] Conceito-Chave de Prova (Paradoxo Preventivo):\n> **Paradoxo Preventivo:** *\"Uma medida preventiva que traz grandes benefícios para a população como um todo frequentemente oferece pouco benefício para cada indivíduo participante.\"*\n> **Exemplo Clássico:** Se toda a população reduzir em 2 mmHg sua pressão arterial média pela redução de sal nos alimentos, milhares de mortes por AVC/IAM serão evitadas no país, mas a probabilidade individual de um cidadão comum se beneficiar diretamente daquela pequena queda pressórica é baixa (o mesmo vale para uso de cinto de segurança ou vacinação de baixo risco individual).\n\n```diff-diagnosis\n{\n  \"title\": \"Estratégias Preventivas de Geoffrey Rose\",\n  \"subtitle\": \"Comparação entre Abordagem de Alto Risco Individual e Estratégia Populacional\",\n  \"entities\": [\n    {\n      \"name\": \"Abordagem de Alto Risco\",\n      \"badge\": \"Foco na Cauda da Curva\",\n      \"fields\": [\n        { \"label\": \"Alvo\", \"value\": \"Indivíduos suscetíveis acima de um ponto de corte clínico\" },\n        { \"label\": \"Impacto Coletivo\", \"value\": \"Limitado (não atinge a massa de risco moderado)\" },\n        { \"label\": \"Motivação e Adesão\", \"value\": \"Alta (paciente percebe benefício direto e imediato)\" },\n        { \"label\": \"Exemplo\", \"value\": \"Estatina e anti-hipertensivo para risco cardiovascular elevado\" }\n      ],\n      \"keyConduct\": \"Depende de rastreamento contínuo e tem excelente relação risco-benefício individual.\"\n    },\n    {\n      \"name\": \"Estratégia Populacional\",\n      \"badge\": \"Deslocamento de Toda a Curva\",\n      \"fields\": [\n        { \"label\": \"Alvo\", \"value\": \"Toda a população, independentemente do risco individual\" },\n        { \"label\": \"Impacto Coletivo\", \"value\": \"Radical (atua nas causas das taxas de incidência)\" },\n        { \"label\": \"Motivação e Adesão\", \"value\": \"Baixa percepção individual de ganho (Paradoxo Preventivo)\" },\n        { \"label\": \"Exemplo\", \"value\": \"Redução industrial de sódio, proibição de gordura trans, leis antifumo\" }\n      ],\n      \"keyConduct\": \"Exige ações intersetoriais e regulatórias; atenção a intervenções farmacológicas em massa pelo risco iatrogênico.\"\n    }\n  ]\n}\n```\n\n---\n\n## Referências\n\n- **Ministério da Saúde / WHO** (Referência Canônica) — *Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)* (diretriz principal)\n- **Ministério da Saúde** (Referência Canônica) — *Caderno de Atenção Primária nº 29 — Rastreamento (MS)* (diretriz complementar)\n- **Leavell HR, Clark EG** (1976) — *Medicina Preventiva* (McGraw-Hill — Paradigma da História Natural das Doenças)\n- **Jamoulle M** (1986/2015) — *Quaternary Prevention: First, Do Not Harm* (WONCA / Rev Bras Med Fam Comunidade)\n- **Kuehlein T; Santos JA** (2014) — *Prevenção Quinquenária: prevenir o dano ao paciente atuando sobre o profissional de saúde*\n- **Rose G** (1985/2008) — *Sick Individuals and Sick Populations* (International Journal of Epidemiology — Paradoxo Preventivo)",
+  "compactSummaryMarkdown": "## 1. Prevenção Terciária, Quaternária e Quinquenária\n\n- **Prevenção Terciária (Reabilitação):** Reduz incapacidades residuais e promove reinserção social após doença clínica/sequela instalada (fisioterapia pós-AVC, reabilitação pós-IAM, terapia ocupacional).\n- **Prevenção Quaternária (Marc Jamoulle):** Evita iatrogenia, **sobrediagnóstico**, **sobretratamento** e efeito cascata em pacientes submetidos a excesso intervencionista (ex.: não rastrear câncer de próstata indiscriminadamente em idosos frágeis; desprescrição na polifarmácia).\n- **Prevenção Quinquenária:** Previne danos assistenciais cuidando da **saúde física e mental do profissional de saúde** (prevenção de **Burnout**, jornadas seguras e suporte institucional).\n\n---\n\n## 2. Paradigma de Leavell e Clark\n\n- **Período Pré-Patogênico:** Interação entre **Tríade Ecológica** (**Agente**, **Hospedeiro** e **Meio Ambiente**) antes da instalação do processo mórbido no organismo.\n- **Período Patogênico:** Inicia-se na interação estímulo-hospedeiro em fase **subclínica/assintomática**, cruza o **Horizonte Clínico** (início de sinais e sintomas) e evolui para cura, cronicidade, sequela ou óbito.\n- **Críticas Contemporâneas:** A Saúde Coletiva (ex.: Arouca, *O Dilema Preventivista*) critica a **linearidade biológico-ecológica** por naturalizar determinantes sociais e econômicos e negligenciar a iatrogenia.\n\n---\n\n## 3. Níveis Primário e Secundário + Rastreamento (Caderno 29 & USPSTF 2025)\n\n| Nível de Prevenção | Período de Leavell & Clark | Subníveis Clássicos | Exemplos Clássicos de Prova |\n| :--- | :--- | :--- | :--- |\n| **Primordial** (Strasser) | Pré-fator de risco | Evitar surgimento de fatores de risco | Políticas antitabaco, redução de sódio industrial |\n| **Primária** | **Pré-Patogênico** | 1) Promoção da Saúde<br>2) Proteção Específica | 1) Saneamento, atividade física<br>2) Vacinas, preservativo, PrEP, ácido fólico |\n| **Secundária** | **Patogênico** | 3) Diagnóstico Precoce + Tto Imediato<br>4) Limitação da Incapacidade | 3) Mamografia, Papanicolau/DNA-HPV, sangue oculto<br>4) ATB na pneumonia, controle glicêmico no DM |\n| **Terciária** | Patogênico tardio / Sequela | 5) Reabilitação | Fisioterapia pós-AVC, próteses, reabilitação pós-IAM |\n| **Quaternária** (Jamoulle) | Qualquer fase | Controle da iatrogenia | Evitar exames sem evidência, desprescrição |\n| **Quinquenária** | Processo de trabalho | Saúde do profissional | Prevenção de Burnout da equipe |\n\n- **Vieses de Rastreamento (Caderno 29 MS):** **Viés de tempo de antecipação (*lead-time bias*)** (antecipa o diagnóstico sem adiar o óbito) e **viés de duração (*length bias*)** (rastreia preferencialmente tumores indolentes de crescimento lento).\n\n---\n\n## 4. Estratégias Preventivas de Geoffrey Rose\n\n- **Estratégia de Alto Risco Individual:** Intervém apenas nos indivíduos no extremo superior da curva de risco (ex.: estatina para dislipidemia grave). Alta motivação, mas **baixo impacto populacional** (a maioria dos eventos ocorre na massa de risco moderado).\n- **Estratégia Populacional:** Desloca toda a distribuição do fator de risco (ex.: redução do sal em pães, vacinação universal). Máximo impacto coletivo.\n- **Paradoxo Preventivo:** Uma medida preventiva com **grande benefício para a população** costuma gerar **pequeno benefício individual** para cada pessoa participante.",
+  "keyPoints": [
+    "**História Natural da Doença (Leavell & Clark):** Divide-se em **Período Pré-Patogênico** (interação Agente–Hospedeiro–Meio Ambiente antes da doença) e **Período Patogênico** (subclínico até o **horizonte clínico**, seguido de fase clínica e desfecho).",
+    "**Prevenção Primária (Período Pré-Patogênico — reduz incidência):** Compreende o 1º nível (**Promoção da Saúde**, ex.: saneamento, educação, Carta de Ottawa) e o 2º nível (**Proteção Específica**, ex.: vacinação, preservativo, ácido fólico).",
+    "**Prevenção Secundária (Período Patogênico — reduz prevalência/letalidade):** Compreende o 3º nível (**Diagnóstico Precoce e Tratamento Imediato**, ex.: rastreamentos/screening) e, na divisão original de Leavell & Clark, o 4º nível (**Limitação da Incapacidade** na doença sintomática).",
+    "**Prevenção Terciária (5º nível — Reabilitação):** Atua sobre sequelas já estabelecidas visando **reabilitação funcional e reinserção social** (ex.: fisioterapia pós-AVC, órteses, reabilitação cardíaca).",
+    "**Prevenção Quaternária (Marc Jamoulle):** Identifica indivíduos em risco de **supermedicalização / iatrogenia**, protegendo-os contra **sobrediagnóstico (*overdiagnosis*)**, **sobretratamento (*overtreatment*)** e cascatas diagnósticas desnecessárias.",
+    "**Prevenção Quinquenária:** Protege o paciente contra danos prevenindo o **esgotamento e adoecimento do profissional de saúde** (combate à síndrome de **Burnout**, sobrecarga laboral e fadiga decisória).",
+    "**Rastreamento (Caderno 29 MS vs. USPSTF 2025):** Todo programa de *screening* deve atender aos **Critérios de Wilson & Jungner**. Atenção às divergências de corte: mama (**50–69 anos bienal** no MS/INCA vs. **40–74 anos bienal Grau B** na USPSTF 2024/2025) e CCR (**45–75 anos Grau A/B** na USPSTF).",
+    "**Estratégias de Geoffrey Rose e Paradoxo Preventivo:** A estratégia **populacional** desloca toda a curva de risco (maior impacto coletivo); o **Paradoxo Preventivo** ensina que medidas de enorme benefício coletivo oferecem benefício individual pequeno a cada participante."
+  ],
+  "inlineBlocks": [
+    {
+      "id": "qblock-sec-1-prevencao-terciaria-quaternaria-e-quinquenaria",
+      "type": "questions",
+      "sectionId": "sec-1-prevencao-terciaria-quaternaria-e-quinquenaria",
+      "title": "Pratique: Prevenção Terciária Quaternária e Quinquenária",
+      "description": "Resolva 10 questões de residência sobre Prevenção Terciária Quaternária e Quinquenária.",
+      "questionIds": [
+        "0027a6d3-3eb6-427c-8388-00d1177737b4",
+        "004dcb1a-807d-4ad1-b681-cfffcbbf92dd",
+        "01404b11-1c79-4ee9-a500-b3887ec6489c",
+        "019f6806-0182-4cb4-ae6a-79fbfdabccce",
+        "0228166d-ae5c-4702-8f82-f47e61d08eff",
+        "029dc9f0-48f1-45c8-b1ef-c918e46276c4",
+        "02f66134-7a1a-4796-bea7-ce5d04518cc3",
+        "0300b4a3-88be-4c74-b6bd-fdeeed9d17fc",
+        "03c8cea6-f11e-57f1-a54d-04bad0d12bf3",
+        "03e92f3e-8d1b-49e9-9e2c-35b20a4b4012"
+      ]
+    },
+    {
+      "id": "qblock-sec-2-paradigma-de-leavell-e-clark",
+      "type": "questions",
+      "sectionId": "sec-2-paradigma-de-leavell-e-clark",
+      "title": "Pratique: Paradigma de Leavell e Clark",
+      "description": "Resolva 10 questões de residência sobre Paradigma de Leavell e Clark.",
+      "questionIds": [
+        "02834ca8-9aa8-4d28-9be4-395e05de5215",
+        "098f5a92-38bc-41cc-8935-abf3ca69bf2e",
+        "0a6af8e2-f31d-4ec7-beb8-adf8f91e8bf3",
+        "0ecae082-7774-5a1b-94bb-71273ab7683e",
+        "18bd735b-06ed-59c8-919e-1271d8dd16ec",
+        "1bcd6c71-5e6b-5725-8df2-06ef5590ef89",
+        "1c023693-3f41-4587-8ca6-c074230d5f02",
+        "21162c23-06fb-482a-b39a-707b4b68ac54",
+        "2b176b59-802d-5c0b-8431-3a86e880fbd3",
+        "2d9e6383-08ad-5356-99ba-4e4d8fcc96aa"
+      ]
+    },
+    {
+      "id": "qblock-sec-3-niveis-primario-e-secundario-preventivos",
+      "type": "questions",
+      "sectionId": "sec-3-niveis-primario-e-secundario-preventivos",
+      "title": "Pratique: Níveis Primário e Secundário Preventivos",
+      "description": "Resolva 10 questões de residência sobre Níveis Primário e Secundário Preventivos.",
+      "questionIds": [
+        "039de17d-d058-5725-a26a-aad34bd17599",
+        "042f0cb4-ac46-45fe-945a-8145f766b9f0",
+        "04a1dc6c-e334-4ab6-8090-67505be4bfba",
+        "04e9dadd-e0e1-4f74-a63a-26accc749f9f",
+        "05435aa1-dcb5-5e93-a6b7-84baecde6f67",
+        "05d84f65-76fd-43d7-9964-2507e0eb61d1",
+        "0620670d-fe72-4e7c-8a8f-9caf5de9b89e",
+        "069199de-c21c-5edb-9d44-130c8169009e",
+        "06c0c589-5db9-47eb-a660-f2e4670e58ab",
+        "0700c57b-94e1-46a9-9085-9de06913b3e7"
+      ]
+    },
+    {
+      "id": "qblock-sec-4-estrategias-preventivas-de-geoffrey-rose",
+      "type": "questions",
+      "sectionId": "sec-4-estrategias-preventivas-de-geoffrey-rose",
+      "title": "Pratique: Estratégias Preventivas de Geoffrey Rose",
+      "description": "Resolva 10 questões de residência sobre Estratégias Preventivas de Geoffrey Rose.",
+      "questionIds": [
+        "0803cd3e-c647-4aba-acb5-f7eb224b7be7",
+        "2fda6c7d-f993-5f23-a6e3-a5a11740fcec",
+        "4411ad3d-24e7-4f91-a5d7-6cfd82fb7a1b",
+        "4fe9f6d3-a8fa-482c-a979-995c22f2da8a",
+        "5ca93d28-2c00-4ecd-b3fa-78aef277be3e",
+        "63da339e-9299-524f-b513-5bd94db6fa74",
+        "64ea64b5-0c64-41e9-a232-5e0af11e1ae6",
+        "656b116d-2726-5cb5-9dca-cb670e8bb330",
+        "7010f8d8-6483-4f71-bed2-8ba8cf17106b",
+        "7462ecae-6cf6-43e0-b4e3-370c19a4610e"
+      ]
+    }
+  ],
+  "linkedQuestionIds": [
+    "0027a6d3-3eb6-427c-8388-00d1177737b4",
+    "004dcb1a-807d-4ad1-b681-cfffcbbf92dd",
+    "01404b11-1c79-4ee9-a500-b3887ec6489c",
+    "019f6806-0182-4cb4-ae6a-79fbfdabccce",
+    "0228166d-ae5c-4702-8f82-f47e61d08eff",
+    "029dc9f0-48f1-45c8-b1ef-c918e46276c4",
+    "02f66134-7a1a-4796-bea7-ce5d04518cc3",
+    "0300b4a3-88be-4c74-b6bd-fdeeed9d17fc",
+    "03c8cea6-f11e-57f1-a54d-04bad0d12bf3",
+    "03e92f3e-8d1b-49e9-9e2c-35b20a4b4012",
+    "02834ca8-9aa8-4d28-9be4-395e05de5215",
+    "098f5a92-38bc-41cc-8935-abf3ca69bf2e",
+    "0a6af8e2-f31d-4ec7-beb8-adf8f91e8bf3",
+    "0ecae082-7774-5a1b-94bb-71273ab7683e",
+    "18bd735b-06ed-59c8-919e-1271d8dd16ec",
+    "1bcd6c71-5e6b-5725-8df2-06ef5590ef89",
+    "1c023693-3f41-4587-8ca6-c074230d5f02",
+    "21162c23-06fb-482a-b39a-707b4b68ac54",
+    "2b176b59-802d-5c0b-8431-3a86e880fbd3",
+    "2d9e6383-08ad-5356-99ba-4e4d8fcc96aa",
+    "039de17d-d058-5725-a26a-aad34bd17599",
+    "042f0cb4-ac46-45fe-945a-8145f766b9f0",
+    "04a1dc6c-e334-4ab6-8090-67505be4bfba",
+    "04e9dadd-e0e1-4f74-a63a-26accc749f9f",
+    "05435aa1-dcb5-5e93-a6b7-84baecde6f67",
+    "05d84f65-76fd-43d7-9964-2507e0eb61d1",
+    "0620670d-fe72-4e7c-8a8f-9caf5de9b89e",
+    "069199de-c21c-5edb-9d44-130c8169009e",
+    "06c0c589-5db9-47eb-a660-f2e4670e58ab",
+    "0700c57b-94e1-46a9-9085-9de06913b3e7",
+    "0803cd3e-c647-4aba-acb5-f7eb224b7be7",
+    "2fda6c7d-f993-5f23-a6e3-a5a11740fcec",
+    "4411ad3d-24e7-4f91-a5d7-6cfd82fb7a1b",
+    "4fe9f6d3-a8fa-482c-a979-995c22f2da8a",
+    "5ca93d28-2c00-4ecd-b3fa-78aef277be3e",
+    "63da339e-9299-524f-b513-5bd94db6fa74",
+    "64ea64b5-0c64-41e9-a232-5e0af11e1ae6",
+    "656b116d-2726-5cb5-9dca-cb670e8bb330",
+    "7010f8d8-6483-4f71-bed2-8ba8cf17106b",
+    "7462ecae-6cf6-43e0-b4e3-370c19a4610e"
+  ],
+  "submaterials": [
+    {
+      "nodeKey": "l4::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--prevencao-terciaria-quaternaria-e-quinquenaria",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "chapterOrder": 1,
+      "title": "Prevenção Terciária Quaternária e Quinquenária",
+      "subtitle": "304 questões mapeadas · Prevenção Quaternária e Controle Iatrogênico · Reabilitação Funcional e Reinserção Social · Prevenção Quinquenária e Saúde Profissional",
+      "incidenceTier": "medium",
+      "priorityScore": 35.97,
+      "questionCount": 304,
+      "estimatedMinutes": 10,
+      "summarySnippet": "Prevenção Terciária (reabilitação), Prevenção Quaternária de Marc Jamoulle (combate ao sobrediagnóstico e efeito cascata) e Prevenção Quinquenária (saúde do profissional e Burnout).",
+      "keyPoints": [
+        "A **Prevenção Quaternária (Marc Jamoulle)** é o sub-subfoco mais cobrado: protege indivíduos contra **supermedicalização, sobrediagnóstico, sobretratamento e iatrogenia**.",
+        "A **Prevenção Terciária** foca na **reabilitação funcional e reinserção social** após sequelas ou incapacidades instaladas.",
+        "A **Prevenção Quinquenária** previne danos ao paciente por meio da proteção à saúde do profissional de saúde (combate à síndrome de **Burnout**)."
+      ],
+      "markdownContent": "### Prevenção Quaternária e Controle Iatrogênico (Marc Jamoulle)\n\nFormulada pelo médico de família belga **Marc Jamoulle** (1986/1995) e incorporada pela WONCA e pelo **Caderno de Atenção Primária nº 29 do Ministério da Saúde**, a **Prevenção Quaternária (P4)** é hoje o conceito preventivo de maior incidência nas provas de Residência Médica (ENARE, USP, Sírio-Libanês, UNESP, SUS-SP).\n\n- **Definição Canônica:** Ação realizada para **identificar um paciente ou população em risco de supermedicalização** (*overmedicalization*), protegê-lo de uma intervenção médica invasiva/desnecessária e sugerir procedimentos científica e eticamente aceitáveis (*primum non nocere*).\n- **Pilares Práticos na Atenção Primária à Saúde (APS):**\n  - **a) Combate ao Sobrediagnóstico (*Overdiagnosis*):** Detecção de alterações assintomáticas que jamais causariam sintomas ou morte durante a vida do paciente (ex.: microcarcinomas indolentes de tireoide ou próstata em rastreamentos oportunísticos fora de diretriz).\n  - **b) Combate ao Sobretratamento (*Overtreatment*) e Efeito Cascata:** Solicitar exames sem indicação (ex.: check-ups indiscriminados de imagem ou painel laboratorial amplo em assintomáticos) eleva **falsos-positivos**, disparando biópsias, cirurgias e ansiedade evitáveis.\n  - **c) Uso da Consulta como Ferramenta Terapêutica e Decisão Compartilhada:** Explicar os limites do rastreamento, evitar \"prescrição em cascata\" (prescrever novo fármaco para tratar efeito adverso de outro fármaco em idosos polimedicados) e aplicar os princípios do movimento *Choosing Wisely*.\n\n> [!IMPORTANT] Isso vai cair! Matriz 2×2 de Marc Jamoulle:\n> Jamoulle estruturou os níveis preventivos cruzando a percepção do **paciente** (sente-se bem vs. sente-se doente) com a percepção do **médico** (ausência de doença vs. presença de doença):\n> - **a) Primária:** Paciente sem doença + sente-se bem (prevenir adoecimento).\n> - **b) Secundária:** Paciente com doença + sente-se bem (detecção precoce/rastreamento).\n> - **c) Terciária:** Paciente com doença + sente-se doente (reduzir sequelas/reabilitar).\n> - **d) Quaternária:** Paciente **sem doença (ou com dúvida diagnóstica)** + **sente-se doente / demanda excessiva** → risco de iatrogenia e supermedicalização!\n\n### Reabilitação Funcional e Reinserção Social (Prevenção Terciária)\n\nA **Prevenção Terciária** atua na fase tardia da história natural da doença, quando o agravo já deixou **sequelas anatômicas, funcionais ou psicossociais**:\n\n- **Objetivo:** Maximizar a capacidade funcional remanescente, evitar agravamento de incapacidades e promover a reintegração familiar, laboral e comunitária.\n- **Exemplos Clássicos:** Fisioterapia motora após acidente vascular cerebral (AVC), reabilitação cardiovascular após infarto agudo do miocárdio, adaptação de próteses/órteses pós-amputação, terapia ocupacional e reabilitação psicossocial nos CAPS.\n\n### Prevenção Quinquenária e Saúde Profissional\n\nProposta inicialmente por **Thomas Kuehlein** e difundida no Brasil e em Portugal (Santos, 2014), a **Prevenção Quinquenária (P5)** reconhece que o cuidado seguro depende diretamente da higidez física e mental de quem cuida:\n\n- **Definição:** Prevenir o dano ao paciente atuando sobre o **profissional de saúde**, especialmente prevenindo e tratando a **síndrome de Burnout** (exaustão emocional, despersonalização e baixa realização profissional), sobrecarga assistencial e fadiga decisória.\n- **Aplicação em Prova:** Situações de médicos ou equipes da ESF submetidos a metas abusivas, excesso de carga horária, violência ocupacional ou adoecimento psíquico que levam a erros diagnósticos/prescritivos e desumanização do cuidado demandam **Prevenção Quinquenária**.\n\n```classification-explorer\n{\n  \"title\": \"Níveis de Prevenção: Da Primordial à Quinquenária\",\n  \"subtitle\": \"Explore o momento de atuação, o objetivo epidemiológico e os exemplos clássicos de prova\",\n  \"groups\": [\n    {\n      \"id\": \"p0-p1-p2\",\n      \"label\": \"Primordial, Primária e Secundária\",\n      \"badge\": \"Antes da Sequela\",\n      \"summary\": \"Atuam desde os determinantes estruturais até o diagnóstico precoce na fase subclínica.\",\n      \"items\": [\n        {\n          \"code\": \"Primordial\",\n          \"title\": \"Prevenção Primordial (Strasser)\",\n          \"description\": \"Evita a instalação de padrões sociais/ambientais que geram fatores de risco.\",\n          \"conduct\": \"Ex.: leis antifumo, tributação de ultraprocessados, ciclovias urbanas.\"\n        },\n        {\n          \"code\": \"Primária\",\n          \"title\": \"Prevenção Primária (Pré-Patogênico)\",\n          \"description\": \"Reduz a incidência mediante Promoção da Saúde e Proteção Específica.\",\n          \"conduct\": \"Ex.: vacinação, preservativos, PrEP, saneamento básico, ácido fólico.\"\n        },\n        {\n          \"code\": \"Secundária\",\n          \"title\": \"Prevenção Secundária (Patogênico)\",\n          \"description\": \"Reduz prevalência/letalidade via Diagnóstico Precoce (rastreamento) e Limitação da Incapacidade.\",\n          \"conduct\": \"Ex.: mamografia, Papanicolau/DNA-HPV, tratamento imediato de sífilis/TB.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"p3-p4-p5\",\n      \"label\": \"Terciária, Quaternária e Quinquenária\",\n      \"badge\": \"Reabilitação, Iatrogenia e Equipe\",\n      \"summary\": \"Focam em sequelas instaladas, proteção contra excessos médicos e saúde do cuidador.\",\n      \"items\": [\n        {\n          \"code\": \"Terciária\",\n          \"title\": \"Prevenção Terciária (Reabilitação)\",\n          \"description\": \"Reduz incapacidade residual e promove reinserção social em sequelas já estabelecidas.\",\n          \"conduct\": \"Ex.: fisioterapia pós-AVC, reabilitação cardíaca, órteses e próteses.\"\n        },\n        {\n          \"code\": \"Quaternária\",\n          \"title\": \"Prevenção Quaternária (Marc Jamoulle)\",\n          \"description\": \"Protege contra sobrediagnóstico, sobretratamento e iatrogenia por excesso médico.\",\n          \"conduct\": \"Ex.: evitar PSA/exames de corpo inteiro sem indicação; desprescrição.\"\n        },\n        {\n          \"code\": \"Quinquenária\",\n          \"title\": \"Prevenção Quinquenária\",\n          \"description\": \"Protege o paciente cuidando da saúde física e mental do profissional de saúde.\",\n          \"conduct\": \"Ex.: prevenção de Burnout, dimensionamento adequado de equipe e carga horária.\"\n        }\n      ]\n    }\n  ]\n}\n```",
+      "inlineBlock": {
+        "id": "qblock-sec-1-prevencao-terciaria-quaternaria-e-quinquenaria",
+        "type": "questions",
+        "sectionId": "sec-1-prevencao-terciaria-quaternaria-e-quinquenaria",
+        "title": "Pratique: Prevenção Terciária Quaternária e Quinquenária",
+        "description": "Resolva 10 questões de residência sobre Prevenção Terciária Quaternária e Quinquenária.",
+        "questionIds": [
+          "0027a6d3-3eb6-427c-8388-00d1177737b4",
+          "004dcb1a-807d-4ad1-b681-cfffcbbf92dd",
+          "01404b11-1c79-4ee9-a500-b3887ec6489c",
+          "019f6806-0182-4cb4-ae6a-79fbfdabccce",
+          "0228166d-ae5c-4702-8f82-f47e61d08eff",
+          "029dc9f0-48f1-45c8-b1ef-c918e46276c4",
+          "02f66134-7a1a-4796-bea7-ce5d04518cc3",
+          "0300b4a3-88be-4c74-b6bd-fdeeed9d17fc",
+          "03c8cea6-f11e-57f1-a54d-04bad0d12bf3",
+          "03e92f3e-8d1b-49e9-9e2c-35b20a4b4012"
+        ]
+      }
+    },
+    {
+      "nodeKey": "l4::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--paradigma-de-leavell-e-clark",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "chapterOrder": 2,
+      "title": "Paradigma de Leavell e Clark",
+      "subtitle": "96 questões mapeadas · Tríade Ecológica no Período Pré-Patogênico · Período Patogênico e Horizonte Clínico · Críticas Contemporâneas à Linearidade Biológica",
+      "incidenceTier": "low",
+      "priorityScore": 9.79,
+      "questionCount": 96,
+      "estimatedMinutes": 8,
+      "summarySnippet": "Modelo da História Natural das Doenças de Leavell e Clark (1965/1976): tríade ecológica pré-patogênica, fase subclínica, horizonte clínico e críticas contemporâneas da Saúde Coletiva.",
+      "keyPoints": [
+        "A História Natural da Doença divide-se em dois períodos sequenciais: **Período Pré-Patogênico** (ou pré-patológico) e **Período Patogênico**.",
+        "No **Período Pré-Patogênico** ocorre a interação entre a **Tríade Ecológica** (**Agente, Hospedeiro e Meio Ambiente**) antes do estímulo produzir doença no indivíduo.",
+        "O **Horizonte Clínico** marca o limiar entre a fase **subclínica/assintomática** e o surgimento dos **primeiros sinais e sintomas clínicos**.",
+        "A Saúde Coletiva critica a **linearidade biológico-ecológica** do modelo por reduzir as determinações sociais históricas a um \"meio ambiente\" neutro."
+      ],
+      "markdownContent": "### Tríade Ecológica no Período Pré-Patogênico\n\nFormulado pelos sanitaristas norte-americanos **Hugh Rodman Leavell e E. Gurney Clark** (1965/1976), o paradigma da **História Natural das Doenças (HND)** descreve o curso completo de um agravo sem intervenção médica, dividindo-o em dois grandes períodos sequenciais:\n\n- **Período Pré-Patogênico (ou de Pré-Patogênese):** Ocorre no ambiente coletivo **antes do adoecimento individual**. É governado pela interação dinâmica dos três elementos da **Tríade Ecológica**:\n  - **a) Agente:** Fatores biológicos (vírus, bactérias), físicos (radiação, trauma), químicos (agrotóxicos) ou nutricionais.\n  - **b) Hospedeiro:** Características genéticas, idade, sexo, estado imunitário, hábitos e vulnerabilidades do indivíduo.\n  - **c) Meio Ambiente:** Fatores físicos (clima, saneamento), biológicos (vetores) e socioeconômicos (renda, moradia, trabalho).\n- **Nível Preventivo Correspondente:** Toda intervenção aplicada nesse período constitui **Prevenção Primária** (Promoção da Saúde e Proteção Específica).\n\n### Período Patogênico e Horizonte Clínico\n\nQuando a interação da tríade ecológica rompe o equilíbrio e provoca o **estímulo mórbido** no organismo, inicia-se o **Período Patogênico**, subdividido em etapas evolutivas:\n\n- **1. Interação Estímulo–Hospedeiro e Patogênese Precoce (Fase Subclínica):** O processo patológico já está instalado em nível celular, bioquímico ou tecidual, porém ainda é **assintomático**, situando-se **abaixo do horizonte clínico** (janela ideal para rastreamento / prevenção secundária).\n- **2. Horizonte Clínico:** Linha conceitual que separa a doença assintomática da manifestação dos **primeiros sinais e sintomas** perceptíveis pelo paciente ou pelo exame físico.\n- **3. Doença Avançada e Desfechos:** Após cruzar o horizonte clínico, o processo evolui para **cura**, **cronicidade**, **incapacidade/sequela** ou **óbito**.\n\n```clinical-scheme\n{\n  \"type\": \"timeline\",\n  \"title\": \"Linha do Tempo da História Natural das Doenças (Leavell & Clark)\",\n  \"subtitle\": \"Correlação entre períodos evolutivos, horizonte clínico e níveis preventivos\",\n  \"steps\": [\n    {\n      \"badge\": \"Pré-Patogênico\",\n      \"title\": \"Tríade Ecológica (Agente + Hospedeiro + Meio)\",\n      \"desc\": \"Indivíduo ainda sadio; atuação da Prevenção Primária (Promoção da Saúde e Proteção Específica).\"\n    },\n    {\n      \"badge\": \"Patogênico Subclínico\",\n      \"title\": \"Abaixo do Horizonte Clínico\",\n      \"desc\": \"Alterações teciduais assintomáticas; alvo do Diagnóstico Precoce / Rastreamento (Prevenção Secundária).\"\n    },\n    {\n      \"badge\": \"Horizonte Clínico\",\n      \"title\": \"Início dos Sinais e Sintomas\",\n      \"desc\": \"Transição para doença clínica manifesta; atuação da Limitação da Incapacidade (4º nível — Prevenção Secundária).\"\n    },\n    {\n      \"badge\": \"Desfecho / Sequela\",\n      \"title\": \"Cura, Cronicidade, Invalidez ou Óbito\",\n      \"desc\": \"Se houver sequela ou incapacidade residual, aplica-se a Prevenção Terciária (Reabilitação).\"\n    }\n  ]\n}\n```",
+      "inlineBlock": {
+        "id": "qblock-sec-2-paradigma-de-leavell-e-clark",
+        "type": "questions",
+        "sectionId": "sec-2-paradigma-de-leavell-e-clark",
+        "title": "Pratique: Paradigma de Leavell e Clark",
+        "description": "Resolva 10 questões de residência sobre Paradigma de Leavell e Clark.",
+        "questionIds": [
+          "02834ca8-9aa8-4d28-9be4-395e05de5215",
+          "098f5a92-38bc-41cc-8935-abf3ca69bf2e",
+          "0a6af8e2-f31d-4ec7-beb8-adf8f91e8bf3",
+          "0ecae082-7774-5a1b-94bb-71273ab7683e",
+          "18bd735b-06ed-59c8-919e-1271d8dd16ec",
+          "1bcd6c71-5e6b-5725-8df2-06ef5590ef89",
+          "1c023693-3f41-4587-8ca6-c074230d5f02",
+          "21162c23-06fb-482a-b39a-707b4b68ac54",
+          "2b176b59-802d-5c0b-8431-3a86e880fbd3",
+          "2d9e6383-08ad-5356-99ba-4e4d8fcc96aa"
+        ]
+      }
+    },
+    {
+      "nodeKey": "l4::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--niveis-primario-e-secundario-preventivos",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "chapterOrder": 3,
+      "title": "Níveis Primário e Secundário Preventivos",
+      "subtitle": "319 questões mapeadas · Promoção Geral e Proteção Específica · Diagnóstico Precoce e Tratamento Imediato · Limitação da Incapacidade na Doença Sintomática",
+      "incidenceTier": "medium",
+      "priorityScore": 35.78,
+      "questionCount": 319,
+      "estimatedMinutes": 11,
+      "summarySnippet": "Prevenção Primária (Promoção vs. Proteção Específica), Prevenção Secundária (Diagnóstico Precoce, Limitação da Incapacidade), Wilson & Jungner, vieses de rastreamento, Caderno 29 MS e USPSTF Jan 2025.",
+      "keyPoints": [
+        "Na **Prevenção Primária**, distingue-se **Promoção da Saúde** (medidas gerais inespecíficas, Carta de Ottawa) de **Proteção Específica** (medidas dirigidas a agravos definidos, como vacinas e preservativos).",
+        "**Pegadinha Clássica de Leavell & Clark:** A **Limitação da Incapacidade** (4º nível, tratar doença sintomática para evitar sequelas) integra a **Prevenção Secundária**, e não a Terciária!",
+        "Os **Critérios de Wilson e Jungner (1968)** no Caderno 29 regem quando um programa de **rastreamento** é justificável; atenção ao **viés de tempo de antecipação** e ao **viés de duração**.",
+        "Na comparação **MS/INCA vs. USPSTF (Jan 2025)**: mama (**50–69 bienal** no MS vs. **40–74 bienal Grau B** na USPSTF); CCR (**45–75 Grau A/B** USPSTF); colo uterino (**25–64** MS vs. **21–65** USPSTF); pulmão (**50–80 anos, ≥ 20 maços-ano Grau B**)."
+      ],
+      "markdownContent": "### Promoção Geral e Proteção Específica (Prevenção Primária)\n\nA **Prevenção Primária** visa impedir o surgimento da doença, **reduzindo a sua incidência**, e divide-se em dois níveis operacionais:\n\n- **1º Nível — Promoção da Saúde:** Ações amplas voltadas à melhoria das condições gerais de vida e bem-estar, **sem foco em uma doença isolada**. Baseia-se nos 5 campos da **Carta de Ottawa (1986)**: políticas públicas saudáveis, ambientes favoráveis, ação comunitária, habilidades pessoais (educação em saúde, alimentação saudável, prática regular de atividade física) e reorientação dos serviços de saúde.\n- **2º Nível — Proteção Específica:** Intervenções direcionadas a **prevenir agravos determinados** antes da infecção ou lesão. Exemplos clássicos: **imunizações (vacinação)**, fluoretação da água (cárie), uso de preservativo (ISTs), profilaxia pré-exposição (**PrEP** para HIV), suplementação periconcepcional de **ácido fólico** (defeitos de tubo neural), uso de capacete/cinto de segurança e Equipamentos de Proteção Individual (EPIs).\n\n### Diagnóstico Precoce, Rastreamento e Vieses (Caderno 29 MS & USPSTF 2025)\n\nO **3º nível de Leavell & Clark** (**Prevenção Secundária**) consiste no **Diagnóstico Precoce e Tratamento Prontamente Instituído**, visando detectar a doença na fase assintomática (abaixo do horizonte clínico) para reduzir letalidade, complicações e transmissão.\n\n- **Critérios de Wilson e Jungner (1968 — Caderno de Atenção Primária nº 29/MS):** Para instituir um rastreamento populacional (*screening*), exige-se:\n  - **a)** O problema de saúde deve ser relevante (alta morbimortalidade/prevalência).\n  - **b)** A história natural deve ser conhecida, com **fase latente ou pré-clínica detectável**.\n  - **c)** Deve existir teste diagnóstico sensível, seguro, aceitável pela população e com custo-efetividade favorável.\n  - **d)** Deve haver **tratamento eficaz e acessível** cujo início precoce melhore o prognóstico em relação ao diagnóstico sintomático.\n- **Vieses Clássicos em Estudos de Rastreamento (Caderno 29):**\n  - **a) Viés de Tempo de Antecipação (*Lead-Time Bias*):** O rastreamento antecipa a data do diagnóstico, dando a falsa impressão de maior sobrevida, mesmo que o momento do óbito não mude.\n  - **b) Viés de Duração (*Length Bias*):** Testes periódicos tendem a capturar tumores de **crescimento lento/indolente** (melhor prognóstico), deixando escapar tumores agressivos de intervalo rápido.\n\n#### Quadro Comparativo de Rastreamentos: Ministério da Saúde (Caderno 29/INCA) vs. USPSTF (Jan 2025)\n\n| Condição / Câncer | Ministério da Saúde / INCA (Brasil) | USPSTF Graus A e B (Atualização Jan 2025) |\n| :--- | :--- | :--- |\n| **Câncer de Mama** | Mamografia **bienal** dos **50 aos 69 anos** | Mamografia **bienal** dos **40 aos 74 anos (Grau B — 2024)** |\n| **Câncer do Colo do Útero** | **25 a 64 anos** (citologia trienal após 2 anuais negativas; transição para teste molecular DNA-HPV) | **21 a 65 anos (Grau A)**: citologia a cada 3 anos (21–29a); citologia 3/3a, hrHPV 5/5a ou co-teste 5/5a (30–65a) |\n| **Câncer Colorretal** | **50 a 75 anos** (PSOF anual/bienal, retossigmoidoscopia ou colonoscopia) | **45 a 75 anos**: **Grau A** (50–75a) e **Grau B** (45–49a) — PSOF/FIT, colonoscopia 10/10a, etc. |\n| **Câncer de Pulmão** | Sem rastreamento populacional universal no SUS | TC de tórax de baixa dose **anual** dos **50 aos 80 anos** em tabagistas/ex-tabagistas (**≥ 20 maços-ano**, ativos ou parou há < 15a — **Grau B**) |\n| **Aneurisma de Aorta Abdominal (AAA)** | Avaliação seletiva em grupos de risco | **USG abdominal único** em homens de **65 a 75 anos que já fumaram** (**Grau B**) |\n| **Pré-eclâmpsia (Gestantes)** | AAS baixa dose para alto risco | **AAS em baixa dose (81 mg/dia)** após **12 semanas** em gestantes de alto risco (**Grau B**) |\n| **HIV / Sífilis / Hep B e C** | Testagem na rotina, gestação e populações-chave | **HIV (15–65a, Grau A)**; **Hepatite C (18–79a, Grau B)**; **Sífilis e Hep B** em gestantes/alto risco (**Grau A/B**) |\n\n### Limitação da Incapacidade na Doença Sintomática (4º Nível)\n\n> [!WARNING] Armadilha Clássica de Prova (4º Nível de Leavell & Clark):\n> Na classificação original de **Leavell & Clark**, a **Limitação da Incapacidade (4º nível)** — conjunto de medidas clínicas para evitar complicações, progressão e sequelas quando a doença **já cruzou o horizonte clínico e tornou-se sintomática** (ex.: antibioticoterapia imediata na pneumonia, controle glicêmico intensivo no DM2 sintomático para evitar nefropatia, trombólise venosa no AVC isquêmico agudo) — pertence à **PREVENÇÃO SECUNDÁRIA**, e **não** à Terciária! A Prevenção Terciária inicia-se apenas no **5º nível (Reabilitação)**.",
+      "inlineBlock": {
+        "id": "qblock-sec-3-niveis-primario-e-secundario-preventivos",
+        "type": "questions",
+        "sectionId": "sec-3-niveis-primario-e-secundario-preventivos",
+        "title": "Pratique: Níveis Primário e Secundário Preventivos",
+        "description": "Resolva 10 questões de residência sobre Níveis Primário e Secundário Preventivos.",
+        "questionIds": [
+          "039de17d-d058-5725-a26a-aad34bd17599",
+          "042f0cb4-ac46-45fe-945a-8145f766b9f0",
+          "04a1dc6c-e334-4ab6-8090-67505be4bfba",
+          "04e9dadd-e0e1-4f74-a63a-26accc749f9f",
+          "05435aa1-dcb5-5e93-a6b7-84baecde6f67",
+          "05d84f65-76fd-43d7-9964-2507e0eb61d1",
+          "0620670d-fe72-4e7c-8a8f-9caf5de9b89e",
+          "069199de-c21c-5edb-9d44-130c8169009e",
+          "06c0c589-5db9-47eb-a660-f2e4670e58ab",
+          "0700c57b-94e1-46a9-9085-9de06913b3e7"
+        ]
+      }
+    },
+    {
+      "nodeKey": "l4::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--estrategias-preventivas-de-geoffrey-rose",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "chapterOrder": 4,
+      "title": "Estratégias Preventivas de Geoffrey Rose",
+      "subtitle": "31 questões mapeadas · Abordagem Clínica de Alto Risco Individual · Estratégia Populacional e Paradoxo Preventivo",
+      "incidenceTier": "low",
+      "priorityScore": 2.72,
+      "questionCount": 31,
+      "estimatedMinutes": 7,
+      "summarySnippet": "Estratégias Preventivas de Geoffrey Rose (1985): comparação entre Abordagem de Alto Risco Individual e Estratégia Populacional, além do clássico Paradoxo Preventivo.",
+      "keyPoints": [
+        "A **Abordagem de Alto Risco** foca nos indivíduos da cauda extrema da distribuição de risco; tem alta motivação individual, mas **baixo impacto populacional**.",
+        "A **Estratégia Populacional** busca deslocar **toda a curva de distribuição** do fator de risco para a esquerda, gerando grande redução na incidência coletiva.",
+        "**Paradoxo Preventivo de Geoffrey Rose:** Uma medida preventiva que traz **grande benefício à população** frequentemente oferece **pequeno benefício a cada indivíduo participante**."
+      ],
+      "markdownContent": "### Abordagem Clínica de Alto Risco vs. Estratégia Populacional (Geoffrey Rose)\n\nEm seu artigo seminal *Sick Individuals and Sick Populations* (1985), o epidemiologista britânico **Geoffrey Rose** demonstrou que existem duas formas complementares de prevenção cardiovascular e de agravos crônicos/infecciosos:\n\n1. **Abordagem Clínica de Alto Risco Individual:**\n   - **a) Mecanismo:** Rastreia a população para identificar e tratar apenas os indivíduos situados na **cauda extrema de risco** (ex.: pacientes com PA ≥ 160/100 mmHg, LDL muito elevado ou escore de risco cardiovascular alto).\n   - **b) Vantagens:** Intervenção proporcional ao risco, alta motivação do médico e do paciente e relação risco–benefício individual favorável.\n   - **c) Limitações:** Exige triagem contínua de toda a população (custo alto), atua de forma paliativa sem modificar as causas ambientais e apresenta **baixo impacto na redução total de eventos na população**, pois a maior parte absoluta dos infartos e AVCs ocorre na grande massa de pessoas com **risco baixo ou moderado**.\n2. **Estratégia Populacional:**\n   - **a) Mecanismo:** Intervém sobre os determinantes ambientais, culturais ou regulatórios para **deslocar toda a curva de distribuição** do fator de risco para valores mais baixos (ex.: legislação reduzindo o teor de sódio em alimentos industrializados, taxação de cigarros, vacinação coletiva, distanciamento social em epidemias).\n   - **b) Vantagens:** Elevado impacto na redução da carga global de doença sem depender de adesão individual contínua ou rastreamento prévio.\n\n### O Paradoxo Preventivo de Geoffrey Rose\n\n> [!TIP] Conceito-Chave de Prova (Paradoxo Preventivo):\n> **Paradoxo Preventivo:** *\"Uma medida preventiva que traz grandes benefícios para a população como um todo frequentemente oferece pouco benefício para cada indivíduo participante.\"*\n> **Exemplo Clássico:** Se toda a população reduzir em 2 mmHg sua pressão arterial média pela redução de sal nos alimentos, milhares de mortes por AVC/IAM serão evitadas no país, mas a probabilidade individual de um cidadão comum se beneficiar diretamente daquela pequena queda pressórica é baixa (o mesmo vale para uso de cinto de segurança ou vacinação de baixo risco individual).\n\n```diff-diagnosis\n{\n  \"title\": \"Estratégias Preventivas de Geoffrey Rose\",\n  \"subtitle\": \"Comparação entre Abordagem de Alto Risco Individual e Estratégia Populacional\",\n  \"entities\": [\n    {\n      \"name\": \"Abordagem de Alto Risco\",\n      \"badge\": \"Foco na Cauda da Curva\",\n      \"fields\": [\n        { \"label\": \"Alvo\", \"value\": \"Indivíduos suscetíveis acima de um ponto de corte clínico\" },\n        { \"label\": \"Impacto Coletivo\", \"value\": \"Limitado (não atinge a massa de risco moderado)\" },\n        { \"label\": \"Motivação e Adesão\", \"value\": \"Alta (paciente percebe benefício direto e imediato)\" },\n        { \"label\": \"Exemplo\", \"value\": \"Estatina e anti-hipertensivo para risco cardiovascular elevado\" }\n      ],\n      \"keyConduct\": \"Depende de rastreamento contínuo e tem excelente relação risco-benefício individual.\"\n    },\n    {\n      \"name\": \"Estratégia Populacional\",\n      \"badge\": \"Deslocamento de Toda a Curva\",\n      \"fields\": [\n        { \"label\": \"Alvo\", \"value\": \"Toda a população, independentemente do risco individual\" },\n        { \"label\": \"Impacto Coletivo\", \"value\": \"Radical (atua nas causas das taxas de incidência)\" },\n        { \"label\": \"Motivação e Adesão\", \"value\": \"Baixa percepção individual de ganho (Paradoxo Preventivo)\" },\n        { \"label\": \"Exemplo\", \"value\": \"Redução industrial de sódio, proibição de gordura trans, leis antifumo\" }\n      ],\n      \"keyConduct\": \"Exige ações intersetoriais e regulatórias; atenção a intervenções farmacológicas em massa pelo risco iatrogênico.\"\n    }\n  ]\n}\n```",
+      "inlineBlock": {
+        "id": "qblock-sec-4-estrategias-preventivas-de-geoffrey-rose",
+        "type": "questions",
+        "sectionId": "sec-4-estrategias-preventivas-de-geoffrey-rose",
+        "title": "Pratique: Estratégias Preventivas de Geoffrey Rose",
+        "description": "Resolva 10 questões de residência sobre Estratégias Preventivas de Geoffrey Rose.",
+        "questionIds": [
+          "0803cd3e-c647-4aba-acb5-f7eb224b7be7",
+          "2fda6c7d-f993-5f23-a6e3-a5a11740fcec",
+          "4411ad3d-24e7-4f91-a5d7-6cfd82fb7a1b",
+          "4fe9f6d3-a8fa-482c-a979-995c22f2da8a",
+          "5ca93d28-2c00-4ecd-b3fa-78aef277be3e",
+          "63da339e-9299-524f-b513-5bd94db6fa74",
+          "64ea64b5-0c64-41e9-a232-5e0af11e1ae6",
+          "656b116d-2726-5cb5-9dca-cb670e8bb330",
+          "7010f8d8-6483-4f71-bed2-8ba8cf17106b",
+          "7462ecae-6cf6-43e0-b4e3-370c19a4610e"
+        ]
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--prevencao-terciaria-quaternaria-e-quinquenaria--prevencao-quaternaria-e-controle-iatrogenico",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Prevenção Terciária Quaternária e Quinquenária",
+      "subSubfoco": "Prevenção Quaternária e Controle Iatrogênico",
+      "front": "Como Marc Jamoulle definiu a Prevenção Quaternária?",
+      "back": "Ação para identificar pacientes em risco de **supermedicalização**, protegê-los de **intervenções médicas invasivas/desnecessárias** e sugerir condutas eticamente aceitáveis (**evitar iatrogenia**).",
+      "commentary": "Na prática da APS, a P4 combate o sobrediagnóstico, o sobretratamento e o efeito cascata gerado por exames sem evidência em assintomáticos.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0027a6d3-3eb6-427c-8388-00d1177737b4",
+        "004dcb1a-807d-4ad1-b681-cfffcbbf92dd",
+        "01404b11-1c79-4ee9-a500-b3887ec6489c",
+        "019f6806-0182-4cb4-ae6a-79fbfdabccce"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--prevencao-terciaria-quaternaria-e-quinquenaria--prevencao-quaternaria-e-controle-iatrogenico",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Prevenção Terciária Quaternária e Quinquenária",
+      "subSubfoco": "Prevenção Quaternária e Controle Iatrogênico",
+      "front": "Um idoso frágil de 84 anos com demência avançada solicita PSA de rotina. Recusar o exame explicando os riscos de biópsia e sobretratamento exemplifica qual nível de prevenção?",
+      "back": "**Prevenção Quaternária**.",
+      "commentary": "Rastrear câncer de próstata em idosos com baixa expectativa de vida (< 10 anos) gera sobrediagnóstico e morbidade sem redução de mortalidade.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0027a6d3-3eb6-427c-8388-00d1177737b4",
+        "004dcb1a-807d-4ad1-b681-cfffcbbf92dd",
+        "01404b11-1c79-4ee9-a500-b3887ec6489c",
+        "019f6806-0182-4cb4-ae6a-79fbfdabccce"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--prevencao-terciaria-quaternaria-e-quinquenaria--prevencao-quaternaria-e-controle-iatrogenico",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Prevenção Terciária Quaternária e Quinquenária",
+      "subSubfoco": "Prevenção Quaternária e Controle Iatrogênico",
+      "front": "O que caracteriza o \"efeito cascata diagnóstica\" combatido pela Prevenção Quaternária?",
+      "back": "Cadeia de **exames complementares e intervenções invasivas subsequentes** desencadeada por um achado incidental ou **falso-positivo** de um teste solicitado sem indicação clínica.",
+      "commentary": "Quanto maior a bateria de exames desnecessários em pacientes de baixa probabilidade pré-teste, maior a taxa de falsos-positivos e iatrogenia.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0027a6d3-3eb6-427c-8388-00d1177737b4",
+        "004dcb1a-807d-4ad1-b681-cfffcbbf92dd",
+        "01404b11-1c79-4ee9-a500-b3887ec6489c",
+        "019f6806-0182-4cb4-ae6a-79fbfdabccce"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--prevencao-terciaria-quaternaria-e-quinquenaria--prevencao-quaternaria-e-controle-iatrogenico",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Prevenção Terciária Quaternária e Quinquenária",
+      "subSubfoco": "Prevenção Quaternária e Controle Iatrogênico",
+      "front": "O que é a \"prescrição em cascata\" em idosos e qual nível preventivo atua para corrigi-la por meio da desprescrição?",
+      "back": "Ocorre quando um **efeito adverso de um medicamento** é interpretado como nova doença e tratado com **outro fármaco**; a desprescrição é uma ação de **Prevenção Quaternária**.",
+      "commentary": "A revisão periódica da polifarmácia na APS é uma das principais ferramentas de P4 e segurança do paciente.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0027a6d3-3eb6-427c-8388-00d1177737b4",
+        "004dcb1a-807d-4ad1-b681-cfffcbbf92dd",
+        "01404b11-1c79-4ee9-a500-b3887ec6489c",
+        "019f6806-0182-4cb4-ae6a-79fbfdabccce"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--prevencao-terciaria-quaternaria-e-quinquenaria--reabilitacao-funcional-e-reinsercao-social",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Prevenção Terciária Quaternária e Quinquenária",
+      "subSubfoco": "Reabilitação Funcional e Reinserção Social",
+      "front": "Qual é o objetivo central da Prevenção Terciária (5º nível de Leavell & Clark)?",
+      "back": "Promover a **reabilitação funcional** e a **reinserção social**, reduzindo incapacidades residuais quando a doença já deixou sequelas instaladas.",
+      "commentary": "Exemplos clássicos incluem fisioterapia motora pós-AVC, reabilitação cardíaca pós-IAM e adaptação de próteses.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0027a6d3-3eb6-427c-8388-00d1177737b4",
+        "004dcb1a-807d-4ad1-b681-cfffcbbf92dd",
+        "01404b11-1c79-4ee9-a500-b3887ec6489c",
+        "019f6806-0182-4cb4-ae6a-79fbfdabccce"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--prevencao-terciaria-quaternaria-e-quinquenaria--prevencao-quinquenaria-e-saude-profissional",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Prevenção Terciária Quaternária e Quinquenária",
+      "subSubfoco": "Prevenção Quinquenária e Saúde Profissional",
+      "front": "Qual é o conceito e o alvo direto da Prevenção Quinquenária (P5)?",
+      "back": "Prevenir o **dano ao paciente** por meio da **proteção à saúde física e mental do profissional de saúde** (especialmente prevenindo a síndrome de **Burnout**).",
+      "commentary": "Profissionais exaustos e adoecidos cometem mais erros diagnósticos e prescritivos; cuidar da equipe garante segurança assistencial.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0027a6d3-3eb6-427c-8388-00d1177737b4",
+        "004dcb1a-807d-4ad1-b681-cfffcbbf92dd",
+        "01404b11-1c79-4ee9-a500-b3887ec6489c",
+        "019f6806-0182-4cb4-ae6a-79fbfdabccce"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--prevencao-terciaria-quaternaria-e-quinquenaria--prevencao-quinquenaria-e-saude-profissional",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Prevenção Terciária Quaternária e Quinquenária",
+      "subSubfoco": "Prevenção Quinquenária e Saúde Profissional",
+      "front": "Quais são as três dimensões clássicas da síndrome de Burnout que a Prevenção Quinquenária busca evitar nas equipes de saúde?",
+      "back": "**Exaustão emocional**, **despersonalização** (cinismo/distanciamento afetivo) e **baixa realização profissional**.",
+      "commentary": "Medidas organizacionais de P5 incluem dimensionamento adequado de população adscrita na ESF, pausas, suporte psicológico e gestão participativa.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0027a6d3-3eb6-427c-8388-00d1177737b4",
+        "004dcb1a-807d-4ad1-b681-cfffcbbf92dd",
+        "01404b11-1c79-4ee9-a500-b3887ec6489c",
+        "019f6806-0182-4cb4-ae6a-79fbfdabccce"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--prevencao-terciaria-quaternaria-e-quinquenaria--prevencao-quaternaria-e-controle-iatrogenico",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Prevenção Terciária Quaternária e Quinquenária",
+      "subSubfoco": "Prevenção Quaternária e Controle Iatrogênico",
+      "front": "Na matriz 2×2 de Marc Jamoulle, em qual quadrante se enquadra a Prevenção Quaternária?",
+      "back": "Quando o **paciente se sente doente** (ou demanda intervenção), mas o **médico avalia não haver doença** que justifique intervenção invasiva — risco de supermedicalização.",
+      "commentary": "Esse quadrante exige escuta qualificada, vínculo e decisão compartilhada para evitar medicalização da vida cotidiana.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0027a6d3-3eb6-427c-8388-00d1177737b4",
+        "004dcb1a-807d-4ad1-b681-cfffcbbf92dd",
+        "01404b11-1c79-4ee9-a500-b3887ec6489c",
+        "019f6806-0182-4cb4-ae6a-79fbfdabccce"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--paradigma-de-leavell-e-clark--triade-ecologica-no-periodo-pre-patogenico",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Paradigma de Leavell e Clark",
+      "subSubfoco": "Tríade Ecológica no Período Pré-Patogênico",
+      "front": "Quais são os dois grandes períodos sequenciais da História Natural da Doença segundo Leavell e Clark?",
+      "back": "**Período Pré-Patogênico** (antes da doença no indivíduo) e **Período Patogênico** (após o estímulo mórbido no organismo).",
+      "commentary": "A prevenção primária atua no período pré-patogênico; a secundária e a terciária atuam no período patogênico.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "02834ca8-9aa8-4d28-9be4-395e05de5215",
+        "098f5a92-38bc-41cc-8935-abf3ca69bf2e",
+        "0a6af8e2-f31d-4ec7-beb8-adf8f91e8bf3",
+        "0ecae082-7774-5a1b-94bb-71273ab7683e"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--paradigma-de-leavell-e-clark--triade-ecologica-no-periodo-pre-patogenico",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Paradigma de Leavell e Clark",
+      "subSubfoco": "Tríade Ecológica no Período Pré-Patogênico",
+      "front": "Quais três componentes formam a Tríade Ecológica no Período Pré-Patogênico de Leavell e Clark?",
+      "back": "**Agente**, **Hospedeiro** e **Meio Ambiente**.",
+      "commentary": "O desequilíbrio dinâmico entre esses três elementos precede a instalação biológica da doença no hospedeiro.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "02834ca8-9aa8-4d28-9be4-395e05de5215",
+        "098f5a92-38bc-41cc-8935-abf3ca69bf2e",
+        "0a6af8e2-f31d-4ec7-beb8-adf8f91e8bf3",
+        "0ecae082-7774-5a1b-94bb-71273ab7683e"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--paradigma-de-leavell-e-clark--periodo-patogenico-e-horizonte-clinico",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Paradigma de Leavell e Clark",
+      "subSubfoco": "Período Patogênico e Horizonte Clínico",
+      "front": "Na História Natural da Doença, o que representa o \"Horizonte Clínico\"?",
+      "back": "O **limiar divisório** dentro do período patogênico entre a **fase subclínica/assintomática** e o surgimento dos **primeiros sinais e sintomas clínicos**.",
+      "commentary": "Os programas de rastreamento atuam exatamente na janela patogênica subclínica, abaixo do horizonte clínico.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "02834ca8-9aa8-4d28-9be4-395e05de5215",
+        "098f5a92-38bc-41cc-8935-abf3ca69bf2e",
+        "0a6af8e2-f31d-4ec7-beb8-adf8f91e8bf3",
+        "0ecae082-7774-5a1b-94bb-71273ab7683e"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--paradigma-de-leavell-e-clark--criticas-contemporaneas-a-linearidade-biologica",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Paradigma de Leavell e Clark",
+      "subSubfoco": "Críticas Contemporâneas à Linearidade Biológica",
+      "front": "Qual é a principal crítica da Saúde Coletiva (ex.: Sergio Arouca) ao modelo de Leavell e Clark?",
+      "back": "Seu caráter **linear, ecológico e biologicista**, que trata as desigualdades sociais apenas como variável neutra do \"meio ambiente\" e ignora a determinação histórica e a iatrogenia.",
+      "commentary": "Em \"O Dilema Preventivista\" (1975), Arouca demonstrou que o modelo não explicava as raízes estruturais da desigualdade em saúde.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "02834ca8-9aa8-4d28-9be4-395e05de5215",
+        "098f5a92-38bc-41cc-8935-abf3ca69bf2e",
+        "0a6af8e2-f31d-4ec7-beb8-adf8f91e8bf3",
+        "0ecae082-7774-5a1b-94bb-71273ab7683e"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--paradigma-de-leavell-e-clark--periodo-patogenico-e-horizonte-clinico",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Paradigma de Leavell e Clark",
+      "subSubfoco": "Período Patogênico e Horizonte Clínico",
+      "front": "Quais são os quatro desfechos possíveis ao final do Período Patogênico na História Natural da Doença?",
+      "back": "**Cura**, **cronicidade**, **incapacidade/sequela** ou **óbito**.",
+      "commentary": "A prevenção secundária busca interromper a evolução para formas graves/óbito; a terciária atua quando há incapacidade/sequela residual.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "02834ca8-9aa8-4d28-9be4-395e05de5215",
+        "098f5a92-38bc-41cc-8935-abf3ca69bf2e",
+        "0a6af8e2-f31d-4ec7-beb8-adf8f91e8bf3",
+        "0ecae082-7774-5a1b-94bb-71273ab7683e"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--niveis-primario-e-secundario-preventivos--promocao-geral-e-protecao-especifica",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Níveis Primário e Secundário Preventivos",
+      "subSubfoco": "Promoção Geral e Proteção Específica",
+      "front": "Qual a diferença entre os dois subníveis da Prevenção Primária (Promoção da Saúde vs. Proteção Específica)?",
+      "back": "**Promoção da Saúde** reúne medidas gerais de bem-estar sem foco em doença isolada (saneamento, lazer, educação); **Proteção Específica** dirige-se a agravos específicos (vacinação, preservativo, PrEP).",
+      "commentary": "Ambos atuam no período pré-patogênico com o objetivo epidemiológico de reduzir a incidência.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "039de17d-d058-5725-a26a-aad34bd17599",
+        "042f0cb4-ac46-45fe-945a-8145f766b9f0",
+        "04a1dc6c-e334-4ab6-8090-67505be4bfba",
+        "04e9dadd-e0e1-4f74-a63a-26accc749f9f"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--niveis-primario-e-secundario-preventivos--limitacao-da-incapacidade-na-doenca-sintomatica",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Níveis Primário e Secundário Preventivos",
+      "subSubfoco": "Limitação da Incapacidade na Doença Sintomática",
+      "front": "Na classificação original de Leavell e Clark, a \"Limitação da Incapacidade\" (4º nível — evitar complicações em doença já sintomática) pertence a qual nível preventivo?",
+      "back": "À **Prevenção Secundária** (e **não** à Terciária!).",
+      "commentary": "Pegadinha clássica: tratar pneumonia com antibiótico ou trombolisar AVC isquêmico agudo para evitar sequelas é 4º nível (Limitação do Dano/Incapacidade = Secundária); reabilitar a sequela depois é 5º nível (Terciária).",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "039de17d-d058-5725-a26a-aad34bd17599",
+        "042f0cb4-ac46-45fe-945a-8145f766b9f0",
+        "04a1dc6c-e334-4ab6-8090-67505be4bfba",
+        "04e9dadd-e0e1-4f74-a63a-26accc749f9f"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--niveis-primario-e-secundario-preventivos--promocao-geral-e-protecao-especifica",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Níveis Primário e Secundário Preventivos",
+      "subSubfoco": "Promoção Geral e Proteção Específica",
+      "front": "O que é a \"Prevenção Primordial\" (descrita por Strasser) e como ela se diferencia da Prevenção Primária?",
+      "back": "Atua **antes mesmo do surgimento dos fatores de risco** na sociedade (políticas estruturais como leis antifumo e redução de sódio industrial), enquanto a Primária atua sobre fatores de risco já presentes.",
+      "commentary": "Conceito frequentemente associado à estratégia populacional e às políticas públicas intersetoriais da Carta de Ottawa.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "039de17d-d058-5725-a26a-aad34bd17599",
+        "042f0cb4-ac46-45fe-945a-8145f766b9f0",
+        "04a1dc6c-e334-4ab6-8090-67505be4bfba",
+        "04e9dadd-e0e1-4f74-a63a-26accc749f9f"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--niveis-primario-e-secundario-preventivos--diagnostico-precoce-e-tratamento-imediato",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Níveis Primário e Secundário Preventivos",
+      "subSubfoco": "Diagnóstico Precoce e Tratamento Imediato",
+      "front": "O que é o \"Viés de Tempo de Antecipação\" (Lead-Time Bias) na avaliação de programas de rastreamento?",
+      "back": "Falsa impressão de aumento da sobrevida apenas porque o rastreamento **antecipou a data do diagnóstico**, sem adiar o momento real do óbito.",
+      "commentary": "Por isso, o desfecho padrão-ouro para validar um rastreamento é a redução da mortalidade específica na população, e não apenas o aumento da sobrevida pós-diagnóstico.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "039de17d-d058-5725-a26a-aad34bd17599",
+        "042f0cb4-ac46-45fe-945a-8145f766b9f0",
+        "04a1dc6c-e334-4ab6-8090-67505be4bfba",
+        "04e9dadd-e0e1-4f74-a63a-26accc749f9f"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--niveis-primario-e-secundario-preventivos--diagnostico-precoce-e-tratamento-imediato",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Níveis Primário e Secundário Preventivos",
+      "subSubfoco": "Diagnóstico Precoce e Tratamento Imediato",
+      "front": "O que é o \"Viés de Duração\" (Length Bias) em programas de rastreamento oncológico?",
+      "back": "Tendência dos exames periódicos de detectar mais frequentemente **tumores de crescimento lento e curso indolente** (que permanecem mais tempo na fase assintomática) do que tumores agressivos.",
+      "commentary": "Esse viés pode superestimar o benefício do rastreamento e contribuir para o sobrediagnóstico.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "039de17d-d058-5725-a26a-aad34bd17599",
+        "042f0cb4-ac46-45fe-945a-8145f766b9f0",
+        "04a1dc6c-e334-4ab6-8090-67505be4bfba",
+        "04e9dadd-e0e1-4f74-a63a-26accc749f9f"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--niveis-primario-e-secundario-preventivos--diagnostico-precoce-e-tratamento-imediato",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Níveis Primário e Secundário Preventivos",
+      "subSubfoco": "Diagnóstico Precoce e Tratamento Imediato",
+      "front": "Segundo a atualização da USPSTF (2024/2025, Grau B), qual é a faixa etária e periodicidade recomendada para rastreamento do câncer de mama com mamografia?",
+      "back": "Mulheres de **{{c1::40 a 74 anos}}** a cada **{{c2::2 anos (bienal)}}**.",
+      "commentary": "Atenção à divergência em provas: o Ministério da Saúde/INCA no Brasil mantém a recomendação de mamografia bienal dos 50 aos 69 anos.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "039de17d-d058-5725-a26a-aad34bd17599",
+        "042f0cb4-ac46-45fe-945a-8145f766b9f0",
+        "04a1dc6c-e334-4ab6-8090-67505be4bfba",
+        "04e9dadd-e0e1-4f74-a63a-26accc749f9f"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--niveis-primario-e-secundario-preventivos--diagnostico-precoce-e-tratamento-imediato",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Níveis Primário e Secundário Preventivos",
+      "subSubfoco": "Diagnóstico Precoce e Tratamento Imediato",
+      "front": "Segundo o Ministério da Saúde / INCA no Brasil, qual é a faixa etária e periodicidade padrão do rastreamento mamográfico do câncer de mama na população de risco habitual?",
+      "back": "Mulheres de **{{c1::50 a 69 anos}}**, com mamografia **{{c2::bienal (a cada 2 anos)}}**.",
+      "commentary": "Em provas brasileiras, sempre observe se o enunciado pede a diretriz do Ministério da Saúde/INCA (50–69 anos) ou da USPSTF/FEBRASGO/SBM (a partir dos 40 anos).",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "039de17d-d058-5725-a26a-aad34bd17599",
+        "042f0cb4-ac46-45fe-945a-8145f766b9f0",
+        "04a1dc6c-e334-4ab6-8090-67505be4bfba",
+        "04e9dadd-e0e1-4f74-a63a-26accc749f9f"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--niveis-primario-e-secundario-preventivos--diagnostico-precoce-e-tratamento-imediato",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Níveis Primário e Secundário Preventivos",
+      "subSubfoco": "Diagnóstico Precoce e Tratamento Imediato",
+      "front": "Qual é a recomendação da USPSTF (Grau A/B, Jan 2025) para rastreamento de câncer colorretal em adultos assintomáticos de risco habitual?",
+      "back": "Rastreamento entre **{{c1::45 e 75 anos}}** (Grau A de 50 a 75 anos; Grau B de 45 a 49 anos).",
+      "commentary": "Pode ser feito por pesquisa de sangue oculto/FIT anual, colonoscopia a cada 10 anos ou retossigmoidoscopia.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "039de17d-d058-5725-a26a-aad34bd17599",
+        "042f0cb4-ac46-45fe-945a-8145f766b9f0",
+        "04a1dc6c-e334-4ab6-8090-67505be4bfba",
+        "04e9dadd-e0e1-4f74-a63a-26accc749f9f"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--niveis-primario-e-secundario-preventivos--diagnostico-precoce-e-tratamento-imediato",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Níveis Primário e Secundário Preventivos",
+      "subSubfoco": "Diagnóstico Precoce e Tratamento Imediato",
+      "front": "Segundo a USPSTF (Grau B, Jan 2025), quem deve realizar rastreamento anual de câncer de pulmão com TC de tórax de baixa dose?",
+      "back": "Adultos de **{{c1::50 a 80 anos}}** com carga tabágica de **{{c2::≥ 20 maços-ano}}** que fumam atualmente ou pararam há menos de **{{c3::15 anos}}**.",
+      "commentary": "O rastreamento deve ser interrompido se a pessoa completar 15 anos sem fumar ou desenvolver limitação clínica que impeça tratamento curativo.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "039de17d-d058-5725-a26a-aad34bd17599",
+        "042f0cb4-ac46-45fe-945a-8145f766b9f0",
+        "04a1dc6c-e334-4ab6-8090-67505be4bfba",
+        "04e9dadd-e0e1-4f74-a63a-26accc749f9f"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--niveis-primario-e-secundario-preventivos--diagnostico-precoce-e-tratamento-imediato",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Níveis Primário e Secundário Preventivos",
+      "subSubfoco": "Diagnóstico Precoce e Tratamento Imediato",
+      "front": "Segundo a USPSTF (Grau B), quem deve realizar ultrassonografia abdominal única para rastreamento de aneurisma de aorta abdominal (AAA)?",
+      "back": "Homens de **{{c1::65 a 75 anos}}** que **{{c2::já fumaram}}** (tabagistas atuais ou prévios).",
+      "commentary": "Para homens de 65–75 anos que nunca fumaram, a decisão é seletiva (Grau C); em mulheres que nunca fumaram é contraindicada (Grau D).",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "039de17d-d058-5725-a26a-aad34bd17599",
+        "042f0cb4-ac46-45fe-945a-8145f766b9f0",
+        "04a1dc6c-e334-4ab6-8090-67505be4bfba",
+        "04e9dadd-e0e1-4f74-a63a-26accc749f9f"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--niveis-primario-e-secundario-preventivos--diagnostico-precoce-e-tratamento-imediato",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Níveis Primário e Secundário Preventivos",
+      "subSubfoco": "Diagnóstico Precoce e Tratamento Imediato",
+      "front": "Qual é o impacto epidemiológico direto esperado da Prevenção Primária vs. Prevenção Secundária?",
+      "back": "A **Prevenção Primária** reduz a **incidência** (novos casos); a **Prevenção Secundária** reduz a **prevalência/duração e letalidade** pelo diagnóstico e tratamento precoces.",
+      "commentary": "Atenção: ao detectar casos antes ocultos, o rastreamento pode aumentar temporariamente a incidência e a prevalência registradas no curto prazo!",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "039de17d-d058-5725-a26a-aad34bd17599",
+        "042f0cb4-ac46-45fe-945a-8145f766b9f0",
+        "04a1dc6c-e334-4ab6-8090-67505be4bfba",
+        "04e9dadd-e0e1-4f74-a63a-26accc749f9f"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--niveis-primario-e-secundario-preventivos--diagnostico-precoce-e-tratamento-imediato",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Níveis Primário e Secundário Preventivos",
+      "subSubfoco": "Diagnóstico Precoce e Tratamento Imediato",
+      "front": "Quais são os 5 campos de ação da Carta de Ottawa (1986) para a Promoção da Saúde?",
+      "back": "1) **Políticas públicas saudáveis**; 2) **Ambientes favoráveis**; 3) **Ação comunitária**; 4) **Habilidades pessoais**; 5) **Reorientação dos serviços de saúde**.",
+      "commentary": "A Carta de Ottawa (1ª Conferência Internacional sobre Promoção da Saúde, 1986) consta na íntegra no acervo oficial da diretriz dir-p2-39.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "039de17d-d058-5725-a26a-aad34bd17599",
+        "042f0cb4-ac46-45fe-945a-8145f766b9f0",
+        "04a1dc6c-e334-4ab6-8090-67505be4bfba",
+        "04e9dadd-e0e1-4f74-a63a-26accc749f9f"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--estrategias-preventivas-de-geoffrey-rose--abordagem-clinica-de-alto-risco-individual",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Estratégias Preventivas de Geoffrey Rose",
+      "subSubfoco": "Abordagem Clínica de Alto Risco Individual",
+      "front": "Por que a abordagem clínica de Alto Risco Individual de Geoffrey Rose tem impacto populacional limitado na redução total de eventos?",
+      "back": "Porque a maioria absoluta dos casos de doença ocorre na **grande massa de indivíduos com risco baixo ou moderado**, e não apenas na pequena cauda de alto risco.",
+      "commentary": "Esse achado estatístico fundamenta a necessidade de combinar intervenções clínicas individuais com políticas populacionais.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0803cd3e-c647-4aba-acb5-f7eb224b7be7",
+        "2fda6c7d-f993-5f23-a6e3-a5a11740fcec",
+        "4411ad3d-24e7-4f91-a5d7-6cfd82fb7a1b",
+        "4fe9f6d3-a8fa-482c-a979-995c22f2da8a"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--estrategias-preventivas-de-geoffrey-rose--estrategia-populacional-e-paradoxo-preventivo",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Estratégias Preventivas de Geoffrey Rose",
+      "subSubfoco": "Estratégia Populacional e Paradoxo Preventivo",
+      "front": "Como atua a Estratégia Populacional de Geoffrey Rose sobre a distribuição de um fator de risco (ex.: pressão arterial)?",
+      "back": "Busca **deslocar toda a curva de distribuição do fator de risco para a esquerda** (reduzindo a média de toda a população), sem exigir triagem individual prévia.",
+      "commentary": "Exemplos clássicos incluem redução do teor de sódio em alimentos processados, taxação de bebidas açucaradas/tabaco e vacinação em massa.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0803cd3e-c647-4aba-acb5-f7eb224b7be7",
+        "2fda6c7d-f993-5f23-a6e3-a5a11740fcec",
+        "4411ad3d-24e7-4f91-a5d7-6cfd82fb7a1b",
+        "4fe9f6d3-a8fa-482c-a979-995c22f2da8a"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--estrategias-preventivas-de-geoffrey-rose--estrategia-populacional-e-paradoxo-preventivo",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Estratégias Preventivas de Geoffrey Rose",
+      "subSubfoco": "Estratégia Populacional e Paradoxo Preventivo",
+      "front": "O que enuncia o \"Paradoxo Preventivo\" de Geoffrey Rose?",
+      "back": "Uma medida preventiva que traz **grandes benefícios para a população como um todo** frequentemente oferece **pouco benefício individual** para cada pessoa participante.",
+      "commentary": "O uso obrigatório de cinto de segurança ou a redução populacional de 2 mmHg na PA exemplificam o paradoxo: salvam milhares de vidas no coletivo, mas o ganho individual percebido é pequeno.",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0803cd3e-c647-4aba-acb5-f7eb224b7be7",
+        "2fda6c7d-f993-5f23-a6e3-a5a11740fcec",
+        "4411ad3d-24e7-4f91-a5d7-6cfd82fb7a1b",
+        "4fe9f6d3-a8fa-482c-a979-995c22f2da8a"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--estrategias-preventivas-de-geoffrey-rose--estrategia-populacional-e-paradoxo-preventivo",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Estratégias Preventivas de Geoffrey Rose",
+      "subSubfoco": "Estratégia Populacional e Paradoxo Preventivo",
+      "front": "Durante a pandemia de COVID-19, medidas como distanciamento social e uso coletivo de máscaras representam qual estratégia preventiva de Geoffrey Rose?",
+      "back": "**Estratégia Populacional**, cujo benefício reside no amplo impacto coletivo de redução da transmissão sem necessitar seleção de grupo de alto risco.",
+      "commentary": "Questão clássica da UNIFESP: combina classificação (populacional) com sua principal vantagem (impacto abrangente na curva epidêmica).",
+      "priority": "essential",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0803cd3e-c647-4aba-acb5-f7eb224b7be7",
+        "2fda6c7d-f993-5f23-a6e3-a5a11740fcec",
+        "4411ad3d-24e7-4f91-a5d7-6cfd82fb7a1b",
+        "4fe9f6d3-a8fa-482c-a979-995c22f2da8a"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--estrategias-preventivas-de-geoffrey-rose--abordagem-clinica-de-alto-risco-individual",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Estratégias Preventivas de Geoffrey Rose",
+      "subSubfoco": "Abordagem Clínica de Alto Risco Individual",
+      "front": "Qual é uma vantagem clara da Abordagem de Alto Risco Individual em comparação à Estratégia Populacional?",
+      "back": "**Alta motivação** do paciente e do médico, uso mais **custo-efetivo de intervenções farmacológicas** e relação **risco–benefício individual favorável**.",
+      "commentary": "Em contrapartida, depende de rastreamento contínuo e tem efeito temporário/paliativo se os determinantes populacionais persistirem.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0803cd3e-c647-4aba-acb5-f7eb224b7be7",
+        "2fda6c7d-f993-5f23-a6e3-a5a11740fcec",
+        "4411ad3d-24e7-4f91-a5d7-6cfd82fb7a1b",
+        "4fe9f6d3-a8fa-482c-a979-995c22f2da8a"
+      ]
+    },
+    {
+      "nodeKey": "l5::medicina-preventiva-e-social--historia-e-modelos-assistenciais--historia-natural-e-prevencao--estrategias-preventivas-de-geoffrey-rose--estrategia-populacional-e-paradoxo-preventivo",
+      "focusKey": "medicina_preventiva_e_social__historia_e_modelos_assistenciais__historia_natural_e_prevencao",
+      "especialidade": "Medicina Preventiva e Social",
+      "tema": "História e Modelos Assistenciais",
+      "foco": "História Natural e Prevenção",
+      "subfoco": "Estratégias Preventivas de Geoffrey Rose",
+      "subSubfoco": "Estratégia Populacional e Paradoxo Preventivo",
+      "front": "Qual cuidado ético deve ser observado ao aplicar uma Estratégia Populacional (especialmente se envolver fármacos em massa)?",
+      "back": "Garantir **segurança extrema (baixo risco iatrogênico)**, pois como a maioria dos participantes não adoeceria de qualquer forma, até efeitos adversos raros podem superar o benefício individual.",
+      "commentary": "Por isso intervenções populacionais bem-sucedidas baseiam-se em medidas ambientais, regulatórias ou vacinas de altíssima segurança, e não em polipílulas indiscriminadas.",
+      "priority": "standard",
+      "guidelineRef": "Documentos Históricos e Modelos Assistenciais do SUS (Relatório 8ª CNS 1986, Declaração de Alma-Ata 1978, Carta de Ottawa 1986 — MS)",
+      "sourceQuestionIds": [
+        "0803cd3e-c647-4aba-acb5-f7eb224b7be7",
+        "2fda6c7d-f993-5f23-a6e3-a5a11740fcec",
+        "4411ad3d-24e7-4f91-a5d7-6cfd82fb7a1b",
+        "4fe9f6d3-a8fa-482c-a979-995c22f2da8a"
+      ]
+    }
+  ]
+}

@@ -1,11 +1,15 @@
 ---
 tags: [estado, handoff]
-updated: 2026-12-03
+updated: 2026-12-06
 ---
 
 # 📍 10 - Estado Atual (Handoff)
 
 > **TL;DR:** Reformulação completa da aba `/resumos` → `/materiais` concluída (Etapas 0 a 7), incluindo migração SQL aplicada no Supabase, catálogo limpo 6 Especialidades → 95 Temas → 786 Focos, checklist integrado ao Cronograma, leitor `Resumo`/`Livro` com KaTeX real, Caneta Médica à esquerda por seção/versão, marcações + comentários + criação de flashcards, Sumário fixo à direita retrátil e blocos compactos inline de Questões e Flashcards FSRS.
+
+## Acervo local de diretrizes — 2026-12-06
+
+O mapa `data/knowledge/diretrizes_oficiais/mapa_diretrizes_por_foco.json` vincula fontes aos 786 focos da Taxonomia v3 e registra recorrência por banca, modalidade e número de questões. Os índices da Conitec renderam 195 entradas com PDF. A auditoria `python -m live_guidelines audit-coverage` usa vínculos específicos e aponta quantos focos têm arquivo local. A auditoria dos JSONs antigos e as substituições propostas estão em `auditoria_guideline_json_problems.json`. A publicação na plataforma está pendente.
 
 ## 🔄 Entregas Concluídas
 

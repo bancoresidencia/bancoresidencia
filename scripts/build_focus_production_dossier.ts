@@ -192,9 +192,13 @@ async function fetchFocusGuidelines(
     );
 
   const rawGuidelines = (guidelines ?? []) as Array<Record<string, unknown>>;
+  const explicitFocoIds = new Set(focusSpecificRows.map((c) => c.guideline_id));
   const focusMatchedGuidelines =
     focoTokens.length > 0
       ? rawGuidelines.filter((g) => {
+          if (explicitFocoIds.has(String(g.id)) && rawGuidelines.length <= 2) {
+            return true;
+          }
           const hay = `${String(g.title_ptbr ?? '')} ${String(g.slug ?? '')}`
             .normalize('NFD')
             .replace(/[\u0300-\u036f]/g, '')

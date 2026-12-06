@@ -1,5 +1,7 @@
 import fs from 'fs';
 import path from 'path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 // Arquivos e Diretórios de Destino
 const SOURCE_FILE = path.join(process.cwd(), 'data', 'knowledge', 'referencias_materiais_apoio', 'todas_referencias_unificadas.json');
@@ -101,14 +103,14 @@ async function main() {
   console.log('===============================================================\n');
 
   if (!fs.existsSync(SOURCE_FILE)) {
-    throw new Error(`Arquivo de referências não encontrado: ${SOURCE_FILE}`);
+    return collectConitec();
   }
 
   const rawData = JSON.parse(fs.readFileSync(SOURCE_FILE, 'utf8'));
   const allRefs = rawData.referencias || [];
 
   // Filtragem estrita: exclui livros e seleciona fontes oficiais com URL
-  const targetRefs = allRefs.filter(r => !isBookReference(r) && r.url);
+  const targetRefs = [...new Map(allRefs.filter(r => !isBookReference(r) && r.url).map(ref => [ref.id, ref])).values()];
   console.log(`📊 Total de referências analisadas: ${allRefs.length}`);
   console.log(`📚 Livros excluídos da coleta: ${allRefs.length - targetRefs.length}`);
   console.log(`🎯 Alvos oficiais selecionados com URL: ${targetRefs.length} itens\n`);
@@ -122,8 +124,19 @@ async function main() {
     } catch {}
   }
 
+  const activeIds = new Set(targetRefs.map(ref => ref.id));
+  checkpoint.completedIds = [...new Set(checkpoint.completedIds)].filter(id => {
+    if (!activeIds.has(id)) return false;
+    const safeId = id.replace(/[^a-zA-Z0-9_-]/g, '_');
+    const docPath = path.join(DOCS_DIR, `${safeId}.md`);
+    if (!fs.existsSync(docPath)) return false;
+    const doc = fs.readFileSync(docPath, 'utf8');
+    if (!doc.includes('tipo: "DIRETRIZ_PDF"')) return doc.includes('tipo: "DOCUMENTO_CIENTIFICO_WEB"');
+    const pdfPath = path.join(PDF_DIR, `${safeId}.pdf`);
+    return fs.existsSync(pdfPath) && fs.readFileSync(pdfPath).subarray(0, 5).toString() === '%PDF-';
+  });
   const completedSet = new Set(checkpoint.completedIds);
-  const queue = targetRefs.filter(r => !completedSet.has(r.id));
+  const queue = targetRefs.filter(ref => !completedSet.has(ref.id));
   console.log(`⏳ Restantes para baixar: ${queue.length} documentos oficiais.\n`);
 
   if (queue.length === 0) {
@@ -134,7 +147,7 @@ async function main() {
   const startTime = Date.now();
   let processedSinceFlush = 0;
 
-  function updateStatus(force = false) {
+  function updateStatus(force = false, status = 'EM_EXECUCAO') {
     if (processedSinceFlush >= 5 || force) {
       fs.writeFileSync(CHECKPOINT_PATH, JSON.stringify(checkpoint, null, 2), 'utf8');
       processedSinceFlush = 0;
@@ -145,7 +158,7 @@ async function main() {
     const elapsedSec = Math.round((Date.now() - startTime) / 1000);
 
     const liveStatus = {
-      status: 'EM_EXECUCAO',
+      status,
       total_alvos_oficiais: targetRefs.length,
       processados: processed,
       restantes: targetRefs.length - processed,
@@ -163,7 +176,7 @@ async function main() {
   // Tratamento de encerramento
   process.on('SIGINT', () => {
     console.log('\n🛑 Interrupção solicitada. Gravando checkpoint antes de sair...');
-    updateStatus(true);
+    updateStatus(true, 'INTERROMPIDO');
     process.exit(0);
   });
 
@@ -183,67 +196,66 @@ async function main() {
         const res = await fetchWithTimeout(cleanUrl);
 
         if (!res.ok) {
-          console.warn(`⚠️ [W${workerId}] HTTP ${res.status} em: ${cleanUrl.slice(0, 60)}`);
-          checkpoint.stats.errors = (checkpoint.stats.errors || 0) + 1;
+          throw new Error(`HTTP ${res.status}`);
         } else {
           const contentType = (res.headers.get('content-type') || '').toLowerCase();
 
           if (isPdfUrl || contentType.includes('application/pdf')) {
             // Salva PDF binário
             const buffer = Buffer.from(await res.arrayBuffer());
-            if (buffer.length > 1000) {
-              const pdfFile = path.join(PDF_DIR, `${safeId}.pdf`);
-              fs.writeFileSync(pdfFile, buffer);
-
-              // Salva metadados
-              const metaFile = path.join(DOCS_DIR, `${safeId}.md`);
-              const frontmatter = [
-                '---',
-                `id: "${ref.id}"`,
-                `tipo: "DIRETRIZ_PDF"`,
-                `titulo: "${(ref.titulo || ref.texto_referencia || 'Diretriz Oficial').replace(/"/g, "'")}"`,
-                `url_original: "${cleanUrl}"`,
-                `dominio: "${ref.dominio || ''}"`,
-                `arquivo_pdf: "raw_pdfs/${safeId}.pdf"`,
-                `bytes: ${buffer.length}`,
-                `coletado_em: "${new Date().toISOString()}"`,
-                '---',
-                '',
-                `# ${(ref.titulo || ref.texto_referencia || 'Diretriz Oficial')}`,
-                `\nArquivo PDF baixado e armazenado com sucesso no repositório seguro.`
-              ].join('\n');
-
-              fs.writeFileSync(metaFile, frontmatter, 'utf8');
-              checkpoint.stats.pdfs = (checkpoint.stats.pdfs || 0) + 1;
-              console.log(`📄 [W${workerId}] PDF Salvo: ${(ref.titulo || cleanUrl).slice(0, 45)} (${Math.round(buffer.length / 1024)} KB)`);
+            if (buffer.subarray(0, 5).toString() !== '%PDF-') {
+              throw new Error('A resposta não contém um PDF.');
             }
+            const pdfFile = path.join(PDF_DIR, `${safeId}.pdf`);
+            fs.writeFileSync(pdfFile, buffer);
+
+            // Salva metadados
+            const metaFile = path.join(DOCS_DIR, `${safeId}.md`);
+            const frontmatter = [
+              '---',
+              `id: "${ref.id}"`,
+              `tipo: "DIRETRIZ_PDF"`,
+              `titulo: "${(ref.titulo || ref.texto_referencia || 'Diretriz Oficial').replace(/"/g, "'")}"`,
+              `url_original: "${cleanUrl}"`,
+              `dominio: "${ref.dominio || ''}"`,
+              `arquivo_pdf: "raw_pdfs/${safeId}.pdf"`,
+              `bytes: ${buffer.length}`,
+              `coletado_em: "${new Date().toISOString()}"`,
+              '---',
+              '',
+              `# ${(ref.titulo || ref.texto_referencia || 'Diretriz Oficial')}`,
+              `\nArquivo PDF baixado e armazenado com sucesso no repositório seguro.`
+            ].join('\n');
+
+            fs.writeFileSync(metaFile, frontmatter, 'utf8');
+            checkpoint.stats.pdfs = (checkpoint.stats.pdfs || 0) + 1;
+            console.log(`📄 [W${workerId}] PDF Salvo: ${(ref.titulo || cleanUrl).slice(0, 45)} (${Math.round(buffer.length / 1024)} KB)`);
           } else {
             // Processa documento HTML / Artigo web
             const htmlText = await res.text();
-            if (htmlText.length > 200) {
-              const cleanMd = htmlToCleanMarkdown(htmlText, ref.titulo);
-              const docFile = path.join(DOCS_DIR, `${safeId}.md`);
+            const cleanMd = htmlToCleanMarkdown(htmlText, ref.titulo);
+            if (cleanMd.length <= 200) throw new Error('Documento HTML sem conteúdo suficiente.');
+            const docFile = path.join(DOCS_DIR, `${safeId}.md`);
 
-              const frontmatter = [
-                '---',
-                `id: "${ref.id}"`,
-                `tipo: "DOCUMENTO_CIENTIFICO_WEB"`,
-                `titulo: "${(ref.titulo || ref.texto_referencia || 'Documento Oficial').replace(/"/g, "'")}"`,
-                `url_original: "${cleanUrl}"`,
-                `dominio: "${ref.dominio || ''}"`,
-                `caracteres: ${cleanMd.length}`,
-                `coletado_em: "${new Date().toISOString()}"`,
-                '---',
-                '',
-                `# ${(ref.titulo || ref.texto_referencia || 'Documento Oficial')}`,
-                '',
-                cleanMd
-              ].join('\n');
+            const frontmatter = [
+              '---',
+              `id: "${ref.id}"`,
+              `tipo: "DOCUMENTO_CIENTIFICO_WEB"`,
+              `titulo: "${(ref.titulo || ref.texto_referencia || 'Documento Oficial').replace(/"/g, "'")}"`,
+              `url_original: "${cleanUrl}"`,
+              `dominio: "${ref.dominio || ''}"`,
+              `caracteres: ${cleanMd.length}`,
+              `coletado_em: "${new Date().toISOString()}"`,
+              '---',
+              '',
+              `# ${(ref.titulo || ref.texto_referencia || 'Documento Oficial')}`,
+              '',
+              cleanMd
+            ].join('\n');
 
-              fs.writeFileSync(docFile, frontmatter, 'utf8');
-              checkpoint.stats.htmlDocs = (checkpoint.stats.htmlDocs || 0) + 1;
-              console.log(`🌐 [W${workerId}] Doc Salvo: ${(ref.titulo || cleanUrl).slice(0, 45)} (${cleanMd.length} caracteres)`);
-            }
+            fs.writeFileSync(docFile, frontmatter, 'utf8');
+            checkpoint.stats.htmlDocs = (checkpoint.stats.htmlDocs || 0) + 1;
+            console.log(`🌐 [W${workerId}] Doc Salvo: ${(ref.titulo || cleanUrl).slice(0, 45)} (${cleanMd.length} caracteres)`);
           }
         }
 
@@ -259,8 +271,6 @@ async function main() {
       } catch (err) {
         console.warn(`❌ [W${workerId}] Falha em ${cleanUrl.slice(0, 50)}: ${err.message}`);
         checkpoint.stats.errors = (checkpoint.stats.errors || 0) + 1;
-        completedSet.add(ref.id);
-        checkpoint.completedIds.push(ref.id);
         processedSinceFlush++;
         updateStatus(false);
         await sleep(1000);
@@ -274,17 +284,23 @@ async function main() {
   const workers = Array.from({ length: NUM_WORKERS }, (_, i) => worker(i + 1));
   await Promise.all(workers);
 
-  updateStatus(true);
+  updateStatus(true, completedSet.size === targetRefs.length ? 'CONCLUIDO' : 'COM_PENDENCIAS');
 
   console.log('\n===============================================================');
-  console.log('🎉 COLETA DE DIRETRIZES E FONTES OFICIAIS FINALIZADA COM SUCESSO!');
+  console.log(`Coleta encerrada com ${targetRefs.length - completedSet.size} referências pendentes.`);
   console.log(`PDFs Oficiais Armazenados: ${checkpoint.stats.pdfs}`);
   console.log(`Documentos Científicos Estruturados: ${checkpoint.stats.htmlDocs}`);
   console.log(`Diretório: ${BASE_DIR}`);
   console.log('===============================================================\n');
 }
 
-main().catch(err => {
+function collectConitec() {
+  const script = fileURLToPath(new URL('./collect_conitec_protocols.py', import.meta.url));
+  const run = spawnSync(process.env.PYTHON || 'python', [script], { stdio: 'inherit' });
+  if (run.error || run.status !== 0) throw run.error || new Error('Falha na coleta Conitec.');
+}
+
+(process.argv.includes('--conitec') ? Promise.resolve().then(collectConitec) : main()).catch(err => {
   console.error('❌ Falha crítica no pipeline de coleta:', err);
   process.exit(1);
 });

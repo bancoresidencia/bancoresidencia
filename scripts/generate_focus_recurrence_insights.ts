@@ -43,6 +43,8 @@ function loadEnvLocalIfNeeded(): void {
 interface SampleQuestion {
   id: string;
   statement: string;
+  options: Array<{ letter?: string; text?: string; explanation?: string }> | null;
+  correct_answer: string | null;
   commentary: string | null;
   institution: string | null;
   year: number | null;
@@ -70,7 +72,7 @@ async function fetchSubfocoSampleQuestions(
     if (collected.length >= limit) break;
     let query = supabase
       .from(table)
-      .select('id, statement, commentary, institution, year')
+      .select('id, statement, options, correct_answer, commentary, institution, year')
       .eq('foco', safeFoco)
       .eq('subfoco', safeSub)
       .neq('is_anulada', true)
@@ -123,18 +125,27 @@ async function generateGroundedInsight(params: {
       : `a banca/instituição ${params.institutionKey}`;
 
   const sampleText = params.samples
-    .slice(0, 8)
+    .slice(0, 10)
     .map((q, idx) => {
       const snippet = q.statement.replace(/\s+/g, ' ').slice(0, 380);
-      const comm = (q.commentary || '').replace(/\s+/g, ' ').slice(0, 260);
+      const ansLetter = (q.correct_answer || '').trim();
+      const opts = Array.isArray(q.options) ? q.options : [];
+      const correctOpt = opts.find((o) => o?.letter === ansLetter);
+      const correctText = correctOpt?.text ? String(correctOpt.text).replace(/\s+/g, ' ').slice(0, 180) : '';
+      const justif = opts
+        .filter((o) => o?.explanation)
+        .slice(0, 3)
+        .map((o) => `${o.letter || ''}: ${String(o.explanation).replace(/\s+/g, ' ').slice(0, 140)}`)
+        .join(' | ');
+      const comm = (q.commentary || '').replace(/\s+/g, ' ').slice(0, 280);
       return `[Q${idx + 1} | ${q.institution || 'Banca'} ${q.year || ''}] Enunciado: ${snippet}${
-        comm ? ` | Comentário: ${comm}` : ''
-      }`;
+        ansLetter ? ` | Gabarito (${ansLetter}): ${correctText}` : ''
+      }${justif ? ` | Justificativas: ${justif}` : ''}${comm ? ` | Comentário: ${comm}` : ''}`;
     })
     .join('\n');
 
   const prompt = `Você é preceptor especialista de Residência Médica.
-Analise exclusivamente as questões reais abaixo sobre "${params.foco} > ${params.subfoco}" para ${scopeLabel}.
+Analise obrigatoriamente TODAS as questões reais abaixo (enunciado, gabarito, justificativas das alternativas e comentário) sobre "${params.foco} > ${params.subfoco}" para ${scopeLabel}.
 Dados censitários congelados (NÃO altere nem invente outros números): ${params.questionCount} questões (${params.percentage}% do foco).
 
 Questões reais de amostra:
@@ -142,9 +153,9 @@ ${sampleText}
 
 Responda ESTRITAMENTE em JSON válido:
 {
-  "focus_explanation": "Parágrafo objetivo (3 a 4 frases, usando **negrito** em termos-chave) explicando o conceito clínico central deste subfoco e já entregando a resposta prática/conduta direta para os cenários que mais caem (o que deve ser respondido na prova em cada caso).",
-  "how_it_charges": "2 frases diretas descrevendo como ${scopeLabel} cobra este tópico nos enunciados e condutas.",
-  "trap_alert": "1 a 2 frases apontando a principal armadilha ou distrator clássico observado nessas questões."
+  "focus_explanation": "Parágrafo objetivo (3 a 4 frases, usando **negrito** obrigatoriamente em todos os termos-chave, critérios, leis/datas e condutas) explicando o conceito central deste subfoco e já entregando a resposta prática/conduta direta para os cenários que mais caem.",
+  "how_it_charges": "2 frases diretas com **negrito** nos pontos-chave descrevendo exatamente como ${scopeLabel} cobra este tópico nos enunciados e alternativas.",
+  "trap_alert": "1 a 2 frases com **negrito** nos distratores apontando a principal armadilha observada nas justificativas e comentários dessas questões."
 }`;
 
   const rawText = await callGeminiAi(prompt, {
