@@ -51,7 +51,7 @@ export const MaterialTopBar: React.FC<MaterialTopBarProps> = ({
 }) => {
   return (
     <div className="sticky top-0 z-20 -mx-3 sm:-mx-6 px-3 sm:px-6 py-2.5 bg-[var(--bg-page,#f8fafc)]/92 dark:bg-[#09090b]/92 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80">
-      <div className="flex flex-wrap items-center justify-between gap-2.5 max-w-[1640px] mx-auto">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 max-w-7xl mx-auto">
         {/* Esquerda: Voltar + Breadcrumb */}
         <div className="flex items-center gap-2 min-w-0">
           <Link
