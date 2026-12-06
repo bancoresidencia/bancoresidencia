@@ -49,6 +49,21 @@ export interface DossierGuidelineSource {
   fullTextContent: unknown;
 }
 
+export interface DossierGuidelineAudit {
+  status: 'ok' | 'partial_or_stub' | 'mismatch' | 'missing';
+  targetExpectation: string;
+  foundCount: number;
+  primaryGuideline: {
+    slug: string;
+    titlePtbr: string;
+    editionYear: string;
+    charCount: number;
+    sectionCount: number;
+    matchesFocus: boolean;
+  } | null;
+  warnings: string[];
+}
+
 export interface FocusProductionDossier {
   generatedAt: string;
   focusSlug: string;
@@ -58,6 +73,7 @@ export interface FocusProductionDossier {
   foco: string;
   totalQuestionsInFocus: number;
   guidelines: DossierGuidelineSource[];
+  guidelineAudit?: DossierGuidelineAudit;
   chapters: DossierSubfocoChapter[];
 }
 

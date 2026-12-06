@@ -17,6 +17,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { CANONICAL_QUESTION_TABLES } from '../src/services/canonicalQuestionStore';
 import {
   buildOrderedSubfocusChapters,
+  type DossierGuidelineAudit,
   type DossierGuidelineSource,
   type DossierQuestionSample,
   type FocusProductionDossier,
@@ -422,6 +423,80 @@ async function main(): Promise<void> {
     questions
   });
 
+  const buildGuidelineAudit = (): DossierGuidelineAudit => {
+    const primary = guidelines[0] ?? null;
+    const targetExpectation = `Diretriz oficial específica e mais recente para "${focusRow.foco}" (${focusRow.tema}), com texto integral (≥ 15.000 chars e ≥ 4 seções).`;
+
+    if (!primary) {
+      return {
+        status: 'missing',
+        targetExpectation,
+        foundCount: 0,
+        primaryGuideline: null,
+        warnings: [`Nenhuma diretriz oficial vinculada ao foco "${focusRow.foco}".`]
+      };
+    }
+
+    const rawObj = primary.fullTextContent as
+      | { character_count?: number; sections?: unknown[] }
+      | string
+      | null;
+    const charCount =
+      typeof rawObj === 'string'
+        ? rawObj.length
+        : typeof rawObj?.character_count === 'number' && rawObj.character_count > 0
+          ? rawObj.character_count
+          : JSON.stringify(rawObj ?? '').length;
+    const sectionCount =
+      rawObj && typeof rawObj === 'object' && Array.isArray(rawObj.sections)
+        ? rawObj.sections.length
+        : 0;
+
+    const norm = (s: string) =>
+      s
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    const focoTokens = norm(String(focusRow.foco))
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 4);
+    const hay = norm(`${primary.titlePtbr} ${primary.slug}`);
+    const matchesFocus =
+      focoTokens.length === 0 || focoTokens.some((tok) => hay.includes(tok.slice(0, 6)));
+
+    const warnings: string[] = [];
+    let status: DossierGuidelineAudit['status'] = 'ok';
+    if (charCount < 15000 || sectionCount < 4) {
+      status = 'partial_or_stub';
+      warnings.push(
+        `Diretriz principal incompleta (${charCount} chars, ${sectionCount} seções — mínimo recomendado: 15.000 chars e 4 seções).`
+      );
+    }
+    if (!matchesFocus) {
+      if (status === 'ok') status = 'mismatch';
+      warnings.push(
+        `Título/slug da diretriz principal ("${primary.titlePtbr}") não referencia diretamente o foco "${focusRow.foco}".`
+      );
+    }
+
+    return {
+      status,
+      targetExpectation,
+      foundCount: guidelines.length,
+      primaryGuideline: {
+        slug: primary.slug,
+        titlePtbr: primary.titlePtbr,
+        editionYear: primary.editionYear,
+        charCount,
+        sectionCount,
+        matchesFocus
+      },
+      warnings
+    };
+  };
+
+  const guidelineAudit = buildGuidelineAudit();
+
   const dossier: FocusProductionDossier = {
     generatedAt: new Date().toISOString(),
     focusSlug: String(focusRow.material_slug || focusSlug),
@@ -431,6 +506,7 @@ async function main(): Promise<void> {
     foco: String(focusRow.foco),
     totalQuestionsInFocus: questions.length,
     guidelines,
+    guidelineAudit,
     chapters
   };
 
@@ -447,6 +523,12 @@ async function main(): Promise<void> {
     `[dossier] Gerado: ${outPath}\n` +
       `  Questões: ${dossier.totalQuestionsInFocus} | Diretrizes: ${dossier.guidelines.length} | Capítulos (ordem lógica): ${dossier.chapters.length}`
   );
+  console.log(
+    `[dossier][PROTOCOLO DIRETRIZ] status=${guidelineAudit.status} | base="${guidelineAudit.primaryGuideline?.titlePtbr ?? 'NENHUMA'}" (${guidelineAudit.primaryGuideline?.charCount ?? 0} chars, ${guidelineAudit.primaryGuideline?.sectionCount ?? 0} seções) | aderente_ao_foco=${guidelineAudit.primaryGuideline?.matchesFocus ?? false}`
+  );
+  if (guidelineAudit.warnings.length > 0) {
+    console.warn(`[dossier][ALERTA DIRETRIZ] ${guidelineAudit.warnings.join(' | ')}`);
+  }
 }
 
 main().catch((err) => {
