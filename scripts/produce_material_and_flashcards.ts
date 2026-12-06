@@ -319,35 +319,40 @@ async function produceSubmaterialChapter(
     })
     .join('\n');
 
-  const prompt = `Você é professor médico sênior redigindo o Capítulo ${chapter.chapterOrder} do resumo de "${dossier.foco}" (${dossier.especialidade} > ${dossier.tema}).
+  const targetWordBudget =
+    chapter.heatScore >= 70
+      ? '1.400 a 2.000 palavras (capítulo nuclear de altíssimo peso no mapa de calor)'
+      : chapter.heatScore >= 35
+      ? '900 a 1.300 palavras (capítulo intermediário)'
+      : '500 a 800 palavras (capítulo complementar)';
+
+  const prompt = `Você é professor médico sênior redigindo o Capítulo ${chapter.chapterOrder} do LIVRO DIDÁTICO de "${dossier.foco}" (${dossier.especialidade} > ${dossier.tema}).
 Subfoco deste capítulo: "${chapter.label}" (${chapter.questionCount} questões no foco, calor ${chapter.heatScore}/100).
 
 REGRAS ESTRITAS:
-1. BASE TEÓRICA: Use EXCLUSIVAMENTE as diretrizes abaixo. Nunca invente doses, critérios ou recomendações fora das diretrizes.
-2. ZERO REPETIÇÃO: Consulte o resumo dos capítulos anteriores abaixo. NÃO repita explicações completas já dadas; faça apenas remissão breve ("conforme visto no Capítulo X") e aprofunde exclusivamente o tema deste capítulo.
-3. MAPA DE CALOR: Dê maior profundidade aos Sub-subfocos com maior calor e questões abaixo.
-4. LINGUAGEM & SINTAXE LIMPA: Fluida, médica e objetiva. Use APENAS subtítulos ### e #### (PROIBIDO usar ##### ou ######). Dentro de callouts (>), use listas com hífen (> - **Termo:** ...) e NUNCA use asterisco de lista (> * ). Para comparações/unidades simples use Unicode puro (≥ 38,0 °C, > 18 h, ≤ 48 h, →, ×) — PROIBIDO usar $...$ para números/comparações simples. Use KaTeX ($...$) APENAS em fórmulas reais. PROIBIDO usar blocos de código \`\`\` exceto JSON 100% válido em \`\`\`clinical-scheme\`\`\`.
+1. BASE TEÓRICA (FIDELIDADE 1:1 À DIRETRIZ): Use EXCLUSIVAMENTE as diretrizes abaixo. Nunca invente doses, critérios, metas pressóricas/clínicas ou recomendações fora das diretrizes. Se a diretriz trouxer tabelas de classificação, metas por perfil/comorbidade ou classes farmacológicas, reproduza os dados completos em tabelas Markdown.
+2. PROFUNDIDADE DE LIVRO GUIADA PELO MAPA DE CALOR: Este é o LIVRO completo (não o resumo telegráfico). Meta de extensão para este capítulo: ${targetWordBudget}. Aprofunde o raciocínio fisiopatológico, critérios diagnósticos, condutas e exceções nos Sub-subfocos com maior calor e questões abaixo.
+3. ZERO REPETIÇÃO: Consulte o resumo dos capítulos anteriores abaixo. NÃO repita explicações completas já dadas; faça apenas remissão breve ("conforme visto no Capítulo X") e aprofunde exclusivamente o tema deste capítulo.
+4. LINGUAGEM & SINTAXE LIMPA: Fluida, médica e objetiva. Use APENAS subtítulos ### e #### (PROIBIDO usar ##### ou ######). Dentro de callouts (>), use listas com hífen (> - **Termo:** ...) e NUNCA use asterisco de lista (> * ). Para comparações/unidades simples use Unicode puro (≥ 38,0 °C, > 18 h, ≤ 48 h, →, ×) — PROIBIDO usar $...$ para números/comparações simples. Use KaTeX ($...$) APENAS em fórmulas reais. PROIBIDO usar blocos de código \`\`\` exceto JSON 100% válido nos widgets homologados (\`\`\`clinical-scheme\`\`\`, \`\`\`clinical-score\`\`\`, \`\`\`diff-diagnosis\`\`\`, \`\`\`classification-explorer\`\`\`).
 5. DESTAQUES OBRIGATÓRIOS (use apenas os aplicáveis, sem emojis literais):
    - > [!IMPORTANT] Isso vai cair!
    - > [!NOTE] Importante!
    - > [!TIP] Decore isso
    - > [!WARNING] Armadilha na prova
    - > [!TIP] Dica
-6. VISUAIS E FLUXOGRAMAS INTUITIVOS:
-   - Inclua tabela comparativa Markdown quando houver critérios ou esquemas comparáveis.
-   - Inclua 1 bloco \`\`\`clinical-scheme\`\`\` JSON válido com campo "type" OBRIGATÓRIO, posicionado **logo após** a explicação clínica que ele sintetiza:
-     * PREFIRA "type": "flowchart" limpo e enxuto: **4 a 6 nós no máximo**, rótulos curtos (≤ 70 caracteres por nó, sem parágrafos dentro das caixas!), "nodes": [{"id","label","type":"decision|action|outcome"}], "edges": [{"from","to","label"}] com rótulos de ramo curtos ("Sim", "Não", "< 24h", "Falha 48-72h").
-     * OU "type": "timeline" com "title", "events": [{"time","title","desc","conduct"}]
-     * OU "type": "matrix" com "title", "rows": [{"label","value"}]
-     * OU "type": "bipolar" com "title", "leftColumn": {"title","items":[]}, "rightColumn": {"title","items":[]}
-     * OU "type": "pipeline" com "title", "steps": [{"step","title","desc","badge"}]
-   - ELEMENTOS INTERATIVOS DE CLASSIFICAÇÃO E SVG ANATÔMICO (APENAS SE PERTINENTE — NUNCA SUBSTITUIR O TEXTO):
-     * Se o capítulo possuir estadiamento, graus ou classificação anatômica importante (ex: estágios, graus de infecção, classificações FIGO/Child-Pugh/Dengue/Killip), você PODE incluir 1 bloco \`\`\`classification-explorer\`\`\` JSON válido:
-       {"title":"...","organ":"uterus|pelvis|liver|heart|lung|kidney|abdomen|skin|none","items":[{"label":"...","badge":"...","summary":"...","criteria":["..."],"conduct":"...","trap":"...","highlightZone":"top|middle|lower|all"}]}
-   - IMAGENS MÉDICAS E ILUSTRAÇÕES DIDÁTICAS (CRITÉRIO RIGOROSO, LEGENDA CURTA ABAIXO):
-     * Para **tríades clínicas clássicas, síndromes semiológicas ou mecanismos anatômicos-chave** (ex: Tríade de Bumm mostrando útero subinvoluído/doloroso e lóquios purulentos/fétidos; Tríade de Charcot; Tríade de Beck), emita [AI_IMAGE_NEED: descrição anatômica/semiológica clara em inglês para ilustração didática | legenda curta em pt-BR (1 linha)] logo após a explicação correspondente.
-     * Para **achados reais de exame físico, microscopia ou imagem** (ex: clue cells, manchas de Koplik, sinal radiológico clássico, lesão cutânea/ferida característica, ECG clássico), emita [IMAGE_NEED: termo médico curto em inglês | legenda curta em pt-BR (1 linha)] **APENAS** quando existir sinal visual específico e referência explícita no parágrafo anterior.
-     * NÃO force imagem nem widget interativo se o capítulo for apenas conceitual ou de posologia antibiótica.
+6. VISUAIS, WIDGETS V2 & REGRA RÍGIDA DE FLUXOGRAMA:
+   - Inclua tabelas comparativas Markdown completas sempre que houver critérios, metas por comorbidade, classes farmacológicas (mecanismo, indicações compulsórias, efeitos adversos, contraindicações) ou diagnósticos diferenciais.
+   - **REGRA ESTRITA DE FLUXOGRAMAS FARMACOLÓGICOS E CLÍNICOS:** Quando o capítulo incluir \`\`\`clinical-scheme\`\`\` de tratamento ou algoritmo de conduta, ele deve espelhar **1:1 o algoritmo oficial da diretriz** (cenários iniciais, monoterapia vs. combinação dupla, escalonamento, 3ª/4ª droga, desvios por comorbidade) — PROIBIDO simplificar em passos genéricos. Posicione o esquema **logo após** o texto e a tabela completa que ele sintetiza.
+   - \`\`\`clinical-scheme\`\`\` (máximo 2 no material completo) deve seguir uma das 2 geometrias homologadas:
+     * \`comparison\` (\`"type": "bipolar" | "scenarios" | "matrix-4q"\` com \`cards: [{title, badge, tone: "rose"|"emerald"|"amber"|"accent"|"purple"|"neutral", items: [], conduct, alert}]\`, além de \`pharmacotherapy\`/\`footerAlert\` opcionais em \`scenarios\`)
+     * \`sequence\` (\`"type": "pipeline" | "step-up" | "timeline"\` com \`steps: [{step|badge|time, title, description, items, criteria, therapy, conduct, alert}]\`)
+   - \`\`\`clinical-score\`\`\` (se houver escore clínico aplicável): prefira \`{"scoreRef": "<id@1>", "title": "...", "presetCase": {...}, "examTraps": [...]}\` (sem inventar pesos).
+   - \`\`\`diff-diagnosis\`\`\` (quando houver diferenciação sindrômica/etiológica): \`{"title": "...", "subtitle": "...", "entities": [{"name": "...", "badge": "...", "fields": [{"label": "...", "value": "..."}], "keyConduct": "..."}]}\`.
+   - \`\`\`classification-explorer\`\`\` (se houver estadiamento/classificação anatômica): \`{"title":"...","organ":"uterus|pelvis|liver|heart|lung|kidney|abdomen|skin|none","items":[{"label":"...","badge":"...","summary":"...","criteria":["..."],"conduct":"...","trap":"...","highlightZone":"top|middle|lower|all"}]}\`.
+   - IMAGENS MÉDICAS E ILUSTRAÇÕES DIDÁTICAS (levar legenda concisa de 1 linha abaixo):
+     * Para **achados reais de exame físico, fundo de olho, ECG, microscopia ou imagem** (ex.: retinopatia hipertensiva, ECG com sobrecarga ventricular esquerda, estenose de artéria renal, clue cells, manchas de Koplik), emita [IMAGE_NEED: termo médico curto em inglês | legenda curta em pt-BR (1 linha)] quando houver referência explícita no texto adjacente.
+     * Para **tríades clássicas, síndromes semiológicas ou eixos fisiopatológicos/órgão-alvo** (ex.: Tríade de Bumm, lesão de órgão-alvo na HAS, eixo SRAA), emita [AI_IMAGE_NEED: descrição anatômica/semiológica clara em inglês | legenda curta em pt-BR (1 linha)].
+     * NÃO force imagem nem widget se o capítulo não tiver valor visual/clínico real.
 
 RESUMO DOS CAPÍTULOS ANTERIORES (NÃO REPETIR CONTEÚDO):
 ${previousChaptersDigest || 'Este é o primeiro capítulo do resumo.'}
@@ -492,11 +497,11 @@ async function synthesizeCompactSummaryFromBook(
       body.matchAll(/!\[[^\]]*\]\([^)]+\)(?:\r?\n\r?\n\*[^\n]+\*)?/g)
     ).map((m) => m[0].trim());
     const schemeBlocks = Array.from(
-      body.matchAll(/```(?:clinical-scheme|visual-scheme|classification-explorer|interactive-staging)\r?\n[\s\S]*?```/g)
+      body.matchAll(/```(?:clinical-scheme|visual-scheme|clinical-score|diff-diagnosis|classification-explorer|interactive-staging)\r?\n[\s\S]*?```/g)
     ).map((m) => m[0].trim());
 
     const textOnlyBody = body
-      .replace(/```(?:clinical-scheme|visual-scheme|classification-explorer|interactive-staging)\r?\n[\s\S]*?```/g, '')
+      .replace(/```(?:clinical-scheme|visual-scheme|clinical-score|diff-diagnosis|classification-explorer|interactive-staging)\r?\n[\s\S]*?```/g, '')
       .replace(/!\[[^\]]*\]\([^)]+\)(?:\r?\n\r?\n\*[^\n]+\*)?/g, '')
       .trim();
 
@@ -574,9 +579,15 @@ async function main(): Promise<void> {
   let allFlashcards: ProducedOfficialFlashcard[] = [];
   let consolidated: ReturnType<typeof consolidateFocusSummaryMarkdown>;
 
+  let prebuiltCompactSummary: string | null = null;
+  let prebuiltKeyPoints: string[] = [];
+
   if (fromJson && fs.existsSync(outputPreviewPath)) {
     const cached = JSON.parse(fs.readFileSync(outputPreviewPath, 'utf8')) as {
-      summaryMarkdown: string;
+      summaryMarkdown?: string;
+      bookMarkdown?: string;
+      compactSummaryMarkdown?: string;
+      keyPoints?: string[];
       inlineBlocks: Record<string, unknown>;
       linkedQuestionIds: string[];
       submaterials: ProducedSubmaterial[];
@@ -585,10 +596,16 @@ async function main(): Promise<void> {
     submaterials = cached.submaterials;
     allFlashcards = cached.flashcards;
     consolidated = {
-      summaryMarkdown: cached.summaryMarkdown,
+      summaryMarkdown: cached.bookMarkdown || cached.summaryMarkdown || '',
       inlineBlocks: cached.inlineBlocks as ReturnType<typeof consolidateFocusSummaryMarkdown>['inlineBlocks'],
       linkedQuestionIds: cached.linkedQuestionIds
     };
+    if (cached.compactSummaryMarkdown && cached.compactSummaryMarkdown.trim().length > 100) {
+      prebuiltCompactSummary = cached.compactSummaryMarkdown;
+    }
+    if (Array.isArray(cached.keyPoints) && cached.keyPoints.length > 0) {
+      prebuiltKeyPoints = cached.keyPoints.filter((k): k is string => typeof k === 'string');
+    }
     console.log(`[produce] Pacote carregado de ${outputPreviewPath} (${allFlashcards.length} flashcards).`);
   } else {
     const guidelineContext = extractGuidelineContextText(dossier.guidelines);
@@ -704,6 +721,9 @@ async function main(): Promise<void> {
         const { data: pub } = supabase.storage.from('material-media').getPublicUrl(storagePath);
         const localRef = `/images/medical/${fileName}`;
         consolidated.summaryMarkdown = consolidated.summaryMarkdown.replaceAll(localRef, pub.publicUrl);
+        if (prebuiltCompactSummary) {
+          prebuiltCompactSummary = prebuiltCompactSummary.replaceAll(localRef, pub.publicUrl);
+        }
         for (const sub of submaterials) {
           sub.markdownContent = sub.markdownContent.replaceAll(localRef, pub.publicUrl);
         }
@@ -724,7 +744,10 @@ async function main(): Promise<void> {
   }
 
   let synthesizedSummaryMarkdown: string | null = null;
-  if (synthesizeSummary && bookToSynthesize) {
+  if (prebuiltCompactSummary) {
+    synthesizedSummaryMarkdown = prebuiltCompactSummary;
+    console.log(`[produce] Resumo pré-construído carregado (${synthesizedSummaryMarkdown.length} chars).`);
+  } else if (synthesizeSummary && bookToSynthesize) {
     console.log('[produce] Sintetizando Resumo compacto exclusivamente a partir do Livro...');
     synthesizedSummaryMarkdown = await synthesizeCompactSummaryFromBook(
       bookToSynthesize,
@@ -745,8 +768,8 @@ async function main(): Promise<void> {
     ? existingMat.key_points.filter((k): k is string => typeof k === 'string')
     : [];
 
-  let finalKeyPoints = existingKeyPoints;
-  if (generateKeyPointsFlag || existingKeyPoints.length < 5) {
+  let finalKeyPoints = prebuiltKeyPoints.length > 0 ? prebuiltKeyPoints : existingKeyPoints;
+  if (prebuiltKeyPoints.length === 0 && (generateKeyPointsFlag || existingKeyPoints.length < 5)) {
     const sourceBookForKp =
       bookToSynthesize || existingMat?.book_markdown || consolidated.summaryMarkdown;
     console.log('[produce] Gerando Pontos-Chave de Prova (8–10 hot topics)...');
