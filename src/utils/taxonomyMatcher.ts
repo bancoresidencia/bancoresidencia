@@ -459,8 +459,8 @@ export function reconcileAIFilters(
     ? []
     : [...reconciledEspecialidades];
 
-  // 4. Termo de Busca Textual (search)
-  let finalSearch = (rawFilters.search || '').trim();
+  // 4. Termo de Busca Textual (search) + Allowlists rígidas para campos vindos de IA
+  let finalSearch = typeof rawFilters.search === 'string' ? rawFilters.search.trim().slice(0, 120) : '';
   if (!finalSearch && !hasSpecificLeaf && finalTemas.length === 0) {
     const rawTokens = getTokens(promptText).filter(
       (t) => !['questoes', 'questao', 'simulado', 'quero', 'fazer', 'anos', 'ultimos', 'dificeis', 'faceis'].includes(t)
@@ -469,6 +469,34 @@ export function reconcileAIFilters(
       finalSearch = rawTokens.slice(0, 3).join(' ');
     }
   }
+
+  const allowedModalidades = new Set(['Residência Médica', 'Revalida']);
+  const safeModalidades = Array.isArray(rawFilters.modalidades)
+    ? (rawFilters.modalidades.filter((m) => typeof m === 'string' && allowedModalidades.has(m)) as NonNullable<AdvancedFilterState['modalidades']>)
+    : [];
+
+  const maxAllowedYear = new Date().getFullYear() + 1;
+  const safeAnos = Array.isArray(rawFilters.anos)
+    ? Array.from(
+        new Set(
+          rawFilters.anos
+            .map((y) => Number(y))
+            .filter((y) => Number.isInteger(y) && y >= 1990 && y <= maxAllowedYear)
+        )
+      ).slice(0, 20)
+    : [];
+
+  const allowedDificuldades = new Set(['Fácil', 'Médio', 'Difícil', 'Todas']);
+  const safeDificuldade =
+    typeof rawFilters.dificuldade === 'string' && allowedDificuldades.has(rawFilters.dificuldade)
+      ? rawFilters.dificuldade
+      : 'Todas';
+
+  const allowedTipos = new Set(['Múltipla escolha', 'Discursiva', 'Todas']);
+  const safeTipoQuestao =
+    typeof rawFilters.tipoQuestao === 'string' && allowedTipos.has(rawFilters.tipoQuestao)
+      ? rawFilters.tipoQuestao
+      : 'Todas';
 
   return {
     quantidade: finalQuantity,
@@ -479,10 +507,10 @@ export function reconcileAIFilters(
       subfocos: finalSubfocos,
       subSubfocos: finalSubSubfocos,
       instituicoes: reconciledInstituicoes,
-      modalidades: rawFilters.modalidades && rawFilters.modalidades.length > 0 ? rawFilters.modalidades : ['Residência Médica'],
-      anos: rawFilters.anos || [],
-      dificuldade: rawFilters.dificuldade || 'Todas',
-      tipoQuestao: rawFilters.tipoQuestao || 'Todas',
+      modalidades: safeModalidades.length > 0 ? safeModalidades : ['Residência Médica'],
+      anos: safeAnos,
+      dificuldade: safeDificuldade as AdvancedFilterState['dificuldade'],
+      tipoQuestao: safeTipoQuestao as AdvancedFilterState['tipoQuestao'],
       apenasComImagem: Boolean(rawFilters.apenasComImagem),
       search: finalSearch
     }

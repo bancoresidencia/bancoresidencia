@@ -44,10 +44,9 @@ safeEnvVars['NODE_ENV'] = 'production';
 safeEnvVars['TARGET_SPECIALTY'] = 'todas';
 safeEnvVars['CONCURRENCY'] = '6';
 
-// Escreve arquivo de variáveis seguras para o Cloud Run em formato YAML e JSON (.env.cloud.yaml / .env.cloud.json)
-const yamlLines = Object.entries(safeEnvVars).map(([k, v]) => `${k}: "${v}"`);
-fs.writeFileSync('.env.cloud.yaml', yamlLines.join('\n') + '\n', 'utf8');
-fs.writeFileSync('.env.cloud.json', JSON.stringify(safeEnvVars, null, 2), 'utf8');
+// Escreve arquivo de variáveis seguras para o Cloud Run em formato YAML com escape seguro e permissão restrita
+const yamlLines = Object.entries(safeEnvVars).map(([k, v]) => `${k}: ${JSON.stringify(String(v))}`);
+fs.writeFileSync('.env.cloud.yaml', yamlLines.join('\n') + '\n', { encoding: 'utf8', mode: 0o600 });
 
 console.log('======================================================');
 console.log('🔒 GERADOR DE AMBIENTE CLOUD RUN (100% FREE TIER)');

@@ -2,8 +2,17 @@ import { NextRequest, NextResponse } from 'next/server';
 import sharp from 'sharp';
 import { verifyAdminSession } from '@/lib/supabase/adminAuth';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
+import { isRateLimited } from '@/lib/rateLimiter';
+import { extractTrustedClientIp, safeErrorMessage } from '@/utils/security';
 
 export const dynamic = 'force-dynamic';
+
+const ALLOWED_RASTER_FORMATS = new Set(['png', 'jpeg', 'webp', 'gif']);
+
+function looksLikeTextOrSvg(buffer: Buffer): boolean {
+  const head = buffer.subarray(0, 256).toString('utf8').trimStart().toLowerCase();
+  return head.startsWith('<svg') || head.startsWith('<?xml') || head.startsWith('<html') || head.startsWith('<!doctype');
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -12,6 +21,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { success: false, error: auth.error || 'Acesso negado: apenas administradores.' },
         { status: auth.status }
+      );
+    }
+
+    const rateKey = auth.user?.id || extractTrustedClientIp(req);
+    if (await isRateLimited('admin_medevo_upload', rateKey, 60, 60)) {
+      return NextResponse.json(
+        { success: false, error: 'Limite temporário de uploads atingido. Aguarde um instante.' },
+        { status: 429, headers: { 'Retry-After': '60' } }
       );
     }
 
@@ -46,16 +63,30 @@ export async function POST(req: NextRequest) {
     }
 
     const rawBuffer = Buffer.from(await file.arrayBuffer());
-    if (rawBuffer.length > MAX_FILE_SIZE) {
+    if (rawBuffer.length === 0 || rawBuffer.length > MAX_FILE_SIZE) {
       return NextResponse.json(
-        { success: false, error: 'Arquivo excede o limite máximo permitido de 5MB.' },
+        { success: false, error: 'Arquivo vazio ou excede o limite máximo permitido de 5MB.' },
         { status: 400 }
       );
     }
 
-    // Validação binária real (magic bytes) e recodificação WebP estrita via Sharp (elimina polyglots HTML/EXIF)
+    if (looksLikeTextOrSvg(rawBuffer)) {
+      return NextResponse.json(
+        { success: false, error: 'Arquivos vetoriais SVG, XML ou HTML não são permitidos.' },
+        { status: 400 }
+      );
+    }
+
+    // Validação binária real (magic bytes + allowlist raster) e recodificação WebP estrita via Sharp
     let cleanWebpBuffer: Buffer;
     try {
+      const meta = await sharp(rawBuffer, { limitInputPixels: 40_000_000 }).metadata();
+      if (!meta.format || !ALLOWED_RASTER_FORMATS.has(meta.format)) {
+        return NextResponse.json(
+          { success: false, error: 'Formato binário de imagem não suportado.' },
+          { status: 400 }
+        );
+      }
       cleanWebpBuffer = await sharp(rawBuffer, { limitInputPixels: 40_000_000 })
         .webp({ quality: 88, effort: 4 })
         .toBuffer();
@@ -80,7 +111,7 @@ export async function POST(req: NextRequest) {
     if (error) {
       console.error('Erro no upload Supabase Storage:', error);
       return NextResponse.json(
-        { success: false, error: `Falha no Supabase Storage: ${error.message}` },
+        { success: false, error: safeErrorMessage(error, 'Falha ao gravar imagem no armazenamento.') },
         { status: 500 }
       );
     }
@@ -93,10 +124,9 @@ export async function POST(req: NextRequest) {
       storagePath
     });
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : 'Erro interno no upload.';
     console.error('Erro no upload /api/admin/medevo/upload:', err);
     return NextResponse.json(
-      { success: false, error: errorMsg },
+      { success: false, error: safeErrorMessage(err, 'Erro interno no upload.') },
       { status: 500 }
     );
   }

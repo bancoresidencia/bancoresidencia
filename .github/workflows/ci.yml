@@ -37,6 +37,9 @@ jobs:
       - name: 🛡️ Testes de Segurança e Proteção Anti-Scraping
         run: npm run test:security
 
+      - name: 🔒 Auditoria de Dependências de Produção (High+)
+        run: npm audit --omit=dev --audit-level=high
+
       - name: 🏗️ Validação de Compilação do Next.js (Build Check)
         env:
           NEXT_PUBLIC_SUPABASE_URL: 'https://ezluharxlmlqhdkqrjbz.supabase.co'

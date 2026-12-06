@@ -196,6 +196,46 @@ CREATE POLICY "Aluno lista apenas sua própria pasta em flashcard-media"
     AND (storage.foldername(name))[1] = auth.uid()::text
   );
 
+-- ------------------------------------------------------------------------------
+-- 6. [F3-01] Índice único parcial anti-TOCTOU para reembolso integral Meta 10
+-- ------------------------------------------------------------------------------
+DO $$
+BEGIN
+  IF to_regclass('public.ambassador_refund_requests') IS NOT NULL THEN
+    CREATE UNIQUE INDEX IF NOT EXISTS uq_ambassador_refund_active_user
+      ON public.ambassador_refund_requests (user_id)
+      WHERE status IN ('pending', 'approved');
+  END IF;
+END $$;
+
+-- ------------------------------------------------------------------------------
+-- 7. [F4-01] Anti-Scraping: revogar acesso direto PostgREST às views de questões,
+--            question_facets, official_exams e acesso anônimo a query_study_questions
+-- ------------------------------------------------------------------------------
+DO $$
+DECLARE
+  v_rel TEXT;
+  v_scraping_targets CONSTANT TEXT[] := ARRAY[
+    'view_questions_all',
+    'view_questions_acesso_direto',
+    'view_questions_revalida',
+    'view_questions_rplus',
+    'view_questions_titulo',
+    'question_facets',
+    'official_exams'
+  ];
+BEGIN
+  FOREACH v_rel IN ARRAY v_scraping_targets LOOP
+    IF to_regclass('public.' || v_rel) IS NOT NULL THEN
+      EXECUTE format('REVOKE ALL ON public.%I FROM PUBLIC, anon, authenticated', v_rel);
+      EXECUTE format('GRANT SELECT ON public.%I TO service_role', v_rel);
+    END IF;
+  END LOOP;
+END $$;
+
+REVOKE ALL ON FUNCTION public.query_study_questions(jsonb, text, int, int) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.query_study_questions(jsonb, text, int, int) TO authenticated, service_role;
+
 COMMIT;
 
 NOTIFY pgrst, 'reload schema';

@@ -3,6 +3,8 @@ import { verifyAdminSession } from '@/lib/supabase/adminAuth';
 import { getSupabaseAdmin, isSupabaseAdminConfigured } from '@/lib/supabase/adminClient';
 import { getPaymentService } from '@/lib/mercadopago';
 import { synchronizePayment } from '@/services/paymentFulfillmentService';
+import { recordAuditEvent } from '@/lib/audit';
+import { UUID_REGEX, extractTrustedClientIpFromHeaders, safeErrorMessage } from '@/utils/security';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,7 +24,22 @@ export async function POST(req: NextRequest) {
     }
 
     const body = (await req.json()) as SyncPaymentBody;
-    let targetPaymentId: string | null = body.mpPaymentId || null;
+    let targetPaymentId: string | null =
+      typeof body.mpPaymentId === 'string' && body.mpPaymentId.trim() ? body.mpPaymentId.trim() : null;
+
+    if (targetPaymentId && !/^\d{1,32}$/.test(targetPaymentId)) {
+      return NextResponse.json(
+        { success: false, error: 'Formato de mpPaymentId inválido.' },
+        { status: 400 }
+      );
+    }
+
+    if (body.orderId && (typeof body.orderId !== 'string' || !UUID_REGEX.test(body.orderId.trim()))) {
+      return NextResponse.json(
+        { success: false, error: 'Formato de orderId inválido.' },
+        { status: 400 }
+      );
+    }
 
     if (!targetPaymentId && !body.orderId) {
       return NextResponse.json(
@@ -47,13 +64,13 @@ export async function POST(req: NextRequest) {
         .eq('id', body.orderId)
         .single();
 
-      if (orderErr || !order?.mp_payment_id) {
+      if (orderErr || !order?.mp_payment_id || !/^\d{1,32}$/.test(String(order.mp_payment_id).trim())) {
         return NextResponse.json(
-          { success: false, error: 'Pedido não possui mp_payment_id registrado para conciliação.' },
+          { success: false, error: 'Pedido não possui mp_payment_id válido registrado para conciliação.' },
           { status: 400 }
         );
       }
-      targetPaymentId = order.mp_payment_id;
+      targetPaymentId = String(order.mp_payment_id).trim();
     }
 
     if (!targetPaymentId) {
@@ -72,7 +89,7 @@ export async function POST(req: NextRequest) {
       const msg = mpErr instanceof Error ? mpErr.message : 'Falha na API do gateway';
       console.error('[AdminPaymentSync] Erro na API do Mercado Pago:', msg);
       return NextResponse.json(
-        { success: false, error: `Falha ao consultar Mercado Pago: ${msg}` },
+        { success: false, error: safeErrorMessage(mpErr, 'Falha ao consultar gateway de pagamento.') },
         { status: 502 }
       );
     }
@@ -86,6 +103,25 @@ export async function POST(req: NextRequest) {
 
     // 2. Sincroniza pedido e ativação do plano no Supabase
     const syncResult = await synchronizePayment(paymentData);
+
+    await recordAuditEvent({
+      userId: auth.user?.id || null,
+      userEmail: auth.user?.email || null,
+      userRole: auth.role || 'admin',
+      action: 'MANUAL_OVERRIDE',
+      entityType: 'system',
+      entityId: String(paymentData.id),
+      newValues: {
+        orderId: body.orderId || paymentData.external_reference || null,
+        mpPaymentId: String(paymentData.id),
+        status: paymentData.status,
+        transactionAmount: paymentData.transaction_amount,
+        active: syncResult.active
+      },
+      reason: 'Sincronização manual de pagamento Mercado Pago pelo painel administrativo',
+      ipAddress: extractTrustedClientIpFromHeaders(req.headers),
+      userAgent: req.headers.get('user-agent')
+    }).catch(() => {});
 
     return NextResponse.json({
       success: true,

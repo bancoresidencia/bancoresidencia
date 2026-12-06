@@ -12,9 +12,18 @@ export const dynamic = 'force-dynamic';
  * - Isola a contaminação cromática (azul/laranja da MedEvo) e elevação sutil de luminância
  * - Restaura a textura de fundo e gradiente anatômico sem introduzir artefatos
  */
+const ALLOWED_INPAINT_RASTER_FORMATS = new Set(['png', 'jpeg', 'webp', 'gif']);
+
 export async function sanitizeMedicalWatermark(rawBuffer: Buffer, location: string = 'centro'): Promise<Buffer> {
+  const head = rawBuffer.subarray(0, 256).toString('utf8').trimStart().toLowerCase();
+  if (head.startsWith('<svg') || head.startsWith('<?xml') || head.startsWith('<html') || head.startsWith('<!doctype')) {
+    throw new Error('Imagens vetoriais SVG/XML não são permitidas no pipeline de inpainting.');
+  }
   const image = sharp(rawBuffer, { limitInputPixels: 40_000_000 });
   const meta = await image.metadata();
+  if (!meta.format || !ALLOWED_INPAINT_RASTER_FORMATS.has(meta.format)) {
+    throw new Error('Formato de imagem não suportado no pipeline de inpainting.');
+  }
   const width = meta.width || 600;
   const height = meta.height || 400;
 

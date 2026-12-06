@@ -31,6 +31,9 @@ function readFromFile(): PlatformPricingSettings | null {
 }
 
 function writeToFile(settings: PlatformPricingSettings): void {
+  if (process.env.VERCEL || process.env.NODE_ENV === 'production') {
+    return;
+  }
   try {
     const dir = path.dirname(CACHE_FILE_PATH);
     if (!fs.existsSync(dir)) {

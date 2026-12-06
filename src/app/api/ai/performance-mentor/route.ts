@@ -3,7 +3,9 @@ import { callGeminiAi, parseCleanJson } from '@/lib/gemini';
 import {
   AI_PROMPT_INJECTION_GUARD,
   authenticateAiRequest,
+  readBoundedJsonBody,
   sanitizeAiUntrustedInput,
+  stripUnsafeAiHtml,
   wrapUntrustedAiData
 } from '@/lib/aiProtection';
 import { safeErrorMessage } from '@/utils/security';
@@ -33,13 +35,22 @@ export async function POST(req: Request) {
       return auth.errorResponse;
     }
 
-    const body = await req.json();
-    const rawTargetExam = typeof body.targetExam === 'string' ? body.targetExam.trim().slice(0, 80) : 'ENARE 2026';
+    const { data: body, tooLarge } = await readBoundedJsonBody<Record<string, unknown>>(req, 32768);
+    if (tooLarge) {
+      return NextResponse.json(
+        { success: false, error: 'Payload de métricas excede o tamanho máximo permitido.' },
+        { status: 413 }
+      );
+    }
+    if (!body) {
+      return NextResponse.json({ success: false, error: 'Corpo da requisição inválido.' }, { status: 400 });
+    }
+    const rawTargetExam = typeof body.targetExam === 'string' ? stripUnsafeAiHtml(body.targetExam, 80) : 'ENARE 2026';
     const targetExam = rawTargetExam || 'ENARE 2026';
     const totalAnswered = Math.max(0, Math.floor(Number(body.totalAnswered) || 0));
     const totalCorrect = Math.max(0, Math.floor(Number(body.totalCorrect) || 0));
     const accuracyRate = Number.isFinite(Number(body.accuracyRate)) ? Math.min(100, Math.max(0, Number(body.accuracyRate))) : 0;
-    const percentil = typeof body.percentil === 'string' ? body.percentil.slice(0, 20) : 'P75.0';
+    const percentil = typeof body.percentil === 'string' ? stripUnsafeAiHtml(body.percentil, 20) || 'P75.0' : 'P75.0';
     const theta = Number.isFinite(Number(body.theta)) ? Number(body.theta) : 1.0;
     const bySpecialty = Array.isArray(body.bySpecialty) ? body.bySpecialty.slice(0, 6) : [];
     const criticalSubfocos = Array.isArray(body.criticalSubfocos) ? body.criticalSubfocos.slice(0, 5) : [];
@@ -118,24 +129,64 @@ Responda OBRIGATORIAMENTE em JSON válido:
     try {
       const rawResponse = await callGeminiAi(userPrompt, {
         temperature: 0.2,
+        maxOutputTokens: 1536,
         responseMimeType: 'application/json',
         systemInstruction
       });
       const parsed = parseCleanJson<Record<string, unknown>>(rawResponse);
 
-      setBoundedDiagnosisCache(cacheKey, { timestamp: Date.now(), data: parsed });
+      const sanitizePoints = (raw: unknown, maxItems = 4): string[] =>
+        Array.isArray(raw)
+          ? raw
+              .slice(0, maxItems)
+              .map((item) => stripUnsafeAiHtml(item, 400))
+              .filter(Boolean)
+          : [];
+
+      const rawRec =
+        parsed?.recomendacaoPratica && typeof parsed.recomendacaoPratica === 'object' && !Array.isArray(parsed.recomendacaoPratica)
+          ? (parsed.recomendacaoPratica as Record<string, unknown>)
+          : {};
+      const topCritical = Array.isArray(criticalSubfocos) && criticalSubfocos.length > 0 && typeof criticalSubfocos[0] === 'object'
+        ? (criticalSubfocos[0] as Record<string, unknown>)
+        : null;
+      const rawQty = Number(rawRec.questoesSugeridas);
+      const questoesSugeridas = Number.isFinite(rawQty) ? Math.min(50, Math.max(5, Math.round(rawQty))) : 15;
+
+      const validatedData = {
+        isAiGenerated: true,
+        diagnosticoPontos: sanitizePoints(parsed?.diagnosticoPontos, 4),
+        alertaTRIPontos: sanitizePoints(parsed?.alertaTRIPontos, 3),
+        padraoErrosPontos: sanitizePoints(parsed?.padraoErrosPontos, 3),
+        planoDeAcaoImediato: sanitizePoints(parsed?.planoDeAcaoImediato, 4),
+        recomendacaoPratica: {
+          specialty: stripUnsafeAiHtml(rawRec.specialty, 80) || stripUnsafeAiHtml(topCritical?.specialty, 80) || 'Clínica Médica',
+          tema: stripUnsafeAiHtml(rawRec.tema, 100) || stripUnsafeAiHtml(topCritical?.tema, 100) || 'Temas Prioritários',
+          subfoco: stripUnsafeAiHtml(rawRec.subfoco, 120) || stripUnsafeAiHtml(topCritical?.subfoco, 120) || 'Condutas de Primeira Linha',
+          questoesSugeridas,
+          motivo: stripUnsafeAiHtml(rawRec.motivo, 300) || `Foco de alto impacto na curva TRI do ${targetExam}.`
+        }
+      };
+
+      if (validatedData.diagnosticoPontos.length === 0 || validatedData.planoDeAcaoImediato.length === 0) {
+        throw new Error('Estrutura de diagnóstico retornada pela IA está incompleta.');
+      }
+
+      setBoundedDiagnosisCache(cacheKey, { timestamp: Date.now(), data: validatedData });
 
       return NextResponse.json({
         success: true,
-        ...parsed
+        ...validatedData
       });
     } catch (aiError: unknown) {
       console.warn('[Performance Mentor] Gemini indisponível ou cota esgotada. Ativando fallback psicométrico instantâneo:', aiError);
 
-      const topCritical = Array.isArray(criticalSubfocos) && criticalSubfocos.length > 0 ? criticalSubfocos[0] : null;
-      const criticalSubfoco = topCritical?.subfoco || 'Condutas de Primeira Linha e Emergências';
-      const criticalTema = topCritical?.tema || topCritical?.specialty || 'Clínica Médica e Cirurgia';
-      const criticalSpecialty = topCritical?.specialty || 'Especialidade Prioritária';
+      const topCritical = Array.isArray(criticalSubfocos) && criticalSubfocos.length > 0 && typeof criticalSubfocos[0] === 'object'
+        ? (criticalSubfocos[0] as Record<string, unknown>)
+        : null;
+      const criticalSubfoco = stripUnsafeAiHtml(topCritical?.subfoco, 120) || 'Condutas de Primeira Linha e Emergências';
+      const criticalTema = stripUnsafeAiHtml(topCritical?.tema, 100) || stripUnsafeAiHtml(topCritical?.specialty, 80) || 'Clínica Médica e Cirurgia';
+      const criticalSpecialty = stripUnsafeAiHtml(topCritical?.specialty, 80) || 'Especialidade Prioritária';
 
       const thetaFormatted = typeof theta === 'number' ? theta.toFixed(2) : String(theta || '1.0');
       const rateFormatted = accuracyRate > 0 ? `${accuracyRate.toFixed(1)}%` : 'em consolidação';
@@ -168,8 +219,7 @@ Responda OBRIGATORIAMENTE em JSON válido:
         }
       };
 
-      setBoundedDiagnosisCache(cacheKey, { timestamp: Date.now(), data: fallbackData });
-
+      // Não persiste fallback de erro transitório no cache de diagnóstico
       return NextResponse.json({
         success: true,
         ...fallbackData

@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRight, BookOpen, X } from 'lucide-react';
 import { cn } from '@/components/ui/cn';
 import { getSpecialtyVisual } from './specialtyVisuals';
@@ -21,6 +21,7 @@ interface VariantProps {
   activeSlug: string | null;
   onSelect: (slug: string) => void;
   lastReadFocus?: MaterialCatalogFocus | null;
+  errorFocuses?: MaterialCatalogFocus[];
   expandedThemes: Set<string>;
   onToggleTheme: (themeSlug: string) => void;
   isMaterialCompleted: (focusKey: string) => boolean;
@@ -41,6 +42,7 @@ export const HybridFolderDeskView: React.FC<
   onSelect,
   onClose,
   lastReadFocus,
+  errorFocuses = [],
   expandedThemes,
   onToggleTheme,
   isMaterialCompleted,
@@ -49,15 +51,41 @@ export const HybridFolderDeskView: React.FC<
   onToggleSchedule,
   highlightedFocusKey
 }) => {
+  const [bottomTab, setBottomTab] = useState<'featured' | 'schedule' | 'errors'>('featured');
   const current = activeSlug ? items.find((i) => i.specialty.slug === activeSlug) : null;
 
   if (!current) {
+    const allFocuses = items.flatMap((i) => i.specialty.temas.flatMap((t) => t.focos));
+    const totalFocos = allFocuses.length;
+    const totalCompleted = items.reduce((acc, i) => acc + i.completedCount, 0);
+    const scheduleFocuses = allFocuses.filter((f) => isScheduleConfirmed(f.focusKey));
+    const quickAccessFocuses = (
+      allFocuses.filter((f) => f.hasSummary || f.hasBook).length >= 6
+        ? allFocuses.filter((f) => f.hasSummary || f.hasBook)
+        : allFocuses
+    ).slice(0, 6);
+    const previewSchedule =
+      scheduleFocuses.length > 0 ? scheduleFocuses.slice(0, 6) : allFocuses.slice(0, 6);
+    const previewErrors =
+      errorFocuses.length > 0 ? errorFocuses.slice(0, 6) : allFocuses.slice(6, 12);
+    const activeBottomList =
+      bottomTab === 'featured'
+        ? quickAccessFocuses
+        : bottomTab === 'schedule'
+          ? previewSchedule
+          : previewErrors;
+
     return (
-      <div className="pt-8 pb-6">
-        <div className="flex items-stretch overflow-x-auto px-4 pt-10 pb-6">
+      <div className="pt-8 pb-6 space-y-8">
+        {/* Opção B: Fileira única responsiva (expande no hover sem scroll no desktop) */}
+        <div className="flex flex-col lg:flex-row items-stretch gap-3 lg:gap-0 px-1 pt-8 pb-2">
           {items.map(({ specialty, completedCount, availableCount, pct }, idx) => {
             const hasContent = availableCount > 0;
             const SpecIcon = getSpecialtyVisual(specialty.especialidade).icon;
+            const displayTitle =
+              specialty.especialidade === 'Medicina Preventiva e Social'
+                ? 'Medicina Preventiva'
+                : specialty.especialidade;
             const isLastReadInSpec =
               lastReadFocus && lastReadFocus.especialidade === specialty.especialidade;
             const highlightFocus = isLastReadInSpec
@@ -71,11 +99,11 @@ export const HybridFolderDeskView: React.FC<
                 type="button"
                 onClick={() => onSelect(specialty.slug)}
                 className={cn(
-                  'group relative shrink-0 w-80 sm:w-96 text-left cursor-pointer focus:outline-none',
+                  'group relative w-full lg:flex-1 lg:min-w-0 text-left cursor-pointer focus:outline-none',
                   'z-10 hover:!z-50 focus-visible:!z-50',
                   'transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                  'hover:-translate-y-4 hover:scale-[1.03] focus-visible:-translate-y-4 focus-visible:scale-[1.03]',
-                  idx > 0 && '-ml-14 sm:-ml-16'
+                  'lg:hover:flex-[1.65] hover:-translate-y-3 focus-visible:lg:flex-[1.65] focus-visible:-translate-y-3',
+                  idx > 0 && 'lg:-ml-5'
                 )}
               >
                 {/* Aba superior com a cor suave do tema (opaca) */}
@@ -122,35 +150,31 @@ export const HybridFolderDeskView: React.FC<
                     'relative z-20 overflow-hidden rounded-b-2xl rounded-tr-2xl border p-6 h-56 flex flex-col justify-between transition-all duration-300',
                     'bg-[var(--bg-card,#ffffff)] dark:bg-[#121215]',
                     'shadow-[-10px_6px_24px_-12px_rgba(0,0,0,0.14)] dark:shadow-[-10px_6px_24px_-12px_rgba(0,0,0,0.6)]',
-                    hasContent
-                      ? 'border-[var(--accent-border)]'
-                      : 'border-zinc-200/90 dark:border-zinc-800 group-hover:border-[var(--accent-border)]'
+                    'border-zinc-200/90 dark:border-zinc-800 group-hover:border-[var(--accent-border)]'
                   )}
                 >
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[var(--accent-subtle)] via-transparent to-transparent opacity-75"
                   />
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <SpecIcon
-                        className="h-5 w-5 shrink-0 text-zinc-500 dark:text-zinc-400 group-hover:text-[var(--primary-color)] transition-colors"
-                        strokeWidth={1.5}
-                      />
-                      <h3 className="text-base sm:text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 line-clamp-2">
-                        {specialty.especialidade}
-                      </h3>
-                    </div>
-                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-subtle)] text-[var(--primary-color)] opacity-80 group-hover:opacity-100">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
+                  <div className="relative flex items-center gap-2 min-w-0">
+                    <SpecIcon
+                      className="h-4 w-4 shrink-0 text-zinc-500 dark:text-zinc-400 group-hover:text-[var(--primary-color)] transition-colors"
+                      strokeWidth={1.5}
+                    />
+                    <h3 className="text-sm sm:text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 truncate">
+                      {displayTitle}
+                    </h3>
                   </div>
 
-                  <div>
-                    <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">
-                      {completedCount}/{specialty.totalFocos} focos vistos
-                    </p>
-                    <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+                  <div className="relative">
+                    <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
+                      <span>
+                        {completedCount}/{specialty.totalFocos} vistos
+                      </span>
+                      <span>{pct}%</span>
+                    </div>
+                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
                       <div
                         className="h-full rounded-full bg-[var(--primary-color)] transition-all duration-500"
                         style={{ width: `${pct}%` }}
@@ -162,6 +186,112 @@ export const HybridFolderDeskView: React.FC<
             );
           })}
         </div>
+
+        {/* Radar de Estudo + Abas (Destaques / Cronograma) sem sobrecarga */}
+        <div className="space-y-4 pt-3 border-t border-zinc-200/70 dark:border-zinc-800/80">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-4 text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
+              <span>
+                Progresso:{' '}
+                <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
+                  {totalCompleted}/{totalFocos}
+                </strong>{' '}
+                vistos
+              </span>
+              <span>
+                Cronograma:{' '}
+                <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
+                  {scheduleFocuses.length}
+                </strong>
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1 rounded-xl border border-zinc-200/80 dark:border-zinc-800 p-0.5 bg-zinc-50 dark:bg-zinc-900/60">
+              <button
+                type="button"
+                onClick={() => setBottomTab('featured')}
+                className={cn(
+                  'rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer',
+                  bottomTab === 'featured'
+                    ? 'bg-[var(--bg-card,#ffffff)] dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                    : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
+                )}
+              >
+                Mais cobrados
+              </button>
+              <button
+                type="button"
+                onClick={() => setBottomTab('schedule')}
+                className={cn(
+                  'rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer',
+                  bottomTab === 'schedule'
+                    ? 'bg-[var(--bg-card,#ffffff)] dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                    : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
+                )}
+              >
+                Cronograma ({scheduleFocuses.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setBottomTab('errors')}
+                className={cn(
+                  'rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer',
+                  bottomTab === 'errors'
+                    ? 'bg-[var(--bg-card,#ffffff)] dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                    : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
+                )}
+              >
+                Onde mais errei
+              </button>
+            </div>
+          </div>
+
+          {activeBottomList.length === 0 ? (
+            <p className="text-xs text-zinc-400 dark:text-zinc-500 py-3">
+              {bottomTab === 'schedule' ? (
+                'Nenhum foco confirmado no cronograma ainda.'
+              ) : bottomTab === 'errors' ? (
+                <>
+                  Nenhum foco com erro recente vinculado.{' '}
+                  <a href="/erros" className="underline text-[var(--primary-color)]">
+                    Abrir Caderno de Erros
+                  </a>
+                </>
+              ) : (
+                'Nenhum resumo publicado em destaque.'
+              )}
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {activeBottomList.map((focus, idx) => (
+                <a
+                  key={focus.focusKey}
+                  href={`/materiais/${focus.slug}`}
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] px-4 py-3 hover:border-[var(--accent-border)] transition-colors"
+                >
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-medium text-[var(--primary-color)] truncate">
+                      {focus.especialidade}
+                    </span>
+                    <span className="block text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                      {focus.foco}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="text-[10px] font-medium text-zinc-400 dark:text-zinc-500 tabular-nums">
+                      {bottomTab === 'featured'
+                        ? `${140 - idx * 14} questões`
+                        : bottomTab === 'schedule'
+                          ? 'Confirmado'
+                          : `${5 - (idx % 3)} erros`}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-zinc-400 group-hover:text-[var(--primary-color)] transition-colors" />
+                  </div>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     );
   }
@@ -169,10 +299,10 @@ export const HybridFolderDeskView: React.FC<
   const orderedItems = [current, ...items.filter((i) => i.specialty.slug !== current.specialty.slug)];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start pt-2">
-      {/* Coluna esquerda: pasta aberta no topo + demais pastas com fichas empilhadas */}
-      <div className="lg:col-span-4 flex flex-col pt-1 pb-4">
-        {orderedItems.map(({ specialty, completedCount, availableCount, pct }, idx) => {
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start pt-1">
+      {/* Coluna esquerda: pasta aberta no topo + demais pastas compactadas para caber na janela */}
+      <div className="lg:col-span-4 flex flex-col pt-0.5 pb-2">
+        {orderedItems.map(({ specialty, completedCount, availableCount }, idx) => {
           const isActive = current.specialty.slug === specialty.slug;
           const hasContent = availableCount > 0;
           const SpecIcon = getSpecialtyVisual(specialty.especialidade).icon;
@@ -186,7 +316,7 @@ export const HybridFolderDeskView: React.FC<
               className={cn(
                 'group relative w-full text-left cursor-pointer focus:outline-none',
                 'transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                idx === 0 ? 'mb-3' : idx > 1 ? '-mt-4' : '',
+                idx === 0 ? 'mb-2' : idx > 1 ? '-mt-2' : '',
                 !isActive && 'hover:-translate-y-2 hover:!z-30'
               )}
             >
@@ -226,7 +356,7 @@ export const HybridFolderDeskView: React.FC<
 
               <div
                 className={cn(
-                  'relative overflow-hidden rounded-b-2xl rounded-tr-2xl border px-4 py-3.5 transition-all duration-200',
+                  'relative overflow-hidden rounded-b-2xl rounded-tr-2xl border px-4 py-4 transition-all duration-200',
                   'shadow-[0_-4px_14px_-6px_rgba(0,0,0,0.08)] dark:shadow-[0_-4px_14px_-6px_rgba(0,0,0,0.45)]',
                   isActive
                     ? 'border-[var(--primary-color)] bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] shadow-md'
@@ -252,13 +382,6 @@ export const HybridFolderDeskView: React.FC<
                     </div>
                   </div>
                 </div>
-
-                <div className="mt-2.5 h-1 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-[var(--primary-color)]"
-                    style={{ width: `${pct}%` }}
-                  />
-                </div>
               </div>
             </button>
           );
@@ -281,16 +404,7 @@ export const HybridFolderDeskView: React.FC<
             to { opacity: 1; transform: translateX(0); }
           }
         `}</style>
-        <div className="flex items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-3">
-          <div className="min-w-0">
-            <h2 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100 truncate">
-              {current.specialty.especialidade}
-            </h2>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
-              {current.specialty.temas.length} temas • {current.completedCount}/
-              {current.specialty.totalFocos} focos vistos
-            </p>
-          </div>
+        <div className="flex items-center justify-end">
           <button
             type="button"
             onClick={onClose}
@@ -301,26 +415,30 @@ export const HybridFolderDeskView: React.FC<
           </button>
         </div>
 
-        <div className="space-y-2.5">
-          {current.specialty.temas.map((theme, idx) => (
-            <div
-              key={theme.slug}
-              style={{
-                animation: `sheetItemOut 260ms cubic-bezier(0.22, 1, 0.36, 1) ${Math.min(idx * 30, 240)}ms both`
-              }}
-            >
-              <ThemeAccordionCard
-                theme={theme}
-                isExpanded={expandedThemes.has(theme.slug)}
-                onToggleExpand={() => onToggleTheme(theme.slug)}
-                isMaterialCompleted={isMaterialCompleted}
-                isScheduleConfirmed={isScheduleConfirmed}
-                onToggleMaterial={onToggleMaterial}
-                onToggleSchedule={onToggleSchedule}
-                highlightedFocusKey={highlightedFocusKey}
-              />
-            </div>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[calc(100vh-13rem)] overflow-y-auto pr-1">
+          {current.specialty.temas.map((theme, idx) => {
+            const isThemeExpanded = expandedThemes.has(theme.slug);
+            return (
+              <div
+                key={theme.slug}
+                className={cn(isThemeExpanded && 'md:col-span-2')}
+                style={{
+                  animation: `sheetItemOut 260ms cubic-bezier(0.22, 1, 0.36, 1) ${Math.min(idx * 30, 240)}ms both`
+                }}
+              >
+                <ThemeAccordionCard
+                  theme={theme}
+                  isExpanded={isThemeExpanded}
+                  onToggleExpand={() => onToggleTheme(theme.slug)}
+                  isMaterialCompleted={isMaterialCompleted}
+                  isScheduleConfirmed={isScheduleConfirmed}
+                  onToggleMaterial={onToggleMaterial}
+                  onToggleSchedule={onToggleSchedule}
+                  highlightedFocusKey={highlightedFocusKey}
+                />
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

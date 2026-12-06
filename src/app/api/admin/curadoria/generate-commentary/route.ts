@@ -2,8 +2,14 @@ import { NextRequest, NextResponse } from 'next/server';
 import { callGeminiAi, parseCleanJson, getAllGeminiKeys } from '@/lib/gemini';
 import { verifyAdminSession } from '@/lib/supabase/adminAuth';
 import { recordAuditEvent } from '@/lib/audit';
-import { isAiRateLimited, AI_PROMPT_INJECTION_GUARD, sanitizeAiUntrustedInput, wrapUntrustedAiData } from '@/lib/aiProtection';
-import { extractTrustedClientIpFromHeaders } from '@/utils/security';
+import {
+  isAiRateLimited,
+  AI_PROMPT_INJECTION_GUARD,
+  sanitizeAiUntrustedInput,
+  stripUnsafeAiHtml,
+  wrapUntrustedAiData
+} from '@/lib/aiProtection';
+import { extractTrustedClientIpFromHeaders, safeErrorMessage } from '@/utils/security';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,7 +39,7 @@ interface GenerateCommentaryBody {
 
 function sanitizeText(txt: string): string {
   if (!txt) return '';
-  return txt
+  return stripUnsafeAiHtml(txt, 2000)
     .replace(/\bestrat[ée]gia\s*med\b|\bestrategiamed\b/gi, 'Base Médica Teórica')
     .replace(/\bestrat[ée]gia\s*(?:vestibulares|concursos|militares)\b/gi, 'Base Teórica')
     .replace(/\bmedcurso\b/gi, 'Diretrizes Oficiais')
@@ -54,9 +60,17 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 1.1 Rate limiting por curador autenticado contra abuso / Denial of Wallet de Gemini
-    if (!auth.isM2M) {
-      const rateKey = `curadoria_ai_${auth.user?.id || extractTrustedClientIpFromHeaders(req.headers)}`;
+    // 1.1 Rate limiting por curador ou M2M contra abuso / Denial of Wallet de Gemini
+    const clientIpForRate = extractTrustedClientIpFromHeaders(req.headers);
+    if (auth.isM2M) {
+      if (await isAiRateLimited(`curadoria_ai_m2m_${clientIpForRate}`, 30)) {
+        return NextResponse.json(
+          { success: false, error: 'Limite M2M de gerações de comentário por minuto atingido (30/min). Aguarde um instante.' },
+          { status: 429, headers: { 'Retry-After': '30' } }
+        );
+      }
+    } else {
+      const rateKey = `curadoria_ai_${auth.user?.id || clientIpForRate}`;
       if (await isAiRateLimited(rateKey, 12)) {
         return NextResponse.json(
           { success: false, error: 'Limite de gerações de comentário por minuto atingido (12/min). Aguarde um instante.' },
@@ -68,7 +82,7 @@ export async function POST(req: NextRequest) {
     const body: GenerateCommentaryBody = await req.json();
     const {
       statement,
-      options = [],
+      options: rawOptions = [],
       newCorrectAnswer,
       institution = 'Oficial',
       banca = 'Banca Examinadora',
@@ -80,9 +94,23 @@ export async function POST(req: NextRequest) {
       currentCommentary = ''
     } = body;
 
-    const goldAnswer = (newCorrectAnswer || '').trim().toUpperCase();
+    const validLetters = ['A', 'B', 'C', 'D', 'E'];
+    const options: QuestionOption[] = Array.isArray(rawOptions)
+      ? rawOptions.slice(0, 5).map((opt, idx) => {
+          const rawLetter = typeof opt?.letter === 'string' ? opt.letter.trim().toUpperCase() : '';
+          const safeLetter = /^[A-E]$/.test(rawLetter) ? rawLetter : validLetters[idx] || 'A';
+          return {
+            letter: safeLetter,
+            text: typeof opt?.text === 'string' ? opt.text.slice(0, 1000) : '',
+            explanation: typeof opt?.explanation === 'string' ? opt.explanation.slice(0, 1000) : undefined
+          };
+        })
+      : [];
 
-    if (!statement || !options || options.length === 0) {
+    const rawGold = typeof newCorrectAnswer === 'string' ? newCorrectAnswer.trim().toUpperCase() : '';
+    const goldAnswer = /^(?:[A-E]|ANULADA)$/.test(rawGold) ? rawGold : 'A';
+
+    if (typeof statement !== 'string' || !statement.trim() || options.length === 0) {
       return NextResponse.json(
         { success: false, error: 'Enunciado e alternativas são obrigatórios.' },
         { status: 400 }
@@ -157,6 +185,7 @@ ${optionsSchemaExample}
 
         const rawText = await callGeminiAi(userPrompt, {
           temperature: 0.15,
+          maxOutputTokens: 2048,
           responseMimeType: 'application/json',
           systemInstruction
         });
@@ -285,8 +314,10 @@ ${optionsSchemaExample}
       ]
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Erro interno do servidor';
     console.error('[GenerateCommentary API] Exceção:', err);
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: safeErrorMessage(err, 'Falha ao gerar comentário da questão.') },
+      { status: 500 }
+    );
   }
 }

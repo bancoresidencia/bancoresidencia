@@ -104,7 +104,7 @@ export const MaterialsCatalogView: React.FC<MaterialsCatalogViewProps> = ({
     }
     return null;
   });
-  const [viewMode, setViewMode] = useState<MaterialsViewMode>('hybrid');
+  const [viewMode] = useState<MaterialsViewMode>('hybrid');
 
   const handleClearSearch = () => {
     setSearchQuery('');
@@ -353,41 +353,6 @@ export const MaterialsCatalogView: React.FC<MaterialsCatalogViewProps> = ({
           })}
         </div>
       </div>
-
-      {/* Seletor de layout para comparação */}
-      {!searchQuery.trim() && (
-        <div className="flex items-center justify-end gap-1.5 flex-wrap">
-          <span className="text-[11px] text-zinc-400 mr-1">Visualização:</span>
-          {(
-            [
-              { id: 'hybrid', label: 'Híbrido' },
-              { id: 'folders', label: 'Pastas 3D' },
-              { id: 'bookshelf', label: 'Estante' },
-              { id: 'desk', label: 'Mesa' },
-              { id: 'binder', label: 'Fichário' }
-            ] as const
-          ).map((mode) => (
-            <button
-              key={mode.id}
-              type="button"
-              onClick={() => {
-                setViewMode(mode.id);
-                if (mode.id === 'hybrid' || mode.id === 'folders' || mode.id === 'bookshelf') {
-                  setActiveSpecialtySlug(null);
-                }
-              }}
-              className={cn(
-                'rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer',
-                viewMode === mode.id
-                  ? 'bg-[var(--accent-subtle)] text-[var(--primary-color)] border border-[var(--accent-border)]'
-                  : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 border border-transparent'
-              )}
-            >
-              {mode.label}
-            </button>
-          ))}
-        </div>
-      )}
 
       {/* Lista de Especialidades / Modos de Visualização */}
       {filteredSpecialties.length === 0 ? (

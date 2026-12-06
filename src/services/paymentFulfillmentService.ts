@@ -8,11 +8,28 @@ export async function synchronizePayment(payment: PaymentResponse) {
   const metadata = payment.metadata || {};
   const planId: unknown = metadata.plan_id;
   const userId: unknown = metadata.user_id;
-  const paymentId = String(payment.id || '');
+  const paymentId = String(payment.id || '').trim();
   const status = payment.status;
-  if (!paymentId || !isPlanId(planId) || typeof userId !== 'string') {
+  if (!paymentId || !/^\d{1,32}$/.test(paymentId) || !isPlanId(planId) || typeof userId !== 'string') {
     return { active: false, ignored: true };
   }
+
+  // Em produção com credencial live (APP_USR-), rejeita pagamentos de sandbox (live_mode === false)
+  const accessToken = process.env.MERCADO_PAGO_ACCESS_TOKEN || '';
+  if (
+    process.env.NODE_ENV === 'production' &&
+    accessToken.startsWith('APP_USR-') &&
+    payment.live_mode === false
+  ) {
+    throw new Error('sandbox_payment_in_production');
+  }
+
+  const txAmount = Number(payment.transaction_amount);
+  if (!Number.isFinite(txAmount) || txAmount <= 0) {
+    throw new Error('invalid_transaction_amount');
+  }
+  const txAmountCents = Math.round(txAmount * 100);
+
   const plan = PLANS[planId];
   const orderColumns = 'id,user_id,plan_id,amount,currency,mp_payment_id,status';
   const orderQuery = db.from('orders').select(orderColumns);
@@ -24,7 +41,12 @@ export async function synchronizePayment(payment: PaymentResponse) {
   // Older server-created payments had metadata but no reservation.
   if (!order && !payment.external_reference) {
     const expected = Number(metadata.expected_amount);
-    if (!(expected > 0) || expected !== payment.transaction_amount || payment.currency_id !== 'BRL') {
+    if (
+      !Number.isFinite(expected) ||
+      !(expected > 0) ||
+      Math.round(expected * 100) !== txAmountCents ||
+      payment.currency_id !== 'BRL'
+    ) {
       throw new Error('legacy_receipt_mismatch');
     }
     await db.from('orders').upsert({ user_id: userId, mp_payment_id: paymentId, plan_id: planId,
@@ -33,9 +55,11 @@ export async function synchronizePayment(payment: PaymentResponse) {
     const result = await db.from('orders').select(orderColumns).eq('mp_payment_id', paymentId).single().throwOnError();
     order = result.data;
   }
+  const orderAmount = order ? Number(order.amount) : NaN;
   if (!order || order.user_id !== userId || order.plan_id !== planId ||
       payment.currency_id !== 'BRL' || order.currency !== 'BRL' ||
-      !(Number(order.amount) > 0) || Number(order.amount) !== payment.transaction_amount ||
+      !Number.isFinite(orderAmount) || !(orderAmount > 0) ||
+      Math.round(orderAmount * 100) !== txAmountCents ||
       (order.mp_payment_id && order.mp_payment_id !== paymentId)) throw new Error('receipt_mismatch');
 
   if (status === 'approved' || status === 'refunded' || status === 'charged_back') {

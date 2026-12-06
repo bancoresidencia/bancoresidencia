@@ -5,7 +5,8 @@ import { callGeminiAi } from '@/lib/gemini';
 import { medicalKnowledgeService, KnowledgeChunk } from '@/services/medicalKnowledgeService';
 import { guidelinesKnowledgeService } from '@/services/guidelinesKnowledgeService';
 import { verifyAdminSession } from '@/lib/supabase/adminAuth';
-import { sanitizePostgrestTerm, extractTrustedClientIpFromHeaders } from '@/utils/security';
+import { sanitizePostgrestTerm, extractTrustedClientIpFromHeaders, safeErrorMessage } from '@/utils/security';
+import { recordAuditEvent } from '@/lib/audit';
 import { isAiRateLimited, AI_PROMPT_INJECTION_GUARD, sanitizeAiUntrustedInput, wrapUntrustedAiData } from '@/lib/aiProtection';
 import { FocusExamAnalytics } from '@/types/analytics';
 import { StudyMaterialItem } from '@/types/flashcards';
@@ -208,11 +209,18 @@ export async function POST(req: NextRequest) {
         'Utilize as diretrizes médicas oficiais vigentes mais recentes (2024-2026) das sociedades brasileiras e internacionais.'
     );
 
+    const wrappedStudyRequest = wrapUntrustedAiData(
+      'study_request_parameters',
+      [
+        `Especialidade: ${safeEspecialidade}`,
+        `Tema: ${safeTema}`,
+        `Foco: ${safeFoco}`
+      ].join('\n')
+    );
+
     const summaryPrompt = `
 Solicitação de resumo clínico:
-- Especialidade: ${safeEspecialidade}
-- Tema: ${safeTema}
-- Foco: ${safeFoco}
+${wrappedStudyRequest}
 
 DADOS ESTATÍSTICOS DO BANCO DE QUESTÕES (insira na seção 1 dentro de \`\`\`exam-stats):
 ${examStatsJsonString}
@@ -223,8 +231,8 @@ ${wrappedGuidelinesData}
 
     const systemInstruction = `${AI_PROMPT_INJECTION_GUARD}
 
-Você é o Preceptor Sênior da Plataforma Banco Residência (Especialidade: ${safeEspecialidade}).
-Sua missão é redigir o RESUMO CLÍNICO PADRÃO-OURO de Alto Rendimento para o foco "${safeFoco}" (Tema: "${safeTema}").
+Você é o Preceptor Sênior da Plataforma Banco Residência.
+Sua missão é redigir o RESUMO CLÍNICO PADRÃO-OURO de Alto Rendimento para a especialidade, tema e foco informados no bloco study_request_parameters da mensagem do usuário.
 
 OBEDEÇA ESTRITAMENTE AO DESIGN SYSTEM CANÔNICO (med-study-design-system v2.8.0):
 
@@ -242,7 +250,7 @@ OBEDEÇA ESTRITAMENTE AO DESIGN SYSTEM CANÔNICO (med-study-design-system v2.8.0
 7. FÓRMULAS MÉDICAS EM KATEX: $$\\text{Nome} = \\frac{A}{B}$$
 8. CAIXAS DE AVISO: > [!WARNING] Armadilha Clássica de Prova: [...]
 9. SEÇÃO FINAL NO RODAPÉ: "## Diretrizes Oficiais & Consensos de Referência".
-Responda apenas com o markdown canônico, sem saudações ou comentários introdutórios.`;
+Responda apenas com o markdown canônico, sem saudações, sem HTML executável e sem comentários introdutórios.`;
 
     if (mode === 'vertex_only' || mode === 'hybrid') {
       const vertexRes = await callVertexAi({
@@ -258,9 +266,25 @@ Responda apenas com o markdown canônico, sem saudações ou comentários introd
     } else {
       summaryMarkdown = await callGeminiAi(summaryPrompt, {
         temperature: 0.1,
+        maxOutputTokens: 8192,
+        responseMimeType: 'text/plain',
         systemInstruction
       });
       providersUsed.summary = 'google_ai_studio (gemini-flash)';
+    }
+
+    // Sanitização determinística da saída do modelo antes do quality gate e da persistência
+    const unsafeHtmlPattern = /<(?:script|iframe|object|embed|svg|form|meta|base)\b|\bon[a-z]+\s*=|(?:javascript|vbscript):|data:text\/html/i;
+    const hadUnsafeHtmlInOutput = Boolean(summaryMarkdown && unsafeHtmlPattern.test(summaryMarkdown));
+    if (summaryMarkdown) {
+      summaryMarkdown = summaryMarkdown
+        .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+        .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, '')
+        .replace(/<(?:object|embed|svg|form|meta|base)\b[^>]*>/gi, '')
+        .replace(/\bon[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+        .replace(/\b(?:javascript|vbscript):/gi, '')
+        .replace(/data:text\/html/gi, '')
+        .slice(0, 120_000);
     }
 
     // =========================================================================
@@ -321,6 +345,15 @@ Responda apenas com o markdown canônico, sem saudações ou comentários introd
         detail: hasValidExamStats
           ? `Donut parametrizado com ${examStats.length} fatias do censo real de questões.`
           : 'ERRO: Dados do censo ausentes ou vazios no bloco exam-stats. A plataforma proíbe dados falsos.'
+      });
+
+      // 7. Bloqueio de HTML/URIs perigosos retornados pelo LLM (força revisão manual como draft)
+      validationChecks.push({
+        check: 'CHECK-SECURITY-HTML: Zero HTML executável ou links javascript:',
+        status: hadUnsafeHtmlInOutput ? 'failed' : 'passed',
+        detail: hadUnsafeHtmlInOutput
+          ? 'Conteúdo HTML/URI inseguro detectado e removido; resumo retido em rascunho para revisão humana.'
+          : 'Saída livre de tags executáveis e esquemas perigosos.'
       });
     }
 
@@ -412,14 +445,32 @@ Responda apenas com o markdown canônico, sem saudações ou comentários introd
 
       if (upsertErr) {
         console.error('[StudyGenerator] Erro ao persistir material permanente no Supabase:', upsertErr);
-        supabaseSaveError = upsertErr.message;
+        supabaseSaveError = 'Falha ao persistir o resumo no banco de dados.';
       } else {
         savedToSupabase = true;
+        recordAuditEvent({
+          userId: auth.user?.id || null,
+          userEmail: auth.user?.email || null,
+          userRole: auth.role || 'admin',
+          action: 'MANUAL_OVERRIDE',
+          entityType: 'system',
+          entityId: studyMaterialItem.id,
+          newValues: {
+            especialidade,
+            tema,
+            foco,
+            status: validationChecks.some((c) => c.status === 'failed') ? 'draft' : 'published',
+            hadUnsafeHtmlInOutput
+          },
+          reason: 'Geração automatizada de resumo clínico via IA',
+          ipAddress: clientIp,
+          userAgent: req.headers.get('user-agent')
+        }).catch((e) => console.warn('[StudyGenerator] Aviso ao auditar:', e));
       }
     } catch (saveEx: unknown) {
       const saveErrMsg = saveEx instanceof Error ? saveEx.message : String(saveEx);
       console.warn('[StudyGenerator] Exceção ao persistir no Supabase:', saveErrMsg);
-      supabaseSaveError = saveErrMsg;
+      supabaseSaveError = 'Falha interna ao salvar resumo gerado.';
       }
     }
 
@@ -450,10 +501,9 @@ Responda apenas com o markdown canônico, sem saudações ou comentários introd
       }
     });
   } catch (error: unknown) {
-    const errorMsg = error instanceof Error ? error.message : String(error);
-    console.error('[StudyGenerator] Erro interno:', errorMsg);
+    console.error('[StudyGenerator] Erro interno:', error);
     return NextResponse.json(
-      { success: false, error: `Erro no pipeline de geração: ${errorMsg}` },
+      { success: false, error: safeErrorMessage(error, 'Falha no pipeline de geração do resumo.') },
       { status: 500 }
     );
   }

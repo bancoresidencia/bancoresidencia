@@ -4,6 +4,7 @@ import { convertAndUploadFlashcardMedia } from '@/lib/flashcards/flashcardMediaS
 import { FlashcardImportFormat } from '@/types/flashcards';
 import { verifyStudentSession } from '@/lib/supabase/studentAuth';
 import { isAiRateLimited } from '@/lib/aiProtection';
+import { isRateLimitedByAmount } from '@/lib/rateLimiter';
 import { safeErrorMessage } from '@/utils/security';
 
 export const runtime = 'nodejs';
@@ -70,6 +71,20 @@ export async function POST(req: NextRequest) {
 
     if (mediaEntries.length > 0) {
       const toProcess = mediaEntries.slice(0, MAX_IMPORT_MEDIA_IMAGES);
+      const dayBucket = new Date().toISOString().slice(0, 10);
+      const dailyMediaExceeded = await isRateLimitedByAmount(
+        'flashcard_import_media_day',
+        `${auth.user.id}:${dayBucket}`,
+        500,
+        86400,
+        toProcess.length
+      );
+      if (dailyMediaExceeded) {
+        return NextResponse.json(
+          { success: false, error: 'Limite diário de 500 imagens importadas atingido. Tente novamente amanhã.' },
+          { status: 429, headers: { 'Retry-After': '3600' } }
+        );
+      }
       for (let i = 0; i < toProcess.length; i += MEDIA_UPLOAD_CONCURRENCY) {
         const chunk = toProcess.slice(i, i + MEDIA_UPLOAD_CONCURRENCY);
         await Promise.all(

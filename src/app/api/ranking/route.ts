@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { computePlatformLeaderboard } from '@/services/rankingService';
 import { verifyStudentSession } from '@/lib/supabase/studentAuth';
 import { verifyAdminSession } from '@/lib/supabase/adminAuth';
+import { isRateLimited } from '@/lib/rateLimiter';
 import { getRankingModality } from '@/utils/leaderboard';
 import { RANKING_TABS, type RankingTab } from '@/types/ranking';
 import { RANKED_LEAGUE_TIERS, type LeagueTierId } from '@/config/leagueConfig';
@@ -24,6 +25,12 @@ export async function GET(req: NextRequest) {
     }
 
     const authenticatedUserId = auth.user.id;
+    if (await isRateLimited('ranking_user', authenticatedUserId, 30, 60)) {
+      return NextResponse.json(
+        { success: false, error: 'Muitas consultas ao ranking em pouco tempo. Aguarde um instante.' },
+        { status: 429, headers: { 'Retry-After': '60' } },
+      );
+    }
     const { searchParams } = req.nextUrl;
 
     const banca = searchParams.get('banca')?.trim().slice(0, 150);

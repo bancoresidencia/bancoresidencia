@@ -148,9 +148,10 @@ async function main() {
       process.exit(1);
     }
 
-    console.log('\n🧪 [Passo 2/3] Executando suíte de testes unitários...');
+    console.log('\n🧪 [Passo 2/3] Executando suíte de testes unitários e segurança...');
     try {
       run('npm run test:irt');
+      run('npm run test:security');
       if (fs.existsSync('scripts/tests/test_fase4_bundle_analysis.mjs')) {
         run('node scripts/tests/test_fase4_bundle_analysis.mjs');
       }

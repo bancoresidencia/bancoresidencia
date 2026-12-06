@@ -109,9 +109,8 @@ const PRODUCTION_ORIGIN = 'https://hippocampusresidencia.com.br';
 
 const ALLOWED_ORIGINS: ReadonlySet<string> = new Set([
   PRODUCTION_ORIGIN,
-  // Dev local
-  'http://localhost:3000',
-  'http://localhost:3001',
+  // Dev local apenas fora de produção
+  ...(isDev ? ['http://localhost:3000', 'http://localhost:3001'] : []),
 ]);
 
 const CORS_ALLOW_METHODS = 'GET, POST, PUT, PATCH, DELETE, OPTIONS';
@@ -223,9 +222,10 @@ export async function proxy(request: NextRequest) {
   // 4. Atualização de sessão Supabase
   const { supabaseResponse, user, supabase } = await updateSession(requestWithNonce);
 
-  // 5. Aplica CORS nos headers de resposta para rotas de API
+  // 5. Aplica CORS e CSP restritivo nos headers de resposta para rotas de API
   if (isApiRoute) {
     applyCorsHeaders(supabaseResponse, requestOrigin);
+    supabaseResponse.headers.set('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
   }
 
   // 6. Propaga CSP e x-nonce na resposta para rotas de página

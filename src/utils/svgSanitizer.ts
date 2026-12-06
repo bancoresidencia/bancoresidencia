@@ -30,7 +30,10 @@ const FORBIDDEN_SVG_TAGS = new Set([
   'animatetransform',
   'set',
   'handler',
-  'listener'
+  'listener',
+  'math',
+  'template',
+  'noscript'
 ]);
 
 function decodeHtmlEntitiesForSchemeCheck(raw: string): string {
@@ -121,11 +124,20 @@ function sanitizeSvgTagAttributes(tagName: string, rawAttrs: string): string {
 export function sanitizeMermaidSvg(rawSvg: string): string {
   if (!rawSvg || typeof rawSvg !== 'string') return '';
 
-  // 1. Remove blocos completos de elementos executáveis (script, iframe, object, embed, style malicioso)
+  // 1. Remove blocos completos de elementos executáveis (script, iframe, object, embed, form, etc.)
   let cleaned = rawSvg.replace(
-    /<\s*(script|iframe|object|embed|applet|audio|video|form)\b[\s\S]*?<\s*\/\s*\1\s*>/gi,
+    /<\s*(script|iframe|object|embed|applet|audio|video|form|math|template|noscript)\b[\s\S]*?<\s*\/\s*\1\s*>/gi,
     ''
   );
+
+  // 1b. Higieniza diretivas CSS perigosas dentro de blocos <style> legítimos do Mermaid
+  cleaned = cleaned.replace(/<\s*style\b[^>]*>([\s\S]*?)<\s*\/\s*style\s*>/gi, (_m, cssBody: string) => {
+    const safeCss = String(cssBody)
+      .replace(/@import\b[^;]*;?/gi, '')
+      .replace(/expression\s*\([^)]*\)/gi, '')
+      .replace(/url\s*\(\s*(['"]?)\s*(?:javascript:|vbscript:|data:|https?:|\/\/)[^)]*\)/gi, 'none');
+    return `<style>${safeCss}</style>`;
+  });
 
   // 2. Tokeniza todas as tags de abertura/fechamento independente de separadores (espaço, quebra de linha ou '/')
   cleaned = cleaned.replace(/<\s*(\/?)\s*([a-zA-Z][\w:-]*)([\s\S]*?)(\/?)>/g, (full, slash, rawTag, attrs, selfClose) => {
@@ -158,11 +170,25 @@ export function sanitizeMermaidSvg(rawSvg: string): string {
           }
           for (const attr of Array.from(el.attributes)) {
             const aName = attr.name.toLowerCase();
-            if (
-              aName.startsWith('on') ||
-              ((aName === 'href' || aName === 'xlink:href' || aName === 'src') && isDangerousUriValue(attr.value))
-            ) {
+            if (aName.startsWith('on')) {
               el.removeAttribute(attr.name);
+              continue;
+            }
+            if (aName === 'attributename' && decodeHtmlEntitiesForSchemeCheck(attr.value).startsWith('on')) {
+              el.removeAttribute(attr.name);
+              continue;
+            }
+            if (aName === 'href' || aName === 'xlink:href' || aName === 'src' || aName === 'action' || aName === 'formaction') {
+              if (isDangerousUriValue(attr.value) || (tag === 'use' && !attr.value.trim().startsWith('#'))) {
+                el.removeAttribute(attr.name);
+              }
+              continue;
+            }
+            if (aName === 'style') {
+              const normStyle = decodeHtmlEntitiesForSchemeCheck(attr.value);
+              if (normStyle.includes('javascript:') || normStyle.includes('expression(') || normStyle.includes('@import')) {
+                el.removeAttribute(attr.name);
+              }
             }
           }
         }

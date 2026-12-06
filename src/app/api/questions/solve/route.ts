@@ -9,6 +9,7 @@ import {
   safeErrorMessage
 } from '@/utils/security';
 import { deriveDomainSecret } from '@/utils/serverCrypto';
+import { verifySessionTicket } from '@/utils/securityTickets';
 import {
   enforceProQuestionQuota,
   formatWatermarkedResolution,
@@ -129,7 +130,7 @@ export async function POST(req: NextRequest) {
     }
 
     const {
-      questionId, selectedOption, isPrefetch = false, studentNotes, errorReason,
+      questionId, selectedOption, isPrefetch = false, sessionTicket, studentNotes, errorReason,
       attemptId, writtenAnswer, readResolution, reviewed, selfEvaluatedCorrect
     } = body as Record<string, unknown>;
     const readOnly = readResolution === true;
@@ -310,8 +311,19 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Fast-Path de Prefetch (exclusivo para assinantes Pro/Premium/Admin já validados acima)
+    // Fast-Path de Prefetch (exclusivo para assinantes Pro/Premium/Admin com sessionTicket válido)
     if (isPrefetch && authenticatedUser) {
+      const ticketCheck = verifySessionTicket(
+        typeof sessionTicket === 'string' ? sessionTicket : null,
+        [row.id],
+        authenticatedUser.id
+      );
+      if (!ticketCheck.isValid) {
+        return NextResponse.json(
+          { success: false, error: ticketCheck.error || 'Ticket de sessão obrigatório para pré-carregamento.' },
+          { status: 403 }
+        );
+      }
       const formatted = formatWatermarkedResolution(row.commentary || '', row.options, authenticatedUser.id);
       return NextResponse.json({
         success: true,

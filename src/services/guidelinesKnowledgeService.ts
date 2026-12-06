@@ -125,8 +125,8 @@ export const guidelinesKnowledgeService = {
         // Cálculo de pontuação de relevância temática
         let matchCount = 0;
         for (const term of searchTerms) {
-          if (doc.contentLower.includes(term)) {
-            matchCount += (doc.contentLower.match(new RegExp(term, 'g')) || []).length;
+          if (term && doc.contentLower.includes(term)) {
+            matchCount += doc.contentLower.split(term).length - 1;
           }
         }
 

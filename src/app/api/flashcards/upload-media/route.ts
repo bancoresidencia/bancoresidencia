@@ -62,6 +62,12 @@ export async function POST(req: NextRequest) {
     }
 
     const rawBuffer = Buffer.from(await file.arrayBuffer());
+    if (rawBuffer.byteLength === 0 || rawBuffer.byteLength > MAX_FLASHCARD_IMAGE_BYTES) {
+      return NextResponse.json(
+        { success: false, error: 'A imagem deve ser não vazia e ter no máximo 8MB.' },
+        { status: 413 }
+      );
+    }
     const publicUrl = await convertAndUploadFlashcardMedia(rawBuffer, auth.user.id);
 
     return NextResponse.json({

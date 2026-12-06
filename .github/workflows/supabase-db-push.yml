@@ -10,10 +10,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: supabase-migrations
+  cancel-in-progress: false
+
 jobs:
   deploy-migrations:
     name: Sincronizar Migrações no Supabase Pro
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: 📥 Checkout do Repositório
         uses: actions/checkout@v4
@@ -21,7 +26,7 @@ jobs:
       - name: ⚙️ Configurar Supabase CLI
         uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: '2.22.6'
 
       - name: 🚀 Executar Migrações no Supabase
         if: env.SUPABASE_ACCESS_TOKEN != '' && env.SUPABASE_DB_PASSWORD != ''

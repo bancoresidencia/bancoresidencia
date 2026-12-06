@@ -4,7 +4,9 @@ import { AiDecisionBadge, AiDecisionDetails } from '@/components/dashboard/sched
 import {
   AI_PROMPT_INJECTION_GUARD,
   authenticateAiRequest,
+  readBoundedJsonBody,
   sanitizeAiUntrustedInput,
+  stripUnsafeAiHtml,
   wrapUntrustedAiData
 } from '@/lib/aiProtection';
 import { safeErrorMessage } from '@/utils/security';
@@ -303,8 +305,17 @@ export async function POST(req: NextRequest) {
       return auth.errorResponse;
     }
 
-    const body = await req.json();
-    const rawEvents: CalendarSlotInput[] = Array.isArray(body.events) ? body.events.slice(0, 50) : [];
+    const { data: body, tooLarge } = await readBoundedJsonBody<Record<string, unknown>>(req, 65536);
+    if (tooLarge) {
+      return NextResponse.json(
+        { success: false, error: 'Payload da agenda excede o tamanho máximo permitido.' },
+        { status: 413 }
+      );
+    }
+    if (!body) {
+      return NextResponse.json({ success: false, error: 'Corpo da requisição inválido.' }, { status: 400 });
+    }
+    const rawEvents: CalendarSlotInput[] = Array.isArray(body.events) ? (body.events as CalendarSlotInput[]).slice(0, 50) : [];
     const events: CalendarSlotInput[] = rawEvents.map((ev, i) => ({
       ...ev,
       id: typeof ev?.id === 'string' ? ev.id.slice(0, 64) : `ev_${i}`,
@@ -315,7 +326,17 @@ export async function POST(req: NextRequest) {
       endMinutes: Math.max(0, Math.min(1440, Number(ev?.endMinutes) || 0)),
       description: typeof ev?.description === 'string' ? ev.description.slice(0, 200) : undefined
     }));
-    const userContext = (body.userContext && typeof body.userContext === 'object') ? body.userContext : {};
+    const rawUserContext = (body.userContext && typeof body.userContext === 'object' && !Array.isArray(body.userContext))
+      ? (body.userContext as Record<string, unknown>)
+      : {};
+    const userContext = {
+      ...rawUserContext,
+      recommendedArea: stripUnsafeAiHtml(rawUserContext.recommendedArea, 80) || 'Clínica Médica',
+      targetExamName: stripUnsafeAiHtml(rawUserContext.targetExamName, 80) || 'ENARE 2026',
+      criticalWeaknesses: Array.isArray(rawUserContext.criticalWeaknesses)
+        ? rawUserContext.criticalWeaknesses.slice(0, 10)
+        : []
+    } as ScheduleUserContext & { currentTime?: unknown; currentMinutes?: unknown };
     const rawCommand = typeof body.userCommand === 'string'
       ? body.userCommand
       : (typeof body.prompt === 'string' ? body.prompt : '');
@@ -421,6 +442,7 @@ Responda OBRIGATORIAMENTE em JSON válido com a seguinte estrutura:
 
       const aiResponse = await callGeminiAi(userPrompt, {
         temperature: 0.25,
+        maxOutputTokens: 2048,
         responseMimeType: 'application/json',
         systemInstruction
       });
@@ -449,33 +471,57 @@ Responda OBRIGATORIAMENTE em JSON válido com a seguinte estrutura:
       }>(aiResponse);
 
       if (parsed?.suggestions && Array.isArray(parsed.suggestions) && parsed.suggestions.length > 0) {
-        const allowedCategories = new Set(['estudo', 'revisao', 'simulado', 'pausa']);
-        const allowedActions = new Set(['treinar', 'revisar_erros', 'simulado', 'descansar']);
+        const allowedCategories = new Set<StudySuggestion['category']>(['estudo', 'flashcard', 'revisao', 'simulado', 'pausa']);
+        const allowedActions = new Set<StudySuggestion['action']>(['treinar', 'flashcards', 'caderno_erros', 'simulado', 'mnemonico']);
+        const allowedBadgeTypes = new Set<AiDecisionBadge['type']>([
+          'weakness', 'energy_peak', 'fsrs_due', 'error_retest', 'exam_weight', 'fatigue_relief', 'quick_win'
+        ]);
+        const timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/;
+
         const validatedSuggestions: StudySuggestion[] = parsed.suggestions.slice(0, 12).map((s, idx) => {
-          const [startH, startM] = (s.startTime || '08:00').split(':').map(Number);
-          const [endH, endM] = (s.endTime || '09:00').split(':').map(Number);
-          const startMinutes = (startH || 0) * 60 + (startM || 0);
-          const endMinutes = (endH || 0) * 60 + (endM || 0);
-          const safeCategory = typeof s.category === 'string' && allowedCategories.has(s.category) ? s.category : 'estudo';
-          const safeAction = typeof s.action === 'string' && allowedActions.has(s.action) ? s.action : 'treinar';
+          const safeStartTime = typeof s?.startTime === 'string' && timeRegex.test(s.startTime.trim()) ? s.startTime.trim() : '08:00';
+          const safeEndTime = typeof s?.endTime === 'string' && timeRegex.test(s.endTime.trim()) ? s.endTime.trim() : '09:00';
+          const [startH, startM] = safeStartTime.split(':').map(Number);
+          const [endH, endM] = safeEndTime.split(':').map(Number);
+          const startMinutes = startH * 60 + startM;
+          const endMinutes = Math.max(endH * 60 + endM, startMinutes + 15);
+          const safeCategory: StudySuggestion['category'] =
+            typeof s?.category === 'string' && allowedCategories.has(s.category as StudySuggestion['category'])
+              ? (s.category as StudySuggestion['category'])
+              : 'estudo';
+          const safeAction: StudySuggestion['action'] =
+            typeof s?.action === 'string' && allowedActions.has(s.action as StudySuggestion['action'])
+              ? (s.action as StudySuggestion['action'])
+              : 'treinar';
+
+          const rawDecision = s?.aiDecision && typeof s.aiDecision === 'object' ? s.aiDecision : null;
+          const safeBadges: AiDecisionBadge[] = Array.isArray(rawDecision?.decisionBadges)
+            ? rawDecision.decisionBadges
+                .slice(0, 4)
+                .filter((b): b is AiDecisionBadge =>
+                  Boolean(b && typeof b === 'object' && typeof b.type === 'string' && allowedBadgeTypes.has(b.type as AiDecisionBadge['type']) && typeof b.label === 'string')
+                )
+                .map((b) => ({ type: b.type, label: stripUnsafeAiHtml(b.label, 80) }))
+                .filter((b) => Boolean(b.label))
+            : [];
 
           return {
-            id: typeof s.id === 'string' ? s.id.slice(0, 64) : `ai_sug_${Date.now()}_${idx}`,
-            title: (typeof s.title === 'string' && s.title.slice(0, 140)) || `Treino de Questões: ${areaName}`,
+            id: typeof s?.id === 'string' ? s.id.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64) || `ai_sug_${Date.now()}_${idx}` : `ai_sug_${Date.now()}_${idx}`,
+            title: stripUnsafeAiHtml(s?.title, 140) || `Treino de Questões: ${areaName}`,
             category: safeCategory,
-            startTime: s.startTime,
-            endTime: s.endTime,
+            startTime: safeStartTime,
+            endTime: formatMinutesToTime(Math.min(1439, endMinutes)),
             startMinutes,
-            endMinutes: Math.max(endMinutes, startMinutes + 15),
+            endMinutes: Math.min(1439, endMinutes),
             source: 'plataforma',
             action: safeAction,
-            description: (typeof s.description === 'string' && s.description.slice(0, 400)) || 'Bloco de estudo adaptativo calibrado pelo Preceptor IA',
-            rationale: (typeof s.rationale === 'string' && s.rationale.slice(0, 300)) || 'Otimização pedagógica baseada no seu desempenho e horários livres.',
-            aiDecision: s.aiDecision || {
-              whyThisTopic: `Foco direcionado para alavancar seu rendimento em ${areaName}.`,
-              whyThisTime: 'Encaixado estrategicamente nos horários livres da sua rotina.',
-              pedagogicalObjective: `Avanço na preparação para o ${targetExam}.`,
-              decisionBadges: [{ type: 'exam_weight', label: targetExam }]
+            description: stripUnsafeAiHtml(s?.description, 400) || 'Bloco de estudo adaptativo calibrado pelo Preceptor IA',
+            rationale: stripUnsafeAiHtml(s?.rationale, 300) || 'Otimização pedagógica baseada no seu desempenho e horários livres.',
+            aiDecision: {
+              whyThisTopic: stripUnsafeAiHtml(rawDecision?.whyThisTopic, 300) || `Foco direcionado para alavancar seu rendimento em ${areaName}.`,
+              whyThisTime: stripUnsafeAiHtml(rawDecision?.whyThisTime, 300) || 'Encaixado estrategicamente nos horários livres da sua rotina.',
+              pedagogicalObjective: stripUnsafeAiHtml(rawDecision?.pedagogicalObjective, 240) || `Avanço na preparação para o ${targetExam}.`,
+              decisionBadges: safeBadges.length > 0 ? safeBadges : [{ type: 'exam_weight', label: targetExam }]
             }
           };
         });
@@ -485,7 +531,7 @@ Responda OBRIGATORIAMENTE em JSON válido com a seguinte estrutura:
 
         return NextResponse.json({
           success: true,
-          summary: parsed.summary || `Encontramos ${freeGaps.length} intervalo(s) livre(s) a partir de agora. Estruturamos seus blocos priorizando deficiências e repetição espaçada.`,
+          summary: stripUnsafeAiHtml(parsed.summary, 400) || `Encontramos ${freeGaps.length} intervalo(s) livre(s) a partir de agora. Estruturamos seus blocos priorizando deficiências e repetição espaçada.`,
           freeGaps,
           suggestions: validatedSuggestions,
           aiModel: 'gemini'

@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyAdminSession } from '@/lib/supabase/adminAuth';
+import { recordAuditEvent } from '@/lib/audit';
+import { extractTrustedClientIpFromHeaders } from '@/utils/security';
 import {
   getStoredPlanPricing,
   savePlanPricing,
@@ -68,16 +70,16 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      if (typeof p.totalPrice !== 'number' || isNaN(p.totalPrice) || p.totalPrice <= 0) {
+      if (typeof p.totalPrice !== 'number' || !Number.isFinite(p.totalPrice) || p.totalPrice < 10 || p.totalPrice > 50_000) {
         return NextResponse.json(
-          { success: false, error: `Preço total do plano "${pid}" deve ser um número positivo válido.` },
+          { success: false, error: `Preço total do plano "${pid}" deve estar entre R$ 10,00 e R$ 50.000,00.` },
           { status: 400 }
         );
       }
 
-      if (typeof p.monthlyEquivalent !== 'number' || isNaN(p.monthlyEquivalent) || p.monthlyEquivalent <= 0) {
+      if (typeof p.monthlyEquivalent !== 'number' || !Number.isFinite(p.monthlyEquivalent) || p.monthlyEquivalent < 1 || p.monthlyEquivalent > 50_000) {
         return NextResponse.json(
-          { success: false, error: `Equivalente mensal do plano "${pid}" deve ser um número positivo válido.` },
+          { success: false, error: `Equivalente mensal do plano "${pid}" deve estar entre R$ 1,00 e R$ 50.000,00.` },
           { status: 400 }
         );
       }
@@ -90,6 +92,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    const previousSettings = await getStoredPlanPricing().catch(() => null);
     const result = await savePlanPricing(body as PlatformPricingSettings, auth.user?.email);
 
     if (!result.success) {
@@ -98,6 +101,20 @@ export async function POST(req: NextRequest) {
         { status: 500 }
       );
     }
+
+    await recordAuditEvent({
+      userId: auth.user?.id || null,
+      userEmail: auth.user?.email || null,
+      userRole: auth.role || 'admin',
+      action: 'MANUAL_OVERRIDE',
+      entityType: 'system',
+      entityId: 'plan_pricing',
+      oldValues: previousSettings ? { showPricesOnSite: previousSettings.showPricesOnSite, plans: previousSettings.plans } : null,
+      newValues: result.settings ? { showPricesOnSite: result.settings.showPricesOnSite, plans: result.settings.plans } : null,
+      reason: 'Atualização administrativa de planos e preços',
+      ipAddress: extractTrustedClientIpFromHeaders(req.headers),
+      userAgent: req.headers.get('user-agent')
+    }).catch(() => {});
 
     return NextResponse.json({
       success: true,

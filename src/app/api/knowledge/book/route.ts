@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import catalogData from '@/data/medicalKnowledgeCatalog.json';
 import { verifyAdminSession } from '@/lib/supabase/adminAuth';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
-import { safeErrorMessage } from '@/utils/security';
+import { isRateLimited } from '@/lib/rateLimiter';
+import { extractTrustedClientIp, safeErrorMessage } from '@/utils/security';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,46 +17,6 @@ for (const spec of Object.values(catalogData.specialties || {})) {
       }
     }
   }
-}
-
-// In-Memory Rate Limiter: Máximo de 30 livros baixados por minuto por IP
-interface RateLimitEntry {
-  count: number;
-  resetAt: number;
-}
-const rateLimitMap = new Map<string, RateLimitEntry>();
-const RATE_LIMIT_WINDOW_MS = 60 * 1000;
-const MAX_REQUESTS_PER_WINDOW = 30;
-const MAX_RATE_LIMIT_ENTRIES = 5000;
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const entry = rateLimitMap.get(ip);
-
-  if (rateLimitMap.size >= MAX_RATE_LIMIT_ENTRIES) {
-    for (const [key, val] of rateLimitMap.entries()) {
-      if (val.resetAt < now) {
-        rateLimitMap.delete(key);
-      }
-    }
-    while (rateLimitMap.size >= MAX_RATE_LIMIT_ENTRIES) {
-      const oldestKey = rateLimitMap.keys().next().value;
-      if (oldestKey === undefined) break;
-      rateLimitMap.delete(oldestKey);
-    }
-  }
-
-  if (!entry || entry.resetAt < now) {
-    rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
-    return false;
-  }
-
-  if (entry.count >= MAX_REQUESTS_PER_WINDOW) {
-    return true;
-  }
-
-  entry.count++;
-  return false;
 }
 
 export async function GET(req: NextRequest) {
@@ -73,13 +34,9 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    // 1. Rate limiting por IP
-    const clientIp =
-      req.headers.get('x-forwarded-for')?.split(',')[0].trim() ||
-      req.headers.get('x-real-ip') ||
-      'unknown-ip';
-
-    if (isRateLimited(clientIp)) {
+    // 1. Rate limiting persistente (indexado por usuário autenticado ou IP confiável)
+    const rateKey = auth.user?.id || extractTrustedClientIp(req);
+    if (await isRateLimited('knowledge_book', rateKey, 30, 60)) {
       return NextResponse.json(
         {
           success: false,

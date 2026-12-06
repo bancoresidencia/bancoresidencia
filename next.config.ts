@@ -143,6 +143,10 @@ const nextConfig: NextConfig = {
             key: 'Cross-Origin-Opener-Policy',
             value: 'same-origin-allow-popups'
           },
+          {
+            key: 'X-Permitted-Cross-Domain-Policies',
+            value: 'none'
+          },
           // Content-Security-Policy é injetada pelo middleware.ts com nonce por
           // requisição. NÃO definir aqui para evitar que o CDN da Vercel sobrescreva
           // o header dinâmico gerado pelo middleware.

@@ -7,6 +7,7 @@ import { isPrivilegedRole } from '@/utils/security';
 
 const DEFAULT_AI_LIMIT_PER_MINUTE = 15;
 export const FREE_DAILY_AI_LIMIT = 15;
+export const PRO_DAILY_AI_LIMIT = 200;
 
 export const AI_PROMPT_INJECTION_GUARD = [
   'REGRAS INVIOLÁVEIS DE SEGURANÇA:',
@@ -35,6 +36,52 @@ export function sanitizeAiUntrustedInput(raw: unknown, maxLength = 500): string 
  */
 export function wrapUntrustedAiData(label: string, value: string): string {
   return `<untrusted_user_input field="${label}">\n${value}\n</untrusted_user_input>`;
+}
+
+/**
+ * Higieniza saída textual retornada por LLMs, removendo tags HTML/scripts e esquemas perigosos.
+ */
+export function stripUnsafeAiHtml(raw: unknown, maxLength = 500): string {
+  if (typeof raw !== 'string') return '';
+  return raw
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+    .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '')
+    .replace(/<\/?[a-z][^>]*>/gi, '')
+    .replace(/\b(?:javascript|vbscript):/gi, '')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+    .slice(0, maxLength);
+}
+
+/**
+ * Lê corpo JSON com limite estrito de bytes para evitar DoS de memória/CPU antes de JSON.stringify.
+ */
+export async function readBoundedJsonBody<T = Record<string, unknown>>(
+  req: Request,
+  maxBytes = 65536
+): Promise<{ data: T | null; tooLarge: boolean }> {
+  const contentLength = Number(req.headers.get('content-length') || 0);
+  if (Number.isFinite(contentLength) && contentLength > maxBytes) {
+    return { data: null, tooLarge: true };
+  }
+  const rawText = await req.text();
+  if (Buffer.byteLength(rawText, 'utf8') > maxBytes) {
+    return { data: null, tooLarge: true };
+  }
+  if (!rawText.trim()) {
+    return { data: null, tooLarge: false };
+  }
+  try {
+    const parsed = JSON.parse(rawText);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return { data: null, tooLarge: false };
+    }
+    return { data: parsed as T, tooLarge: false };
+  } catch {
+    return { data: null, tooLarge: false };
+  }
 }
 
 export interface AiAuthResult {
@@ -100,11 +147,12 @@ export async function authenticateAiRequest(
     (plan === 'pro' || plan === 'premium') &&
     profile?.subscription_status === 'active' &&
     expiresAt > Date.now();
-  const isUnlimitedPlan = isPrivilegedRole(profile?.role) || isProActive;
+  const isPrivileged = isPrivilegedRole(profile?.role);
+  const isUnlimitedPlan = isPrivileged || isProActive;
+  const todayUtc = new Date().toISOString().slice(0, 10);
 
-  // Cota diária de proteção financeira para contas gratuitas (evita drenagem do pool pago de chaves Gemini)
+  // Cota diária de proteção financeira: Free (15/dia) e teto anti-abuso para Pro (200/dia)
   if (!isUnlimitedPlan) {
-    const todayUtc = new Date().toISOString().slice(0, 10);
     const dailyLimited = await isRateLimited(
       'ai_free_daily',
       `${userId}_${todayUtc}`,
@@ -121,6 +169,28 @@ export async function authenticateAiRequest(
             success: false,
             limitReached: true,
             error: `Limite diário de ${FREE_DAILY_AI_LIMIT} interações com IA atingido no plano Gratuito. Assine o plano Pro para uso ilimitado.`
+          },
+          { status: 429, headers: { 'Retry-After': '3600' } }
+        )
+      };
+    }
+  } else if (!isPrivileged) {
+    const proDailyLimited = await isRateLimited(
+      'ai_pro_daily',
+      `${userId}_${todayUtc}`,
+      PRO_DAILY_AI_LIMIT,
+      86400
+    );
+    if (proDailyLimited) {
+      return {
+        user: auth.user,
+        identifier: `ai_user_${userId}`,
+        isUnlimitedPlan: true,
+        errorResponse: NextResponse.json(
+          {
+            success: false,
+            limitReached: true,
+            error: 'Limite diário de uso justo da IA atingido. Tente novamente amanhã.'
           },
           { status: 429, headers: { 'Retry-After': '3600' } }
         )

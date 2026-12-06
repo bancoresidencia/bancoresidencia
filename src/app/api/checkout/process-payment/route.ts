@@ -101,16 +101,24 @@ export async function POST(req: NextRequest) {
 
     const discountFactor = discountPercent > 0 ? (1 - discountPercent / 100) : 1;
     const amount = parseFloat((selectedPlan.totalPrice * discountFactor).toFixed(2));
+    if (!Number.isFinite(amount) || amount < 1 || amount > 100_000) {
+      return NextResponse.json({ error: 'Valor de cobrança inválido para este plano.' }, { status: 400 });
+    }
 
     // 2. Montar objeto para o Mercado Pago com Idempotência Determinística
     if (typeof body.clientRequestId !== 'string' || !/^[a-f0-9-]{36}$/i.test(body.clientRequestId)) {
       return NextResponse.json({ error: 'Atualize a página para iniciar o pagamento.' }, { status: 400 });
     }
     const installments = Number(paymentData.installments ?? 1);
+    const parsedIssuerId =
+      paymentData.issuer_id !== undefined && paymentData.issuer_id !== null && paymentData.issuer_id !== ''
+        ? Number(paymentData.issuer_id)
+        : undefined;
     if (
       !Number.isInteger(installments) ||
       installments < 1 ||
       installments > selectedPlan.maxInstallments ||
+      (parsedIssuerId !== undefined && (!Number.isInteger(parsedIssuerId) || parsedIssuerId <= 0)) ||
       (!isPix && (typeof paymentData.token !== 'string' || paymentData.token.trim().length === 0))
     ) {
       return NextResponse.json({ error: 'Confira os dados do pagamento.' }, { status: 400 });
@@ -137,18 +145,30 @@ export async function POST(req: NextRequest) {
     }
 
     const meliSessionId = sanitizeMeliSessionId(body.deviceSessionId || req.headers.get('x-meli-session-id'));
-    const payerFirstName =
-      paymentData.payer?.first_name ||
-      (user.user_metadata?.name as string | undefined)?.split(' ')[0] ||
-      'Dr(a).';
-    const payerLastName =
-      paymentData.payer?.last_name ||
-      (user.user_metadata?.name as string | undefined)?.split(' ').slice(1).join(' ') ||
-      'Residente';
+    const rawFirstName =
+      typeof paymentData.payer?.first_name === 'string' && paymentData.payer.first_name.trim()
+        ? paymentData.payer.first_name.trim()
+        : (user.user_metadata?.name as string | undefined)?.split(' ')[0] || 'Dr(a).';
+    const rawLastName =
+      typeof paymentData.payer?.last_name === 'string' && paymentData.payer.last_name.trim()
+        ? paymentData.payer.last_name.trim()
+        : (user.user_metadata?.name as string | undefined)?.split(' ').slice(1).join(' ') || 'Residente';
+    const payerFirstName = rawFirstName.slice(0, 80);
+    const payerLastName = rawLastName.slice(0, 80);
 
     const orderId = checkoutOrderId(user.id, body.clientRequestId);
     const idempotencyKey = orderId;
-    const payerEmail = paymentData.payer?.email || user.email;
+    const rawPayerEmail =
+      typeof paymentData.payer?.email === 'string' && paymentData.payer.email.trim()
+        ? paymentData.payer.email.trim().toLowerCase()
+        : (user.email || '').trim().toLowerCase();
+    const payerEmail =
+      rawPayerEmail.length <= 180 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rawPayerEmail)
+        ? rawPayerEmail
+        : user.email;
+    if (!payerEmail) {
+      return NextResponse.json({ error: 'E-mail do pagador inválido.' }, { status: 400 });
+    }
     const { data: inserted } = await supabaseAdmin.from('orders').upsert({ id: orderId, user_id: user.id, plan_id: planId,
       plan_name: selectedPlan.name, amount, currency: 'BRL', status: 'pending', installments,
       payment_method: paymentData.payment_method_id, raw_data: { coupon_code: validatedCoupon, referrer_id: referrerId } },
@@ -170,7 +190,7 @@ export async function POST(req: NextRequest) {
         payment_method_id: paymentData.payment_method_id,
         token: paymentData.token,
         installments,
-        issuer_id: paymentData.issuer_id ? Number(paymentData.issuer_id) : undefined,
+        issuer_id: parsedIssuerId,
         payer: {
           email: payerEmail,
           first_name: payerFirstName,

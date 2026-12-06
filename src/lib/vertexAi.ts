@@ -114,6 +114,7 @@ async function getGoogleCloudAccessToken(creds: VertexAiCredentials): Promise<st
 
   const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
+    signal: AbortSignal.timeout(15000),
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
       grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
@@ -151,6 +152,7 @@ export async function callVertexAi(params: VertexCallParams): Promise<VertexCall
     try {
       const studioContent = await callGeminiAi(params.prompt, {
         temperature: params.temperature ?? 0.2,
+        maxOutputTokens: params.maxOutputTokens,
         responseMimeType: params.responseMimeType,
         systemInstruction: params.systemInstruction
       });
@@ -221,6 +223,7 @@ export async function callVertexAi(params: VertexCallParams): Promise<VertexCall
 
     const response = await fetch(endpointUrl, {
       method: 'POST',
+      signal: AbortSignal.timeout(30000),
       headers: {
         'Authorization': `Bearer ${accessToken}`,
         'Content-Type': 'application/json'
@@ -235,6 +238,7 @@ export async function callVertexAi(params: VertexCallParams): Promise<VertexCall
       console.warn('[VertexAI] Ativando fallback para Google AI Studio...');
       const fallbackContent = await callGeminiAi(params.prompt, {
         temperature: params.temperature ?? 0.2,
+        maxOutputTokens: params.maxOutputTokens,
         responseMimeType: params.responseMimeType,
         systemInstruction: params.systemInstruction
       });
@@ -268,6 +272,7 @@ export async function callVertexAi(params: VertexCallParams): Promise<VertexCall
     try {
       const fallbackContent = await callGeminiAi(params.prompt, {
         temperature: params.temperature ?? 0.2,
+        maxOutputTokens: params.maxOutputTokens,
         responseMimeType: params.responseMimeType,
         systemInstruction: params.systemInstruction
       });

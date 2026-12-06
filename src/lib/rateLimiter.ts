@@ -55,7 +55,7 @@ export async function isRateLimited(
   key: string,
   limit: number,
   windowSeconds = 60,
-  fallbackMode: RateLimitFallbackMode = 'open'
+  fallbackMode: RateLimitFallbackMode = 'memory'
 ): Promise<boolean> {
   return isRateLimitedByAmount(prefix, key, limit, windowSeconds, 1, fallbackMode);
 }
@@ -70,7 +70,7 @@ export async function isRateLimitedByAmount(
   limit: number,
   windowSeconds = 60,
   delta = 1,
-  fallbackMode: RateLimitFallbackMode = 'open'
+  fallbackMode: RateLimitFallbackMode = 'memory'
 ): Promise<boolean> {
   const safeDelta = Math.max(1, Math.trunc(delta));
   const id = `${prefix}:${key}`;

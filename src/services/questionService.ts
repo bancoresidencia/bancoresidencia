@@ -565,71 +565,32 @@ export async function searchQuestionsDirect(
   const q = sanitizePostgrestTerm(queryText);
   if (!q || q.length < 2) return [];
 
-  const CANONICAL_PUBLIC_VIEWS = [
-    'view_questions_acesso_direto',
-    'view_questions_revalida',
-    'view_questions_rplus',
-    'view_questions_titulo'
-  ] as const;
+  const cappedLimit = Math.max(1, Math.min(20, Math.trunc(limit) || 5));
 
-  try {
-    // 1. Se for código ou ano específico (ex: HSLPUCRS, INEP, 2024)
-    if (/^[A-Za-z0-9_-]{3,}$/.test(q)) {
-      const codeResults = await Promise.all(
-        CANONICAL_PUBLIC_VIEWS.map((v) =>
-          supabase
-            .from(v)
-            .select(SAFE_QUESTION_COLUMNS)
-            .or(`code.ilike.%${q}%,banca.ilike.%${q}%,foco.ilike.%${q}%`)
-            .limit(limit)
-        )
-      );
-      const mergedCodeRows = codeResults.flatMap((r) => (!r.error && r.data ? (r.data as unknown as QuestionDbRow[]) : []));
-      if (mergedCodeRows.length > 0) {
-        return mergedCodeRows.slice(0, limit).map(mapRowToQuestion);
-      }
+  // Todas as consultas públicas de questões passam pela API Next.js (/api/questions)
+  // com rate limiting persistente, sanitização e sem expor views PostgREST ao cliente.
+  if (typeof window !== 'undefined') {
+    try {
+      const res = await fetch('/api/questions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'list',
+          filters: { search: q },
+          page: 1,
+          pageSize: cappedLimit
+        })
+      });
+      if (!res.ok) return [];
+      const data = (await res.json().catch(() => ({}))) as { questions?: Question[] };
+      return Array.isArray(data.questions) ? data.questions.slice(0, cappedLimit) : [];
+    } catch (err) {
+      console.error('Erro na busca direta de questões via API:', err);
+      return [];
     }
-
-    // 2. Extrai termos clínicos relevantes com caracteres seguros
-    const keywords = q
-      .split(/\s+/)
-      .filter((w) => w.length >= 4)
-      .slice(0, 3);
-
-    const primaryTerm = keywords[0] || q.slice(0, 30);
-
-    const termResults = await Promise.all(
-      CANONICAL_PUBLIC_VIEWS.map((v) =>
-        supabase
-          .from(v)
-          .select(SAFE_QUESTION_COLUMNS)
-          .or(`foco.ilike.%${primaryTerm}%,subfoco.ilike.%${primaryTerm}%,tema.ilike.%${primaryTerm}%,banca.ilike.%${primaryTerm}%`)
-          .limit(limit)
-      )
-    );
-    const mergedTermRows = termResults.flatMap((r) => (!r.error && r.data ? (r.data as unknown as QuestionDbRow[]) : []));
-    if (mergedTermRows.length > 0) {
-      return mergedTermRows.slice(0, limit).map(mapRowToQuestion);
-    }
-
-    // Fallback por código aproximado
-    const fallbackResults = await Promise.all(
-      CANONICAL_PUBLIC_VIEWS.map((v) =>
-        supabase
-          .from(v)
-          .select(SAFE_QUESTION_COLUMNS)
-          .ilike('code', `%${primaryTerm}%`)
-          .limit(limit)
-      )
-    );
-    return fallbackResults
-      .flatMap((r) => (!r.error && r.data ? (r.data as unknown as QuestionDbRow[]) : []))
-      .slice(0, limit)
-      .map(mapRowToQuestion);
-  } catch (err) {
-    console.error('Erro na busca direta de questões:', err);
-    return [];
   }
+
+  return [];
 }
 
 export async function fetchQuestionById(id: string): Promise<Question | null> {

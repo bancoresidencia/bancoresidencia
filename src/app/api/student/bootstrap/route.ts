@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
 import { verifyStudentSession } from '@/lib/supabase/studentAuth';
+import { isRateLimited } from '@/lib/rateLimiter';
 import { safeErrorMessage } from '@/utils/security';
 import { MOCK_LIST_IDS } from '@/services/userListsService';
 
@@ -68,6 +69,12 @@ export async function GET(req: NextRequest) {
 
     const supabaseAdmin = getSupabaseAdmin();
     const userId = auth.user.id;
+    if (await isRateLimited('student_bootstrap_user', userId, 15, 60)) {
+      return NextResponse.json(
+        { success: false, error: 'Muitas inicializações de sessão em pouco tempo. Aguarde um instante.' },
+        { status: 429, headers: { 'Retry-After': '30' } }
+      );
+    }
     const startOfDay = new Date();
     startOfDay.setUTCHours(0, 0, 0, 0);
     const startIso = startOfDay.toISOString();

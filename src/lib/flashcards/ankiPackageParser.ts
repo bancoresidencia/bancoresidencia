@@ -1,9 +1,13 @@
+import crypto from 'node:crypto';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { DatabaseSync } from 'node:sqlite';
 import type { FlashcardImportFormat } from '@/types/flashcards';
+
+const FORBIDDEN_OBJECT_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 export interface ParsedImportCard {
   front: string;
@@ -82,7 +86,24 @@ export function extractAnkiImageRefs(html: string): string[] {
 
 function isSafeHttpImageUrl(ref?: string): boolean {
   if (!ref) return false;
-  return /^https?:\/\/.+/i.test(ref.trim());
+  try {
+    const parsed = new URL(ref.trim());
+    if (parsed.protocol !== 'https:') return false;
+    if (parsed.username || parsed.password) return false;
+    const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '');
+    if (
+      !host ||
+      host === 'localhost' ||
+      host.endsWith('.local') ||
+      host.endsWith('.internal') ||
+      net.isIP(host) !== 0
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -154,7 +175,7 @@ export function parseZipEntries(buffer: Buffer): Record<string, Buffer> {
     );
   }
 
-  const files: Record<string, Buffer> = {};
+  const files: Record<string, Buffer> = Object.create(null);
   let totalUncompressedBytes = 0;
 
   let cur = cdOffset;
@@ -209,7 +230,9 @@ export function parseZipEntries(buffer: Buffer): Record<string, Buffer> {
               'Volume total descompactado excede o limite máximo seguro de 120MB (proteção contra ZIP bomb).'
             );
           }
-          files[rawName] = content;
+          if (rawName && !FORBIDDEN_OBJECT_KEYS.has(rawName)) {
+            files[rawName] = content;
+          }
         }
       }
     }
@@ -250,7 +273,7 @@ function extractReferencedAnkiMedia(
   }
   if (referenced.size === 0) return {};
 
-  const mediaFiles: Record<string, Buffer> = {};
+  const mediaFiles: Record<string, Buffer> = Object.create(null);
   const mediaManifestBuf = unzipped['media'];
 
   if (mediaManifestBuf && !isZstdBuffer(mediaManifestBuf)) {
@@ -272,7 +295,7 @@ function extractReferencedAnkiMedia(
             filenameToZipKey.get(ref.toLowerCase()) ??
             filenameToZipKey.get(path.posix.basename(ref)) ??
             filenameToZipKey.get(path.posix.basename(ref).toLowerCase());
-          if (zipKey && unzipped[zipKey]) {
+          if (zipKey && !FORBIDDEN_OBJECT_KEYS.has(zipKey) && !FORBIDDEN_OBJECT_KEYS.has(ref) && unzipped[zipKey]) {
             mediaFiles[ref] = unzipped[zipKey];
           }
         }
@@ -294,7 +317,7 @@ function extractReferencedAnkiMedia(
     }
 
     for (const ref of referenced) {
-      if (mediaFiles[ref]) continue;
+      if (FORBIDDEN_OBJECT_KEYS.has(ref) || mediaFiles[ref]) continue;
       const normRef = ref.replace(/\\/g, '/').replace(/^\.\//, '').toLowerCase();
       const buf =
         unzipped[ref] ??
@@ -325,12 +348,12 @@ export function parseAnkiSqliteBuffer(dbBuffer: Buffer): {
 
   const tempPath = path.join(
     os.tmpdir(),
-    `anki_${Date.now()}_${Math.random().toString(36).substring(2)}.db`
+    `anki_${crypto.randomUUID()}.db`
   );
 
   let db: DatabaseSync | null = null;
   try {
-    fs.writeFileSync(tempPath, dbBuffer);
+    fs.writeFileSync(tempPath, dbBuffer, { flag: 'wx', mode: 0o600 });
     db = new DatabaseSync(tempPath, { readOnly: true });
 
     // Blindagem anti-View/CTE/Trigger/Corrupted-Cell Bomb no motor SQLite

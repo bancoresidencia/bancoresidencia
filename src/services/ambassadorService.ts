@@ -110,13 +110,21 @@ export async function updateUserReferralCode(
       .eq('id', userId);
 
     if (error) {
-      // Fallback
+      if (IS_PROD) {
+        if (error.code === '23505') {
+          return { success: false, message: 'Este código de indicação já está sendo utilizado por outro estudante.' };
+        }
+        return { success: false, message: 'Não foi possível salvar o código de indicação. Tente novamente.' };
+      }
       memoryFallback.codes[userId] = clean;
       return { success: true, message: 'Código de indicação atualizado com sucesso!', code: clean };
     }
 
     return { success: true, message: 'Código de indicação atualizado com sucesso!', code: clean };
   } catch {
+    if (IS_PROD) {
+      return { success: false, message: 'Erro interno ao atualizar código de indicação.' };
+    }
     memoryFallback.codes[userId] = clean;
     return { success: true, message: 'Código de indicação atualizado com sucesso!', code: clean };
   }
@@ -324,6 +332,7 @@ export async function validateBackendReferralCoupon(
         .from('profiles')
         .select('id, name, referral_code')
         .eq('referral_code', clean)
+        .is('deleted_at', null)
         .maybeSingle();
 
       if (referrerProfile) {
@@ -545,8 +554,16 @@ export async function requestBackendPlanRefund(
         valid_referrals_count: stats.validSalesCount,
         status: 'pending'
       });
-      if (error && IS_PROD) {
-        return { success: false, message: 'Não foi possível registrar a solicitação de reembolso no momento.' };
+      if (error) {
+        if (error.code === '23505') {
+          return {
+            success: false,
+            message: 'Você já possui uma solicitação de reembolso de embaixador em análise ou aprovada.'
+          };
+        }
+        if (IS_PROD) {
+          return { success: false, message: 'Não foi possível registrar a solicitação de reembolso no momento.' };
+        }
       }
     } catch {
       if (IS_PROD) {

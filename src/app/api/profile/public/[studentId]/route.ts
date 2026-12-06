@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyStudentSession } from '@/lib/supabase/studentAuth';
+import { isRateLimited } from '@/lib/rateLimiter';
 import { getPublicStudentProfile } from '@/services/rankingService';
 
 export const dynamic = 'force-dynamic';
@@ -14,6 +15,18 @@ export async function GET(
       return NextResponse.json(
         { success: false, error: 'Faça login para visualizar perfis da comunidade.' },
         { status: 401 },
+      );
+    }
+
+    const dayBucket = new Date().toISOString().slice(0, 10);
+    const [minLimited, dayLimited] = await Promise.all([
+      isRateLimited('public_profile_min', auth.user.id, 30, 60),
+      isRateLimited('public_profile_day', `${auth.user.id}:${dayBucket}`, 300, 86400),
+    ]);
+    if (minLimited || dayLimited) {
+      return NextResponse.json(
+        { success: false, error: 'Limite de consultas a perfis atingido. Aguarde antes de continuar.' },
+        { status: 429, headers: { 'Retry-After': dayLimited ? '3600' : '60' } },
       );
     }
 

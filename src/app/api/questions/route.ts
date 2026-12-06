@@ -19,7 +19,7 @@ import {
   extractTrustedClientIpFromHeaders
 } from '@/utils/security';
 import { isRateLimited } from '@/lib/rateLimiter';
-import { resolveAuthenticatedUser } from '@/lib/serverQuestionCache';
+import { hasActiveProOrAdminAccess, resolveAuthenticatedUser } from '@/lib/serverQuestionCache';
 import { Question } from '@/types';
 import { hierarchyQuestionCounts } from '@/data/hierarchyCounts';
 import {
@@ -38,19 +38,10 @@ import { normalizeStudyFormats } from '@/utils/studyQuestionFilters';
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-let cachedPublicSupabaseClient: ReturnType<typeof createPublicSupabaseClient> | null = null;
-
-function getQuestionsReadClient(isPrivileged: boolean, supabaseAdmin: ReturnType<typeof getSupabaseAdmin>) {
-  if (isPrivileged) return supabaseAdmin;
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anonKey) return supabaseAdmin;
-  if (!cachedPublicSupabaseClient) {
-    cachedPublicSupabaseClient = createPublicSupabaseClient(url, anonKey, {
-      auth: { autoRefreshToken: false, persistSession: false }
-    });
-  }
-  return cachedPublicSupabaseClient;
+function getQuestionsReadClient(_isPrivileged: boolean, supabaseAdmin: ReturnType<typeof getSupabaseAdmin>) {
+  // Views públicas de questões tiveram SELECT revogado de anon/authenticated contra scraping PostgREST direto;
+  // toda leitura server-side ocorre via supabaseAdmin com SAFE_QUESTION_COLUMNS e rate limits estritos.
+  return supabaseAdmin;
 }
 
 const SAFE_QUESTION_COLUMNS = 'id, code, institution, banca, year, tipo_prova, modalidade, especialidade, tema, foco, subfoco, sub_subfoco, difficulty, type, is_anulada, statement, options, images';
@@ -123,6 +114,7 @@ async function queryStudyQuestions(req: NextRequest, body: StudyQuestionRequest)
   const authenticatedUser = await resolveAuthenticatedUser(req, supabaseAdmin);
   const clientIp = extractTrustedClientIpFromHeaders(req.headers);
 
+  let isProOrAdmin = false;
   if (!authenticatedUser) {
     if (await isRateLimited('questions_guest_ip', clientIp, 20, 60)) {
       return NextResponse.json(
@@ -131,14 +123,27 @@ async function queryStudyQuestions(req: NextRequest, body: StudyQuestionRequest)
       );
     }
   } else {
-    const [minLimited, hourLimited] = await Promise.all([
-      isRateLimited('questions_user_min', authenticatedUser.id, 40, 60),
-      isRateLimited('questions_user_hour', authenticatedUser.id, 400, 3600)
+    const { data: userProfile } = await supabaseAdmin
+      .from('profiles')
+      .select('role, subscription_plan, subscription_status, subscription_expires_at')
+      .eq('id', authenticatedUser.id)
+      .maybeSingle();
+    isProOrAdmin = hasActiveProOrAdminAccess(userProfile);
+
+    const minCap = isProOrAdmin ? 40 : 25;
+    const hourCap = isProOrAdmin ? 400 : 120;
+    const dayCap = isProOrAdmin ? 1200 : 300;
+    const dayBucket = new Date().toISOString().slice(0, 10);
+
+    const [minLimited, hourLimited, dayLimited] = await Promise.all([
+      isRateLimited('questions_user_min', authenticatedUser.id, minCap, 60),
+      isRateLimited('questions_user_hour', authenticatedUser.id, hourCap, 3600),
+      isRateLimited('questions_user_day', `${authenticatedUser.id}:${dayBucket}`, dayCap, 86400)
     ]);
-    if (minLimited || hourLimited) {
+    if (minLimited || hourLimited || dayLimited) {
       return NextResponse.json(
         { error: 'Limite de consultas ao banco de questões atingido. Aguarde antes de continuar.' },
-        { status: 429, headers: { 'Retry-After': hourLimited ? '600' : '60' } }
+        { status: 429, headers: { 'Retry-After': dayLimited ? '3600' : hourLimited ? '600' : '60' } }
       );
     }
   }
@@ -154,8 +159,12 @@ async function queryStudyQuestions(req: NextRequest, body: StudyQuestionRequest)
     );
   }
 
-  const maxPage = authenticatedUser ? 200 : 3;
-  const maxPageSize = !authenticatedUser ? 20 : (mode === 'ids' ? 200 : 50);
+  const maxPage = !authenticatedUser ? 3 : (isProOrAdmin ? 200 : 50);
+  const maxPageSize = !authenticatedUser
+    ? 20
+    : mode === 'ids'
+      ? (isProOrAdmin ? 200 : 50)
+      : (isProOrAdmin ? 50 : 20);
   const page = Math.min(maxPage, rawPage);
   const size = Math.min(maxPageSize, rawSize);
   const authHeader = req.headers.get('authorization');

@@ -6,6 +6,7 @@ import {
   AI_PROMPT_INJECTION_GUARD,
   authenticateAiRequest,
   sanitizeAiUntrustedInput,
+  stripUnsafeAiHtml,
   wrapUntrustedAiData
 } from '@/lib/aiProtection';
 import { safeErrorMessage } from '@/utils/security';
@@ -24,21 +25,23 @@ export async function POST(req: NextRequest) {
       return auth.errorResponse;
     }
 
-    const body = await req.json();
-    const bancaRaw = typeof body.banca === 'string' ? body.banca.replace(/[\u0000-\u001F<>`]/g, '').trim() : 'ENARE';
+    const body = await req.json().catch(() => null);
+    const bancaInput = typeof body?.banca === 'string' ? body.banca.replace(/[\u0000-\u001F<>`]/g, '').trim() : 'ENARE';
+    // Canonicaliza removendo sufixos arbitrários após " - " para impedir bypass/evicção do cache global
+    const bancaRaw = bancaInput.includes(' - ') ? bancaInput.split(' - ')[0].trim() : bancaInput;
 
-    if (!bancaRaw || bancaRaw.length > 80) {
-      return NextResponse.json({ success: false, error: 'Banca inválida ou excede o limite de 80 caracteres.' }, { status: 400 });
-    }
-
-    const cacheKey = bancaRaw.toUpperCase();
-    const cached = raioxCache.get(cacheKey);
-    if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
-      return NextResponse.json({ success: true, ...cached.data });
+    if (!bancaRaw || bancaRaw.length < 2 || bancaRaw.length > 60 || !/^[\p{L}\p{N}\s.\-\/()]+$/u.test(bancaRaw)) {
+      return NextResponse.json({ success: false, error: 'Banca inválida ou excede o limite permitido.' }, { status: 400 });
     }
 
     const resolved = resolveBancaList([bancaRaw]);
     const bancaFilters = resolved.length > 0 ? resolved : [bancaRaw];
+    const canonicalBanca = bancaFilters[0] || bancaRaw;
+    const cacheKey = canonicalBanca.toUpperCase();
+    const cached = raioxCache.get(cacheKey);
+    if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
+      return NextResponse.json({ success: true, ...cached.data });
+    }
 
     // 1. Estatísticas reais do banco Supabase (projeção mínima segura)
     const supabase = getSupabaseAdmin();
@@ -116,29 +119,42 @@ Responda ESTRITAMENTE em formato JSON com o seguinte schema:
       ].join('\n')
     );
 
-    let aiAnalysis: Record<string, unknown> = {
+    let aiAnalysis: Record<string, string> = {
       estiloEnunciados: 'Casos clínicos com foco em tomada de conduta imediata e diagnóstico diferencial.',
-      perfilGeral: `A banca ${bancaRaw} prioriza situações frequentes de pronto-socorro e ambulatório com foco nas diretrizes nacionais.`,
+      perfilGeral: `A banca ${canonicalBanca} prioriza situações frequentes de pronto-socorro e ambulatório com foco nas diretrizes nacionais.`,
       armadilhasComuns: 'Alternativas com condutas corretas porém em momentos clínicos trocados.',
       diretrizesPrioritarias: 'Consensos das Sociedades Brasileiras de Especialidades e Ministério da Saúde.',
       dicaDeOuro: 'Foque nos temas de maior prevalência e domine as condutas de primeira linha.',
       dificuldadePredominante: 'Alta'
     };
 
+    let aiSucceeded = false;
     try {
       const rawAi = await callGeminiAi(userPrompt, {
         temperature: 0.2,
+        maxOutputTokens: 1024,
         responseMimeType: 'application/json',
         systemInstruction
       });
-      aiAnalysis = parseCleanJson(rawAi);
+      const parsedAi = parseCleanJson<Record<string, unknown>>(rawAi);
+      const allowedDiffs = new Set(['Média', 'Alta', 'Muito Alta']);
+      const diffCandidate = typeof parsedAi?.dificuldadePredominante === 'string' ? parsedAi.dificuldadePredominante.trim() : '';
+      aiAnalysis = {
+        estiloEnunciados: stripUnsafeAiHtml(parsedAi?.estiloEnunciados, 500) || aiAnalysis.estiloEnunciados,
+        perfilGeral: stripUnsafeAiHtml(parsedAi?.perfilGeral, 600) || aiAnalysis.perfilGeral,
+        armadilhasComuns: stripUnsafeAiHtml(parsedAi?.armadilhasComuns, 500) || aiAnalysis.armadilhasComuns,
+        diretrizesPrioritarias: stripUnsafeAiHtml(parsedAi?.diretrizesPrioritarias, 400) || aiAnalysis.diretrizesPrioritarias,
+        dicaDeOuro: stripUnsafeAiHtml(parsedAi?.dicaDeOuro, 500) || aiAnalysis.dicaDeOuro,
+        dificuldadePredominante: allowedDiffs.has(diffCandidate) ? diffCandidate : aiAnalysis.dificuldadePredominante
+      };
+      aiSucceeded = true;
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : String(e);
       console.warn('Falha na análise Gemini para Raio-X da Banca:', msg);
     }
 
     const payload = {
-      banca: bancaRaw,
+      banca: canonicalBanca,
       totalQuestions,
       specialties: specialtyDist,
       difficulties: difficultyDist,
@@ -146,11 +162,14 @@ Responda ESTRITAMENTE em formato JSON com o seguinte schema:
       analysis: aiAnalysis
     };
 
-    if (raioxCache.size >= MAX_RAIOX_CACHE_ENTRIES) {
-      const oldestKey = raioxCache.keys().next().value;
-      if (oldestKey) raioxCache.delete(oldestKey);
+    // Só persiste no cache global quando a resposta da IA foi validada com sucesso (nunca cacheia fallback de erro)
+    if (aiSucceeded) {
+      if (raioxCache.size >= MAX_RAIOX_CACHE_ENTRIES) {
+        const oldestKey = raioxCache.keys().next().value;
+        if (oldestKey) raioxCache.delete(oldestKey);
+      }
+      raioxCache.set(cacheKey, { data: payload, timestamp: Date.now() });
     }
-    raioxCache.set(cacheKey, { data: payload, timestamp: Date.now() });
 
     return NextResponse.json({
       success: true,

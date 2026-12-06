@@ -37,28 +37,24 @@ export async function GET(req: NextRequest) {
     const planFilter = searchParams.get('plan'); // all, free, pro, premium
     const statusFilter = searchParams.get('status'); // all, active, inactive, canceled, refunded
 
-    // 1. Consulta agregada de métricas gerais (KPIs)
-    const { data: allProfiles, error: metricsErr } = await supabase
-      .from('profiles')
-      .select('subscription_plan, subscription_status');
+    // 1. Consulta agregada de métricas gerais (KPIs via COUNT head:true — sem full-table scan em memória)
+    const [totalRes, activeProRes, churnedRes] = await Promise.all([
+      supabase.from('profiles').select('id', { count: 'exact', head: true }),
+      supabase
+        .from('profiles')
+        .select('id', { count: 'exact', head: true })
+        .eq('subscription_status', 'active')
+        .neq('subscription_plan', 'free'),
+      supabase
+        .from('profiles')
+        .select('id', { count: 'exact', head: true })
+        .in('subscription_status', ['canceled', 'refunded'])
+    ]);
 
-    let totalUsers = 0;
-    let activePro = 0;
-    let trialFree = 0;
-    let churned = 0;
-
-    if (!metricsErr && allProfiles) {
-      totalUsers = allProfiles.length;
-      for (const p of allProfiles) {
-        if (p.subscription_status === 'active' && p.subscription_plan !== 'free') {
-          activePro++;
-        } else if (p.subscription_status === 'canceled' || p.subscription_status === 'refunded') {
-          churned++;
-        } else {
-          trialFree++;
-        }
-      }
-    }
+    const totalUsers = totalRes.count || 0;
+    const activePro = activeProRes.count || 0;
+    const churned = churnedRes.count || 0;
+    const trialFree = Math.max(0, totalUsers - activePro - churned);
 
     const conversionRate = totalUsers > 0 ? parseFloat(((activePro / totalUsers) * 100).toFixed(1)) : 0;
 

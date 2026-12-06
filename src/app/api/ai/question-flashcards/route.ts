@@ -156,6 +156,7 @@ export async function POST(req: NextRequest) {
 
     const rawAiResponse = await callGeminiAi(userPrompt, {
       temperature: 0.2,
+      maxOutputTokens: 2048,
       responseMimeType: 'application/json',
       systemInstruction
     });

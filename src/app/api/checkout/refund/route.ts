@@ -32,22 +32,38 @@ export async function POST(req: NextRequest) {
     const db = getSupabaseAdmin();
     const { data: order } = await db.from('orders').select('id,mp_payment_id,status,guarantee_expires_at,refund_requested_at')
       .eq('user_id',user.id).eq('id',orderId).maybeSingle().throwOnError();
-    if (!order?.mp_payment_id) return NextResponse.json({ error: 'Pedido indisponível.' }, { status: 404 });
+    if (!order?.mp_payment_id || !/^\d{1,32}$/.test(String(order.mp_payment_id).trim())) {
+      return NextResponse.json({ error: 'Pedido indisponível.' }, { status: 404 });
+    }
+    const mpPaymentIdStr = String(order.mp_payment_id).trim();
     if (order.status === 'refunded') return NextResponse.json({ success: true, message: 'O pedido já foi estornado.' });
     if (order.status !== 'approved' || (!order.refund_requested_at && !(Date.parse(order.guarantee_expires_at) >= Date.now()))) {
       return NextResponse.json({ error: 'O pedido está fora da garantia.' }, { status: 400 });
     }
     if (!order.refund_requested_at) {
-      await db.from('orders').update({ refund_requested_at: new Date().toISOString() }).eq('id',order.id)
-        .eq('status','approved').is('refund_requested_at',null).throwOnError();
+      const { data: claimed } = await db
+        .from('orders')
+        .update({ refund_requested_at: new Date().toISOString() })
+        .eq('id', order.id)
+        .eq('status', 'approved')
+        .is('refund_requested_at', null)
+        .select('id')
+        .maybeSingle()
+        .throwOnError();
+      if (!claimed) {
+        return NextResponse.json(
+          { success: true, message: 'Uma solicitação de estorno já está em processamento para este pedido.' },
+          { status: 202 }
+        );
+      }
     }
     const payments = getPaymentService();
-    let payment = await payments.get({ id: order.mp_payment_id });
+    let payment = await payments.get({ id: mpPaymentIdStr });
     if (payment.status === 'approved') {
-      const refund = await getRefundService().create({ payment_id: Number(order.mp_payment_id),
+      const refund = await getRefundService().create({ payment_id: Number(mpPaymentIdStr),
         requestOptions: { idempotencyKey: order.id } });
       if (refund.id) await db.from('orders').update({ refund_id: String(refund.id) }).eq('id',order.id).throwOnError();
-      payment = await payments.get({ id: order.mp_payment_id });
+      payment = await payments.get({ id: mpPaymentIdStr });
     }
     if (payment.status !== 'refunded' && payment.status !== 'charged_back') {
       return NextResponse.json({ success: true, message: 'Estorno solicitado. Aguardando confirmação do Mercado Pago.' }, { status: 202 });

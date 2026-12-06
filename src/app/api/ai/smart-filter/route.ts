@@ -5,6 +5,7 @@ import {
   AI_PROMPT_INJECTION_GUARD,
   authenticateAiRequest,
   sanitizeAiUntrustedInput,
+  stripUnsafeAiHtml,
   wrapUntrustedAiData
 } from '@/lib/aiProtection';
 import { safeErrorMessage } from '@/utils/security';
@@ -96,6 +97,7 @@ Responda ESTRITAMENTE em formato JSON com o seguinte schema:
 
     const rawResponse = await callGeminiAi(userPrompt, {
       temperature: 0.1,
+      maxOutputTokens: 768,
       responseMimeType: 'application/json',
       systemInstruction
     });
@@ -109,7 +111,7 @@ Responda ESTRITAMENTE em formato JSON com o seguinte schema:
     // Reconcilia os filtros retornados com a taxonomia oficial do banco de dados (busca por semelhante)
     const reconciled = reconcileAIFilters(
       {
-        ...(parsed.filters || {}),
+        ...(parsed.filters && typeof parsed.filters === 'object' && !Array.isArray(parsed.filters) ? parsed.filters : {}),
         quantidade: parsed.quantidade
       },
       prompt
@@ -117,7 +119,7 @@ Responda ESTRITAMENTE em formato JSON com o seguinte schema:
 
     return NextResponse.json({
       success: true,
-      summary: parsed.summary || 'Filtros identificados com sucesso.',
+      summary: stripUnsafeAiHtml(parsed.summary, 220) || 'Filtros identificados com sucesso.',
       quantidade: reconciled.quantidade,
       filters: reconciled.filters
     });
