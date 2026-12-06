@@ -408,8 +408,15 @@ async function produceChapterFlashcards(
   chapter: DossierSubfocoChapter,
   submaterialMarkdown: string
 ): Promise<ProducedOfficialFlashcard[]> {
-  const prompt = `Você é especialista em repetição espaçada (FSRS) criando flashcards Frente/Verso objetivos e sem prolixidade.
+  const prompt = `Você é especialista em repetição espaçada (FSRS) criando flashcards de alto rendimento a partir do capítulo do Livro abaixo.
 Baseie-se integralmente no capítulo abaixo e no mapa de calor de "${dossier.foco} > ${chapter.label}".
+
+REGRAS DE FORMATO DOS FLASHCARDS:
+1. **Pergunta Direta ou Cloze (`{{c1::...}}`):**
+   - Use **pergunta clínica direta** para raciocínio, condutas, diferenciais e indicações/contraindicações (proibido incluir dicas entre parênteses entregando a resposta).
+   - Quando houver **valores numéricos, pontos de corte, metas, doses, prazos ou escores** essenciais para decorar a partir do material, crie cartões no formato **Cloze**: coloque \`{{c1::valor exato}}\` na frase da \`front\` e o valor exato no \`back\` (ex.: front = "Na DBHA 2025, a meta pressórica geral no consultório é {{c1::< 130/80 mmHg}}.", back = "< 130/80 mmHg").
+2. **Verso (`back`):** resposta cirúrgica e direta, usando **negrito** apenas nos termos-chave (nunca no texto todo) e Unicode limpo (≥, ≤, °C, →).
+3. **Explicação Clínica (`commentary` — OBRIGATÓRIO em todos os cards):** 1 a 2 frases breves contextualizando o raciocínio clínico, fisiopatologia, exceção ou armadilha de prova ancorada na diretriz.
 
 Classifique CADA flashcard em:
 - "essential": Essencial (alta incidência no mapa de calor, conduta de primeira linha, critérios de "Isso vai cair!" ou "Armadilha na prova")
@@ -424,9 +431,9 @@ Responda ESTRITAMENTE em JSON válido com um array "cards":
 {
   "cards": [
     {
-      "front": "Pergunta clínica direta ou cloze objetivo",
-      "back": "Resposta cirúrgica e objetiva",
-      "commentary": "Justificativa curta ancorada na diretriz",
+      "front": "Pergunta clínica direta OU frase com {{c1::valor}} para Cloze",
+      "back": "Resposta cirúrgica e objetiva (ou o valor exato do cloze)",
+      "commentary": "Explicação clínica breve (1 a 2 frases) ancorada na diretriz",
       "priority": "essential" | "standard",
       "sub_subfoco": "Nome exato do sub-subfoco relacionado (ou vazio)",
       "guideline_ref": "Nome da diretriz"
