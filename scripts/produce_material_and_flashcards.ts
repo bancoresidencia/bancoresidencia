@@ -443,9 +443,13 @@ async function main(): Promise<void> {
   const saveDraft = args.includes('--save-draft') || args.includes('--publish');
   const targetStatus = args.includes('--publish') ? 'published' : 'draft';
   const fromJson = args.includes('--from-json');
+  const targetIdx = args.indexOf('--target');
+  const targetMode: 'book' | 'summary' =
+    targetIdx >= 0 && args[targetIdx + 1] === 'summary' ? 'summary' : 'book';
+  const clearSummary = args.includes('--clear-summary');
 
   if (!focusSlug) {
-    throw new Error('Uso obrigatório: --focus-slug <material_slug> [--fetch-images] [--save-draft|--publish] [--from-json]');
+    throw new Error('Uso obrigatório: --focus-slug <material_slug> [--fetch-images] [--save-draft|--publish] [--from-json] [--target book|summary] [--clear-summary]');
   }
 
   const dossierPath = path.resolve(
@@ -609,31 +613,53 @@ async function main(): Promise<void> {
 
   const { data: existingMat } = await supabase
     .from('study_materials')
-    .select('id')
+    .select('id, summary_markdown')
     .eq('slug', dossier.focusSlug)
     .maybeSingle();
 
   const materialId = existingMat?.id || `mat-${dossier.focusSlug}`;
-  const { error: matErr } = await supabase.from('study_materials').upsert(
-    {
-      id: materialId,
-      slug: dossier.focusSlug,
-      focus_key: dossier.focusKey,
-      title: dossier.foco,
-      specialty: dossier.especialidade,
-      theme: dossier.tema,
-      focus: dossier.foco,
-      markdown_content: consolidated.summaryMarkdown,
-      summary_markdown: consolidated.summaryMarkdown,
-      inline_blocks: consolidated.inlineBlocks,
-      linked_question_ids: consolidated.linkedQuestionIds,
-      guideline_badge: dossier.guidelines[0]
-        ? `${dossier.guidelines[0].organization} (${dossier.guidelines[0].editionYear})`
-        : null,
-      status: targetStatus
-    },
-    { onConflict: 'id' }
-  );
+  const preservedSummary = clearSummary ? null : (existingMat?.summary_markdown ?? null);
+  const materialPayload =
+    targetMode === 'book'
+      ? {
+          id: materialId,
+          slug: dossier.focusSlug,
+          focus_key: dossier.focusKey,
+          title: dossier.foco,
+          specialty: dossier.especialidade,
+          theme: dossier.tema,
+          focus: dossier.foco,
+          markdown_content: preservedSummary ?? '',
+          summary_markdown: preservedSummary,
+          book_markdown: consolidated.summaryMarkdown,
+          inline_blocks: consolidated.inlineBlocks,
+          linked_question_ids: consolidated.linkedQuestionIds,
+          guideline_badge: dossier.guidelines[0]
+            ? `${dossier.guidelines[0].organization} (${dossier.guidelines[0].editionYear})`
+            : null,
+          status: targetStatus
+        }
+      : {
+          id: materialId,
+          slug: dossier.focusSlug,
+          focus_key: dossier.focusKey,
+          title: dossier.foco,
+          specialty: dossier.especialidade,
+          theme: dossier.tema,
+          focus: dossier.foco,
+          markdown_content: consolidated.summaryMarkdown,
+          summary_markdown: consolidated.summaryMarkdown,
+          inline_blocks: consolidated.inlineBlocks,
+          linked_question_ids: consolidated.linkedQuestionIds,
+          guideline_badge: dossier.guidelines[0]
+            ? `${dossier.guidelines[0].organization} (${dossier.guidelines[0].editionYear})`
+            : null,
+          status: targetStatus
+        };
+
+  const { error: matErr } = await supabase
+    .from('study_materials')
+    .upsert(materialPayload, { onConflict: 'id' });
   if (matErr) throw new Error(`Erro ao gravar study_materials: ${matErr.message}`);
 
   for (const sub of submaterials) {
