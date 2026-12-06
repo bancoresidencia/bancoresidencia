@@ -424,8 +424,8 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
           isTocOpen ? 'lg:pr-[316px] xl:pr-[332px]' : ''
         )}
       >
-        {/* Coluna Central de Leitura Expandida (padrão max-w-7xl do dashboard) */}
-        <div className="w-full min-w-0 mx-auto transition-all duration-200">
+        {/* Coluna Central de Leitura (padrão narrow max-w-4xl do site, alinhada ao skeleton) */}
+        <div className="w-full max-w-4xl min-w-0 mx-auto transition-all duration-200">
           {/* Cabeçalho Editorial do Foco */}
           <header className="mb-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] p-4 sm:p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
