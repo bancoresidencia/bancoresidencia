@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
   ChevronDown,
@@ -20,7 +20,9 @@ import { requestStudyQuestions } from '@/services/studyQuestionClient';
 import type { ExtendedFilterState } from '@/services/questionService';
 import type { Question } from '@/types';
 import type { MaterialIncidenceTier } from '@/types/materials';
-import { sanitizeMedicalText, unpackStructuredCommentary } from '@/utils/textSanitizer';
+import { parseStructuredQuestionCommentary } from '@/utils/questionCommentaryParser';
+import { sanitizeMedicalText } from '@/utils/textSanitizer';
+import { MaterialInlineText } from './MaterialInlineText';
 
 interface InlineMaterialQuestionBlockProps {
   title?: string;
@@ -87,7 +89,7 @@ export const InlineMaterialQuestionBlock: React.FC<InlineMaterialQuestionBlockPr
   foco,
   subfocus,
   questionIds,
-  limit = 3,
+  limit = 10,
   incidenceTier,
   incidencePct,
   defaultExpanded = true,
@@ -108,6 +110,7 @@ export const InlineMaterialQuestionBlock: React.FC<InlineMaterialQuestionBlockPr
   const [submittingId, setSubmittingId] = useState<string | null>(null);
   const [solveError, setSolveError] = useState<string | null>(null);
   const [showCommentary, setShowCommentary] = useState<boolean>(false);
+  const [expandedOptionExpl, setExpandedOptionExpl] = useState<Record<string, boolean>>({});
 
   const loadQuestions = useCallback(async () => {
     setIsLoading(true);
@@ -255,9 +258,13 @@ export const InlineMaterialQuestionBlock: React.FC<InlineMaterialQuestionBlockPr
     }
   };
 
-  const unpackedCommentary = solvedState
-    ? unpackStructuredCommentary(solvedState.commentary)
-    : null;
+  const parsedCommentary = useMemo(
+    () =>
+      solvedState && currentQuestion
+        ? parseStructuredQuestionCommentary(solvedState.commentary, currentQuestion.options)
+        : null,
+    [solvedState, currentQuestion]
+  );
   const incidenceMeta = incidenceTier ? INCIDENCE_BADGE_MAP[incidenceTier] : null;
   const answeredCount = questions.reduce((acc, q) => acc + (solvedByQ[q.id] ? 1 : 0), 0);
   const expectedCount = questions.length || questionIds?.length || limit;
@@ -383,70 +390,99 @@ export const InlineMaterialQuestionBlock: React.FC<InlineMaterialQuestionBlockPr
                   const isEliminated = eliminatedLetters.includes(letter);
                   const isGold = solvedState?.correctAnswer === letter;
                   const isWrongSelected = solvedState && isSelected && !solvedState.isCorrect;
+                  const optExpl = parsedCommentary?.optionExplanations[letter];
+                  const explKey = `${currentQuestion.id}:${letter}`;
+                  const isExplOpen = Boolean(expandedOptionExpl[explKey]);
 
                   return (
                     <div
                       key={letter}
                       className={cn(
-                        'flex items-start gap-2.5 rounded-xl border px-3 py-2.5 transition-colors',
+                        'rounded-xl border transition-colors',
                         solvedState
                           ? isGold
                             ? 'border-emerald-500/60 bg-emerald-500/10'
                             : isWrongSelected
                               ? 'border-rose-500/60 bg-rose-500/10'
-                              : 'border-zinc-200/70 dark:border-zinc-800/70 opacity-75'
+                              : 'border-zinc-200/70 dark:border-zinc-800/70 opacity-85'
                           : isSelected
                             ? 'border-[var(--primary-color)] bg-[var(--accent-subtle)]/70'
                             : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
                       )}
                     >
-                      <button
-                        type="button"
-                        disabled={Boolean(solvedState)}
-                        onClick={() =>
-                          setSelectedByQ((prev) => ({
-                            ...prev,
-                            [currentQuestion.id]: toAnswerLetter(letter)
-                          }))
-                        }
-                        className="flex flex-1 items-start gap-2.5 text-left cursor-pointer disabled:cursor-default min-w-0"
-                      >
-                        <span
-                          className={cn(
-                            'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs font-bold border',
-                            solvedState && isGold
-                              ? 'border-emerald-600 bg-emerald-600 text-white'
-                              : isWrongSelected
-                                ? 'border-rose-600 bg-rose-600 text-white'
-                                : isSelected
-                                  ? 'border-[var(--primary-color)] bg-[var(--primary-color)] text-[var(--primary-contrast,#ffffff)]'
-                                  : 'border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300'
-                          )}
-                        >
-                          {letter}
-                        </span>
-                        <span
-                          className={cn(
-                            'text-xs sm:text-sm leading-relaxed text-zinc-800 dark:text-zinc-200 break-words',
-                            isEliminated && !solvedState && 'line-through opacity-45'
-                          )}
-                        >
-                          {sanitizeMedicalText(opt.text)}
-                        </span>
-                      </button>
-
-                      {!solvedState && (
+                      <div className="flex items-start gap-2.5 px-3 py-2.5">
                         <button
                           type="button"
-                          onClick={() => handleToggleEliminate(letter)}
-                          title={isEliminated ? 'Restaurar alternativa' : 'Riscar alternativa'}
-                          className={cn(
-                            'mt-0.5 rounded-lg p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer shrink-0',
-                            isEliminated && 'text-rose-500'
-                          )}
+                          disabled={Boolean(solvedState)}
+                          onClick={() =>
+                            setSelectedByQ((prev) => ({
+                              ...prev,
+                              [currentQuestion.id]: toAnswerLetter(letter)
+                            }))
+                          }
+                          className="flex flex-1 items-start gap-2.5 text-left cursor-pointer disabled:cursor-default min-w-0"
                         >
-                          <Scissors className="h-3.5 w-3.5" strokeWidth={1.75} />
+                          <span
+                            className={cn(
+                              'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs font-bold border',
+                              solvedState && isGold
+                                ? 'border-emerald-600 bg-emerald-600 text-white'
+                                : isWrongSelected
+                                  ? 'border-rose-600 bg-rose-600 text-white'
+                                  : isSelected
+                                    ? 'border-[var(--primary-color)] bg-[var(--primary-color)] text-[var(--primary-contrast,#ffffff)]'
+                                    : 'border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300'
+                            )}
+                          >
+                            {letter}
+                          </span>
+                          <span
+                            className={cn(
+                              'text-xs sm:text-sm leading-relaxed text-zinc-800 dark:text-zinc-200 break-words',
+                              isEliminated && !solvedState && 'line-through opacity-45'
+                            )}
+                          >
+                            {sanitizeMedicalText(opt.text)}
+                          </span>
                         </button>
+
+                        {!solvedState ? (
+                          <button
+                            type="button"
+                            onClick={() => handleToggleEliminate(letter)}
+                            title={isEliminated ? 'Restaurar alternativa' : 'Riscar alternativa'}
+                            className={cn(
+                              'mt-0.5 rounded-lg p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer shrink-0',
+                              isEliminated && 'text-rose-500'
+                            )}
+                          >
+                            <Scissors className="h-3.5 w-3.5" strokeWidth={1.75} />
+                          </button>
+                        ) : (
+                          optExpl && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setExpandedOptionExpl((prev) => ({
+                                  ...prev,
+                                  [explKey]: !prev[explKey]
+                                }))
+                              }
+                              className="mt-0.5 shrink-0 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] px-2 py-1 text-[11px] font-medium text-zinc-600 dark:text-zinc-300 hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] cursor-pointer"
+                            >
+                              {isExplOpen ? 'Ocultar Justificativa' : 'Ver Justificativa'}
+                            </button>
+                          )
+                        )}
+                      </div>
+
+                      {solvedState && optExpl && isExplOpen && (
+                        <div className="mx-3 mb-2.5 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)]/90 dark:bg-zinc-900/70 px-3 py-2 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
+                          <span className="font-bold text-[var(--primary-color)]">
+                            Justificativa ({letter}):{' '}
+                          </span>
+                          <MaterialInlineText text={optExpl} />
+                        </div>
                       )}
                     </div>
                   );
@@ -510,7 +546,7 @@ export const InlineMaterialQuestionBlock: React.FC<InlineMaterialQuestionBlockPr
                           onCreateFlashcard({
                             front: sanitizeMedicalText(currentQuestion.statement).slice(0, 280),
                             back: `Gabarito ${solvedState.correctAnswer}: ${
-                              unpackedCommentary?.commentary ||
+                              parsedCommentary?.finalCommentary ||
                               sanitizeMedicalText(solvedState.commentary).slice(0, 320)
                             }`
                           })
@@ -554,11 +590,37 @@ export const InlineMaterialQuestionBlock: React.FC<InlineMaterialQuestionBlockPr
                 )}
               </div>
 
-              {/* Comentário expandido */}
-              {solvedState && showCommentary && solvedState.commentary && (
-                <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/60 p-3.5 text-xs sm:text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 whitespace-pre-line">
-                  {unpackedCommentary?.commentary ||
-                    sanitizeMedicalText(solvedState.commentary)}
+              {/* Comentário estruturado (modelo /questões) */}
+              {solvedState && showCommentary && parsedCommentary && (
+                <div className="space-y-2.5">
+                  {parsedCommentary.finalCommentary && (
+                    <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/60 p-3.5 text-xs sm:text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 whitespace-pre-line space-y-1">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                        Comentário Final
+                      </p>
+                      <div>
+                        <MaterialInlineText text={parsedCommentary.finalCommentary} />
+                      </div>
+                    </div>
+                  )}
+
+                  {parsedCommentary.mainErrorReason && (
+                    <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 p-3 text-xs sm:text-[13px] leading-relaxed text-amber-950 dark:text-amber-200 whitespace-pre-line">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-1">
+                        Armadilha da Questão
+                      </p>
+                      <MaterialInlineText text={parsedCommentary.mainErrorReason} />
+                    </div>
+                  )}
+
+                  {parsedCommentary.takeHomeMessage && (
+                    <div className="rounded-xl border border-[var(--accent-border)] bg-[var(--accent-subtle)]/70 p-3 text-xs sm:text-[13px] leading-relaxed text-zinc-900 dark:text-zinc-100 whitespace-pre-line">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--primary-color)] mb-1">
+                        Take-Home Message
+                      </p>
+                      <MaterialInlineText text={parsedCommentary.takeHomeMessage} />
+                    </div>
+                  )}
                 </div>
               )}
             </>

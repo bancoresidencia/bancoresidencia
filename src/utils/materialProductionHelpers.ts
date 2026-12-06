@@ -167,15 +167,32 @@ export function resolveChapterInlineQuestionBlock(
   chapter: DossierSubfocoChapter,
   sectionId: string
 ): MaterialInlineBlock {
-  const questionIds = chapter.sampleQuestions.slice(0, 6).map((q) => q.id);
+  const seen = new Set<string>();
+  const questionIds: string[] = [];
+  for (const q of chapter.sampleQuestions) {
+    if (q.id && !seen.has(q.id)) {
+      seen.add(q.id);
+      questionIds.push(q.id);
+    }
+    if (questionIds.length >= 10) break;
+  }
+  if (questionIds.length < 10) {
+    for (const id of chapter.allQuestionIds) {
+      if (id && !seen.has(id)) {
+        seen.add(id);
+        questionIds.push(id);
+      }
+      if (questionIds.length >= 10) break;
+    }
+  }
   return {
     id: `inline-q-${sectionId}`,
     sectionId,
     type: 'questions',
     title: `Questões de Prova — ${chapter.label}`,
     subfocus: chapter.label,
-    questionIds: questionIds.length > 0 ? questionIds : chapter.allQuestionIds.slice(0, 6),
-    limit: 4,
+    questionIds,
+    limit: 10,
     incidenceTier: mapPriorityTierToIncidence(chapter.priorityTier),
     incidencePct: Number(chapter.percentageWithinFocus.toFixed(1))
   };

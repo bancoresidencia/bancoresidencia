@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   ChevronLeft,
@@ -51,6 +51,15 @@ export const MaterialTocSidebar: React.FC<MaterialTocSidebarProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'toc' | 'notes'>('toc');
   const [isMobileViewport, setIsMobileViewport] = useState<boolean>(false);
+  const tocContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!isOpen || activeTab !== 'toc' || !activeHeadingId || !tocContainerRef.current) return;
+    const activeBtn = tocContainerRef.current.querySelector<HTMLElement>(
+      `[data-toc-id="${CSS.escape(activeHeadingId)}"]`
+    );
+    activeBtn?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [activeHeadingId, isOpen, activeTab]);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 1023px)');
@@ -112,7 +121,7 @@ export const MaterialTocSidebar: React.FC<MaterialTocSidebarProps> = ({
       </div>
 
       {/* Conteúdo rolável */}
-      <div className="flex-1 overflow-y-auto pr-1 space-y-1">
+      <div ref={tocContainerRef} className="flex-1 overflow-y-auto pr-1 space-y-1">
         {activeTab === 'toc' ? (
           toc.length === 0 ? (
             <p className="py-6 text-center text-xs text-zinc-500 dark:text-zinc-400">
@@ -126,6 +135,7 @@ export const MaterialTocSidebar: React.FC<MaterialTocSidebarProps> = ({
                   <div key={entry.id} className="space-y-0.5">
                     <button
                       type="button"
+                      data-toc-id={entry.id}
                       onClick={() => {
                         onSelectHeading(entry.id);
                         if (isMobile) onClose();
@@ -148,6 +158,7 @@ export const MaterialTocSidebar: React.FC<MaterialTocSidebarProps> = ({
                             <button
                               key={sub.id}
                               type="button"
+                              data-toc-id={sub.id}
                               onClick={() => {
                                 onSelectHeading(sub.id);
                                 if (isMobile) onClose();
@@ -244,7 +255,7 @@ export const MaterialTocSidebar: React.FC<MaterialTocSidebarProps> = ({
         <aside
           aria-label="Painel lateral de sumário"
           style={{ top: `${desktopTopOffset}px` }}
-          className="hidden lg:flex flex-col fixed right-5 bottom-5 w-[292px] xl:w-[308px] z-30 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)]/95 dark:bg-[#121215]/95 backdrop-blur-md shadow-lg p-4 animate-in fade-in slide-in-from-right-4 duration-150"
+          className="hidden lg:flex flex-col fixed right-5 bottom-5 w-[292px] xl:w-[308px] z-30 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)]/95 dark:bg-[#121215]/95 backdrop-blur-md shadow-lg p-4 transition-opacity duration-150"
         >
           <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-zinc-200/80 dark:border-zinc-800/80">
             <span className="ds-overline text-zinc-500 dark:text-zinc-400">Navegação</span>
