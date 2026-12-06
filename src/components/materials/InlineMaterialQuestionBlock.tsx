@@ -74,12 +74,20 @@ function toAnswerLetter(value: string): AnswerLetter {
   return '';
 }
 
+interface SolvedOptionItem {
+  letter?: string;
+  text?: string;
+  explanation?: string;
+  justification?: string;
+}
+
 interface SolvedResultState {
   selectedOption: AnswerLetter;
   correctAnswer: string;
   isCorrect: boolean;
   isAnulada: boolean;
   commentary: string;
+  options?: SolvedOptionItem[];
 }
 
 export const InlineMaterialQuestionBlock: React.FC<InlineMaterialQuestionBlockProps> = ({
@@ -218,6 +226,7 @@ export const InlineMaterialQuestionBlock: React.FC<InlineMaterialQuestionBlockPr
         isCorrect?: boolean;
         isAnulada?: boolean;
         commentary?: string;
+        options?: SolvedOptionItem[];
       };
 
       if (!res.ok || !json.success) {
@@ -229,6 +238,10 @@ export const InlineMaterialQuestionBlock: React.FC<InlineMaterialQuestionBlockPr
       const isCorrect = Boolean(json.isCorrect);
       const isAnulada = Boolean(json.isAnulada);
       const commentary = json.commentary || '';
+      const resolvedOptions =
+        Array.isArray(json.options) && json.options.length > 0
+          ? json.options
+          : currentQuestion.options;
 
       setSolvedByQ((prev) => ({
         ...prev,
@@ -237,7 +250,8 @@ export const InlineMaterialQuestionBlock: React.FC<InlineMaterialQuestionBlockPr
           correctAnswer,
           isCorrect,
           isAnulada,
-          commentary
+          commentary,
+          options: resolvedOptions
         }
       }));
       setShowCommentary(true);
@@ -261,7 +275,10 @@ export const InlineMaterialQuestionBlock: React.FC<InlineMaterialQuestionBlockPr
   const parsedCommentary = useMemo(
     () =>
       solvedState && currentQuestion
-        ? parseStructuredQuestionCommentary(solvedState.commentary, currentQuestion.options)
+        ? parseStructuredQuestionCommentary(
+            solvedState.commentary,
+            solvedState.options ?? currentQuestion.options
+          )
         : null,
     [solvedState, currentQuestion]
   );
