@@ -40,7 +40,9 @@ const ALLOWED_WIDGET_LANGS = new Set([
   'visual-scheme',
   'clinical-score',
   'diff-diagnosis',
-  'exam-stats'
+  'exam-stats',
+  'classification-explorer',
+  'interactive-staging'
 ]);
 const FLASHCARD_HINT_RX = /(\(\s*dica\s*:|\bdica\s*:)/i;
 

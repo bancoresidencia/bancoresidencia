@@ -25,6 +25,10 @@ import {
   type ClinicalScorePayload,
   type DiffDiagnosisPayload
 } from './MaterialClinicalWidgets';
+import {
+  MaterialClassificationExplorer,
+  type ClassificationExplorerPayload
+} from './MaterialClassificationExplorer';
 
 interface MaterialMarkdownBlocksProps {
   sectionId: string;
@@ -146,7 +150,7 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
               key={blockId}
               id={block.id}
               data-ink-block={blockId}
-              className="scroll-mt-28 pt-4 text-[17px] sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100 leading-snug flex items-center gap-2"
+              className="scroll-mt-28 pt-4 text-[1.12em] font-bold tracking-tight text-zinc-900 dark:text-zinc-100 leading-snug flex items-center gap-2"
             >
               <span
                 aria-hidden="true"
@@ -162,7 +166,7 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
             <h4
               key={blockId}
               data-ink-block={blockId}
-              className="pt-2.5 text-[13px] sm:text-sm font-bold uppercase tracking-[0.03em] text-zinc-700 dark:text-zinc-300 leading-snug"
+              className="pt-2.5 text-[0.94em] font-bold uppercase tracking-[0.03em] text-zinc-700 dark:text-zinc-300 leading-snug"
             >
               {block.text}
             </h4>
@@ -412,6 +416,13 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
             const parsed = parseJsonSafe<ClinicalScorePayload>(block.content);
             if (parsed) {
               return <MaterialClinicalScoreWidget key={blockId} data={parsed} />;
+            }
+          }
+
+          if (block.lang === 'classification-explorer' || block.lang === 'interactive-staging') {
+            const parsed = parseJsonSafe<ClassificationExplorerPayload>(block.content);
+            if (parsed) {
+              return <MaterialClassificationExplorer key={blockId} data={parsed} />;
             }
           }
 

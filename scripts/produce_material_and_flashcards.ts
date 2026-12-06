@@ -341,10 +341,13 @@ REGRAS ESTRITAS:
      * OU "type": "matrix" com "title", "rows": [{"label","value"}]
      * OU "type": "bipolar" com "title", "leftColumn": {"title","items":[]}, "rightColumn": {"title","items":[]}
      * OU "type": "pipeline" com "title", "steps": [{"step","title","desc","badge"}]
-   - IMAGENS MÉDICAS E ILUSTRAÇÕES DIDÁTICAS (CRITÉRIO RIGOROSO):
-     * Para **tríades clínicas clássicas, síndromes semiológicas ou mecanismos anatômicos-chave** (ex: Tríade de Bumm mostrando útero subinvoluído/doloroso e lóquios purulentos/fétidos; Tríade de Charcot; Tríade de Beck), emita [AI_IMAGE_NEED: descrição anatômica/semiológica clara em inglês para ilustração didática | legenda clínica em pt-BR] logo após a explicação correspondente.
-     * Para **achados reais de exame físico, microscopia ou imagem** (ex: clue cells, manchas de Koplik, lâmina de anemia, ECG clássico), emita [IMAGE_NEED: termo médico curto em inglês | legenda clínica em pt-BR] **APENAS** quando existir sinal visual específico e referência explícita no parágrafo anterior.
-     * NÃO force imagem se o capítulo for apenas conceitual ou de posologia antibiótica.
+   - ELEMENTOS INTERATIVOS DE CLASSIFICAÇÃO E SVG ANATÔMICO (APENAS SE PERTINENTE — NUNCA SUBSTITUIR O TEXTO):
+     * Se o capítulo possuir estadiamento, graus ou classificação anatômica importante (ex: estágios, graus de infecção, classificações FIGO/Child-Pugh/Dengue/Killip), você PODE incluir 1 bloco \`\`\`classification-explorer\`\`\` JSON válido:
+       {"title":"...","organ":"uterus|pelvis|liver|heart|lung|kidney|abdomen|skin|none","items":[{"label":"...","badge":"...","summary":"...","criteria":["..."],"conduct":"...","trap":"...","highlightZone":"top|middle|lower|all"}]}
+   - IMAGENS MÉDICAS E ILUSTRAÇÕES DIDÁTICAS (CRITÉRIO RIGOROSO, LEGENDA CURTA ABAIXO):
+     * Para **tríades clínicas clássicas, síndromes semiológicas ou mecanismos anatômicos-chave** (ex: Tríade de Bumm mostrando útero subinvoluído/doloroso e lóquios purulentos/fétidos; Tríade de Charcot; Tríade de Beck), emita [AI_IMAGE_NEED: descrição anatômica/semiológica clara em inglês para ilustração didática | legenda curta em pt-BR (1 linha)] logo após a explicação correspondente.
+     * Para **achados reais de exame físico, microscopia ou imagem** (ex: clue cells, manchas de Koplik, sinal radiológico clássico, lesão cutânea/ferida característica, ECG clássico), emita [IMAGE_NEED: termo médico curto em inglês | legenda curta em pt-BR (1 linha)] **APENAS** quando existir sinal visual específico e referência explícita no parágrafo anterior.
+     * NÃO force imagem nem widget interativo se o capítulo for apenas conceitual ou de posologia antibiótica.
 
 RESUMO DOS CAPÍTULOS ANTERIORES (NÃO REPETIR CONTEÚDO):
 ${previousChaptersDigest || 'Este é o primeiro capítulo do resumo.'}
@@ -434,6 +437,100 @@ Responda ESTRITAMENTE em JSON válido com um array "cards":
   return validateGeneratedFlashcards(parsed.cards, dossier, chapter);
 }
 
+async function generateFocusKeyPoints(
+  bookMarkdown: string,
+  focusTitle: string
+): Promise<string[]> {
+  const prompt = `Você é professor médico sênior extraindo 8 a 10 PONTOS-CHAVE DE PROVA (Hot Topics de memorização rápida) a partir do Livro de "${focusTitle}".
+
+LIVRO BASE (USE APENAS FATOS PRESENTES NO TEXTO):
+"""
+${bookMarkdown.slice(0, 14000)}
+"""
+
+REGRAS ESTRITAS:
+1. Gere entre 8 e 10 frases curtas, diretas e altamente específicas (1 a 2 linhas cada), cobrindo critérios diagnósticos, pontos de corte numéricos, tríades, esquemas de 1ª escolha com doses, condutas na falha e armadilhas clássicas de prova.
+2. Cada ponto-chave deve ser autocontido e pronto para memorização (ex: "Morbidade Febril Puerperal: T ≥ 38,0 °C em ≥ 2 ocasiões com intervalo ≥ 24h entre o 2º e o 10º dia pós-parto (excluindo primeiras 24h — exceto S. pyogenes).").
+3. Use Unicode limpo (≥, ≤, °C, →), zero LaTeX desnecessário.
+
+Retorne APENAS JSON válido: { "keyPoints": ["...", "..."] }`;
+
+  try {
+    const raw = await callGeminiAi(prompt, {
+      temperature: 0.2,
+      responseMimeType: 'application/json'
+    });
+    const parsed = parseCleanJson<{ keyPoints?: unknown }>(raw);
+    if (!Array.isArray(parsed.keyPoints)) return [];
+    return parsed.keyPoints
+      .filter((k): k is string => typeof k === 'string' && k.trim().length >= 15)
+      .map((k) => sanitizeClinicalMarkdown(k.trim()))
+      .slice(0, 12);
+  } catch {
+    return [];
+  }
+}
+
+async function synthesizeCompactSummaryFromBook(
+  bookMarkdown: string,
+  focusTitle: string
+): Promise<string> {
+  const rawSections = bookMarkdown.split(/\n(?=##\s+)/).map((s) => s.trim()).filter(Boolean);
+  const referencesSection = rawSections.find((s) => /^##\s+Referências/i.test(s)) || '';
+  const chapterSections = rawSections.filter((s) => !/^##\s+Referências/i.test(s));
+
+  const summarizedParts: string[] = [];
+
+  for (const section of chapterSections) {
+    const firstLineEnd = section.indexOf('\n');
+    const heading = firstLineEnd >= 0 ? section.slice(0, firstLineEnd).trim() : section;
+    const body = firstLineEnd >= 0 ? section.slice(firstLineEnd + 1).trim() : '';
+    if (!body) continue;
+
+    // Extrai deterministicamente imagens (+ legenda) e fluxogramas/esquemas do capítulo do Livro
+    const imageBlocks = Array.from(
+      body.matchAll(/!\[[^\]]*\]\([^)]+\)(?:\r?\n\r?\n\*[^\n]+\*)?/g)
+    ).map((m) => m[0].trim());
+    const schemeBlocks = Array.from(
+      body.matchAll(/```(?:clinical-scheme|visual-scheme|classification-explorer|interactive-staging)\r?\n[\s\S]*?```/g)
+    ).map((m) => m[0].trim());
+
+    const textOnlyBody = body
+      .replace(/```(?:clinical-scheme|visual-scheme|classification-explorer|interactive-staging)\r?\n[\s\S]*?```/g, '')
+      .replace(/!\[[^\]]*\]\([^)]+\)(?:\r?\n\r?\n\*[^\n]+\*)?/g, '')
+      .trim();
+
+    const prompt = `Você é professor médico sênior criando um RESUMO TELEGRÁFICO DE ALTA PERFORMANCE a partir de um capítulo do Livro de "${focusTitle}".
+
+FONTE EXCLUSIVA (PROIBIDO USAR CONHECIMENTO EXTERNO OU INVENTAR DADOS):
+"""
+${textOnlyBody}
+"""
+
+REGRAS ESTRITAS DE CONCISÃO MÁXIMA:
+1. COBERTURA TOTAL: Mantenha exatamente "${heading}" e cubra TODOS os subtópicos (###) do capítulo, mas em formato **telegráfico e ultra-curto** (~120 a 220 palavras de texto no capítulo inteiro).
+2. ZERO PARÁGRAFOS LONGOS: PROIBIDO escrever parágrafos narrativos. Use apenas bullets diretos de 1 linha (**Termo:** dado objetivo + conduta/corte).
+3. PRESERVE TUDO QUE CAI EM PROVA: pontos de corte exatos (ex: ≥ 38,0 °C, 48–72 h), tríades, fármacos/doses/duração de 1ª linha, condutas na falha e armadilhas clássicas (em no máximo 1 callout curto > [!WARNING] Armadilha na prova se aplicável).
+4. SINTAXE LIMPA: Use APENAS subtítulos ### (nunca #####/######). Use Unicode puro (≥, ≤, °C, →) sem $...$. Dentro de callouts (>), use "> - " e nunca "> * ". Não repita imagens nem blocos \`\`\`clinical-scheme\`\`\` (eles serão reinseridos automaticamente).
+
+Retorne APENAS o Markdown enxuto iniciando com "${heading}".`;
+
+    const condensed = await callGeminiAi(prompt, {
+      temperature: 0.15,
+      responseMimeType: 'text/plain'
+    });
+    const cleanedText = sanitizeClinicalMarkdown(condensed.trim());
+    const chapterParts = [cleanedText, ...imageBlocks, ...schemeBlocks].filter(Boolean);
+    summarizedParts.push(chapterParts.join('\n\n'));
+  }
+
+  if (referencesSection) {
+    summarizedParts.push(referencesSection);
+  }
+
+  return summarizedParts.join('\n\n---\n\n');
+}
+
 async function main(): Promise<void> {
   loadEnvLocalIfNeeded();
   const args = process.argv.slice(2);
@@ -447,6 +544,9 @@ async function main(): Promise<void> {
   const targetMode: 'book' | 'summary' =
     targetIdx >= 0 && args[targetIdx + 1] === 'summary' ? 'summary' : 'book';
   const clearSummary = args.includes('--clear-summary');
+  const synthesizeSummary = args.includes('--synthesize-summary') || args.includes('--with-summary');
+  const generateKeyPointsFlag =
+    args.includes('--generate-keypoints') || !fromJson || synthesizeSummary;
 
   if (!focusSlug) {
     throw new Error('Uso obrigatório: --focus-slug <material_slug> [--fetch-images] [--save-draft|--publish] [--from-json] [--target book|summary] [--clear-summary]');
@@ -611,16 +711,76 @@ async function main(): Promise<void> {
     }
   }
 
+  let bookToSynthesize: string | null = null;
+  if (synthesizeSummary) {
+    const { data: existingBookRow } = await supabase
+      .from('study_materials')
+      .select('book_markdown')
+      .eq('slug', dossier.focusSlug)
+      .maybeSingle();
+    bookToSynthesize =
+      (fromJson ? consolidated.summaryMarkdown : existingBookRow?.book_markdown) ||
+      consolidated.summaryMarkdown;
+  }
+
+  let synthesizedSummaryMarkdown: string | null = null;
+  if (synthesizeSummary && bookToSynthesize) {
+    console.log('[produce] Sintetizando Resumo compacto exclusivamente a partir do Livro...');
+    synthesizedSummaryMarkdown = await synthesizeCompactSummaryFromBook(
+      bookToSynthesize,
+      dossier.foco
+    );
+    console.log(
+      `[produce] Resumo sintetizado: ${synthesizedSummaryMarkdown.length} caracteres (Livro: ${bookToSynthesize.length} caracteres).`
+    );
+  }
+
   const { data: existingMat } = await supabase
     .from('study_materials')
-    .select('id, summary_markdown')
+    .select('id, summary_markdown, book_markdown, key_points')
     .eq('slug', dossier.focusSlug)
     .maybeSingle();
+
+  const existingKeyPoints = Array.isArray(existingMat?.key_points)
+    ? existingMat.key_points.filter((k): k is string => typeof k === 'string')
+    : [];
+
+  let finalKeyPoints = existingKeyPoints;
+  if (generateKeyPointsFlag || existingKeyPoints.length < 5) {
+    const sourceBookForKp =
+      bookToSynthesize || existingMat?.book_markdown || consolidated.summaryMarkdown;
+    console.log('[produce] Gerando Pontos-Chave de Prova (8–10 hot topics)...');
+    const generatedKp = await generateFocusKeyPoints(sourceBookForKp, dossier.foco);
+    if (generatedKp.length > 0) {
+      finalKeyPoints = generatedKp;
+      console.log(`[produce] ${finalKeyPoints.length} Pontos-Chave de Prova gerados.`);
+    }
+  }
 
   const materialId = existingMat?.id || `mat-${dossier.focusSlug}`;
   const preservedSummary = clearSummary ? null : (existingMat?.summary_markdown ?? null);
   const materialPayload =
-    targetMode === 'book'
+    synthesizeSummary && synthesizedSummaryMarkdown
+      ? {
+          id: materialId,
+          slug: dossier.focusSlug,
+          focus_key: dossier.focusKey,
+          title: dossier.foco,
+          specialty: dossier.especialidade,
+          theme: dossier.tema,
+          focus: dossier.foco,
+          markdown_content: synthesizedSummaryMarkdown,
+          summary_markdown: synthesizedSummaryMarkdown,
+          book_markdown: bookToSynthesize || existingMat?.book_markdown || consolidated.summaryMarkdown,
+          key_points: finalKeyPoints,
+          inline_blocks: consolidated.inlineBlocks,
+          linked_question_ids: consolidated.linkedQuestionIds,
+          guideline_badge: dossier.guidelines[0]
+            ? `${dossier.guidelines[0].organization} (${dossier.guidelines[0].editionYear})`
+            : null,
+          status: targetStatus
+        }
+      : targetMode === 'book'
       ? {
           id: materialId,
           slug: dossier.focusSlug,
@@ -632,6 +792,7 @@ async function main(): Promise<void> {
           markdown_content: preservedSummary ?? '',
           summary_markdown: preservedSummary,
           book_markdown: consolidated.summaryMarkdown,
+          key_points: finalKeyPoints,
           inline_blocks: consolidated.inlineBlocks,
           linked_question_ids: consolidated.linkedQuestionIds,
           guideline_badge: dossier.guidelines[0]
@@ -649,6 +810,7 @@ async function main(): Promise<void> {
           focus: dossier.foco,
           markdown_content: consolidated.summaryMarkdown,
           summary_markdown: consolidated.summaryMarkdown,
+          key_points: finalKeyPoints,
           inline_blocks: consolidated.inlineBlocks,
           linked_question_ids: consolidated.linkedQuestionIds,
           guideline_badge: dossier.guidelines[0]
