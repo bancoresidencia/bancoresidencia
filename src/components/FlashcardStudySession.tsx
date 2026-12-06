@@ -257,6 +257,28 @@ export const FlashcardStudySession: React.FC<FlashcardStudySessionProps> = ({
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   };
 
+  const renderFlashcardMarkdownInline = (text: string): React.ReactNode => {
+    if (!text) return null;
+    const parts = text.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g);
+    return parts.map((part, idx) => {
+      if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+        return (
+          <strong key={idx} className="font-bold">
+            {part.slice(2, -2)}
+          </strong>
+        );
+      }
+      if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+        return (
+          <em key={idx} className="italic">
+            {part.slice(1, -1)}
+          </em>
+        );
+      }
+      return <React.Fragment key={idx}>{part}</React.Fragment>;
+    });
+  };
+
   // Parser do Cloze Deletion (Frente: omite com [...])
   const renderFrontContent = (text: string) => {
     const parts = text.split(/(\{\{c\d+::.*?\}\})/g);
@@ -918,10 +940,10 @@ export const FlashcardStudySession: React.FC<FlashcardStudySessionProps> = ({
                 <>
                   {currentCard.back && (
                     <div
-                      className="text-lg sm:text-2xl font-heading font-black tracking-tight"
+                      className="text-lg sm:text-2xl font-heading font-normal tracking-tight leading-relaxed"
                       style={{ color: accentConfig.primaryHex }}
                     >
-                      {currentCard.back}
+                      {renderFlashcardMarkdownInline(currentCard.back)}
                     </div>
                   )}
 

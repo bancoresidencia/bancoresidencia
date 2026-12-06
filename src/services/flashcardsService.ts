@@ -18,23 +18,10 @@ import {
   calculateAnkiDeckCounts
 } from '@/utils/ankiScheduler';
 import { matchesDynamicFilterCriteria } from '@/utils/ankiDeckTree';
-// Carregamento dinâmico sob demanda para proteger o acervo contra raspagem estática e reduzir o bundle em ~587 KB
-let _cachedInitialFlashcards: FlashcardItem[] | null = null;
 let _remoteOfficialFlashcards: FlashcardItem[] = [];
 
 function getInitialFlashcards(): FlashcardItem[] {
-  if (!_cachedInitialFlashcards) {
-    try {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      _cachedInitialFlashcards = require('@/data/flashcardsData').INITIAL_FLASHCARDS;
-    } catch {
-      _cachedInitialFlashcards = [];
-    }
-  }
-  const base = _cachedInitialFlashcards || [];
-  if (_remoteOfficialFlashcards.length === 0) return base;
-  const remoteIds = new Set(_remoteOfficialFlashcards.map((c) => c.id));
-  return [..._remoteOfficialFlashcards, ...base.filter((c) => !remoteIds.has(c.id))];
+  return _remoteOfficialFlashcards;
 }
 
 let _cachedInitialStudyMaterials: StudyMaterialItem[] | null = null;
