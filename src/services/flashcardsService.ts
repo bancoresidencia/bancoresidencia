@@ -1172,29 +1172,6 @@ export const flashcardsService = {
         updated = [material, ...current];
       }
       localStorage.setItem(USER_STUDY_MATERIALS_KEY, JSON.stringify(updated));
-
-      // Sincronização em background com a tabela study_materials no Supabase
-      if (typeof window !== 'undefined') {
-        const client = createClient();
-        client.from('study_materials').upsert({
-          id: material.id,
-          focus_id: material.focusId,
-          title: material.title,
-          specialty: material.specialty,
-          theme: material.theme,
-          focus: material.focus,
-          read_time_minutes: material.readTimeMinutes,
-          last_updated_year: material.lastUpdatedYear,
-          guideline_badge: material.guidelineBadge,
-          summary_snippet: material.summarySnippet,
-          markdown_content: material.markdownContent,
-          key_points: material.keyPoints,
-          status: 'published'
-        }).then(({ error }) => {
-          if (error) console.warn('[flashcardsService] Aviso ao sincronizar study_materials com Supabase:', error.message);
-        }, () => { });
-      }
-
       return material;
     } catch (e) {
       console.warn('Erro ao salvar material de estudo:', e);
@@ -2274,51 +2251,13 @@ export const flashcardsService = {
   },
 
   /**
-   * Sincroniza materiais de estudo permanentes publicados no Supabase
+   * Materiais teóricos completos são entregues exclusivamente via API autenticada
+   * (/api/materials/[slug]) com paywall Pro/Premium, rate limiting e marca d'água forense.
+   * Mantém apenas materiais locais salvos pelo próprio usuário sem expor leitura direta PostgREST.
    */
   async syncRemoteStudyMaterials(): Promise<StudyMaterialItem[]> {
     if (typeof window === 'undefined') return [];
-    try {
-      const client = createClient();
-      const { data, error } = await client
-        .from('study_materials')
-        .select('*')
-        .eq('status', 'published');
-
-      if (!error && data && data.length > 0) {
-        const mapped: StudyMaterialItem[] = (data as Record<string, unknown>[]).map((row) => ({
-          id: String(row.id),
-          focusId: typeof row.focus_id === 'string' ? row.focus_id : undefined,
-          title: String(row.title || ''),
-          specialty: String(row.specialty || ''),
-          theme: String(row.theme || ''),
-          focus: String(row.focus || ''),
-          readTimeMinutes: Number(row.read_time_minutes) || 8,
-          lastUpdatedYear: Number(row.last_updated_year) || 2026,
-          guidelineBadge:
-            typeof row.guideline_badge === 'string'
-              ? row.guideline_badge
-              : 'Consenso Oficial & Evidência Padrão-Ouro',
-          summarySnippet: typeof row.summary_snippet === 'string' ? row.summary_snippet : '',
-          markdownContent: String(row.markdown_content || ''),
-          keyPoints: Array.isArray(row.key_points) ? row.key_points.map((k) => String(k)) : [],
-          recurrenceStats: row.recurrence_stats
-            ? (row.recurrence_stats as StudyMaterialItem['recurrenceStats'])
-            : undefined
-        }));
-
-        const local = this.loadUserCreatedStudyMaterials();
-        const localMap = new Map(local.map((m) => [m.id, m]));
-        mapped.forEach((m) => localMap.set(m.id, m));
-        const merged = Array.from(localMap.values());
-        localStorage.setItem(USER_STUDY_MATERIALS_KEY, JSON.stringify(merged));
-        return merged;
-      }
-      return this.loadUserCreatedStudyMaterials();
-    } catch (e) {
-      console.warn('[flashcardsService] Falha ao sincronizar materiais remotos:', e);
-      return [];
-    }
+    return this.loadUserCreatedStudyMaterials();
   },
 
   /**

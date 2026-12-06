@@ -90,7 +90,6 @@ function updateState(patch: Partial<StudyInkGlobalState>) {
 function persistPreferences(next: StudyInkGlobalState) {
   if (typeof window === 'undefined') return
   try {
-    localStorage.setItem('study-ink-open', String(next.open))
     localStorage.setItem('study-ink-tool', next.tool)
     localStorage.setItem(`study-ink-dock:${next.dockScope}:${next.owner}`, next.dockPosition)
     localStorage.setItem(
@@ -131,13 +130,13 @@ export function hydrateStudyInkPreferences(owner: string) {
   hydratedOwner = owner
 
   try {
-    const open = localStorage.getItem('study-ink-open') === 'true'
+    localStorage.removeItem('study-ink-open')
     const tool: Tool = 'read'
     const saved = JSON.parse(localStorage.getItem(`study-ink-style:${owner}`) || 'null')
 
     updateState({
       owner,
-      open,
+      open: false,
       tool,
       styles:
         saved?.styles?.pen && saved?.styles?.marker
@@ -321,22 +320,14 @@ export function configureInkContext(config: {
   defaultDockPosition: DockPosition
   hideFloatingFab?: boolean
   contextLabel?: string
-  defaultOpenDesktop?: boolean
 }) {
   let resolvedDock = config.defaultDockPosition
-  let resolvedOpen = state.open
 
   if (typeof window !== 'undefined') {
     try {
       const scopedDock = localStorage.getItem(`study-ink-dock:${config.scope}:${state.owner}`)
       if (scopedDock === 'left' || scopedDock === 'right' || scopedDock === 'top') {
         resolvedDock = scopedDock
-      }
-      if (config.defaultOpenDesktop && window.innerWidth >= 1024) {
-        const storedOpen = localStorage.getItem('study-ink-open')
-        if (storedOpen === null) {
-          resolvedOpen = true
-        }
       }
     } catch {
       // ignore
@@ -348,7 +339,9 @@ export function configureInkContext(config: {
     dockPosition: resolvedDock,
     hideFloatingFab: Boolean(config.hideFloatingFab),
     contextLabel: config.contextLabel ?? (config.scope === 'materials' ? 'deste material' : 'desta questão'),
-    open: resolvedOpen,
-    activeDrawer: null
+    open: false,
+    tool: 'read',
+    activeDrawer: null,
+    isDrawing: false
   })
 }

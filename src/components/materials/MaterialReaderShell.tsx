@@ -34,6 +34,7 @@ import { InlineMaterialFlashcardBlock } from './InlineMaterialFlashcardBlock';
 import { InlineMaterialQuestionBlock } from './InlineMaterialQuestionBlock';
 import { MaterialEmptyState } from './MaterialEmptyState';
 import { MaterialFooterActions } from './MaterialFooterActions';
+import { MaterialKeyPointsCarousel } from './widgets/MaterialKeyPointsCarousel';
 import { MaterialSectionRenderer } from './MaterialSectionRenderer';
 import { MaterialTocSidebar, type MaterialSidebarNoteItem } from './MaterialTocSidebar';
 import { MaterialTopBar } from './MaterialTopBar';
@@ -92,7 +93,7 @@ interface MaterialReaderShellProps {
 }
 
 export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail }) => {
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
   const { focus, prevFocus, nextFocus } = detail;
 
   const {
@@ -152,7 +153,6 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
       // ignore
     }
   }, []);
-  const [activeKeyPointIdx, setActiveKeyPointIdx] = useState<number>(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [tocTopOffset, setTocTopOffset] = useState<number>(156);
   const [flashcardDraft, setFlashcardDraft] = useState<{
@@ -196,8 +196,7 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
       scope: 'materials',
       defaultDockPosition: 'left',
       hideFloatingFab: true,
-      contextLabel: 'deste material',
-      defaultOpenDesktop: true
+      contextLabel: 'deste material'
     });
     return () => {
       configureInkContext({
@@ -589,6 +588,7 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
                       focusTitle={focus.title}
                       recurrenceStats={certifiedRecurrence}
                       onSelectSubfocus={handleSelectSubfocus}
+                      canInspectWidgetErrors={isAdmin}
                     />
 
                     {/* Blocos compactos inline de Questões/Flashcards fora da camada de tinta */}
@@ -651,44 +651,6 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
                 />
               </div>
 
-              {/* Carrossel enxuto de Pontos-Chave (quando existirem no material) */}
-              {totalKeyPoints > 0 && (
-                <section className="rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-subtle)]/50 p-4 sm:p-5 space-y-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <div>
-                      <p className="ds-overline text-[var(--primary-color)]">
-                        Pontos-Chave de Prova
-                      </p>
-                      <p className="text-xs text-zinc-600 dark:text-zinc-400 tabular-nums">
-                        {activeKeyPointIdx + 1} de {totalKeyPoints}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        aria-label="Ponto-chave anterior"
-                        onClick={() =>
-                          setActiveKeyPointIdx((i) => (i - 1 + totalKeyPoints) % totalKeyPoints)
-                        }
-                        className="flex h-8 w-8 items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] text-zinc-700 dark:text-zinc-200 hover:border-[var(--primary-color)] cursor-pointer"
-                      >
-                        <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="Próximo ponto-chave"
-                        onClick={() => setActiveKeyPointIdx((i) => (i + 1) % totalKeyPoints)}
-                        className="flex h-8 w-8 items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] text-zinc-700 dark:text-zinc-200 hover:border-[var(--primary-color)] cursor-pointer"
-                      >
-                        <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
-                      </button>
-                    </div>
-                  </div>
-                  <p className="text-sm sm:text-[15px] font-medium text-zinc-900 dark:text-zinc-100 leading-relaxed">
-                    {detail.keyPoints[activeKeyPointIdx]}
-                  </p>
-                </section>
-              )}
             </article>
             );
           })() : (
@@ -713,6 +675,14 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
                 onSwitchToAvailable={(nextMode) => setMode(nextMode)}
               />
             </div>
+          )}
+
+          {/* Carrossel isolado de Pontos-Chave fora de articleRef (zero re-render das seções/caneta) */}
+          {activeMarkdown && totalKeyPoints > 0 && (
+            <MaterialKeyPointsCarousel
+              key={`${effectiveMaterialId}-${mode}`}
+              keyPoints={detail.keyPoints}
+            />
           )}
 
           {/* Rodapé com Checklist + Resolver Questões + Flashcards + Próximo Foco */}

@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyStudentSession } from '@/lib/supabase/studentAuth';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
@@ -34,13 +35,54 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = (await req.json().catch(() => ({}))) as { confirmText?: unknown };
+    const body = (await req.json().catch(() => ({}))) as {
+      confirmText?: unknown;
+      currentPassword?: unknown;
+    };
     const confirmText = typeof body.confirmText === 'string' ? body.confirmText.trim().toUpperCase() : '';
     if (confirmText !== 'EXCLUIR') {
       return NextResponse.json(
         { error: 'Para confirmar a exclusão da conta, digite EXCLUIR.' },
         { status: 400 }
       );
+    }
+
+    // Reautenticação obrigatória para contas com senha (impede exclusão por sessão abandonada/roubada)
+    const providers = Array.isArray(user.app_metadata?.providers)
+      ? (user.app_metadata.providers as string[])
+      : [];
+    const hasPasswordProvider =
+      providers.includes('email') ||
+      Boolean(user.identities?.some((identity) => identity.provider === 'email'));
+
+    if (hasPasswordProvider && user.email) {
+      const currentPassword = typeof body.currentPassword === 'string' ? body.currentPassword : '';
+      if (!currentPassword) {
+        return NextResponse.json(
+          { error: 'Por segurança, informe sua senha atual para confirmar a exclusão da conta.' },
+          { status: 400 }
+        );
+      }
+
+      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const supabaseAnonKey =
+        process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+      if (supabaseUrl && supabaseAnonKey) {
+        const ephemeralAuth = createSupabaseClient(supabaseUrl, supabaseAnonKey, {
+          auth: { persistSession: false, autoRefreshToken: false }
+        });
+        const { error: reauthErr } = await ephemeralAuth.auth.signInWithPassword({
+          email: user.email,
+          password: currentPassword
+        });
+        if (reauthErr) {
+          return NextResponse.json(
+            { error: 'Senha atual incorreta. Verifique e tente novamente.' },
+            { status: 403 }
+          );
+        }
+      }
     }
 
     const db = getSupabaseAdmin();
@@ -116,17 +158,25 @@ export async function POST(req: NextRequest) {
       emailSent = dispatch.sent;
     }
 
-    // Encerra todas as sessões ativas (global + cookies locais)
-    try {
-      await db.auth.admin.signOut(user.id, 'global');
-    } catch {
-      // Fallback para signOut local abaixo
-    }
+    // Encerra todas as sessões ativas (global com JWT real + cookies locais)
+    const authHeader = req.headers.get('authorization');
+    let activeAccessToken =
+      authHeader && authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+
     try {
       const supabaseServer = await createClient();
-      await supabaseServer.auth.signOut();
+      if (!activeAccessToken) {
+        const { data: sessionData } = await supabaseServer.auth.getSession();
+        activeAccessToken = sessionData.session?.access_token || '';
+      }
+      if (activeAccessToken) {
+        await db.auth.admin.signOut(activeAccessToken, 'global').catch(() => {});
+      }
+      await supabaseServer.auth.signOut({ scope: 'global' });
     } catch {
-      // Ignora erro de limpeza local
+      if (activeAccessToken) {
+        await db.auth.admin.signOut(activeAccessToken, 'global').catch(() => {});
+      }
     }
 
     return NextResponse.json({

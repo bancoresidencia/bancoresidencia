@@ -1,6 +1,7 @@
 'use client';
 
 import { StudyInkLayer } from '@/components/StudyInkLayer';
+import { getStudyInkSnapshot } from '@/services/studyInkStore';
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
   ArrowLeft,
@@ -750,7 +751,7 @@ export const FlashcardStudySession: React.FC<FlashcardStudySessionProps> = ({
       <div
         onClick={(e) => {
           const target = e.target as HTMLElement;
-          const isPenOpen = typeof window !== 'undefined' && localStorage.getItem('study-ink-open') === 'true';
+          const isPenOpen = getStudyInkSnapshot().open;
           if (
             isPenOpen ||
             target.closest('button, a, input, textarea, [role="button"], svg, aside, [data-study-ink-active="true"]')

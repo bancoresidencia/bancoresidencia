@@ -154,6 +154,20 @@ const nextConfig: NextConfig = {
           { key: 'Cache-Control', value: 'private, no-store' },
           { key: 'Referrer-Policy', value: 'strict-origin' }
         ]
+      },
+      {
+        source: '/reativar-conta',
+        headers: [
+          { key: 'Cache-Control', value: 'private, no-store' },
+          { key: 'Referrer-Policy', value: 'no-referrer' }
+        ]
+      },
+      {
+        source: '/redefinir-senha',
+        headers: [
+          { key: 'Cache-Control', value: 'private, no-store' },
+          { key: 'Referrer-Policy', value: 'no-referrer' }
+        ]
       }
     ];
   }

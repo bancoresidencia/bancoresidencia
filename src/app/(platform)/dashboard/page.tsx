@@ -3,7 +3,7 @@
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
-import { DeferredSkeleton } from '@/components/ui';
+import { DeferredSkeleton, PageContainer } from '@/components/ui';
 import { DashboardSkeleton } from '@/components/dashboard/DashboardSkeleton';
 
 const StudentHomeDashboard = dynamic(
@@ -82,7 +82,7 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="px-3 sm:px-6 py-3.5 sm:py-6 max-w-7xl mx-auto space-y-4 sm:space-y-5 animate-in fade-in duration-200 min-w-0 overflow-x-clip">
+    <PageContainer className="overflow-x-clip">
       <StudentHomeDashboard
         studentName={user?.name || 'Médico Residente'}
         stats={stats}
@@ -98,7 +98,7 @@ export default function DashboardPage() {
         onNavigateToBancoWithSubfoco={handleNavigateToBancoWithSubfoco}
         userAnswers={userAnswers}
       />
-    </div>
+    </PageContainer>
   );
 }
 

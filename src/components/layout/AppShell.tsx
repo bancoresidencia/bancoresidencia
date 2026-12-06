@@ -269,7 +269,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                   <Button
                     variant="primary"
                     size="sm"
-                    className="px-2 sm:px-3 text-[11px] sm:text-xs shadow-sm font-bold touch-manipulation"
+                    className="h-8 sm:h-9 px-2.5 sm:px-3.5 text-[11px] sm:text-xs shadow-sm font-bold touch-manipulation"
                     title="Conhecer Planos e Desbloquear Acesso Completo"
                   >
                     <span className="tracking-tight whitespace-nowrap">
@@ -533,7 +533,11 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
 
         {/* 3. Conteúdo da Página da Rota Ativa */}
         <main className="flex-1 min-w-0 pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:pb-0">
-          <TabFeatureGuard>{children}</TabFeatureGuard>
+          <TabFeatureGuard>
+            <div key={pathname} className="ds-route-enter">
+              {children}
+            </div>
+          </TabFeatureGuard>
         </main>
       </div>
 
@@ -621,38 +625,41 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       </nav>
 
       {/* 4. Menu Lateral Retrátil para Telas Mobile (com Safe-Area superior e inferior) */}
-      {mobileMenuOpen && (
+      <div
+        aria-hidden={!mobileMenuOpen}
+        className={`fixed inset-0 z-50 bg-black/60 backdrop-blur-xs md:hidden transition-[opacity,visibility] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          mobileMenuOpen ? 'opacity-100 visible pointer-events-auto' : 'opacity-0 invisible pointer-events-none'
+        }`}
+        onClick={() => setMobileMenuOpen(false)}
+      >
         <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs md:hidden animate-in fade-in duration-150"
-          onClick={() => setMobileMenuOpen(false)}
+          className={`w-76 max-w-[84vw] h-dvh max-h-dvh flex flex-col bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] px-4 pt-[max(1rem,env(safe-area-inset-top,0px))] pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] shadow-2xl overflow-hidden transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+          onClick={(e) => e.stopPropagation()}
         >
-          <div
-            className="w-76 max-w-[84vw] h-dvh max-h-dvh flex flex-col bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] px-4 pt-[max(1rem,env(safe-area-inset-top,0px))] pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] shadow-2xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="shrink-0 flex items-center justify-between pb-3.5 border-b border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)]">
-              <Logo variant="full" className="h-7 w-auto max-w-[160px] shrink-0" />
-              <BackArrowButton
-                onClick={() => setMobileMenuOpen(false)}
-                title="Voltar (Esc)"
-                ariaLabel="Voltar"
-              />
-            </div>
-            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pt-3">
-              <Sidebar
-                isCollapsed={false}
-                isMobileDrawer={true}
-                modalidade={performanceFilters.modalidade}
-                streakDays={stats.streakDays}
-                pendingErrorsCount={pendingErrorsCount}
-                onNavigate={() => {
-                  window.setTimeout(() => setMobileMenuOpen(false), 150);
-                }}
-              />
-            </div>
+          <div className="shrink-0 flex items-center justify-between pb-3.5 border-b border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)]">
+            <Logo variant="full" className="h-7 w-auto max-w-[160px] shrink-0" />
+            <BackArrowButton
+              onClick={() => setMobileMenuOpen(false)}
+              title="Voltar (Esc)"
+              ariaLabel="Voltar"
+            />
+          </div>
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pt-3">
+            <Sidebar
+              isCollapsed={false}
+              isMobileDrawer={true}
+              modalidade={performanceFilters.modalidade}
+              streakDays={stats.streakDays}
+              pendingErrorsCount={pendingErrorsCount}
+              onNavigate={() => {
+                window.setTimeout(() => setMobileMenuOpen(false), 150);
+              }}
+            />
           </div>
         </div>
-      )}
+      </div>
 
       {/* 5. Modais Globais do Sistema */}
       {isShortcutsModalOpen && (

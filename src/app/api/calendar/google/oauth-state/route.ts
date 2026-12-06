@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { verifyStudentSession } from '@/lib/supabase/studentAuth';
 import { signCalendarOAuthState } from '@/services/googleCalendarServerService';
 
 export const runtime = 'nodejs';
@@ -8,15 +8,11 @@ export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-      error
-    } = await supabase.auth.getUser();
-
-    if (error || !user) {
-      return NextResponse.json({ error: 'Não autorizado.' }, { status: 401 });
+    const auth = await verifyStudentSession(req);
+    if (!auth.authorized || !auth.user) {
+      return NextResponse.json({ error: auth.error || 'Não autorizado.' }, { status: auth.status || 401 });
     }
+    const user = auth.user;
 
     const body = await req.json().catch(() => ({}));
     const mode = body?.mode === 'popup' ? 'popup' : 'redirect';

@@ -33,6 +33,14 @@ async function safeSelectByUserId(
   return safeSelectByColumn(table, 'user_id', userId, columns, limit);
 }
 
+function maskThirdPartyName(rawName: unknown): string | null {
+  if (typeof rawName !== 'string') return null;
+  const parts = rawName.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return null;
+  if (parts.length === 1) return `${parts[0].slice(0, 2)}***`;
+  return `${parts[0]} ${parts[parts.length - 1][0]}.`;
+}
+
 /**
  * GET /api/account/export
  * Direito de acesso e portabilidade (Art. 18, II e V da LGPD).
@@ -134,6 +142,15 @@ export async function GET(req: NextRequest) {
       ),
     ]);
 
+    const maskedReferrals = referrals.map((entry) => {
+      if (!entry || typeof entry !== 'object') return entry;
+      const row = entry as Record<string, unknown>;
+      return {
+        ...row,
+        student_name: maskThirdPartyName(row.student_name),
+      };
+    });
+
     const payload = {
       exportedAt: new Date().toISOString(),
       controller: {
@@ -152,7 +169,7 @@ export async function GET(req: NextRequest) {
       legalConsents,
       financial: {
         orders,
-        ambassadorReferrals: referrals,
+        ambassadorReferrals: maskedReferrals,
         ambassadorWithdrawals: withdrawals,
       },
       integrations: {

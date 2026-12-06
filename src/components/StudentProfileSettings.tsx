@@ -357,9 +357,9 @@ export const StudentProfileSettings: React.FC<StudentProfileSettingsProps> = ({
 
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-heading text-lg sm:text-xl font-extrabold text-zinc-900 dark:text-white">
+              <h2 className="ds-h2">
                 {name || 'Meu Perfil'}
-              </h1>
+              </h2>
               {hasAmbassadorBadge && (
                 <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500/20 to-yellow-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/40 shadow-xs">
                   <Award className="w-3 h-3 text-amber-500" />

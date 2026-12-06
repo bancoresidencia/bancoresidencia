@@ -3,6 +3,8 @@
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import { StudentProfileSettings } from '@/components/StudentProfileSettings';
+import { PageContainer, PageHeader } from '@/components/ui';
+import { Settings } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useStudentData } from '@/context/StudentDataContext';
 
@@ -17,13 +19,17 @@ export default function ConfiguracoesPage() {
   };
 
   return (
-    <div className="px-3 sm:px-6 py-3.5 sm:py-6 lg:p-8 max-w-7xl mx-auto space-y-4 sm:space-y-6 animate-in fade-in duration-200 min-w-0">
+    <PageContainer>
+      <PageHeader
+        title="Perfil & Ajustes"
+        icon={<Settings className="w-5 h-5" />}
+      />
       <StudentProfileSettings
         fontSize={fontSize}
         onChangeFontSize={setFontSize}
         onLogout={handleLogout}
       />
-    </div>
+    </PageContainer>
   );
 }
 

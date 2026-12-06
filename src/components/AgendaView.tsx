@@ -1,9 +1,8 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  CalendarDays,
   Calendar,
   CalendarPlus,
   Clock,
@@ -34,6 +33,7 @@ import {
   AiScheduleAnalysis,
   TimelineFilter
 } from './dashboard/scheduleTypes';
+import { PageHeader } from '@/components/ui';
 import {
   loadUserScheduledTasks,
   saveUserScheduledTask,
@@ -1318,47 +1318,34 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
   return (
     <div className="space-y-6">
       {/* ── 1. CABEÇALHO ELEGANTE DA ABA AGENDA ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-zinc-800">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <div
-              className="w-10 h-10 rounded-2xl flex items-center justify-center shadow-xs"
-              style={{ backgroundColor: `${accentConfig.primaryHex}20`, color: accentConfig.primaryHex }}
+      <PageHeader
+        title="Agenda & Plantões"
+        icon={<Calendar className="w-5 h-5" />}
+        actions={
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowDelayModal(true)}
+              className="h-9 px-3 rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 text-xs font-bold flex items-center gap-1.5 transition-colors active:scale-[0.98] cursor-pointer shadow-2xs"
+              title="Atrasei no plantão: reajustar blocos restantes"
             >
-              <CalendarDays className="w-5 h-5 stroke-[2.2]" />
-            </div>
-            <div>
-              <h1 className="font-heading font-black text-xl sm:text-2xl text-zinc-900 dark:text-zinc-100 tracking-tight">
-                Agenda
-              </h1>
-            </div>
+              <RotateCcw className="w-3.5 h-3.5 text-rose-500" />
+              <span>Atrasei</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowManualStudyModal(true)}
+              className="w-9 h-9 rounded-xl text-white flex items-center justify-center shadow-xs hover:shadow-md hover:scale-[1.03] active:scale-[0.97] transition-all cursor-pointer shrink-0"
+              style={{ backgroundColor: accentConfig.primaryHex }}
+              title="Adicionar à Agenda"
+              aria-label="Adicionar à agenda"
+            >
+              <Plus className="w-5 h-5" />
+            </button>
           </div>
-        </div>
-
-        {/* Ações no Topo Direito: Atrasei e Botão Quadrado "+" */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setShowDelayModal(true)}
-            className="px-3 py-2 rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
-            title="Atrasei no plantão: reajustar blocos restantes"
-          >
-            <RotateCcw className="w-3.5 h-3.5 text-rose-500" />
-            <span>Atrasei</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setShowManualStudyModal(true)}
-            className="w-9 h-9 rounded-xl text-white flex items-center justify-center shadow-xs hover:shadow-md hover:scale-[1.03] active:scale-[0.97] transition-all cursor-pointer shrink-0"
-            style={{ backgroundColor: accentConfig.primaryHex }}
-            title="Adicionar à Agenda"
-            aria-label="Adicionar à agenda"
-          >
-            <Plus className="w-5 h-5 stroke-[2.8]" />
-          </button>
-        </div>
-      </div>
+        }
+      />
 
       {/* Alertas de Feedback */}
       {calendarSyncSuccessMsg && (

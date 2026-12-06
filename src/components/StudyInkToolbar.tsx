@@ -44,11 +44,11 @@ const TOOL_DEFS: { id: Tool; label: string; icon: typeof Pencil; hint: string }[
 ]
 
 export const COLOR_PRESETS = [
-  { name: 'Tema', value: 'currentColor', border: 'border-zinc-400' },
+  { name: 'Tema', value: 'currentColor', border: 'border-[var(--card-border)]' },
   { name: 'Grafite', value: '#18181b', bg: 'bg-zinc-900' },
   { name: 'Amarelo', value: '#facc15', bg: 'bg-amber-400' },
   { name: 'Verde', value: '#10b981', bg: 'bg-emerald-500' },
-  { name: 'Azul', value: '#3b82f6', bg: 'bg-[var(--primary-color)]' },
+  { name: 'Azul', value: '#3b82f6', bg: 'bg-[#3b82f6]' },
   { name: 'Rosa', value: '#f43f5e', bg: 'bg-rose-500' },
   { name: 'Roxo', value: '#a855f7', bg: 'bg-purple-500' }
 ]
@@ -106,8 +106,8 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
   return createPortal(
     <>
       {undoFeedback && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[60] bg-zinc-950/95 border border-zinc-700/80 text-zinc-200 px-3.5 py-1.5 rounded-2xl shadow-2xl backdrop-blur-xl flex items-center gap-1.5 text-xs font-bold animate-in fade-in slide-in-from-top-3 duration-150">
-          <Undo2 className="w-3.5 h-3.5 text-amber-400" />
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[60] bg-[var(--bg-card)]/95 border border-[var(--card-border)] text-[var(--fg-primary)] px-3.5 py-1.5 rounded-2xl shadow-lg dark:shadow-2xl backdrop-blur-xl flex items-center gap-1.5 text-xs font-bold animate-in fade-in slide-in-from-top-3 duration-150">
+          <Undo2 className="w-3.5 h-3.5 text-[var(--primary-color)]" />
           <span>Desfeito (toque de 2 dedos)</span>
         </div>
       )}
@@ -123,13 +123,13 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
         onPointerDown={(e) => e.stopPropagation()}
         aria-label={open ? 'Desativar Caneta Médica' : 'Ativar Caneta Médica'}
         title={open ? 'Desativar barra da caneta' : 'Ativar barra da caneta médica (S Pen)'}
-        className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:bottom-5 right-3.5 md:right-5 z-[55] w-11 h-11 sm:w-12 sm:h-12 rounded-full shadow-[0_12px_36px_rgba(0,0,0,0.6)] flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer ${
+        className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:bottom-5 right-3.5 md:right-5 z-[55] w-11 h-11 sm:w-12 sm:h-12 rounded-full shadow-lg dark:shadow-[0_12px_36px_rgba(0,0,0,0.6)] flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer ${
           open
-            ? 'bg-emerald-600 hover:bg-emerald-500 border border-emerald-400 text-white ring-4 ring-emerald-500/25 scale-105'
-            : 'bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-300 hover:text-white backdrop-blur-md hover:scale-105'
+            ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] border border-[var(--accent-border)] text-[var(--primary-contrast)] ring-4 ring-[var(--accent-subtle)] scale-105'
+            : 'bg-[var(--bg-card)]/95 hover:bg-[var(--bg-input)] border border-[var(--card-border)] text-[var(--fg-muted)] hover:text-[var(--fg-primary)] backdrop-blur-md hover:scale-105'
         }`}
       >
-        <Pencil className={`w-5 h-5 transition-transform duration-200 ${open ? 'rotate-12 scale-110 text-white' : 'text-zinc-300'}`} />
+        <Pencil className={`w-5 h-5 transition-transform duration-200 ${open ? 'rotate-12 scale-110 text-[var(--primary-contrast)]' : 'text-[var(--fg-muted)]'}`} />
       </button>
       )}
 
@@ -150,7 +150,7 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
             left: dockPosition === 'left' ? '0px' : dockPosition === 'top' ? '50%' : undefined,
             right: dockPosition === 'right' ? '0px' : undefined
           }}
-          className={`fixed z-[52] py-3.5 px-1.5 border border-zinc-800/90 bg-zinc-950/95 dark:bg-zinc-900/95 text-zinc-300 hover:text-white shadow-[0_12px_32px_rgba(0,0,0,0.6)] backdrop-blur-2xl ring-1 ring-white/10 hover:bg-zinc-800 transition-all flex items-center justify-center cursor-pointer group ${
+          className={`fixed z-[52] py-3.5 px-1.5 border border-[var(--card-border)] bg-[var(--bg-card)]/95 text-[var(--fg-muted)] hover:text-[var(--fg-primary)] shadow-lg dark:shadow-[0_12px_32px_rgba(0,0,0,0.6)] backdrop-blur-2xl ring-1 ring-black/5 dark:ring-white/10 hover:bg-[var(--bg-input)] transition-all flex items-center justify-center cursor-pointer group ${
             dockPosition === 'left'
               ? 'rounded-r-2xl border-l-0'
               : dockPosition === 'top'
@@ -159,9 +159,9 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
           } ${isDrawing ? 'opacity-25 pointer-events-none' : 'opacity-100 pointer-events-auto'}`}
         >
           <div className="flex flex-col items-center gap-1.5">
-            <Pencil className="w-3.5 h-3.5 text-emerald-400 group-hover:scale-110 transition-transform" />
-            {dockPosition === 'right' && <ChevronLeft className="w-3.5 h-3.5 text-zinc-400" />}
-            {dockPosition === 'left' && <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />}
+            <Pencil className="w-3.5 h-3.5 text-[var(--primary-color)] group-hover:scale-110 transition-transform" />
+            {dockPosition === 'right' && <ChevronLeft className="w-3.5 h-3.5 text-[var(--fg-muted)]" />}
+            {dockPosition === 'left' && <ChevronRight className="w-3.5 h-3.5 text-[var(--fg-muted)]" />}
           </div>
         </button>
       )}
@@ -191,7 +191,7 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
                 : undefined,
             right: dockPosition === 'right' ? 'calc(1rem + env(safe-area-inset-right, 0px))' : undefined
           }}
-          className={`fixed z-[52] select-none rounded-2xl border border-zinc-800/90 bg-zinc-950/95 dark:bg-zinc-900/95 text-zinc-100 shadow-[0_24px_64px_rgba(0,0,0,0.7)] backdrop-blur-2xl ring-1 ring-white/10 animate-in fade-in duration-150 p-1.5 flex transition-opacity duration-200 ${
+          className={`fixed z-[52] select-none rounded-2xl border border-[var(--card-border)] bg-[var(--bg-card)]/95 text-[var(--fg-primary)] shadow-[0_12px_40px_rgba(0,0,0,0.12)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.7)] backdrop-blur-2xl ring-1 ring-black/5 dark:ring-white/10 animate-in fade-in duration-150 p-1.5 flex transition-opacity duration-200 ${
             dockPosition === 'left' && dockScope === 'materials' ? 'left-2 md:left-[5rem]' : ''
           } ${
             dockPosition === 'top' ? 'flex-row items-center gap-1' : 'flex-col items-center gap-1'
@@ -200,7 +200,7 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
           <button
             type="button"
             onClick={() => updateInkSettings({ isDockCollapsed: true })}
-            className="p-1 rounded-lg text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/60 transition-colors cursor-pointer"
+            className="p-1 rounded-lg text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--bg-input)] transition-colors cursor-pointer"
             title="Minimizar barra para uma aba fininha na borda"
           >
             <Minimize2 className="w-3.5 h-3.5" />
@@ -212,13 +212,13 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
               const next = dockPosition === 'right' ? 'left' : dockPosition === 'left' ? 'top' : 'right'
               updateInkSettings({ dockPosition: next })
             }}
-            className="p-1 rounded-lg text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/60 transition-colors cursor-pointer"
+            className="p-1 rounded-lg text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--bg-input)] transition-colors cursor-pointer"
             title={`Posição atual: ${dockPosition}. Clique para alternar lado (Direita/Esquerda/Topo)`}
           >
             <Move className="w-3.5 h-3.5" />
           </button>
 
-          <div className={`border-zinc-800/80 ${dockPosition === 'top' ? 'border-r h-6 mx-0.5' : 'border-b w-6 my-0.5'}`} />
+          <div className={`border-[var(--card-border)] ${dockPosition === 'top' ? 'border-r h-6 mx-0.5' : 'border-b w-6 my-0.5'}`} />
 
           {TOOL_DEFS.map((def) => {
             const Icon = def.icon
@@ -234,22 +234,22 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
                 title={`${def.label}: ${def.hint} (Toque 2x para opções)`}
                 className={`w-9 h-9 rounded-xl flex flex-col items-center justify-center transition-all relative cursor-pointer ${
                   isActive
-                    ? 'bg-zinc-800 text-white ring-1 ring-emerald-500/80 shadow-xs'
-                    : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/80'
+                    ? 'bg-[var(--accent-subtle)] text-[var(--primary-color)] ring-1 ring-[var(--accent-border)] shadow-xs'
+                    : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--bg-input)]'
                 }`}
               >
                 <Icon className="w-4 h-4" />
                 {isPenOrMarker && (
                   <span
-                    className="w-1.5 h-1.5 rounded-full absolute bottom-1 border border-black/40"
-                    style={{ backgroundColor: currentColor === 'currentColor' ? '#10b981' : currentColor }}
+                    className="w-1.5 h-1.5 rounded-full absolute bottom-1 border border-black/25 dark:border-black/40"
+                    style={{ backgroundColor: currentColor === 'currentColor' ? 'var(--primary-color)' : currentColor }}
                   />
                 )}
               </button>
             )
           })}
 
-          <div className={`border-zinc-800/80 ${dockPosition === 'top' ? 'border-r h-6 mx-0.5' : 'border-b w-6 my-0.5'}`} />
+          <div className={`border-[var(--card-border)] ${dockPosition === 'top' ? 'border-r h-6 mx-0.5' : 'border-b w-6 my-0.5'}`} />
 
           {attemptNumber > 1 && activeHandlers?.togglePreviousAttempt && (
             <button
@@ -258,11 +258,11 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
               title={isPreviousAttemptShown ? 'Ocultar rascunho anterior' : 'Rever rascunhos da tentativa anterior'}
               className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all cursor-pointer ${
                 isPreviousAttemptShown
-                  ? 'bg-amber-950/60 text-amber-300 ring-1 ring-amber-500/60'
-                  : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900'
+                  ? 'bg-amber-500/15 text-amber-600 dark:text-amber-300 ring-1 ring-amber-500/50'
+                  : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--bg-input)]'
               }`}
             >
-              {isPreviousAttemptShown ? <EyeOff className="w-4 h-4 text-amber-400" /> : <Eye className="w-4 h-4 text-amber-400" />}
+              {isPreviousAttemptShown ? <EyeOff className="w-4 h-4 text-amber-500 dark:text-amber-400" /> : <Eye className="w-4 h-4 text-amber-500 dark:text-amber-400" />}
             </button>
           )}
 
@@ -270,7 +270,7 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
             type="button"
             disabled={!counts[0]}
             onClick={() => activeHandlers?.undo()}
-            className="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-400 hover:text-white hover:bg-zinc-900 disabled:opacity-25 transition-all cursor-pointer disabled:cursor-not-allowed"
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--bg-input)] disabled:opacity-25 transition-all cursor-pointer disabled:cursor-not-allowed"
             title="Desfazer traço (Ctrl+Z)"
           >
             <Undo2 className="w-4 h-4" />
@@ -279,7 +279,7 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
             type="button"
             disabled={!counts[1]}
             onClick={() => activeHandlers?.redo()}
-            className="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-400 hover:text-white hover:bg-zinc-900 disabled:opacity-25 transition-all cursor-pointer disabled:cursor-not-allowed"
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--bg-input)] disabled:opacity-25 transition-all cursor-pointer disabled:cursor-not-allowed"
             title="Refazer traço (Ctrl+Y)"
           >
             <Redo2 className="w-4 h-4" />
@@ -289,7 +289,7 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
             type="button"
             disabled={!strokeCount}
             onClick={onRequestClearConfirm}
-            className="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-400 hover:text-rose-400 hover:bg-rose-950/30 disabled:opacity-25 transition-all cursor-pointer disabled:cursor-not-allowed"
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-[var(--fg-muted)] hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 disabled:opacity-25 transition-all cursor-pointer disabled:cursor-not-allowed"
             title={`Limpar todos os desenhos ${contextLabel}`}
           >
             <Trash2 className="w-4 h-4" />
@@ -315,23 +315,23 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
                 ? '50%'
                 : undefined
           }}
-          className={`fixed z-[53] w-72 sm:w-80 rounded-2xl border border-zinc-800 bg-zinc-950/95 dark:bg-zinc-900/95 text-zinc-100 shadow-[0_24px_64px_rgba(0,0,0,0.75)] backdrop-blur-2xl p-3.5 text-xs select-none ring-1 ring-white/10 animate-in fade-in zoom-in-95 duration-150 ${
+          className={`fixed z-[53] w-72 sm:w-80 rounded-2xl border border-[var(--card-border)] bg-[var(--bg-card)]/95 text-[var(--fg-primary)] shadow-[0_16px_48px_rgba(0,0,0,0.16)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.75)] backdrop-blur-2xl p-3.5 text-xs select-none ring-1 ring-black/5 dark:ring-white/10 animate-in fade-in zoom-in-95 duration-150 ${
             dockPosition === 'left' && dockScope === 'materials' ? 'left-[3.75rem] md:left-[8.5rem]' : ''
           }`}
         >
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-zinc-800/80">
-            <span className="font-bold text-zinc-100 flex items-center gap-1.5 capitalize">
-              {activeDrawer === 'pen' && <Pencil className="w-3.5 h-3.5 text-emerald-400" />}
-              {activeDrawer === 'marker' && <Highlighter className="w-3.5 h-3.5 text-amber-400" />}
-              {activeDrawer === 'erase' && <Eraser className="w-3.5 h-3.5 text-rose-400" />}
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[var(--card-border)]">
+            <span className="font-bold text-[var(--fg-primary)] flex items-center gap-1.5 capitalize">
+              {activeDrawer === 'pen' && <Pencil className="w-3.5 h-3.5 text-[var(--primary-color)]" />}
+              {activeDrawer === 'marker' && <Highlighter className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />}
+              {activeDrawer === 'erase' && <Eraser className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400" />}
               {activeDrawer === 'lasso' && <Scissors className="w-3.5 h-3.5 text-[var(--primary-color)]" />}
-              {activeDrawer === 'note' && <StickyNote className="w-3.5 h-3.5 text-yellow-400" />}
+              {activeDrawer === 'note' && <StickyNote className="w-3.5 h-3.5 text-amber-500 dark:text-yellow-400" />}
               Opções de {activeDrawer === 'pen' ? 'Caneta' : activeDrawer === 'marker' ? 'Marca-texto' : activeDrawer === 'erase' ? 'Borracha' : activeDrawer}
             </span>
             <button
               type="button"
               onClick={() => setInkDrawer(null)}
-              className="p-1 rounded-lg hover:bg-zinc-800 text-zinc-400 hover:text-white cursor-pointer"
+              className="p-1 rounded-lg hover:bg-[var(--bg-input)] text-[var(--fg-muted)] hover:text-[var(--fg-primary)] cursor-pointer"
               title="Fechar opções"
             >
               <X className="w-3.5 h-3.5" />
@@ -341,23 +341,29 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
           {activeDrawer === 'pen' && (
             <div className="space-y-3">
               <div>
-                <span className="text-[11px] text-zinc-400 block mb-1.5">Cor do traço</span>
+                <span className="text-[11px] text-[var(--fg-muted)] block mb-1.5">Cor do traço</span>
                 <div className="flex items-center gap-2">
                   {COLOR_PRESETS.map((preset) => {
                     const isSelected = styles.pen.color === preset.value
+                    const checkColorClass =
+                      preset.value === 'currentColor'
+                        ? 'text-[var(--primary-contrast)]'
+                        : preset.value === '#facc15'
+                        ? 'text-zinc-950'
+                        : 'text-white'
                     return (
                       <button
                         key={preset.value}
                         type="button"
                         onClick={() => updateActiveStyle({ color: preset.value })}
-                        className={`w-6 h-6 rounded-full transition-all flex items-center justify-center cursor-pointer ${
-                          preset.border ?? ''
-                        } ${preset.bg ?? 'bg-gradient-to-tr from-emerald-500 to-teal-400'} ${
-                          isSelected ? 'ring-2 ring-white ring-offset-2 ring-offset-zinc-950 scale-110' : 'hover:scale-105 opacity-85 hover:opacity-100'
+                        className={`w-6 h-6 rounded-full transition-all flex items-center justify-center cursor-pointer border ${
+                          preset.border ?? 'border-transparent'
+                        } ${preset.bg ?? 'bg-[var(--primary-color)]'} ${
+                          isSelected ? 'ring-2 ring-[var(--fg-primary)] ring-offset-2 ring-offset-[var(--bg-card)] scale-110' : 'hover:scale-105 opacity-85 hover:opacity-100'
                         }`}
                         title={preset.name}
                       >
-                        {isSelected && <Check className="w-3 h-3 text-white" />}
+                        {isSelected && <Check className={`w-3 h-3 ${checkColorClass}`} />}
                       </button>
                     )
                   })}
@@ -365,9 +371,9 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-[11px] text-zinc-400 mb-1">
+                <div className="flex items-center justify-between text-[11px] text-[var(--fg-muted)] mb-1">
                   <span>Espessura</span>
-                  <span className="font-mono text-emerald-400">{styles.pen.width} px</span>
+                  <span className="font-mono text-[var(--primary-color)]">{styles.pen.width} px</span>
                 </div>
                 <div className="grid grid-cols-4 gap-1 mb-1.5">
                   {[1, 2, 4, 8].map((size) => (
@@ -377,8 +383,8 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
                       onClick={() => updateActiveStyle({ width: size })}
                       className={`py-1 rounded-lg font-semibold text-[11px] transition-all cursor-pointer ${
                         styles.pen.width === size
-                          ? 'bg-zinc-800 text-white ring-1 ring-emerald-500'
-                          : 'bg-zinc-900/60 text-zinc-400 hover:text-zinc-200'
+                          ? 'bg-[var(--accent-subtle)] text-[var(--primary-color)] ring-1 ring-[var(--accent-border)]'
+                          : 'bg-[var(--bg-input)] text-[var(--fg-muted)] hover:text-[var(--fg-primary)]'
                       }`}
                     >
                       {size}px
@@ -391,18 +397,18 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
                   max={12}
                   value={styles.pen.width}
                   onChange={(e) => updateActiveStyle({ width: Number(e.target.value) })}
-                  className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+                  className="w-full h-1.5 bg-[var(--card-border)] rounded-lg appearance-none cursor-pointer accent-[var(--primary-color)]"
                 />
               </div>
 
-              <div className="space-y-2 pt-1 border-t border-zinc-800/80">
+              <div className="space-y-2 pt-1 border-t border-[var(--card-border)]">
                 <label className="flex items-center justify-between cursor-pointer">
-                  <span className="text-zinc-300">Sensível à pressão (S Pen)</span>
+                  <span className="text-[var(--fg-primary)]">Sensível à pressão (S Pen)</span>
                   <input
                     type="checkbox"
                     checked={styles.pen.pressure}
                     onChange={(e) => updateActiveStyle({ pressure: e.target.checked })}
-                    className="rounded border-zinc-700 bg-zinc-800 text-emerald-500 focus:ring-0 cursor-pointer"
+                    className="rounded border-[var(--card-border)] bg-[var(--bg-input)] accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                   />
                 </label>
 
@@ -410,15 +416,15 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
                   className="flex items-center justify-between cursor-pointer"
                   title="Círculo ou X na letra seleciona; corte ou X sobre o texto risca a alternativa"
                 >
-                  <span className="text-zinc-300 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="text-[var(--fg-primary)] flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                     Gestos (O/X na letra, corte no texto)
                   </span>
                   <input
                     type="checkbox"
                     checked={autoGestureEnabled}
                     onChange={(e) => updateInkSettings({ autoGestureEnabled: e.target.checked })}
-                    className="rounded border-zinc-700 bg-zinc-800 text-emerald-500 focus:ring-0 cursor-pointer"
+                    className="rounded border-[var(--card-border)] bg-[var(--bg-input)] accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                   />
                 </label>
 
@@ -427,14 +433,14 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
                   title="S Pen desenha fixo; arrastar o dedo na tela rola a página"
                 >
                   <div className="flex flex-col pr-1">
-                    <span className="text-zinc-300 font-medium">Rejeição de palma / Só Caneta</span>
-                    <span className="text-[10px] text-zinc-500">S Pen marca • Dedo rola</span>
+                    <span className="text-[var(--fg-primary)] font-medium">Rejeição de palma / Só Caneta</span>
+                    <span className="text-[10px] text-[var(--fg-muted)]">S Pen marca • Dedo rola</span>
                   </div>
                   <input
                     type="checkbox"
                     checked={onlyPen}
                     onChange={(e) => updateInkSettings({ onlyPen: e.target.checked })}
-                    className="rounded border-zinc-700 bg-zinc-800 text-emerald-500 focus:ring-0 cursor-pointer"
+                    className="rounded border-[var(--card-border)] bg-[var(--bg-input)] accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                   />
                 </label>
               </div>
@@ -444,7 +450,7 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
           {activeDrawer === 'marker' && (
             <div className="space-y-3">
               <div>
-                <span className="text-[11px] text-zinc-400 block mb-1.5">Cores de grifo médico</span>
+                <span className="text-[11px] text-[var(--fg-muted)] block mb-1.5">Cores de grifo médico</span>
                 <div className="flex items-center gap-2">
                   {MARKER_COLORS.map((m) => {
                     const isSelected = styles.marker.color === m.value
@@ -454,7 +460,7 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
                         type="button"
                         onClick={() => updateInkSettings({ styles: { ...styles, marker: { ...styles.marker, color: m.value } } })}
                         className={`w-6 h-6 rounded-full transition-all flex items-center justify-center cursor-pointer ${
-                          isSelected ? 'ring-2 ring-white ring-offset-2 ring-offset-zinc-950 scale-110' : 'hover:scale-105 opacity-80'
+                          isSelected ? 'ring-2 ring-[var(--fg-primary)] ring-offset-2 ring-offset-[var(--bg-card)] scale-110' : 'hover:scale-105 opacity-80'
                         }`}
                         style={{ backgroundColor: m.value }}
                         title={m.name}
@@ -467,9 +473,9 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-[11px] text-zinc-400 mb-1">
+                <div className="flex items-center justify-between text-[11px] text-[var(--fg-muted)] mb-1">
                   <span>Altura do marca-texto</span>
-                  <span className="font-mono text-amber-400">{styles.marker.width} px</span>
+                  <span className="font-mono text-amber-600 dark:text-amber-400">{styles.marker.width} px</span>
                 </div>
                 <input
                   type="range"
@@ -477,21 +483,21 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
                   max={36}
                   value={styles.marker.width}
                   onChange={(e) => updateInkSettings({ styles: { ...styles, marker: { ...styles.marker, width: Number(e.target.value) } } })}
-                  className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-amber-500"
+                  className="w-full h-1.5 bg-[var(--card-border)] rounded-lg appearance-none cursor-pointer accent-amber-500"
                 />
               </div>
 
-              <div className="pt-1 border-t border-zinc-800/80">
+              <div className="pt-1 border-t border-[var(--card-border)]">
                 <label className="flex items-center justify-between cursor-pointer" title="Alinha o marca-texto perfeitamente na linha horizontal do texto">
                   <div className="flex flex-col pr-1">
-                    <span className="text-zinc-300 font-medium">Régua inteligente retilínea</span>
-                    <span className="text-[10px] text-zinc-500">Alinha o grifo na linha da leitura</span>
+                    <span className="text-[var(--fg-primary)] font-medium">Régua inteligente retilínea</span>
+                    <span className="text-[10px] text-[var(--fg-muted)]">Alinha o grifo na linha da leitura</span>
                   </div>
                   <input
                     type="checkbox"
                     checked={straightMarker}
                     onChange={(e) => updateInkSettings({ straightMarker: e.target.checked })}
-                    className="rounded border-zinc-700 bg-zinc-800 text-amber-500 focus:ring-0 cursor-pointer"
+                    className="rounded border-[var(--card-border)] bg-[var(--bg-input)] accent-amber-500 focus:ring-0 cursor-pointer"
                   />
                 </label>
               </div>
@@ -501,9 +507,9 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
           {activeDrawer === 'erase' && (
             <div className="space-y-3">
               <div>
-                <div className="flex items-center justify-between text-[11px] text-zinc-400 mb-1">
+                <div className="flex items-center justify-between text-[11px] text-[var(--fg-muted)] mb-1">
                   <span>Raio da borracha</span>
-                  <span className="font-mono text-rose-400">{radius} px</span>
+                  <span className="font-mono text-rose-600 dark:text-rose-400">{radius} px</span>
                 </div>
                 <input
                   type="range"
@@ -511,27 +517,27 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
                   max={40}
                   value={radius}
                   onChange={(e) => updateInkSettings({ radius: Number(e.target.value) })}
-                  className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-rose-500"
+                  className="w-full h-1.5 bg-[var(--card-border)] rounded-lg appearance-none cursor-pointer accent-rose-500"
                 />
               </div>
 
-              <div className="space-y-2 pt-1 border-t border-zinc-800/80">
-                <label className="flex items-center justify-between cursor-pointer text-zinc-300">
+              <div className="space-y-2 pt-1 border-t border-[var(--card-border)]">
+                <label className="flex items-center justify-between cursor-pointer text-[var(--fg-primary)]">
                   <span>Apagar apenas marca-texto</span>
                   <input
                     type="checkbox"
                     checked={onlyMarker}
                     onChange={(e) => updateInkSettings({ onlyMarker: e.target.checked })}
-                    className="rounded border-zinc-700 bg-zinc-800 text-rose-500 focus:ring-0 cursor-pointer"
+                    className="rounded border-[var(--card-border)] bg-[var(--bg-input)] accent-rose-500 focus:ring-0 cursor-pointer"
                   />
                 </label>
-                <label className="flex items-center justify-between cursor-pointer text-zinc-300">
+                <label className="flex items-center justify-between cursor-pointer text-[var(--fg-primary)]">
                   <span>Cortar traço (fragmentar)</span>
                   <input
                     type="checkbox"
                     checked={cut}
                     onChange={(e) => updateInkSettings({ cut: e.target.checked })}
-                    className="rounded border-zinc-700 bg-zinc-800 text-rose-500 focus:ring-0 cursor-pointer"
+                    className="rounded border-[var(--card-border)] bg-[var(--bg-input)] accent-rose-500 focus:ring-0 cursor-pointer"
                   />
                 </label>
               </div>
@@ -540,10 +546,10 @@ export function StudyInkToolbar({ state, onRequestClearConfirm }: StudyInkToolba
 
           {activeDrawer === 'note' && (
             <div className="space-y-2.5">
-              <p className="text-zinc-400 text-[11px]">
+              <p className="text-[var(--fg-primary)] text-[11px]">
                 Toque em qualquer ponto da questão para colar um <b>Post-it Médico</b>.
               </p>
-              <p className="text-zinc-500 text-[10px]">
+              <p className="text-[var(--fg-muted)] text-[10px]">
                 Você pode digitar pelo teclado ou minimizar para um alfinete ao lado do texto.
               </p>
             </div>

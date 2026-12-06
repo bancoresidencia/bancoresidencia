@@ -79,9 +79,9 @@
 /* Utilitários tipográficos canônicos ligados aos tokens acima */
 .ds-h1 {
   font-size: var(--ds-h1-size);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.028em;
+  letter-spacing: -0.025em;
   color: var(--fg-primary);
 }
 

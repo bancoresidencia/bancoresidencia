@@ -1,9 +1,14 @@
+'use client';
+
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import { cn } from './cn';
+import { getPlatformPageGroup } from '@/utils/platformPageMeta';
 
 export interface PageHeaderProps {
   title: string;
   subtitle?: string;
+  overline?: string;
   icon?: React.ReactNode;
   actions?: React.ReactNode;
   className?: string;
@@ -11,34 +16,37 @@ export interface PageHeaderProps {
 
 export const PageHeader: React.FC<PageHeaderProps> = ({
   title,
-  subtitle,
+  overline,
   icon,
   actions,
   className
 }) => {
+  const pathname = usePathname();
+  const resolvedOverline = overline ?? getPlatformPageGroup(pathname);
+
   return (
     <header
       className={cn(
-        'flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1',
+        'flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[var(--border-default)]/60',
         className
       )}
     >
-      <div className="flex items-start gap-3 min-w-0">
+      <div className="flex items-center gap-3 min-w-0">
         {icon && (
           <div
-            className="mt-0.5 flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--primary-color)]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-subtle)] text-[var(--primary-color)]"
             aria-hidden="true"
           >
             {icon}
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <h1 className="ds-h1 break-words">{title}</h1>
-          {subtitle && (
-            <p className="mt-0.5 text-xs sm:text-sm text-[var(--fg-muted)] leading-snug">
-              {subtitle}
-            </p>
+          {resolvedOverline && (
+            <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--fg-muted)] leading-none mb-1">
+              {resolvedOverline}
+            </span>
           )}
+          <h1 className="ds-h1 break-words">{title}</h1>
         </div>
       </div>
 

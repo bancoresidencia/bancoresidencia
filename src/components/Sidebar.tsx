@@ -14,7 +14,6 @@ import {
   Settings,
   BookOpen,
   Compass,
-  ChevronLeft,
   ChevronRight,
   ShieldCheck,
   BookX,
@@ -65,9 +64,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
 
   const menuItems = [
-    { id: 'home', label: 'Início', icon: LayoutGrid, href: '/dashboard' },
-    { id: 'cronograma', label: 'Checklists e Cronograma', icon: ListChecks, href: '/cronograma' },
-    { id: 'agenda', label: 'Agenda & Plantões', icon: Calendar, href: '/agenda' },
+    { id: 'home', label: 'Início', icon: LayoutGrid, href: '/dashboard', group: 'Estudo' },
     { id: 'banco', label: 'Banco de Questões', icon: FileQuestion, href: '/questoes' },
     {
       id: 'caderno_erros',
@@ -79,15 +76,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { id: 'flashcards', label: 'Flashcards', icon: Copy, href: '/flashcards' },
     { id: 'resumos', label: 'Materiais', icon: BookOpen, href: '/materiais' },
     { id: 'mapas', label: 'Mapas', icon: Compass, href: '/mapas' },
+    { id: 'cronograma', label: 'Checklists e Cronograma', icon: ListChecks, href: '/cronograma', group: 'Planejamento' },
+    { id: 'agenda', label: 'Agenda & Plantões', icon: Calendar, href: '/agenda' },
     { id: 'listas', label: 'Listas & Pastas', icon: Folder, href: '/listas' },
     { id: 'provas', label: 'Provas na Íntegra', icon: FileText, href: '/provas' },
     { id: 'simulados', label: 'Simulados Oficiais', icon: ClipboardCheck, href: '/simulados' },
-    { id: 'stats', label: 'Meu Desempenho', icon: BarChart3, href: '/desempenho' },
+    { id: 'stats', label: 'Meu Desempenho', icon: BarChart3, href: '/desempenho', group: 'Evolução' },
     { id: 'ranking', label: 'Ranking Oficial', icon: Trophy, href: '/ranking' },
     { id: 'configuracoes', label: 'Perfil & Ajustes', icon: Settings, href: '/configuracoes' },
     ...(isAdmin
       ? [
-        { id: 'admin_usuarios' as ActiveTab, label: 'Usuários & Membros', icon: Users, href: '/admin/usuarios' },
+        { id: 'admin_usuarios' as ActiveTab, label: 'Usuários & Membros', icon: Users, href: '/admin/usuarios', group: 'Administração' },
         { id: 'admin_planos' as ActiveTab, label: 'Preços dos Planos', icon: DollarSign, href: '/admin/planos' },
         { id: 'admin_pagamentos' as ActiveTab, label: 'Histórico de Pagamentos', icon: CreditCard, href: '/admin/pagamentos' },
         { id: 'admin_embaixadores' as ActiveTab, label: 'Embaixadores & Saques', icon: Gift, href: '/admin/embaixadores' },
@@ -105,11 +104,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <>
           {/* Trilho fixo de 64px no fluxo para impedir reflow global de layout/Recharts ao expandir */}
           <div className="hidden md:block w-16 shrink-0" aria-hidden="true" />
-          {!isCollapsed && onToggleCollapse && (
+          {onToggleCollapse && (
             <div
               aria-hidden="true"
               onClick={onToggleCollapse}
-              className="fixed inset-0 z-35 bg-black/15 dark:bg-black/35 backdrop-blur-[1px] hidden md:block animate-in fade-in duration-150 cursor-pointer"
+              className={`fixed inset-0 z-35 bg-black/15 dark:bg-black/35 backdrop-blur-[1px] hidden md:block transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isCollapsed ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto cursor-pointer'
+              }`}
             />
           )}
         </>
@@ -126,11 +127,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       >
       {/* 1. Topo: Logo Flat */}
       {!isMobileDrawer && (
-        <div
-          className={`h-16 w-full border-b border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)]/80 flex items-center ${
-            isCollapsed ? 'justify-center' : 'justify-start px-3.5'
-          }`}
-        >
+        <div className="h-16 w-full border-b border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)]/80 flex items-center justify-start px-3 shrink-0 overflow-hidden">
           <Link
             href="/dashboard"
             prefetch={false}
@@ -139,27 +136,36 @@ export const Sidebar: React.FC<SidebarProps> = ({
             title={`Hippocampus • ${modalidade}`}
             aria-label="Ir para a página inicial"
           >
-            {isCollapsed ? (
-              <Logo className="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-105" variant="symbol" />
-            ) : (
-              <Logo className="h-8.5 w-auto max-w-[175px] shrink-0 transition-transform duration-200 group-hover:scale-102" variant="full" />
-            )}
+            <div className="relative h-8.5 flex items-center">
+              <Logo
+                className={`w-8 h-8 shrink-0 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isCollapsed ? 'opacity-100 scale-100' : 'opacity-0 scale-90 pointer-events-none absolute left-0'
+                }`}
+                variant="symbol"
+              />
+              <Logo
+                className={`h-8.5 w-auto max-w-[175px] shrink-0 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isCollapsed ? 'opacity-0 -translate-x-2 pointer-events-none' : 'opacity-100 translate-x-0'
+                }`}
+                variant="full"
+              />
+            </div>
           </Link>
         </div>
       )}
 
       {/* 2. Navegação Principal Flat */}
       <div
-        className={`flex-1 min-h-0 py-3 space-y-1 w-full flex flex-col ${isMobileDrawer
+        className={`flex-1 min-h-0 py-3 space-y-1 w-full flex flex-col ${
+          isMobileDrawer
             ? 'px-0 overflow-visible'
-            : isCollapsed
-              ? 'items-center px-2 overflow-y-auto no-scrollbar'
-              : 'px-2.5 overflow-y-auto no-scrollbar'
-          }`}
+            : 'px-2 overflow-y-auto overflow-x-hidden no-scrollbar'
+        }`}
       >
-        {menuItems.map((item) => {
+        {menuItems.map((item, idx) => {
           const Icon = item.icon;
-          const showGroupDivider = item.id === 'listas' || item.id === 'stats' || item.id === 'admin_usuarios';
+          const groupLabel = 'group' in item ? item.group : undefined;
+          const isFirstGroup = idx === 0;
           const isActive = pathname
             ? pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href))
             : activeTab === item.id;
@@ -169,99 +175,121 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           const linkContent = (
             <Link
-              key={item.id}
               href={item.href}
               prefetch={shouldPrefetch ? null : false}
               onMouseEnter={() => setHoveredHref(item.href)}
               onFocus={() => setHoveredHref(item.href)}
               onClick={() => onNavigate?.(item.id as ActiveTab)}
               aria-current={isActive ? 'page' : undefined}
-              title={isCollapsed ? undefined : item.label}
+              title={isCollapsed ? item.label : undefined}
               aria-label={item.label}
-              className={`rounded-xl flex items-center transition-all duration-150 cursor-pointer group relative ${isCollapsed
-                  ? 'w-10 h-10 justify-center'
-                  : isMobileDrawer
-                    ? 'w-full px-3 py-2.5 min-h-[44px] gap-3 justify-start'
-                    : 'w-full px-2.5 py-2 gap-2.5 justify-start'
-                } ${isActive
-                  ? 'shadow-xs font-semibold'
-                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60'
-                }`}
+              className={`rounded-xl flex items-center transition-colors duration-150 cursor-pointer group relative ${
+                isMobileDrawer
+                  ? 'w-full px-3 py-2.5 min-h-[44px] gap-3 justify-start'
+                  : 'w-full h-10 px-3.5 gap-3 justify-start overflow-hidden'
+              } ${isActive
+                ? 'shadow-xs font-semibold'
+                : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60'
+              }`}
               style={{
                 backgroundColor: isActive ? accentConfig.primaryHex : undefined,
                 color: isActive ? accentConfig.primaryContrastHex : undefined
               }}
             >
-              <div className="relative sidebar-icon-draw">
+              <div className="relative sidebar-icon-draw shrink-0">
                 <Icon
                   className={`w-5 h-5 shrink-0 stroke-[1.8] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-6 ${isActive
                       ? ''
                       : 'text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-200'
                     }`}
                 />
-                {isCollapsed && item.badge !== undefined && (
-                  <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-[#09090b]" />
+                {item.badge !== undefined && (
+                  <span
+                    className={`absolute -top-1 -right-1 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-[#09090b] transition-opacity duration-150 ${
+                      isCollapsed && !isMobileDrawer ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                    }`}
+                  />
                 )}
               </div>
 
-              {!isCollapsed && (
-                <>
-                  <span
-                    className={`text-xs font-medium tracking-tight truncate ${isActive
-                        ? 'font-bold'
-                        : 'text-zinc-700 dark:text-zinc-300 group-hover:text-zinc-900 dark:group-hover:text-zinc-100'
+              <div
+                className={`flex items-center flex-1 min-w-0 gap-1.5 transition-[opacity,max-width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isCollapsed && !isMobileDrawer
+                    ? 'opacity-0 max-w-0 overflow-hidden pointer-events-none'
+                    : 'opacity-100 max-w-[180px]'
+                }`}
+              >
+                <span
+                  className={`text-xs font-medium tracking-tight truncate ${isActive
+                      ? 'font-bold'
+                      : 'text-zinc-700 dark:text-zinc-300 group-hover:text-zinc-900 dark:group-hover:text-zinc-100'
+                    }`}
+                >
+                  {item.label}
+                </span>
+
+                {!isTabActive(item.id as PlatformTabKey) && (
+                  <Badge variant="warning" size="sm" className="ml-auto text-[9px] px-1.5 py-0.2 shrink-0">
+                    Em breve
+                  </Badge>
+                )}
+
+                {item.badge !== undefined && isTabActive(item.id as PlatformTabKey) && (
+                  <Badge
+                    variant={isActive ? 'default' : 'destructive'}
+                    size="sm"
+                    className={`ml-auto font-mono text-[10px] px-1.5 py-0.2 shrink-0 ${isActive ? 'bg-white/20 text-white border-transparent' : ''
                       }`}
                   >
-                    {item.label}
-                  </span>
-
-                  {!isTabActive(item.id as PlatformTabKey) && (
-                    <Badge variant="warning" size="sm" className="ml-auto text-[9px] px-1.5 py-0.2">
-                      Em breve
-                    </Badge>
-                  )}
-
-                  {item.badge !== undefined && isTabActive(item.id as PlatformTabKey) && (
-                    <Badge
-                      variant={isActive ? 'default' : 'destructive'}
-                      size="sm"
-                      className={`ml-auto font-mono text-[10px] px-1.5 py-0.2 ${isActive ? 'bg-white/20 text-white border-transparent' : ''
-                        }`}
-                    >
-                      {item.badge}
-                    </Badge>
-                  )}
-                </>
-              )}
+                    {item.badge}
+                  </Badge>
+                )}
+              </div>
             </Link>
           );
 
-          const groupDivider = showGroupDivider ? (
-            <div
-              className={
-                isCollapsed
-                  ? 'w-6 border-t border-zinc-200 dark:border-zinc-800 my-1.5'
-                  : 'border-t border-zinc-200/80 dark:border-zinc-800/80 my-2 mx-2'
-              }
-              aria-hidden="true"
-            />
+          const groupDivider = groupLabel ? (
+            !isFirstGroup ? (
+              <div className="relative my-1.5 px-2" aria-hidden="true">
+                <div
+                  className={`border-t border-zinc-200/80 dark:border-zinc-800/80 transition-all duration-200 ${
+                    isCollapsed && !isMobileDrawer ? 'mx-1.5' : 'mx-0'
+                  }`}
+                />
+                <span
+                  className={`block text-[10px] font-bold uppercase tracking-[0.08em] text-zinc-400 dark:text-zinc-500 select-none overflow-hidden whitespace-nowrap transition-[max-height,opacity,margin] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isCollapsed && !isMobileDrawer ? 'max-h-0 opacity-0 mt-0' : 'max-h-6 opacity-100 mt-2'
+                  }`}
+                >
+                  {groupLabel}
+                </span>
+              </div>
+            ) : (
+              <div
+                className={`px-2 text-[10px] font-bold uppercase tracking-[0.08em] text-zinc-400 dark:text-zinc-500 select-none overflow-hidden whitespace-nowrap transition-[max-height,opacity,padding] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isCollapsed && !isMobileDrawer ? 'max-h-0 opacity-0 py-0' : 'max-h-6 opacity-100 pt-0.5 pb-1'
+                }`}
+              >
+                {groupLabel}
+              </div>
+            )
           ) : null;
-
-          if (isCollapsed && !isMobileDrawer) {
-            return (
-              <React.Fragment key={item.id}>
-                {groupDivider}
-                <Tooltip content={item.label} position="right">
-                  {linkContent}
-                </Tooltip>
-              </React.Fragment>
-            );
-          }
 
           return (
             <React.Fragment key={item.id}>
               {groupDivider}
-              {linkContent}
+              {isMobileDrawer ? (
+                linkContent
+              ) : (
+                <Tooltip
+                  content={item.label}
+                  position="right"
+                  disabled={!isCollapsed}
+                  containerClassName="w-full"
+                >
+                  {linkContent}
+                </Tooltip>
+              )}
             </React.Fragment>
           );
         })}
@@ -269,26 +297,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* 3. Rodapé com Botão Flat de Expandir/Recolher */}
       {!isMobileDrawer && onToggleCollapse && (
-        <div
-          className={`p-2.5 border-t border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)]/80 w-full flex ${isCollapsed ? 'justify-center' : 'justify-between items-center'
-            }`}
-        >
+        <div className="p-2 border-t border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)]/80 w-full flex items-center shrink-0">
           <button
             type="button"
             onClick={onToggleCollapse}
-            className={`flex items-center gap-2 rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors cursor-pointer active:scale-95 ${isCollapsed ? 'p-2' : 'px-2.5 py-1.5 w-full text-xs font-semibold'
-              }`}
+            className="w-full h-9 px-3.5 flex items-center justify-start gap-2.5 rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors cursor-pointer active:scale-95 overflow-hidden"
             title={isCollapsed ? 'Expandir barra lateral' : 'Recolher barra lateral'}
             aria-label={isCollapsed ? 'Expandir barra lateral' : 'Recolher barra lateral'}
           >
-            {isCollapsed ? (
-              <ChevronRight className="w-5 h-5 stroke-[1.8]" />
-            ) : (
-              <>
-                <ChevronLeft className="w-4 h-4 shrink-0 stroke-[1.8] text-zinc-400" />
-                <span className="truncate text-xs">Recolher barra</span>
-              </>
-            )}
+            <ChevronRight
+              className={`w-4 h-4 shrink-0 stroke-[1.8] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isCollapsed ? 'rotate-0' : 'rotate-180'
+              }`}
+            />
+            <span
+              className={`truncate text-xs font-semibold transition-[opacity,max-width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isCollapsed ? 'opacity-0 max-w-0 pointer-events-none' : 'opacity-100 max-w-[140px]'
+              }`}
+            >
+              Recolher barra
+            </span>
           </button>
         </div>
       )}

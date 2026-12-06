@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
 import { verifyStudentSession } from '@/lib/supabase/studentAuth';
+import { safeErrorMessage } from '@/utils/security';
 import { MOCK_LIST_IDS } from '@/services/userListsService';
 
 export const dynamic = 'force-dynamic';
@@ -184,8 +185,10 @@ export async function GET(req: NextRequest) {
       answers
     });
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : 'Falha interna ao inicializar sessão.';
     console.error('[API Bootstrap] Erro:', err);
-    return NextResponse.json({ success: false, error: errorMsg }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: safeErrorMessage(err, 'Falha interna ao inicializar sessão.') },
+      { status: 500 }
+    );
   }
 }

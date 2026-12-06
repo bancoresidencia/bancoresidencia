@@ -1,15 +1,14 @@
 'use client';
 
 import React from 'react';
-import { FileCheck2, ArrowRight } from 'lucide-react';
-import { useTheme } from '@/context/ThemeContext';
+import { ClipboardCheck, ArrowRight } from 'lucide-react';
+import { Button, PageHeader } from '@/components/ui';
 
 interface MockExamsProps {
   onStartExam: (examId: string) => void;
 }
 
 export const MockExams: React.FC<MockExamsProps> = ({ onStartExam }) => {
-  const { accentConfig } = useTheme();
 
   const exams = [
     {
@@ -56,14 +55,10 @@ export const MockExams: React.FC<MockExamsProps> = ({ onStartExam }) => {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 p-5 sm:p-6 rounded-2xl flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-          <FileCheck2 className="w-5 h-5" />
-        </div>
-        <h2 className="font-heading text-lg sm:text-xl font-bold text-zinc-900 dark:text-white">
-          Simulados de Residência Médica
-        </h2>
-      </div>
+      <PageHeader
+        title="Simulados Oficiais"
+        icon={<ClipboardCheck className="w-5 h-5" />}
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {exams.map((exam) => (
@@ -101,17 +96,15 @@ export const MockExams: React.FC<MockExamsProps> = ({ onStartExam }) => {
               </div>
             </div>
 
-            <button
-              type="button"
+            <Button
+              variant="primary"
+              size="md"
               onClick={() => onStartExam(exam.id)}
-              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-white text-xs font-semibold transition-opacity hover:opacity-95 cursor-pointer"
-              style={{
-                backgroundColor: accentConfig.primaryHex,
-              }}
+              className="w-full"
+              rightIcon={<ArrowRight className="w-4 h-4" />}
             >
-              <span>Iniciar simulado</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+              Iniciar simulado
+            </Button>
           </div>
         ))}
       </div>

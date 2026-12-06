@@ -1222,7 +1222,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (error) {
         return { success: false, message: error.message };
       }
-      return { success: true, message: 'Senha alterada com sucesso!' };
+      // Encerra todas as outras sessões ativas em outros dispositivos após troca de senha
+      await supabase.auth.signOut({ scope: 'others' }).catch(() => { });
+      return { success: true, message: 'Senha alterada com sucesso! Outras sessões foram desconectadas.' };
     } catch {
       return { success: false, message: 'Erro ao conectar ao servidor para alterar senha.' };
     }

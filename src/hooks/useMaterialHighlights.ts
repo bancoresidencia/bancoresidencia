@@ -48,6 +48,7 @@ function applySingleHighlightToDom(container: HTMLElement, hl: StudyHighlight) {
   const searchList = targetBlocks.length > 0 ? targetBlocks : blocks;
 
   for (const block of searchList) {
+    if (block.closest('[data-no-highlight="true"]')) continue;
     if (block.querySelector('.katex')) continue;
 
     const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
@@ -171,6 +172,8 @@ export function useMaterialHighlights(params: {
         range.commonAncestorContainer.nodeType === Node.ELEMENT_NODE
           ? (range.commonAncestorContainer as HTMLElement)
           : range.commonAncestorContainer.parentElement;
+
+      if (ancestorEl?.closest('[data-no-highlight="true"]')) return;
 
       const sectionId = ancestorEl?.closest('section[id]')?.id ?? null;
       const blockText = ancestorEl?.closest('[data-ink-block]')?.textContent || text;

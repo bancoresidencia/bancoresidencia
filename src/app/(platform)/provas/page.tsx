@@ -3,6 +3,7 @@
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import { OfficialExams } from '@/components/OfficialExams';
+import { PageContainer } from '@/components/ui';
 import { OfficialExamItem, ExamResolutionMode } from '@/types/officialExams';
 
 export default function ProvasPage() {
@@ -35,12 +36,12 @@ export default function ProvasPage() {
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6 animate-in fade-in duration-200">
+    <PageContainer>
       <OfficialExams
         onStartExam={handleStartExam}
         onExploreInFilters={handleExploreInFilters}
       />
-    </div>
+    </PageContainer>
   );
 }
 

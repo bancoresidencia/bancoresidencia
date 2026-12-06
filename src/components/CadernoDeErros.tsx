@@ -4,6 +4,7 @@ import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   AlertOctagon,
+  BookX,
   CheckCircle2,
   Search,
   Zap,
@@ -22,7 +23,7 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import { UserAnswerItem, ErrorReasonType } from '@/types';
 import { StudyMaterialItem } from '@/types/flashcards';
 import { useTheme } from '@/context/ThemeContext';
-import { Button } from '@/components/ui';
+import { Button, PageHeader } from '@/components/ui';
 import { flashcardsService } from '@/services/flashcardsService';
 import { StudyMaterialReader } from './StudyMaterialReader';
 import {
@@ -66,7 +67,7 @@ const SORT_OPTIONS: Array<{ key: SortOption; label: string }> = [
   { key: 'recentes', label: 'Erros mais recentes' },
   { key: 'mais_erros', label: 'Maior quantidade de erros' },
   { key: 'menos_erros', label: 'Menor quantidade de erros' },
-  { key: 'taxa_erros', label: 'Menor taxa de acerto (Mais vulneráveis)' },
+  { key: 'taxa_erros', label: 'Menor taxa de acerto' },
   { key: 'maior_acerto', label: 'Maior taxa de acerto' },
   { key: 'ordem', label: 'Ordem alfabética (A–Z)' }
 ];
@@ -88,7 +89,8 @@ function formatRelativeTime(timestamp?: number): string {
 
 export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
   userAnswers,
-  onStartTreinoErros
+  onStartTreinoErros,
+  onNavigateToBanco
 }) => {
   const router = useRouter();
   const { accentConfig, mode } = useTheme();
@@ -447,18 +449,81 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
 
   return (
     <div
-      className="space-y-4 font-inter text-zinc-900 dark:text-zinc-100 antialiased animate-in fade-in duration-150"
+      className="space-y-4 sm:space-y-5 font-inter text-zinc-900 dark:text-zinc-100 antialiased"
       style={{ fontFamily: 'var(--font-inter), "Inter", -apple-system, sans-serif' }}
     >
+      <PageHeader
+        title="Caderno de Erros"
+        icon={<BookX className="w-5 h-5" />}
+        actions={
+          metrics.pendentes > 0 ? (
+            <Button
+              size="sm"
+              variant="primary"
+              leftIcon={<Target className="w-3.5 h-3.5" />}
+              onClick={() => {
+                const allPending = groupedItems.flatMap((g) => g.pendingQuestionIds);
+                if (allPending.length > 0) handleResolveErrors(allPending);
+              }}
+              style={{
+                backgroundColor: accentConfig.primaryHex
+              }}
+            >
+              Resolver pendentes ({metrics.pendentes})
+            </Button>
+          ) : undefined
+        }
+      />
+
       {/* ============================================================ */}
-      {/* 1. COCKPIT ANALÍTICO COM DONUT COMPACTO & DESIGN DINÂMICO   */}
+      {/* 1. FAIXA ANALÍTICA MINIMALISTA + DONUT À DIREITA               */}
       {/* ============================================================ */}
-      <div className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-4 sm:p-5 shadow-xs transition-all">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5">
-          {/* Lado Esquerdo: Donut Chart Compacto + Rótulos Centrais */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5">
-            {/* Container do Donut Chart (Proporção equilibrada ~98px) */}
-            <div className="relative w-[96px] h-[96px] sm:w-[102px] sm:h-[102px] shrink-0 flex items-center justify-center">
+      <div className="bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl px-4 py-3 sm:px-6 sm:py-3.5 shadow-xs transition-all">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          {/* Lado Esquerdo: 3 Métricas Tipográficas Limpas */}
+          <div className="grid grid-cols-3 divide-x divide-zinc-200/70 dark:divide-zinc-800/80 text-center sm:text-left">
+            <div className="pr-4 sm:pr-6">
+              <div className="flex items-center justify-center sm:justify-start gap-1.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
+                <span>Pendentes</span>
+              </div>
+              <div className="mt-0.5 text-xl sm:text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-50 leading-tight">
+                {metrics.pendentes}
+              </div>
+            </div>
+
+            <div className="px-4 sm:px-6">
+              <div className="flex items-center justify-center sm:justify-start gap-1.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                <span>Corrigidas</span>
+              </div>
+              <div className="mt-0.5 text-xl sm:text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-50 leading-tight">
+                {metrics.resolvidos}
+              </div>
+            </div>
+
+            <div className="pl-4 sm:pl-6">
+              <div className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                Acerto geral
+              </div>
+              <div className="mt-0.5 text-xl sm:text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-50 leading-tight">
+                {metrics.taxaAcertoGlobal}%
+              </div>
+            </div>
+          </div>
+
+          {/* Lado Direito: Rótulo discreto + Donut sem bordas arredondadas */}
+          <div className="flex items-center justify-center sm:justify-end gap-3 shrink-0 pt-2.5 sm:pt-0 border-t sm:border-t-0 border-zinc-100 dark:border-zinc-800/80">
+            <div className="text-right hidden sm:block">
+              <div className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                Taxa de superação
+              </div>
+              <div className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 tabular-nums">
+                {metrics.resolvidos} de {metrics.pendentes + metrics.resolvidos} erros
+              </div>
+            </div>
+
+            <div className="relative w-[64px] h-[64px] shrink-0 flex items-center justify-center">
               {isMounted ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
@@ -467,10 +532,10 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
                       dataKey="value"
                       cx="50%"
                       cy="50%"
-                      innerRadius={32}
-                      outerRadius={46}
-                      paddingAngle={donutData.length > 1 ? 3 : 0}
-                      cornerRadius={4}
+                      innerRadius={21}
+                      outerRadius={30}
+                      paddingAngle={donutData.length > 1 ? 2 : 0}
+                      cornerRadius={0}
                       stroke="none"
                       isAnimationActive={true}
                       animationDuration={600}
@@ -496,95 +561,26 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
                   </PieChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="w-[96px] h-[96px] sm:w-[102px] sm:h-[102px] rounded-full border-4 border-zinc-100 dark:border-zinc-800/60 animate-pulse" />
+                <div className="w-[64px] h-[64px] rounded-full border-4 border-zinc-100 dark:border-zinc-800/60 animate-pulse" />
               )}
 
-              {/* Centro do Donut: Taxa de Superação em Fonte Inter */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none">
-                <span className="text-lg sm:text-xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 leading-none">
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
+                <span className="text-xs sm:text-sm font-bold tabular-nums tracking-tight text-zinc-900 dark:text-zinc-50 leading-none">
                   {metrics.taxaSuperacao}%
                 </span>
-                <span className="text-[8px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mt-0.5">
-                  superados
-                </span>
-              </div>
-            </div>
-
-            {/* Cabeçalho Textual + Mini Cards Analíticos */}
-            <div className="space-y-2.5 text-center sm:text-left">
-              <div>
-                <div className="flex items-center justify-center sm:justify-start gap-2">
-                  <div
-                    className="w-6 h-6 rounded-lg flex items-center justify-center text-white shrink-0"
-                    style={{ backgroundColor: accentConfig.primaryHex }}
-                  >
-                    <AlertOctagon className="w-3.5 h-3.5" />
-                  </div>
-                  <h1 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-50 tracking-tight">
-                    Caderno de Erros
-                  </h1>
-                </div>
-              </div>
-
-              {/* Indicadores Dinâmicos de Status */}
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-0.5">
-                {/* 1. Pendentes */}
-                <div className="px-3 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-rose-500" />
-                  <span className="text-xs text-rose-700 dark:text-rose-300 font-medium">
-                    Pendentes: <strong className="font-bold text-rose-700 dark:text-rose-300">{metrics.pendentes}</strong>
-                  </span>
-                </div>
-
-                {/* 2. Corrigidas */}
-                <div className="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                  <span className="text-xs text-emerald-700 dark:text-emerald-300 font-medium">
-                    Corrigidas: <strong className="font-bold text-emerald-700 dark:text-emerald-300">{metrics.resolvidos}</strong>
-                  </span>
-                </div>
-
-                {/* 3. Taxa Global de Acerto */}
-                <div className="px-3 py-1.5 rounded-xl bg-zinc-100/80 dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800 flex items-center gap-2">
-                  <Target className="w-3.5 h-3.5 text-zinc-400" />
-                  <span className="text-xs text-zinc-600 dark:text-zinc-400 font-medium">
-                    Acerto geral: <strong className="font-bold text-zinc-900 dark:text-zinc-100">{metrics.taxaAcertoGlobal}%</strong>
-                  </span>
-                </div>
               </div>
             </div>
           </div>
-
-          {/* Lado Direito: Botão CTA Principal de Resolução */}
-          {metrics.pendentes > 0 && (
-            <div className="flex flex-col sm:flex-row lg:flex-col items-center sm:items-end justify-center gap-2 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-zinc-100 dark:border-zinc-800/80">
-              <Button
-                size="sm"
-                variant="primary"
-                leftIcon={<Target className="w-4 h-4" />}
-                onClick={() => {
-                  const allPending = groupedItems.flatMap((g) => g.pendingQuestionIds);
-                  if (allPending.length > 0) handleResolveErrors(allPending);
-                }}
-                className="w-full sm:w-auto font-bold text-xs shadow-sm transition-opacity hover:opacity-95"
-                style={{
-                  backgroundColor: accentConfig.primaryHex,
-                }}
-              >
-                Resolver pendentes ({metrics.pendentes})
-              </Button>
-            </div>
-          )}
         </div>
       </div>
 
       {/* ============================================================ */}
       {/* 2. CONTROLES: NAVEGAÇÃO DE GRANULARIDADE, BUSCA E FILTROS */}
       {/* ============================================================ */}
-      <div className="space-y-2 py-1">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          {/* Lado Esquerdo: Pílulas de Granularidade (Especialidade, Tema, Foco, Subfoco) */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+      <div className="space-y-2 py-0.5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+          {/* Lado Esquerdo: Segmented Control de Granularidade (32px uniforme) */}
+          <div className="inline-flex items-center bg-zinc-100 dark:bg-[#18181b] p-1 rounded-xl border border-zinc-200/80 dark:border-zinc-800 overflow-x-auto scrollbar-none shrink-0">
             {GRANULARITY_OPTIONS.map((opt) => {
               const isActive = granularity === opt.key;
               return (
@@ -597,18 +593,11 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
                     setSelectedTemaFilter('all');
                     setSelectedFocoFilter('all');
                   }}
-                  className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer shrink-0 ${
+                  className={`h-8 px-3 rounded-lg text-xs font-semibold transition-all active:scale-[0.98] cursor-pointer shrink-0 flex items-center ${
                     isActive
-                      ? 'text-white shadow-xs font-bold'
-                      : 'bg-zinc-200/80 hover:bg-zinc-300/80 dark:bg-zinc-800/90 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 border border-zinc-300/60 dark:border-zinc-700/80'
+                      ? 'bg-white dark:bg-[#121215] text-[var(--primary-color)] shadow-2xs font-bold'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                   }`}
-                  style={
-                    isActive
-                      ? {
-                          backgroundColor: accentConfig.primaryHex || '#0ea5e9'
-                        }
-                      : undefined
-                  }
                 >
                   {opt.label}
                 </button>
@@ -616,21 +605,21 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
             })}
           </div>
 
-          {/* Centro: Campo de Busca em Formato Pílula */}
+          {/* Centro: Campo de Busca Compacto */}
           <div className="relative flex-1 max-w-xs w-full">
-            <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Pesquisar"
-              className="w-full pl-9 pr-7 py-1.5 text-xs rounded-full bg-zinc-200/80 dark:bg-zinc-800/90 border border-zinc-300/60 dark:border-zinc-700/80 text-zinc-900 dark:text-zinc-100 placeholder-zinc-500 dark:placeholder-zinc-400 focus:outline-hidden focus:ring-1 focus:ring-sky-500/50 transition-all font-inter"
+              className="w-full h-9 pl-8.5 pr-7 text-xs rounded-xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-hidden focus:ring-1 focus:ring-[var(--primary-color)]/50 transition-all font-inter"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -642,15 +631,15 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
             <button
               type="button"
               onClick={() => setIsFilterOpen(!isFilterOpen)}
-              className="px-4 py-1.5 rounded-full text-xs font-semibold bg-zinc-200/80 hover:bg-zinc-300/80 dark:bg-zinc-800/90 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 border border-zinc-300/60 dark:border-zinc-700/80 flex items-center gap-1.5 transition-all cursor-pointer"
+              className="h-9 px-3.5 rounded-xl text-xs font-semibold bg-white hover:bg-zinc-50 dark:bg-[#121215] dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 flex items-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer"
             >
-              <SlidersHorizontal className="w-3 h-3 text-zinc-500 dark:text-zinc-400" />
+              <SlidersHorizontal className="w-3.5 h-3.5 text-zinc-400" />
               <span>Ordenar</span>
-              <ChevronDown className={`w-3 h-3 text-zinc-500 dark:text-zinc-400 transition-transform ${isFilterOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`w-3.5 h-3.5 text-zinc-400 transition-transform ${isFilterOpen ? 'rotate-180' : ''}`} />
             </button>
 
             {isFilterOpen && (
-              <div className="absolute left-0 md:left-auto md:right-0 top-full mt-2 w-64 max-w-[calc(100vw-32px)] py-1.5 bg-white dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-xl z-30 font-inter animate-in fade-in zoom-in-95 duration-100">
+              <div className="absolute left-0 md:left-auto md:right-0 top-full mt-2 w-60 max-w-[calc(100vw-32px)] py-1.5 bg-white dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-xl z-30 font-inter animate-in fade-in zoom-in-95 duration-100">
                 <div className="px-3 py-1.5 border-b border-zinc-100 dark:border-zinc-800 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                   Critério de Ordenação
                 </div>
@@ -664,14 +653,14 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
                         setSortOption(opt.key);
                         setIsFilterOpen(false);
                       }}
-                      className={`w-full text-left px-3.5 py-2 text-xs font-medium flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800/80 cursor-pointer transition-colors ${
+                      className={`w-full h-8 text-left px-3 text-xs font-medium flex items-center justify-between whitespace-nowrap hover:bg-zinc-100 dark:hover:bg-zinc-800/80 cursor-pointer transition-colors ${
                         isSelected
-                          ? 'font-bold text-sky-600 dark:text-sky-400 bg-sky-50/50 dark:bg-sky-950/20'
+                          ? 'font-bold text-[var(--primary-color)] bg-[var(--accent-subtle)]/50'
                           : 'text-zinc-700 dark:text-zinc-300'
                       }`}
                     >
-                      <span>{opt.label}</span>
-                      {isSelected && <Check className="w-3.5 h-3.5 text-sky-500" />}
+                      <span className="truncate">{opt.label}</span>
+                      {isSelected && <Check className="w-3.5 h-3.5 text-[var(--primary-color)] shrink-0" />}
                     </button>
                   );
                 })}
@@ -928,114 +917,112 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
               </button>
             </div>
 
-            {/* Conteúdo com Dados Reais do Aluno */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
-              {/* Card de Diagnóstico Real dos Erros */}
-              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200/80 dark:border-zinc-800/80 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
-                    <Target className="w-3.5 h-3.5 text-rose-500" />
-                    Raio-X das Questões Erradas
+            {/* Conteúdo Estruturado com Dados Reais + Ações Úteis */}
+            <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5">
+              {/* Raio-X Clínico em Grid Limpo (5 métricas + bancas + focos) */}
+              <div className="rounded-xl bg-zinc-50 dark:bg-[#18181b] border border-zinc-200/80 dark:border-zinc-800/80 p-3.5 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-zinc-500 dark:text-zinc-400">
+                    Raio-X dos Erros ({selectedModalGroup.accuracyPercent}% acerto geral)
                   </span>
-                  <span className="text-xs font-bold text-rose-600 dark:text-rose-400">
-                    {selectedModalGroup.pendingErrorsCount} {selectedModalGroup.pendingErrorsCount === 1 ? 'pendência ativa' : 'pendências ativas'}
+                  <span className="text-xs font-bold text-rose-600 dark:text-rose-400 tabular-nums">
+                    {selectedModalGroup.pendingErrorsCount} {selectedModalGroup.pendingErrorsCount === 1 ? 'pendente' : 'pendentes'}
+                    {selectedModalGroup.recoveredErrorsCount > 0 ? ` · ${selectedModalGroup.recoveredErrorsCount} superadas` : ''}
                   </span>
                 </div>
 
-                {/* Grid de Métricas Concretas Separadas */}
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1">
-                  {/* Fáceis (Impacto TRI) */}
-                  <div className="p-2.5 rounded-xl bg-white dark:bg-[#121215] border border-zinc-200/60 dark:border-zinc-800">
-                    <span className="text-[10px] text-zinc-400 font-medium block">Fáceis (Alerta TRI)</span>
-                    <span className="text-sm font-bold text-rose-600 dark:text-rose-400">
+                {/* Strip de 5 Métricas com Divisores Sutis */}
+                <div className="grid grid-cols-3 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200/70 dark:divide-zinc-800/80 bg-white dark:bg-[#121215] rounded-lg border border-zinc-200/60 dark:border-zinc-800/80 py-2">
+                  <div className="px-2.5 py-0.5 text-center sm:text-left">
+                    <span className="block text-[10px] text-zinc-500 dark:text-zinc-400">Fáceis (TRI)</span>
+                    <span className="text-sm font-bold tabular-nums text-rose-600 dark:text-rose-400">
                       {selectedModalGroup.difficultyStats?.facil || 0}
                     </span>
                   </div>
-
-                  {/* Médias */}
-                  <div className="p-2.5 rounded-xl bg-white dark:bg-[#121215] border border-zinc-200/60 dark:border-zinc-800">
-                    <span className="text-[10px] text-zinc-400 font-medium block">Médias</span>
-                    <span className="text-sm font-bold text-amber-500 dark:text-amber-400">
+                  <div className="px-2.5 py-0.5 text-center sm:text-left">
+                    <span className="block text-[10px] text-zinc-500 dark:text-zinc-400">Médias</span>
+                    <span className="text-sm font-bold tabular-nums text-amber-500 dark:text-amber-400">
                       {selectedModalGroup.difficultyStats?.medio || 0}
                     </span>
                   </div>
-
-                  {/* Difíceis */}
-                  <div className="p-2.5 rounded-xl bg-white dark:bg-[#121215] border border-zinc-200/60 dark:border-zinc-800">
-                    <span className="text-[10px] text-zinc-400 font-medium block">Difíceis</span>
-                    <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                  <div className="px-2.5 py-0.5 text-center sm:text-left">
+                    <span className="block text-[10px] text-zinc-500 dark:text-zinc-400">Difíceis</span>
+                    <span className="text-sm font-bold tabular-nums text-zinc-900 dark:text-zinc-100">
                       {selectedModalGroup.difficultyStats?.dificil || 0}
                     </span>
                   </div>
-
-                  {/* Recência do Erro */}
-                  <div className="p-2.5 rounded-xl bg-white dark:bg-[#121215] border border-zinc-200/60 dark:border-zinc-800">
-                    <span className="text-[10px] text-zinc-400 font-medium block">Último erro</span>
-                    <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 truncate block mt-0.5">
-                      {formatRelativeTime(selectedModalGroup.lastErrorTimestamp)}
+                  <div className="px-2.5 py-0.5 text-center sm:text-left">
+                    <span className="block text-[10px] text-zinc-500 dark:text-zinc-400">Reincidentes</span>
+                    <span className="text-sm font-bold tabular-nums text-zinc-900 dark:text-zinc-100">
+                      {selectedModalGroup.reincidentCount || 0}
                     </span>
                   </div>
-
-                  {/* Reincidentes */}
-                  <div className="p-2.5 rounded-xl bg-white dark:bg-[#121215] border border-zinc-200/60 dark:border-zinc-800 col-span-2 sm:col-span-1">
-                    <span className="text-[10px] text-zinc-400 font-medium block">Reincidentes (&gt;1x)</span>
-                    <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                      {selectedModalGroup.reincidentCount || 0}
+                  <div className="px-2.5 py-0.5 text-center sm:text-left col-span-2 sm:col-span-1">
+                    <span className="block text-[10px] text-zinc-500 dark:text-zinc-400">Último erro</span>
+                    <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 truncate block mt-0.5">
+                      {formatRelativeTime(selectedModalGroup.lastErrorTimestamp)}
                     </span>
                   </div>
                 </div>
 
-                {/* Bancas Reais com Erros */}
-                {selectedModalGroup.topBancas && selectedModalGroup.topBancas.length > 0 && (
-                  <div className="pt-1 flex flex-wrap items-center gap-1.5 text-xs">
-                    <span className="text-[11px] text-zinc-400 font-medium">Bancas com erros:</span>
-                    {selectedModalGroup.topBancas.map((b) => (
-                      <span
-                        key={b.banca}
-                        className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-700/80"
-                      >
-                        {b.banca} ({b.count})
-                      </span>
-                    ))}
-                  </div>
-                )}
+                {/* Bancas e Focos Vulneráveis */}
+                {(selectedModalGroup.topBancas?.length || selectedModalGroup.topFocos?.length) ? (
+                  <div className="space-y-1.5 pt-0.5 text-[11px]">
+                    {selectedModalGroup.topBancas && selectedModalGroup.topBancas.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-zinc-500 dark:text-zinc-400 font-medium">Bancas:</span>
+                        {selectedModalGroup.topBancas.slice(0, 4).map((b) => (
+                          <span
+                            key={b.banca}
+                            className="px-2 py-0.5 rounded-md font-medium bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200/70 dark:border-zinc-700/70 tabular-nums"
+                          >
+                            {b.banca} ({b.count})
+                          </span>
+                        ))}
+                      </div>
+                    )}
 
-                {/* Focos Vulneráveis */}
-                {selectedModalGroup.topFocos && selectedModalGroup.topFocos.length > 0 && (
-                  <div className="pt-0.5 flex flex-wrap items-center gap-1.5 text-xs">
-                    <span className="text-[11px] text-zinc-400 font-medium">Focos vulneráveis:</span>
-                    {selectedModalGroup.topFocos.map((f) => (
-                      <span
-                        key={f.foco}
-                        className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/20"
-                      >
-                        {f.foco} ({f.count})
-                      </span>
-                    ))}
+                    {selectedModalGroup.topFocos && selectedModalGroup.topFocos.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-zinc-500 dark:text-zinc-400 font-medium">Focos:</span>
+                        {selectedModalGroup.topFocos.slice(0, 3).map((f) => (
+                          <button
+                            key={f.foco}
+                            type="button"
+                            disabled={!onNavigateToBanco}
+                            title="Explorar este foco no Banco de Questões"
+                            onClick={() => {
+                              if (!onNavigateToBanco) return;
+                              const g = selectedModalGroup;
+                              setSelectedModalGroup(null);
+                              onNavigateToBanco(g.specialty, g.tema, f.foco);
+                            }}
+                            className="px-2 py-0.5 rounded-md font-medium bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/20 transition-colors cursor-pointer disabled:cursor-default tabular-nums"
+                          >
+                            {f.foco} ({f.count})
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                )}
+                ) : null}
               </div>
 
-              {/* 3 Blocos de Ação Direta (Apenas Dados Reais + Ação) */}
-              <div className="space-y-3 pt-1">
-                {/* Opção 1: Resolver Questões */}
-                <div className="p-4 rounded-2xl bg-white dark:bg-[#18181b] border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+              {/* 4 Ações Diretas de Remediação & Reforço */}
+              <div className="divide-y divide-zinc-100 dark:divide-zinc-800/80 border border-zinc-200/80 dark:border-zinc-800/80 rounded-xl bg-white dark:bg-[#18181b]">
+                {/* 1. Resolver Questões Pendentes */}
+                <div className="p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <div
-                      className="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 shadow-xs"
-                      style={{ backgroundColor: accentConfig.primaryHex }}
-                    >
-                      <Target className="w-5 h-5" />
+                    <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--accent-subtle)] text-[var(--primary-color)]">
+                      <Target className="w-4 h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h4 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
+                      <h4 className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
                         Resolver Questões Pendentes
                       </h4>
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs tabular-nums text-zinc-500 dark:text-zinc-400 mt-0.5">
-                        <span>{selectedModalGroup.pendingErrorsCount} questões</span>
-                        <span>·</span>
-                        <span>~{selectedModalGroup.pendingErrorsCount * 2} min estimados</span>
-                      </div>
+                      <p className="text-[11px] tabular-nums text-zinc-500 dark:text-zinc-400">
+                        {selectedModalGroup.pendingErrorsCount} questões · ~{selectedModalGroup.pendingErrorsCount * 2} min estimados
+                      </p>
                     </div>
                   </div>
 
@@ -1048,117 +1035,103 @@ export const CadernoDeErros: React.FC<CadernoDeErrosProps> = ({
                       handleResolveErrors(ids);
                     }}
                     style={{ backgroundColor: accentConfig.primaryHex }}
-                    className="h-9 w-full sm:w-auto sm:min-w-[176px] whitespace-nowrap font-bold text-xs shrink-0 cursor-pointer"
+                    className="w-full sm:w-auto sm:min-w-[156px] whitespace-nowrap font-bold text-xs shrink-0"
                   >
                     Resolver ({selectedModalGroup.pendingErrorsCount})
                   </Button>
                 </div>
 
-                {/* Opção 2: Flashcards Direcionados */}
-                <div className="p-4 rounded-2xl bg-white dark:bg-[#18181b] border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                {/* 2. Treinar Questões Inéditas no Banco */}
+                {onNavigateToBanco && (
+                  <div className="p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 flex items-center justify-center shrink-0">
+                        <Search className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <h4 className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                          Treinar Novas Questões do Assunto
+                        </h4>
+                        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+                          Abrir filtros do Banco em {selectedModalGroup.name}
+                        </p>
+                      </div>
+                    </div>
+
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        const g = selectedModalGroup;
+                        setSelectedModalGroup(null);
+                        onNavigateToBanco(g.specialty, g.tema, g.subfoco || g.foco);
+                      }}
+                      className="w-full sm:w-auto sm:min-w-[156px] whitespace-nowrap font-semibold text-xs shrink-0"
+                    >
+                      Explorar no Banco
+                    </Button>
+                  </div>
+                )}
+
+                {/* 3. Flashcards Direcionados */}
+                <div className="p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
-                      <Layers className="w-5 h-5" />
+                    <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 flex items-center justify-center shrink-0">
+                      <Layers className="w-4 h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h4 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
+                      <h4 className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
                         Flashcards de Fixação
                       </h4>
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs tabular-nums text-zinc-500 dark:text-zinc-400 mt-0.5">
-                        <span>{matchingFlashcardsCount} flashcards catalogados</span>
-                        <span>•</span>
-                        <span>Algoritmo FSRS</span>
-                      </div>
+                      <p className="text-[11px] tabular-nums text-zinc-500 dark:text-zinc-400">
+                        {matchingFlashcardsCount} flashcards · Algoritmo FSRS
+                      </p>
                     </div>
                   </div>
 
                   <Button
                     size="sm"
-                    variant="secondary"
+                    variant="outline"
+                    disabled={matchingFlashcardsCount === 0}
                     onClick={() => {
                       const g = selectedModalGroup;
                       setSelectedModalGroup(null);
                       handleOpenFlashcards(g.tema, g.foco, g.specialty);
                     }}
-                    className="h-9 w-full sm:w-auto sm:min-w-[176px] whitespace-nowrap font-bold text-xs text-purple-600 dark:text-purple-300 border-purple-500/30 hover:bg-purple-500/10 shrink-0 cursor-pointer"
+                    className="w-full sm:w-auto sm:min-w-[156px] whitespace-nowrap font-semibold text-xs shrink-0"
                   >
-                    Praticar Flashcards
+                    {matchingFlashcardsCount === 0 ? 'Sem flashcards' : 'Praticar Flashcards'}
                   </Button>
                 </div>
 
-                {/* Opção 3: Resumo Clínico Específico OU Materiais de Apoio Amplos */}
-                <div className="p-4 rounded-2xl bg-white dark:bg-[#18181b] border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
-                  <div className="flex min-w-0 flex-1 items-start gap-3">
-                    <div
-                      className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${
-                        recommendationInfo?.isDirect
-                          ? 'bg-sky-500/15 border-sky-500/30 text-sky-600 dark:text-sky-400'
-                          : 'bg-indigo-500/15 border-indigo-500/30 text-indigo-600 dark:text-indigo-400'
-                      }`}
-                    >
-                      {recommendationInfo?.isDirect ? (
-                        <BookOpen className="w-5 h-5" />
-                      ) : (
-                        <Layers className="w-5 h-5" />
-                      )}
+                {/* 4. Resumo Clínico ou Materiais */}
+                <div className="p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 flex items-center justify-center shrink-0">
+                      <BookOpen className="w-4 h-4" />
                     </div>
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <h4 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                          {recommendationInfo?.isDirect
-                            ? 'Resumo Clínico Oficial'
-                            : 'Materiais de Apoio'}
-                        </h4>
-                        {!recommendationInfo?.isDirect && (
-                          <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">
-                            Acervo Amplo
-                          </span>
-                        )}
-                      </div>
-
-                      {recommendationInfo?.isDirect ? (
-                        recommendationInfo.material ? (
-                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
-                            <span>{recommendationInfo.material.readTimeMinutes} min de leitura</span>
-                            <span>•</span>
-                            <span>{recommendationInfo.material.guidelineBadge || 'Diretriz Oficial'}</span>
-                          </div>
-                        ) : (
-                          <span className="text-xs text-zinc-500 dark:text-zinc-400 block">
-                            Revisão teórica aprofundada de {selectedModalGroup.name}
-                          </span>
-                        )
-                      ) : (
-                        <div className="space-y-1">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="px-2 py-0.5 rounded-md text-[11px] font-bold tabular-nums bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 inline-flex items-center gap-1">
-                              <Target className="w-3 h-3 text-rose-500 shrink-0" />
-                              {recommendationInfo?.errorCount} {recommendationInfo?.errorCount === 1 ? 'erro registrado' : 'erros registrados'}
-                            </span>
-                            <span className="text-xs font-medium text-zinc-600 dark:text-zinc-300">
-                              em <strong className="text-zinc-900 dark:text-zinc-100 font-bold">{recommendationInfo?.vulnerableTopic}</strong>
-                            </span>
-                          </div>
-                          <p className="text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-                            Direcionamento para materiais teóricos com foco no seu maior ponto cego.
-                          </p>
-                        </div>
-                      )}
+                    <div className="min-w-0 flex-1">
+                      <h4 className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                        {recommendationInfo?.isDirect ? 'Resumo Clínico Oficial' : 'Materiais de Apoio'}
+                      </h4>
+                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+                        {recommendationInfo?.isDirect
+                          ? recommendationInfo.material
+                            ? `${recommendationInfo.material.readTimeMinutes} min · ${recommendationInfo.material.guidelineBadge || 'Diretriz Oficial'}`
+                            : `Revisão teórica de ${selectedModalGroup.name}`
+                          : `${recommendationInfo?.errorCount ?? 0} ${(recommendationInfo?.errorCount ?? 0) === 1 ? 'erro' : 'erros'} em ${recommendationInfo?.vulnerableTopic}`}
+                      </p>
                     </div>
                   </div>
 
                   <Button
                     size="sm"
-                    variant="secondary"
+                    variant="outline"
                     onClick={() => {
                       const g = selectedModalGroup;
                       handleOpenRecommendedMaterials(g);
                     }}
-                    className={`h-9 w-full sm:w-auto sm:min-w-[176px] whitespace-nowrap font-bold text-xs shrink-0 cursor-pointer ${
-                      recommendationInfo?.isDirect
-                        ? 'text-sky-600 dark:text-sky-300 border-sky-500/30 hover:bg-sky-500/10'
-                        : 'text-indigo-600 dark:text-indigo-300 border-indigo-500/30 hover:bg-indigo-500/10'
-                    }`}
+                    className="w-full sm:w-auto sm:min-w-[156px] whitespace-nowrap font-semibold text-xs shrink-0"
                   >
                     {recommendationInfo?.isDirect ? (
                       'Abrir Resumo'

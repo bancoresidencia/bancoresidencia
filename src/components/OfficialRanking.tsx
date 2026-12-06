@@ -153,7 +153,7 @@ export function OfficialRanking({
     <div className="space-y-4 sm:space-y-6">
       <PageHeader
         title="Ranking"
-        icon={<Trophy className="size-5" strokeWidth={1.75} />}
+        icon={<Trophy className="size-5" />}
         actions={
           summary && (
             <div className="inline-flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-subtle)] px-3.5 py-2 sm:w-auto sm:justify-start">

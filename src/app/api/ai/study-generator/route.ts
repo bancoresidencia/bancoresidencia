@@ -6,7 +6,6 @@ import { medicalKnowledgeService, KnowledgeChunk } from '@/services/medicalKnowl
 import { guidelinesKnowledgeService } from '@/services/guidelinesKnowledgeService';
 import { verifyAdminSession } from '@/lib/supabase/adminAuth';
 import { sanitizePostgrestTerm, extractTrustedClientIpFromHeaders } from '@/utils/security';
-import { timingSafeEqualStrings } from '@/utils/serverCrypto';
 import { isAiRateLimited, AI_PROMPT_INJECTION_GUARD, sanitizeAiUntrustedInput, wrapUntrustedAiData } from '@/lib/aiProtection';
 import { FocusExamAnalytics } from '@/types/analytics';
 import { StudyMaterialItem } from '@/types/flashcards';
@@ -36,29 +35,20 @@ const PALETTE = ['#3B82F6', '#10B981', '#EC4899', '#8B5CF6', '#F59E0B', '#06B6D4
 
 export async function POST(req: NextRequest) {
   try {
-    // Blindagem Crítica: A geração de resumos permanentes via Vertex AI Pro é estritamente restrita a Administradores/Curadores ANTES de disparar a LLM!
+    // Blindagem Crítica: A geração de resumos permanentes via Vertex AI Pro é estritamente restrita a Administradores/Curadores autenticados (sem porta M2M paralela x-admin-key)
     const clientIp = extractTrustedClientIpFromHeaders(req.headers);
-    const adminKey = req.headers.get('x-admin-key');
-    const validAdminKey = process.env.ADMIN_M2M_TOKEN || process.env.ADMIN_API_KEY;
-    const isLegacyHeaderM2M = Boolean(adminKey && validAdminKey && timingSafeEqualStrings(adminKey, validAdminKey));
-
-    let actorId = 'm2m_admin';
-    let isM2M = isLegacyHeaderM2M;
-
-    if (!isLegacyHeaderM2M) {
-      const auth = await verifyAdminSession(req);
-      if (!auth.authorized) {
-        return NextResponse.json(
-          {
-            success: false,
-            error: auth.error || 'Acesso restrito exclusivamente a administradores e curadores médicos.'
-          },
-          { status: auth.status || 403 }
-        );
-      }
-      actorId = auth.user?.id || 'admin_session';
-      isM2M = Boolean(auth.isM2M);
+    const auth = await verifyAdminSession(req);
+    if (!auth.authorized) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: auth.error || 'Acesso restrito exclusivamente a administradores e curadores médicos.'
+        },
+        { status: auth.status || 403 }
+      );
     }
+    const actorId = auth.user?.id || 'admin_session';
+    const isM2M = Boolean(auth.isM2M);
 
     // Rate limit serverless-safe persistente no Supabase:
     // Protege contra Denial of Wallet em chamadas M2M automatizadas e administradores interativos

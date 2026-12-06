@@ -1,3 +1,13 @@
+import {
+  validateClinicalSchemeWidget,
+  validateClinicalScoreWidget,
+  validateDiffDiagnosisWidget,
+  type NormalizedClinicalScheme,
+  type NormalizedClinicalScore,
+  type NormalizedDiffDiagnosis,
+  type WidgetValidationResult
+} from './materialWidgetSchemas';
+
 export interface MaterialTocSubtopic {
   id: string;
   title: string;
@@ -24,7 +34,14 @@ export type MaterialBlock =
     }
   | { type: 'math-block'; expression: string }
   | { type: 'image'; alt: string; src: string }
-  | { type: 'widget'; lang: string; content: string }
+  | {
+      type: 'widget';
+      lang: string;
+      content: string;
+      parsedScore?: WidgetValidationResult<NormalizedClinicalScore>;
+      parsedDiff?: WidgetValidationResult<NormalizedDiffDiagnosis>;
+      parsedScheme?: WidgetValidationResult<NormalizedClinicalScheme>;
+    }
   | { type: 'divider' };
 
 export interface MaterialSection {
@@ -204,10 +221,20 @@ export function parseMaterialMarkdown(markdown: string): ParsedMaterialDocument 
         i += 1;
       }
       if (i < lines.length) i += 1;
+      const widgetLang = lang || 'text';
+      const widgetContent = codeLines.join('\n').trim();
       currentSection.blocks.push({
         type: 'widget',
-        lang: lang || 'text',
-        content: codeLines.join('\n').trim()
+        lang: widgetLang,
+        content: widgetContent,
+        parsedScore:
+          widgetLang === 'clinical-score' ? validateClinicalScoreWidget(widgetContent) : undefined,
+        parsedDiff:
+          widgetLang === 'diff-diagnosis' ? validateDiffDiagnosisWidget(widgetContent) : undefined,
+        parsedScheme:
+          widgetLang === 'clinical-scheme' || widgetLang === 'visual-scheme'
+            ? validateClinicalSchemeWidget(widgetContent)
+            : undefined
       });
       continue;
     }

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import {
@@ -63,6 +63,7 @@ import { useDashboardLayout } from '@/hooks/useDashboardLayout';
 import { DEFAULT_STATS_OVERVIEW_CARDS } from './dashboard/dashboardDefaults';
 import { FigmaCardWrapper } from './dashboard/FigmaCardWrapper';
 import { FigmaCustomizerBar } from './dashboard/FigmaCustomizerBar';
+import { PageHeader } from './ui/PageHeader';
 import { CompactMeter, CompactTrend, CompactHours } from './dashboard/CompactChart';
 import { aggregateChartSeries, ChartGranularity } from '@/utils/chartAggregation';
 import { CardCanvas } from './dashboard/CardCanvas';
@@ -1285,6 +1286,10 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
 
   return (
     <div className="space-y-6">
+      <PageHeader
+        title="Meu Desempenho"
+        icon={<BarChart3 className="w-5 h-5" />}
+      />
       {/* =========================================================================
           BARRA SUPERIOR: NAVEGAÇÃO DE ABAS + PERÍODO + FILTROS DE BANCAS
       ========================================================================== */}

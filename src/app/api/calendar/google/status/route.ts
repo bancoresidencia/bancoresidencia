@@ -1,20 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { verifyStudentSession } from '@/lib/supabase/studentAuth';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-export async function GET(_req: NextRequest) {
+export async function GET(req: NextRequest) {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-      error: authError
-    } = await supabase.auth.getUser();
-
-    if (authError || !user) {
+    const auth = await verifyStudentSession(req);
+    if (!auth.authorized || !auth.user) {
       return NextResponse.json({ connected: false });
     }
+    const user = auth.user;
+    const supabase = await createClient();
 
     const { data: integration } = await supabase
       .from('user_calendar_integrations')

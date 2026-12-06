@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { verifyAdminSession } from '@/lib/supabase/adminAuth';
 import { getSupabaseAdmin, isSupabaseAdminConfigured } from '@/lib/supabase/adminClient';
 import { recordAuditEvent } from '@/lib/audit';
+import { isPrivilegedRole } from '@/utils/security';
 
 export const dynamic = 'force-dynamic';
 
@@ -169,6 +170,18 @@ export async function POST(req: NextRequest) {
         );
       }
       console.warn('[AdminSubscription] Falha não bloqueante ao sincronizar assinatura em app_metadata:', metaErr);
+    }
+
+    // Se houve rebaixamento de papel privilegiado, tenta revogar imediatamente sessões/refresh tokens ativos
+    const wasPrivileged = isPrivilegedRole(currentProfile.role);
+    const isDowngrade =
+      action === 'set_role' &&
+      wasPrivileged &&
+      role &&
+      role !== currentProfile.role &&
+      (!isPrivilegedRole(role) || (currentProfile.role === 'admin' && role === 'curator'));
+    if (isDowngrade) {
+      await supabase.rpc('revoke_user_sessions', { p_user_id: userId }).then(() => undefined, () => undefined);
     }
 
     await recordAuditEvent({

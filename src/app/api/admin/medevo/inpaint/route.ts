@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import sharp from 'sharp';
 import { verifyAdminSession } from '@/lib/supabase/adminAuth';
+import { safeErrorMessage } from '@/utils/security';
 import { validateExternalImageUrl, safeFetchBufferWithLimit } from '@/utils/urlSecurity';
 
 export const dynamic = 'force-dynamic';
@@ -152,8 +153,10 @@ export async function GET(req: NextRequest) {
       }
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Erro no inpainting';
     console.error('Erro no preview de inpainting:', err);
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: safeErrorMessage(err, 'Erro no inpainting.') },
+      { status: 500 }
+    );
   }
 }

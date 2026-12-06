@@ -12,23 +12,18 @@ import {
 } from 'lucide-react';
 import { cn } from '@/components/ui/cn';
 import { UniversalRecurrenceStatsCard } from '@/components/study-material/UniversalRecurrenceStatsCard';
-import {
-  UniversalClinicalVisualScheme,
-  type VisualSchemeData
-} from '@/components/study-material/UniversalClinicalVisualScheme';
 import type { FocusExamAnalytics, RecurrenceSliceItem } from '@/types/analytics';
 import type { MaterialBlock } from '@/utils/materialMarkdownParser';
+import { RESERVED_WIDGET_LANGS } from '@/utils/materialWidgetSchemas';
 import { MaterialInlineText, MaterialMathBlock } from './MaterialInlineText';
-import {
-  MaterialClinicalScoreWidget,
-  MaterialDiffDiagnosisWidget,
-  type ClinicalScorePayload,
-  type DiffDiagnosisPayload
-} from './MaterialClinicalWidgets';
 import {
   MaterialClassificationExplorer,
   type ClassificationExplorerPayload
 } from './MaterialClassificationExplorer';
+import { MaterialClinicalScoreWidget } from './widgets/MaterialClinicalScoreWidget';
+import { MaterialDiffDiagnosisWidget } from './widgets/MaterialDiffDiagnosisWidget';
+import { MaterialClinicalSchemeWidget } from './widgets/MaterialClinicalSchemeWidget';
+import { MaterialWidgetErrorBoundary } from './widgets/MaterialWidgetErrorBoundary';
 
 interface MaterialMarkdownBlocksProps {
   sectionId: string;
@@ -36,6 +31,7 @@ interface MaterialMarkdownBlocksProps {
   focusTitle: string;
   recurrenceStats?: FocusExamAnalytics | null;
   onSelectSubfocus?: (subfocoName: string, banca: string) => void;
+  canInspectWidgetErrors?: boolean;
 }
 
 const CALLOUT_STYLES = {
@@ -123,13 +119,15 @@ function parseJsonSafe<T>(raw: string): T | null {
   }
 }
 
-export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
-  sectionId,
-  blocks,
-  focusTitle,
-  recurrenceStats,
-  onSelectSubfocus
-}) => {
+export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = React.memo(
+  function MaterialMarkdownBlocks({
+    sectionId,
+    blocks,
+    focusTitle,
+    recurrenceStats,
+    onSelectSubfocus,
+    canInspectWidgetErrors = false
+  }) {
   return (
     <div className="space-y-4">
       {blocks.map((block, idx) => {
@@ -389,34 +387,87 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
           }
 
           if (block.lang === 'clinical-scheme' || block.lang === 'visual-scheme') {
-            const parsed = parseJsonSafe<VisualSchemeData>(block.content);
-            if (parsed) {
+            if (block.parsedScheme?.ok) {
               return (
-                <div key={blockId} className="my-5">
-                  <UniversalClinicalVisualScheme
-                    type={parsed.type || ''}
-                    title={parsed.title}
-                    subtitle={parsed.subtitle}
-                    badge={parsed.badge}
-                    data={parsed.data || parsed}
-                  />
-                </div>
+                <MaterialWidgetErrorBoundary
+                  key={blockId}
+                  widgetLang={block.lang}
+                  canInspectErrors={canInspectWidgetErrors}
+                >
+                  <MaterialClinicalSchemeWidget data={block.parsedScheme.data} />
+                </MaterialWidgetErrorBoundary>
               );
             }
+            if (!canInspectWidgetErrors) return null;
+            return (
+              <div
+                key={blockId}
+                data-no-ink="true"
+                data-no-highlight="true"
+                className="my-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-900 dark:text-amber-200"
+              >
+                <strong>Widget inválido ({block.lang}):</strong>{' '}
+                {block.parsedScheme && !block.parsedScheme.ok
+                  ? block.parsedScheme.issues.join(' | ')
+                  : 'Falha ao validar esquema.'}
+              </div>
+            );
           }
 
           if (block.lang === 'diff-diagnosis') {
-            const parsed = parseJsonSafe<DiffDiagnosisPayload>(block.content);
-            if (parsed) {
-              return <MaterialDiffDiagnosisWidget key={blockId} data={parsed} />;
+            if (block.parsedDiff?.ok) {
+              return (
+                <MaterialWidgetErrorBoundary
+                  key={blockId}
+                  widgetLang={block.lang}
+                  canInspectErrors={canInspectWidgetErrors}
+                >
+                  <MaterialDiffDiagnosisWidget data={block.parsedDiff.data} />
+                </MaterialWidgetErrorBoundary>
+              );
             }
+            if (!canInspectWidgetErrors) return null;
+            return (
+              <div
+                key={blockId}
+                data-no-ink="true"
+                data-no-highlight="true"
+                className="my-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-900 dark:text-amber-200"
+              >
+                <strong>Widget inválido ({block.lang}):</strong>{' '}
+                {block.parsedDiff && !block.parsedDiff.ok
+                  ? block.parsedDiff.issues.join(' | ')
+                  : 'Falha ao validar diagnóstico diferencial.'}
+              </div>
+            );
           }
 
           if (block.lang === 'clinical-score') {
-            const parsed = parseJsonSafe<ClinicalScorePayload>(block.content);
-            if (parsed) {
-              return <MaterialClinicalScoreWidget key={blockId} data={parsed} />;
+            if (block.parsedScore?.ok) {
+              return (
+                <MaterialWidgetErrorBoundary
+                  key={blockId}
+                  widgetLang={block.lang}
+                  canInspectErrors={canInspectWidgetErrors}
+                >
+                  <MaterialClinicalScoreWidget data={block.parsedScore.data} />
+                </MaterialWidgetErrorBoundary>
+              );
             }
+            if (!canInspectWidgetErrors) return null;
+            return (
+              <div
+                key={blockId}
+                data-no-ink="true"
+                data-no-highlight="true"
+                className="my-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-900 dark:text-amber-200"
+              >
+                <strong>Widget inválido ({block.lang}):</strong>{' '}
+                {block.parsedScore && !block.parsedScore.ok
+                  ? block.parsedScore.issues.join(' | ')
+                  : 'Falha ao validar escore clínico.'}
+              </div>
+            );
           }
 
           if (block.lang === 'classification-explorer' || block.lang === 'interactive-staging') {
@@ -427,7 +478,11 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
           }
 
           // Blocos inline-questions / inline-flashcards são renderizados fora da camada de tinta
-          if (block.lang === 'inline-questions' || block.lang === 'inline-flashcards') {
+          if (
+            block.lang === 'inline-questions' ||
+            block.lang === 'inline-flashcards' ||
+            RESERVED_WIDGET_LANGS.has(block.lang)
+          ) {
             return null;
           }
 
@@ -446,4 +501,4 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
       })}
     </div>
   );
-};
+});

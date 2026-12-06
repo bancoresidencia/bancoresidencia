@@ -1,5 +1,5 @@
 import { INITIAL_STUDY_MATERIALS } from '@/data/studyMaterialsData';
-import { createClient } from '@/lib/supabase/server';
+import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
 import { sanitizePostgrestTerm } from '@/utils/security';
 import { getFocusRecurrenceForMaterial } from '@/services/materialRecurrenceAdapter';
 import {
@@ -45,7 +45,7 @@ interface RemoteMaterialDetailRow extends RemoteMaterialMetaRow {
 
 async function fetchPublishedMaterialMetadata(): Promise<RemoteMaterialMetaRow[]> {
   try {
-    const supabase = await createClient();
+    const supabase = getSupabaseAdmin();
     const { data, error } = await supabase
       .from('study_materials')
       .select(
@@ -236,9 +236,9 @@ export async function getMaterialDetailBySlug(slug: string): Promise<MaterialDet
   const prevFocus = node.prevSlug ? toNeighbor(index.bySlug.get(node.prevSlug)) : null;
   const nextFocus = node.nextSlug ? toNeighbor(index.bySlug.get(node.nextSlug)) : null;
 
-  // 1. Tenta carregar do Supabase (SSOT)
+  // 1. Tenta carregar do Supabase (SSOT via service_role — rota protegida por verifyStudentSession + paywall + watermark)
   try {
-    const supabase = await createClient();
+    const supabase = getSupabaseAdmin();
     const safeFocus = sanitizePostgrestTerm(node.foco);
     const orFilters = [`slug.eq.${node.slug}`, `focus_key.eq.${node.focusKey}`];
     if (safeFocus) {

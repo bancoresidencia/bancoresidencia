@@ -98,11 +98,20 @@ export async function verifyAdminSession(
             if (!tokenErr && tokenUser) {
               const { data: profile, error: profileErr } = await supabaseAdmin
                 .from('profiles')
-                .select('role')
+                .select('role, deleted_at')
                 .eq('id', tokenUser.id)
                 .maybeSingle();
 
               if (profileErr) throw profileErr;
+
+              if (profile?.deleted_at) {
+                return {
+                  authorized: false,
+                  code: 'FORBIDDEN',
+                  error: 'Conta administrativa pendente de exclusão LGPD.',
+                  status: 403
+                };
+              }
 
               if (!profile || !checkRole(profile.role)) {
                 return {

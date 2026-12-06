@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
-import { CalendarRange, Calendar as CalendarIcon, ListChecks } from 'lucide-react';
+import { Calendar as CalendarIcon, ListChecks } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import {
   UserStudySchedule,
@@ -447,21 +447,16 @@ export default function CronogramaPage() {
   }
 
   return (
-    <PageContainer className="animate-in fade-in duration-150">
+    <PageContainer>
       <PageHeader
         title="Cronograma"
-        subtitle={
-          schedule?.targetExam
-            ? `Planejamento direcionado para ${schedule.targetExam}`
-            : undefined
-        }
-        icon={<CalendarRange className="w-5 h-5" strokeWidth={1.75} />}
+        icon={<ListChecks className="w-5 h-5" />}
         actions={
           <div className="inline-flex items-center bg-zinc-100 dark:bg-[#18181b] p-1 rounded-xl border border-zinc-200/80 dark:border-zinc-800 w-full sm:w-auto">
             <button
               type="button"
               onClick={() => setActiveView('calendar')}
-              className={`flex-1 sm:flex-initial px-3.5 py-1.5 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+              className={`flex-1 sm:flex-initial h-8 px-3.5 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer ${
                 activeView === 'calendar'
                   ? 'bg-white dark:bg-[#121215] text-[var(--primary-color)] shadow-2xs font-bold'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
@@ -473,7 +468,7 @@ export default function CronogramaPage() {
             <button
               type="button"
               onClick={() => setActiveView('checklist')}
-              className={`flex-1 sm:flex-initial px-3.5 py-1.5 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+              className={`flex-1 sm:flex-initial h-8 px-3.5 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer ${
                 activeView === 'checklist'
                   ? 'bg-white dark:bg-[#121215] text-[var(--primary-color)] shadow-2xs font-bold'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'

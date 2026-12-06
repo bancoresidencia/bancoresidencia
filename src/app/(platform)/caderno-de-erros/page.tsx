@@ -3,6 +3,7 @@
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import { CadernoDeErros } from '@/components/CadernoDeErros';
+import { PageContainer } from '@/components/ui';
 import { useStudentData } from '@/context/StudentDataContext';
 
 export default function CadernoDeErrosPage() {
@@ -24,7 +25,7 @@ export default function CadernoDeErrosPage() {
   };
 
   return (
-    <div className="px-3 sm:px-6 py-3.5 sm:py-6 lg:p-8 max-w-7xl mx-auto space-y-4 sm:space-y-6 animate-in fade-in duration-200 min-w-0">
+    <PageContainer>
       <CadernoDeErros
         userAnswers={userAnswers}
         bookmarkedQuestionIds={bookmarkedQuestionIds}
@@ -33,6 +34,6 @@ export default function CadernoDeErrosPage() {
         onStartTreinoErros={handleStartTreinoErros}
         onNavigateToBanco={handleNavigateToBanco}
       />
-    </div>
+    </PageContainer>
   );
 }

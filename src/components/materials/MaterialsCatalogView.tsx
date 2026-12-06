@@ -277,7 +277,7 @@ export const MaterialsCatalogView: React.FC<MaterialsCatalogViewProps> = ({
     <div className="space-y-4 sm:space-y-5 min-w-0 max-w-full">
       <PageHeader
         title="Materiais"
-        icon={<BookOpen className="h-5 w-5" strokeWidth={1.75} />}
+        icon={<BookOpen className="h-5 w-5" />}
         actions={
           lastReadFocus ? (
             <Link

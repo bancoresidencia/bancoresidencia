@@ -152,7 +152,7 @@ export default function RankingPage() {
       <PageContainer>
         <PageHeader
           title="Ranking"
-          icon={<Trophy className="size-5" strokeWidth={1.75} />}
+          icon={<Trophy className="size-5" />}
         />
       </PageContainer>
     );

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { verifyAdminSession } from '@/lib/supabase/adminAuth';
 import { getSupabaseAdmin, isSupabaseAdminConfigured } from '@/lib/supabase/adminClient';
 import { recordAuditEvent } from '@/lib/audit';
-import { extractTrustedClientIpFromHeaders } from '@/utils/security';
+import { extractTrustedClientIpFromHeaders, safeErrorMessage } from '@/utils/security';
 import {
   findCanonicalQuestionByIdOrCode,
   updateCanonicalQuestion
@@ -105,7 +105,7 @@ export async function POST(req: NextRequest) {
     if (error) {
       console.error('[API Curadoria] Erro no Supabase update:', error);
       return NextResponse.json(
-        { success: false, error: error.message },
+        { success: false, error: safeErrorMessage(error, 'Falha ao atualizar gabarito no banco de dados.') },
         { status: 500 }
       );
     }

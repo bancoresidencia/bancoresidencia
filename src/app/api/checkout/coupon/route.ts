@@ -1,13 +1,19 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { verifyStudentSession } from '@/lib/supabase/studentAuth';
 import { validateBackendReferralCoupon } from '@/services/ambassadorService';
 import { isRateLimited } from '@/lib/rateLimiter';
 import { COUPON_RATE_LIMIT_USER_MAX, COUPON_RATE_LIMIT_WINDOW_S } from '@/utils/checkoutSecurity';
 
 export async function POST(request: Request) {
   try {
-    const { data: { user } } = await (await createClient()).auth.getUser();
-    if (!user) return NextResponse.json({ message: 'Entre na sua conta para aplicar um cupom.' }, { status: 401 });
+    const auth = await verifyStudentSession(request);
+    if (!auth.authorized || !auth.user) {
+      return NextResponse.json(
+        { message: auth.error || 'Entre na sua conta para aplicar um cupom.' },
+        { status: auth.status || 401 }
+      );
+    }
+    const user = auth.user;
     if (await isRateLimited('coupon_user', user.id, COUPON_RATE_LIMIT_USER_MAX, COUPON_RATE_LIMIT_WINDOW_S)) {
       return NextResponse.json(
         { message: 'Muitas consultas de cupom em pouco tempo. Aguarde um instante.' },

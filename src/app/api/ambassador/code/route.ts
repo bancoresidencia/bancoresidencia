@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyStudentSession } from '@/lib/supabase/studentAuth';
 import { updateUserReferralCode } from '@/services/ambassadorService';
+import { safeErrorMessage } from '@/utils/security';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,7 +39,7 @@ export async function POST(req: NextRequest) {
   } catch (err: unknown) {
     console.error('Erro ao atualizar código de indicação:', err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Falha ao atualizar código.', success: false },
+      { error: safeErrorMessage(err, 'Falha ao atualizar código.'), success: false },
       { status: 500 }
     );
   }

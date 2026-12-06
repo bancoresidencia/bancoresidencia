@@ -3,7 +3,7 @@
 import React, { Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FlashcardsView } from '@/components/FlashcardsView';
-import { DeferredSkeleton } from '@/components/ui';
+import { DeferredSkeleton, PageContainer } from '@/components/ui';
 import { FlashcardsOrResumosSkeleton } from '@/components/layout/PlatformTabSkeletons';
 
 function FlashcardsContent() {
@@ -32,7 +32,7 @@ function FlashcardsContent() {
 
 export default function FlashcardsPage() {
   return (
-    <div className="px-3 sm:px-6 py-3.5 sm:py-6 lg:p-8 max-w-7xl mx-auto space-y-4 sm:space-y-6 animate-in fade-in duration-200 min-w-0">
+    <PageContainer>
       <Suspense
         fallback={
           <DeferredSkeleton delayMs={150}>
@@ -42,6 +42,6 @@ export default function FlashcardsPage() {
       >
         <FlashcardsContent />
       </Suspense>
-    </div>
+    </PageContainer>
   );
 }

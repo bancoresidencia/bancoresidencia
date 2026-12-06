@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import {
@@ -3095,7 +3095,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                       </div>
 
                       {/* Título Conversacional Direto com o Nome do Aluno */}
-                      <h1 className="font-heading text-xl sm:text-[26px] font-extrabold tracking-[-0.028em] text-zinc-950 dark:text-white leading-tight break-words">
+                      <h1 className="ds-h1 break-words">
                         <span>{greeting.text}, </span>
                         <span
                           className="inline-block"
@@ -3111,7 +3111,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                       <div className="pt-2 flex flex-wrap items-center gap-2.5">
                         <Button
                           variant="primary"
-                          size="sm"
+                          size="md"
                           onClick={() => {
                             if (currentOfficialExam?.status === 'em_andamento') {
                               handleLaunchOfficialExam(
@@ -3124,7 +3124,7 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
                             }
                           }}
                           leftIcon={<Play className="w-3.5 h-3.5 fill-current" />}
-                          className="font-bold text-xs sm:text-sm px-4 py-2 shadow-xs hover:opacity-95 active:scale-[0.98] transition-all"
+                          className="font-bold text-xs sm:text-sm"
                           title={
                             currentOfficialExam?.status === 'em_andamento'
                               ? `Continuar prova: ${currentOfficialExam.institution} ${currentOfficialExam.year}`
@@ -3138,10 +3138,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
 
                         <Button
                           variant="outline"
-                          size="sm"
+                          size="md"
                           onClick={() => onNavigate('resumos')}
                           leftIcon={<BookOpen className="w-3.5 h-3.5" />}
-                          className="font-semibold text-xs px-3.5 py-2 bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 shadow-2xs"
+                          className="font-semibold text-xs sm:text-sm bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 shadow-2xs"
                           title="Acessar Materiais de Estudo"
                         >
                           Materiais
@@ -3149,10 +3149,10 @@ export const StudentHomeDashboard: React.FC<StudentHomeDashboardProps> = ({
 
                         <Button
                           variant="outline"
-                          size="sm"
+                          size="md"
                           onClick={() => onNavigate('flashcards')}
                           leftIcon={<Zap className="w-3.5 h-3.5" />}
-                          className="font-semibold text-xs px-3.5 py-2 bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 shadow-2xs"
+                          className="font-semibold text-xs sm:text-sm bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 shadow-2xs"
                           title="Acessar Flashcards"
                         >
                           Flashcards

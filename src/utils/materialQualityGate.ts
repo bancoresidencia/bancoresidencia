@@ -4,6 +4,11 @@ import type {
   ProducedSubmaterial
 } from '@/utils/materialProductionHelpers';
 import type { MaterialInlineBlock } from '@/types/materials';
+import {
+  validateClinicalSchemeWidget,
+  validateClinicalScoreWidget,
+  validateDiffDiagnosisWidget
+} from '@/utils/materialWidgetSchemas';
 
 export interface ProducedMaterialPackage {
   focusSlug: string;
@@ -186,6 +191,35 @@ export function auditProducedMaterialPackage(
   const callouts = pkg.summaryMarkdown.match(CALLOUT_RX) ?? [];
   if (callouts.length === 0) {
     warnings.push('Nenhum destaque pedagógico (Isso vai cair!, Importante!, Decore isso, Armadilha, Dica) encontrado.');
+  }
+
+  // 3.5. Validação SSOT de widgets clínicos, zero Mermaid e zero SVG sintético
+  if (/```mermaid\b/i.test(pkg.summaryMarkdown)) {
+    errors.push('Bloco Mermaid proibido detectado no resumo.');
+  }
+  if (/data:image\/svg\+xml/i.test(pkg.summaryMarkdown)) {
+    errors.push('SVG sintético inline (data:image/svg+xml) proibido detectado no resumo.');
+  }
+
+  const fenceRx = /```([a-z0-9-]+)\s*\n([\s\S]*?)```/gi;
+  let schemeCount = 0;
+  for (const m of pkg.summaryMarkdown.matchAll(fenceRx)) {
+    const lang = (m[1] || '').toLowerCase();
+    const body = (m[2] || '').trim();
+    if (lang === 'clinical-score') {
+      const res = validateClinicalScoreWidget(body, { enforceCanonicalRegistry: true });
+      if (!res.ok) errors.push(`clinical-score inválido: ${res.issues.join(' | ')}`);
+    } else if (lang === 'diff-diagnosis') {
+      const res = validateDiffDiagnosisWidget(body);
+      if (!res.ok) errors.push(`diff-diagnosis inválido: ${res.issues.join(' | ')}`);
+    } else if (lang === 'clinical-scheme' || lang === 'visual-scheme') {
+      schemeCount += 1;
+      const res = validateClinicalSchemeWidget(body);
+      if (!res.ok) errors.push(`clinical-scheme inválido: ${res.issues.join(' | ')}`);
+    }
+  }
+  if (schemeCount > 2) {
+    errors.push(`Excesso de esquemas visuais (${schemeCount} encontrados; máximo permitido: 2).`);
   }
 
   // 4. Flashcards (Essenciais vs Não Essenciais, zero dicas, classificação válida, zero bugs)

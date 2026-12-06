@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, {
   createContext,
@@ -9,6 +9,8 @@ import React, {
   useCallback,
   useMemo
 } from 'react';
+import { usePathname } from 'next/navigation';
+import { getPlatformPageTitle } from '@/utils/platformPageMeta';
 import {
   TimerStatus,
   StudyType,
@@ -56,6 +58,7 @@ const StudyTimerContext = createContext<StudyTimerContextType | undefined>(undef
 
 export const StudyTimerProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user } = useAuth();
+  const pathname = usePathname();
 
   // Estados fundamentais
   const [status, setStatus] = useState<TimerStatus>('idle');
@@ -604,7 +607,7 @@ export const StudyTimerProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
   // Sincronização em tempo real do título da aba (document.title)
   useEffect(() => {
-    const originalTitle = 'Hippocampus — Questões & Residência Médica';
+    const routeTitle = getPlatformPageTitle(pathname);
     const activeLabel =
       selectedTaxonomy.subfoco ||
       selectedTaxonomy.foco ||
@@ -617,13 +620,13 @@ export const StudyTimerProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     } else if (status === 'paused') {
       document.title = `❙❙ ${formatSecondsToShort(elapsedSeconds)} - ${activeLabel} | Hippocampus`;
     } else {
-      document.title = originalTitle;
+      document.title = routeTitle;
     }
 
     return () => {
-      document.title = originalTitle;
+      document.title = routeTitle;
     };
-  }, [status, elapsedSeconds, selectedTaxonomy]);
+  }, [status, elapsedSeconds, selectedTaxonomy, pathname]);
 
   // Iniciar Cronômetro (sempre do zero a cada sessão)
   const startTimer = useCallback(

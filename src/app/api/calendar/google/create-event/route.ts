@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { verifyStudentSession } from '@/lib/supabase/studentAuth';
+import { safeErrorMessage } from '@/utils/security';
 import {
   getValidGoogleAccessToken,
   createGoogleCalendarEvent
@@ -10,15 +11,11 @@ export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-      error: authError
-    } = await supabase.auth.getUser();
-
-    if (authError || !user) {
-      return NextResponse.json({ error: 'Não autorizado.' }, { status: 401 });
+    const auth = await verifyStudentSession(req);
+    if (!auth.authorized || !auth.user) {
+      return NextResponse.json({ error: auth.error || 'Não autorizado.' }, { status: auth.status || 401 });
     }
+    const user = auth.user;
 
     const body = await req.json();
     const { title, startTime, endTime, description, location, date } = body;
@@ -47,7 +44,7 @@ export async function POST(req: NextRequest) {
   } catch (err: unknown) {
     console.error('[GoogleCalendarCreateEvent] Erro:', err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Falha ao criar evento no Google Calendar.' },
+      { error: safeErrorMessage(err, 'Falha ao criar evento no Google Calendar.') },
       { status: 500 }
     );
   }

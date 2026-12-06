@@ -58,6 +58,7 @@ export const formatSubSubfocoDisplay = (ss: string): string => {
   return clean.trim();
 };
 import {
+  FileQuestion,
   Search,
   X,
   ChevronDown,
@@ -90,7 +91,7 @@ import {
   type FacetedHierarchyCountsResult
 } from '@/services/questionService';
 import { useTheme } from '@/context/ThemeContext';
-import { Button, Badge } from '@/components/ui';
+import { Button, Badge, PageHeader } from '@/components/ui';
 import { FolderBranchSelectorPopover } from './FolderBranchSelectorPopover';
 import {
   QuestionDistributionDrawer,
@@ -1170,13 +1171,27 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
   }, [filters]);
 
   return (
-    <div className="text-zinc-900 dark:text-zinc-100 flex flex-col flex-1 min-h-0 space-y-3.5 sm:space-y-4 font-sans select-none">
+    <div className="text-zinc-900 dark:text-zinc-100 flex flex-col flex-1 min-h-0 space-y-3 font-sans select-none">
+      <PageHeader
+        title="Banco de Questões"
+        icon={<FileQuestion className="w-5 h-5" />}
+        actions={
+          <Link
+            href="/listas"
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer shadow-2xs hover:border-[var(--primary-color)]/40"
+          >
+            <BookOpen className="w-3.5 h-3.5" style={{ color: accentConfig.primaryHex }} />
+            <span>Minhas Listas</span>
+          </Link>
+        }
+      />
+
       {/* =========================================================================
-          1. HEADER SUPERIOR / CARD PRINCIPAL (ESTILO IMAGEM 1)
+          1. HEADER SUPERIOR / CARD PRINCIPAL
          ========================================================================= */}
-      <div className="w-full bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)] px-3 sm:px-5 py-2.5 sm:py-3 rounded-2xl shadow-sm shrink-0 flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3 transition-colors">
-        {/* Lado Esquerdo: Modalidades no topo e Botões de Ação Rápida logo abaixo */}
-        <div className="flex flex-col gap-2 items-start w-full md:w-auto">
+      <div className="w-full bg-[var(--bg-card,#ffffff)] dark:bg-[var(--card,#121215)] border border-[var(--card-border,#e4e4e7)] dark:border-[var(--card-border,#27272a)] px-3 sm:px-4 py-2 rounded-2xl shadow-sm shrink-0 flex flex-col md:flex-row md:items-center justify-between gap-2.5 transition-colors">
+        {/* Lado Esquerdo: Modalidades */}
+        <div className="flex flex-col gap-1.5 items-start w-full md:w-auto">
           {/* Grupo de Modalidades */}
           <div className="flex items-center gap-1 p-0.5 rounded-xl bg-zinc-100 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800/80 w-full sm:w-auto overflow-x-auto no-scrollbar">
             <button
@@ -1234,17 +1249,6 @@ export const AdvancedQuestionFilters: React.FC<AdvancedQuestionFiltersProps> = (
             >
               Título de Especialista
             </button>
-          </div>
-
-          {/* Ação Rápida: Minhas Listas */}
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              href="/listas"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer shadow-2xs hover:border-[var(--primary-color)]/40"
-            >
-              <BookOpen className="w-3.5 h-3.5" style={{ color: accentConfig.primaryHex }} />
-              <span>Minhas Listas</span>
-            </Link>
           </div>
         </div>
 

@@ -1322,7 +1322,7 @@ Utilize o botão de prática abaixo para iniciar seu treino de memorização ati
 
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-heading text-lg sm:text-xl font-black text-zinc-900 dark:text-zinc-100 tracking-tight">
+                <h1 className="ds-h1">
                   {mode === 'flashcards' ? 'Flashcards' : 'Resumos Clínicos'}
                 </h1>
                 <Badge variant="destructive" size="sm" className="uppercase tracking-wider">

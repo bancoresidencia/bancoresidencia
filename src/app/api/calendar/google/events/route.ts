@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { verifyStudentSession } from '@/lib/supabase/studentAuth';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
 import { safeErrorMessage } from '@/utils/security';
 import {
@@ -12,15 +12,11 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(req: NextRequest) {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-      error: authError
-    } = await supabase.auth.getUser();
-
-    if (authError || !user) {
-      return NextResponse.json({ error: 'Não autorizado.' }, { status: 401 });
+    const auth = await verifyStudentSession(req);
+    if (!auth.authorized || !auth.user) {
+      return NextResponse.json({ error: auth.error || 'Não autorizado.' }, { status: auth.status || 401 });
     }
+    const user = auth.user;
 
     // 1. Obtém token sempre válido (renovando com refresh_token nos bastidores se expirado)
     let accessToken: string;

@@ -104,7 +104,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
       const supabase = createClient();
       const redirectTo =
         typeof window !== 'undefined'
-          ? `${window.location.origin}/auth/callback?next=/configuracoes`
+          ? `${window.location.origin}/auth/callback?next=/redefinir-senha`
           : undefined;
       const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, { redirectTo });
       if (error) {

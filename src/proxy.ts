@@ -84,6 +84,7 @@ const PROTECTED_PLATFORM_ROUTES: readonly string[] = [
   '/desempenho',
   '/flashcards',
   '/listas',
+  '/mapas',
   '/materiais',
   '/provas',
   '/questoes',
@@ -263,13 +264,20 @@ export async function proxy(request: NextRequest) {
     // Fonte única da verdade: consultar sempre public.profiles (revogação imediata; nunca confiar em user_metadata nem em app_metadata cacheado no JWT)
     const { data: profile, error: profileErr } = await supabase
       .from('profiles')
-      .select('role')
+      .select('role, deleted_at')
       .eq('id', user.id)
       .maybeSingle();
 
     if (profileErr || !profile || !isPrivilegedRole(profile.role)) {
       return NextResponse.json(
         { success: false, error: 'Acesso negado: privilégios de administrador ou curador necessários.' },
+        { status: 403 }
+      );
+    }
+
+    if (profile.deleted_at) {
+      return NextResponse.json(
+        { success: false, error: 'Conta administrativa pendente de exclusão LGPD.' },
         { status: 403 }
       );
     }
@@ -302,7 +310,7 @@ export async function proxy(request: NextRequest) {
 
     const { data: profile, error } = await supabase
       .from('profiles')
-      .select('role')
+      .select('role, deleted_at')
       .eq('id', user.id)
       .maybeSingle();
 
@@ -310,6 +318,13 @@ export async function proxy(request: NextRequest) {
       const url = request.nextUrl.clone();
       url.pathname = '/';
       url.searchParams.set('error', 'unauthorized_admin');
+      return NextResponse.redirect(url);
+    }
+
+    if (profile?.deleted_at) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/reativar-conta';
+      url.search = '';
       return NextResponse.redirect(url);
     }
   }

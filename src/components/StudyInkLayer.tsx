@@ -1368,16 +1368,16 @@ function Editor({
                 bottom: selBox.minY < 50 ? undefined : 'calc(100% + 8px)',
                 top: selBox.minY < 50 ? 'calc(100% + 8px)' : undefined
               }}
-              className="absolute left-1/2 -translate-x-1/2 bg-zinc-950/95 border border-zinc-700/80 text-zinc-100 rounded-2xl p-1.5 shadow-2xl backdrop-blur-xl flex items-center gap-1.5 text-xs font-medium z-[12] whitespace-nowrap animate-in fade-in zoom-in-95"
+              className="absolute left-1/2 -translate-x-1/2 bg-[var(--bg-card)]/95 border border-[var(--card-border)] text-[var(--fg-primary)] rounded-2xl p-1.5 shadow-xl dark:shadow-2xl backdrop-blur-xl flex items-center gap-1.5 text-xs font-medium z-[12] whitespace-nowrap animate-in fade-in zoom-in-95"
             >
-              <div className="flex items-center gap-1 pl-1 pr-1.5 border-r border-zinc-800">
+              <div className="flex items-center gap-1 pl-1 pr-1.5 border-r border-[var(--card-border)]">
                 {COLOR_PRESETS.map((c) => (
                   <button
                     key={c.value}
                     type="button"
                     onClick={() => changeSelectionColor(c.value)}
                     title={`Mudar cor da seleção para ${c.name}`}
-                    className={`w-5 h-5 rounded-full transition-transform hover:scale-125 cursor-pointer ${c.border ?? ''} ${c.bg ?? 'bg-emerald-500'}`}
+                    className={`w-5 h-5 rounded-full transition-transform hover:scale-125 cursor-pointer border ${c.border ?? 'border-transparent'} ${c.bg ?? 'bg-[var(--primary-color)]'}`}
                   />
                 ))}
               </div>
@@ -1386,7 +1386,7 @@ function Editor({
                 type="button"
                 onClick={duplicateSelection}
                 title="Duplicar traços selecionados"
-                className="p-1 hover:bg-zinc-800 text-zinc-300 hover:text-white rounded-lg transition-colors cursor-pointer"
+                className="p-1 hover:bg-[var(--bg-input)] text-[var(--fg-muted)] hover:text-[var(--fg-primary)] rounded-lg transition-colors cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
               </button>
@@ -1395,7 +1395,7 @@ function Editor({
                 type="button"
                 onClick={deleteSelection}
                 title="Excluir traços selecionados"
-                className="p-1 hover:bg-rose-950/40 text-zinc-400 hover:text-rose-400 rounded-lg transition-colors cursor-pointer"
+                className="p-1 hover:bg-rose-500/10 text-[var(--fg-muted)] hover:text-rose-600 dark:hover:text-rose-400 rounded-lg transition-colors cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -1404,7 +1404,7 @@ function Editor({
                 type="button"
                 onClick={() => setSelection([])}
                 title="Fechar seleção"
-                className="p-1 hover:bg-zinc-800 text-zinc-400 hover:text-white rounded-lg transition-colors cursor-pointer"
+                className="p-1 hover:bg-[var(--bg-input)] text-[var(--fg-muted)] hover:text-[var(--fg-primary)] rounded-lg transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>

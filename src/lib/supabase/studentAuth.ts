@@ -22,10 +22,13 @@ async function isAccountSoftDeleted(userId: string): Promise<boolean> {
       .select('deleted_at')
       .eq('id', userId)
       .maybeSingle();
-    if (error) return false;
+    if (error) {
+      // Fail-closed em produção: impede que erro transitório de banco libere conta em exclusão LGPD
+      return process.env.NODE_ENV === 'production';
+    }
     return Boolean(data?.deleted_at);
   } catch {
-    return false;
+    return process.env.NODE_ENV === 'production';
   }
 }
 

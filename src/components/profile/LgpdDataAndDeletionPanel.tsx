@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { LEGAL_ENTITY, LEGAL_VERSIONS } from '@/config/legal';
+import { createClient } from '@/lib/supabase/client';
 
 export function LgpdDataAndDeletionPanel() {
   const router = useRouter();
@@ -21,7 +22,29 @@ export function LgpdDataAndDeletionPanel() {
   const [deleting, setDeleting] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [confirmInput, setConfirmInput] = useState('');
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [requiresPasswordReauth, setRequiresPasswordReauth] = useState(true);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  useEffect(() => {
+    if (!showDeleteModal) return;
+    let active = true;
+    const supabase = createClient();
+    void supabase.auth.getUser().then(({ data }) => {
+      if (!active) return;
+      const authUser = data.user;
+      const providers = Array.isArray(authUser?.app_metadata?.providers)
+        ? (authUser.app_metadata.providers as string[])
+        : [];
+      const hasEmail =
+        providers.includes('email') ||
+        Boolean(authUser?.identities?.some((identity) => identity.provider === 'email'));
+      setRequiresPasswordReauth(hasEmail);
+    });
+    return () => {
+      active = false;
+    };
+  }, [showDeleteModal]);
 
   async function handleExportData() {
     setFeedback(null);
@@ -61,6 +84,10 @@ export function LgpdDataAndDeletionPanel() {
       setFeedback({ type: 'error', text: 'Digite EXCLUIR para confirmar a solicitação.' });
       return;
     }
+    if (requiresPasswordReauth && !currentPassword) {
+      setFeedback({ type: 'error', text: 'Informe sua senha atual para confirmar a exclusão da conta.' });
+      return;
+    }
 
     setFeedback(null);
     setDeleting(true);
@@ -68,7 +95,10 @@ export function LgpdDataAndDeletionPanel() {
       const res = await fetch('/api/account/delete', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ confirmText: confirmInput.trim().toUpperCase() }),
+        body: JSON.stringify({
+          confirmText: confirmInput.trim().toUpperCase(),
+          ...(requiresPasswordReauth ? { currentPassword } : {}),
+        }),
       });
       const data = (await res.json().catch(() => ({}))) as {
         success?: boolean;
@@ -192,6 +222,7 @@ export function LgpdDataAndDeletionPanel() {
           type="button"
           onClick={() => {
             setConfirmInput('');
+            setCurrentPassword('');
             setFeedback(null);
             setShowDeleteModal(true);
           }}
@@ -248,6 +279,27 @@ export function LgpdDataAndDeletionPanel() {
               className="w-full px-3.5 py-2.5 text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl text-zinc-900 dark:text-white focus:outline-hidden focus:border-rose-500"
             />
 
+            {requiresPasswordReauth && (
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="delete-account-current-password"
+                  className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                >
+                  Confirme sua senha atual
+                </label>
+                <input
+                  id="delete-account-current-password"
+                  type="password"
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                  placeholder="Digite sua senha atual"
+                  autoComplete="current-password"
+                  required
+                  className="w-full px-3.5 py-2.5 text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl text-zinc-900 dark:text-white focus:outline-hidden focus:border-rose-500"
+                />
+              </div>
+            )}
+
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 type="button"
@@ -258,7 +310,11 @@ export function LgpdDataAndDeletionPanel() {
               </button>
               <button
                 type="submit"
-                disabled={deleting || confirmInput.trim().toUpperCase() !== 'EXCLUIR'}
+                disabled={
+                  deleting ||
+                  confirmInput.trim().toUpperCase() !== 'EXCLUIR' ||
+                  (requiresPasswordReauth && !currentPassword)
+                }
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
               >
                 {deleting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}

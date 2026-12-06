@@ -3,6 +3,7 @@
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import { AgendaView } from '@/components/AgendaView';
+import { PageContainer } from '@/components/ui';
 
 export default function AgendaPage() {
   const router = useRouter();
@@ -28,13 +29,13 @@ export default function AgendaPage() {
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6 animate-in fade-in duration-200">
+    <PageContainer>
       <AgendaView
         onNavigateToBanco={handleNavigateToBanco}
         onNavigateToFlashcards={handleNavigateToFlashcards}
         onNavigateToCadernoErros={handleNavigateToCadernoErros}
         onNavigateToSimulados={handleNavigateToSimulados}
       />
-    </div>
+    </PageContainer>
   );
 }

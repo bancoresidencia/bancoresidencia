@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import {
   BookOpen,
+  FileText,
   Search,
   Building2,
   ArrowLeft,
@@ -11,6 +12,7 @@ import {
   X
 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
+import { PageHeader } from '@/components/ui';
 import {
   OfficialExamModalityKey,
   OfficialInstitution,
@@ -188,28 +190,12 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
   };
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
-      {/* 1. CABEÇALHO BENTO CARD UNIFICADO */}
-      <div className="bento-card bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-7 shadow-xs space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <div
-              className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-xs"
-              style={{
-                backgroundColor: accentConfig.bgRgba,
-                color: accentConfig.primaryHex
-              }}
-            >
-              <BookOpen className="w-6 h-6" />
-            </div>
-            <div>
-              <h1 className="font-heading text-xl sm:text-2xl font-black text-zinc-900 dark:text-white tracking-tight">
-                Provas Oficiais na Íntegra
-              </h1>
-            </div>
-          </div>
-
-          {/* Badges de Métricas Globais com Alto Contraste no Modo Escuro */}
+    <div className="space-y-6">
+      {/* 1. CABEÇALHO UNIFICADO */}
+      <PageHeader
+        title="Provas Oficiais na Íntegra"
+        icon={<FileText className="w-5 h-5" />}
+        actions={
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/80">
               {catalogStats.totalInstitutions} Instituições
@@ -218,10 +204,12 @@ export const OfficialExams: React.FC<OfficialExamsProps> = ({ onStartExam }) => 
               {catalogStats.totalExams.toLocaleString('pt-BR')} Cadernos
             </span>
           </div>
-        </div>
+        }
+      />
 
-        {/* 2. ABAS DE MODALIDADE ESTILO PILL */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-zinc-100 dark:border-zinc-800/60">
+      {/* 2. ABAS DE MODALIDADE ESTILO PILL */}
+      <div className="bento-card bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-4 sm:p-5 shadow-xs">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {modalities.map((m) => {
             const isSelected = selectedModality === m.id;
             return (

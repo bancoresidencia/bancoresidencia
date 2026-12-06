@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import catalogData from '@/data/medicalKnowledgeCatalog.json';
 import { verifyAdminSession } from '@/lib/supabase/adminAuth';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
+import { safeErrorMessage } from '@/utils/security';
 
 export const dynamic = 'force-dynamic';
 
@@ -149,8 +150,10 @@ export async function GET(req: NextRequest) {
       }
     );
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Erro interno do servidor';
     console.error('[API Knowledge Book] Exceção:', err);
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: safeErrorMessage(err, 'Erro interno do servidor.') },
+      { status: 500 }
+    );
   }
 }

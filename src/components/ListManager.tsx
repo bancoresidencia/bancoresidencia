@@ -20,6 +20,7 @@ import { Folder, QuestionList, AdvancedFilterState } from '@/types';
 import { AdvancedQuestionFilters } from './AdvancedQuestionFilters';
 import { useTheme } from '@/context/ThemeContext';
 import { fetchStudyQuestionsCount } from '@/services/studyQuestionClient';
+import { Button, PageHeader } from '@/components/ui';
 
 interface ListManagerProps {
   folders: Folder[];
@@ -175,38 +176,36 @@ export const ListManager: React.FC<ListManagerProps> = ({
   return (
     <div className="space-y-6">
       {/* Barra de Título e Botões de Ação */}
-      <div className="bg-white dark:bg-[var(--bg-card)] border border-zinc-200 dark:border-zinc-800/80 p-6 rounded-2xl shadow-sm flex flex-wrap items-center justify-between gap-4">
-        <h2 className="font-heading text-lg font-bold text-zinc-900 dark:text-white">
-          Listas de Questões e Pastas
-        </h2>
-
-        <div className="flex items-center gap-2.5">
-          <button
-            onClick={() => {
-              setFolderParentId(selectedFolderId);
-              setIsCreatingFolder(true);
-            }}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-bold transition-all cursor-pointer shadow-xs"
-          >
-            <FolderPlus className="w-4 h-4" style={{ color: accentConfig.primaryHex }} />
-            <span>Nova Pasta</span>
-          </button>
-          <button
-            onClick={() => {
-              setListFolderId(selectedFolderId);
-              setIsCreatingList(true);
-            }}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-white text-xs font-bold transition-all cursor-pointer shadow-sm hover:scale-102 active:scale-98"
-            style={{
-              backgroundColor: accentConfig.primaryHex,
-              boxShadow: `0 6px 15px -3px ${accentConfig.bgRgba}`
-            }}
-          >
-            <Plus className="w-4 h-4" />
-            <span>Criar Nova Lista</span>
-          </button>
-        </div>
-      </div>
+      <PageHeader
+        title="Listas & Pastas"
+        icon={<FolderIcon className="w-5 h-5" />}
+        actions={
+          <div className="flex items-center gap-2.5">
+            <Button
+              variant="secondary"
+              size="md"
+              onClick={() => {
+                setFolderParentId(selectedFolderId);
+                setIsCreatingFolder(true);
+              }}
+              leftIcon={<FolderPlus className="w-4 h-4" style={{ color: accentConfig.primaryHex }} />}
+            >
+              Nova Pasta
+            </Button>
+            <Button
+              variant="primary"
+              size="md"
+              onClick={() => {
+                setListFolderId(selectedFolderId);
+                setIsCreatingList(true);
+              }}
+              leftIcon={<Plus className="w-4 h-4" />}
+            >
+              Criar Nova Lista
+            </Button>
+          </div>
+        }
+      />
 
       {/* Modal / Formulário: Nova Pasta */}
       {isCreatingFolder && (

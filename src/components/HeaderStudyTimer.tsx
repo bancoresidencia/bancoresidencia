@@ -101,12 +101,12 @@ export const HeaderStudyTimer: React.FC = () => {
       <div ref={containerRef} className="relative flex items-center shrink-0 min-w-0 max-w-full">
         {/* ── ESTADO 1: INATIVO (SELEÇÃO + BOTÃO INICIAR) ── */}
         {status === 'idle' && (
-          <div className="flex items-center gap-1 sm:gap-1.5 bg-zinc-100/80 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-0.5 sm:p-1 shadow-2xs touch-manipulation">
+          <div className="flex items-center gap-1 sm:gap-1.5 bg-zinc-100/80 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-0.5 sm:px-1.5 sm:h-9 shadow-2xs touch-manipulation">
             {/* Seletor com Busca por Digitação */}
             <button
               type="button"
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="px-1.5 sm:px-2.5 py-1.5 min-h-[34px] text-xs font-semibold rounded-xl text-zinc-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition-colors flex items-center gap-1 sm:gap-1.5 max-w-[84px] sm:max-w-[200px] truncate cursor-pointer touch-manipulation"
+              className="px-1.5 sm:px-2 h-7 text-xs font-semibold rounded-xl text-zinc-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition-colors flex items-center gap-1 sm:gap-1.5 max-w-[84px] sm:max-w-[200px] truncate cursor-pointer touch-manipulation"
               title={currentTopicDisplay ? `Matéria selecionada: ${selectedTaxonomy.rawLabel || currentTopicDisplay}` : 'Escolha o assunto'}
             >
               <BookOpen className="w-3.5 h-3.5 text-[var(--primary-color)] shrink-0" />
@@ -116,8 +116,8 @@ export const HeaderStudyTimer: React.FC = () => {
               <ChevronDown className="w-3 h-3 text-zinc-400 shrink-0" />
             </button>
 
-            {/* Display Estático "00:00:00" na Fonte Inter */}
-            <span className="hidden md:inline-block font-[var(--font-inter)] text-xs font-bold tabular-nums tracking-tight text-zinc-500 dark:text-zinc-400 px-1">
+            {/* Display Estático Discreto "00:00:00" na Fonte Inter */}
+            <span className="hidden md:inline-block font-[var(--font-inter)] text-[11px] font-medium tabular-nums tracking-tight text-zinc-400 dark:text-zinc-500 px-1">
               00:00:00
             </span>
 
@@ -125,7 +125,7 @@ export const HeaderStudyTimer: React.FC = () => {
             <button
               type="button"
               onClick={() => startTimer()}
-              className="w-8 h-8 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white flex items-center justify-center transition-all shadow-xs cursor-pointer active:scale-95 touch-manipulation shrink-0"
+              className="w-7 h-7 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white flex items-center justify-center transition-all shadow-xs cursor-pointer active:scale-95 touch-manipulation shrink-0"
               title="Iniciar contagem de estudo"
               aria-label="Iniciar contagem de estudo"
             >

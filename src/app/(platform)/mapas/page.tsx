@@ -254,8 +254,7 @@ export default function MapasPage() {
       <PageContainer>
         <PageHeader
           title="Mapas de Recorrência"
-          subtitle="Investigue exatamente o que mais cai na prova que você vai prestar"
-          icon={<Compass className="w-5 h-5" strokeWidth={1.75} />}
+          icon={<Compass className="w-5 h-5" />}
         />
         <Card className="p-5 sm:p-6 max-w-2xl space-y-4">
           <div className="flex items-start gap-3">
@@ -299,8 +298,7 @@ export default function MapasPage() {
     <PageContainer>
       <PageHeader
         title="Mapas de Recorrência"
-        subtitle="Raio-X tático da sua prova-alvo em 5 níveis, mapa de calor por período e bancas similares"
-        icon={<Compass className="w-5 h-5" strokeWidth={1.75} />}
+        icon={<Compass className="w-5 h-5" />}
       />
 
       {errorMsg && (
@@ -342,7 +340,7 @@ export default function MapasPage() {
                 key={preset.id}
                 type="button"
                 onClick={() => setPeriodPreset(preset.id)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
+                className={`h-8 px-3 rounded-lg text-xs font-medium transition-all active:scale-[0.98] cursor-pointer ${
                   periodPreset === preset.id
                     ? 'bg-[var(--primary-color)] text-[var(--primary-contrast)]'
                     : 'bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700'

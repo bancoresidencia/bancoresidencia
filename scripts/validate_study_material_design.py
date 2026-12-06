@@ -51,7 +51,7 @@ FORBIDDEN_PLACEHOLDER = re.compile(
     r'(dados em breve|estatísticas em apuração|em homologação|TBD|TODO|FIXME|PLACEHOLDER)',
     re.IGNORECASE
 )
-HTML_UNSAFE_OPERATORS = re.compile(r'(?<![&a-z])<\s*\d|(?<![&a-z])>\s*\d')  # < 5000, > 38°C sem escape
+HTML_UNSAFE_OPERATORS = re.compile(r'<\s*(?:script|iframe|object|embed)\b|on\w+\s*=', re.IGNORECASE)
 CTA_PATTERN = re.compile(r'(resolver|praticar|treinar).{0,60}(questão|questões|banco)', re.IGNORECASE)
 EXAM_STATS_TOKENS = {'exam-stats', 'recurrenceStats', 'focus_exam_analytics', 'UniversalRecurrenceStatsCard'}
 

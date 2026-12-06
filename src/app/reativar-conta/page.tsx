@@ -18,7 +18,13 @@ function ReactivateContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { logout } = useAuth();
-  const token = searchParams.get('token')?.trim() || '';
+  const [token] = useState(() => searchParams.get('token')?.trim() || '');
+
+  useEffect(() => {
+    if (token && typeof window !== 'undefined' && window.location.search.includes('token=')) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  }, [token]);
 
   const [loading, setLoading] = useState(!token);
   const [submitting, setSubmitting] = useState(false);

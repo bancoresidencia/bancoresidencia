@@ -1,6 +1,6 @@
 import nodeCrypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { verifyStudentSession } from '@/lib/supabase/studentAuth';
 import { getPaymentService } from '@/lib/mercadopago';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
 import { isPlanId } from '@/config/plans';
@@ -22,16 +22,15 @@ import { checkoutOrderId } from '@/utils/checkoutOrderId';
 
 export async function POST(req: NextRequest) {
   try {
-    // 1. Validar autenticação do usuário
-    const supabase = await createClient();
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
-
-    if (authError || !user) {
+    // 1. Validar autenticação do usuário e bloqueio de conta em exclusão LGPD
+    const auth = await verifyStudentSession(req);
+    if (!auth.authorized || !auth.user) {
       return NextResponse.json(
-        { error: 'Usuário não autenticado. Faça login para continuar.' },
-        { status: 401 }
+        { error: auth.error || 'Usuário não autenticado. Faça login para continuar.' },
+        { status: auth.status || 401 }
       );
     }
+    const user = auth.user;
 
     // 1.1 Blindagem anti-card-testing: rate limiting persistente por usuário e por IP (fallback em memória, nunca fail-open)
     const clientIp = extractTrustedClientIp(req);

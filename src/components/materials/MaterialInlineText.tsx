@@ -19,46 +19,55 @@ function escapeHtmlFallback(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
+const MAX_KATEX_EXPR_LENGTH = 1000;
+
 function renderKatexHtml(expression: string, displayMode: boolean): string {
+  if (expression.length > MAX_KATEX_EXPR_LENGTH) {
+    return escapeHtmlFallback(expression);
+  }
   try {
     return katex.renderToString(expression, {
       displayMode,
       throwOnError: false,
       strict: false,
-      trust: false
+      trust: false,
+      maxSize: 100,
+      maxExpand: 100
     });
   } catch {
     return escapeHtmlFallback(expression);
   }
 }
 
-export const MaterialMathBlock: React.FC<{ expression: string }> = ({ expression }) => {
-  const simplified = !expression.includes('=')
-    ? simplifySimpleLatexToUnicode(expression)
-    : null;
-  if (simplified) {
+export const MaterialMathBlock: React.FC<{ expression: string }> = React.memo(
+  function MaterialMathBlock({ expression }) {
+    const simplified = !expression.includes('=')
+      ? simplifySimpleLatexToUnicode(expression)
+      : null;
+    if (simplified) {
+      return (
+        <div className="my-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-zinc-900/70 px-4 py-3 text-center">
+          <span className="font-semibold text-base tracking-tight text-zinc-900 dark:text-zinc-100 tabular-nums">
+            {simplified}
+          </span>
+        </div>
+      );
+    }
+    const html = renderKatexHtml(expression, true);
     return (
-      <div className="my-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-zinc-900/70 px-4 py-3 text-center">
-        <span className="font-semibold text-base tracking-tight text-zinc-900 dark:text-zinc-100 tabular-nums">
-          {simplified}
-        </span>
-      </div>
+      <div
+        className="my-4 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-zinc-900/70 px-4 py-3.5 text-center"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
     );
   }
-  const html = renderKatexHtml(expression, true);
-  return (
-    <div
-      className="my-4 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-zinc-900/70 px-4 py-3.5 text-center"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
-};
+);
 
-// Tokeniza $$...$$, $...$, \(...\), ***...***, **...** (suportando *itálico* interno), *...* e `...`
+// Tokeniza $$...$$, $...$, \(...\) (com parênteses internos), ***...***, **...**, *...* e `...`
 const INLINE_TOKEN_REGEX =
-  /(\$\$[^$\n]+\$\$|\$[^$\n]+\$|\\\([^)]+\\\)|\*\*\*[^*\n]+\*\*\*|\*\*(?:[^*\n]|\*(?!\*))+\*\*|\*[^*\n]+\*|`[^`\n]+`)/g;
+  /(\$\$[^$\n]+\$\$|\$[^$\n]+\$|\\\((?:[^\\]|\\(?!\)))+\\\)|\*\*\*[^*\n]+\*\*\*|\*\*(?:[^*\n]|\*(?!\*))+\*\*|\*[^*\n]+\*|`[^`\n]+`)/g;
 
-export const MaterialInlineText: React.FC<MaterialInlineTextProps> = ({ text, depth = 0 }) => {
+const MaterialInlineTextInner: React.FC<MaterialInlineTextProps> = ({ text, depth = 0 }) => {
   if (!text) return null;
   if (depth > 4) return <>{text}</>;
 
@@ -161,3 +170,5 @@ export const MaterialInlineText: React.FC<MaterialInlineTextProps> = ({ text, de
     </>
   );
 };
+
+export const MaterialInlineText = React.memo(MaterialInlineTextInner);

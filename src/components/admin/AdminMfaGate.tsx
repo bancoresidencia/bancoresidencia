@@ -6,7 +6,7 @@ import { AlertCircle, Check, Copy, KeyRound, Lock, ShieldCheck } from 'lucide-re
 import { createClient } from '@/lib/supabase/client';
 import { HippocampusLoading } from '@/components/HippocampusLoading';
 
-type GateStatus = 'checking' | 'verified' | 'challenge' | 'enroll' | 'error';
+type GateStatus = 'checking' | 'verified' | 'challenge' | 'reauth' | 'enroll' | 'error';
 
 interface EnrollmentData {
   factorId: string;
@@ -19,6 +19,8 @@ export function AdminMfaGate({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<GateStatus>('checking');
   const [factorId, setFactorId] = useState<string>('');
   const [enrollment, setEnrollment] = useState<EnrollmentData | null>(null);
+  const [reauthEmail, setReauthEmail] = useState<string | null>(null);
+  const [reauthPassword, setReauthPassword] = useState('');
   const [code, setCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -55,39 +57,90 @@ export function AdminMfaGate({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      // Remove eventuais fatores TOTP incompletos de tentativas anteriores antes de criar um novo QR Code
-      const unverifiedTotps = (factorsData?.all || []).filter(
-        (f) => f.factor_type === 'totp' && f.status === 'unverified'
-      );
-      for (const stale of unverifiedTotps) {
-        await supabase.auth.mfa.unenroll({ factorId: stale.id });
-      }
+      // Exige reautenticação explícita (senha atual) antes de inscrever o primeiro fator 2FA (impede sequestro por sessão AAL1 comprometida)
+      const { data: userData } = await supabase.auth.getUser();
+      const currentUser = userData?.user;
+      const providers = Array.isArray(currentUser?.app_metadata?.providers)
+        ? (currentUser.app_metadata.providers as string[])
+        : [];
+      const hasPasswordProvider =
+        providers.includes('email') ||
+        Boolean(currentUser?.identities?.some((id) => id.provider === 'email'));
 
-      const { data: enrollData, error: enrollError } = await supabase.auth.mfa.enroll({
-        factorType: 'totp',
-        friendlyName: 'Hippocampus Admin 2FA',
-      });
-
-      if (enrollError || !enrollData?.totp) {
-        setErrorMsg(
-          'Não foi possível iniciar a configuração do 2FA. Verifique se o MFA TOTP está habilitado no Supabase Auth.'
-        );
-        setStatus('error');
+      if (hasPasswordProvider && currentUser?.email) {
+        setReauthEmail(currentUser.email);
+        setReauthPassword('');
+        setStatus('reauth');
         return;
       }
 
-      setFactorId(enrollData.id);
-      setEnrollment({
-        factorId: enrollData.id,
-        qrCode: enrollData.totp.qr_code,
-        secret: enrollData.totp.secret,
-      });
-      setStatus('enroll');
+      await startTotpEnrollment(supabase);
     } catch {
       setErrorMsg('Erro de conexão ao verificar a autenticação em duas etapas.');
       setStatus('error');
     }
   }, []);
+
+  async function startTotpEnrollment(supabase: ReturnType<typeof createClient>) {
+    const { data: factorsData } = await supabase.auth.mfa.listFactors();
+    // Remove eventuais fatores TOTP incompletos de tentativas anteriores antes de criar um novo QR Code
+    const unverifiedTotps = (factorsData?.all || []).filter(
+      (f) => f.factor_type === 'totp' && f.status === 'unverified'
+    );
+    for (const stale of unverifiedTotps) {
+      await supabase.auth.mfa.unenroll({ factorId: stale.id });
+    }
+
+    const { data: enrollData, error: enrollError } = await supabase.auth.mfa.enroll({
+      factorType: 'totp',
+      friendlyName: 'Hippocampus Admin 2FA',
+    });
+
+    if (enrollError || !enrollData?.totp) {
+      setErrorMsg(
+        'Não foi possível iniciar a configuração do 2FA. Verifique se o MFA TOTP está habilitado no Supabase Auth.'
+      );
+      setStatus('error');
+      return;
+    }
+
+    setFactorId(enrollData.id);
+    setEnrollment({
+      factorId: enrollData.id,
+      qrCode: enrollData.totp.qr_code,
+      secret: enrollData.totp.secret,
+    });
+    setStatus('enroll');
+  };
+
+  const handleReauthBeforeEnroll = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!reauthEmail || !reauthPassword) {
+      setErrorMsg('Informe sua senha atual para confirmar sua identidade antes de ativar o 2FA.');
+      return;
+    }
+
+    setSubmitting(true);
+    setErrorMsg(null);
+    const supabase = createClient();
+    try {
+      const { error: signInErr } = await supabase.auth.signInWithPassword({
+        email: reauthEmail,
+        password: reauthPassword,
+      });
+      if (signInErr) {
+        setErrorMsg('Senha atual incorreta. Verifique e tente novamente.');
+        setReauthPassword('');
+        return;
+      }
+      setReauthPassword('');
+      await startTotpEnrollment(supabase);
+    } catch {
+      setErrorMsg('Falha ao reautenticar sua sessão. Tente novamente.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   const handleRetryMfaState = useCallback(() => {
     setStatus('checking');
@@ -170,14 +223,18 @@ export function AdminMfaGate({ children }: { children: React.ReactNode }) {
           </div>
           <div>
             <h1 className="text-base font-bold text-[var(--foreground)]">
-              {status === 'enroll'
-                ? 'Ativar Verificação em Duas Etapas (2FA)'
-                : 'Verificação Administrativa (2FA)'}
+              {status === 'reauth'
+                ? 'Confirme sua senha para ativar o 2FA'
+                : status === 'enroll'
+                  ? 'Ativar Verificação em Duas Etapas (2FA)'
+                  : 'Verificação Administrativa (2FA)'}
             </h1>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
-              {status === 'enroll'
-                ? 'O acesso ao painel administrativo exige 2FA obrigatório. Escaneie o QR Code no Google Authenticator, Authy ou 1Password.'
-                : 'Informe o código de 6 dígitos gerado pelo seu aplicativo autenticador para liberar o painel.'}
+              {status === 'reauth'
+                ? 'Por segurança, confirme sua senha atual antes de vincular um novo aplicativo autenticador à sua conta administrativa.'
+                : status === 'enroll'
+                  ? 'O acesso ao painel administrativo exige 2FA obrigatório. Escaneie o QR Code no Google Authenticator, Authy ou 1Password.'
+                  : 'Informe o código de 6 dígitos gerado pelo seu aplicativo autenticador para liberar o painel.'}
             </p>
           </div>
         </div>
@@ -205,6 +262,56 @@ export function AdminMfaGate({ children }: { children: React.ReactNode }) {
               </button>
             </div>
           </div>
+        )}
+
+        {status === 'reauth' && (
+          <form onSubmit={handleReauthBeforeEnroll} className="space-y-4">
+            <div>
+              <label
+                htmlFor="admin-mfa-reauth-password"
+                className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5"
+              >
+                Senha atual
+              </label>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  id="admin-mfa-reauth-password"
+                  type="password"
+                  autoComplete="current-password"
+                  required
+                  value={reauthPassword}
+                  onChange={(e) => setReauthPassword(e.target.value)}
+                  placeholder="Digite sua senha atual"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-[var(--foreground)] focus:outline-hidden focus:ring-2 focus:ring-zinc-400"
+                />
+              </div>
+            </div>
+
+            {errorMsg && (
+              <div className="flex items-start gap-2 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/30 p-3 text-xs text-rose-700 dark:text-rose-300">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{errorMsg}</span>
+              </div>
+            )}
+
+            <div className="flex items-center gap-2 pt-1">
+              <button
+                type="submit"
+                disabled={submitting || !reauthPassword}
+                className="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 disabled:opacity-50 cursor-pointer"
+              >
+                {submitting ? 'Validando...' : 'Continuar para ativação do 2FA'}
+              </button>
+              <button
+                type="button"
+                onClick={() => router.replace('/dashboard')}
+                className="py-2.5 px-4 rounded-xl text-xs font-semibold border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 cursor-pointer"
+              >
+                Sair
+              </button>
+            </div>
+          </form>
         )}
 
         {(status === 'enroll' || status === 'challenge') && (

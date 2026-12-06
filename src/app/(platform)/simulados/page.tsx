@@ -3,6 +3,7 @@
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import { MockExams } from '@/components/MockExams';
+import { PageContainer } from '@/components/ui';
 
 export default function SimuladosPage() {
   const router = useRouter();
@@ -12,9 +13,9 @@ export default function SimuladosPage() {
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6 animate-in fade-in duration-200">
+    <PageContainer>
       <MockExams onStartExam={handleStartExam} />
-    </div>
+    </PageContainer>
   );
 }
 
