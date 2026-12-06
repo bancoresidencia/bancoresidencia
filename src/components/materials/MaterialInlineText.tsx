@@ -139,9 +139,20 @@ const MaterialInlineTextInner: React.FC<MaterialInlineTextProps> = ({ text, dept
         }
 
         if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+          const innerBold = part.slice(2, -2);
+          const nextToken = parts[idx + 1] ?? '';
+          const isLeadInTerm =
+            depth === 0 && (innerBold.trimEnd().endsWith(':') || /^\s*:/.test(nextToken));
           return (
-            <strong key={idx} className="font-semibold text-zinc-900 dark:text-zinc-50">
-              <MaterialInlineText text={part.slice(2, -2)} depth={depth + 1} />
+            <strong
+              key={idx}
+              className={
+                isLeadInTerm
+                  ? 'font-bold text-[var(--primary-color)]'
+                  : 'font-semibold text-zinc-900 dark:text-zinc-50'
+              }
+            >
+              <MaterialInlineText text={innerBold} depth={depth + 1} />
             </strong>
           );
         }

@@ -142,7 +142,7 @@ ${sampleText}
 
 Responda ESTRITAMENTE em JSON válido:
 {
-  "focus_explanation": "Parágrafo objetivo (3 a 4 frases, usando **negrito** em termos-chave) explicando o conceito clínico central deste subfoco e o que é exigido na prova.",
+  "focus_explanation": "Parágrafo objetivo (3 a 4 frases, usando **negrito** em termos-chave) explicando o conceito clínico central deste subfoco e já entregando a resposta prática/conduta direta para os cenários que mais caem (o que deve ser respondido na prova em cada caso).",
   "how_it_charges": "2 frases diretas descrevendo como ${scopeLabel} cobra este tópico nos enunciados e condutas.",
   "trap_alert": "1 a 2 frases apontando a principal armadilha ou distrator clássico observado nessas questões."
 }`;
