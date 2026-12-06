@@ -117,10 +117,37 @@ async function fetchFocusGuidelines(
     guideline_id: string;
     coverage_role: 'primary' | 'secondary';
   }>;
-  if (coverageList.length === 0) return [];
 
   const roleById = new Map(coverageList.map((c) => [c.guideline_id, c.coverage_role]));
-  const ids = Array.from(roleById.keys());
+  let ids = Array.from(roleById.keys());
+
+  // Fallback por palavra-chave em official_guidelines quando guideline_taxonomy_coverage não tiver vínculo explícito
+  if (ids.length === 0) {
+    const tokens = `${foco} ${tema}`
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 5 && !['sobre', 'agudo', 'aguda', 'cronico', 'cronica', 'geral', 'clinica', 'doenca', 'sindrome'].includes(w));
+
+    const uniqueTokens = Array.from(new Set(tokens)).slice(0, 3);
+    if (uniqueTokens.length > 0) {
+      const orClause = uniqueTokens.map((t) => `title_ptbr.ilike.%${sanitizePostgrestTerm(t)}%`).join(',');
+      const { data: matched } = await supabase
+        .from('official_guidelines')
+        .select('id')
+        .eq('status', 'vigente')
+        .or(orClause)
+        .limit(3);
+      for (const m of matched ?? []) {
+        const mid = String((m as { id: string }).id);
+        roleById.set(mid, 'secondary');
+      }
+      ids = Array.from(roleById.keys());
+    }
+  }
+
+  if (ids.length === 0) return [];
 
   const { data: guidelines } = await supabase
     .from('official_guidelines')
