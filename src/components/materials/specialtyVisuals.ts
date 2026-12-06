@@ -7,9 +7,10 @@ import {
   type LucideIcon
 } from 'lucide-react';
 
-type SpecialtyIconComponent = LucideIcon | React.FC<React.SVGProps<SVGSVGElement> & { strokeWidth?: number | string }>;
+type CustomSvgIconProps = React.SVGProps<SVGSVGElement> & { strokeWidth?: number | string };
+type SpecialtyIconComponent = LucideIcon | React.FC<CustomSvgIconProps>;
 
-const ScalpelIcon: SpecialtyIconComponent = ({ className, strokeWidth = 1.5, ...props }) =>
+const ScalpelIcon: React.FC<CustomSvgIconProps> = ({ className, strokeWidth = 1.5, ...props }) =>
   React.createElement(
     'svg',
     {
@@ -29,7 +30,7 @@ const ScalpelIcon: SpecialtyIconComponent = ({ className, strokeWidth = 1.5, ...
     React.createElement('path', { d: 'M4 20h6' })
   );
 
-const GynecologyIcon: SpecialtyIconComponent = ({ className, strokeWidth = 1.5, ...props }) =>
+const GynecologyIcon: React.FC<CustomSvgIconProps> = ({ className, strokeWidth = 1.5, ...props }) =>
   React.createElement(
     'svg',
     {
@@ -47,7 +48,7 @@ const GynecologyIcon: SpecialtyIconComponent = ({ className, strokeWidth = 1.5, 
     React.createElement('path', { d: 'M9 18h6' })
   );
 
-const ObstetricsIcon: SpecialtyIconComponent = ({ className, strokeWidth = 1.5, ...props }) =>
+const ObstetricsIcon: React.FC<CustomSvgIconProps> = ({ className, strokeWidth = 1.5, ...props }) =>
   React.createElement(
     'svg',
     {
