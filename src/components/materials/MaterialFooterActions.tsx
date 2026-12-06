@@ -31,8 +31,6 @@ export const MaterialFooterActions: React.FC<MaterialFooterActionsProps> = ({
   onToggleSchedule
 }) => {
   const questionsParams = new URLSearchParams({
-    especialidade: focus.especialidade,
-    tema: focus.tema,
     foco: focus.foco,
     mode: 'filtros'
   });

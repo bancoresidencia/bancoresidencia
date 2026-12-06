@@ -11,6 +11,8 @@ updated: 2026-12-06
 
 O mapa `data/knowledge/diretrizes_oficiais/mapa_diretrizes_por_foco.json` vincula fontes aos 786 focos da Taxonomia v3 e registra recorrência por banca, modalidade e número de questões. Os índices da Conitec renderam 195 entradas com PDF. A auditoria `python -m live_guidelines audit-coverage` usa vínculos específicos e aponta quantos focos têm arquivo local. A auditoria dos JSONs antigos e as substituições propostas estão em `auditoria_guideline_json_problems.json`. A publicação na plataforma está pendente.
 
+A segunda rodada deixou 621 focos com arquivo local e 165 com referência bibliográfica. O manifesto `pendencias_textos_integrais_por_foco.json` ordena as lacunas pela recorrência. O catálogo `catalogo_acesso_institucional.json` registra seis PDFs obtidos via Portal CAPES. A auditoria complementar documenta 23 divergências adicionais de conteúdo, escopo, edição ou DOI.
+
 ## 🔄 Entregas Concluídas
 
 ### Reformulação Completa `/resumos` → `/materiais` (2026-12-03)

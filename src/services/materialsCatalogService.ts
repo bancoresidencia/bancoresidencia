@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { INITIAL_STUDY_MATERIALS } from '@/data/studyMaterialsData';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
 import { sanitizePostgrestTerm } from '@/utils/security';
@@ -225,7 +226,10 @@ function parseInlineBlocks(raw: unknown): MaterialInlineBlock[] {
   });
 }
 
-export async function getMaterialDetailBySlug(slug: string): Promise<MaterialDetailPayload | null> {
+const DETAIL_CACHE_TTL_MS = 120_000;
+const detailTtlCache = new Map<string, { expiresAt: number; value: MaterialDetailPayload | null }>();
+
+async function loadMaterialDetailBySlugUncached(slug: string): Promise<MaterialDetailPayload | null> {
   const index = getCanonicalTaxonomyIndex();
   const node = index.bySlug.get(slug) ?? index.byFocusKey.get(slug) ?? null;
 
@@ -391,3 +395,17 @@ export async function getMaterialDetailBySlug(slug: string): Promise<MaterialDet
     source: 'empty'
   };
 }
+
+export const getMaterialDetailBySlug = cache(async (slug: string): Promise<MaterialDetailPayload | null> => {
+  const now = Date.now();
+  const cached = detailTtlCache.get(slug);
+  if (cached && cached.expiresAt > now) {
+    return cached.value;
+  }
+
+  const value = await loadMaterialDetailBySlugUncached(slug);
+  if (value) {
+    detailTtlCache.set(slug, { expiresAt: now + DETAIL_CACHE_TTL_MS, value });
+  }
+  return value;
+});
