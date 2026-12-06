@@ -569,6 +569,44 @@ async function main(): Promise<void> {
     auth: { persistSession: false }
   });
 
+  // Garante que qualquer imagem local (/images/medical/*.webp) seja enviada ao Supabase Storage público (material-media)
+  const localImgRegex = /\/images\/medical\/([a-zA-Z0-9._-]+\.webp)/g;
+  const foundFiles = new Set<string>();
+  for (const m of consolidated.summaryMarkdown.matchAll(localImgRegex)) {
+    if (m[1]) foundFiles.add(m[1]);
+  }
+  for (const sub of submaterials) {
+    for (const m of sub.markdownContent.matchAll(localImgRegex)) {
+      if (m[1]) foundFiles.add(m[1]);
+    }
+  }
+  if (foundFiles.size > 0) {
+    const { data: buckets } = await supabase.storage.listBuckets();
+    if (!buckets?.some((b) => b.id === 'material-media')) {
+      await supabase.storage.createBucket('material-media', {
+        public: true,
+        fileSizeLimit: 5242880,
+        allowedMimeTypes: ['image/webp', 'image/png', 'image/jpeg']
+      });
+    }
+    for (const fileName of foundFiles) {
+      const absLocal = path.resolve(process.cwd(), 'public', 'images', 'medical', fileName);
+      if (!fs.existsSync(absLocal)) continue;
+      const storagePath = `${dossier.focusSlug}/${fileName}`;
+      const { error: upErr } = await supabase.storage
+        .from('material-media')
+        .upload(storagePath, fs.readFileSync(absLocal), { contentType: 'image/webp', upsert: true });
+      if (!upErr) {
+        const { data: pub } = supabase.storage.from('material-media').getPublicUrl(storagePath);
+        const localRef = `/images/medical/${fileName}`;
+        consolidated.summaryMarkdown = consolidated.summaryMarkdown.replaceAll(localRef, pub.publicUrl);
+        for (const sub of submaterials) {
+          sub.markdownContent = sub.markdownContent.replaceAll(localRef, pub.publicUrl);
+        }
+      }
+    }
+  }
+
   const { data: existingMat } = await supabase
     .from('study_materials')
     .select('id')
