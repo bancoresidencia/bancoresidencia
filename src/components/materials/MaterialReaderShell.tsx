@@ -402,68 +402,15 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
           </button>
         }
           rightExtraSlot={
-            <div className="flex items-center gap-1.5 shrink-0">
-              <div
-                className="inline-flex items-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] p-0.5"
-                role="group"
-                aria-label="Tamanho do texto"
-              >
-                <button
-                  type="button"
-                  onClick={() => handleChangeFontSize(-1)}
-                  disabled={fontSizeIdx === 0}
-                  title="Diminuir tamanho do texto"
-                  className="px-2 py-1 rounded-lg text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 cursor-pointer transition-colors"
-                >
-                  A-
-                </button>
-                <span className="px-1 text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
-                  {activeFontSizePx}px
-                </span>
-                <button
-                  type="button"
-                  onClick={() => handleChangeFontSize(1)}
-                  disabled={fontSizeIdx === FONT_SIZE_STEPS.length - 1}
-                  title="Aumentar tamanho do texto"
-                  className="px-2 py-1 rounded-lg text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 cursor-pointer transition-colors"
-                >
-                  A+
-                </button>
-              </div>
-              <div
-                className="hidden md:inline-flex items-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] p-0.5 shrink-0"
-                title="Largura da área de leitura"
-              >
-                {READING_WIDTH_OPTIONS.map((opt) => {
-                  const active = readingWidth === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => handleChangeReadingWidth(opt.id)}
-                      title={`Largura ${opt.label}`}
-                      className={cn(
-                        'px-2 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer',
-                        active
-                          ? 'bg-[var(--accent-subtle)] text-[var(--primary-color)]'
-                          : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
-                      )}
-                    >
-                      {opt.label}
-                    </button>
-                  );
-                })}
-              </div>
-              <button
-                type="button"
-                onClick={() => openFlashcardCreator()}
-                title="Criar flashcard vinculado a este foco durante a leitura"
-                className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] px-2.5 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] transition-colors cursor-pointer shrink-0"
-              >
-                <Plus className="h-3.5 w-3.5" strokeWidth={2} />
-                <span className="hidden sm:inline">Flashcard</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => openFlashcardCreator()}
+              title="Criar flashcard vinculado a este foco durante a leitura"
+              className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] px-2.5 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] transition-colors cursor-pointer shrink-0"
+            >
+              <Plus className="h-3.5 w-3.5" strokeWidth={2} />
+              <span className="hidden sm:inline">Flashcard</span>
+            </button>
           }
         />
       </div>
@@ -501,7 +448,58 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
                 )}
               </div>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <div
+                  className="inline-flex items-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] p-0.5"
+                  role="group"
+                  aria-label="Tamanho do texto"
+                >
+                  <button
+                    type="button"
+                    onClick={() => handleChangeFontSize(-1)}
+                    disabled={fontSizeIdx === 0}
+                    title="Diminuir tamanho do texto"
+                    className="px-2 py-0.5 rounded-lg text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 cursor-pointer transition-colors"
+                  >
+                    A-
+                  </button>
+                  <span className="px-1 text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                    {activeFontSizePx}px
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleChangeFontSize(1)}
+                    disabled={fontSizeIdx === FONT_SIZE_STEPS.length - 1}
+                    title="Aumentar tamanho do texto"
+                    className="px-2 py-0.5 rounded-lg text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 cursor-pointer transition-colors"
+                  >
+                    A+
+                  </button>
+                </div>
+                <div
+                  className="hidden md:inline-flex items-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] p-0.5 shrink-0"
+                  title="Largura da área de leitura"
+                >
+                  {READING_WIDTH_OPTIONS.map((opt) => {
+                    const active = readingWidth === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => handleChangeReadingWidth(opt.id)}
+                        title={`Largura ${opt.label}`}
+                        className={cn(
+                          'px-2 py-0.5 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer',
+                          active
+                            ? 'bg-[var(--accent-subtle)] text-[var(--primary-color)]'
+                            : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                        )}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
                 {prevFocus && (
                   <Link
                     href={`/materiais/${prevFocus.slug}`}

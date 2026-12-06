@@ -51,9 +51,9 @@ export const MaterialTopBar: React.FC<MaterialTopBarProps> = ({
 }) => {
   return (
     <div className="sticky top-0 z-20 -mx-3 sm:-mx-6 px-3 sm:px-6 py-2.5 bg-[var(--bg-page,#f8fafc)]/92 dark:bg-[#09090b]/92 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80">
-      <div className="flex flex-wrap items-center justify-between gap-2.5 max-w-7xl mx-auto">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center max-w-7xl mx-auto">
         {/* Esquerda: Voltar + Breadcrumb */}
-        <div className="flex items-center gap-2 min-w-0">
+        <div className="flex items-center gap-2 min-w-0 lg:justify-self-start">
           <Link
             href="/materiais"
             className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] px-2.5 py-1.5 text-xs sm:text-sm font-medium text-zinc-700 dark:text-zinc-200 hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] transition-colors shrink-0"
@@ -78,7 +78,7 @@ export const MaterialTopBar: React.FC<MaterialTopBarProps> = ({
         </div>
 
         {/* Centro: Alternador Resumo | Livro */}
-        <div className="order-3 sm:order-2 w-full sm:w-auto flex justify-center">
+        <div className="order-3 sm:order-2 w-full sm:w-auto flex justify-center lg:justify-self-center">
           <MaterialModeSwitch
             mode={mode}
             hasSummary={hasSummary}
@@ -88,7 +88,7 @@ export const MaterialTopBar: React.FC<MaterialTopBarProps> = ({
         </div>
 
         {/* Direita: Checklist rápido + Sumário */}
-        <div className="order-2 sm:order-3 flex items-center gap-1.5 shrink-0">
+        <div className="order-2 sm:order-3 flex items-center justify-end gap-1.5 shrink-0 lg:justify-self-end">
           {rightExtraSlot}
 
           <button
