@@ -28,6 +28,7 @@ function renderKatexHtml(expression: string, displayMode: boolean): string {
   try {
     return katex.renderToString(expression, {
       displayMode,
+      output: 'html',
       throwOnError: false,
       strict: false,
       trust: false,

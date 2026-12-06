@@ -73,7 +73,9 @@ function extractSectionInlineBlocks(
     }
   });
 
-  const fromDb = dbBlocks.filter((b) => b.sectionId === section.id);
+  const normalizeSecId = (id: string) => id.replace(/^sec-/, '');
+  const targetSecId = normalizeSecId(section.id);
+  const fromDb = dbBlocks.filter((b) => normalizeSecId(b.sectionId) === targetSecId);
   return [...fromMarkdown, ...fromDb];
 }
 

@@ -108,15 +108,21 @@ async function fetchFocusGuidelines(
 ): Promise<DossierGuidelineSource[]> {
   const { data: covRows } = await supabase
     .from('guideline_taxonomy_coverage')
-    .select('guideline_id, coverage_role')
+    .select('guideline_id, coverage_role, foco')
     .eq('especialidade', especialidade)
     .eq('tema', tema)
     .or(`foco.eq."${sanitizePostgrestTerm(foco)}",foco.eq.""`);
 
-  const coverageList = (covRows ?? []) as Array<{
+  const allCovRows = (covRows ?? []) as Array<{
     guideline_id: string;
     coverage_role: 'primary' | 'secondary';
+    foco?: string | null;
   }>;
+
+  const focusSpecificRows = allCovRows.filter(
+    (c) => typeof c.foco === 'string' && c.foco.trim().length > 0
+  );
+  const coverageList = focusSpecificRows.length > 0 ? focusSpecificRows : allCovRows;
 
   const roleById = new Map(coverageList.map((c) => [c.guideline_id, c.coverage_role]));
   let ids = Array.from(roleById.keys());
@@ -157,8 +163,49 @@ async function fetchFocusGuidelines(
     .in('id', ids)
     .eq('status', 'vigente');
 
+  const focoTokens = foco
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(
+      (w) =>
+        w.length >= 5 &&
+        ![
+          'sobre',
+          'agudo',
+          'aguda',
+          'cronico',
+          'cronica',
+          'geral',
+          'clinica',
+          'doenca',
+          'sindrome',
+          'sistemica',
+          'sistemico',
+          'arterial',
+          'manejo',
+          'tratamento',
+          'diagnostico'
+        ].includes(w)
+    );
+
+  const rawGuidelines = (guidelines ?? []) as Array<Record<string, unknown>>;
+  const focusMatchedGuidelines =
+    focoTokens.length > 0
+      ? rawGuidelines.filter((g) => {
+          const hay = `${String(g.title_ptbr ?? '')} ${String(g.slug ?? '')}`
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase();
+          return focoTokens.some((tok) => hay.includes(tok.slice(0, 7)));
+        })
+      : rawGuidelines;
+  const selectedGuidelines =
+    focusMatchedGuidelines.length > 0 ? focusMatchedGuidelines : rawGuidelines;
+
   const results: DossierGuidelineSource[] = [];
-  for (const g of (guidelines ?? []) as Array<Record<string, unknown>>) {
+  for (const g of selectedGuidelines) {
     const id = String(g.id);
     const bucket = String(g.storage_bucket || 'official-guidelines');
     const jsonPath =

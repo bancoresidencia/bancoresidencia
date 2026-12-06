@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import {
   ChevronLeft,
@@ -51,14 +52,25 @@ export const MaterialTocSidebar: React.FC<MaterialTocSidebarProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'toc' | 'notes'>('toc');
   const [isMobileViewport, setIsMobileViewport] = useState<boolean>(false);
+  const [isMounted, setIsMounted] = useState<boolean>(false);
   const tocContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  useEffect(() => {
     if (!isOpen || activeTab !== 'toc' || !activeHeadingId || !tocContainerRef.current) return;
-    const activeBtn = tocContainerRef.current.querySelector<HTMLElement>(
+    const container = tocContainerRef.current;
+    const activeBtn = container.querySelector<HTMLElement>(
       `[data-toc-id="${CSS.escape(activeHeadingId)}"]`
     );
-    activeBtn?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (!activeBtn) return;
+    const cRect = container.getBoundingClientRect();
+    const bRect = activeBtn.getBoundingClientRect();
+    if (bRect.top < cRect.top || bRect.bottom > cRect.bottom) {
+      container.scrollTop += bRect.top - cRect.top - container.clientHeight / 3;
+    }
   }, [activeHeadingId, isOpen, activeTab]);
 
   useEffect(() => {
@@ -248,29 +260,32 @@ export const MaterialTocSidebar: React.FC<MaterialTocSidebarProps> = ({
     </div>
   );
 
+  const desktopAside =
+    isOpen && !isMobileViewport ? (
+      <aside
+        aria-label="Painel lateral de sumário"
+        style={{ top: `${desktopTopOffset}px` }}
+        className="hidden lg:flex flex-col fixed right-5 bottom-5 w-[292px] xl:w-[308px] z-30 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)]/95 dark:bg-[#121215]/95 backdrop-blur-md shadow-lg p-4 transition-opacity duration-150"
+      >
+        <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <span className="ds-overline text-zinc-500 dark:text-zinc-400">Navegação</span>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Ocultar sumário"
+            className="rounded-lg p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
+          >
+            <X className="h-4 w-4" strokeWidth={1.75} />
+          </button>
+        </div>
+        {sidebarBody(false)}
+      </aside>
+    ) : null;
+
   return (
     <>
-      {/* Desktop (>= 1024px): Painel fixo à direita quando aberto; ao ocultar, sai completamente */}
-      {isOpen && (
-        <aside
-          aria-label="Painel lateral de sumário"
-          style={{ top: `${desktopTopOffset}px` }}
-          className="hidden lg:flex flex-col fixed right-5 bottom-5 w-[292px] xl:w-[308px] z-30 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)]/95 dark:bg-[#121215]/95 backdrop-blur-md shadow-lg p-4 transition-opacity duration-150"
-        >
-          <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-zinc-200/80 dark:border-zinc-800/80">
-            <span className="ds-overline text-zinc-500 dark:text-zinc-400">Navegação</span>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Ocultar sumário"
-              className="rounded-lg p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
-            >
-              <X className="h-4 w-4" strokeWidth={1.75} />
-            </button>
-          </div>
-          {sidebarBody(false)}
-        </aside>
-      )}
+      {/* Desktop (>= 1024px): Portal direto no body para blindar position:fixed contra ancestrais com transform */}
+      {isMounted && desktopAside ? createPortal(desktopAside, document.body) : null}
 
       {/* Mobile / Tablet (< 1024px): Drawer montado somente em viewport < 1024px para nunca travar scroll no desktop */}
       {isMobileViewport && (
