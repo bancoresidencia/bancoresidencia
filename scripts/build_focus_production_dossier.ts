@@ -201,11 +201,35 @@ async function fetchFocusGuidelines(
           return focoTokens.some((tok) => hay.includes(tok.slice(0, 7)));
         })
       : rawGuidelines;
-  const selectedGuidelines =
-    focusMatchedGuidelines.length > 0 ? focusMatchedGuidelines : rawGuidelines;
+  const extractLatestYear = (editionYear: unknown): number => {
+    const matches = String(editionYear ?? '').match(/\b(19|20)\d{2}\b/g);
+    if (!matches || matches.length === 0) return 0;
+    return Math.max(...matches.map((y) => Number.parseInt(y, 10)));
+  };
+
+  const countFocusHits = (g: Record<string, unknown>): number => {
+    const hay = `${String(g.title_ptbr ?? '')} ${String(g.slug ?? '')}`
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+    return focoTokens.reduce((acc, tok) => acc + (hay.includes(tok.slice(0, 7)) ? 1 : 0), 0);
+  };
+
+  const selectedGuidelines = [
+    ...(focusMatchedGuidelines.length > 0 ? focusMatchedGuidelines : rawGuidelines)
+  ].sort((a, b) => {
+    const hitDiff = countFocusHits(b) - countFocusHits(a);
+    if (hitDiff !== 0) return hitDiff;
+    const yearDiff = extractLatestYear(b.edition_year) - extractLatestYear(a.edition_year);
+    if (yearDiff !== 0) return yearDiff;
+    const roleA = roleById.get(String(a.id)) === 'primary' ? 1 : 0;
+    const roleB = roleById.get(String(b.id)) === 'primary' ? 1 : 0;
+    return roleB - roleA;
+  });
 
   const results: DossierGuidelineSource[] = [];
-  for (const g of selectedGuidelines) {
+  for (let i = 0; i < selectedGuidelines.length; i++) {
+    const g = selectedGuidelines[i];
     const id = String(g.id);
     const bucket = String(g.storage_bucket || 'official-guidelines');
     const jsonPath =
@@ -232,7 +256,7 @@ async function fetchFocusGuidelines(
       titlePtbr: String(g.title_ptbr ?? ''),
       organization: String(g.organization ?? ''),
       editionYear: String(g.edition_year ?? ''),
-      coverageRole: roleById.get(id) ?? 'secondary',
+      coverageRole: i === 0 ? 'primary' : 'secondary',
       storageBucket: bucket,
       jsonPath,
       imagesManifest: g.images_manifest ?? null,

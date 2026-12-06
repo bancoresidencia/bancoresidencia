@@ -140,23 +140,60 @@ export function slugifyChapterSection(chapterOrder: number, title: string): stri
   return `sec-${chapterOrder}-${base || 'capitulo'}`;
 }
 
+function formatGuidelineStructuredBody(raw: unknown): string {
+  if (typeof raw === 'string') return raw;
+  if (!raw || typeof raw !== 'object') return '';
+
+  const obj = raw as {
+    sections?: Array<{ title?: string; heading?: string; content?: string; text?: string }>;
+    tables?: Array<{ title?: string; caption?: string; headers?: string[]; rows?: string[][] }>;
+  };
+
+  if (Array.isArray(obj.sections) || Array.isArray(obj.tables)) {
+    const parts: string[] = [];
+    if (Array.isArray(obj.sections)) {
+      for (const sec of obj.sections) {
+        const title = (sec.title || sec.heading || '').trim();
+        const text = (sec.content || sec.text || '').trim();
+        if (title || text) parts.push(`${title ? `## ${title}\n` : ''}${text}`);
+      }
+    }
+    if (Array.isArray(obj.tables)) {
+      for (const tbl of obj.tables) {
+        const cap = (tbl.title || tbl.caption || '').trim();
+        const hdr = Array.isArray(tbl.headers) ? tbl.headers.join(' | ') : '';
+        const rows = Array.isArray(tbl.rows)
+          ? tbl.rows.map((r) => (Array.isArray(r) ? r.join(' | ') : String(r))).join('\n')
+          : '';
+        if (cap || hdr || rows) {
+          parts.push(`[TABELA${cap ? `: ${cap}` : ''}]\n${hdr}\n${rows}`);
+        }
+      }
+    }
+    if (parts.length > 0) return parts.join('\n\n');
+  }
+
+  return JSON.stringify(raw);
+}
+
 export function extractGuidelineContextText(
   guidelines: DossierGuidelineSource[],
-  maxCharsPerGuideline = 28000
+  maxCharsPrimary = 120000,
+  maxCharsSecondary = 18000
 ): string {
   if (guidelines.length === 0) return '';
 
   return guidelines
-    .map((g) => {
-      const header = `=== DIRETRIZ (${g.coverageRole.toUpperCase()}): ${g.titlePtbr} | ${g.organization} (${g.editionYear}) ===`;
-      let body = '';
-      if (typeof g.fullTextContent === 'string') {
-        body = g.fullTextContent;
-      } else if (g.fullTextContent && typeof g.fullTextContent === 'object') {
-        body = JSON.stringify(g.fullTextContent);
-      }
-      if (body.length > maxCharsPerGuideline) {
-        body = `${body.slice(0, maxCharsPerGuideline)}\n[...conteúdo truncado no limite de contexto...]`;
+    .map((g, idx) => {
+      const isPrimary = idx === 0 || g.coverageRole === 'primary';
+      const roleLabel = isPrimary
+        ? 'DIRETRIZ BASE PRINCIPAL (MAIS RECENTE & ESPECÍFICA DO FOCO — COBERTURA INTEGRAL OBRIGATÓRIA)'
+        : 'DIRETRIZ SECUNDÁRIA / HISTÓRICA (PROIBIDO USAR COMO BASE — USAR APENAS PARA EXPLICAR O QUE MUDOU)';
+      const header = `=== ${roleLabel}: ${g.titlePtbr} | ${g.organization} (${g.editionYear}) ===`;
+      let body = formatGuidelineStructuredBody(g.fullTextContent);
+      const limit = isPrimary ? maxCharsPrimary : maxCharsSecondary;
+      if (body.length > limit) {
+        body = `${body.slice(0, limit)}\n[...conteúdo truncado no limite de contexto...]`;
       }
       return `${header}\n${body}`;
     })
