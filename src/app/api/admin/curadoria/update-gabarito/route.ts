@@ -32,6 +32,11 @@ export async function POST(req: NextRequest) {
       isAnulada,
       commentary,
       options,
+      images,
+      statement,
+      especialidade,
+      tema,
+      foco,
       reportId
     } = body;
 
@@ -87,6 +92,31 @@ export async function POST(req: NextRequest) {
       updatePayload.options = options;
     }
 
+    if (Array.isArray(images)) {
+      const sanitizedImages = images
+        .filter((img): img is string => typeof img === 'string')
+        .map((img) => img.trim())
+        .filter((img) => img.length > 0 && img.length <= 1000 && (img.startsWith('https://') || img.startsWith('/')))
+        .slice(0, 10);
+      updatePayload.images = sanitizedImages;
+    }
+
+    if (typeof statement === 'string' && statement.trim().length > 0) {
+      updatePayload.statement = statement.trim().slice(0, 15000);
+    }
+
+    if (typeof especialidade === 'string' && especialidade.trim().length > 0) {
+      updatePayload.especialidade = especialidade.trim().slice(0, 120);
+    }
+
+    if (typeof tema === 'string' && tema.trim().length > 0) {
+      updatePayload.tema = tema.trim().slice(0, 160);
+    }
+
+    if (typeof foco === 'string') {
+      updatePayload.foco = foco.trim().slice(0, 160);
+    }
+
     // Gravação direta nas tabelas canônicas (com espelhamento automático e ajuste de has_gabarito)
     const { updatedRows: data, error } = await updateCanonicalQuestion<{
       id: string;
@@ -95,11 +125,12 @@ export async function POST(req: NextRequest) {
       is_anulada?: boolean;
       commentary?: string;
       options?: unknown[];
+      images?: string[];
     }>(
       supabaseAdmin,
       questionId,
       updatePayload,
-      'id, code, correct_answer, is_anulada, commentary, options'
+      'id, code, correct_answer, is_anulada, commentary, options, images'
     );
 
     if (error) {
@@ -176,6 +207,16 @@ export async function POST(req: NextRequest) {
             .from('question_reports')
             .update(repPayload)
             .eq('id', reportId);
+        }
+
+        // Resolve também outros reportes abertos da mesma questão para manter a fila limpa
+        const qIdentifiers = Array.from(new Set([data[0].id, data[0].code, questionId].filter(Boolean) as string[]));
+        if (qIdentifiers.length > 0) {
+          await supabaseAdmin
+            .from('question_reports')
+            .update(repPayload)
+            .in('question_id', qIdentifiers)
+            .in('status', ['pending', 'in_review']);
         }
 
         await recordAuditEvent({

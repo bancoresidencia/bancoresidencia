@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { verifyAdminSession } from '@/lib/supabase/adminAuth';
 import { getSupabaseAdmin } from '@/lib/supabase/adminClient';
 import { recordAuditEvent } from '@/lib/audit';
-import { QuestionReport, ReportStatus } from '@/types';
+import { Question, QuestionReport, ReportStatus } from '@/types';
 import { findCanonicalQuestionsByIdsOrCodes } from '@/services/canonicalQuestionStore';
 import { isStrictAdminRole, extractTrustedClientIpFromHeaders } from '@/utils/security';
 
@@ -76,7 +76,7 @@ export async function GET(req: NextRequest) {
       )
     );
 
-    const questionSelect = 'id, code, institution, banca, year, especialidade, tema, statement, options, correct_answer, commentary, is_anulada';
+    const questionSelect = 'id, code, institution, banca, year, especialidade, tema, foco, subfoco, modalidade, statement, options, correct_answer, commentary, images, is_anulada';
 
     // 3. Executa busca canônica das questões (por ID e código) em paralelo com profiles
     const [canonicalQuestions, profilesRes] = await Promise.all([
@@ -155,10 +155,14 @@ export async function GET(req: NextRequest) {
               year: Number(qRow.year) || 2026,
               especialidade: (qRow.especialidade as string) || '',
               tema: (qRow.tema as string) || '',
+              foco: (qRow.foco as string) || '',
+              subfoco: (qRow.subfoco as string) || '',
+              modalidade: (qRow.modalidade as Question['modalidade']) || undefined,
               statement: (qRow.statement as string) || '',
               options: (qRow.options as QuestionReport['question'] extends { options?: infer O } ? O : never) || [],
               correctAnswer: (qRow.correct_answer as 'A' | 'B' | 'C' | 'D' | 'E' | 'ANULADA') || 'A',
               commentary: (qRow.commentary as string) || '',
+              images: Array.isArray(qRow.images) ? (qRow.images as string[]).filter((u) => typeof u === 'string' && u.trim().length > 0) : [],
               isAnulada: Boolean(qRow.is_anulada)
             }
           : undefined

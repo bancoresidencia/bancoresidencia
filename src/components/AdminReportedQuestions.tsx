@@ -17,7 +17,9 @@ import {
   Edit3,
   X,
   UserCheck,
-  GraduationCap
+  GraduationCap,
+  ImagePlus,
+  Trash2
 } from 'lucide-react';
 import { QuestionReport, ReportStatus, QuestionOption, Question } from '@/types';
 import {
@@ -31,10 +33,18 @@ interface StagingState {
   reportId: string;
   questionId: string;
   newLetter: string;
+  statement: string;
+  especialidade: string;
+  tema: string;
+  foco: string;
+  images: string[];
+  imageUrlInput: string;
+  isUploadingImage: boolean;
   commentary: string;
   options: QuestionOption[];
   isGenerating: boolean;
   isAiGenerated?: boolean;
+  provider?: string;
   activeTab: 'preview' | 'edit';
   error?: string | null;
 }
@@ -83,9 +93,20 @@ export const AdminReportedQuestions: React.FC = () => {
     return { total, pending, inProgress, resolved, dismissed };
   }, [reports]);
 
-  // Filtro por tab de status e busca textual
+  // Contagem de recorrência por questão (reportes abertos e totais)
+  const reportCountByQuestion = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const r of reports) {
+      if (r.status === 'pending' || r.status === 'in_progress') {
+        map.set(r.questionId, (map.get(r.questionId) || 0) + 1);
+      }
+    }
+    return map;
+  }, [reports]);
+
+  // Filtro por tab de status, busca textual e ordenação por relevância/recorrência
   const filteredReports = useMemo(() => {
-    return reports.filter((rep) => {
+    const list = reports.filter((rep) => {
       if (selectedStatusTab !== 'all' && rep.status !== selectedStatusTab) {
         return false;
       }
@@ -106,7 +127,20 @@ export const AdminReportedQuestions: React.FC = () => {
       }
       return true;
     });
-  }, [reports, selectedStatusTab, searchQuery]);
+
+    const getPriorityScore = (rep: QuestionReport) => {
+      const dupCount = reportCountByQuestion.get(rep.questionId) || 1;
+      const reason = (rep.reason || '').toLowerCase();
+      const severityBoost = reason.includes('gabarito') ? 3 : reason.includes('imagem') ? 2 : 1;
+      return dupCount * 10 + severityBoost;
+    };
+
+    return [...list].sort((a, b) => {
+      const scoreDiff = getPriorityScore(b) - getPriorityScore(a);
+      if (scoreDiff !== 0) return scoreDiff;
+      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    });
+  }, [reports, selectedStatusTab, searchQuery, reportCountByQuestion]);
 
   const handleUpdateStatus = async (reportId: string, status: ReportStatus, note?: string) => {
     const res = await updateQuestionReportStatus(reportId, status, note);
@@ -191,16 +225,50 @@ export const AdminReportedQuestions: React.FC = () => {
     }
   };
 
-  // Inicia o processo de homologação: seleciona a nova alternativa e gera o comentário clínico
-  const handleStartGabaritoStaging = async (report: QuestionReport, newLetter: string) => {
+  // Inicia o processo de homologação: seleciona a nova alternativa e gera o comentário clínico via Azure Chave 2
+  const handleStartGabaritoStaging = async (report: QuestionReport, newLetter: string, preserveEditedFields = false) => {
     const q = report.question;
-    const initialOptions = q?.options && q.options.length > 0 ? q.options.map((o) => ({ ...o })) : [];
+    const initialOptions =
+      preserveEditedFields && staging && staging.reportId === report.id
+        ? staging.options.map((o) => ({ ...o }))
+        : q?.options && q.options.length > 0
+        ? q.options.map((o) => ({ ...o }))
+        : [];
+    const targetStatement =
+      preserveEditedFields && staging && staging.reportId === report.id
+        ? staging.statement
+        : q?.statement || '';
+    const targetEsp =
+      preserveEditedFields && staging && staging.reportId === report.id
+        ? staging.especialidade
+        : q?.especialidade || '';
+    const targetTema =
+      preserveEditedFields && staging && staging.reportId === report.id
+        ? staging.tema
+        : q?.tema || '';
+    const targetFoco =
+      preserveEditedFields && staging && staging.reportId === report.id
+        ? staging.foco
+        : q?.foco || '';
+    const targetImages =
+      preserveEditedFields && staging && staging.reportId === report.id
+        ? staging.images
+        : Array.isArray(q?.images)
+        ? q.images
+        : [];
 
     setExpandedQuestionId(report.id);
     setStaging({
       reportId: report.id,
       questionId: report.questionId,
       newLetter,
+      statement: targetStatement,
+      especialidade: targetEsp,
+      tema: targetTema,
+      foco: targetFoco,
+      images: targetImages,
+      imageUrlInput: '',
+      isUploadingImage: false,
       commentary: q?.commentary || '',
       options: initialOptions,
       isGenerating: true,
@@ -214,14 +282,15 @@ export const AdminReportedQuestions: React.FC = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           questionId: report.questionId,
-          statement: q?.statement || '',
+          statement: targetStatement,
           options: initialOptions,
           newCorrectAnswer: newLetter,
           institution: q?.institution || q?.banca,
           banca: q?.banca,
           year: q?.year,
-          especialidade: q?.especialidade,
-          tema: q?.tema,
+          especialidade: targetEsp,
+          tema: targetTema,
+          foco: targetFoco,
           studentNotes: report.details,
           currentCommentary: q?.commentary || ''
         })
@@ -236,7 +305,8 @@ export const AdminReportedQuestions: React.FC = () => {
                 commentary: data.commentary || prev.commentary,
                 options: data.options || prev.options,
                 isGenerating: false,
-                isAiGenerated: data.isAiGenerated
+                isAiGenerated: data.isAiGenerated,
+                provider: data.provider
               }
             : prev
         );
@@ -257,7 +327,67 @@ export const AdminReportedQuestions: React.FC = () => {
     }
   };
 
-  // Confirma e salva o novo gabarito, alternativas e comentário no Supabase
+  // Upload de imagem WebP para o Supabase Storage (reutiliza /api/admin/medevo/upload)
+  const handleUploadStagingImage = async (file: File) => {
+    if (!staging) return;
+    setStaging((prev) => (prev ? { ...prev, isUploadingImage: true, error: null } : prev));
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('questionId', staging.questionId);
+      const res = await fetch('/api/admin/medevo/upload', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+      if (res.ok && data.success && data.publicUrl) {
+        setStaging((prev) =>
+          prev
+            ? {
+                ...prev,
+                images: [...prev.images, data.publicUrl],
+                isUploadingImage: false
+              }
+            : prev
+        );
+      } else {
+        setStaging((prev) =>
+          prev
+            ? { ...prev, isUploadingImage: false, error: data.error || 'Falha no upload da imagem.' }
+            : prev
+        );
+      }
+    } catch {
+      setStaging((prev) =>
+        prev ? { ...prev, isUploadingImage: false, error: 'Erro de conexão ao enviar imagem.' } : prev
+      );
+    }
+  };
+
+  const handleAddStagingImageUrl = () => {
+    if (!staging) return;
+    const url = staging.imageUrlInput.trim();
+    if (!url || (!url.startsWith('https://') && !url.startsWith('/'))) {
+      setStaging({ ...staging, error: 'Informe uma URL válida começando com https:// ou /' });
+      return;
+    }
+    setStaging({
+      ...staging,
+      images: [...staging.images, url],
+      imageUrlInput: '',
+      error: null
+    });
+  };
+
+  const handleRemoveStagingImage = (idx: number) => {
+    if (!staging) return;
+    setStaging({
+      ...staging,
+      images: staging.images.filter((_, i) => i !== idx)
+    });
+  };
+
+  // Confirma e salva o novo gabarito, alternativas, imagens, taxonomia e comentário no Supabase
   const handleConfirmAndSaveToSupabase = async () => {
     if (!staging) return;
     setIsSavingStaging(true);
@@ -272,6 +402,11 @@ export const AdminReportedQuestions: React.FC = () => {
           isAnulada: staging.newLetter === 'ANULADA',
           commentary: staging.commentary,
           options: staging.options,
+          images: staging.images,
+          statement: staging.statement,
+          especialidade: staging.especialidade,
+          tema: staging.tema,
+          foco: staging.foco,
           reportId: staging.reportId
         })
       });
@@ -279,19 +414,25 @@ export const AdminReportedQuestions: React.FC = () => {
       const data = await res.json();
 
       if (res.ok && data.success) {
+        const nowIso = new Date().toISOString();
         setReports((prev) =>
           prev.map((r) => {
-            if (r.id === staging.reportId) {
+            if (r.id === staging.reportId || (r.questionId === staging.questionId && (r.status === 'pending' || r.status === 'in_progress'))) {
               return {
                 ...r,
                 status: 'resolved',
                 adminNotes: `Gabarito retificado para [${staging.newLetter}] e comentário padrão-ouro homologado pelo administrador.`,
-                resolvedAt: new Date().toISOString(),
+                resolvedAt: nowIso,
                 question: {
                   ...r.question,
                   correctAnswer: staging.newLetter as Question['correctAnswer'],
                   commentary: staging.commentary,
                   options: staging.options,
+                  images: staging.images,
+                  statement: staging.statement,
+                  especialidade: staging.especialidade,
+                  tema: staging.tema,
+                  foco: staging.foco,
                   isAnulada: staging.newLetter === 'ANULADA'
                 }
               };
@@ -309,13 +450,14 @@ export const AdminReportedQuestions: React.FC = () => {
                 correctAnswer: staging.newLetter,
                 commentary: staging.commentary,
                 options: staging.options,
+                images: staging.images,
                 isAnulada: staging.newLetter === 'ANULADA'
               }
             })
           );
         }
 
-        setActionSuccessMsg(`Gabarito da questão atualizado para "${staging.newLetter}" e novo comentário salvo com sucesso no Supabase!`);
+        setActionSuccessMsg(`Questão atualizada (${staging.newLetter}) e salva com sucesso no Supabase!`);
         setTimeout(() => setActionSuccessMsg(null), 4000);
         setStaging(null);
       } else {
@@ -568,8 +710,13 @@ export const AdminReportedQuestions: React.FC = () => {
                     )}
                   </div>
 
-                  {/* Badges de Status e Categoria */}
-                  <div className="flex items-center gap-2">
+                  {/* Badges de Status, Recorrência e Categoria */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {(reportCountByQuestion.get(report.questionId) || 0) > 1 && (
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+                        {reportCountByQuestion.get(report.questionId)}× reportes abertos
+                      </span>
+                    )}
                     <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                       {report.reason}
                     </span>
@@ -632,6 +779,25 @@ export const AdminReportedQuestions: React.FC = () => {
                         {renderFormattedText(q.statement)}
                       </p>
                     </div>
+
+                    {q.images && q.images.length > 0 && (
+                      <div className="space-y-1.5 pt-1">
+                        <span className="font-bold text-zinc-700 dark:text-zinc-300 block">Imagens vinculadas ({q.images.length}):</span>
+                        <div className="flex flex-wrap gap-2">
+                          {q.images.map((imgUrl, idx) => (
+                            <a
+                              key={idx}
+                              href={imgUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="block rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900"
+                            >
+                              <img src={imgUrl} alt={`Imagem ${idx + 1}`} className="max-h-40 w-auto object-contain" />
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    )}
 
                     {q.options && q.options.length > 0 && (
                       <div className="space-y-1.5 pt-2">
@@ -779,44 +945,141 @@ export const AdminReportedQuestions: React.FC = () => {
                           </h4>
                           <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
                             {staging.isGenerating
-                              ? 'Reconstruindo raciocínio clínico e justificativas padrão-ouro...'
+                              ? 'Reconstruindo raciocínio clínico e justificativas padrão-ouro via Azure Chave 2...'
                               : staging.isAiGenerated
-                              ? 'Comentário médico reconstruído automaticamente com base no novo gabarito'
+                              ? `Comentário médico reconstruído automaticamente (${staging.provider === 'azure-key-2' ? 'Azure OpenAI Chave 2' : staging.provider || 'IA'})`
                               : 'Estrutura padrão-ouro formatada para o novo gabarito (pronta para revisão)'}
                           </p>
                         </div>
                       </div>
 
-                      {/* Alternador de Abas de Prévia / Edição */}
-                      {!staging.isGenerating && (
-                        <div className="flex items-center gap-1 bg-zinc-200/60 dark:bg-zinc-800 p-1 rounded-xl self-start sm:self-auto">
+                      {/* Seletor de Gabarito + Alternador de Abas */}
+                      <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                        <div className="flex items-center gap-1 bg-zinc-200/60 dark:bg-zinc-800 p-1 rounded-xl">
+                          {(['A', 'B', 'C', 'D', 'E', 'ANULADA'] as const).map((letra) => (
+                            <button
+                              key={letra}
+                              type="button"
+                              disabled={staging.isGenerating}
+                              onClick={() => setStaging({ ...staging, newLetter: letra })}
+                              className={`px-2 py-1 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                                staging.newLetter === letra
+                                  ? 'bg-amber-500 text-white shadow-xs'
+                                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                              }`}
+                              title={`Definir gabarito alvo como [${letra}]`}
+                            >
+                              {letra === 'ANULADA' ? 'ANUL' : letra}
+                            </button>
+                          ))}
+                        </div>
+
+                        <button
+                          type="button"
+                          disabled={staging.isGenerating || isSavingStaging}
+                          onClick={() => handleStartGabaritoStaging(report, staging.newLetter, true)}
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+                          title="Gerar comentário e justificativas com Azure Chave 2 para o gabarito selecionado"
+                        >
+                          <Layers className="w-3.5 h-3.5" />
+                          <span>Gerar IA (Azure 2)</span>
+                        </button>
+
+                        {!staging.isGenerating && (
+                          <div className="flex items-center gap-1 bg-zinc-200/60 dark:bg-zinc-800 p-1 rounded-xl">
+                            <button
+                              type="button"
+                              onClick={() => setStaging({ ...staging, activeTab: 'preview' })}
+                              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                                staging.activeTab === 'preview'
+                                  ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs'
+                                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                              }`}
+                            >
+                              <Eye className="w-3.5 h-3.5" />
+                              <span>Prévia</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setStaging({ ...staging, activeTab: 'edit' })}
+                              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                                staging.activeTab === 'edit'
+                                  ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs'
+                                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                              }`}
+                            >
+                              <Edit3 className="w-3.5 h-3.5" />
+                              <span>Editar Tudo</span>
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Gestão de Imagens da Questão (Upload WebP + URL + Prévia) */}
+                    {!staging.isGenerating && (
+                      <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-2.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5">
+                            <ImagePlus className="w-3.5 h-3.5 text-amber-500" />
+                            <span>Imagens da Questão ({staging.images.length})</span>
+                          </span>
+                          <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 cursor-pointer transition-colors">
+                            <ImagePlus className="w-3.5 h-3.5" />
+                            <span>{staging.isUploadingImage ? 'Enviando WebP...' : 'Upload Imagem (WebP)'}</span>
+                            <input
+                              type="file"
+                              accept="image/png,image/jpeg,image/webp"
+                              className="hidden"
+                              disabled={staging.isUploadingImage}
+                              onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (file) handleUploadStagingImage(file);
+                                e.target.value = '';
+                              }}
+                            />
+                          </label>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="url"
+                            value={staging.imageUrlInput}
+                            onChange={(e) => setStaging({ ...staging, imageUrlInput: e.target.value })}
+                            placeholder="Ou cole uma URL pública (https://... ou /images/...)"
+                            className="flex-1 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                          />
                           <button
                             type="button"
-                            onClick={() => setStaging({ ...staging, activeTab: 'preview' })}
-                            className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                              staging.activeTab === 'preview'
-                                ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs'
-                                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
-                            }`}
+                            onClick={handleAddStagingImageUrl}
+                            className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:opacity-90 cursor-pointer"
                           >
-                            <Eye className="w-3.5 h-3.5" />
-                            <span>Prévia da Questão</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setStaging({ ...staging, activeTab: 'edit' })}
-                            className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                              staging.activeTab === 'edit'
-                                ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs'
-                                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
-                            }`}
-                          >
-                            <Edit3 className="w-3.5 h-3.5" />
-                            <span>Editar Comentário</span>
+                            Adicionar URL
                           </button>
                         </div>
-                      )}
-                    </div>
+
+                        {staging.images.length > 0 && (
+                          <div className="flex flex-wrap gap-2.5 pt-1">
+                            {staging.images.map((imgUrl, idx) => (
+                              <div
+                                key={`${imgUrl}-${idx}`}
+                                className="relative group rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 p-1"
+                              >
+                                <img src={imgUrl} alt={`Anexo ${idx + 1}`} className="h-24 w-auto object-contain rounded-lg" />
+                                <button
+                                  type="button"
+                                  onClick={() => handleRemoveStagingImage(idx)}
+                                  className="absolute top-1.5 right-1.5 p-1 rounded-lg bg-red-600 text-white opacity-90 hover:opacity-100 shadow-xs cursor-pointer"
+                                  title="Remover imagem"
+                                >
+                                  <Trash2 className="w-3 h-3" />
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
 
                     {staging.error && (
                       <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-700 dark:text-red-300 text-xs flex items-center gap-2">
@@ -843,7 +1106,7 @@ export const AdminReportedQuestions: React.FC = () => {
                             Enunciado Oficial
                           </span>
                           <p className="text-zinc-800 dark:text-zinc-200 whitespace-pre-wrap leading-relaxed">
-                            {renderFormattedText(q?.statement)}
+                            {renderFormattedText(staging.statement)}
                           </p>
                         </div>
 
@@ -913,8 +1176,56 @@ export const AdminReportedQuestions: React.FC = () => {
                         )}
                       </div>
                     ) : (
-                      /* Aba de Edição Manual do Comentário */
+                      /* Aba de Edição Manual Completa */
                       <div className="space-y-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                          <div>
+                            <label className="block text-[11px] font-bold text-zinc-600 dark:text-zinc-400 mb-1">
+                              Especialidade
+                            </label>
+                            <input
+                              type="text"
+                              value={staging.especialidade}
+                              onChange={(e) => setStaging({ ...staging, especialidade: e.target.value })}
+                              className="w-full p-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[11px] font-bold text-zinc-600 dark:text-zinc-400 mb-1">
+                              Tema
+                            </label>
+                            <input
+                              type="text"
+                              value={staging.tema}
+                              onChange={(e) => setStaging({ ...staging, tema: e.target.value })}
+                              className="w-full p-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[11px] font-bold text-zinc-600 dark:text-zinc-400 mb-1">
+                              Foco
+                            </label>
+                            <input
+                              type="text"
+                              value={staging.foco}
+                              onChange={(e) => setStaging({ ...staging, foco: e.target.value })}
+                              className="w-full p-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                            Enunciado (Editável):
+                          </label>
+                          <textarea
+                            rows={4}
+                            value={staging.statement}
+                            onChange={(e) => setStaging({ ...staging, statement: e.target.value })}
+                            className="w-full p-3 rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs text-zinc-900 dark:text-white leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-500 font-sans"
+                          />
+                        </div>
+
                         <div>
                           <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1.5">
                             Comentário Geral e Síntese Clínica (Editável):
