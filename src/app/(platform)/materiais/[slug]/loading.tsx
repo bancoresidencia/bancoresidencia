@@ -9,7 +9,7 @@ export default function MaterialDetailLoading() {
         <Skeleton className="h-8 w-32 rounded-xl" />
       </div>
       <div className="max-w-7xl mx-auto pt-5 sm:pt-6">
-        <div className="w-full max-w-4xl mx-auto space-y-6">
+        <div className="w-full max-w-5xl mx-auto space-y-6">
           <Skeleton className="h-28 w-full rounded-2xl" />
           <Skeleton className="h-[420px] w-full rounded-2xl" />
         </div>

@@ -79,6 +79,13 @@ function extractSectionInlineBlocks(
 const TOC_OPEN_STORAGE_KEY = 'bancoresidencia_material_toc_open';
 const FONT_SIZE_STORAGE_KEY = 'bancoresidencia_materials_font_size_v1';
 const FONT_SIZE_STEPS = [15, 16, 18, 20] as const;
+const WIDTH_STORAGE_KEY = 'bancoresidencia_materials_width_v1';
+const READING_WIDTH_OPTIONS = [
+  { id: 'narrow', label: 'Estreita', className: 'max-w-4xl' },
+  { id: 'medium', label: 'Média', className: 'max-w-5xl' },
+  { id: 'wide', label: 'Larga', className: 'max-w-7xl' }
+] as const;
+type ReadingWidthId = (typeof READING_WIDTH_OPTIONS)[number]['id'];
 
 interface MaterialReaderShellProps {
   detail: MaterialDetailPayload;
@@ -122,6 +129,28 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
       }
       return next;
     });
+  }, []);
+
+  const [readingWidth, setReadingWidth] = useState<ReadingWidthId>(() => {
+    if (typeof window === 'undefined') return 'medium';
+    try {
+      const saved = localStorage.getItem(WIDTH_STORAGE_KEY);
+      if (saved === 'narrow' || saved === 'medium' || saved === 'wide') return saved;
+    } catch {
+      // ignore
+    }
+    return 'medium';
+  });
+  const activeWidthClass =
+    READING_WIDTH_OPTIONS.find((o) => o.id === readingWidth)?.className || 'max-w-5xl';
+
+  const handleChangeReadingWidth = useCallback((nextWidth: ReadingWidthId) => {
+    setReadingWidth(nextWidth);
+    try {
+      localStorage.setItem(WIDTH_STORAGE_KEY, nextWidth);
+    } catch {
+      // ignore
+    }
   }, []);
   const [activeKeyPointIdx, setActiveKeyPointIdx] = useState<number>(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -401,6 +430,30 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
                   A+
                 </button>
               </div>
+              <div
+                className="hidden md:inline-flex items-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] p-0.5 shrink-0"
+                title="Largura da área de leitura"
+              >
+                {READING_WIDTH_OPTIONS.map((opt) => {
+                  const active = readingWidth === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => handleChangeReadingWidth(opt.id)}
+                      title={`Largura ${opt.label}`}
+                      className={cn(
+                        'px-2 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer',
+                        active
+                          ? 'bg-[var(--accent-subtle)] text-[var(--primary-color)]'
+                          : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                      )}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
               <button
                 type="button"
                 onClick={() => openFlashcardCreator()}
@@ -424,8 +477,13 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
           isTocOpen ? 'lg:pr-[316px] xl:pr-[332px]' : ''
         )}
       >
-        {/* Coluna Central de Leitura (padrão narrow max-w-4xl do site, alinhada ao skeleton) */}
-        <div className="w-full max-w-4xl min-w-0 mx-auto transition-all duration-200">
+        {/* Coluna Central de Leitura (largura configurável: Estreita / Média / Larga) */}
+        <div
+          className={cn(
+            'w-full min-w-0 mx-auto transition-all duration-200',
+            activeWidthClass
+          )}
+        >
           {/* Cabeçalho Editorial do Foco */}
           <header className="mb-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-[var(--bg-card,#ffffff)] dark:bg-[#121215] p-4 sm:p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
