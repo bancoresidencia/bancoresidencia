@@ -102,7 +102,12 @@ export function sanitizeClinicalMarkdown(markdown: string): string {
     }
   });
 
-  // 3. Normaliza quebras excessivas
+  // 3. Normaliza subtítulos H5/H6 para H4 e bullets '*' dentro de callouts para '-'
+  cleaned = cleaned
+    .replace(/^#{5,6}\s+/gm, '#### ')
+    .replace(/^(>\s*)\*\s+/gm, '$1- ');
+
+  // 4. Normaliza quebras excessivas
   return cleaned.replace(/\n{3,}/g, '\n\n').trim();
 }
 
@@ -174,9 +179,44 @@ export function resolveChapterInlineQuestionBlock(
   };
 }
 
+export function buildReferencesMarkdownSection(
+  guidelines: DossierGuidelineSource[],
+  extraReferences: string[] = []
+): string {
+  const seen = new Set<string>();
+  const items: string[] = [];
+
+  for (const g of guidelines) {
+    const key = `${g.organization}|${g.titlePtbr}|${g.editionYear}`.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const org = g.organization || 'Diretriz Oficial';
+    const year = g.editionYear ? ` (${g.editionYear})` : '';
+    const role = g.coverageRole === 'primary' ? 'diretriz principal' : 'diretriz complementar';
+    items.push(`- **${org}**${year} — *${g.titlePtbr}* (${role})`);
+  }
+
+  for (const ref of extraReferences) {
+    const clean = ref.replace(/^(?:-\s*|\*\s+)/, '').trim();
+    if (!clean) continue;
+    const norm = clean.toLowerCase();
+    if (seen.has(norm)) continue;
+    seen.add(norm);
+    items.push(`- ${clean}`);
+  }
+
+  if (items.length === 0) {
+    return '';
+  }
+
+  return `## Referências\n\n${items.join('\n')}`;
+}
+
 export function consolidateFocusSummaryMarkdown(
   dossier: FocusProductionDossier,
-  submaterials: ProducedSubmaterial[]
+  submaterials: ProducedSubmaterial[],
+  extraReferences: string[] = []
 ): {
   summaryMarkdown: string;
   inlineBlocks: MaterialInlineBlock[];
@@ -202,6 +242,11 @@ export function consolidateFocusSummaryMarkdown(
     for (const qid of ch.allQuestionIds.slice(0, 4)) {
       linkedSet.add(qid);
     }
+  }
+
+  const refsSection = buildReferencesMarkdownSection(dossier.guidelines, extraReferences);
+  if (refsSection) {
+    parts.push(refsSection);
   }
 
   return {

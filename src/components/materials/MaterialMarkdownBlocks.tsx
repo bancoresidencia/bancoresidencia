@@ -146,9 +146,13 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
               key={blockId}
               id={block.id}
               data-ink-block={blockId}
-              className="scroll-mt-28 pt-3 text-base sm:text-[17px] font-semibold text-zinc-900 dark:text-zinc-100 leading-snug"
+              className="scroll-mt-28 pt-4 text-[17px] sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100 leading-snug flex items-center gap-2"
             >
-              {block.text}
+              <span
+                aria-hidden="true"
+                className="w-1 h-4 rounded-full bg-[var(--primary-color)]/60 shrink-0"
+              />
+              <span>{block.text}</span>
             </h3>
           );
         }
@@ -158,7 +162,7 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
             <h4
               key={blockId}
               data-ink-block={blockId}
-              className="pt-2 text-sm sm:text-[15px] font-semibold text-zinc-800 dark:text-zinc-200 leading-snug"
+              className="pt-2.5 text-[13px] sm:text-sm font-bold uppercase tracking-[0.03em] text-zinc-700 dark:text-zinc-300 leading-snug"
             >
               {block.text}
             </h4>
@@ -268,11 +272,35 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
                 <span>{block.title}</span>
               </div>
               <div className="space-y-1.5 text-[0.95em] font-[450] leading-[1.75] text-zinc-800 dark:text-zinc-200">
-                {block.lines.map((line, lIdx) => (
-                  <p key={lIdx}>
-                    <MaterialInlineText text={line} />
-                  </p>
-                ))}
+                {block.lines.map((line, lIdx) => {
+                  const bulletMatch = line.match(/^\s*[-*•]\s+(.*)$/);
+                  if (bulletMatch) {
+                    return (
+                      <div key={lIdx} className="flex items-start gap-2 pl-1">
+                        <span className="mt-2 h-1.5 w-1.5 rounded-full bg-current opacity-60 shrink-0" />
+                        <p className="flex-1">
+                          <MaterialInlineText text={bulletMatch[1]} />
+                        </p>
+                      </div>
+                    );
+                  }
+                  const orderedMatch = line.match(/^\s*(\d+\.)\s+(.*)$/);
+                  if (orderedMatch) {
+                    return (
+                      <div key={lIdx} className="flex items-start gap-2 pl-1">
+                        <span className="font-semibold opacity-80 shrink-0">{orderedMatch[1]}</span>
+                        <p className="flex-1">
+                          <MaterialInlineText text={orderedMatch[2]} />
+                        </p>
+                      </div>
+                    );
+                  }
+                  return (
+                    <p key={lIdx}>
+                      <MaterialInlineText text={line} />
+                    </p>
+                  );
+                })}
               </div>
             </aside>
           );
@@ -362,7 +390,7 @@ export const MaterialMarkdownBlocks: React.FC<MaterialMarkdownBlocksProps> = ({
               return (
                 <div key={blockId} className="my-5">
                   <UniversalClinicalVisualScheme
-                    type={parsed.type || 'bipolar'}
+                    type={parsed.type || ''}
                     title={parsed.title}
                     subtitle={parsed.subtitle}
                     badge={parsed.badge}

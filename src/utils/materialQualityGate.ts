@@ -30,7 +30,7 @@ export interface QualityGateReport {
   };
 }
 
-const UNRESOLVED_MARKER_RX = /\[(?:IMAGE_NEED|FLOWCHART_IMAGE_NEED):[^\]]*\]/i;
+const UNRESOLVED_MARKER_RX = /\[(?:IMAGE_NEED|AI_IMAGE_NEED|FLOWCHART_IMAGE_NEED):[^\]]*\]/i;
 const IMAGE_MD_RX = /!\[[^\]]*\]\(([^)]+)\)/g;
 const CALLOUT_RX = /^>\s*\[!(IMPORTANT|NOTE|TIP|WARNING|CAUTION)\]/gim;
 const EMOJI_RX = /[\p{Extended_Pictographic}\uFE0F]/u;
@@ -124,16 +124,52 @@ export function auditProducedMaterialPackage(
       continue;
     }
     try {
-      JSON.parse(body);
+      const parsed = JSON.parse(body) as Record<string, unknown>;
+      if (lang === 'clinical-scheme' || lang === 'visual-scheme') {
+        const schemeType = typeof parsed.type === 'string' ? parsed.type.toLowerCase() : '';
+        const hasNodes = Array.isArray(parsed.nodes) && parsed.nodes.length > 0;
+        const hasEvents = Array.isArray(parsed.events) && parsed.events.length > 0;
+        const hasRows = Array.isArray(parsed.rows) && parsed.rows.length > 0;
+        const hasSteps = Array.isArray(parsed.steps) && parsed.steps.length > 0;
+        const hasScenarios = Array.isArray(parsed.scenarios) && parsed.scenarios.length > 0;
+        const hasQuadrants = Array.isArray(parsed.quadrants) && parsed.quadrants.length > 0;
+        const left = (parsed.leftColumn || parsed.left) as { items?: unknown[] } | undefined;
+        const right = (parsed.rightColumn || parsed.right) as { items?: unknown[] } | undefined;
+        const hasBipolarItems =
+          (Array.isArray(left?.items) && left.items.length > 0) ||
+          (Array.isArray(right?.items) && right.items.length > 0);
+
+        if (!schemeType && !hasNodes && !hasEvents && !hasRows && !hasSteps && !hasScenarios && !hasQuadrants && !hasBipolarItems) {
+          errors.push(`Bloco \`\`\`${lang}\`\`\` sem campo "type" nem dados estruturados válidos.`);
+          continue;
+        }
+        if (schemeType === 'bipolar' && !hasBipolarItems) {
+          errors.push(`Bloco \`\`\`${lang}\`\`\` com type "bipolar" possui colunas vazias.`);
+          continue;
+        }
+      }
       validVisualWidgets += 1;
     } catch {
       errors.push(`Bloco \`\`\`${lang}\`\`\` contém JSON inválido.`);
     }
   }
 
+  if (/^#{5,6}\s+/m.test(pkg.summaryMarkdown)) {
+    errors.push('Heading ##### ou ###### não suportado encontrado no corpo do resumo.');
+  }
+  if (/^>\s*\*\s+/m.test(pkg.summaryMarkdown)) {
+    errors.push('Marcador de lista "*" dentro de callout (> *) encontrado; use "> -".');
+  }
+
   const totalImages = Array.from(pkg.summaryMarkdown.matchAll(IMAGE_MD_RX)).length;
   if (totalImages === 0 && validVisualWidgets === 0) {
     errors.push('Material sem nenhum recurso visual (nenhuma imagem WebP nem fluxograma/esquema válido).');
+  } else if (totalImages === 0) {
+    warnings.push('Nenhuma imagem WebP externa foi resolvida para este material.');
+  }
+
+  if (/Consenso médico brasileiro vigente e diretrizes oficiais da especialidade/i.test(pkg.summaryMarkdown)) {
+    errors.push('Referência genérica proibida detectada; liste os nomes reais das diretrizes oficiais.');
   }
 
   const mdDelims = hasUnbalancedInlineDelimiters(pkg.summaryMarkdown);

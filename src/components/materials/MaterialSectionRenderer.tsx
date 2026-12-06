@@ -37,9 +37,13 @@ export const MaterialSectionRenderer: React.FC<MaterialSectionRendererProps> = (
         {section.title && (
           <h2
             data-ink-block={`${section.id}-title`}
-            className="font-heading text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-snug"
+            className="font-heading text-xl sm:text-[22px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50 leading-snug pb-2 border-b border-zinc-200/70 dark:border-zinc-800/70 flex items-center gap-2.5"
           >
-            {section.title}
+            <span
+              aria-hidden="true"
+              className="w-1.5 h-6 rounded-full bg-[var(--primary-color)] shrink-0"
+            />
+            <span>{section.title}</span>
           </h2>
         )}
 

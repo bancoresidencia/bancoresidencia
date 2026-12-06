@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createClient } from '@supabase/supabase-js';
-import { callGeminiAi, parseCleanJson } from '../src/lib/gemini';
+import { callGeminiAi, generateGeminiMedicalImage, parseCleanJson } from '../src/lib/gemini';
 import type {
   DossierSubfocoChapter,
   FocusProductionDossier
@@ -51,41 +51,249 @@ function loadEnvLocalIfNeeded(): void {
   }
 }
 
-function resolveMedicalImageMarkers(markdown: string, fetchImages: boolean): string {
+interface FetchedMedicalImage {
+  localPath: string;
+  citationMarkdown: string;
+}
+
+function tryFetchMedicalImageMarkdown(query: string): FetchedMedicalImage | null {
+  try {
+    const out = execFileSync(
+      'python',
+      [
+        'scripts/fetch_medical_image.py',
+        '--quick',
+        query,
+        '--context',
+        'resumo'
+      ],
+      { encoding: 'utf8', timeout: 25000 }
+    );
+    const parsed = JSON.parse(out) as {
+      success?: boolean;
+      local_path?: string;
+      citation_markdown?: string;
+    };
+    if (parsed?.success && parsed.local_path) {
+      const publicSrc = parsed.local_path.replace(/^public/, '').replace(/\\/g, '/');
+      return {
+        localPath: parsed.local_path,
+        citationMarkdown: parsed.citation_markdown || `![${query}](${publicSrc})`
+      };
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+async function verifyCandidateImageWithVision(
+  localPath: string,
+  query: string,
+  customCaption: string,
+  chapterLabel: string,
+  focusTitle: string,
+  surroundingText: string
+): Promise<{ approved: boolean; captionPt?: string; reason?: string }> {
+  try {
+    const absPath = path.resolve(process.cwd(), localPath);
+    if (!fs.existsSync(absPath)) return { approved: false, reason: 'Arquivo não encontrado.' };
+    const base64 = fs.readFileSync(absPath).toString('base64');
+
+    const prompt = `Você é um revisor médico rigoroso avaliando se esta imagem candidata deve entrar em um resumo de Residência Médica sobre "${focusTitle}" (capítulo "${chapterLabel}").
+Termo buscado: "${query}".
+Legenda pretendida: "${customCaption || 'Não informada'}".
+Trecho do resumo onde ela seria inserida:
+"""
+${surroundingText.slice(0, 700)}
+"""
+
+CRITÉRIOS ESTRITOS DE APROVAÇÃO:
+1. A imagem mostra claramente um achado clínico, semiológico, microscópico, anatômico ou radiológico REAL e diretamente útil para entender o trecho acima?
+2. REJEITE IMEDIATAMENTE (approved: false) se for: papiro/texto histórico, retrato, capa de livro, diagrama em idioma ilegível/borrado, foto genérica sem valor diagnóstico, ou anatomia/doença diferente do capítulo.
+
+Responda APENAS JSON válido:
+{
+  "approved": true | false,
+  "reason": "justificativa curta em pt-BR",
+  "captionPt": "legenda clínica objetiva em pt-BR explicando o que o aluno deve observar na imagem (se approved=true)"
+}`;
+
+    const raw = await callGeminiAi(prompt, {
+      temperature: 0.1,
+      responseMimeType: 'application/json',
+      inlineImages: [{ mimeType: 'image/webp', dataBase64: base64 }]
+    });
+    const parsed = parseCleanJson<{ approved?: boolean; reason?: string; captionPt?: string }>(raw);
+    return {
+      approved: Boolean(parsed.approved),
+      reason: parsed.reason,
+      captionPt: parsed.captionPt
+    };
+  } catch {
+    return { approved: false, reason: 'Falha na verificação visual multimodal.' };
+  }
+}
+
+async function resolveMedicalImageMarkers(
+  markdown: string,
+  fetchImages: boolean,
+  chapterLabel: string,
+  focusTitle: string
+): Promise<string> {
   const markerRegex = /\[IMAGE_NEED:\s*([^\]]+)\]/gi;
-  return markdown.replace(markerRegex, (_full, rawQuery: string) => {
-    const query = rawQuery.trim();
-    if (!fetchImages) return '';
+  const matches = Array.from(markdown.matchAll(markerRegex));
+  if (matches.length === 0) return markdown;
+
+  let result = markdown;
+  for (const m of matches) {
+    const fullMarker = m[0];
+    const rawInside = (m[1] || '').trim();
+    const [rawQuery, rawCaption] = rawInside.split('|').map((s) => s.trim());
+    const query = rawQuery || rawInside;
+    const customCaption = rawCaption || '';
+
+    if (!fetchImages || !query) {
+      result = result.replace(fullMarker, '');
+      continue;
+    }
+
+    const idx = result.indexOf(fullMarker);
+    const surrounding = result.slice(Math.max(0, idx - 350), Math.min(result.length, idx + 350));
+
+    let fetched = tryFetchMedicalImageMarkdown(query);
+    if (!fetched) {
+      const words = query.split(/\s+/).filter(Boolean);
+      if (words.length > 2) {
+        fetched = tryFetchMedicalImageMarkdown(words.slice(0, 2).join(' '));
+      }
+    }
+
+    if (!fetched) {
+      result = result.replace(fullMarker, '');
+      continue;
+    }
+
+    const verdict = await verifyCandidateImageWithVision(
+      fetched.localPath,
+      query,
+      customCaption,
+      chapterLabel,
+      focusTitle,
+      surrounding
+    );
+
+    if (!verdict.approved) {
+      console.log(`[produce][vision] Imagem rejeitada para "${query}": ${verdict.reason || 'irrelevante'}`);
+      try {
+        const absPath = path.resolve(process.cwd(), fetched.localPath);
+        if (fs.existsSync(absPath)) fs.unlinkSync(absPath);
+      } catch {
+        // Ignora erro de limpeza de arquivo temporário
+      }
+      result = result.replace(fullMarker, '');
+      continue;
+    }
+
+    const finalCaption = verdict.captionPt || customCaption;
+    const replacement = finalCaption
+      ? `${fetched.citationMarkdown}\n\n*${finalCaption}*`
+      : fetched.citationMarkdown;
+    result = result.replace(fullMarker, replacement);
+  }
+
+  return result;
+}
+
+async function resolveAiMedicalIllustrations(
+  markdown: string,
+  fetchImages: boolean,
+  focusSlug: string,
+  chapterOrder: number,
+  chapterLabel: string,
+  focusTitle: string
+): Promise<string> {
+  const aiRegex = /\[AI_IMAGE_NEED:\s*([^\]]+)\]/gi;
+  const matches = Array.from(markdown.matchAll(aiRegex));
+  if (matches.length === 0) return markdown;
+
+  let result = markdown;
+  const outDir = path.resolve(process.cwd(), 'public', 'images', 'medical');
+  fs.mkdirSync(outDir, { recursive: true });
+
+  for (let i = 0; i < matches.length; i++) {
+    const fullMarker = matches[i][0];
+    const rawInside = (matches[i][1] || '').trim();
+    const [rawPrompt, rawCaption] = rawInside.split('|').map((s) => s.trim());
+    const visualBrief = rawPrompt || rawInside;
+    const customCaption = rawCaption || '';
+
+    if (!fetchImages || !visualBrief) {
+      result = result.replace(fullMarker, '');
+      continue;
+    }
+
+    const idx = result.indexOf(fullMarker);
+    const surrounding = result.slice(Math.max(0, idx - 350), Math.min(result.length, idx + 350));
+
+    const generationPrompt = `Clean, modern medical textbook schematic illustration on a pure white background.
+Subject: ${visualBrief}.
+Style: high-clarity anatomical vector/medical illustration (Netter/UpToDate educational style), clear visual differentiation of pathological findings, NO gibberish or cluttered text labels, NO watermarks.`;
+
+    const generated = await generateGeminiMedicalImage(generationPrompt);
+    if (!generated) {
+      result = result.replace(fullMarker, '');
+      continue;
+    }
+
+    const safeSlug = focusSlug.replace(/[^a-z0-9_-]/gi, '_').slice(0, 40);
+    const fileName = `ai_${safeSlug}_c${chapterOrder}_${i + 1}.webp`;
+    const relPath = path.join('public', 'images', 'medical', fileName);
+    const absWebpPath = path.resolve(process.cwd(), relPath);
 
     try {
-      const out = execFileSync(
+      const tmpExt = generated.mimeType.includes('jpeg') ? 'jpg' : 'png';
+      const tmpPath = path.resolve(outDir, `_tmp_${fileName}.${tmpExt}`);
+      fs.writeFileSync(tmpPath, Buffer.from(generated.dataBase64, 'base64'));
+      execFileSync(
         'python',
         [
-          'scripts/fetch_medical_image.py',
-          '--query',
-          query,
-          '--limit',
-          '1',
-          '--output-dir',
-          'public/images/medical'
+          '-c',
+          'import sys; from PIL import Image; im = Image.open(sys.argv[1]).convert("RGB"); im.save(sys.argv[2], "WEBP", quality=88)',
+          tmpPath,
+          absWebpPath
         ],
-        { encoding: 'utf8', timeout: 25000 }
+        { timeout: 15000 }
       );
-      const parsed = JSON.parse(out) as Array<{
-        local_path?: string;
-        citation?: string;
-      }>;
-      const first = Array.isArray(parsed) ? parsed[0] : null;
-      if (first?.local_path) {
-        const publicSrc = first.local_path.replace(/^public/, '').replace(/\\/g, '/');
-        const alt = first.citation ? `${query} (${first.citation})` : query;
-        return `![${alt}](${publicSrc})`;
-      }
+      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
     } catch {
-      // Se não encontrar imagem livre validada, remove o marcador sem inventar URL
+      result = result.replace(fullMarker, '');
+      continue;
     }
-    return '';
-  });
+
+    const verdict = await verifyCandidateImageWithVision(
+      relPath,
+      visualBrief,
+      customCaption,
+      chapterLabel,
+      focusTitle,
+      surrounding
+    );
+
+    if (!verdict.approved) {
+      console.log(`[produce][vision] Ilustração IA rejeitada para "${visualBrief}": ${verdict.reason || 'inadequada'}`);
+      if (fs.existsSync(absWebpPath)) fs.unlinkSync(absWebpPath);
+      result = result.replace(fullMarker, '');
+      continue;
+    }
+
+    const publicSrc = `/images/medical/${fileName}`;
+    const finalCaption = verdict.captionPt || customCaption || visualBrief;
+    const replacement = `![${finalCaption}](${publicSrc})\n\n*Ilustração didática: ${finalCaption}*`;
+    result = result.replace(fullMarker, replacement);
+  }
+
+  return result;
 }
 
 async function produceSubmaterialChapter(
@@ -118,14 +326,25 @@ REGRAS ESTRITAS:
 1. BASE TEÓRICA: Use EXCLUSIVAMENTE as diretrizes abaixo. Nunca invente doses, critérios ou recomendações fora das diretrizes.
 2. ZERO REPETIÇÃO: Consulte o resumo dos capítulos anteriores abaixo. NÃO repita explicações completas já dadas; faça apenas remissão breve ("conforme visto no Capítulo X") e aprofunde exclusivamente o tema deste capítulo.
 3. MAPA DE CALOR: Dê maior profundidade aos Sub-subfocos com maior calor e questões abaixo.
-4. LINGUAGEM & SINTAXE LIMPA: Fluida, médica e objetiva. Para comparações/unidades simples use Unicode puro (≥ 38,0 °C, > 18 h, ≤ 48 h, →, ×) — PROIBIDO usar $...$ para números/comparações simples. Use KaTeX ($...$) APENAS em fórmulas reais. PROIBIDO usar blocos de código \`\`\` exceto JSON 100% válido em \`\`\`clinical-scheme\`\`\`.
+4. LINGUAGEM & SINTAXE LIMPA: Fluida, médica e objetiva. Use APENAS subtítulos ### e #### (PROIBIDO usar ##### ou ######). Dentro de callouts (>), use listas com hífen (> - **Termo:** ...) e NUNCA use asterisco de lista (> * ). Para comparações/unidades simples use Unicode puro (≥ 38,0 °C, > 18 h, ≤ 48 h, →, ×) — PROIBIDO usar $...$ para números/comparações simples. Use KaTeX ($...$) APENAS em fórmulas reais. PROIBIDO usar blocos de código \`\`\` exceto JSON 100% válido em \`\`\`clinical-scheme\`\`\`.
 5. DESTAQUES OBRIGATÓRIOS (use apenas os aplicáveis, sem emojis literais):
    - > [!IMPORTANT] Isso vai cair!
    - > [!NOTE] Importante!
    - > [!TIP] Decore isso
    - > [!WARNING] Armadilha na prova
    - > [!TIP] Dica
-6. VISUAIS OBRIGATÓRIOS: Inclua tabela comparativa Markdown, bloco \`\`\`clinical-scheme\`\`\` JSON válido para fluxos de decisão, e marcador [IMAGE_NEED: termo médico em inglês] para imagens clínicas/anatômicas pertinentes.
+6. VISUAIS E FLUXOGRAMAS INTUITIVOS:
+   - Inclua tabela comparativa Markdown quando houver critérios ou esquemas comparáveis.
+   - Inclua 1 bloco \`\`\`clinical-scheme\`\`\` JSON válido com campo "type" OBRIGATÓRIO, posicionado **logo após** a explicação clínica que ele sintetiza:
+     * PREFIRA "type": "flowchart" limpo e enxuto: **4 a 6 nós no máximo**, rótulos curtos (≤ 70 caracteres por nó, sem parágrafos dentro das caixas!), "nodes": [{"id","label","type":"decision|action|outcome"}], "edges": [{"from","to","label"}] com rótulos de ramo curtos ("Sim", "Não", "< 24h", "Falha 48-72h").
+     * OU "type": "timeline" com "title", "events": [{"time","title","desc","conduct"}]
+     * OU "type": "matrix" com "title", "rows": [{"label","value"}]
+     * OU "type": "bipolar" com "title", "leftColumn": {"title","items":[]}, "rightColumn": {"title","items":[]}
+     * OU "type": "pipeline" com "title", "steps": [{"step","title","desc","badge"}]
+   - IMAGENS MÉDICAS E ILUSTRAÇÕES DIDÁTICAS (CRITÉRIO RIGOROSO):
+     * Para **tríades clínicas clássicas, síndromes semiológicas ou mecanismos anatômicos-chave** (ex: Tríade de Bumm mostrando útero subinvoluído/doloroso e lóquios purulentos/fétidos; Tríade de Charcot; Tríade de Beck), emita [AI_IMAGE_NEED: descrição anatômica/semiológica clara em inglês para ilustração didática | legenda clínica em pt-BR] logo após a explicação correspondente.
+     * Para **achados reais de exame físico, microscopia ou imagem** (ex: clue cells, manchas de Koplik, lâmina de anemia, ECG clássico), emita [IMAGE_NEED: termo médico curto em inglês | legenda clínica em pt-BR] **APENAS** quando existir sinal visual específico e referência explícita no parágrafo anterior.
+     * NÃO force imagem se o capítulo for apenas conceitual ou de posologia antibiótica.
 
 RESUMO DOS CAPÍTULOS ANTERIORES (NÃO REPETIR CONTEÚDO):
 ${previousChaptersDigest || 'Este é o primeiro capítulo do resumo.'}
@@ -146,7 +365,20 @@ Retorne APENAS o Markdown do capítulo (sem cercas \`\`\`markdown), iniciando co
     responseMimeType: 'text/plain'
   });
 
-  const withImages = resolveMedicalImageMarkers(rawMarkdown.trim(), fetchImages);
+  const withWikiImages = await resolveMedicalImageMarkers(
+    rawMarkdown.trim(),
+    fetchImages,
+    chapter.label,
+    dossier.foco
+  );
+  const withImages = await resolveAiMedicalIllustrations(
+    withWikiImages,
+    fetchImages,
+    dossier.focusSlug,
+    chapter.chapterOrder,
+    chapter.label,
+    dossier.foco
+  );
   const cleanedMarkdown = sanitizeClinicalMarkdown(withImages);
   const headingText = `${chapter.chapterOrder}. ${chapter.label}`;
   const sectionId = slugifyHeading(headingText, chapter.chapterOrder) ||
@@ -208,10 +440,12 @@ async function main(): Promise<void> {
   const slugIdx = args.indexOf('--focus-slug');
   const focusSlug = slugIdx >= 0 ? args[slugIdx + 1] : '';
   const fetchImages = !args.includes('--no-fetch-images');
-  const saveDraft = args.includes('--save-draft');
+  const saveDraft = args.includes('--save-draft') || args.includes('--publish');
+  const targetStatus = args.includes('--publish') ? 'published' : 'draft';
+  const fromJson = args.includes('--from-json');
 
   if (!focusSlug) {
-    throw new Error('Uso obrigatório: --focus-slug <material_slug> [--fetch-images] [--save-draft]');
+    throw new Error('Uso obrigatório: --focus-slug <material_slug> [--fetch-images] [--save-draft|--publish] [--from-json]');
   }
 
   const dossierPath = path.resolve(
@@ -225,66 +459,101 @@ async function main(): Promise<void> {
   }
 
   const dossier = JSON.parse(fs.readFileSync(dossierPath, 'utf8')) as FocusProductionDossier;
-  const guidelineContext = extractGuidelineContextText(dossier.guidelines);
-
-  console.log(
-    `[produce] Iniciando produção para "${dossier.foco}" (${dossier.chapters.length} capítulos)...`
-  );
-
-  const submaterials: ProducedSubmaterial[] = [];
-  const allFlashcards: ProducedOfficialFlashcard[] = [];
-  const digestLines: string[] = [];
-
-  for (const chapter of dossier.chapters) {
-    console.log(`[produce] Capítulo ${chapter.chapterOrder}/${dossier.chapters.length}: ${chapter.label}...`);
-    const sub = await produceSubmaterialChapter(
-      dossier,
-      chapter,
-      guidelineContext,
-      digestLines.join('\n'),
-      fetchImages
-    );
-    submaterials.push(sub);
-    const headings = sub.markdownContent
-      .split(/\r?\n/)
-      .filter((l) => /^###\s+/.test(l))
-      .map((l) => l.replace(/^###\s+/, '').trim())
-      .slice(0, 6);
-    digestLines.push(
-      `- Capítulo ${chapter.chapterOrder} (${chapter.label}): abordou ${headings.join(', ') || chapter.label}.`
-    );
-
-    const cards = await produceChapterFlashcards(dossier, chapter, sub.markdownContent);
-    allFlashcards.push(...cards);
-  }
-
-  const consolidated = consolidateFocusSummaryMarkdown(dossier, submaterials);
-
   const outputPreviewPath = path.resolve(
     process.cwd(),
     'data',
     'produced_materials',
     `${dossier.focusSlug}.json`
   );
-  fs.mkdirSync(path.dirname(outputPreviewPath), { recursive: true });
-  fs.writeFileSync(
-    outputPreviewPath,
-    JSON.stringify(
-      {
-        focusSlug: dossier.focusSlug,
-        focusKey: dossier.focusKey,
-        summaryMarkdown: consolidated.summaryMarkdown,
-        inlineBlocks: consolidated.inlineBlocks,
-        linkedQuestionIds: consolidated.linkedQuestionIds,
-        submaterials,
-        flashcards: allFlashcards
-      },
-      null,
-      2
-    ),
-    'utf8'
-  );
-  console.log(`[produce] Pacote salvo em ${outputPreviewPath} (${allFlashcards.length} flashcards).`);
+
+  let submaterials: ProducedSubmaterial[] = [];
+  let allFlashcards: ProducedOfficialFlashcard[] = [];
+  let consolidated: ReturnType<typeof consolidateFocusSummaryMarkdown>;
+
+  if (fromJson && fs.existsSync(outputPreviewPath)) {
+    const cached = JSON.parse(fs.readFileSync(outputPreviewPath, 'utf8')) as {
+      summaryMarkdown: string;
+      inlineBlocks: Record<string, unknown>;
+      linkedQuestionIds: string[];
+      submaterials: ProducedSubmaterial[];
+      flashcards: ProducedOfficialFlashcard[];
+    };
+    submaterials = cached.submaterials;
+    allFlashcards = cached.flashcards;
+    consolidated = {
+      summaryMarkdown: cached.summaryMarkdown,
+      inlineBlocks: cached.inlineBlocks as ReturnType<typeof consolidateFocusSummaryMarkdown>['inlineBlocks'],
+      linkedQuestionIds: cached.linkedQuestionIds
+    };
+    console.log(`[produce] Pacote carregado de ${outputPreviewPath} (${allFlashcards.length} flashcards).`);
+  } else {
+    const guidelineContext = extractGuidelineContextText(dossier.guidelines);
+
+    console.log(
+      `[produce] Iniciando produção para "${dossier.foco}" (${dossier.chapters.length} capítulos)...`
+    );
+
+    const digestLines: string[] = [];
+
+    for (const chapter of dossier.chapters) {
+      console.log(`[produce] Capítulo ${chapter.chapterOrder}/${dossier.chapters.length}: ${chapter.label}...`);
+      const sub = await produceSubmaterialChapter(
+        dossier,
+        chapter,
+        guidelineContext,
+        digestLines.join('\n'),
+        fetchImages
+      );
+      submaterials.push(sub);
+      const headings = sub.markdownContent
+        .split(/\r?\n/)
+        .filter((l) => /^###\s+/.test(l))
+        .map((l) => l.replace(/^###\s+/, '').trim())
+        .slice(0, 6);
+      digestLines.push(
+        `- Capítulo ${chapter.chapterOrder} (${chapter.label}): abordou ${headings.join(', ') || chapter.label}.`
+      );
+
+      const cards = await produceChapterFlashcards(dossier, chapter, sub.markdownContent);
+      allFlashcards.push(...cards);
+    }
+
+    let extraRefs: string[] = [];
+    if (dossier.guidelines.length === 0) {
+      try {
+        const refPrompt = `Liste em JSON (array de strings) de 2 a 4 diretrizes médicas oficiais reais (sociedade/órgão, ano e título exato) que fundamentam o tema "${dossier.foco}" (${dossier.especialidade} > ${dossier.tema}) no Brasil e internacionalmente (ex: FEBRASGO, Ministério da Saúde, SBC, SBP, OMS/WHO, Surviving Sepsis Campaign). PROIBIDO retornar frases genéricas como "Consenso médico brasileiro vigente". Retorne APENAS JSON: ["**Órgão** (ano) — *Título exato da diretriz*"]`;
+        const refRaw = await callGeminiAi(refPrompt, { temperature: 0.1, responseMimeType: 'application/json' });
+        const refParsed = parseCleanJson<unknown>(refRaw);
+        if (Array.isArray(refParsed)) {
+          extraRefs = refParsed.filter((r): r is string => typeof r === 'string' && r.trim().length > 8);
+        }
+      } catch {
+        // Fallback ignorado se falhar
+      }
+    }
+
+    consolidated = consolidateFocusSummaryMarkdown(dossier, submaterials, extraRefs);
+
+    fs.mkdirSync(path.dirname(outputPreviewPath), { recursive: true });
+    fs.writeFileSync(
+      outputPreviewPath,
+      JSON.stringify(
+        {
+          focusSlug: dossier.focusSlug,
+          focusKey: dossier.focusKey,
+          summaryMarkdown: consolidated.summaryMarkdown,
+          inlineBlocks: consolidated.inlineBlocks,
+          linkedQuestionIds: consolidated.linkedQuestionIds,
+          submaterials,
+          flashcards: allFlashcards
+        },
+        null,
+        2
+      ),
+      'utf8'
+    );
+    console.log(`[produce] Pacote salvo em ${outputPreviewPath} (${allFlashcards.length} flashcards).`);
+  }
 
   if (!saveDraft) {
     console.log('[produce] Modo dry-run ativo (use --save-draft para gravar no Supabase como draft).');
@@ -300,7 +569,13 @@ async function main(): Promise<void> {
     auth: { persistSession: false }
   });
 
-  const materialId = `mat-${dossier.focusSlug}`;
+  const { data: existingMat } = await supabase
+    .from('study_materials')
+    .select('id')
+    .eq('slug', dossier.focusSlug)
+    .maybeSingle();
+
+  const materialId = existingMat?.id || `mat-${dossier.focusSlug}`;
   const { error: matErr } = await supabase.from('study_materials').upsert(
     {
       id: materialId,
@@ -317,7 +592,7 @@ async function main(): Promise<void> {
       guideline_badge: dossier.guidelines[0]
         ? `${dossier.guidelines[0].organization} (${dossier.guidelines[0].editionYear})`
         : null,
-      status: 'draft'
+      status: targetStatus
     },
     { onConflict: 'id' }
   );
@@ -335,7 +610,7 @@ async function main(): Promise<void> {
         heat_score: sub.heatScore,
         inline_questions: sub.inlineBlock,
         guideline_ids: sub.guidelineIds,
-        status: 'draft',
+        status: targetStatus,
         updated_at: new Date().toISOString()
       },
       { onConflict: 'focus_key,node_key' }
@@ -344,6 +619,7 @@ async function main(): Promise<void> {
   }
 
   if (allFlashcards.length > 0) {
+    await supabase.from('official_flashcards').delete().eq('focus_key', dossier.focusKey);
     const { error: fcErr } = await supabase.from('official_flashcards').insert(
       allFlashcards.map((fc) => ({
         node_key: fc.nodeKey,
@@ -359,13 +635,13 @@ async function main(): Promise<void> {
         priority: fc.priority,
         guideline_ref: fc.guidelineRef,
         source_question_ids: fc.sourceQuestionIds,
-        status: 'draft'
+        status: targetStatus
       }))
     );
     if (fcErr) throw new Error(`Erro ao gravar official_flashcards: ${fcErr.message}`);
   }
 
-  console.log('[produce] Rascunho gravado no Supabase (status = draft).');
+  console.log(`[produce] Pacote gravado no Supabase (status = ${targetStatus}).`);
 }
 
 main().catch((err) => {

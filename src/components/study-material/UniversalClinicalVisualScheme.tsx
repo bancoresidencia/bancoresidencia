@@ -7,6 +7,7 @@ import {
   Flame,
   CheckCircle2,
   ArrowRight,
+  ArrowDown,
   TrendingUp,
   Scissors,
   Layers,
@@ -25,6 +26,8 @@ export interface VisualSchemeStep {
   level?: number;
   badge?: string;
   title?: string;
+  name?: string;
+  next?: string;
   desc?: string;
   description?: string;
   items?: string[];
@@ -32,6 +35,20 @@ export interface VisualSchemeStep {
   criteria?: string;
   therapy?: string;
   failCriteria?: string;
+}
+
+export interface VisualSchemeFlowNode {
+  id?: string;
+  label?: string;
+  title?: string;
+  type?: string;
+  shape?: string;
+}
+
+export interface VisualSchemeFlowEdge {
+  from?: string;
+  to?: string;
+  label?: string;
 }
 
 export interface VisualSchemeScenario {
@@ -88,11 +105,29 @@ export interface VisualSchemeData {
   footerAlert?: { title?: string; text?: string };
   quadrants?: VisualSchemeQuadrant[];
   events?: VisualSchemeEvent[];
+  nodes?: VisualSchemeFlowNode[];
+  edges?: VisualSchemeFlowEdge[];
+  connections?: VisualSchemeFlowEdge[];
   rows?: Array<{ label?: string; value?: string; title?: string; desc?: string; description?: string }>;
   items?: string[];
   description?: string;
   text?: string;
   desc?: string;
+}
+
+function inferSchemeType(explicitType: string | undefined, rawData: VisualSchemeData): string {
+  const normalized = (explicitType || rawData.type || '').trim().toLowerCase();
+  if (normalized === 'algorithm' || normalized === 'flow') return 'flowchart';
+  if (normalized && normalized !== 'bipolar') return normalized;
+
+  if (rawData.leftColumn || rawData.rightColumn || rawData.left || rawData.right) return 'bipolar';
+  if (Array.isArray(rawData.nodes) && rawData.nodes.length > 0) return 'flowchart';
+  if (Array.isArray(rawData.events) && rawData.events.length > 0) return 'timeline';
+  if (Array.isArray(rawData.rows) && rawData.rows.length > 0) return 'matrix';
+  if (Array.isArray(rawData.quadrants) && rawData.quadrants.length > 0) return 'matrix-4q';
+  if (Array.isArray(rawData.scenarios) && rawData.scenarios.length > 0) return 'scenarios';
+  if (Array.isArray(rawData.steps) && rawData.steps.length > 0) return 'pipeline';
+  return normalized || 'unknown';
 }
 
 export interface VisualSchemeProps {
@@ -118,7 +153,9 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
     ? { ...data.data, ...data }
     : (data || {});
 
-  const schemeType = (type || rawData.type || 'bipolar').toLowerCase();
+  const schemeType = inferSchemeType(type, rawData);
+  const leftSide = rawData.leftColumn || rawData.left;
+  const rightSide = rawData.rightColumn || rawData.right;
   const schemeBadge = badge || rawData.badge;
   const schemeTitle = title || rawData.title;
   const schemeSubtitle = subtitle || rawData.subtitle;
@@ -191,11 +228,11 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
                 <div className="flex items-center gap-2 border-b border-rose-500/20 pb-2">
                   <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
                   <span className="font-heading font-black text-xs sm:text-sm text-rose-700 dark:text-rose-400">
-                    {rawData.leftColumn?.title || 'FATORES DE RISCO / ALERTA'}
+                    {leftSide?.title || 'FATORES DE RISCO / ALERTA'}
                   </span>
                 </div>
                 <ul className="text-xs space-y-2 text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                  {rawData.leftColumn?.items?.map((item: string, idx: number) => (
+                  {leftSide?.items?.map((item: string, idx: number) => (
                     <li key={idx} className="flex items-start gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0" />
                       <span>{item}</span>
@@ -203,12 +240,12 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
                   ))}
                 </ul>
               </div>
-              {rawData.leftColumn?.alert && (
+              {leftSide?.alert && (
                 <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-900 dark:text-rose-300 font-medium leading-snug">
                   <strong className="block font-bold text-rose-950 dark:text-rose-200 mb-0.5">
                     Atenção de prova:
                   </strong>
-                  {rawData.leftColumn.alert}
+                  {leftSide.alert}
                 </div>
               )}
             </div>
@@ -219,11 +256,11 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
                 <div className="flex items-center gap-2 border-b border-emerald-500/20 pb-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   <span className="font-heading font-black text-xs sm:text-sm text-emerald-700 dark:text-emerald-400">
-                    {rawData.rightColumn?.title || 'FATORES DE PROTEÇÃO / PROFILAXIA'}
+                    {rightSide?.title || 'FATORES DE PROTEÇÃO / PROFILAXIA'}
                   </span>
                 </div>
                 <ul className="text-xs space-y-2 text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                  {rawData.rightColumn?.items?.map((item: string, idx: number) => (
+                  {rightSide?.items?.map((item: string, idx: number) => (
                     <li key={idx} className="flex items-start gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
                       <span>{item}</span>
@@ -231,12 +268,12 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
                   ))}
                 </ul>
               </div>
-              {rawData.rightColumn?.alert && (
+              {rightSide?.alert && (
                 <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-900 dark:text-amber-300 font-medium leading-snug">
                   <strong className="block font-bold text-amber-950 dark:text-amber-200 mb-0.5">
                     Pegadinha clássica de banca:
                   </strong>
-                  {rawData.rightColumn.alert}
+                  {rightSide.alert}
                 </div>
               )}
             </div>
@@ -263,7 +300,7 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
                     )}
                   </div>
                   <h4 className="font-heading font-black text-xs sm:text-sm text-zinc-900 dark:text-zinc-100">
-                    {step.title}
+                    {step.title || step.name}
                   </h4>
                   {step.desc && (
                     <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
@@ -607,8 +644,140 @@ export const UniversalClinicalVisualScheme: React.FC<VisualSchemeProps> = ({
           </div>
         )}
 
+        {/* MODELO 8: FLUXOGRAMA DE DECISÃO INTUITIVO COM SETAS E RAMIFICAÇÕES */}
+        {schemeType === 'flowchart' && (() => {
+          const nodes = rawData.nodes || [];
+          const edges = rawData.edges || rawData.connections || [];
+          const nodeMap = new Map(nodes.map((n, i) => [n.id || String(i + 1), n]));
+          const renderedIds = new Set<string>();
+
+          const getNodeStyle = (node: VisualSchemeFlowNode) => {
+            const isDecision = node.type === 'decision' || node.shape === 'diamond';
+            const isAction = node.type === 'action';
+            const isOutcome = node.type === 'outcome';
+            if (isDecision) {
+              return {
+                box: 'border-amber-500/45 bg-amber-500/8 dark:bg-amber-500/10',
+                badge: 'bg-amber-600 text-white',
+                tag: 'Decisão'
+              };
+            }
+            if (isAction) {
+              return {
+                box: 'border-emerald-500/40 bg-emerald-500/8 dark:bg-emerald-500/10',
+                badge: 'bg-emerald-600 text-white',
+                tag: 'Conduta'
+              };
+            }
+            if (isOutcome) {
+              return {
+                box: 'border-[var(--accent-border)] bg-[var(--accent-subtle)]',
+                badge: 'text-white',
+                tag: 'Desfecho'
+              };
+            }
+            return {
+              box: 'border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/50',
+              badge: 'bg-zinc-700 dark:bg-zinc-600 text-white',
+              tag: ''
+            };
+          };
+
+          const renderFlowNode = (node: VisualSchemeFlowNode, edgeLabel?: string) => {
+            const st = getNodeStyle(node);
+            const isOutcome = node.type === 'outcome';
+            return (
+              <div className="flex flex-col items-center w-full">
+                {edgeLabel && (
+                  <div className="flex flex-col items-center my-1">
+                    <div className="w-px h-2.5 bg-zinc-300 dark:bg-zinc-700" />
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
+                      {edgeLabel}
+                    </span>
+                    <ArrowDown className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 -mt-0.5" />
+                  </div>
+                )}
+                <div className={`w-full rounded-xl border px-3.5 py-2.5 text-center shadow-2xs ${st.box}`}>
+                  {st.tag && (
+                    <span
+                      className={`inline-block mb-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${st.badge}`}
+                      style={isOutcome ? { backgroundColor: accentConfig.primaryHex } : undefined}
+                    >
+                      {st.tag}
+                    </span>
+                  )}
+                  <p className="text-xs sm:text-[13px] font-semibold text-zinc-900 dark:text-zinc-100 whitespace-pre-line leading-snug">
+                    {node.label || node.title}
+                  </p>
+                </div>
+              </div>
+            );
+          };
+
+          const elements: React.ReactNode[] = [];
+          for (let i = 0; i < nodes.length; i++) {
+            const node = nodes[i];
+            const nodeId = node.id || String(i + 1);
+            if (renderedIds.has(nodeId)) continue;
+            renderedIds.add(nodeId);
+
+            const outgoing = edges.filter((e) => e.from === nodeId);
+            const incomingFromRendered = edges.find((e) => e.to === nodeId && renderedIds.has(e.from || ''));
+            const showTopArrow = elements.length > 0;
+
+            elements.push(
+              <div key={nodeId} className="flex flex-col items-center w-full max-w-2xl mx-auto">
+                {showTopArrow && (
+                  <div className="flex flex-col items-center my-1">
+                    <div className="w-px h-3 bg-zinc-300 dark:bg-zinc-700" />
+                    {incomingFromRendered?.label && (
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 mb-0.5">
+                        {incomingFromRendered.label}
+                      </span>
+                    )}
+                    <ArrowDown className="w-4 h-4 text-zinc-400 dark:text-zinc-500 -mt-1" />
+                  </div>
+                )}
+
+                {renderFlowNode(node)}
+
+                {/* Ramificação em 2 colunas quando o nó de decisão bifurca */}
+                {outgoing.length >= 2 && outgoing.length <= 3 && (() => {
+                  const branchTargets = outgoing
+                    .map((edge) => ({ edge, target: edge.to ? nodeMap.get(edge.to) : undefined }))
+                    .filter((b): b is { edge: VisualSchemeFlowEdge; target: VisualSchemeFlowNode } =>
+                      Boolean(b.target && !renderedIds.has(b.target.id || ''))
+                    );
+                  if (branchTargets.length < 2) return null;
+                  branchTargets.forEach((b) => {
+                    if (b.target.id) renderedIds.add(b.target.id);
+                  });
+                  return (
+                    <div className="w-full flex flex-col items-center mt-1">
+                      <div className="w-px h-3 bg-zinc-300 dark:bg-zinc-700" />
+                      <div
+                        className={`w-full grid grid-cols-1 ${
+                          branchTargets.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'
+                        } gap-3 items-start`}
+                      >
+                        {branchTargets.map((b, bIdx) => (
+                          <div key={bIdx} className="flex flex-col items-center">
+                            {renderFlowNode(b.target, b.edge.label || `Via ${bIdx + 1}`)}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
+            );
+          }
+
+          return <div className="flex flex-col items-center py-1">{elements}</div>;
+        })()}
+
         {/* FALLBACK DEFENSIVO (CASO TIPO DESCONHECIDO MAS HAJA DADOS ESTRUTURADOS) */}
-        {!['bipolar', 'pipeline', 'step-up', 'scenarios', 'matrix-4q', 'timeline', 'matrix'].includes(schemeType) && (
+        {!['bipolar', 'pipeline', 'step-up', 'scenarios', 'matrix-4q', 'timeline', 'matrix', 'flowchart'].includes(schemeType) && (
           <div className="p-4 rounded-2xl bg-zinc-100/50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400">
             {rawData.rows && Array.isArray(rawData.rows) ? (
               <div className="space-y-2">

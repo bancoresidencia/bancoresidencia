@@ -247,7 +247,7 @@ export function UniversalRecurrenceStatsCard({
             : 'bg-white border-zinc-200/90 shadow-xs'
         }`}
       >
-        <div className="px-5 py-4 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/50">
+        <div className="px-5 py-4 border-b border-zinc-100 dark:border-zinc-800 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-zinc-50/60 dark:bg-zinc-900/50">
           <div className="flex items-center gap-2.5">
             <div
               className="w-8 h-8 rounded-xl flex items-center justify-center text-white shadow-xs shrink-0"
@@ -258,6 +258,33 @@ export function UniversalRecurrenceStatsCard({
             <h3 className="font-heading font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100">
               Mapa de Recorrência: {title}
             </h3>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0 max-w-full">
+            <button
+              type="button"
+              onClick={() => setSelectedBanca('Todas')}
+              className="px-2.5 py-1 rounded-lg text-xs font-bold bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-300/80 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
+            >
+              ← Voltar para Todas
+            </button>
+            {availableBancas.slice(0, 7).map((banca) => {
+              const isCurrent = selectedBanca === banca;
+              return (
+                <button
+                  key={banca}
+                  type="button"
+                  onClick={() => setSelectedBanca(isCurrent && banca !== 'Todas' ? 'Todas' : banca)}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all shrink-0 cursor-pointer ${
+                    isCurrent
+                      ? 'text-white shadow-xs'
+                      : 'bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-300/80 dark:hover:bg-zinc-700'
+                  }`}
+                  style={{ backgroundColor: isCurrent ? accentConfig.primaryHex : undefined }}
+                >
+                  {banca}
+                </button>
+              );
+            })}
           </div>
         </div>
         <div className="p-5 sm:p-6">
@@ -348,7 +375,7 @@ export function UniversalRecurrenceStatsCard({
               <button
                 key={banca}
                 type="button"
-                onClick={() => setSelectedBanca(banca)}
+                onClick={() => setSelectedBanca(isCurrent && banca !== 'Todas' ? 'Todas' : banca)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all shrink-0 cursor-pointer ${
                   isCurrent
                     ? 'text-white shadow-xs scale-102'

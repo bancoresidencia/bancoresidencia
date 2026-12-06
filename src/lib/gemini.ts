@@ -70,6 +70,7 @@ interface CallGeminiOptions {
   temperature?: number;
   responseMimeType?: 'application/json' | 'text/plain';
   systemInstruction?: string;
+  inlineImages?: Array<{ mimeType: string; dataBase64: string }>;
 }
 
 /**
@@ -140,7 +141,19 @@ export async function callGeminiAi(prompt: string, options: CallGeminiOptions = 
             'x-goog-api-key': geminiKey
           },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
+            contents: [
+              {
+                parts: [
+                  { text: prompt },
+                  ...(options.inlineImages || []).map((img) => ({
+                    inlineData: {
+                      mimeType: img.mimeType,
+                      data: img.dataBase64
+                    }
+                  }))
+                ]
+              }
+            ],
             ...(options.systemInstruction
               ? { systemInstruction: { parts: [{ text: options.systemInstruction }] } }
               : {}),
@@ -179,4 +192,59 @@ export async function callGeminiAi(prompt: string, options: CallGeminiOptions = 
   }
 
   throw lastError || new Error('Não foi possível obter resposta de nenhum dos modelos Gemini disponíveis.');
+}
+
+const CANDIDATE_GEMINI_IMAGE_MODELS = [
+  'gemini-2.5-flash-image',
+  'gemini-3.1-flash-image-preview',
+  'gemini-3.1-flash-image',
+  'gemini-3-pro-image'
+];
+
+export async function generateGeminiMedicalImage(
+  prompt: string
+): Promise<{ mimeType: string; dataBase64: string } | null> {
+  const allKeys = getAllGeminiKeys();
+  if (allKeys.length === 0) return null;
+
+  const keysToTry = [...allKeys].sort(() => Math.random() - 0.5);
+  for (const geminiKey of keysToTry) {
+    for (const model of CANDIDATE_GEMINI_IMAGE_MODELS) {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': geminiKey
+          },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseModalities: ['IMAGE', 'TEXT']
+            }
+          })
+        });
+
+        if (!res.ok) {
+          if (res.status === 429 || res.status === 403) break;
+          continue;
+        }
+        const json = await res.json();
+        const parts = (json.candidates?.[0]?.content?.parts || []) as Array<{
+          inlineData?: { mimeType?: string; data?: string };
+        }>;
+        const imgPart = parts.find((p) => p.inlineData?.data);
+        if (imgPart?.inlineData?.data) {
+          return {
+            mimeType: imgPart.inlineData.mimeType || 'image/png',
+            dataBase64: imgPart.inlineData.data
+          };
+        }
+      } catch {
+        // Continua para o próximo modelo/chave
+      }
+    }
+  }
+  return null;
 }

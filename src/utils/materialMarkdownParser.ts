@@ -186,9 +186,9 @@ export function parseMaterialMarkdown(markdown: string): ParsedMaterialDocument 
       continue;
     }
 
-    // Subtítulo H4
-    if (/^####\s+/.test(trimmed)) {
-      const text = cleanHeadingText(trimmed.replace(/^####\s+/, ''));
+    // Subtítulo H4 / H5 / H6
+    if (/^#{4,6}\s+/.test(trimmed)) {
+      const text = cleanHeadingText(trimmed.replace(/^#{4,6}\s+/, ''));
       currentSection.blocks.push({ type: 'heading4', text });
       i += 1;
       continue;

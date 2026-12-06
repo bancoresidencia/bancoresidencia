@@ -62,8 +62,14 @@ export const MaterialTopBar: React.FC<MaterialTopBarProps> = ({
             <span className="hidden sm:inline">Materiais</span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400 min-w-0 truncate">
-            <span className="truncate">{especialidade}</span>
+          <div className="hidden sm:flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400 min-w-0 truncate">
+            <Link
+              href={`/materiais?especialidade=${encodeURIComponent(especialidade)}`}
+              className="truncate rounded-lg px-2 py-1 font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 hover:text-[var(--primary-color)] transition-colors"
+              title={`Ver todos os materiais de ${especialidade}`}
+            >
+              {especialidade}
+            </Link>
             <span aria-hidden="true">/</span>
             <span className="truncate text-zinc-700 dark:text-zinc-300 font-medium">{tema}</span>
           </div>

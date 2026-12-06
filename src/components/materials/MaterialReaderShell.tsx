@@ -511,8 +511,12 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
             >
               {!hasEmbeddedRecurrence && certifiedRecurrence && (
                 <section id={TOPIC_ZERO_ID} className="scroll-mt-28 pt-2 space-y-3">
-                  <h2 className="font-heading text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-snug">
-                    0. O que mais cai na residência médica?
+                  <h2 className="font-heading text-xl sm:text-[22px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50 leading-snug pb-2 border-b border-zinc-200/70 dark:border-zinc-800/70 flex items-center gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-6 rounded-full bg-[var(--primary-color)] shrink-0"
+                    />
+                    <span>0. O que mais cai na residência médica?</span>
                   </h2>
                   <UniversalRecurrenceStatsCard
                     analytics={certifiedRecurrence}
@@ -642,8 +646,12 @@ export const MaterialReaderShell: React.FC<MaterialReaderShellProps> = ({ detail
             <div className="space-y-5">
               {detail.recurrenceStats && (
                 <section id={TOPIC_ZERO_ID} className="scroll-mt-28 pt-2 space-y-3">
-                  <h2 className="font-heading text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-snug">
-                    0. O que mais cai na residência médica?
+                  <h2 className="font-heading text-xl sm:text-[22px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50 leading-snug pb-2 border-b border-zinc-200/70 dark:border-zinc-800/70 flex items-center gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-6 rounded-full bg-[var(--primary-color)] shrink-0"
+                    />
+                    <span>0. O que mais cai na residência médica?</span>
                   </h2>
                   <UniversalRecurrenceStatsCard
                     analytics={detail.recurrenceStats as unknown as FocusExamAnalytics}
