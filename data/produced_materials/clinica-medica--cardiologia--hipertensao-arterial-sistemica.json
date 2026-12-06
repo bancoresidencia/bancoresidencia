@@ -1,0 +1,854 @@
+{
+  "focusSlug": "clinica-medica--cardiologia--hipertensao-arterial-sistemica",
+  "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+  "summaryMarkdown": "## 1. Aferição e Fenótipos Pressóricos\n\n### Técnica Auscultatória e Estadiamento Pressórico\n\nA **Hipertensão Arterial (HA)** é definida pela Diretriz Brasileira de Hipertensão Arterial 2025 (DBHA 2025 — SBC/SBH/SBN) como elevação persistente da **PAS ≥ 140 mmHg e/ou PAD ≥ 90 mmHg** obtida em consultório com técnica correta, em **pelo menos duas ocasiões distintas**, na ausência de medicação anti-hipertensiva.\n\nPara evitar erros sistemáticos de aferição, o preparo do paciente exige repouso mínimo de **3 a 5 minutos** em ambiente calmo, bexiga vazia, ausência de exercício físico nos últimos 60 minutos, além de abstenção de café, álcool e fumo nos 30 minutos prévios. O paciente deve permanecer sentado, com costas apoiadas, pernas descruzadas, pés no chão e braço apoiado na **altura do coração**. O manguito deve possuir bolsa de borracha com largura de **40% da circunferência braquial** e comprimento de **80% a 100%** dessa circunferência (manguito estreito superestima a PA; manguito largo subestima). Na ausculta, a **PAS** corresponde à **Fase I de Korotkoff** (primeiro som) e a **PAD** à **Fase V** (desaparecimento dos sons).\n\n> [!IMPORTANT] Isso vai cair!\n> A **DBHA 2025** promoveu duas mudanças centrais na classificação da PA de consultório em relação a 2020:\n> - A categoria **\"PA ótima\" foi removida** (valores < 120 × 80 mmHg agora compõem a **\"PA normal\"**).\n> - A faixa **120–139 × 80–89 mmHg** passa a ser unificada como **\"Pré-hipertensão\"**.\n\n```classification-explorer\n{\n  \"title\": \"Classificação da Pressão Arterial em Consultório (DBHA 2025)\",\n  \"subtitle\": \"Clique em cada estágio para revisar critérios pressóricos e conduta inicial\",\n  \"organ\": \"heart\",\n  \"items\": [\n    {\n      \"label\": \"PA Normal\",\n      \"badge\": \"< 120 / < 80 mmHg\",\n      \"summary\": \"Substitui a antiga categoria 'PA ótima' (removida na DBHA 2025).\",\n      \"criteria\": [\"PAS < 120 mmHg e PAD < 80 mmHg\"],\n      \"conduct\": \"Manter hábitos saudáveis e reavaliação periódica conforme risco cardiovascular.\",\n      \"trap\": \"Na DBHA 2025 não existe mais o termo 'PA ótima' nem 'PA normal' para 120–129 mmHg.\",\n      \"highlightZone\": \"top\"\n    },\n    {\n      \"label\": \"Pré-Hipertensão\",\n      \"badge\": \"120–139 / 80–89 mmHg\",\n      \"summary\": \"Unifica os antigos intervalos 'normal' e 'pré-hipertensão' da diretriz de 2020.\",\n      \"criteria\": [\"PAS 120–139 mmHg e/ou PAD 80–89 mmHg\"],\n      \"conduct\": \"Medidas não medicamentosas (MNM) intensivas; considerar fármaco se alto risco CV após falha de MNM.\",\n      \"trap\": \"Se PAS e PAD caírem em categorias diferentes, prevalece sempre a classificação mais elevada.\",\n      \"highlightZone\": \"middle\"\n    },\n    {\n      \"label\": \"HA Estágio 1\",\n      \"badge\": \"140–159 / 90–99 mmHg\",\n      \"summary\": \"Limiar diagnóstico formal de Hipertensão Arterial quando confirmado em ≥ 2 visitas.\",\n      \"criteria\": [\"PAS 140–159 mmHg e/ou PAD 90–99 mmHg\"],\n      \"conduct\": \"MNM + terapia farmacológica (monoterapia apenas se risco CV baixo; combinação dupla se risco moderado/alto).\",\n      \"highlightZone\": \"middle\"\n    },\n    {\n      \"label\": \"HA Estágio 2\",\n      \"badge\": \"160–179 / 100–109 mmHg\",\n      \"summary\": \"Indicação imediata de terapia farmacológica combinada dupla.\",\n      \"criteria\": [\"PAS 160–179 mmHg e/ou PAD 100–109 mmHg\"],\n      \"conduct\": \"Iniciar combinação de 2 anti-hipertensivos de classes distintas + MNM desde o diagnóstico.\",\n      \"highlightZone\": \"all\"\n    },\n    {\n      \"label\": \"HA Estágio 3\",\n      \"badge\": \"≥ 180 / ≥ 110 mmHg\",\n      \"summary\": \"Elevação acentuada exigindo investigação imediata de lesão aguda de órgão-alvo (LOA).\",\n      \"criteria\": [\"PAS ≥ 180 mmHg e/ou PAD ≥ 110 mmHg\"],\n      \"conduct\": \"Se houver LOA aguda → Emergência Hipertensiva (IV); se sem LOA aguda → elevação grave sem LOA progressiva (VO).\",\n      \"trap\": \"O termo 'urgência hipertensiva' está sendo substituído por 'elevação grave da PA sem lesão progressiva de órgãos-alvo'.\",\n      \"highlightZone\": \"all\"\n    }\n  ]\n}\n```\n\n### Monitorização Ambulatorial (MAPA) e Residencial (MRPA)\n\nAs medidas fora do consultório (**MAPA** e **MRPA**) são indispensáveis para diferenciar os quatro fenótipos pressóricos. Na **MAPA de 24 horas**, o diagnóstico de HA ocorre com média **≥ 130 × 80 mmHg**; na vigília, **≥ 135 × 85 mmHg**; e no sono, **≥ 120 × 70 mmHg**. Na **MRPA**, o limiar diagnóstico é **≥ 130 × 80 mmHg** (atenção clássica: valores fora do consultório são sempre menores que o corte de 140 × 90 mmHg do consultório).\n\n| Fenótipo Pressórico | PA Consultório | PA Fora do Consultório (MAPA/MRPA) | Conduta Preconizada |\n| :--- | :--- | :--- | :--- |\n| **Normotensão Verdadeira** | < 140 × 90 mmHg | < 130 × 80 mmHg | Medidas preventivas / reavaliação periódica |\n| **Hipertensão do Avental Branco (HAB)** | ≥ 140 × 90 mmHg | < 130 × 80 mmHg | MNM; fármaco apenas se alto risco CV ou LOA |\n| **Hipertensão Mascarada (HM)** | < 140 × 90 mmHg | ≥ 130 × 80 mmHg | MNM + considerar fármaco pelo risco CV elevado |\n| **Hipertensão Sustentada** | ≥ 140 × 90 mmHg | ≥ 130 × 80 mmHg | MNM + terapia anti-hipertensiva plena |\n\n> [!WARNING] Armadilha na prova\n> A **Hipertensão Mascarada (HM)** (consultório normal + MAPA/MRPA alterada) apresenta risco cardiovascular semelhante ao da hipertensão sustentada, enquanto a **HAB** tem risco intermediário e **não** deve ser hipertratada com escalonamento medicamentoso sem confirmação ambulatorial.\n\n```clinical-scheme\n{\n  \"type\": \"matrix-4q\",\n  \"title\": \"Matriz 2×2 dos Fenótipos Pressóricos (Consultório vs MAPA/MRPA)\",\n  \"quadrants\": [\n    {\n      \"title\": \"Hipertensão Sustentada\",\n      \"subtitle\": \"Consultório ≥ 140/90 + MAPA/MRPA ≥ 130/80\",\n      \"items\": [\"Diagnóstico confirmado de HA\", \"Iniciar MNM + terapia anti-hipertensiva\"],\n      \"alert\": \"Maioria dos estágios 2 e 3 requer combinação dupla inicial.\"\n    },\n    {\n      \"title\": \"Hipertensão do Avental Branco (HAB)\",\n      \"subtitle\": \"Consultório ≥ 140/90 + MAPA/MRPA < 130/80\",\n      \"items\": [\"Risco cardiovascular intermediário\", \"MNM; fármaco apenas se alto risco CV ou LOA\"],\n      \"alert\": \"Não escalonar medicação sem confirmar na MAPA/MRPA.\"\n    },\n    {\n      \"title\": \"Hipertensão Mascarada (HM)\",\n      \"subtitle\": \"Consultório < 140/90 + MAPA/MRPA ≥ 130/80\",\n      \"items\": [\"Risco cardiovascular semelhante ao da HA sustentada\", \"MNM + considerar terapia farmacológica\"],\n      \"alert\": \"Clássica armadilha de prova: não subestimar pelo consultório normal!\"\n    },\n    {\n      \"title\": \"Normotensão Verdadeira\",\n      \"subtitle\": \"Consultório < 140/90 + MAPA/MRPA < 130/80\",\n      \"items\": [\"Sem diagnóstico de hipertensão arterial\", \"Manter hábitos saudáveis e reavaliação periódica\"]\n    }\n  ]\n}\n```\n\n### Estratificação Global e Lesões de Órgãos-Alvo (LOA)\n\nA estratificação do risco cardiovascular integra níveis pressóricos, fatores de risco, diabetes mellitus, doença cardiovascular estabelecida e pesquisa de **LOA subclínica**: hipertrofia ventricular esquerda (HVE no ECG pelos critérios de Sokolow-Lyon ≥ 35 mm ou Cornell, ou no ecocardiograma), doença renal crônica (TFGe < 60 mL/min/1,73 m² ou albuminúria ≥ 30 mg/g), rigidez arterial e **retinopatia hipertensiva** na fundoscopia.\n\nNa fundoscopia (classificação de Keith-Wagener-Barker), o estreitamento arteriolar e o cruzamento arteriovenoso patológico (graus I e II) refletem cronicidade, enquanto **hemorragias em chama de vela e exsudatos algodonosos (grau III)** ou **papiledema (grau IV)** definem retinopatia avançada / emergência hipertensiva (hipertensão maligna).\n\n![Retinopatia hipertensiva na fundoscopia: estreitamento arteriolar e cruzamentos patológicos](/images/medical/hypertensive_retinopathy.webp)\n\n*Fundoscopia evidenciando alterações vasculares da retinopatia hipertensiva (estreitamento arteriolar e cruzamentos arteriovenosos).*\n\n---\n\n## 2. Hipertensão Resistente e Refratária\n\n### Exclusão de Pseudorresistência Medicamentosa\n\nConforme a DBHA 2025, define-se **Hipertensão Arterial Resistente (HAR)** como a manutenção da PA acima da meta em consultório apesar do uso de **3 ou mais classes** de anti-hipertensivos com mecanismos sinérgicos, em doses máximas recomendadas ou toleradas — devendo incluir preferencialmente um **diurético tiazídico ou tiazídico-símile**, um **bloqueador do SRAA (IECA ou BRA)** e um **bloqueador dos canais de cálcio (BCC)** di-hidropiridínico — por pelo menos **30 a 60 dias**, **ou** quando o paciente necessita de **≥ 4 fármacos** para alcançar o controle pressórico.\n\nAntes de rotular o paciente como portador de HAR verdadeira, é obrigatório afastar a **pseudorresistência**, cujas quatro causas clássicas são:\n- **Má adesão medicamentosa** (principal causa na prática clínica).\n- **Técnica inadequada de aferição** (manguito estreito em paciente obeso, falta de repouso).\n- **Efeito do avental branco** (exige confirmação por MAPA ou MRPA).\n- **Inércia terapêutica ou uso de fármacos hipertensores** (AINEs, corticoides, descongestionantes simpaticomiméticos, anticoncepcionais combinados, eritropoetina).\n\n> [!TIP] Decore isso\n> **Hipertensão Refratária (HARf)** é o subtipo extremo de HAR em que a PA permanece não controlada mesmo com o uso de **5 ou mais anti-hipertensivos**, incluindo **espironolactona** e um **diurético de longa ação (clortalidona ou indapamida)**.\n\n### Escalonamento Farmacológico de Quarta Linha\n\nConfirmada a HAR verdadeira (com MAPA/MRPA alterada e adesão verificada), a conduta inicial consiste em otimizar o esquema tríplice — preferindo **clortalidona** (ou indapamida) em vez de hidroclorotiazida se TFGe ≥ 30 mL/min/1,73 m², ou trocando por diurético de alça (**furosemida**) se TFGe < 30 mL/min/1,73 m² — e iniciar o **4º fármaco padrão-ouro: espironolactona** (antagonista mineralocorticoide, 25–50 mg/dia, validada pelo estudo PATHWAY-2).\n\n> [!WARNING] Armadilha na prova\n> Antes e durante o uso de **espironolactona**, monitore **potássio sérico e creatinina/TFGe**: é contraindicada se **K+ > 5,0 mEq/L** ou **TFGe < 30 mL/min/1,73 m²**. Em caso de intolerância (ginecomastia/hipercalemia), opções de reserva incluem amilorida, betabloqueador (bisoprolol/carvedilol) ou alfa-agonista central (clonidina).\n\n```clinical-scheme\n{\n  \"type\": \"step-up\",\n  \"title\": \"Escalonamento Progressivo na Hipertensão Resistente (HAR)\",\n  \"steps\": [\n    {\n      \"level\": 1,\n      \"title\": \"Excluir Pseudorresistência\",\n      \"badge\": \"Obrigatório antes de rotular HAR\",\n      \"criteria\": \"PA ≥ meta com 3 classes (DIU + IECA/BRA + BCC) por 30–60 dias\",\n      \"therapy\": \"Checar adesão, técnica/manguito, fazer MAPA/MRPA e suspender AINEs/corticoides\"\n    },\n    {\n      \"level\": 2,\n      \"title\": \"Otimizar Esquema Tríplice\",\n      \"criteria\": \"HAR verdadeira confirmada fora do consultório\",\n      \"therapy\": \"Trocar HCTZ por clortalidona/indapamida (se TFGe ≥ 30) ou furosemida (se TFGe < 30)\"\n    },\n    {\n      \"level\": 3,\n      \"title\": \"4ª Linha Padrão-Ouro: Espironolactona\",\n      \"badge\": \"PATHWAY-2\",\n      \"criteria\": \"K+ ≤ 5,0 mEq/L e TFGe ≥ 30 mL/min/1,73 m²\",\n      \"therapy\": \"Espironolactona 25–50 mg/dia (se intolerância: amilorida, BB ou clonidina)\",\n      \"failCriteria\": \"Sem controle com ≥ 5 fármacos (incl. espironolactona) → HARf\"\n    }\n  ]\n}\n```\n\n---\n\n## 3. Investigação de Hipertensão Secundária\n\n### Sinais Clínicos Suspeitos de Secundarismo\n\nCerca de 5% a 10% dos hipertensos apresentam **Hipertensão Arterial Secundária**, cuja investigação deve ser direcionada (e não universal) diante de pistas clínicas específicas: início da HA antes dos **30 anos** (sem história familiar/obesidade) ou após os **50 anos** (início súbito), **HAR/HARf**, piora súbita de controle pressórico prévio, **hipocalemia espontânea** ou induzida por baixa dose de diurético, sopro abdominal/lombar, assimetria de pulsos femorais ou tríade paroxística adrenérgica.\n\n### Hipertensão Renovascular Aterosclerótica e Fibromuscular\n\nA **estenose de artéria renal** possui dois perfis epidemiológicos distintos em provas:\n- **Displasia Fibromuscular (DFM):** acomete tipicamente **mulheres jovens (< 40 anos)**, compromete o terço médio/distal da artéria renal, apresenta aspecto angiográfico clássico em **\"contas de rosário\"** (*string-of-beads*) e responde excelentemente à **angioplastia com balão sem stent**.\n- **Estenose Aterosclerótica:** acomete **idosos**, tabagistas ou portadores de doença aterosclerótica difusa; localiza-se no **óstio / terço proximal**; evolui frequentemente com **edema agudo de pulmão em flash** (síndrome de Pickering) e **piora aguda da função renal (> 30% de elevação da creatinina)** após introdução de IECA ou BRA por bloqueio da arteríola eferente em estenose bilateral (ou em rim único).\n\n![Angiografia renal demonstrando o sinal clássico em contas de rosário da displasia fibromuscular](/images/medical/fibromuscular_dysplasia_renal.webp)\n\n*Angiografia renal evidenciando o padrão em \"contas de rosário\" (estenoses alternadas com microaneurismas) típico da displasia fibromuscular.*\n\n### Etiologias Endócrinas e Coarctação Aórtica\n\n| Etiologia Secundária | Pista Clínica Chave | Exame de Triagem Inicial |\n| :--- | :--- | :--- |\n| **Hiperaldosteronismo Primário** | HAR + **hipocalemia** espontânea ou incidentaloma adrenal | Relação **Aldosterona / Atividade de Renina Plasmática (RAR)** |\n| **Apneia Obstrutiva do Sono (AOS)** | Obesidade, ronco, sonolência diurna, ausência de descenso noturno na MAPA | Polissonografia (critério: IAH ≥ 15 ou ≥ 5 com sintomas) |\n| **Feocromocitoma** | Tríade paroxística (**cefaleia + sudorese + palpitações**) | Metanefrinas fracionadas plasmáticas ou urinárias de 24h |\n| **Coarctação da Aorta** | PA elevada em MMSS, **pulsos femorais diminuídos/atrasados**, sopro interescapular | Ecocardiograma / Angio-TC de aorta (sinal do \"3\" / corrosão costal) |\n\n> [!WARNING] Armadilha na prova\n> No **feocromocitoma**, é **terminantemente proibido iniciar betabloqueador isolado** antes do bloqueio alfa-adrenérgico (prazosina, doxazosina ou fenoxibenzamina): o bloqueio beta sem oposição alfa gera vasoconstrição severa e crise hipertensiva paradoxal.\n\n---\n\n## 4. Tratamento Clínico Anti-Hipertensivo\n\n### Metas Pressóricas em Subgrupos Clínicos\n\nConforme destacado na **DBHA 2025** (revisão sistemática da SBC), a meta pressórica recomendada para a maioria dos pacientes hipertensos — inclusive nos de **risco cardiovascular baixo ou intermediário** — passou a ser **PA < 130 × 80 mmHg** (desde que tolerada, sem hipotensão postural ou hipoperfusão). Em idosos frágeis ou com baixa tolerância clínica, titula-se para o menor nível pressórico seguro tolerado. Na gestação com HAS crônica sem LOA, mantém-se controle cauteloso evitando quedas abruptas que comprometam o fluxo uteroplacentário.\n\n> [!IMPORTANT] Isso vai cair!\n> A **DBHA 2025** uniformizou a meta de **PA < 130 × 80 mmHg** como alvo terapêutico preferencial mesmo para hipertensos de **risco baixo/intermediário** (mudança relevante frente à meta anterior < 140 × 90 mmHg).\n\n### Monoterapia e Combinações Farmacológicas\n\nAs classes de primeira linha com comprovada redução de desfechos cardiovasculares e renais são: **IECA**, **BRA**, **BCC di-hidropiridínicos** (anlodipino) e **diuréticos tiazídicos / tiazídicos-símiles** (clortalidona, indapamida, hidroclorotiazida). Betabloqueadores ficam reservados para indicações específicas (insuficiência cardíaca com FE reduzida, doença coronariana/pós-IAM, controle de frequência em FA, gestantes).\n\n- **Monoterapia:** restrita apenas a pacientes com **HA Estágio 1 de baixo risco cardiovascular**, pré-hipertensos de muito alto risco (quando indicado fármaco) ou idosos frágeis.\n- **Terapia Combinada Inicial (padrão para a maioria):** combinação de **2 fármacos em comprimido único** (preferencialmente **IECA ou BRA + BCC** ou **IECA ou BRA + Diurético Tiazídico**) para HA Estágio 1 de risco moderado/alto e todos os estágios 2 e 3.\n\n> [!WARNING] Armadilha na prova\n> **Nunca associe IECA + BRA** (nem com alisquireno): o duplo bloqueio do SRAA não traz benefício cardiovascular adicional e aumenta significativamente o risco de **hipercalemia, hipotensão e injúria renal aguda** (estudo ONTARGET).\n\n### Eventos Adversos dos Anti-Hipertensivos e Intervenções Comportamentais\n\n| Classe | Efeito Adverso Clássico | Contraindicação Absoluta |\n| :--- | :--- | :--- |\n| **IECA** (enalapril, ramipril) | **Tosse seca** (acúmulo de bradicinina), **angioedema**, hipercalemia | **Gestação**, estenose bilateral de artéria renal, angioedema prévio, K+ > 5,5 |\n| **BRA** (losartana, valsartana) | Hipercalemia (raramente tosse; boa alternativa à tosse por IECA) | **Gestação**, estenose bilateral de artéria renal |\n| **BCC Di-hidropiridínico** (anlodipino) | **Edema maleolar** (vasodilatação arteriolar pré-capilar), cefaleia, rubor | Instabilidade hemodinâmica / choque; estenose aórtica grave sintomática (cautela) |\n| **Tiazídicos** (HCTZ, clortalidona) | **Hipocalemia, hiponatremia, hiperuricemia** (gota), hiperglicemia | Gota aguda sintomática (relativa); alergia grave a sulfonamidas |\n\nAs **Medidas Não Medicamentosas (MNM)** integram o tratamento em todos os estágios: dieta **DASH** (rica em frutas, vegetais e laticínios magros), restrição de sódio (< 2 g de sódio ou **< 5 g de sal/dia**), atividade física aeróbica regular (≥ 150 min/semana) combinada com exercício resistido, controle do peso corporal, moderação etílica e cessação do tabagismo.\n\n---\n\n## Referências\n\n- **SBC / SBH / SBN** (2025/2026) — *Diretriz Brasileira de Hipertensão Arterial (DBHA 2025)* (diretriz principal)\n- **ESC / AHA-ACC** (2024/2025) — *2024 ESC Guidelines for the management of elevated blood pressure and hypertension* (diretriz complementar)",
+  "bookMarkdown": "## 1. Aferição e Fenótipos Pressóricos\n\n### Técnica Auscultatória e Estadiamento Pressórico\n\nA **Hipertensão Arterial (HA)** é definida pela Diretriz Brasileira de Hipertensão Arterial 2025 (DBHA 2025 — SBC/SBH/SBN) como elevação persistente da **PAS ≥ 140 mmHg e/ou PAD ≥ 90 mmHg** obtida em consultório com técnica correta, em **pelo menos duas ocasiões distintas**, na ausência de medicação anti-hipertensiva.\n\nPara evitar erros sistemáticos de aferição, o preparo do paciente exige repouso mínimo de **3 a 5 minutos** em ambiente calmo, bexiga vazia, ausência de exercício físico nos últimos 60 minutos, além de abstenção de café, álcool e fumo nos 30 minutos prévios. O paciente deve permanecer sentado, com costas apoiadas, pernas descruzadas, pés no chão e braço apoiado na **altura do coração**. O manguito deve possuir bolsa de borracha com largura de **40% da circunferência braquial** e comprimento de **80% a 100%** dessa circunferência (manguito estreito superestima a PA; manguito largo subestima). Na ausculta, a **PAS** corresponde à **Fase I de Korotkoff** (primeiro som) e a **PAD** à **Fase V** (desaparecimento dos sons).\n\n> [!IMPORTANT] Isso vai cair!\n> A **DBHA 2025** promoveu duas mudanças centrais na classificação da PA de consultório em relação a 2020:\n> - A categoria **\"PA ótima\" foi removida** (valores < 120 × 80 mmHg agora compõem a **\"PA normal\"**).\n> - A faixa **120–139 × 80–89 mmHg** passa a ser unificada como **\"Pré-hipertensão\"**.\n\n```classification-explorer\n{\n  \"title\": \"Classificação da Pressão Arterial em Consultório (DBHA 2025)\",\n  \"subtitle\": \"Clique em cada estágio para revisar critérios pressóricos e conduta inicial\",\n  \"organ\": \"heart\",\n  \"items\": [\n    {\n      \"label\": \"PA Normal\",\n      \"badge\": \"< 120 / < 80 mmHg\",\n      \"summary\": \"Substitui a antiga categoria 'PA ótima' (removida na DBHA 2025).\",\n      \"criteria\": [\"PAS < 120 mmHg e PAD < 80 mmHg\"],\n      \"conduct\": \"Manter hábitos saudáveis e reavaliação periódica conforme risco cardiovascular.\",\n      \"trap\": \"Na DBHA 2025 não existe mais o termo 'PA ótima' nem 'PA normal' para 120–129 mmHg.\",\n      \"highlightZone\": \"top\"\n    },\n    {\n      \"label\": \"Pré-Hipertensão\",\n      \"badge\": \"120–139 / 80–89 mmHg\",\n      \"summary\": \"Unifica os antigos intervalos 'normal' e 'pré-hipertensão' da diretriz de 2020.\",\n      \"criteria\": [\"PAS 120–139 mmHg e/ou PAD 80–89 mmHg\"],\n      \"conduct\": \"Medidas não medicamentosas (MNM) intensivas; considerar fármaco se alto risco CV após falha de MNM.\",\n      \"trap\": \"Se PAS e PAD caírem em categorias diferentes, prevalece sempre a classificação mais elevada.\",\n      \"highlightZone\": \"middle\"\n    },\n    {\n      \"label\": \"HA Estágio 1\",\n      \"badge\": \"140–159 / 90–99 mmHg\",\n      \"summary\": \"Limiar diagnóstico formal de Hipertensão Arterial quando confirmado em ≥ 2 visitas.\",\n      \"criteria\": [\"PAS 140–159 mmHg e/ou PAD 90–99 mmHg\"],\n      \"conduct\": \"MNM + terapia farmacológica (monoterapia apenas se risco CV baixo; combinação dupla se risco moderado/alto).\",\n      \"highlightZone\": \"middle\"\n    },\n    {\n      \"label\": \"HA Estágio 2\",\n      \"badge\": \"160–179 / 100–109 mmHg\",\n      \"summary\": \"Indicação imediata de terapia farmacológica combinada dupla.\",\n      \"criteria\": [\"PAS 160–179 mmHg e/ou PAD 100–109 mmHg\"],\n      \"conduct\": \"Iniciar combinação de 2 anti-hipertensivos de classes distintas + MNM desde o diagnóstico.\",\n      \"highlightZone\": \"all\"\n    },\n    {\n      \"label\": \"HA Estágio 3\",\n      \"badge\": \"≥ 180 / ≥ 110 mmHg\",\n      \"summary\": \"Elevação acentuada exigindo investigação imediata de lesão aguda de órgão-alvo (LOA).\",\n      \"criteria\": [\"PAS ≥ 180 mmHg e/ou PAD ≥ 110 mmHg\"],\n      \"conduct\": \"Se houver LOA aguda → Emergência Hipertensiva (IV); se sem LOA aguda → elevação grave sem LOA progressiva (VO).\",\n      \"trap\": \"O termo 'urgência hipertensiva' está sendo substituído por 'elevação grave da PA sem lesão progressiva de órgãos-alvo'.\",\n      \"highlightZone\": \"all\"\n    }\n  ]\n}\n```\n\n### Monitorização Ambulatorial (MAPA) e Residencial (MRPA)\n\nAs medidas fora do consultório (**MAPA** e **MRPA**) são indispensáveis para diferenciar os quatro fenótipos pressóricos. Na **MAPA de 24 horas**, o diagnóstico de HA ocorre com média **≥ 130 × 80 mmHg**; na vigília, **≥ 135 × 85 mmHg**; e no sono, **≥ 120 × 70 mmHg**. Na **MRPA**, o limiar diagnóstico é **≥ 130 × 80 mmHg** (atenção clássica: valores fora do consultório são sempre menores que o corte de 140 × 90 mmHg do consultório).\n\n| Fenótipo Pressórico | PA Consultório | PA Fora do Consultório (MAPA/MRPA) | Conduta Preconizada |\n| :--- | :--- | :--- | :--- |\n| **Normotensão Verdadeira** | < 140 × 90 mmHg | < 130 × 80 mmHg | Medidas preventivas / reavaliação periódica |\n| **Hipertensão do Avental Branco (HAB)** | ≥ 140 × 90 mmHg | < 130 × 80 mmHg | MNM; fármaco apenas se alto risco CV ou LOA |\n| **Hipertensão Mascarada (HM)** | < 140 × 90 mmHg | ≥ 130 × 80 mmHg | MNM + considerar fármaco pelo risco CV elevado |\n| **Hipertensão Sustentada** | ≥ 140 × 90 mmHg | ≥ 130 × 80 mmHg | MNM + terapia anti-hipertensiva plena |\n\n> [!WARNING] Armadilha na prova\n> A **Hipertensão Mascarada (HM)** (consultório normal + MAPA/MRPA alterada) apresenta risco cardiovascular semelhante ao da hipertensão sustentada, enquanto a **HAB** tem risco intermediário e **não** deve ser hipertratada com escalonamento medicamentoso sem confirmação ambulatorial.\n\n```clinical-scheme\n{\n  \"type\": \"matrix-4q\",\n  \"title\": \"Matriz 2×2 dos Fenótipos Pressóricos (Consultório vs MAPA/MRPA)\",\n  \"quadrants\": [\n    {\n      \"title\": \"Hipertensão Sustentada\",\n      \"subtitle\": \"Consultório ≥ 140/90 + MAPA/MRPA ≥ 130/80\",\n      \"items\": [\"Diagnóstico confirmado de HA\", \"Iniciar MNM + terapia anti-hipertensiva\"],\n      \"alert\": \"Maioria dos estágios 2 e 3 requer combinação dupla inicial.\"\n    },\n    {\n      \"title\": \"Hipertensão do Avental Branco (HAB)\",\n      \"subtitle\": \"Consultório ≥ 140/90 + MAPA/MRPA < 130/80\",\n      \"items\": [\"Risco cardiovascular intermediário\", \"MNM; fármaco apenas se alto risco CV ou LOA\"],\n      \"alert\": \"Não escalonar medicação sem confirmar na MAPA/MRPA.\"\n    },\n    {\n      \"title\": \"Hipertensão Mascarada (HM)\",\n      \"subtitle\": \"Consultório < 140/90 + MAPA/MRPA ≥ 130/80\",\n      \"items\": [\"Risco cardiovascular semelhante ao da HA sustentada\", \"MNM + considerar terapia farmacológica\"],\n      \"alert\": \"Clássica armadilha de prova: não subestimar pelo consultório normal!\"\n    },\n    {\n      \"title\": \"Normotensão Verdadeira\",\n      \"subtitle\": \"Consultório < 140/90 + MAPA/MRPA < 130/80\",\n      \"items\": [\"Sem diagnóstico de hipertensão arterial\", \"Manter hábitos saudáveis e reavaliação periódica\"]\n    }\n  ]\n}\n```\n\n### Estratificação Global e Lesões de Órgãos-Alvo (LOA)\n\nA estratificação do risco cardiovascular integra níveis pressóricos, fatores de risco, diabetes mellitus, doença cardiovascular estabelecida e pesquisa de **LOA subclínica**: hipertrofia ventricular esquerda (HVE no ECG pelos critérios de Sokolow-Lyon ≥ 35 mm ou Cornell, ou no ecocardiograma), doença renal crônica (TFGe < 60 mL/min/1,73 m² ou albuminúria ≥ 30 mg/g), rigidez arterial e **retinopatia hipertensiva** na fundoscopia.\n\nNa fundoscopia (classificação de Keith-Wagener-Barker), o estreitamento arteriolar e o cruzamento arteriovenoso patológico (graus I e II) refletem cronicidade, enquanto **hemorragias em chama de vela e exsudatos algodonosos (grau III)** ou **papiledema (grau IV)** definem retinopatia avançada / emergência hipertensiva (hipertensão maligna).\n\n![Retinopatia hipertensiva na fundoscopia: estreitamento arteriolar e cruzamentos patológicos](/images/medical/hypertensive_retinopathy.webp)\n\n*Fundoscopia evidenciando alterações vasculares da retinopatia hipertensiva (estreitamento arteriolar e cruzamentos arteriovenosos).*\n\n---\n\n## 2. Hipertensão Resistente e Refratária\n\n### Exclusão de Pseudorresistência Medicamentosa\n\nConforme a DBHA 2025, define-se **Hipertensão Arterial Resistente (HAR)** como a manutenção da PA acima da meta em consultório apesar do uso de **3 ou mais classes** de anti-hipertensivos com mecanismos sinérgicos, em doses máximas recomendadas ou toleradas — devendo incluir preferencialmente um **diurético tiazídico ou tiazídico-símile**, um **bloqueador do SRAA (IECA ou BRA)** e um **bloqueador dos canais de cálcio (BCC)** di-hidropiridínico — por pelo menos **30 a 60 dias**, **ou** quando o paciente necessita de **≥ 4 fármacos** para alcançar o controle pressórico.\n\nAntes de rotular o paciente como portador de HAR verdadeira, é obrigatório afastar a **pseudorresistência**, cujas quatro causas clássicas são:\n- **Má adesão medicamentosa** (principal causa na prática clínica).\n- **Técnica inadequada de aferição** (manguito estreito em paciente obeso, falta de repouso).\n- **Efeito do avental branco** (exige confirmação por MAPA ou MRPA).\n- **Inércia terapêutica ou uso de fármacos hipertensores** (AINEs, corticoides, descongestionantes simpaticomiméticos, anticoncepcionais combinados, eritropoetina).\n\n> [!TIP] Decore isso\n> **Hipertensão Refratária (HARf)** é o subtipo extremo de HAR em que a PA permanece não controlada mesmo com o uso de **5 ou mais anti-hipertensivos**, incluindo **espironolactona** e um **diurético de longa ação (clortalidona ou indapamida)**.\n\n### Escalonamento Farmacológico de Quarta Linha\n\nConfirmada a HAR verdadeira (com MAPA/MRPA alterada e adesão verificada), a conduta inicial consiste em otimizar o esquema tríplice — preferindo **clortalidona** (ou indapamida) em vez de hidroclorotiazida se TFGe ≥ 30 mL/min/1,73 m², ou trocando por diurético de alça (**furosemida**) se TFGe < 30 mL/min/1,73 m² — e iniciar o **4º fármaco padrão-ouro: espironolactona** (antagonista mineralocorticoide, 25–50 mg/dia, validada pelo estudo PATHWAY-2).\n\n> [!WARNING] Armadilha na prova\n> Antes e durante o uso de **espironolactona**, monitore **potássio sérico e creatinina/TFGe**: é contraindicada se **K+ > 5,0 mEq/L** ou **TFGe < 30 mL/min/1,73 m²**. Em caso de intolerância (ginecomastia/hipercalemia), opções de reserva incluem amilorida, betabloqueador (bisoprolol/carvedilol) ou alfa-agonista central (clonidina).\n\n```clinical-scheme\n{\n  \"type\": \"step-up\",\n  \"title\": \"Escalonamento Progressivo na Hipertensão Resistente (HAR)\",\n  \"steps\": [\n    {\n      \"level\": 1,\n      \"title\": \"Excluir Pseudorresistência\",\n      \"badge\": \"Obrigatório antes de rotular HAR\",\n      \"criteria\": \"PA ≥ meta com 3 classes (DIU + IECA/BRA + BCC) por 30–60 dias\",\n      \"therapy\": \"Checar adesão, técnica/manguito, fazer MAPA/MRPA e suspender AINEs/corticoides\"\n    },\n    {\n      \"level\": 2,\n      \"title\": \"Otimizar Esquema Tríplice\",\n      \"criteria\": \"HAR verdadeira confirmada fora do consultório\",\n      \"therapy\": \"Trocar HCTZ por clortalidona/indapamida (se TFGe ≥ 30) ou furosemida (se TFGe < 30)\"\n    },\n    {\n      \"level\": 3,\n      \"title\": \"4ª Linha Padrão-Ouro: Espironolactona\",\n      \"badge\": \"PATHWAY-2\",\n      \"criteria\": \"K+ ≤ 5,0 mEq/L e TFGe ≥ 30 mL/min/1,73 m²\",\n      \"therapy\": \"Espironolactona 25–50 mg/dia (se intolerância: amilorida, BB ou clonidina)\",\n      \"failCriteria\": \"Sem controle com ≥ 5 fármacos (incl. espironolactona) → HARf\"\n    }\n  ]\n}\n```\n\n---\n\n## 3. Investigação de Hipertensão Secundária\n\n### Sinais Clínicos Suspeitos de Secundarismo\n\nCerca de 5% a 10% dos hipertensos apresentam **Hipertensão Arterial Secundária**, cuja investigação deve ser direcionada (e não universal) diante de pistas clínicas específicas: início da HA antes dos **30 anos** (sem história familiar/obesidade) ou após os **50 anos** (início súbito), **HAR/HARf**, piora súbita de controle pressórico prévio, **hipocalemia espontânea** ou induzida por baixa dose de diurético, sopro abdominal/lombar, assimetria de pulsos femorais ou tríade paroxística adrenérgica.\n\n### Hipertensão Renovascular Aterosclerótica e Fibromuscular\n\nA **estenose de artéria renal** possui dois perfis epidemiológicos distintos em provas:\n- **Displasia Fibromuscular (DFM):** acomete tipicamente **mulheres jovens (< 40 anos)**, compromete o terço médio/distal da artéria renal, apresenta aspecto angiográfico clássico em **\"contas de rosário\"** (*string-of-beads*) e responde excelentemente à **angioplastia com balão sem stent**.\n- **Estenose Aterosclerótica:** acomete **idosos**, tabagistas ou portadores de doença aterosclerótica difusa; localiza-se no **óstio / terço proximal**; evolui frequentemente com **edema agudo de pulmão em flash** (síndrome de Pickering) e **piora aguda da função renal (> 30% de elevação da creatinina)** após introdução de IECA ou BRA por bloqueio da arteríola eferente em estenose bilateral (ou em rim único).\n\n![Angiografia renal demonstrando o sinal clássico em contas de rosário da displasia fibromuscular](/images/medical/fibromuscular_dysplasia_renal.webp)\n\n*Angiografia renal evidenciando o padrão em \"contas de rosário\" (estenoses alternadas com microaneurismas) típico da displasia fibromuscular.*\n\n### Etiologias Endócrinas e Coarctação Aórtica\n\n| Etiologia Secundária | Pista Clínica Chave | Exame de Triagem Inicial |\n| :--- | :--- | :--- |\n| **Hiperaldosteronismo Primário** | HAR + **hipocalemia** espontânea ou incidentaloma adrenal | Relação **Aldosterona / Atividade de Renina Plasmática (RAR)** |\n| **Apneia Obstrutiva do Sono (AOS)** | Obesidade, ronco, sonolência diurna, ausência de descenso noturno na MAPA | Polissonografia (critério: IAH ≥ 15 ou ≥ 5 com sintomas) |\n| **Feocromocitoma** | Tríade paroxística (**cefaleia + sudorese + palpitações**) | Metanefrinas fracionadas plasmáticas ou urinárias de 24h |\n| **Coarctação da Aorta** | PA elevada em MMSS, **pulsos femorais diminuídos/atrasados**, sopro interescapular | Ecocardiograma / Angio-TC de aorta (sinal do \"3\" / corrosão costal) |\n\n> [!WARNING] Armadilha na prova\n> No **feocromocitoma**, é **terminantemente proibido iniciar betabloqueador isolado** antes do bloqueio alfa-adrenérgico (prazosina, doxazosina ou fenoxibenzamina): o bloqueio beta sem oposição alfa gera vasoconstrição severa e crise hipertensiva paradoxal.\n\n---\n\n## 4. Tratamento Clínico Anti-Hipertensivo\n\n### Metas Pressóricas em Subgrupos Clínicos\n\nConforme destacado na **DBHA 2025** (revisão sistemática da SBC), a meta pressórica recomendada para a maioria dos pacientes hipertensos — inclusive nos de **risco cardiovascular baixo ou intermediário** — passou a ser **PA < 130 × 80 mmHg** (desde que tolerada, sem hipotensão postural ou hipoperfusão). Em idosos frágeis ou com baixa tolerância clínica, titula-se para o menor nível pressórico seguro tolerado. Na gestação com HAS crônica sem LOA, mantém-se controle cauteloso evitando quedas abruptas que comprometam o fluxo uteroplacentário.\n\n> [!IMPORTANT] Isso vai cair!\n> A **DBHA 2025** uniformizou a meta de **PA < 130 × 80 mmHg** como alvo terapêutico preferencial mesmo para hipertensos de **risco baixo/intermediário** (mudança relevante frente à meta anterior < 140 × 90 mmHg).\n\n### Monoterapia e Combinações Farmacológicas\n\nAs classes de primeira linha com comprovada redução de desfechos cardiovasculares e renais são: **IECA**, **BRA**, **BCC di-hidropiridínicos** (anlodipino) e **diuréticos tiazídicos / tiazídicos-símiles** (clortalidona, indapamida, hidroclorotiazida). Betabloqueadores ficam reservados para indicações específicas (insuficiência cardíaca com FE reduzida, doença coronariana/pós-IAM, controle de frequência em FA, gestantes).\n\n- **Monoterapia:** restrita apenas a pacientes com **HA Estágio 1 de baixo risco cardiovascular**, pré-hipertensos de muito alto risco (quando indicado fármaco) ou idosos frágeis.\n- **Terapia Combinada Inicial (padrão para a maioria):** combinação de **2 fármacos em comprimido único** (preferencialmente **IECA ou BRA + BCC** ou **IECA ou BRA + Diurético Tiazídico**) para HA Estágio 1 de risco moderado/alto e todos os estágios 2 e 3.\n\n> [!WARNING] Armadilha na prova\n> **Nunca associe IECA + BRA** (nem com alisquireno): o duplo bloqueio do SRAA não traz benefício cardiovascular adicional e aumenta significativamente o risco de **hipercalemia, hipotensão e injúria renal aguda** (estudo ONTARGET).\n\n### Eventos Adversos dos Anti-Hipertensivos e Intervenções Comportamentais\n\n| Classe | Efeito Adverso Clássico | Contraindicação Absoluta |\n| :--- | :--- | :--- |\n| **IECA** (enalapril, ramipril) | **Tosse seca** (acúmulo de bradicinina), **angioedema**, hipercalemia | **Gestação**, estenose bilateral de artéria renal, angioedema prévio, K+ > 5,5 |\n| **BRA** (losartana, valsartana) | Hipercalemia (raramente tosse; boa alternativa à tosse por IECA) | **Gestação**, estenose bilateral de artéria renal |\n| **BCC Di-hidropiridínico** (anlodipino) | **Edema maleolar** (vasodilatação arteriolar pré-capilar), cefaleia, rubor | Instabilidade hemodinâmica / choque; estenose aórtica grave sintomática (cautela) |\n| **Tiazídicos** (HCTZ, clortalidona) | **Hipocalemia, hiponatremia, hiperuricemia** (gota), hiperglicemia | Gota aguda sintomática (relativa); alergia grave a sulfonamidas |\n\nAs **Medidas Não Medicamentosas (MNM)** integram o tratamento em todos os estágios: dieta **DASH** (rica em frutas, vegetais e laticínios magros), restrição de sódio (< 2 g de sódio ou **< 5 g de sal/dia**), atividade física aeróbica regular (≥ 150 min/semana) combinada com exercício resistido, controle do peso corporal, moderação etílica e cessação do tabagismo.\n\n---\n\n## Referências\n\n- **SBC / SBH / SBN** (2025/2026) — *Diretriz Brasileira de Hipertensão Arterial (DBHA 2025)* (diretriz principal)\n- **ESC / AHA-ACC** (2024/2025) — *2024 ESC Guidelines for the management of elevated blood pressure and hypertension* (diretriz complementar)",
+  "compactSummaryMarkdown": "## 1. Aferição e Fenótipos Pressóricos\n\n### Técnica e Classificação (DBHA 2025)\n- **Diagnóstico em consultório:** PAS ≥ 140 mmHg e/ou PAD ≥ 90 mmHg em ≥ 2 visitas, sem anti-hipertensivos.\n- **Técnica:** repouso 3–5 min, bexiga vazia, braço na altura do coração, manguito largura 40% e comprimento 80–100% da circunferência braquial.\n- **Novidades DBHA 2025:** \"PA ótima\" foi removida → **PA normal < 120 × 80 mmHg**; **Pré-hipertensão = 120–139 × 80–89 mmHg**.\n- **Estágios:** Estágio 1 (140–159 / 90–99), Estágio 2 (160–179 / 100–109), Estágio 3 (≥ 180 / ≥ 110 mmHg).\n\n### MAPA, MRPA e Órgãos-Alvo\n- **Limiar fora do consultório:** MAPA 24h **≥ 130 × 80 mmHg** (vigília ≥ 135 × 85; sono ≥ 120 × 70) | MRPA **≥ 130 × 80 mmHg**.\n- **Fenótipos:** HAB (consultório alto + fora normal); **Hipertensão Mascarada** (consultório normal + fora alto → risco CV elevado semelhante à HA sustentada).\n- **LOA:** HVE (Sokolow-Lyon ≥ 35 mm), DRC (TFGe < 60 ou albuminúria ≥ 30 mg/g), **retinopatia hipertensiva** (graus III/IV = hemorragias, exsudatos, papiledema → emergência hipertensiva).\n\n![Retinopatia hipertensiva na fundoscopia: estreitamento arteriolar e cruzamentos patológicos](/images/medical/hypertensive_retinopathy.webp)\n\n*Fundoscopia evidenciando alterações vasculares da retinopatia hipertensiva (estreitamento arteriolar e cruzamentos arteriovenosos).*\n\n```classification-explorer\n{\n  \"title\": \"Classificação da Pressão Arterial em Consultório (DBHA 2025)\",\n  \"subtitle\": \"Clique em cada estágio para revisar critérios pressóricos e conduta inicial\",\n  \"organ\": \"heart\",\n  \"items\": [\n    {\n      \"label\": \"PA Normal\",\n      \"badge\": \"< 120 / < 80 mmHg\",\n      \"summary\": \"Substitui a antiga categoria 'PA ótima' (removida na DBHA 2025).\",\n      \"criteria\": [\"PAS < 120 mmHg e PAD < 80 mmHg\"],\n      \"conduct\": \"Manter hábitos saudáveis e reavaliação periódica conforme risco cardiovascular.\",\n      \"trap\": \"Na DBHA 2025 não existe mais o termo 'PA ótima' nem 'PA normal' para 120–129 mmHg.\",\n      \"highlightZone\": \"top\"\n    },\n    {\n      \"label\": \"Pré-Hipertensão\",\n      \"badge\": \"120–139 / 80–89 mmHg\",\n      \"summary\": \"Unifica os antigos intervalos 'normal' e 'pré-hipertensão' da diretriz de 2020.\",\n      \"criteria\": [\"PAS 120–139 mmHg e/ou PAD 80–89 mmHg\"],\n      \"conduct\": \"Medidas não medicamentosas (MNM) intensivas; considerar fármaco se alto risco CV após falha de MNM.\",\n      \"trap\": \"Se PAS e PAD caírem em categorias diferentes, prevalece sempre a classificação mais elevada.\",\n      \"highlightZone\": \"middle\"\n    },\n    {\n      \"label\": \"HA Estágio 1\",\n      \"badge\": \"140–159 / 90–99 mmHg\",\n      \"summary\": \"Limiar diagnóstico formal de Hipertensão Arterial quando confirmado em ≥ 2 visitas.\",\n      \"criteria\": [\"PAS 140–159 mmHg e/ou PAD 90–99 mmHg\"],\n      \"conduct\": \"MNM + terapia farmacológica (monoterapia apenas se risco CV baixo; combinação dupla se risco moderado/alto).\",\n      \"highlightZone\": \"middle\"\n    },\n    {\n      \"label\": \"HA Estágio 2\",\n      \"badge\": \"160–179 / 100–109 mmHg\",\n      \"summary\": \"Indicação imediata de terapia farmacológica combinada dupla.\",\n      \"criteria\": [\"PAS 160–179 mmHg e/ou PAD 100–109 mmHg\"],\n      \"conduct\": \"Iniciar combinação de 2 anti-hipertensivos de classes distintas + MNM desde o diagnóstico.\",\n      \"highlightZone\": \"all\"\n    },\n    {\n      \"label\": \"HA Estágio 3\",\n      \"badge\": \"≥ 180 / ≥ 110 mmHg\",\n      \"summary\": \"Elevação acentuada exigindo investigação imediata de lesão aguda de órgão-alvo (LOA).\",\n      \"criteria\": [\"PAS ≥ 180 mmHg e/ou PAD ≥ 110 mmHg\"],\n      \"conduct\": \"Se houver LOA aguda → Emergência Hipertensiva (IV); se sem LOA aguda → elevação grave sem LOA progressiva (VO).\",\n      \"trap\": \"O termo 'urgência hipertensiva' está sendo substituído por 'elevação grave da PA sem lesão progressiva de órgãos-alvo'.\",\n      \"highlightZone\": \"all\"\n    }\n  ]\n}\n```\n\n```clinical-scheme\n{\n  \"type\": \"matrix-4q\",\n  \"title\": \"Matriz 2×2 dos Fenótipos Pressóricos (Consultório vs MAPA/MRPA)\",\n  \"quadrants\": [\n    {\n      \"title\": \"Hipertensão Sustentada\",\n      \"subtitle\": \"Consultório ≥ 140/90 + MAPA/MRPA ≥ 130/80\",\n      \"items\": [\"Diagnóstico confirmado de HA\", \"Iniciar MNM + terapia anti-hipertensiva\"],\n      \"alert\": \"Maioria dos estágios 2 e 3 requer combinação dupla inicial.\"\n    },\n    {\n      \"title\": \"Hipertensão do Avental Branco (HAB)\",\n      \"subtitle\": \"Consultório ≥ 140/90 + MAPA/MRPA < 130/80\",\n      \"items\": [\"Risco cardiovascular intermediário\", \"MNM; fármaco apenas se alto risco CV ou LOA\"],\n      \"alert\": \"Não escalonar medicação sem confirmar na MAPA/MRPA.\"\n    },\n    {\n      \"title\": \"Hipertensão Mascarada (HM)\",\n      \"subtitle\": \"Consultório < 140/90 + MAPA/MRPA ≥ 130/80\",\n      \"items\": [\"Risco cardiovascular semelhante ao da HA sustentada\", \"MNM + considerar terapia farmacológica\"],\n      \"alert\": \"Clássica armadilha de prova: não subestimar pelo consultório normal!\"\n    },\n    {\n      \"title\": \"Normotensão Verdadeira\",\n      \"subtitle\": \"Consultório < 140/90 + MAPA/MRPA < 130/80\",\n      \"items\": [\"Sem diagnóstico de hipertensão arterial\", \"Manter hábitos saudáveis e reavaliação periódica\"]\n    }\n  ]\n}\n```\n\n---\n\n## 2. Hipertensão Resistente e Refratária\n\n### Definições e Pseudorresistência\n- **HAR:** PA fora da meta com **≥ 3 classes sinérgicas** em dose máxima tolerada (DIU tiazídico/símile + IECA/BRA + BCC) por 30–60 dias após excluir pseudorresistência, ou controle exigindo **≥ 4 fármacos**.\n- **Pseudorresistência (excluir antes):** má adesão (principal), erro de manguito/técnica, efeito do avental branco (fazer MAPA) e fármacos hipertensores (AINEs, corticoides, descongestionantes).\n- **HARf (Refratária):** PA não controlada com **≥ 5 fármacos** incluindo **espironolactona** + diurético de longa ação (clortalidona/indapamida).\n\n### 4ª Linha Terapêutica\n- **Otimização:** trocar HCTZ por **clortalidona/indapamida** (se TFGe ≥ 30) ou furosemida (se TFGe < 30).\n- **4º fármaco padrão-ouro:** **espironolactona** 25–50 mg/dia (contraindicada se K+ > 5,0 mEq/L ou TFGe < 30 mL/min/1,73 m²).\n\n```clinical-scheme\n{\n  \"type\": \"step-up\",\n  \"title\": \"Escalonamento Progressivo na Hipertensão Resistente (HAR)\",\n  \"steps\": [\n    {\n      \"level\": 1,\n      \"title\": \"Excluir Pseudorresistência\",\n      \"badge\": \"Obrigatório antes de rotular HAR\",\n      \"criteria\": \"PA ≥ meta com 3 classes (DIU + IECA/BRA + BCC) por 30–60 dias\",\n      \"therapy\": \"Checar adesão, técnica/manguito, fazer MAPA/MRPA e suspender AINEs/corticoides\"\n    },\n    {\n      \"level\": 2,\n      \"title\": \"Otimizar Esquema Tríplice\",\n      \"criteria\": \"HAR verdadeira confirmada fora do consultório\",\n      \"therapy\": \"Trocar HCTZ por clortalidona/indapamida (se TFGe ≥ 30) ou furosemida (se TFGe < 30)\"\n    },\n    {\n      \"level\": 3,\n      \"title\": \"4ª Linha Padrão-Ouro: Espironolactona\",\n      \"badge\": \"PATHWAY-2\",\n      \"criteria\": \"K+ ≤ 5,0 mEq/L e TFGe ≥ 30 mL/min/1,73 m²\",\n      \"therapy\": \"Espironolactona 25–50 mg/dia (se intolerância: amilorida, BB ou clonidina)\",\n      \"failCriteria\": \"Sem controle com ≥ 5 fármacos (incl. espironolactona) → HARf\"\n    }\n  ]\n}\n```\n\n---\n\n## 3. Investigação de Hipertensão Secundária\n\n### Pistas e Renovascular\n- **Suspeitar se:** início < 30 anos ou > 50 anos súbito, HAR/HARf, hipocalemia espontânea, sopro abdominal ou assimetria de pulsos.\n- **Displasia Fibromuscular:** mulher jovem, terço médio/distal, angiografia em **\"contas de rosário\"** → angioplastia com balão sem stent.\n- **Estenose Aterosclerótica:** idoso/aterosclerótico, óstio proximal, **EAP em flash** e piora renal (> 30% Cr) após IECA/BRA.\n\n### Endócrinas e Aorta\n- **Hiperaldosteronismo 1º:** HAR + hipocalemia → triagem com **Relação Aldosterona/Renina (RAR)**.\n- **Feocromocitoma:** tríade (cefaleia + sudorese + palpitações) → metanefrinas; **proibido betabloqueador antes de alfabloqueio**.\n- **Coarctação de Aorta:** PA alta em MMSS + pulsos femorais reduzidos/atrasados → Eco/Angio-TC.\n\n![Angiografia renal demonstrando o sinal clássico em contas de rosário da displasia fibromuscular](/images/medical/fibromuscular_dysplasia_renal.webp)\n\n*Angiografia renal evidenciando o padrão em \"contas de rosário\" (estenoses alternadas com microaneurismas) típico da displasia fibromuscular.*\n\n---\n\n## 4. Tratamento Clínico Anti-Hipertensivo\n\n### Metas e Esquemas (DBHA 2025)\n- **Meta geral DBHA 2025:** **PA < 130 × 80 mmHg** inclusive em risco baixo/intermediário (se tolerada).\n- **Monoterapia:** apenas Estágio 1 de baixo risco ou idoso frágil.\n- **Combinação dupla inicial (padrão):** **IECA/BRA + BCC** ou **IECA/BRA + Tiazídico** em comprimido único.\n- **Proibido:** associar **IECA + BRA** (risco de hipercalemia e IRA sem benefício).\n\n### Efeitos Adversos Clássicos e MNM\n- **IECA:** tosse seca, angioedema (contraindicado na **gestação** e estenose renal bilateral). **BRA:** alternativa sem tosse (também proibido na gestação).\n- **Anlodipino (BCC):** edema maleolar. **Tiazídicos:** hipocalemia, hiponatremia, hiperuricemia (gota) e hiperglicemia.\n- **MNM (para todos):** dieta DASH, sal < 5 g/dia (< 2 g Na+), exercício ≥ 150 min/sem, controle de peso.\n\n---\n\n## Referências\n\n- **SBC / SBH / SBN** (2025/2026) — *Diretriz Brasileira de Hipertensão Arterial (DBHA 2025)* (diretriz principal)\n- **ESC / AHA-ACC** (2024/2025) — *2024 ESC Guidelines for the management of elevated blood pressure and hypertension* (diretriz complementar)",
+  "keyPoints": [
+    "DBHA 2025: \"PA ótima\" foi removida (< 120 × 80 mmHg agora é \"PA normal\") e 120–139 × 80–89 mmHg passa a ser \"Pré-hipertensão\".",
+    "Meta pressórica geral na DBHA 2025: PA < 130 × 80 mmHg mesmo para pacientes de risco cardiovascular baixo ou intermediário (se tolerada).",
+    "Limiares diagnósticos fora do consultório: MAPA 24h ≥ 130 × 80 mmHg (vigília ≥ 135 × 85; sono ≥ 120 × 70) e MRPA ≥ 130 × 80 mmHg.",
+    "Hipertensão Mascarada (consultório < 140/90 + MAPA/MRPA ≥ 130/80) confere risco cardiovascular elevado semelhante ao da hipertensão sustentada.",
+    "Hipertensão Resistente (HAR): PA fora da meta com ≥ 3 classes sinérgicas (DIU tiazídico/símile + IECA/BRA + BCC) em dose máxima por 30–60 dias após excluir pseudorresistência; 4º fármaco padrão-ouro é espironolactona.",
+    "Espironolactona é contraindicada se K+ > 5,0 mEq/L ou TFGe < 30 mL/min/1,73 m²; na DRC avançada (TFGe < 30), trocar tiazídico por furosemida.",
+    "Displasia fibromuscular: mulher jovem, lesão médio/distal em \"contas de rosário\", tratada com angioplastia com balão sem stent.",
+    "Estenose aterosclerótica de artéria renal: idoso, lesão ostial, edema agudo de pulmão em flash e queda da TFGe (> 30% de aumento de Cr) após IECA/BRA.",
+    "Feocromocitoma: diagnóstico por metanefrinas fracionadas; NUNCA iniciar betabloqueador isolado antes do bloqueio alfa-adrenérgico.",
+    "Nunca associar IECA + BRA (duplo bloqueio do SRAA aumenta hipercalemia e IRA sem reduzir desfechos); ambos são formalmente contraindicados na gestação."
+  ],
+  "inlineBlocks": [
+    {
+      "id": "inline-q-1-afericao-e-fenotipos-pressoricos",
+      "sectionId": "1-afericao-e-fenotipos-pressoricos",
+      "type": "questions",
+      "title": "Questões de Prova — Aferição e Fenótipos Pressóricos",
+      "subfocus": "Aferição e Fenótipos Pressóricos",
+      "questionIds": [
+        "970e3939-482b-5563-9515-b1a4411837d1",
+        "0c2a7550-8e7c-4f13-b16e-0998376ac389",
+        "1c0aa13c-18f1-4805-9787-0ad29990bf82",
+        "22a7a639-c0e6-4e33-b7a1-e0a2507fa169",
+        "25963d06-6a34-4093-997d-03c70792d0c0",
+        "3ec513d8-ea32-4dc2-a7ac-c6ef219e29c2"
+      ],
+      "limit": 4,
+      "incidenceTier": "high",
+      "incidencePct": 40
+    },
+    {
+      "id": "inline-q-2-hipertensao-resistente-e-refrataria",
+      "sectionId": "2-hipertensao-resistente-e-refrataria",
+      "type": "questions",
+      "title": "Questões de Prova — Hipertensão Resistente e Refratária",
+      "subfocus": "Hipertensão Resistente e Refratária",
+      "questionIds": [
+        "1dcf93f5-c9af-4674-8a6f-d5aecf562e0e",
+        "3e9286cf-7ab4-432c-a827-844ea0d2b265",
+        "013230e6-860e-45b5-b94a-8ee435d0669d",
+        "24af9c3b-e02d-4c1d-acb4-2def8873cc6e",
+        "358ffa70-b9fb-4b76-964c-3b8210a92ef0",
+        "3a9180e9-53d9-4609-a203-6c7218305704"
+      ],
+      "limit": 4,
+      "incidenceTier": "medium",
+      "incidencePct": 11.3
+    },
+    {
+      "id": "inline-q-3-investigacao-de-hipertensao-secundaria",
+      "sectionId": "3-investigacao-de-hipertensao-secundaria",
+      "type": "questions",
+      "title": "Questões de Prova — Investigação de Hipertensão Secundária",
+      "subfocus": "Investigação de Hipertensão Secundária",
+      "questionIds": [
+        "410e7b95-af9f-4fb6-b7f8-224ebfb3b15a",
+        "6c445a48-e8a4-4548-9511-a692844a9f32",
+        "da7b7861-a8c0-40e0-a8b0-59b4dd41785b",
+        "8d8857a6-2f6e-42e5-9410-fd4220f99432",
+        "b6d32cc1-eb4f-44e4-a508-0aa2bf6e18e9",
+        "ebf29019-331b-4f30-ad04-ad7e91e68d2e"
+      ],
+      "limit": 4,
+      "incidenceTier": "medium",
+      "incidencePct": 14.5
+    },
+    {
+      "id": "inline-q-4-tratamento-clinico-anti-hipertensivo",
+      "sectionId": "4-tratamento-clinico-anti-hipertensivo",
+      "type": "questions",
+      "title": "Questões de Prova — Tratamento Clínico Anti-Hipertensivo",
+      "subfocus": "Tratamento Clínico Anti-Hipertensivo",
+      "questionIds": [
+        "b35c8ba3-1029-586d-ba36-a4a7a8490e6d",
+        "cc489c5f-4815-567c-aa1a-3d5f34ab72ab",
+        "0e0569b5-67fa-59b6-abe2-c039d6f51d5b",
+        "38485ac1-5258-4cd8-b42e-1998b6be324c",
+        "5c4c46fc-7293-5307-b91a-5215e42cc1b8",
+        "641bf656-36ae-41de-a836-a784adaf9840"
+      ],
+      "limit": 4,
+      "incidenceTier": "high",
+      "incidencePct": 34.1
+    }
+  ],
+  "linkedQuestionIds": [
+    "970e3939-482b-5563-9515-b1a4411837d1",
+    "0c2a7550-8e7c-4f13-b16e-0998376ac389",
+    "1c0aa13c-18f1-4805-9787-0ad29990bf82",
+    "22a7a639-c0e6-4e33-b7a1-e0a2507fa169",
+    "25963d06-6a34-4093-997d-03c70792d0c0",
+    "3ec513d8-ea32-4dc2-a7ac-c6ef219e29c2",
+    "1dcf93f5-c9af-4674-8a6f-d5aecf562e0e",
+    "3e9286cf-7ab4-432c-a827-844ea0d2b265",
+    "013230e6-860e-45b5-b94a-8ee435d0669d",
+    "24af9c3b-e02d-4c1d-acb4-2def8873cc6e",
+    "358ffa70-b9fb-4b76-964c-3b8210a92ef0",
+    "3a9180e9-53d9-4609-a203-6c7218305704",
+    "410e7b95-af9f-4fb6-b7f8-224ebfb3b15a",
+    "6c445a48-e8a4-4548-9511-a692844a9f32",
+    "da7b7861-a8c0-40e0-a8b0-59b4dd41785b",
+    "8d8857a6-2f6e-42e5-9410-fd4220f99432",
+    "b6d32cc1-eb4f-44e4-a508-0aa2bf6e18e9",
+    "ebf29019-331b-4f30-ad04-ad7e91e68d2e",
+    "b35c8ba3-1029-586d-ba36-a4a7a8490e6d",
+    "cc489c5f-4815-567c-aa1a-3d5f34ab72ab",
+    "0e0569b5-67fa-59b6-abe2-c039d6f51d5b",
+    "38485ac1-5258-4cd8-b42e-1998b6be324c",
+    "5c4c46fc-7293-5307-b91a-5215e42cc1b8",
+    "641bf656-36ae-41de-a836-a784adaf9840",
+    "007005dd-6da5-44ad-a1a6-b7399975f0c9",
+    "012469aa-5df9-4680-9480-ea71cb116330",
+    "01d0088a-3e4a-4c6d-ba7b-a67ec7149eab",
+    "02bcf7cc-bd91-476b-be5a-2816cdb203e8",
+    "03479b48-21ce-57b6-8c22-0d7e60e3c4eb",
+    "044d79bd-f89b-407d-ba03-f788f3785415",
+    "0517953d-bdc7-4d9a-b86a-1fe4e65192a9",
+    "026fdd64-6985-550f-ac58-529b110198fd",
+    "04c2ef95-693b-45c9-966c-dae227ddc2f4",
+    "0a0f1ad2-a8dc-44c3-9ff2-6de2a4dc833f",
+    "0c826ba7-0204-5ee7-adee-510ed1892ee3",
+    "0044690f-e3c4-4dd3-8823-eeb0923cbf2e",
+    "01726aba-bb80-430b-ac15-8cc00092007c",
+    "01b254d7-5b33-49f3-bc8d-0511e02d1181",
+    "0221a9c6-db6f-4f47-9af9-2f9b367ed16e"
+  ],
+  "submaterials": [
+    {
+      "chapterOrder": 1,
+      "nodeKey": "l4::clinica-medica--cardiologia--hipertensao-arterial-sistemica--afericao-e-fenotipos-pressoricos",
+      "title": "Aferição e Fenótipos Pressóricos",
+      "markdownContent": "### Técnica Auscultatória e Estadiamento Pressórico\n\nA **Hipertensão Arterial (HA)** é definida pela Diretriz Brasileira de Hipertensão Arterial 2025 (DBHA 2025 — SBC/SBH/SBN) como elevação persistente da **PAS ≥ 140 mmHg e/ou PAD ≥ 90 mmHg** obtida em consultório com técnica correta, em **pelo menos duas ocasiões distintas**, na ausência de medicação anti-hipertensiva.\n\nPara evitar erros sistemáticos de aferição, o preparo do paciente exige repouso mínimo de **3 a 5 minutos** em ambiente calmo, bexiga vazia, ausência de exercício físico nos últimos 60 minutos, além de abstenção de café, álcool e fumo nos 30 minutos prévios. O paciente deve permanecer sentado, com costas apoiadas, pernas descruzadas, pés no chão e braço apoiado na **altura do coração**. O manguito deve possuir bolsa de borracha com largura de **40% da circunferência braquial** e comprimento de **80% a 100%** dessa circunferência (manguito estreito superestima a PA; manguito largo subestima). Na ausculta, a **PAS** corresponde à **Fase I de Korotkoff** (primeiro som) e a **PAD** à **Fase V** (desaparecimento dos sons).\n\n> [!IMPORTANT] Isso vai cair!\n> A **DBHA 2025** promoveu duas mudanças centrais na classificação da PA de consultório em relação a 2020:\n> - A categoria **\"PA ótima\" foi removida** (valores < 120 × 80 mmHg agora compõem a **\"PA normal\"**).\n> - A faixa **120–139 × 80–89 mmHg** passa a ser unificada como **\"Pré-hipertensão\"**.\n\n```classification-explorer\n{\n  \"title\": \"Classificação da Pressão Arterial em Consultório (DBHA 2025)\",\n  \"subtitle\": \"Clique em cada estágio para revisar critérios pressóricos e conduta inicial\",\n  \"organ\": \"heart\",\n  \"items\": [\n    {\n      \"label\": \"PA Normal\",\n      \"badge\": \"< 120 / < 80 mmHg\",\n      \"summary\": \"Substitui a antiga categoria 'PA ótima' (removida na DBHA 2025).\",\n      \"criteria\": [\"PAS < 120 mmHg e PAD < 80 mmHg\"],\n      \"conduct\": \"Manter hábitos saudáveis e reavaliação periódica conforme risco cardiovascular.\",\n      \"trap\": \"Na DBHA 2025 não existe mais o termo 'PA ótima' nem 'PA normal' para 120–129 mmHg.\",\n      \"highlightZone\": \"top\"\n    },\n    {\n      \"label\": \"Pré-Hipertensão\",\n      \"badge\": \"120–139 / 80–89 mmHg\",\n      \"summary\": \"Unifica os antigos intervalos 'normal' e 'pré-hipertensão' da diretriz de 2020.\",\n      \"criteria\": [\"PAS 120–139 mmHg e/ou PAD 80–89 mmHg\"],\n      \"conduct\": \"Medidas não medicamentosas (MNM) intensivas; considerar fármaco se alto risco CV após falha de MNM.\",\n      \"trap\": \"Se PAS e PAD caírem em categorias diferentes, prevalece sempre a classificação mais elevada.\",\n      \"highlightZone\": \"middle\"\n    },\n    {\n      \"label\": \"HA Estágio 1\",\n      \"badge\": \"140–159 / 90–99 mmHg\",\n      \"summary\": \"Limiar diagnóstico formal de Hipertensão Arterial quando confirmado em ≥ 2 visitas.\",\n      \"criteria\": [\"PAS 140–159 mmHg e/ou PAD 90–99 mmHg\"],\n      \"conduct\": \"MNM + terapia farmacológica (monoterapia apenas se risco CV baixo; combinação dupla se risco moderado/alto).\",\n      \"highlightZone\": \"middle\"\n    },\n    {\n      \"label\": \"HA Estágio 2\",\n      \"badge\": \"160–179 / 100–109 mmHg\",\n      \"summary\": \"Indicação imediata de terapia farmacológica combinada dupla.\",\n      \"criteria\": [\"PAS 160–179 mmHg e/ou PAD 100–109 mmHg\"],\n      \"conduct\": \"Iniciar combinação de 2 anti-hipertensivos de classes distintas + MNM desde o diagnóstico.\",\n      \"highlightZone\": \"all\"\n    },\n    {\n      \"label\": \"HA Estágio 3\",\n      \"badge\": \"≥ 180 / ≥ 110 mmHg\",\n      \"summary\": \"Elevação acentuada exigindo investigação imediata de lesão aguda de órgão-alvo (LOA).\",\n      \"criteria\": [\"PAS ≥ 180 mmHg e/ou PAD ≥ 110 mmHg\"],\n      \"conduct\": \"Se houver LOA aguda → Emergência Hipertensiva (IV); se sem LOA aguda → elevação grave sem LOA progressiva (VO).\",\n      \"trap\": \"O termo 'urgência hipertensiva' está sendo substituído por 'elevação grave da PA sem lesão progressiva de órgãos-alvo'.\",\n      \"highlightZone\": \"all\"\n    }\n  ]\n}\n```\n\n### Monitorização Ambulatorial (MAPA) e Residencial (MRPA)\n\nAs medidas fora do consultório (**MAPA** e **MRPA**) são indispensáveis para diferenciar os quatro fenótipos pressóricos. Na **MAPA de 24 horas**, o diagnóstico de HA ocorre com média **≥ 130 × 80 mmHg**; na vigília, **≥ 135 × 85 mmHg**; e no sono, **≥ 120 × 70 mmHg**. Na **MRPA**, o limiar diagnóstico é **≥ 130 × 80 mmHg** (atenção clássica: valores fora do consultório são sempre menores que o corte de 140 × 90 mmHg do consultório).\n\n| Fenótipo Pressórico | PA Consultório | PA Fora do Consultório (MAPA/MRPA) | Conduta Preconizada |\n| :--- | :--- | :--- | :--- |\n| **Normotensão Verdadeira** | < 140 × 90 mmHg | < 130 × 80 mmHg | Medidas preventivas / reavaliação periódica |\n| **Hipertensão do Avental Branco (HAB)** | ≥ 140 × 90 mmHg | < 130 × 80 mmHg | MNM; fármaco apenas se alto risco CV ou LOA |\n| **Hipertensão Mascarada (HM)** | < 140 × 90 mmHg | ≥ 130 × 80 mmHg | MNM + considerar fármaco pelo risco CV elevado |\n| **Hipertensão Sustentada** | ≥ 140 × 90 mmHg | ≥ 130 × 80 mmHg | MNM + terapia anti-hipertensiva plena |\n\n> [!WARNING] Armadilha na prova\n> A **Hipertensão Mascarada (HM)** (consultório normal + MAPA/MRPA alterada) apresenta risco cardiovascular semelhante ao da hipertensão sustentada, enquanto a **HAB** tem risco intermediário e **não** deve ser hipertratada com escalonamento medicamentoso sem confirmação ambulatorial.\n\n```clinical-scheme\n{\n  \"type\": \"matrix-4q\",\n  \"title\": \"Matriz 2×2 dos Fenótipos Pressóricos (Consultório vs MAPA/MRPA)\",\n  \"quadrants\": [\n    {\n      \"title\": \"Hipertensão Sustentada\",\n      \"subtitle\": \"Consultório ≥ 140/90 + MAPA/MRPA ≥ 130/80\",\n      \"items\": [\"Diagnóstico confirmado de HA\", \"Iniciar MNM + terapia anti-hipertensiva\"],\n      \"alert\": \"Maioria dos estágios 2 e 3 requer combinação dupla inicial.\"\n    },\n    {\n      \"title\": \"Hipertensão do Avental Branco (HAB)\",\n      \"subtitle\": \"Consultório ≥ 140/90 + MAPA/MRPA < 130/80\",\n      \"items\": [\"Risco cardiovascular intermediário\", \"MNM; fármaco apenas se alto risco CV ou LOA\"],\n      \"alert\": \"Não escalonar medicação sem confirmar na MAPA/MRPA.\"\n    },\n    {\n      \"title\": \"Hipertensão Mascarada (HM)\",\n      \"subtitle\": \"Consultório < 140/90 + MAPA/MRPA ≥ 130/80\",\n      \"items\": [\"Risco cardiovascular semelhante ao da HA sustentada\", \"MNM + considerar terapia farmacológica\"],\n      \"alert\": \"Clássica armadilha de prova: não subestimar pelo consultório normal!\"\n    },\n    {\n      \"title\": \"Normotensão Verdadeira\",\n      \"subtitle\": \"Consultório < 140/90 + MAPA/MRPA < 130/80\",\n      \"items\": [\"Sem diagnóstico de hipertensão arterial\", \"Manter hábitos saudáveis e reavaliação periódica\"]\n    }\n  ]\n}\n```\n\n### Estratificação Global e Lesões de Órgãos-Alvo (LOA)\n\nA estratificação do risco cardiovascular integra níveis pressóricos, fatores de risco, diabetes mellitus, doença cardiovascular estabelecida e pesquisa de **LOA subclínica**: hipertrofia ventricular esquerda (HVE no ECG pelos critérios de Sokolow-Lyon ≥ 35 mm ou Cornell, ou no ecocardiograma), doença renal crônica (TFGe < 60 mL/min/1,73 m² ou albuminúria ≥ 30 mg/g), rigidez arterial e **retinopatia hipertensiva** na fundoscopia.\n\nNa fundoscopia (classificação de Keith-Wagener-Barker), o estreitamento arteriolar e o cruzamento arteriovenoso patológico (graus I e II) refletem cronicidade, enquanto **hemorragias em chama de vela e exsudatos algodonosos (grau III)** ou **papiledema (grau IV)** definem retinopatia avançada / emergência hipertensiva (hipertensão maligna).\n\n![Retinopatia hipertensiva na fundoscopia: estreitamento arteriolar e cruzamentos patológicos](/images/medical/hypertensive_retinopathy.webp)\n\n*Fundoscopia evidenciando alterações vasculares da retinopatia hipertensiva (estreitamento arteriolar e cruzamentos arteriovenosos).*",
+      "heatScore": 67.56,
+      "inlineBlock": {
+        "id": "inline-q-1-afericao-e-fenotipos-pressoricos",
+        "sectionId": "1-afericao-e-fenotipos-pressoricos",
+        "type": "questions",
+        "title": "Questões de Prova — Aferição e Fenótipos Pressóricos",
+        "subfocus": "Aferição e Fenótipos Pressóricos",
+        "questionIds": [
+          "970e3939-482b-5563-9515-b1a4411837d1",
+          "0c2a7550-8e7c-4f13-b16e-0998376ac389",
+          "1c0aa13c-18f1-4805-9787-0ad29990bf82",
+          "22a7a639-c0e6-4e33-b7a1-e0a2507fa169",
+          "25963d06-6a34-4093-997d-03c70792d0c0",
+          "3ec513d8-ea32-4dc2-a7ac-c6ef219e29c2"
+        ],
+        "limit": 4,
+        "incidenceTier": "high",
+        "incidencePct": 40
+      },
+      "guidelineIds": [
+        "gl_dir_p0_01",
+        "gl_dir_p0_02"
+      ]
+    },
+    {
+      "chapterOrder": 2,
+      "nodeKey": "l4::clinica-medica--cardiologia--hipertensao-arterial-sistemica--hipertensao-resistente-e-refrataria",
+      "title": "Hipertensão Resistente e Refratária",
+      "markdownContent": "### Exclusão de Pseudorresistência Medicamentosa\n\nConforme a DBHA 2025, define-se **Hipertensão Arterial Resistente (HAR)** como a manutenção da PA acima da meta em consultório apesar do uso de **3 ou mais classes** de anti-hipertensivos com mecanismos sinérgicos, em doses máximas recomendadas ou toleradas — devendo incluir preferencialmente um **diurético tiazídico ou tiazídico-símile**, um **bloqueador do SRAA (IECA ou BRA)** e um **bloqueador dos canais de cálcio (BCC)** di-hidropiridínico — por pelo menos **30 a 60 dias**, **ou** quando o paciente necessita de **≥ 4 fármacos** para alcançar o controle pressórico.\n\nAntes de rotular o paciente como portador de HAR verdadeira, é obrigatório afastar a **pseudorresistência**, cujas quatro causas clássicas são:\n- **Má adesão medicamentosa** (principal causa na prática clínica).\n- **Técnica inadequada de aferição** (manguito estreito em paciente obeso, falta de repouso).\n- **Efeito do avental branco** (exige confirmação por MAPA ou MRPA).\n- **Inércia terapêutica ou uso de fármacos hipertensores** (AINEs, corticoides, descongestionantes simpaticomiméticos, anticoncepcionais combinados, eritropoetina).\n\n> [!TIP] Decore isso\n> **Hipertensão Refratária (HARf)** é o subtipo extremo de HAR em que a PA permanece não controlada mesmo com o uso de **5 ou mais anti-hipertensivos**, incluindo **espironolactona** e um **diurético de longa ação (clortalidona ou indapamida)**.\n\n### Escalonamento Farmacológico de Quarta Linha\n\nConfirmada a HAR verdadeira (com MAPA/MRPA alterada e adesão verificada), a conduta inicial consiste em otimizar o esquema tríplice — preferindo **clortalidona** (ou indapamida) em vez de hidroclorotiazida se TFGe ≥ 30 mL/min/1,73 m², ou trocando por diurético de alça (**furosemida**) se TFGe < 30 mL/min/1,73 m² — e iniciar o **4º fármaco padrão-ouro: espironolactona** (antagonista mineralocorticoide, 25–50 mg/dia, validada pelo estudo PATHWAY-2).\n\n> [!WARNING] Armadilha na prova\n> Antes e durante o uso de **espironolactona**, monitore **potássio sérico e creatinina/TFGe**: é contraindicada se **K+ > 5,0 mEq/L** ou **TFGe < 30 mL/min/1,73 m²**. Em caso de intolerância (ginecomastia/hipercalemia), opções de reserva incluem amilorida, betabloqueador (bisoprolol/carvedilol) ou alfa-agonista central (clonidina).\n\n```clinical-scheme\n{\n  \"type\": \"step-up\",\n  \"title\": \"Escalonamento Progressivo na Hipertensão Resistente (HAR)\",\n  \"steps\": [\n    {\n      \"level\": 1,\n      \"title\": \"Excluir Pseudorresistência\",\n      \"badge\": \"Obrigatório antes de rotular HAR\",\n      \"criteria\": \"PA ≥ meta com 3 classes (DIU + IECA/BRA + BCC) por 30–60 dias\",\n      \"therapy\": \"Checar adesão, técnica/manguito, fazer MAPA/MRPA e suspender AINEs/corticoides\"\n    },\n    {\n      \"level\": 2,\n      \"title\": \"Otimizar Esquema Tríplice\",\n      \"criteria\": \"HAR verdadeira confirmada fora do consultório\",\n      \"therapy\": \"Trocar HCTZ por clortalidona/indapamida (se TFGe ≥ 30) ou furosemida (se TFGe < 30)\"\n    },\n    {\n      \"level\": 3,\n      \"title\": \"4ª Linha Padrão-Ouro: Espironolactona\",\n      \"badge\": \"PATHWAY-2\",\n      \"criteria\": \"K+ ≤ 5,0 mEq/L e TFGe ≥ 30 mL/min/1,73 m²\",\n      \"therapy\": \"Espironolactona 25–50 mg/dia (se intolerância: amilorida, BB ou clonidina)\",\n      \"failCriteria\": \"Sem controle com ≥ 5 fármacos (incl. espironolactona) → HARf\"\n    }\n  ]\n}\n```",
+      "heatScore": 21.25,
+      "inlineBlock": {
+        "id": "inline-q-2-hipertensao-resistente-e-refrataria",
+        "sectionId": "2-hipertensao-resistente-e-refrataria",
+        "type": "questions",
+        "title": "Questões de Prova — Hipertensão Resistente e Refratária",
+        "subfocus": "Hipertensão Resistente e Refratária",
+        "questionIds": [
+          "1dcf93f5-c9af-4674-8a6f-d5aecf562e0e",
+          "3e9286cf-7ab4-432c-a827-844ea0d2b265",
+          "013230e6-860e-45b5-b94a-8ee435d0669d",
+          "24af9c3b-e02d-4c1d-acb4-2def8873cc6e",
+          "358ffa70-b9fb-4b76-964c-3b8210a92ef0",
+          "3a9180e9-53d9-4609-a203-6c7218305704"
+        ],
+        "limit": 4,
+        "incidenceTier": "medium",
+        "incidencePct": 11.3
+      },
+      "guidelineIds": [
+        "gl_dir_p0_01",
+        "gl_dir_p0_02"
+      ]
+    },
+    {
+      "chapterOrder": 3,
+      "nodeKey": "l4::clinica-medica--cardiologia--hipertensao-arterial-sistemica--investigacao-de-hipertensao-secundaria",
+      "title": "Investigação de Hipertensão Secundária",
+      "markdownContent": "### Sinais Clínicos Suspeitos de Secundarismo\n\nCerca de 5% a 10% dos hipertensos apresentam **Hipertensão Arterial Secundária**, cuja investigação deve ser direcionada (e não universal) diante de pistas clínicas específicas: início da HA antes dos **30 anos** (sem história familiar/obesidade) ou após os **50 anos** (início súbito), **HAR/HARf**, piora súbita de controle pressórico prévio, **hipocalemia espontânea** ou induzida por baixa dose de diurético, sopro abdominal/lombar, assimetria de pulsos femorais ou tríade paroxística adrenérgica.\n\n### Hipertensão Renovascular Aterosclerótica e Fibromuscular\n\nA **estenose de artéria renal** possui dois perfis epidemiológicos distintos em provas:\n- **Displasia Fibromuscular (DFM):** acomete tipicamente **mulheres jovens (< 40 anos)**, compromete o terço médio/distal da artéria renal, apresenta aspecto angiográfico clássico em **\"contas de rosário\"** (*string-of-beads*) e responde excelentemente à **angioplastia com balão sem stent**.\n- **Estenose Aterosclerótica:** acomete **idosos**, tabagistas ou portadores de doença aterosclerótica difusa; localiza-se no **óstio / terço proximal**; evolui frequentemente com **edema agudo de pulmão em flash** (síndrome de Pickering) e **piora aguda da função renal (> 30% de elevação da creatinina)** após introdução de IECA ou BRA por bloqueio da arteríola eferente em estenose bilateral (ou em rim único).\n\n![Angiografia renal demonstrando o sinal clássico em contas de rosário da displasia fibromuscular](/images/medical/fibromuscular_dysplasia_renal.webp)\n\n*Angiografia renal evidenciando o padrão em \"contas de rosário\" (estenoses alternadas com microaneurismas) típico da displasia fibromuscular.*\n\n### Etiologias Endócrinas e Coarctação Aórtica\n\n| Etiologia Secundária | Pista Clínica Chave | Exame de Triagem Inicial |\n| :--- | :--- | :--- |\n| **Hiperaldosteronismo Primário** | HAR + **hipocalemia** espontânea ou incidentaloma adrenal | Relação **Aldosterona / Atividade de Renina Plasmática (RAR)** |\n| **Apneia Obstrutiva do Sono (AOS)** | Obesidade, ronco, sonolência diurna, ausência de descenso noturno na MAPA | Polissonografia (critério: IAH ≥ 15 ou ≥ 5 com sintomas) |\n| **Feocromocitoma** | Tríade paroxística (**cefaleia + sudorese + palpitações**) | Metanefrinas fracionadas plasmáticas ou urinárias de 24h |\n| **Coarctação da Aorta** | PA elevada em MMSS, **pulsos femorais diminuídos/atrasados**, sopro interescapular | Ecocardiograma / Angio-TC de aorta (sinal do \"3\" / corrosão costal) |\n\n> [!WARNING] Armadilha na prova\n> No **feocromocitoma**, é **terminantemente proibido iniciar betabloqueador isolado** antes do bloqueio alfa-adrenérgico (prazosina, doxazosina ou fenoxibenzamina): o bloqueio beta sem oposição alfa gera vasoconstrição severa e crise hipertensiva paradoxal.",
+      "heatScore": 20.08,
+      "inlineBlock": {
+        "id": "inline-q-3-investigacao-de-hipertensao-secundaria",
+        "sectionId": "3-investigacao-de-hipertensao-secundaria",
+        "type": "questions",
+        "title": "Questões de Prova — Investigação de Hipertensão Secundária",
+        "subfocus": "Investigação de Hipertensão Secundária",
+        "questionIds": [
+          "410e7b95-af9f-4fb6-b7f8-224ebfb3b15a",
+          "6c445a48-e8a4-4548-9511-a692844a9f32",
+          "da7b7861-a8c0-40e0-a8b0-59b4dd41785b",
+          "8d8857a6-2f6e-42e5-9410-fd4220f99432",
+          "b6d32cc1-eb4f-44e4-a508-0aa2bf6e18e9",
+          "ebf29019-331b-4f30-ad04-ad7e91e68d2e"
+        ],
+        "limit": 4,
+        "incidenceTier": "medium",
+        "incidencePct": 14.5
+      },
+      "guidelineIds": [
+        "gl_dir_p0_01",
+        "gl_dir_p0_02"
+      ]
+    },
+    {
+      "chapterOrder": 4,
+      "nodeKey": "l4::clinica-medica--cardiologia--hipertensao-arterial-sistemica--tratamento-clinico-anti-hipertensivo",
+      "title": "Tratamento Clínico Anti-Hipertensivo",
+      "markdownContent": "### Metas Pressóricas em Subgrupos Clínicos\n\nConforme destacado na **DBHA 2025** (revisão sistemática da SBC), a meta pressórica recomendada para a maioria dos pacientes hipertensos — inclusive nos de **risco cardiovascular baixo ou intermediário** — passou a ser **PA < 130 × 80 mmHg** (desde que tolerada, sem hipotensão postural ou hipoperfusão). Em idosos frágeis ou com baixa tolerância clínica, titula-se para o menor nível pressórico seguro tolerado. Na gestação com HAS crônica sem LOA, mantém-se controle cauteloso evitando quedas abruptas que comprometam o fluxo uteroplacentário.\n\n> [!IMPORTANT] Isso vai cair!\n> A **DBHA 2025** uniformizou a meta de **PA < 130 × 80 mmHg** como alvo terapêutico preferencial mesmo para hipertensos de **risco baixo/intermediário** (mudança relevante frente à meta anterior < 140 × 90 mmHg).\n\n### Monoterapia e Combinações Farmacológicas\n\nAs classes de primeira linha com comprovada redução de desfechos cardiovasculares e renais são: **IECA**, **BRA**, **BCC di-hidropiridínicos** (anlodipino) e **diuréticos tiazídicos / tiazídicos-símiles** (clortalidona, indapamida, hidroclorotiazida). Betabloqueadores ficam reservados para indicações específicas (insuficiência cardíaca com FE reduzida, doença coronariana/pós-IAM, controle de frequência em FA, gestantes).\n\n- **Monoterapia:** restrita apenas a pacientes com **HA Estágio 1 de baixo risco cardiovascular**, pré-hipertensos de muito alto risco (quando indicado fármaco) ou idosos frágeis.\n- **Terapia Combinada Inicial (padrão para a maioria):** combinação de **2 fármacos em comprimido único** (preferencialmente **IECA ou BRA + BCC** ou **IECA ou BRA + Diurético Tiazídico**) para HA Estágio 1 de risco moderado/alto e todos os estágios 2 e 3.\n\n> [!WARNING] Armadilha na prova\n> **Nunca associe IECA + BRA** (nem com alisquireno): o duplo bloqueio do SRAA não traz benefício cardiovascular adicional e aumenta significativamente o risco de **hipercalemia, hipotensão e injúria renal aguda** (estudo ONTARGET).\n\n### Eventos Adversos dos Anti-Hipertensivos e Intervenções Comportamentais\n\n| Classe | Efeito Adverso Clássico | Contraindicação Absoluta |\n| :--- | :--- | :--- |\n| **IECA** (enalapril, ramipril) | **Tosse seca** (acúmulo de bradicinina), **angioedema**, hipercalemia | **Gestação**, estenose bilateral de artéria renal, angioedema prévio, K+ > 5,5 |\n| **BRA** (losartana, valsartana) | Hipercalemia (raramente tosse; boa alternativa à tosse por IECA) | **Gestação**, estenose bilateral de artéria renal |\n| **BCC Di-hidropiridínico** (anlodipino) | **Edema maleolar** (vasodilatação arteriolar pré-capilar), cefaleia, rubor | Instabilidade hemodinâmica / choque; estenose aórtica grave sintomática (cautela) |\n| **Tiazídicos** (HCTZ, clortalidona) | **Hipocalemia, hiponatremia, hiperuricemia** (gota), hiperglicemia | Gota aguda sintomática (relativa); alergia grave a sulfonamidas |\n\nAs **Medidas Não Medicamentosas (MNM)** integram o tratamento em todos os estágios: dieta **DASH** (rica em frutas, vegetais e laticínios magros), restrição de sódio (< 2 g de sódio ou **< 5 g de sal/dia**), atividade física aeróbica regular (≥ 150 min/semana) combinada com exercício resistido, controle do peso corporal, moderação etílica e cessação do tabagismo.",
+      "heatScore": 53.89,
+      "inlineBlock": {
+        "id": "inline-q-4-tratamento-clinico-anti-hipertensivo",
+        "sectionId": "4-tratamento-clinico-anti-hipertensivo",
+        "type": "questions",
+        "title": "Questões de Prova — Tratamento Clínico Anti-Hipertensivo",
+        "subfocus": "Tratamento Clínico Anti-Hipertensivo",
+        "questionIds": [
+          "b35c8ba3-1029-586d-ba36-a4a7a8490e6d",
+          "cc489c5f-4815-567c-aa1a-3d5f34ab72ab",
+          "0e0569b5-67fa-59b6-abe2-c039d6f51d5b",
+          "38485ac1-5258-4cd8-b42e-1998b6be324c",
+          "5c4c46fc-7293-5307-b91a-5215e42cc1b8",
+          "641bf656-36ae-41de-a836-a784adaf9840"
+        ],
+        "limit": 4,
+        "incidenceTier": "high",
+        "incidencePct": 34.1
+      },
+      "guidelineIds": [
+        "gl_dir_p0_01",
+        "gl_dir_p0_02"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--afericao-e-fenotipos-pressoricos--tecnica-auscultatoria-e-estadiamento-pressorico",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Aferição e Fenótipos Pressóricos",
+      "subSubfoco": "Técnica Auscultatória e Estadiamento Pressórico",
+      "front": "Segundo a DBHA 2025, quais são os critérios de consultório para definir Hipertensão Arterial?",
+      "back": "PAS ≥ 140 mmHg e/ou PAD ≥ 90 mmHg com técnica correta, em pelo menos 2 ocasiões distintas, sem anti-hipertensivos.",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "007005dd-6da5-44ad-a1a6-b7399975f0c9",
+        "012469aa-5df9-4680-9480-ea71cb116330",
+        "01d0088a-3e4a-4c6d-ba7b-a67ec7149eab",
+        "02bcf7cc-bd91-476b-be5a-2816cdb203e8"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--afericao-e-fenotipos-pressoricos--tecnica-auscultatoria-e-estadiamento-pressorico",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Aferição e Fenótipos Pressóricos",
+      "subSubfoco": "Técnica Auscultatória e Estadiamento Pressórico",
+      "front": "O que mudou na classificação da PA normal e pré-hipertensão na DBHA 2025 em relação a 2020?",
+      "back": "A categoria \"PA ótima\" foi removida (< 120 × 80 mmHg agora é \"PA normal\") e a faixa 120–139 × 80–89 mmHg foi unificada como \"Pré-hipertensão\".",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "007005dd-6da5-44ad-a1a6-b7399975f0c9",
+        "012469aa-5df9-4680-9480-ea71cb116330",
+        "01d0088a-3e4a-4c6d-ba7b-a67ec7149eab",
+        "02bcf7cc-bd91-476b-be5a-2816cdb203e8"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--afericao-e-fenotipos-pressoricos--tecnica-auscultatoria-e-estadiamento-pressorico",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Aferição e Fenótipos Pressóricos",
+      "subSubfoco": "Técnica Auscultatória e Estadiamento Pressórico",
+      "front": "Quais são as dimensões ideais da bolsa de borracha do manguito e qual erro ocorre com manguito estreito?",
+      "back": "Largura de 40% e comprimento de 80–100% da circunferência braquial. Manguito estreito superestima artificialmente a PA.",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "007005dd-6da5-44ad-a1a6-b7399975f0c9",
+        "012469aa-5df9-4680-9480-ea71cb116330",
+        "01d0088a-3e4a-4c6d-ba7b-a67ec7149eab",
+        "02bcf7cc-bd91-476b-be5a-2816cdb203e8"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--afericao-e-fenotipos-pressoricos--monitorizacao-ambulatorial-e-residencial",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Aferição e Fenótipos Pressóricos",
+      "subSubfoco": "Monitorização Ambulatorial e Residencial",
+      "front": "Quais são os pontos de corte diagnósticos de HA na MAPA (24h, vigília e sono) e na MRPA?",
+      "back": "MAPA 24h ≥ 130 × 80 mmHg; vigília ≥ 135 × 85 mmHg; sono ≥ 120 × 70 mmHg; MRPA ≥ 130 × 80 mmHg.",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "007005dd-6da5-44ad-a1a6-b7399975f0c9",
+        "012469aa-5df9-4680-9480-ea71cb116330",
+        "01d0088a-3e4a-4c6d-ba7b-a67ec7149eab",
+        "02bcf7cc-bd91-476b-be5a-2816cdb203e8"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--afericao-e-fenotipos-pressoricos--monitorizacao-ambulatorial-e-residencial",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Aferição e Fenótipos Pressóricos",
+      "subSubfoco": "Monitorização Ambulatorial e Residencial",
+      "front": "Como diferenciar Hipertensão do Avental Branco (HAB) de Hipertensão Mascarada (HM)?",
+      "back": "HAB: PA alta no consultório (≥ 140/90) e normal fora (< 130/80). HM: PA normal no consultório (< 140/90) e alta fora (≥ 130/80).",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "007005dd-6da5-44ad-a1a6-b7399975f0c9",
+        "012469aa-5df9-4680-9480-ea71cb116330",
+        "01d0088a-3e4a-4c6d-ba7b-a67ec7149eab",
+        "02bcf7cc-bd91-476b-be5a-2816cdb203e8"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--afericao-e-fenotipos-pressoricos--monitorizacao-ambulatorial-e-residencial",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Aferição e Fenótipos Pressóricos",
+      "subSubfoco": "Monitorização Ambulatorial e Residencial",
+      "front": "Qual fenótipo pressórico entre HAB e Hipertensão Mascarada possui maior risco cardiovascular?",
+      "back": "Hipertensão Mascarada (HM), cujo risco cardiovascular se equipara ao da hipertensão arterial sustentada.",
+      "commentary": null,
+      "priority": "standard",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "007005dd-6da5-44ad-a1a6-b7399975f0c9",
+        "012469aa-5df9-4680-9480-ea71cb116330",
+        "01d0088a-3e4a-4c6d-ba7b-a67ec7149eab",
+        "02bcf7cc-bd91-476b-be5a-2816cdb203e8"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--afericao-e-fenotipos-pressoricos--estratificacao-global-e-orgaos-alvo",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Aferição e Fenótipos Pressóricos",
+      "subSubfoco": "Estratificação Global e Órgãos-Alvo",
+      "front": "Na classificação de Keith-Wagener-Barker de retinopatia hipertensiva, quais achados caracterizam os graus III e IV?",
+      "back": "Grau III: hemorragias em chama de vela e exsudatos algodonosos. Grau IV: papiledema (define hipertensão maligna / emergência hipertensiva).",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "007005dd-6da5-44ad-a1a6-b7399975f0c9",
+        "012469aa-5df9-4680-9480-ea71cb116330",
+        "01d0088a-3e4a-4c6d-ba7b-a67ec7149eab",
+        "02bcf7cc-bd91-476b-be5a-2816cdb203e8"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--afericao-e-fenotipos-pressoricos--estratificacao-global-e-orgaos-alvo",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Aferição e Fenótipos Pressóricos",
+      "subSubfoco": "Estratificação Global e Órgãos-Alvo",
+      "front": "Qual é o ponto de corte do índice de Sokolow-Lyon no ECG para suspeita de hipertrofia ventricular esquerda (HVE)?",
+      "back": "Soma de S em V1 + R em V5 ou V6 ≥ 35 mm.",
+      "commentary": null,
+      "priority": "standard",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "007005dd-6da5-44ad-a1a6-b7399975f0c9",
+        "012469aa-5df9-4680-9480-ea71cb116330",
+        "01d0088a-3e4a-4c6d-ba7b-a67ec7149eab",
+        "02bcf7cc-bd91-476b-be5a-2816cdb203e8"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--hipertensao-resistente-e-refrataria--escalonamento-farmacologico-de-quarta-linha",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Hipertensão Resistente e Refratária",
+      "subSubfoco": "Escalonamento Farmacológico de Quarta Linha",
+      "front": "Qual é a definição formal de Hipertensão Arterial Resistente (HAR) pela DBHA 2025?",
+      "back": "PA acima da meta com ≥ 3 classes sinérgicas em dose máxima tolerada (incluindo DIU tiazídico/símile, IECA/BRA e BCC) por 30–60 dias após excluir pseudorresistência, ou controle exigindo ≥ 4 fármacos.",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "013230e6-860e-45b5-b94a-8ee435d0669d",
+        "03479b48-21ce-57b6-8c22-0d7e60e3c4eb",
+        "044d79bd-f89b-407d-ba03-f788f3785415",
+        "0517953d-bdc7-4d9a-b86a-1fe4e65192a9"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--hipertensao-resistente-e-refrataria--exclusao-de-pseudorresistencia-medicamentosa",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Hipertensão Resistente e Refratária",
+      "subSubfoco": "Exclusão de Pseudorresistência Medicamentosa",
+      "front": "Qual é a principal causa de pseudorresistência na hipertensão arterial e quais outros fatores devem ser excluídos?",
+      "back": "Má adesão medicamentosa (principal); além de técnica inadequada/manguito estreito, efeito do avental branco (MAPA) e uso de fármacos hipertensores (AINEs, corticoides).",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "013230e6-860e-45b5-b94a-8ee435d0669d",
+        "03479b48-21ce-57b6-8c22-0d7e60e3c4eb",
+        "044d79bd-f89b-407d-ba03-f788f3785415",
+        "0517953d-bdc7-4d9a-b86a-1fe4e65192a9"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--hipertensao-resistente-e-refrataria--escalonamento-farmacologico-de-quarta-linha",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Hipertensão Resistente e Refratária",
+      "subSubfoco": "Escalonamento Farmacológico de Quarta Linha",
+      "front": "Qual é o fármaco de 4ª linha padrão-ouro na Hipertensão Arterial Resistente e quais são suas contraindicações?",
+      "back": "Espironolactona (25–50 mg/dia). Contraindicada se K+ > 5,0 mEq/L ou TFGe < 30 mL/min/1,73 m².",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "013230e6-860e-45b5-b94a-8ee435d0669d",
+        "03479b48-21ce-57b6-8c22-0d7e60e3c4eb",
+        "044d79bd-f89b-407d-ba03-f788f3785415",
+        "0517953d-bdc7-4d9a-b86a-1fe4e65192a9"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--hipertensao-resistente-e-refrataria--escalonamento-farmacologico-de-quarta-linha",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Hipertensão Resistente e Refratária",
+      "subSubfoco": "Escalonamento Farmacológico de Quarta Linha",
+      "front": "O que define Hipertensão Arterial Refratária (HARf)?",
+      "back": "Falha no controle pressórico mesmo em uso de ≥ 5 anti-hipertensivos, incluindo obrigatoriamente espironolactona e um diurético tiazídico-símile de longa ação (clortalidona ou indapamida).",
+      "commentary": null,
+      "priority": "standard",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "013230e6-860e-45b5-b94a-8ee435d0669d",
+        "03479b48-21ce-57b6-8c22-0d7e60e3c4eb",
+        "044d79bd-f89b-407d-ba03-f788f3785415",
+        "0517953d-bdc7-4d9a-b86a-1fe4e65192a9"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--hipertensao-resistente-e-refrataria--escalonamento-farmacologico-de-quarta-linha",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Hipertensão Resistente e Refratária",
+      "subSubfoco": "Escalonamento Farmacológico de Quarta Linha",
+      "front": "Na HAR com doença renal crônica estágio 4–5 (TFGe < 30 mL/min/1,73 m²), qual classe de diurético substitui o tiazídico?",
+      "back": "Diurético de alça (furosemida).",
+      "commentary": null,
+      "priority": "standard",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "013230e6-860e-45b5-b94a-8ee435d0669d",
+        "03479b48-21ce-57b6-8c22-0d7e60e3c4eb",
+        "044d79bd-f89b-407d-ba03-f788f3785415",
+        "0517953d-bdc7-4d9a-b86a-1fe4e65192a9"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--hipertensao-resistente-e-refrataria--escalonamento-farmacologico-de-quarta-linha",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Hipertensão Resistente e Refratária",
+      "subSubfoco": "Escalonamento Farmacológico de Quarta Linha",
+      "front": "Em caso de ginecomastia ou hipercalemia limitante com espironolactona na HAR, quais são as alternativas de 4ª linha?",
+      "back": "Amilorida (diurético poupador de K+), betabloqueador (bisoprolol/carvedilol) ou alfa-agonista central (clonidina).",
+      "commentary": null,
+      "priority": "standard",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "013230e6-860e-45b5-b94a-8ee435d0669d",
+        "03479b48-21ce-57b6-8c22-0d7e60e3c4eb",
+        "044d79bd-f89b-407d-ba03-f788f3785415",
+        "0517953d-bdc7-4d9a-b86a-1fe4e65192a9"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--investigacao-de-hipertensao-secundaria--sinais-clinicos-suspeitos-de-secundarismo",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Investigação de Hipertensão Secundária",
+      "subSubfoco": "Sinais Clínicos Suspeitos de Secundarismo",
+      "front": "Quais achados clínicos devem motivar a investigação de hipertensão arterial secundária?",
+      "back": "Início < 30 anos (sem fator de risco) ou súbito > 50 anos, HAR/HARf, hipocalemia espontânea, sopro abdominal/lombar, assimetria de pulsos femorais ou tríade adrenérgica.",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "026fdd64-6985-550f-ac58-529b110198fd",
+        "04c2ef95-693b-45c9-966c-dae227ddc2f4",
+        "0a0f1ad2-a8dc-44c3-9ff2-6de2a4dc833f",
+        "0c826ba7-0204-5ee7-adee-510ed1892ee3"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--investigacao-de-hipertensao-secundaria--hipertensao-renovascular-aterosclerotica-e-fibromuscular",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Investigação de Hipertensão Secundária",
+      "subSubfoco": "Hipertensão Renovascular Aterosclerótica e Fibromuscular",
+      "front": "Qual é o perfil clássico da Displasia Fibromuscular renal, seu achado angiográfico e tratamento de escolha?",
+      "back": "Mulheres jovens (< 40 anos), estenose médio/distal com aspecto em \"contas de rosário\" na angiografia; tratamento com angioplastia por balão (sem stent).",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "026fdd64-6985-550f-ac58-529b110198fd",
+        "04c2ef95-693b-45c9-966c-dae227ddc2f4",
+        "0a0f1ad2-a8dc-44c3-9ff2-6de2a4dc833f",
+        "0c826ba7-0204-5ee7-adee-510ed1892ee3"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--investigacao-de-hipertensao-secundaria--hipertensao-renovascular-aterosclerotica-e-fibromuscular",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Investigação de Hipertensão Secundária",
+      "subSubfoco": "Hipertensão Renovascular Aterosclerótica e Fibromuscular",
+      "front": "Quando suspeitar de estenose aterosclerótica bilateral de artéria renal durante o tratamento farmacológico?",
+      "back": "Idoso aterosclerótico com edema agudo de pulmão em flash ou piora aguda da função renal (> 30% de aumento da creatinina) após início de IECA ou BRA.",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "026fdd64-6985-550f-ac58-529b110198fd",
+        "04c2ef95-693b-45c9-966c-dae227ddc2f4",
+        "0a0f1ad2-a8dc-44c3-9ff2-6de2a4dc833f",
+        "0c826ba7-0204-5ee7-adee-510ed1892ee3"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--investigacao-de-hipertensao-secundaria--etiologias-endocrinas-e-coarctacao-aortica",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Investigação de Hipertensão Secundária",
+      "subSubfoco": "Etiologias Endócrinas e Coarctação Aórtica",
+      "front": "Qual é o exame de triagem inicial para Hiperaldosteronismo Primário em paciente com HAR e hipocalemia?",
+      "back": "Relação Aldosterona Plasmática / Atividade de Renina Plasmática (RAR).",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "026fdd64-6985-550f-ac58-529b110198fd",
+        "04c2ef95-693b-45c9-966c-dae227ddc2f4",
+        "0a0f1ad2-a8dc-44c3-9ff2-6de2a4dc833f",
+        "0c826ba7-0204-5ee7-adee-510ed1892ee3"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--investigacao-de-hipertensao-secundaria--etiologias-endocrinas-e-coarctacao-aortica",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Investigação de Hipertensão Secundária",
+      "subSubfoco": "Etiologias Endócrinas e Coarctação Aórtica",
+      "front": "Qual exame confirma feocromocitoma e qual classe medicamentosa é proibida de ser iniciada isoladamente?",
+      "back": "Metanefrinas fracionadas plasmáticas ou urinárias de 24h. Proibido iniciar betabloqueador antes do bloqueio alfa-adrenérgico (risco de crise hipertensiva paradoxal).",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "026fdd64-6985-550f-ac58-529b110198fd",
+        "04c2ef95-693b-45c9-966c-dae227ddc2f4",
+        "0a0f1ad2-a8dc-44c3-9ff2-6de2a4dc833f",
+        "0c826ba7-0204-5ee7-adee-510ed1892ee3"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--investigacao-de-hipertensao-secundaria--etiologias-endocrinas-e-coarctacao-aortica",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Investigação de Hipertensão Secundária",
+      "subSubfoco": "Etiologias Endócrinas e Coarctação Aórtica",
+      "front": "Qual é a clínica clássica da Coarctação da Aorta em paciente jovem hipertenso?",
+      "back": "PA elevada em membros superiores com pulsos femorais diminuídos ou atrasados em relação aos radiais, associada a sopro sistólico interescapular.",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "026fdd64-6985-550f-ac58-529b110198fd",
+        "04c2ef95-693b-45c9-966c-dae227ddc2f4",
+        "0a0f1ad2-a8dc-44c3-9ff2-6de2a4dc833f",
+        "0c826ba7-0204-5ee7-adee-510ed1892ee3"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--investigacao-de-hipertensao-secundaria--etiologias-endocrinas-e-coarctacao-aortica",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Investigação de Hipertensão Secundária",
+      "subSubfoco": "Etiologias Endócrinas e Coarctação Aórtica",
+      "front": "Qual achado na MAPA sugere fortemente Apneia Obstrutiva do Sono (AOS) como causa secundária de HA?",
+      "back": "Ausência de descenso noturno da PA (padrão non-dipper) ou hipertensão noturna isolada, em paciente com ronco/obesidade.",
+      "commentary": null,
+      "priority": "standard",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "026fdd64-6985-550f-ac58-529b110198fd",
+        "04c2ef95-693b-45c9-966c-dae227ddc2f4",
+        "0a0f1ad2-a8dc-44c3-9ff2-6de2a4dc833f",
+        "0c826ba7-0204-5ee7-adee-510ed1892ee3"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--tratamento-clinico-anti-hipertensivo--metas-pressoricas-em-subgrupos-clinicos",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Tratamento Clínico Anti-Hipertensivo",
+      "subSubfoco": "Metas Pressóricas em Subgrupos Clínicos",
+      "front": "Qual é a meta pressórica geral recomendada pela DBHA 2025 inclusive para pacientes de risco baixo ou intermediário?",
+      "back": "PA < 130 × 80 mmHg (desde que bem tolerada pelo paciente).",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "0044690f-e3c4-4dd3-8823-eeb0923cbf2e",
+        "01726aba-bb80-430b-ac15-8cc00092007c",
+        "01b254d7-5b33-49f3-bc8d-0511e02d1181",
+        "0221a9c6-db6f-4f47-9af9-2f9b367ed16e"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--tratamento-clinico-anti-hipertensivo--monoterapia-e-combinacoes-farmacologicas",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Tratamento Clínico Anti-Hipertensivo",
+      "subSubfoco": "Monoterapia e Combinações Farmacológicas",
+      "front": "Em quais pacientes com hipertensão arterial está indicada a monoterapia inicial?",
+      "back": "Apenas em HA Estágio 1 de baixo risco cardiovascular ou em idosos frágeis.",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "0044690f-e3c4-4dd3-8823-eeb0923cbf2e",
+        "01726aba-bb80-430b-ac15-8cc00092007c",
+        "01b254d7-5b33-49f3-bc8d-0511e02d1181",
+        "0221a9c6-db6f-4f47-9af9-2f9b367ed16e"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--tratamento-clinico-anti-hipertensivo--monoterapia-e-combinacoes-farmacologicas",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Tratamento Clínico Anti-Hipertensivo",
+      "subSubfoco": "Monoterapia e Combinações Farmacológicas",
+      "front": "Qual é a combinação farmacológica dupla inicial preferencial para HA Estágio 2 ou 3?",
+      "back": "IECA ou BRA associado a BCC di-hidropiridínico (ou a diurético tiazídico/símile), preferencialmente em comprimido único.",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "0044690f-e3c4-4dd3-8823-eeb0923cbf2e",
+        "01726aba-bb80-430b-ac15-8cc00092007c",
+        "01b254d7-5b33-49f3-bc8d-0511e02d1181",
+        "0221a9c6-db6f-4f47-9af9-2f9b367ed16e"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--tratamento-clinico-anti-hipertensivo--monoterapia-e-combinacoes-farmacologicas",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Tratamento Clínico Anti-Hipertensivo",
+      "subSubfoco": "Monoterapia e Combinações Farmacológicas",
+      "front": "Por que é contraindicada a associação de IECA com BRA no tratamento da hipertensão?",
+      "back": "O duplo bloqueio do SRAA não reduz desfechos cardiovasculares e aumenta o risco de hipercalemia, hipotensão e injúria renal aguda.",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "0044690f-e3c4-4dd3-8823-eeb0923cbf2e",
+        "01726aba-bb80-430b-ac15-8cc00092007c",
+        "01b254d7-5b33-49f3-bc8d-0511e02d1181",
+        "0221a9c6-db6f-4f47-9af9-2f9b367ed16e"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--tratamento-clinico-anti-hipertensivo--eventos-adversos-dos-anti-hipertensivos",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Tratamento Clínico Anti-Hipertensivo",
+      "subSubfoco": "Eventos Adversos dos Anti-Hipertensivos",
+      "front": "Qual é o mecanismo da tosse seca induzida por IECA e qual é a conduta diante desse efeito adverso?",
+      "back": "Acúmulo de bradicinina pela inibição da ECA; substituir o IECA por um BRA (ex.: losartana).",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "0044690f-e3c4-4dd3-8823-eeb0923cbf2e",
+        "01726aba-bb80-430b-ac15-8cc00092007c",
+        "01b254d7-5b33-49f3-bc8d-0511e02d1181",
+        "0221a9c6-db6f-4f47-9af9-2f9b367ed16e"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--tratamento-clinico-anti-hipertensivo--eventos-adversos-dos-anti-hipertensivos",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Tratamento Clínico Anti-Hipertensivo",
+      "subSubfoco": "Eventos Adversos dos Anti-Hipertensivos",
+      "front": "Quais são os principais distúrbios metabólicos e eletrolíticos associados aos diuréticos tiazídicos?",
+      "back": "Hipocalemia, hiponatremia, hiperuricemia (risco de crise de gota) e hiperglicemia.",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "0044690f-e3c4-4dd3-8823-eeb0923cbf2e",
+        "01726aba-bb80-430b-ac15-8cc00092007c",
+        "01b254d7-5b33-49f3-bc8d-0511e02d1181",
+        "0221a9c6-db6f-4f47-9af9-2f9b367ed16e"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--tratamento-clinico-anti-hipertensivo--eventos-adversos-dos-anti-hipertensivos",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Tratamento Clínico Anti-Hipertensivo",
+      "subSubfoco": "Eventos Adversos dos Anti-Hipertensivos",
+      "front": "Qual é o mecanismo do edema maleolar causado por anlodipino e por que associar IECA/BRA reduz esse efeito?",
+      "back": "Vasodilatação arteriolar pré-capilar sem venodilatação proporcional; IECA/BRA promovem venodilatação pós-capilar reduzindo a pressão hidrostática capilar.",
+      "commentary": null,
+      "priority": "standard",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "0044690f-e3c4-4dd3-8823-eeb0923cbf2e",
+        "01726aba-bb80-430b-ac15-8cc00092007c",
+        "01b254d7-5b33-49f3-bc8d-0511e02d1181",
+        "0221a9c6-db6f-4f47-9af9-2f9b367ed16e"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--tratamento-clinico-anti-hipertensivo--eventos-adversos-dos-anti-hipertensivos",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Tratamento Clínico Anti-Hipertensivo",
+      "subSubfoco": "Eventos Adversos dos Anti-Hipertensivos",
+      "front": "Quais classes anti-hipertensivas de primeira linha são formalmente contraindicadas na gestação?",
+      "back": "IECA e BRA (teratogenicidade e insuficiência renal fetal).",
+      "commentary": null,
+      "priority": "essential",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "0044690f-e3c4-4dd3-8823-eeb0923cbf2e",
+        "01726aba-bb80-430b-ac15-8cc00092007c",
+        "01b254d7-5b33-49f3-bc8d-0511e02d1181",
+        "0221a9c6-db6f-4f47-9af9-2f9b367ed16e"
+      ]
+    },
+    {
+      "nodeKey": "l5::clinica-medica--cardiologia--hipertensao-arterial-sistemica--tratamento-clinico-anti-hipertensivo--intervencoes-dieteticas-e-comportamentais",
+      "focusKey": "clinica_medica__cardiologia__hipertensao_arterial_sistemica",
+      "especialidade": "Clínica Médica",
+      "tema": "Cardiologia",
+      "foco": "Hipertensão Arterial Sistêmica",
+      "subfoco": "Tratamento Clínico Anti-Hipertensivo",
+      "subSubfoco": "Intervenções Dietéticas e Comportamentais",
+      "front": "Qual é o limite diário recomendado de ingestão de sal (e sódio) nas medidas não medicamentosas da HAS?",
+      "back": "Menos de 5 g de cloreto de sal por dia (equivalente a < 2 g de sódio/dia).",
+      "commentary": null,
+      "priority": "standard",
+      "guidelineRef": "Diretriz de Valvopatias (SBC / ESC-EACTS / AHA-ACC)",
+      "sourceQuestionIds": [
+        "0044690f-e3c4-4dd3-8823-eeb0923cbf2e",
+        "01726aba-bb80-430b-ac15-8cc00092007c",
+        "01b254d7-5b33-49f3-bc8d-0511e02d1181",
+        "0221a9c6-db6f-4f47-9af9-2f9b367ed16e"
+      ]
+    }
+  ]
+}
